@@ -130,8 +130,11 @@ ui.html.testTypeSwitcher = function(opt_noBuilderMenu, opt_extraHtml, opt_includ
     var html = ui.html.select('Test type', 'testType', builders.testTypes);
     if (!opt_noBuilderMenu) {
         var buildersForMenu = [];
-        var currentBuidlers = builders.getBuilders(g_history.crossDashboardState.testType);
-        currentBuidlers.forEach(function(builder) {
+        var currentBuilders = builders.getBuilders(g_history.crossDashboardState.testType);
+        // TODO(sergiyb): Remove this hack. See https://crbug.com/748195 for more details.
+        if (g_history.crossDashboardState.testType == "webkit_layout_tests")
+            currentBuilders = currentBuilders.concat(builders.getBuilders("webkit_tests"));
+        currentBuilders.forEach(function(builder) {
             buildersForMenu.push(builder.key());
         });
 

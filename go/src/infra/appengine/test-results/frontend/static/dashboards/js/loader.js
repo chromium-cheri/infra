@@ -36,10 +36,10 @@ var loader = loader || {};
 var TEST_RESULTS_PROTOCOL = (location.protocol == 'https:') ? 'https:' : 'http:';
 var TEST_RESULTS_SERVER = TEST_RESULTS_PROTOCOL + '//test-results.appspot.com/';
 
-function pathToBuilderResultsFile(builder) {
+function pathToBuilderResultsFile(builder, testType) {
     return TEST_RESULTS_SERVER + 'testfile?builder=' + builder.builderName +
            '&master=' + builder.masterName +
-           '&testtype=' + g_history.crossDashboardState.testType + '&name=';
+           '&testtype=' + testType + '&name=';
 }
 
 loader.request = function(url, success, error, opt_isBinaryData)
@@ -92,7 +92,12 @@ loader.Loader._flattenTrie = function(trie, prefix)
 loader.Loader.prototype = {
     load: function()
     {
-        this._builders = builders.getBuilders(this._history.crossDashboardState.testType);
+        this._testType = this._history.crossDashboardState.testType;
+        this._builders = builders.getBuilders(this._testType);
+        // TODO(sergiyb): Remove this hack. See https://crbug.com/748195 for more details.
+        if (this._testType == "webkit_layout_tests")
+          this._webkitTestsBuilders = builders.getBuilders("webkit_tests");
+        this._extra_builders = [];
         this._loadResultsFiles();
     },
     showErrors: function()
@@ -107,12 +112,16 @@ loader.Loader.prototype = {
     },
     _loadResultsFiles: function()
     {
-        if (this._builders && this._builders.length)
-            this._builders.forEach(this._loadResultsFileForBuilder.bind(this));
-        else
+        if (this._builders && this._builders.length) {
+            this._builders.forEach(this._loadResultsFile.bind(this, this._testType));
+            // TODO(sergiyb): Remove this hack. See https://crbug.com/748195 for more details.
+            if (this._testType == "webkit_layout_tests")
+              this._webkitTestsBuilders.forEach(this._loadResultsFile.bind(this, "webkit_tests"));
+        } else {
             this._completeLoading();
+        }
     },
-    _loadResultsFileForBuilder: function(builder)
+    _loadResultsFile: function(testType, builder)
     {
         var resultsFilename;
         // FIXME: times_ms.json should store the actual buildnumber and
@@ -124,7 +133,7 @@ loader.Loader.prototype = {
         else
             resultsFilename = 'results-small.json';
 
-        var resultsFileLocation = pathToBuilderResultsFile(builder) + resultsFilename;
+        var resultsFileLocation = pathToBuilderResultsFile(builder, testType) + resultsFilename;
         loader.request(resultsFileLocation,
                 partial(function(loader, builder, xhr) {
                     loader._handleResultsFileLoaded(builder, xhr.responseText);
@@ -197,6 +206,14 @@ loader.Loader.prototype = {
                 this._builders.splice(c, 1);
         }
 
+        // TODO(sergiyb): Remove this hack. See https://crbug.com/748195 for more details.
+        if (this._testType == "webkit_layout_tests") {
+            for (var c = this._webkitTestsBuilders.length - 1; c >= 0; --c) {
+                if (this._webkitTestsBuilders[c].key() == builder.key())
+                    this._webkitTestsBuilders.splice(c, 1);
+            }
+        }
+
         // Proceed as if the resource had loaded.
         this._handleResourceLoad();
     },
@@ -212,6 +229,14 @@ loader.Loader.prototype = {
             var builderKey = this._builders[c].key();
             if (!g_resultsByBuilder[builderKey] && this._builderKeysThatFailedToLoad.indexOf(builderKey) < 0)
                 return false;
+        }
+        // TODO(sergiyb): Remove this hack. See https://crbug.com/748195 for more details.
+        if (this._testType == "webkit_layout_tests") {
+            for (var c = 0; c < this._webkitTestsBuilders.length; c++) {
+                var builderKey = this._webkitTestsBuilders[c].key();
+                if (!g_resultsByBuilder[builderKey] && this._builderKeysThatFailedToLoad.indexOf(builderKey) < 0)
+                    return false;
+            }
         }
         return true;
     },
