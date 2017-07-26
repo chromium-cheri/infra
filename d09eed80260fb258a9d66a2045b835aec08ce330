@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "036c3a09_e6ea2511",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-26T20:02:23Z",
+      "side": 1,
+      "message": "iteration of 1 seems to be not enough? How about change it to 20 or something?",
+      "range": {
+        "startLine": 236,
+        "startChar": 13,
+        "endLine": 236,
+        "endChar": 14
+      },
+      "revId": "d09eed80260fb258a9d66a2045b835aec08ce330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
