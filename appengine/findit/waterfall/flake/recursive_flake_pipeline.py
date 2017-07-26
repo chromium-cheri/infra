@@ -44,6 +44,7 @@ DEFAULT_TARGET_TIMEOUT_SECONDS = 60 * 60
 DEFAULT_TIMEOUT_PER_TEST_SECONDS = 120
 DEFAULT_DATA_POINT_SAMPLE_SIZE = 5
 DEFAULT_TIMEOUT_CUSHION_MULTIPLIER = 1.25
+DEFAULT_ITERATIONS_PER_SEGMENT = 20
 
 
 def _UpdateAnalysisResults(analysis,
@@ -232,9 +233,13 @@ def _CalculateNumberOfIterations(analysis, iterations, timeout_per_test):
   """
   target_timeout = analysis.algorithm_parameters.get('swarming_rerun', {}).get(
       'target_timeout_seconds', DEFAULT_TARGET_TIMEOUT_SECONDS)
+  if not timeout_per_test:
+    timeout_per_test = DEFAULT_TIMEOUT_PER_TEST_SECONDS
   iterations_this_loop = min(iterations, target_timeout / timeout_per_test)
-  assert iterations_this_loop > 0
-  return iterations_this_loop
+  logging.info('_CalculateNumberOfIterations found iterations to be %d for ' +
+               'min(%d, %d / %d', iterations_this_loop, iterations,
+               target_timeout, timeout_per_test)
+  return max(DEFAULT_ITERATIONS_PER_SEGMENT, iterations_this_loop)
 
 
 def _GetIterationsToRerun(user_specified_iterations, analysis):
@@ -441,9 +446,6 @@ class RecursiveFlakePipeline(BasePipeline):
                    analysis.step_name, analysis.test_name,
                    actual_run_build_number, iterations)
 
-      target_timeout = analysis.algorithm_parameters.get(
-          'swarming_rerun', {}).get('target_timeout_seconds',
-                                    DEFAULT_TARGET_TIMEOUT_SECONDS)
       remaining_iterations = iterations
       # TODO (wylieb): Factor out InOrder content into its own pipeline.
       # TODO (wylieb): Sample the pass/fail percent and decide how to continue.
@@ -461,7 +463,7 @@ class RecursiveFlakePipeline(BasePipeline):
               actual_run_build_number,
               self.step_name, [self.test_name],
               iterations_this_loop,
-              target_timeout,
+              timeout_per_test * iterations_this_loop,
               force=force)
           yield SaveLastAttemptedSwarmingTaskIdPipeline(
               analysis_urlsafe_key, task_id, actual_run_build_number)
