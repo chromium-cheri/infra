@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "45ecb249_6bf01fee",
+        "filename": "build/packages/infra_python.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-26T06:07:04Z",
+      "side": 1,
+      "message": "Oh wow, this is the case in my local copy. No idea how I screwed this up :/",
+      "parentUuid": "81962490_7ce557d3",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "7dd7a254a58ddac1519e8798b70238752658d381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc2ef38d_7a62b72b",
         "filename": "recipes/recipes/infra_repo_trybot.py",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "7dd7a254a58ddac1519e8798b70238752658d381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24706239_fc0838d4",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-26T06:07:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc2ef38d_7a62b72b",
+      "range": {
+        "startLine": 83,
+        "startChar": 42,
+        "endLine": 83,
+        "endChar": 49
+      },
+      "revId": "7dd7a254a58ddac1519e8798b70238752658d381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
