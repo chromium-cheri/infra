@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7bde7ec_02d9b089",
+        "filename": "appengine/predator/app/frontend/handlers/uma_sampling_profiler_result_feedback.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-07-26T03:30:44Z",
+      "side": 1,
+      "message": "nit: CrashClient as well pls.",
+      "range": {
+        "startLine": 12,
+        "startChar": 11,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "63080b4d1d133a782d322318953757e7ad8ea6ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
