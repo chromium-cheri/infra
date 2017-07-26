@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fff48093_60470c06",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-26T21:09:25Z",
+      "side": 1,
+      "message": "nit: add comments e.g. \"1 hour\", \"2 minutes\u0027, etc.",
+      "range": {
+        "startLine": 43,
+        "startChar": 32,
+        "endLine": 43,
+        "endChar": 40
+      },
+      "revId": "207bd080389952eb2b4f77de0db1e9b2024446ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3db80cb_3caea8db",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-26T21:09:25Z",
+      "side": 1,
+      "message": "nit: prefix these with _ to indicate they\u0027re private",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "207bd080389952eb2b4f77de0db1e9b2024446ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ddfbce8_6f141bcf",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-26T21:09:25Z",
+      "side": 1,
+      "message": "only 20? Where did you get this number from? In my experience tasks with 100 iterations tend not to time out, though there are a few cases. On the main waterfall we use at least 30 iterations to determine a test is flaky.\n\nAlso are you sure we always want to do the greater of the two? Sounds like we may go over the total number of iterations requested",
+      "range": {
+        "startLine": 242,
+        "startChar": 13,
+        "endLine": 242,
+        "endChar": 43
+      },
+      "revId": "207bd080389952eb2b4f77de0db1e9b2024446ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bed8250a_41b4b555",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-26T21:09:25Z",
+      "side": 1,
+      "message": "nit: move this calculation outside and rename it for clarity for exactly what it represents",
+      "range": {
+        "startLine": 466,
+        "startChar": 14,
+        "endLine": 466,
+        "endChar": 53
+      },
+      "revId": "207bd080389952eb2b4f77de0db1e9b2024446ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34ffd97f_4ced6754",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-26T21:09:25Z",
+      "side": 1,
+      "message": "how about just import recursive_flake_pipeline and reference them using recursive_flake_pipeline.DEFAULT_*",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 35
+      },
+      "revId": "207bd080389952eb2b4f77de0db1e9b2024446ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
