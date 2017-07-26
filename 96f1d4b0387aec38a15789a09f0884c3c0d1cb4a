@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba8a7df4_6dbb174a",
+        "filename": "appengine/predator/analysis/linear/changelist_features/touch_crashed_file_meta.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-07-26T15:55:27Z",
+      "side": 1,
+      "message": "factoring out the common code would make this logic a little easier to follow:\n\npaths \u003d [touched_file.new_path]\nif self._include_renamed_paths:\n  paths.append(touched_file.old_path)\nreturn any(crash_util.IsSameFilePath(crashed_file.value, path) for path in paths)",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "96f1d4b0387aec38a15789a09f0884c3c0d1cb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
