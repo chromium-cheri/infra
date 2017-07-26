@@ -22,6 +22,30 @@
       "revId": "96f1d4b0387aec38a15789a09f0884c3c0d1cb4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "573cc619_7b407241",
+        "filename": "appengine/predator/analysis/linear/changelist_features/touch_crashed_file_meta.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-07-26T16:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba8a7df4_6dbb174a",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "96f1d4b0387aec38a15789a09f0884c3c0d1cb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
