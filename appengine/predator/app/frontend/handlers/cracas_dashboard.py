@@ -2,7 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from analysis.type_enums import CrashClient
 from common.model.cracas_crash_analysis import CracasCrashAnalysis
 from frontend.handlers.dashboard import DashBoard
 
@@ -15,4 +14,4 @@ class CracasDashBoard(DashBoard):
 
   @property
   def client(self):
-    return CrashClient.CRACAS
+    return 'cracas'

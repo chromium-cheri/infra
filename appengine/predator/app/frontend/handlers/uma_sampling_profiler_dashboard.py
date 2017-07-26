@@ -2,7 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from analysis.type_enums import CrashClient
 from common.model.uma_sampling_profiler_analysis import (
     UMASamplingProfilerAnalysis)
 from frontend.handlers.dashboard import DashBoard
@@ -16,4 +15,4 @@ class UMASamplingProfilerDashboard(DashBoard):
 
   @property
   def client(self):
-    return CrashClient.UMA_SAMPLING_PROFILER
+    return 'uma sampling profiler'
