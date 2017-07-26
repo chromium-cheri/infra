@@ -233,8 +233,7 @@ def _CalculateNumberOfIterations(analysis, iterations, timeout_per_test):
   target_timeout = analysis.algorithm_parameters.get('swarming_rerun', {}).get(
       'target_timeout_seconds', DEFAULT_TARGET_TIMEOUT_SECONDS)
   iterations_this_loop = min(iterations, target_timeout / timeout_per_test)
-  assert iterations_this_loop > 0
-  return iterations_this_loop
+  return max(1, iterations_this_loop)
 
 
 def _GetIterationsToRerun(user_specified_iterations, analysis):
