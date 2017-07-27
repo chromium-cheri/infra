@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4d3d2e8a_c467defb",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-27T22:32:56Z",
+      "side": 1,
+      "message": "yapf only likes 2 blank lines before classes and global defs.",
+      "parentUuid": "aecf41e1_cd0f9cd4",
+      "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4bc8c5f9_f8535535",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 2
