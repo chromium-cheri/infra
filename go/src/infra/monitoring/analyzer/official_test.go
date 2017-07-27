@@ -24,7 +24,7 @@ func TestGetVersionNumber(t *testing.T) {
 				},
 			}
 
-			_, err := getVersionNumber(b)
+			_, err := getVersionNumberFromConfigure(b)
 			So(err, ShouldNotBeNil)
 		})
 
@@ -40,7 +40,7 @@ func TestGetVersionNumber(t *testing.T) {
 				},
 			}
 
-			version, err := getVersionNumber(b)
+			version, err := getVersionNumberFromConfigure(b)
 			So(err, ShouldBeNil)
 			So(version, ShouldEqual, "22.0")
 		})
