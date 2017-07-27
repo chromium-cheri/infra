@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aecf41e1_cd0f9cd4",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-27T22:21:06Z",
+      "side": 1,
+      "message": "Nit: One more empty line?",
+      "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bc8c5f9_f8535535",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-27T22:21:06Z",
+      "side": 1,
+      "message": "data_points is not an argument.",
+      "range": {
+        "startLine": 305,
+        "startChar": 6,
+        "endLine": 305,
+        "endChar": 17
+      },
+      "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c99c746_b3a3b1e0",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-27T22:21:06Z",
+      "side": 1,
+      "message": "nit: Finds",
+      "range": {
+        "startLine": 331,
+        "startChar": 7,
+        "endLine": 331,
+        "endChar": 11
+      },
+      "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae19de0a_a0608b4d",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-27T22:21:06Z",
+      "side": 1,
+      "message": "The function will return a data point but not a tuple, right? Remove the ()?",
+      "range": {
+        "startLine": 338,
+        "startChar": 6,
+        "endLine": 338,
+        "endChar": 17
+      },
+      "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5628ddf8_bf99d1df",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-27T22:21:06Z",
+      "side": 1,
+      "message": "Finds",
+      "range": {
+        "startLine": 347,
+        "startChar": 7,
+        "endLine": 347,
+        "endChar": 11
+      },
+      "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc65b37d_4d4ee90d",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-27T22:21:06Z",
+      "side": 1,
+      "message": "QQ: Is it possible for us to get data points outside of the range between         lower_bound_build_number and upper_bound_build_number?",
+      "range": {
+        "startLine": 693,
+        "startChar": 0,
+        "endLine": 694,
+        "endChar": 59
+      },
+      "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20efb2d2_23434c43",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-27T22:21:06Z",
+      "side": 1,
+      "message": "Not sure if we should check steppiness only within the suspect build, Or all the data_points?",
+      "range": {
+        "startLine": 438,
+        "startChar": 48,
+        "endLine": 438,
+        "endChar": 72
+      },
+      "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
