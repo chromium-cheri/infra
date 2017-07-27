@@ -14,6 +14,8 @@ from model.base_build_model import BaseBuildModel
 from model.base_triaged_model import TriagedModel
 from model.flake.flake_swarming_task import FlakeSwarmingTaskData
 
+PASS_RATE_TEST_NOT_FOUND = -1
+
 
 class DataPoint(ndb.Model):
   # The build number corresponding to this data point. Only relevant for
@@ -280,12 +282,11 @@ class MasterFlakeAnalysis(BaseAnalysis, BaseBuildModel, VersionedModel,
       data_points (list): A list of DataPoint objects.
       lower_bound_build_number (int): The earlist build number a data point can
           have not to be filtered out. If None is passed, defaults to 0.
-      upper_bound_commit_position (int): The latest commit position a data point
-          can have not to be filtered out. If none is passed, defaults to
-          infinity.
+      upper_bound_build_number (int): The latest build number a data point can
+          have not to be filtered out. If none is passed, defaults to infinity.
 
     Returns:
-      A list of DataPoins filtered by the input commit positions.
+      A list of DataPoins filtered by the input build numbers.
     """
     if lower_bound_build_number is None and upper_bound_build_number is None:
       return self.data_points
@@ -294,10 +295,26 @@ class MasterFlakeAnalysis(BaseAnalysis, BaseBuildModel, VersionedModel,
     upper_bound = self.GetCommitPositionOfBuild(
         upper_bound_build_number) or float('inf')
 
+    return self.GetDataPointsWithinCommitPositionRange(lower_bound, upper_bound)
+
+  def GetDataPointsWithinCommitPositionRange(self, lower_bound_commit_position,
+                                             upper_bound_commit_position):
+    """Filters data_points by lower and upper bound commit positions.
+
+    Args:
+      data_points (list): A list of DataPoint objects.
+      lower_bound_commit_position (int): The earlist commit position of a data
+          point to include.
+      upper_bound_commit_position (int): The latest commit position of a data
+          point to include.
+
+    Returns:
+      A list of DataPoins filtered by the input commit positions.
+    """
     def position_in_bounds(x):
       return (x.commit_position is not None and
-              x.commit_position >= lower_bound and
-              x.commit_position <= upper_bound)
+              x.commit_position >= lower_bound_commit_position and
+              x.commit_position <= upper_bound_commit_position)
 
     return filter(position_in_bounds, self.data_points)
 
@@ -308,6 +325,39 @@ class MasterFlakeAnalysis(BaseAnalysis, BaseBuildModel, VersionedModel,
   def RemoveDataPointWithCommitPosition(self, commit_position):
     self.data_points = filter(lambda x: x.commit_position != commit_position,
                               self.data_points)
+
+  def FindMatchingDataPointWithCommitPosition(self, commit_position):
+    """Find a data point with the same commit position of the given one.
+
+    Args:
+      commit_position (int): DataPoint with the matching commit position to
+          search for in the list.
+
+    Returns:
+      (DataPoint) Matching DataPoint, if any, else None.
+    """
+    matching_points = filter(
+        lambda point: point.commit_position == commit_position,
+        self.data_points)
+    return next(iter(matching_points or []), None)
+
+  def FindMatchingDataPointWithBuildNumber(self, build_number):
+    """Find a data point with the same build_number of the given one.
+
+    Args:
+      build_number (int): DataPoint with the matching build number to search for
+          in the list.
+
+    Returns:
+      (DataPoint) Matching DataPoint, if any, else None.
+    """
+    if build_number is None:
+      return None
+
+    matching_points = filter(
+        lambda point: point.build_number == build_number,
+        self.data_points)
+    return next(iter(matching_points or []), None)
 
   def Update(self, **kwargs):
     """Updates fields according to what's specified in kwargs.
