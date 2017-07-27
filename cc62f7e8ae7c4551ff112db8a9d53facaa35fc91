@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a02e7fc9_0dacb6b1",
+        "filename": "go/src/infra/monitoring/analyzer/official.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2017-07-27T16:56:03Z",
+      "side": 1,
+      "message": "s/chromium_version/chrome_version/?",
+      "range": {
+        "startLine": 65,
+        "startChar": 31,
+        "endLine": 65,
+        "endChar": 46
+      },
+      "revId": "cc62f7e8ae7c4551ff112db8a9d53facaa35fc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
