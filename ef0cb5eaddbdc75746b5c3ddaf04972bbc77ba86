@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ec3f472d_bfd8c358",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T01:21:02Z",
+      "side": 1,
+      "message": "Is there a reason for this number being 30? I mentioned in the last review that we use 30 for main waterfall, but that\u0027s just so we can quickly identify whether a test is flaky or not and move on. With this change from what i can follow in the code we may end up needing up to 400 / 30 \u003d 14 swarming tasks to do a 400 iteration rerun which is way too many.\n\nIf we can find n% of tasks with m iterations will finish with 3 hours, e.g. 99% of tasks with 150 iterations finish within 3 hours, then let\u0027s use 150 as the default. I just made those numbers up though.",
+      "range": {
+        "startLine": 48,
+        "startChar": 34,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "ef0cb5eaddbdc75746b5c3ddaf04972bbc77ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8287517b_434ef770",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -13,6 +36,52 @@
       "writtenOn": "2017-07-26T23:33:40Z",
       "side": 1,
       "message": "Auto format this return statement, please",
+      "revId": "ef0cb5eaddbdc75746b5c3ddaf04972bbc77ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "936575f5_92714870",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T01:21:02Z",
+      "side": 1,
+      "message": "what\u0027s a segment? the code is getting a bit hard to follow IMO",
+      "range": {
+        "startLine": 245,
+        "startChar": 11,
+        "endLine": 245,
+        "endChar": 42
+      },
+      "revId": "ef0cb5eaddbdc75746b5c3ddaf04972bbc77ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cca7b75_e4dc3c2f",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T01:21:02Z",
+      "side": 1,
+      "message": "will this always add up? say we have a request for 200 iterations, and we run 180 of them. The last iteration only needs 20, but this might give _DEFAULT_ITERATIONS_PER_SEGMENT?",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 43
+      },
       "revId": "ef0cb5eaddbdc75746b5c3ddaf04972bbc77ba86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
