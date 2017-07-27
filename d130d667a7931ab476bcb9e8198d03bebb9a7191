@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "72cb1470_5887679f",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T23:17:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d3d2e8a_c467defb",
+      "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bc8c5f9_f8535535",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 2
@@ -57,6 +75,30 @@
       "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f173f97_ca8d09a4",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T23:17:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bc8c5f9_f8535535",
+      "range": {
+        "startLine": 305,
+        "startChar": 6,
+        "endLine": 305,
+        "endChar": 17
+      },
+      "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +125,30 @@
     },
     {
       "key": {
+        "uuid": "28c6c5e7_80f4f7d4",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T23:17:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c99c746_b3a3b1e0",
+      "range": {
+        "startLine": 331,
+        "startChar": 7,
+        "endLine": 331,
+        "endChar": 11
+      },
+      "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae19de0a_a0608b4d",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 2
@@ -103,6 +169,30 @@
       "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "170b7bee_3d5e6426",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T23:17:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae19de0a_a0608b4d",
+      "range": {
+        "startLine": 338,
+        "startChar": 6,
+        "endLine": 338,
+        "endChar": 17
+      },
+      "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -129,6 +219,30 @@
     },
     {
       "key": {
+        "uuid": "f893821d_e2e83438",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T23:17:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5628ddf8_bf99d1df",
+      "range": {
+        "startLine": 347,
+        "startChar": 7,
+        "endLine": 347,
+        "endChar": 11
+      },
+      "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc65b37d_4d4ee90d",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 2
@@ -140,6 +254,30 @@
       "writtenOn": "2017-07-27T22:21:06Z",
       "side": 1,
       "message": "QQ: Is it possible for us to get data points outside of the range between         lower_bound_build_number and upper_bound_build_number?",
+      "range": {
+        "startLine": 693,
+        "startChar": 0,
+        "endLine": 694,
+        "endChar": 59
+      },
+      "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bd033ff_aeecc70c",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T23:17:07Z",
+      "side": 1,
+      "message": "Yes. During regular analysis, lower/upper bound builds numbers are None so this function actually returns all data points. During manual range rerun, these would be specified to force the analysis only to look within the specified range.",
+      "parentUuid": "dc65b37d_4d4ee90d",
       "range": {
         "startLine": 693,
         "startChar": 0,
@@ -172,6 +310,30 @@
       "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "609db3c2_aece3767",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T23:17:07Z",
+      "side": 1,
+      "message": "This should be within just the suspected build\u0027s range to avoid noise from other data points.",
+      "parentUuid": "20efb2d2_23434c43",
+      "range": {
+        "startLine": 438,
+        "startChar": 48,
+        "endLine": 438,
+        "endChar": 72
+      },
+      "revId": "d130d667a7931ab476bcb9e8198d03bebb9a7191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
