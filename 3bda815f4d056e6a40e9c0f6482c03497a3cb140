@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58ddc0ca_eb14ab7a",
+        "filename": "appengine/third_party/findit_api/findit_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-27T12:33:35Z",
+      "side": 1,
+      "message": "I think it\u0027s a list of dicts, where each dict contains fields as you described. The field names are descriptive enough that you do not need to document them, but please add single quotes around them to make it clear that they are key names.",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 31
+      },
+      "revId": "3bda815f4d056e6a40e9c0f6482c03497a3cb140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
