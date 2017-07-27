@@ -16,6 +16,24 @@
       "revId": "4f35d3747a5b5ee0f1077fae2c2988e8a4300dca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a0dcc0f_15b93e11",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2017-07-27T09:40:40Z",
+      "side": 1,
+      "message": "(resolved over IM - I just had to clarify what this patch is doing)",
+      "parentUuid": "91dca0ef_79a05304",
+      "revId": "4f35d3747a5b5ee0f1077fae2c2988e8a4300dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
