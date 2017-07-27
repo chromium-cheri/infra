@@ -126,7 +126,7 @@ https://app.example.com/masters/tryserver.chromium.linux/builders/linux_chromium
 			IssueID: storage.IssueID{Hostname: "monorail-prod.appspot.com", Project: "chromium", ID: 55},
 
 			LUCIBuildbucketBucket:  "luci.chromium.try",
-			LUCIBuildbucketBuilder: "LUCI linux_chromium_asan_rel_ng",
+			LUCIBuildbucketBuilder: "linux_chromium_asan_rel_ng",
 		})
 
 		// Verify linux_chromium_rel_ng was notrediscovered.
