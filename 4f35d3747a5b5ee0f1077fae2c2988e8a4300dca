@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91dca0ef_79a05304",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-07-27T09:29:53Z",
+      "side": 1,
+      "message": "why just recipe engine?\n\nWould be better to actually run the autoroll algorithm to find the highest consistent set of commits?\n\nI\u0027m worried that this is going to give false results in the opposite case of skia.\n\nI think the bigger problem is just that skia is way behind.",
+      "revId": "4f35d3747a5b5ee0f1077fae2c2988e8a4300dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
