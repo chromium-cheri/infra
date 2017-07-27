@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "cb6ce54e_df710b65",
+        "filename": "appengine/third_party/findit_api/findit_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-27T12:38:04Z",
+      "side": 1,
+      "message": "We should move this logic out of here to the callers, but unless it\u0027s too hard, you can just add a TODO comment and leave it for someone else to do.",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 46
+      },
+      "revId": "3bda815f4d056e6a40e9c0f6482c03497a3cb140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58ddc0ca_eb14ab7a",
         "filename": "appengine/third_party/findit_api/findit_api.py",
         "patchSetId": 4
@@ -19,6 +42,40 @@
         "endLine": 40,
         "endChar": 31
       },
+      "revId": "3bda815f4d056e6a40e9c0f6482c03497a3cb140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f81c654_bf2e01d1",
+        "filename": "appengine/third_party/findit_api/test/findit_api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-27T12:38:04Z",
+      "side": 1,
+      "message": "This is not needed since we do not use datastore in the findit_api module anymore.",
+      "revId": "3bda815f4d056e6a40e9c0f6482c03497a3cb140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56e69111_5bec8d66",
+        "filename": "appengine/third_party/findit_api/test/findit_api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-27T12:38:04Z",
+      "side": 1,
+      "message": "This is no needed. We do not use gae_ts_mon in the FindIt module itself. It was specific to chromium-try-flakes app.",
       "revId": "3bda815f4d056e6a40e9c0f6482c03497a3cb140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
