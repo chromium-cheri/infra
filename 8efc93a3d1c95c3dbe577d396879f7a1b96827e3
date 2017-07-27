@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "609e134a_e2bf112f",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T21:12:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "271f1de0_7e4f7436",
+      "range": {
+        "startLine": 339,
+        "startChar": 2,
+        "endLine": 342,
+        "endChar": 50
+      },
+      "revId": "8efc93a3d1c95c3dbe577d396879f7a1b96827e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "269a1944_e9113d04",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "65896fc7_0aebb374",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T21:12:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "269a1944_e9113d04",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 360,
+        "endChar": 50
+      },
+      "revId": "8efc93a3d1c95c3dbe577d396879f7a1b96827e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8054829d_23f02ebd",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 1
@@ -59,6 +107,24 @@
       "writtenOn": "2017-07-27T20:51:01Z",
       "side": 1,
       "message": "Is this constant in the right place? Feels a little awkward to only import a single constant from this file.",
+      "revId": "8efc93a3d1c95c3dbe577d396879f7a1b96827e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5a61c71_dd098f4b",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T21:12:23Z",
+      "side": 1,
+      "message": "This constant is only for master flake analysis data points, not sure where else to put it?",
+      "parentUuid": "8054829d_23f02ebd",
       "revId": "8efc93a3d1c95c3dbe577d396879f7a1b96827e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
