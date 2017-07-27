@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ac87e530_aface23d",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-07-27T00:54:11Z",
+      "side": 1,
+      "message": "just time.Duration(0) would be fine.",
+      "range": {
+        "startLine": 98,
+        "startChar": 29,
+        "endLine": 98,
+        "endChar": 42
+      },
+      "revId": "00a8b1343f2ce648bc3628137aa33919ef5ad3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0777024a_9514f5ed",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 1
@@ -13,6 +36,87 @@
       "writtenOn": "2017-07-26T20:28:34Z",
       "side": 1,
       "message": "Does this seem like a good default?",
+      "revId": "00a8b1343f2ce648bc3628137aa33919ef5ad3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11fe5e31_87c6d5af",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-07-27T00:54:11Z",
+      "side": 1,
+      "message": "Sure.  It really depends on things like how much data is accumulating while you\u0027re retrying, and how much RAM you have to buffer it, and how much you care about the data.  But these are things that (as the library author) you can\u0027t know. Clients (which are in a position to know) should set an explicit value if they care.  So pretty much anything from 10 seconds to 1 day could be considered a \"reasonable\" default.  A minute is fine.",
+      "parentUuid": "0777024a_9514f5ed",
+      "revId": "00a8b1343f2ce648bc3628137aa33919ef5ad3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20ca766e_7e2030c4",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-07-27T00:54:11Z",
+      "side": 1,
+      "message": "I think I would give this a more descriptive name, e.g. uploadCounter.\n\nShort variable names are appropriate for things that you are going to \n(a) refer to a lot, or\n(b) are the method receiver (e.g. u in the *Uploader methods below), or\n(c) are conventionally written that way (e.g. \"i\" for a loop counter, or maybe \"m\" for a map)\n\n(that\u0027s not an exhaustive list, but hopefully you get the gist).\n\n\nHere, \"m\" is only used a couple of times so it\u0027s easy to forget what it is.",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 6
+      },
+      "revId": "00a8b1343f2ce648bc3628137aa33919ef5ad3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f397e0c_3d73b18e",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-07-27T00:54:11Z",
+      "side": 1,
+      "message": "I don\u0027t think it makes sense to declare this here; I\u0027d do:\n\nsucceeded :\u003d int64(len(sss)) - failed",
+      "range": {
+        "startLine": 147,
+        "startChar": 5,
+        "endLine": 147,
+        "endChar": 14
+      },
+      "revId": "00a8b1343f2ce648bc3628137aa33919ef5ad3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44d0e922_2cdf0a3a",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1174915
+      },
+      "writtenOn": "2017-07-27T00:54:11Z",
+      "side": 1,
+      "message": "If the bigquery library gives you a PutMultiError with an unexpectedly large number of entries (due to a bug or a change in behaviour), this could be negative. It\u0027s unlikely, but I would check for this and if it happens, log it and don\u0027t call updateUploads.",
       "revId": "00a8b1343f2ce648bc3628137aa33919ef5ad3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
