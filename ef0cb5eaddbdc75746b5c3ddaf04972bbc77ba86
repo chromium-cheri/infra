@@ -49,6 +49,76 @@
     },
     {
       "key": {
+        "uuid": "4f724c5a_34a35f9a",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T01:51:14Z",
+      "side": 1,
+      "message": "Ah that makes sense. Is there a reason for choosing 120s per test? is 60s too ambitious? 30 sounds way too few, in my experience most of the 100 iteration tasks seem to complete in an hour. Also note we can extend the swarming task timeout to 3 hours (but not more than that). I think it\u0027s better to break into fewer chunks to make debugging/following the logs easier in case something breaks",
+      "parentUuid": "2a49ef9b_2534ca7e",
+      "range": {
+        "startLine": 48,
+        "startChar": 34,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "ef0cb5eaddbdc75746b5c3ddaf04972bbc77ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95d400ea_8dbb3dc0",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T01:51:14Z",
+      "side": 1,
+      "message": "rename \"execution_time_per_test\" or something, timeout sounds like that 1 iteration has to finish within this time which is not quite accurate",
+      "range": {
+        "startLine": 237,
+        "startChar": 9,
+        "endLine": 237,
+        "endChar": 25
+      },
+      "revId": "ef0cb5eaddbdc75746b5c3ddaf04972bbc77ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "806f2b70_d1572928",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T01:51:14Z",
+      "side": 1,
+      "message": "rename iterations_to_run since there\u0027s technically no loop here",
+      "range": {
+        "startLine": 239,
+        "startChar": 2,
+        "endLine": 239,
+        "endChar": 22
+      },
+      "revId": "ef0cb5eaddbdc75746b5c3ddaf04972bbc77ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8287517b_434ef770",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -78,6 +148,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "8287517b_434ef770",
+      "revId": "ef0cb5eaddbdc75746b5c3ddaf04972bbc77ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adc6a4fa_577f4066",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T01:51:14Z",
+      "side": 1,
+      "message": "I\u0027d break this into an explicit\n\nif iterations_this_loop \u003e 0:\n  return iterations_this_loop\nreturn _DEFAULT_ITERATIONS_PER_SEGMENT\n\nand add a separate test for each",
+      "parentUuid": "f31c1769_813acb12",
       "revId": "ef0cb5eaddbdc75746b5c3ddaf04972bbc77ba86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -171,6 +259,30 @@
         "startChar": 11,
         "endLine": 245,
         "endChar": 42
+      },
+      "revId": "ef0cb5eaddbdc75746b5c3ddaf04972bbc77ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d39fa854_d489cd2d",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-27T01:51:14Z",
+      "side": 1,
+      "message": "combined with your other change you should have \"remaining_iterations\", is there any way to incorporate that to ensure it always adds up?",
+      "parentUuid": "3f98057b_aa4df482",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 43
       },
       "revId": "ef0cb5eaddbdc75746b5c3ddaf04972bbc77ba86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
