@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "271f1de0_7e4f7436",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-27T20:46:31Z",
+      "side": 1,
+      "message": "Generator expressions are your friend (and more readable than lambdas). Try:\n\nreturn next((dp for dp in self.datapoints if dp.commit_position \u003d\u003d commit_position), None)\n\nOr something like that.",
+      "range": {
+        "startLine": 339,
+        "startChar": 2,
+        "endLine": 342,
+        "endChar": 50
+      },
+      "revId": "8efc93a3d1c95c3dbe577d396879f7a1b96827e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "269a1944_e9113d04",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-27T20:46:31Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 360,
+        "endChar": 50
+      },
+      "revId": "8efc93a3d1c95c3dbe577d396879f7a1b96827e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
