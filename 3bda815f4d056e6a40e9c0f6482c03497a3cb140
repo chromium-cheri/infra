@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d5081fc3_637caedb",
+        "filename": "appengine/third_party/findit_api/findit_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-27T13:40:28Z",
+      "side": 1,
+      "message": "Done. We moved the logic out to the callers.",
+      "parentUuid": "cb6ce54e_df710b65",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 46
+      },
+      "revId": "3bda815f4d056e6a40e9c0f6482c03497a3cb140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58ddc0ca_eb14ab7a",
         "filename": "appengine/third_party/findit_api/findit_api.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7396bc14_0366a705",
+        "filename": "appengine/third_party/findit_api/findit_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-27T13:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58ddc0ca_eb14ab7a",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 31
+      },
+      "revId": "3bda815f4d056e6a40e9c0f6482c03497a3cb140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f81c654_bf2e01d1",
         "filename": "appengine/third_party/findit_api/test/findit_api_test.py",
         "patchSetId": 4
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "68519ea9_6f44b26c",
+        "filename": "appengine/third_party/findit_api/test/findit_api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-27T13:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f81c654_bf2e01d1",
+      "revId": "3bda815f4d056e6a40e9c0f6482c03497a3cb140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56e69111_5bec8d66",
         "filename": "appengine/third_party/findit_api/test/findit_api_test.py",
         "patchSetId": 4
@@ -79,6 +145,24 @@
       "revId": "3bda815f4d056e6a40e9c0f6482c03497a3cb140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2784aecd_6b4e4d18",
+        "filename": "appengine/third_party/findit_api/test/findit_api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-27T13:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56e69111_5bec8d66",
+      "revId": "3bda815f4d056e6a40e9c0f6482c03497a3cb140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
