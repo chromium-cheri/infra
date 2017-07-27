@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2a49ef9b_2534ca7e",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-27T01:37:40Z",
+      "side": 1,
+      "message": "Copypasta\nRoot cause would be something wrong with the data points that are stored in the analysis, or something misconfigured to have a target_timeout be zero. It\u0027s possible that the config on the site hasn\u0027t been updated (confirmed on live).\n\nNot sure the exact source of this, the logging will tell me more. This will fix the issue, though.\n\nFor timeouts, the target time for a segment to take is 3600 seconds (1 hour).\nFor tests, the default time for it to take is 120 seconds (2 minutes).\n1hr/2m \u003d 30. \n\nIs that acceptable?",
+      "parentUuid": "ec3f472d_bfd8c358",
+      "range": {
+        "startLine": 48,
+        "startChar": 34,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "ef0cb5eaddbdc75746b5c3ddaf04972bbc77ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8287517b_434ef770",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "ef0cb5eaddbdc75746b5c3ddaf04972bbc77ba86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f31c1769_813acb12",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-27T01:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8287517b_434ef770",
+      "revId": "ef0cb5eaddbdc75746b5c3ddaf04972bbc77ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -81,6 +123,54 @@
         "startChar": 2,
         "endLine": 245,
         "endChar": 43
+      },
+      "revId": "ef0cb5eaddbdc75746b5c3ddaf04972bbc77ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f98057b_aa4df482",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-27T01:37:40Z",
+      "side": 1,
+      "message": "The only case where _DEFAULT_ITERATIONS_PER_SEGMENT would be returned was if timeout_per_test \u003e target_timeout. That\u0027s an edge case, and would only happen if the data points were corrupted.",
+      "parentUuid": "1cca7b75_e4dc3c2f",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 43
+      },
+      "revId": "ef0cb5eaddbdc75746b5c3ddaf04972bbc77ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d68a6705_caa37c96",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-07-27T01:37:40Z",
+      "side": 1,
+      "message": "A segment is just a term for part of something. A segment here is just the default iterations that will fit in a time period. See my comment above for clarification, but it\u0027s just a constant like DEFAULT_ITERATIONS_TO_RERUN, but for a single iteration of a loop.\n\nCould you be more specific? This really doesn\u0027t help with the review unless you follow it up with something lol.",
+      "parentUuid": "936575f5_92714870",
+      "range": {
+        "startLine": 245,
+        "startChar": 11,
+        "endLine": 245,
+        "endChar": 42
       },
       "revId": "ef0cb5eaddbdc75746b5c3ddaf04972bbc77ba86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
