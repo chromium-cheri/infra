@@ -1,4 +1,4 @@
-# Copyright 2016 The Chromium Authors. All rights reserved.
+# Copyright 2017 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
@@ -44,3 +44,41 @@ class FindItAPI(object):
     body['bug_id'] = issue_id
     body['build_steps'] = build_steps
     endpoints.retry_request(self.client.flake(body=body))
+
+  def triggerFlakeSwarmingTask(
+      self, master_name, builder_name, build_number, step_name, test_name,
+      total_reruns=100):
+    """Trigger a flake swarming rerun task with Findit
+
+    Sends a request to Findit to schedule a test to be rerun. The arguments to
+    this API consist of the 'master_name', 'builder_name', 'build_number',
+    'step_name', and 'test_name' of the specific test to be reurn. An optional
+    parameter 'total_reruns' sets the number of times the test will be rerun.
+    """
+    body = {}
+    body['master_name'] = master_name
+    body['builder_name'] = builder_name
+    body['build_number'] = build_number
+    body['step_name'] = step_name
+    body['test_name'] = test_name
+    body['total_reruns'] = total_reruns
+    return endpoints.retry_request(self.client.flakeswarmingtask(body=body))
+
+  def checkFlakeSwarmingTask(
+      self, master_name, builder_name, build_number, step_name, test_name,
+      total_reruns=100):
+    """Check the status of a flake swarming rerun task
+
+    Sends a request to Findit to retrieve the data of a scheduled task, whether
+    it was scheduled externally via the API or through Findit. Will return the
+    data of the task if avaliable or report that the task is queued, running,
+    or failed.
+    """
+    body = {}
+    body['master_name'] = master_name
+    body['builder_name'] = builder_name
+    body['build_number'] = build_number
+    body['step_name'] = step_name
+    body['test_name'] = test_name
+    body['total_reruns'] = total_reruns
+    return endpoints.retry_request(self.client.flakeswarmingtaskdata(body=body))
