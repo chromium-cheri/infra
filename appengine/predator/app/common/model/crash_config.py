@@ -45,6 +45,16 @@ class CrashConfig(VersionedConfig):
   # }
   cracas = ndb.JsonProperty(indexed=False, default={})
 
+  # An example of cracas-specific parameters:
+  # {
+  #   'analysis_result_pubsub_topic': (
+  #       'projects/google.com:findit-for-me/topics/result-for-clusterfuzz'),
+  #   'signature_blacklist_markers': [],
+  #   'blacklist_crash_type': ['out-of-memory'],
+  #   'top_n': 7
+  # }
+  clusterfuzz = ndb.JsonProperty(indexed=False, default={})
+
   # An example of uma-sampling-profiler-specific parameters:
   # {
   #   "analysis_result_pubsub_topic": "projects/project-name/topics/name",
@@ -141,8 +151,7 @@ class CrashConfig(VersionedConfig):
     elif client_id == CrashClient.CRACAS:  # pragma: no cover.
       return self.cracas
     elif client_id == CrashClient.CLUSTERFUZZ:  # pragma: no cover.
-      # TODO(katesonia): Add crash config of clusterfuzz.
-      return None
+      return self.clusterfuzz
     elif client_id == CrashClient.UMA_SAMPLING_PROFILER:
       return self.uma_sampling_profiler
     return None
