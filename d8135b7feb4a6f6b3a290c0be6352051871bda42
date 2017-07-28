@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "feb76ef2_f2de191f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-07-28T22:51:30Z",
+      "side": 1,
+      "message": "Is there any reason we shouldn\u0027t broaden this to all test files? There\u0027s a bunch of other test types: browser tests, perf tests, etc.",
+      "range": {
+        "startLine": 10,
+        "startChar": 11,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "d8135b7feb4a6f6b3a290c0be6352051871bda42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
