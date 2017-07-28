@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb9e260a_f1284638",
+        "filename": "appengine/findit/model/base_suspected_cl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-28T21:58:53Z",
+      "side": 1,
+      "message": "nit: a revert",
+      "range": {
+        "startLine": 74,
+        "startChar": 33,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "revId": "cbea53286998aac7da131a2bf72dcf9b8c2e5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3848ecc1_a8f006db",
+        "filename": "appengine/findit/waterfall/revert_and_notify_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-28T21:58:53Z",
+      "side": 1,
+      "message": "nit: you should be able to do logging.info \u0027blabla %s/%s\u0027, master_name, builder_name, etc)\n\nI think pylint complains at the % (stuff to log) format",
+      "range": {
+        "startLine": 57,
+        "startChar": 33,
+        "endLine": 57,
+        "endChar": 45
+      },
+      "revId": "cbea53286998aac7da131a2bf72dcf9b8c2e5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd527c60_16956cb1",
+        "filename": "appengine/findit/waterfall/submit_revert_cl_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-28T21:58:53Z",
+      "side": 1,
+      "message": "nit: was",
+      "range": {
+        "startLine": 75,
+        "startChar": 26,
+        "endLine": 75,
+        "endChar": 28
+      },
+      "revId": "cbea53286998aac7da131a2bf72dcf9b8c2e5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139cdb13_e691f41a",
+        "filename": "appengine/findit/waterfall/submit_revert_cl_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-28T21:58:53Z",
+      "side": 1,
+      "message": "I would move this logic to a separate function for ease of mocking and testability,\n\ndef _ShouldSubmitRevert(...):\n  return revert_status \u003d\u003d create... and waterfal_config ...",
+      "range": {
+        "startLine": 138,
+        "startChar": 7,
+        "endLine": 140,
+        "endChar": 57
+      },
+      "revId": "cbea53286998aac7da131a2bf72dcf9b8c2e5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0835edf_ef79c9f5",
+        "filename": "appengine/findit/waterfall/submit_revert_cl_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-28T21:58:53Z",
+      "side": 1,
+      "message": "nit: is this False necessary? If it\u0027s not there this will default to None and have the same effect?",
+      "range": {
+        "startLine": 140,
+        "startChar": 49,
+        "endLine": 140,
+        "endChar": 54
+      },
+      "revId": "cbea53286998aac7da131a2bf72dcf9b8c2e5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
