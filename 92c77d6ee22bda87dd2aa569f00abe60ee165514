@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da440fea_a0decb3e",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-28T21:40:19Z",
+      "side": 1,
+      "message": "nit: add .",
+      "range": {
+        "startLine": 47,
+        "startChar": 58,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "92c77d6ee22bda87dd2aa569f00abe60ee165514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f4c48fd_4fde40c1",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-28T21:40:19Z",
+      "side": 1,
+      "message": "is this function for rietveld too?",
+      "range": {
+        "startLine": 113,
+        "startChar": 47,
+        "endLine": 113,
+        "endChar": 53
+      },
+      "revId": "92c77d6ee22bda87dd2aa569f00abe60ee165514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9eccac3_c74df1de",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-28T21:40:19Z",
+      "side": 1,
+      "message": "move these to private constants at the top of the file,\n\ne.g. _RIETVELD_HOSTS \u003d [\u0027codereview.chromium.org\u0027]",
+      "range": {
+        "startLine": 27,
+        "startChar": 45,
+        "endLine": 27,
+        "endChar": 70
+      },
+      "revId": "92c77d6ee22bda87dd2aa569f00abe60ee165514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2f3b127_273d7ee6",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-07-28T21:40:19Z",
+      "side": 1,
+      "message": "should this be an error or just a warning?",
+      "range": {
+        "startLine": 244,
+        "startChar": 12,
+        "endLine": 244,
+        "endChar": 17
+      },
+      "revId": "92c77d6ee22bda87dd2aa569f00abe60ee165514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
