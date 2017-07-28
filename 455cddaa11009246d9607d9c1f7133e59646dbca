@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89e9df68_99cf9c52",
+        "filename": "go/src/infra/monitoring/client/simpleclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-07-28T19:01:05Z",
+      "side": 1,
+      "message": "This logic is very similar to the loop found in getJSON. Perhaps factor this out into a separate function?",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 2
+      },
+      "revId": "455cddaa11009246d9607d9c1f7133e59646dbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
