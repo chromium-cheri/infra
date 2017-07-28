@@ -50,6 +50,12 @@ class PredatorTest(AppengineTestCase):
     crash_data = self.predator.GetCrashData(raw_crash_data)
     self.assertFalse(self.predator.NeedsNewAnalysis(crash_data))
 
+  def testNeedNewAnalysisIfCrashIsForceRedo(self):
+    """Tests that ``NeedsNewAnalysis`` returns True if crash is a redo."""
+    raw_crash_data = self.GetDummyClusterfuzzData(redo=True)
+    crash_data = self.predator.GetCrashData(raw_crash_data)
+    self.assertTrue(self.predator.NeedsNewAnalysis(crash_data))
+
   def testDoesNotNeedNewAnalysisIfCrashAnalyzedBefore(self):
     """Tests that ``NeedsNewAnalysis`` returns False if crash analyzed."""
     crash_data = self.predator.GetCrashData(self.GetDummyChromeCrashData())
