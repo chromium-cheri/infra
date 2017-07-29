@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "78b1f9dd_04141a68",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-29T20:44:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a02763_60a41c12",
+      "revId": "2a4525104efd85f4c76c260ebc7885453ae00619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cce02e9a_0266d3a7",
         "filename": "appengine/findit/waterfall/build_failure_analysis.py",
         "patchSetId": 13
@@ -30,6 +48,30 @@
       "writtenOn": "2017-07-28T22:58:50Z",
       "side": 1,
       "message": "We should actually add a check for if step_name \u003d\u003d \u0027compile\u0027. Since there are some other steps that are failed at step level.",
+      "range": {
+        "startLine": 856,
+        "startChar": 59,
+        "endLine": 856,
+        "endChar": 72
+      },
+      "revId": "2a4525104efd85f4c76c260ebc7885453ae00619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5142789_8bce2ab0",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1211941
+      },
+      "writtenOn": "2017-07-29T20:44:35Z",
+      "side": 1,
+      "message": "I see. And I think we should check config settings here as well?",
+      "parentUuid": "cce02e9a_0266d3a7",
       "range": {
         "startLine": 856,
         "startChar": 59,
