@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8f34103_e9ec24a9",
+        "filename": "appengine/third_party/findit_api/findit_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-31T10:45:59Z",
+      "side": 1,
+      "message": "Please also include field names for these pieces of data, documenting ones that are non-obvious from the name alone, e.g.\n\n    If the task has been completed, it contains other information:\n    \u0027total_reruns\u0027, \u0027failed\u0027 and \u0027passed\u0027 - number of times test has failed and\n    passed respectively, \u0027triggering_source\u0027 - what has caused re-run to be\n    triggered, \u0027swarming_task_id\u0027.",
+      "range": {
+        "startLine": 57,
+        "startChar": 27,
+        "endLine": 58,
+        "endChar": 76
+      },
+      "revId": "2ddcc8b1b0cafa4c1ba733085bd1beb868dbcf10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3d1b9ef_92d14e35",
+        "filename": "appengine/third_party/findit_api/findit_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-31T10:45:59Z",
+      "side": 1,
+      "message": "Can\u0027t it also report \u0027unscheduled\u0027 status? IIUC, this API is not supposed to schedule anything unless it has been scheduled already.\n\nPlease explain in here that this call is different from the one above that it does not actually trigger any new tasks, but merely checks if they were scheduled before.",
+      "range": {
+        "startLine": 76,
+        "startChar": 61,
+        "endLine": 77,
+        "endChar": 14
+      },
+      "revId": "2ddcc8b1b0cafa4c1ba733085bd1beb868dbcf10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
