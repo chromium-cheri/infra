@@ -4,6 +4,9 @@ runtime: python27
 api_version: 1
 threadsafe: false
 
+builtins:
+- remote_api: on
+
 default_expiration: 7d  # This is good for images, which never change
 
 # The commented "secure: always" handler can't be enabled for appspot.com
