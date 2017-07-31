@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1089d0f_4ff59342",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1210049
+      },
+      "writtenOn": "2017-07-31T20:35:01Z",
+      "side": 1,
+      "message": "Why do we need to use float instead of int here?",
+      "revId": "4aae0cd3c7c0d919ff2bfefe1da0d8d3026cbeac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
