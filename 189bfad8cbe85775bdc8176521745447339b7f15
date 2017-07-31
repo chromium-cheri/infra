@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "732ddbd6_6db9f9b8",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-31T17:40:55Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this can pass the format check?\n\nHave you run \u0027git cl format --full --python\u0027?",
+      "range": {
+        "startLine": 861,
+        "startChar": 15,
+        "endLine": 862,
+        "endChar": 46
+      },
+      "revId": "189bfad8cbe85775bdc8176521745447339b7f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
