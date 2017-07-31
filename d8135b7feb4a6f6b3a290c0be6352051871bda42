@@ -22,6 +22,30 @@
       "revId": "d8135b7feb4a6f6b3a290c0be6352051871bda42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81f74200_f3617821",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-07-31T17:25:37Z",
+      "side": 1,
+      "message": "I had just gone with _unittest files since those were the only ones I had seen so far. I agree we may as well broaden it though.\n\nIs this new regex okay? I\u0027m trying to make it broad enough to catch all test files but I also want to be sure there\u0027s no chance it will match a non-test file by mistake.",
+      "parentUuid": "feb76ef2_f2de191f",
+      "range": {
+        "startLine": 10,
+        "startChar": 11,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "d8135b7feb4a6f6b3a290c0be6352051871bda42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
