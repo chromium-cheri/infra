@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca223daf_b25a408b",
+        "filename": "appengine/flake-predictor/common/test/request_entity_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-31T15:49:29Z",
+      "side": 1,
+      "message": "I think this is just testing ndb functionality on creating entities, whereas this file should be testing code in request_entity.py only. Please drop this test.",
+      "revId": "da40946c5327df7e535912bfcf9d9322f4807978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6122071_87a02fa2",
+        "filename": "appengine/flake-predictor/common/test/request_entity_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-31T15:49:29Z",
+      "side": 1,
+      "message": "nit: running, or completed, therefore no assertion for this below.",
+      "revId": "da40946c5327df7e535912bfcf9d9322f4807978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
