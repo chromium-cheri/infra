@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "39a95ff9_c4987297",
+        "filename": "appengine/flake-predictor/common/test/request_entity_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-31T16:19:30Z",
+      "side": 1,
+      "message": "Okay. Dropped this and the test for creating the request manager (since I am testing load in another test).",
+      "parentUuid": "ca223daf_b25a408b",
+      "revId": "da40946c5327df7e535912bfcf9d9322f4807978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6122071_87a02fa2",
         "filename": "appengine/flake-predictor/common/test/request_entity_test.py",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "da40946c5327df7e535912bfcf9d9322f4807978",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5500e6f7_22911b5e",
+        "filename": "appengine/flake-predictor/common/test/request_entity_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-31T16:19:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6122071_87a02fa2",
+      "revId": "da40946c5327df7e535912bfcf9d9322f4807978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
