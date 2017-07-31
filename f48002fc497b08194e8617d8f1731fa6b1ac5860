@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b236a0e5_de71b1e8",
+        "filename": "appengine/flake-predictor/common/request_entity.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-31T13:50:45Z",
+      "side": 1,
+      "message": "AFAIK indexed\u003dTrue just disables the index for this field. I think ndb guarantees the order of the messages in a repeated field regarless of the value of indexed.\n\nI think that not having to store this data in ndb is a good idea, since this data will likely be large and ndb is expensive. It\u0027s better to keep this data in Google Storage and parse it in the pipeline later as you suggested.",
+      "parentUuid": "ecbf4e25_6b3d29f0",
+      "range": {
+        "startLine": 29,
+        "startChar": 19,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "f48002fc497b08194e8617d8f1731fa6b1ac5860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f888f544_8c149949",
         "filename": "appengine/flake-predictor/common/request_entity.py",
         "patchSetId": 3

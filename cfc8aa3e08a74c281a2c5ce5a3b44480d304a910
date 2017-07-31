@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac20ce38_c1b4c09a",
+        "filename": "appengine/flake-predictor/common/request_entity.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-31T13:50:45Z",
+      "side": 1,
+      "message": "To avoid calling get twice you can do:\n\n  manager \u003d ndb.Key(RequestManager, \u0027singleton\u0027).get()\n  return manager or RequestManager(id\u003d\u0027singleton\u0027)\n\nThis is also much shorter",
+      "revId": "cfc8aa3e08a74c281a2c5ce5a3b44480d304a910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
