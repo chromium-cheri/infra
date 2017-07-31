@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "ee8248c4_516075bf",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-31T13:09:01Z",
+      "side": 1,
+      "message": "Filed https://crbug.com/750644",
+      "parentUuid": "42f835dd_513ad0f8",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "56b49b8c59765e36c18493dc26650d329e85f319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcf224d6_018649e0",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 32
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "It\u0027s actually pretty easy. You will probably want some help, but we have a nice layer in place for datastore config caching and usage.\n\nA simple example is: https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/experimental/appengine/buildbucket-viewer/frontend/settings.go\n\nBasically:\n1) Add your project to config service repo.\n2) Create a protobuf for your config.\n3) Write a text proto version of that config, and commit it to your project (1).\n4) Write a helper function in your code to load the config using the \"luci_config\" package: https://godoc.org/github.com/luci/luci-go/luci_config/\n5) (Optional) add a cron to enable datastore caching and enable via /admin/config endpoint.",
       "parentUuid": "91ebf7b9_7799999b",
+      "range": {
+        "startLine": 559,
+        "startChar": 11,
+        "endLine": 559,
+        "endChar": 34
+      },
+      "revId": "56b49b8c59765e36c18493dc26650d329e85f319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d76a8f4f_80f19809",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-31T13:09:01Z",
+      "side": 1,
+      "message": "1) Where is config service repo? Is it https://chrome-internal.googlesource.com/infradata/config.git/+/master/configs/luci-config/projects.cfg or https://chrome-internal.googlesource.com/infradata/config.git/+/master/configs/luci-config/services.cfg?\n2) Do I understand correct that in my case it should just contain a single field for Milo host? Also do I understand correctly that this proto should be commited next to the Flakiness Surface code together with generated Go files?\n3) I am not sure why do you reference (1), but IIUC the config text proto should actually live next to code in infra.git repo, shouldn\u0027t it?\n4) After looking at the example above, I guess the function should return generated type for the protobug message. Why are there 3 different functions in the example? Shouldn\u0027t getSettings be enough?\n5) Which path should this cron job trigger or is it configurable via /admin/config? Also I can\u0027t seem to access https://test-results.appspot.com/admin/config. Do I need to enable it somewhere?",
+      "parentUuid": "5a227f2e_de519d67",
       "range": {
         "startLine": 559,
         "startChar": 11,
