@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "920e8d73_0882c722",
+        "filename": "appengine/third_party/findit_api/findit_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-31T11:38:38Z",
+      "side": 1,
+      "message": "nit: this was probably meant to be outside the quotes",
+      "range": {
+        "startLine": 59,
+        "startChar": 38,
+        "endLine": 59,
+        "endChar": 42
+      },
+      "revId": "87d669126cb27fc567228fc78beb7ed07cb4ec4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
