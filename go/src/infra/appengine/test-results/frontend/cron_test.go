@@ -46,11 +46,11 @@ func TestDeleteOldResults(t *testing.T) {
 		ctx, cancelFunc := context.WithTimeout(ctx, 10*time.Minute)
 		defer cancelFunc()
 
-		// Put 900 old files into datastore. The number of TestFile and DataEntry is picked to make
-		// sure that code limiting number of entities deleted at once to 500 is
-		// triggered.
+		// Put 150 old files into datastore. This will put 1050 entities into
+		// datastore, which will ensure that we are testing deleting in batches of
+		// 500 and removal of the items in the last small batch.
 		year := time.Hour * 24 * 400
-		for i := 0; i < 300; i++ {
+		for i := 0; i < 150; i++ {
 			createTestFile(
 				ctx, "full_results.json", clock.Get(ctx).Now().Add(-2*year).UTC(),
 				[]string{"a", "b", "c"})
