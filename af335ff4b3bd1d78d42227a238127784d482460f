@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c64df88b_3c9922c8",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T22:48:25Z",
+      "side": 1,
+      "message": "At this point, we are abandoning a queued task, right? Should we log this somewhere? If we do this too many times it means something is wrong with the swarming tasks we are requesting? Or is it expected?",
+      "revId": "af335ff4b3bd1d78d42227a238127784d482460f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3816856_797041cd",
         "filename": "appengine/findit/findit_api.py",
         "patchSetId": 2
