@@ -16,6 +16,24 @@
       "revId": "cfc8aa3e08a74c281a2c5ce5a3b44480d304a910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1934a149_b00e7c9a",
+        "filename": "appengine/flake-predictor/common/request_entity.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-31T15:00:10Z",
+      "side": 1,
+      "message": "Ah I see, that is a much better pattern. Thanks!",
+      "parentUuid": "ac20ce38_c1b4c09a",
+      "revId": "cfc8aa3e08a74c281a2c5ce5a3b44480d304a910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
