@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e8da54bc_8b5b2bc0",
+        "filename": "appengine/findit/model/base_suspected_cl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T22:19:29Z",
+      "side": 1,
+      "message": "Nit: it would be good if a comment here said the possible values of the property, or where the constants for this \"enum\" are defined.",
+      "revId": "cbea53286998aac7da131a2bf72dcf9b8c2e5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb9e260a_f1284638",
         "filename": "appengine/findit/model/base_suspected_cl.py",
         "patchSetId": 4
@@ -19,6 +36,23 @@
         "endLine": 74,
         "endChar": 39
       },
+      "revId": "cbea53286998aac7da131a2bf72dcf9b8c2e5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb026538_bc265790",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T22:19:29Z",
+      "side": 1,
+      "message": "Thanks for fixing this.",
       "revId": "cbea53286998aac7da131a2bf72dcf9b8c2e5ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -48,6 +82,63 @@
     },
     {
       "key": {
+        "uuid": "30f05ddd_8744484d",
+        "filename": "appengine/findit/waterfall/submit_revert_cl_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T22:19:29Z",
+      "side": 1,
+      "message": "Nit: Maybe it\u0027d be easier to read if we had a docstring that listed the conditions to revert. I.e. `Checks whether the revert should be committed.\n\nFor the revert to be committed it should:\n - Exist,\n - Not already be committed,\n - Not be in the process of being committed by different pipeline,\n - Etc..\n`",
+      "revId": "cbea53286998aac7da131a2bf72dcf9b8c2e5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e647326f_943d16b6",
+        "filename": "appengine/findit/waterfall/submit_revert_cl_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T22:19:29Z",
+      "side": 1,
+      "message": "Name is confusing, it\u0027s not clear why _ShouldCommitRevertInCurrentPipeline and _ShouldCommitRevert both exist.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "cbea53286998aac7da131a2bf72dcf9b8c2e5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c08111e4_fd76820e",
+        "filename": "appengine/findit/waterfall/submit_revert_cl_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T22:19:29Z",
+      "side": 1,
+      "message": "# Make sure codereview is Gerrit, as only Gerrit is supported at the moment.",
+      "revId": "cbea53286998aac7da131a2bf72dcf9b8c2e5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd527c60_16956cb1",
         "filename": "appengine/findit/waterfall/submit_revert_cl_pipeline.py",
         "patchSetId": 4
@@ -65,6 +156,47 @@
         "endLine": 75,
         "endChar": 28
       },
+      "revId": "cbea53286998aac7da131a2bf72dcf9b8c2e5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c6f2c4d_f445574b",
+        "filename": "appengine/findit/waterfall/submit_revert_cl_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T22:19:29Z",
+      "side": 1,
+      "message": "# Make sure the culprit landed less than x hours ago (default: 24 hours). Bail otherwise.",
+      "parentUuid": "dd527c60_16956cb1",
+      "range": {
+        "startLine": 75,
+        "startChar": 26,
+        "endLine": 75,
+        "endChar": 28
+      },
+      "revId": "cbea53286998aac7da131a2bf72dcf9b8c2e5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9ac9476_0f1f5970",
+        "filename": "appengine/findit/waterfall/submit_revert_cl_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T22:19:29Z",
+      "side": 1,
+      "message": "I would make this the actual run() of the pipeline, as it would read better.  run() currently only lightly wraps this function.",
       "revId": "cbea53286998aac7da131a2bf72dcf9b8c2e5ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -105,6 +237,54 @@
       "writtenOn": "2017-07-28T21:58:53Z",
       "side": 1,
       "message": "nit: is this False necessary? If it\u0027s not there this will default to None and have the same effect?",
+      "range": {
+        "startLine": 140,
+        "startChar": 49,
+        "endLine": 140,
+        "endChar": 54
+      },
+      "revId": "cbea53286998aac7da131a2bf72dcf9b8c2e5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1c3c28e_059bf302",
+        "filename": "appengine/findit/waterfall/submit_revert_cl_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T22:19:29Z",
+      "side": 1,
+      "message": "I would move this to _ShouldCommitRevert.",
+      "parentUuid": "139cdb13_e691f41a",
+      "range": {
+        "startLine": 138,
+        "startChar": 7,
+        "endLine": 140,
+        "endChar": 57
+      },
+      "revId": "cbea53286998aac7da131a2bf72dcf9b8c2e5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "588612a0_8a08d222",
+        "filename": "appengine/findit/waterfall/submit_revert_cl_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T22:19:29Z",
+      "side": 1,
+      "message": "I think this False is OK as it tells that the setting is being treated as a bool. Maybe casting as bool(...) would be slightly better, but either way works for readability.",
+      "parentUuid": "a0835edf_ef79c9f5",
       "range": {
         "startLine": 140,
         "startChar": 49,
