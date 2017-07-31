@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "569b9080_ef7774d7",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-31T19:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac87e530_aface23d",
+      "range": {
+        "startLine": 98,
+        "startChar": 29,
+        "endLine": 98,
+        "endChar": 42
+      },
+      "revId": "00a8b1343f2ce648bc3628137aa33919ef5ad3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0777024a_9514f5ed",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 1
@@ -60,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "239d90a1_ec26516c",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-31T19:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11fe5e31_87c6d5af",
+      "revId": "00a8b1343f2ce648bc3628137aa33919ef5ad3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20ca766e_7e2030c4",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 1
@@ -71,6 +113,30 @@
       "writtenOn": "2017-07-27T00:54:11Z",
       "side": 1,
       "message": "I think I would give this a more descriptive name, e.g. uploadCounter.\n\nShort variable names are appropriate for things that you are going to \n(a) refer to a lot, or\n(b) are the method receiver (e.g. u in the *Uploader methods below), or\n(c) are conventionally written that way (e.g. \"i\" for a loop counter, or maybe \"m\" for a map)\n\n(that\u0027s not an exhaustive list, but hopefully you get the gist).\n\n\nHere, \"m\" is only used a couple of times so it\u0027s easy to forget what it is.",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 6
+      },
+      "revId": "00a8b1343f2ce648bc3628137aa33919ef5ad3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c97f46f_abe27bb9",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-31T19:17:26Z",
+      "side": 1,
+      "message": "Makes sense, thanks!",
+      "parentUuid": "20ca766e_7e2030c4",
       "range": {
         "startLine": 102,
         "startChar": 5,
@@ -106,6 +172,30 @@
     },
     {
       "key": {
+        "uuid": "e9cf55bc_6b73b4c7",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-31T19:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f397e0c_3d73b18e",
+      "range": {
+        "startLine": 147,
+        "startChar": 5,
+        "endLine": 147,
+        "endChar": 14
+      },
+      "revId": "00a8b1343f2ce648bc3628137aa33919ef5ad3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44d0e922_2cdf0a3a",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 1
@@ -120,6 +210,24 @@
       "revId": "00a8b1343f2ce648bc3628137aa33919ef5ad3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b4d1710_6dac7a1c",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-07-31T19:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44d0e922_2cdf0a3a",
+      "revId": "00a8b1343f2ce648bc3628137aa33919ef5ad3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
