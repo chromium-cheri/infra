@@ -16,6 +16,24 @@
       "revId": "4aae0cd3c7c0d919ff2bfefe1da0d8d3026cbeac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2355bc5_08ecfc7e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/logdiff.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-07-31T20:38:51Z",
+      "side": 1,
+      "message": "Short answer: that\u0027s what other users have done :) https://cs.chromium.org/chromium/infra/go/src/github.com/luci/luci-go/logdog/server/archivist/archivist.go?type\u003dcs\u0026q\u003dNewCumulativeDistribution+set\u0026sq\u003dpackage:chromium\u0026l\u003d400 - I suppose I could try this out on staging for a while to see what it does vs. int64",
+      "parentUuid": "b1089d0f_4ff59342",
+      "revId": "4aae0cd3c7c0d919ff2bfefe1da0d8d3026cbeac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
