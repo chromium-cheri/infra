@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d8701cd_431aff25",
+        "filename": "appengine/predator/analysis/linear/changelist_features/touch_crashed_directory.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-07-31T19:34:36Z",
+      "side": 1,
+      "message": "Can you add comment to explain the usage here?",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "e65841f27c8213a0c00bb4fa5147b18d88db41f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5b994d2_4a0aca68",
+        "filename": "appengine/predator/analysis/linear/changelist_features/touch_crashed_directory.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-07-31T19:34:36Z",
+      "side": 1,
+      "message": "you can do\nregex.search(filename)\nsince regex is already compiled.",
+      "range": {
+        "startLine": 103,
+        "startChar": 9,
+        "endLine": 103,
+        "endChar": 35
+      },
+      "revId": "e65841f27c8213a0c00bb4fa5147b18d88db41f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
