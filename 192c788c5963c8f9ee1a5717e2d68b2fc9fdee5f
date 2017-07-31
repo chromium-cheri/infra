@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7b63cf8_8f7573e0",
+        "filename": "appengine/predator/app/common/model/crash_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T18:30:46Z",
+      "side": 1,
+      "message": "Why are these parens necessary in the example? They kinda imply that the value is a tuple, but it is not as there are no commas inside the parens)",
+      "range": {
+        "startLine": 50,
+        "startChar": 38,
+        "endLine": 50,
+        "endChar": 39
+      },
+      "revId": "192c788c5963c8f9ee1a5717e2d68b2fc9fdee5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c52a4b12_a92336e9",
+        "filename": "appengine/predator/app/frontend/handlers/crash_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T18:30:46Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 104,
+        "startChar": 40,
+        "endLine": 104,
+        "endChar": 41
+      },
+      "revId": "192c788c5963c8f9ee1a5717e2d68b2fc9fdee5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "664e1bd1_4379af21",
+        "filename": "appengine/predator/app/frontend/handlers/crash_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T18:30:46Z",
+      "side": 1,
+      "message": "Note that on findit we are planning to change these \u0027return False\u0027 statements to raising an exception with the details of the failure (it is getting hard to trace the exact reason for the failed validation)",
+      "revId": "192c788c5963c8f9ee1a5717e2d68b2fc9fdee5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30599fdc_8f764ea7",
+        "filename": "appengine/predator/app/frontend/handlers/crash_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T18:30:46Z",
+      "side": 1,
+      "message": "Is this key required?\n\nThe empty list seems like a valid value from the example. If an empty list is a valid value, should we still make the key required?",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 34
+      },
+      "revId": "192c788c5963c8f9ee1a5717e2d68b2fc9fdee5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
