@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fd6a400_b2ea2f52",
+        "filename": "appengine/predator/analysis/linear/changelist_features/touch_crashed_directory.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-07-31T18:32:23Z",
+      "side": 1,
+      "message": "a couple minor nits:\n\nI\u0027d recommend using re.search and anchoring the regex to the end of the string since that\u0027s the only part we care about.\n\nAlso, [^/.]+ would be better than .+ for matching the extension, to ensure we\u0027re not matching other parts of the path.\n\nSo basically r\u0027(unittest|perftest|performancetest|browsertest|_test)\\.[^/.]+$\u0027",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 68
+      },
+      "revId": "37a099012ed786800d500e712d14acce99b2814f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
