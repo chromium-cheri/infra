@@ -602,6 +602,47 @@ def GetArgsInOrder():
   return ordered_args
 
 
+
+def _NormalizeDataPoints(data_points):
+  from waterfall.flake.lookback_algorithm import NormalizedDataPoint
+  normalized_data_points = [(NormalizedDataPoint(data_point.commit_position,
+                                                 data_point.pass_rate))
+                            for data_point in data_points]
+
+  return sorted(normalized_data_points, key=lambda k: k.run_point_number)
+
+def _GetNormalizedTryJobDataPoints(analysis, lower_bound_commit_position,
+                                   upper_bound_commit_position):
+  data_points = []
+  all_data_points = analysis.data_points
+  for i in range(0, len(all_data_points)):
+    if (all_data_points[i].commit_position >= lower_bound_commit_position and
+        all_data_points[i].commit_position <= upper_bound_commit_position):
+      data_points.append(all_data_points[i])
+
+  return _NormalizeDataPoints(data_points)
+
+
+def _GetFullBlamedCLsAndLowerBound(suspected_build_point, data_points):
+  from waterfall.flake import lookback_algorithm
+  blamed_cls = suspected_build_point.GetDictOfCommitPositionAndRevision()
+  _, invalid_points = lookback_algorithm.GetCategorizedDataPoints(data_points)
+  if not invalid_points:
+    return blamed_cls, suspected_build_point.previous_build_commit_position + 1
+
+  build_lower_bound = suspected_build_point.build_number
+  point_lower_bound = suspected_build_point
+  invalid_points.sort(key=lambda k: k.build_number, reverse=True)
+  for data_point in invalid_points:
+    if data_point.build_number != build_lower_bound - 1:
+      break
+    build_lower_bound = data_point.build_number
+    blamed_cls.update(data_point.GetDictOfCommitPositionAndRevision())
+    point_lower_bound = data_point
+
+  return blamed_cls, point_lower_bound.previous_build_commit_position + 1
+
+
 if __name__ == '__main__':
   # Set up the Remote API to use services on the live App Engine.
   remote_api.EnableRemoteApi(app_id='findit-for-me')
