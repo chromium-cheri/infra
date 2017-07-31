@@ -239,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "d0ef0024_56e70075",
+        "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-07-31T14:29:31Z",
+      "side": 1,
+      "message": "Perhaps a core review isn\u0027t the place to discuss this. I\u0027d open a bug, like you did for the previous point.\n\n1) Yes\n2) I\u0027d move any configurable constants into there. Milo host for sure though.\n3) There are service-wide configs, which live in infradata, and per-project configs, which live in project repositories. IIUC this is a service-wide config option, and should reside at infradata/configs/\u003cyour-service-name\u003e/whatever-you-want.cfg\n4) Those methods do different things. This is just an example that I pulled up to illustrate the sort of helper function that I was referring to. In this case, for a service-wide config, \"getSettings\" seems like the right thing to uses.\n5) This: https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/experimental/appengine/buildbucket-viewer/frontend/cron.yaml#1",
+      "parentUuid": "d76a8f4f_80f19809",
+      "range": {
+        "startLine": 559,
+        "startChar": 11,
+        "endLine": 559,
+        "endChar": 34
+      },
+      "revId": "56b49b8c59765e36c18493dc26650d329e85f319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8cf79dd1_0cfa4e37",
         "filename": "go/src/infra/appengine/test-results/frontend/testflakiness.go",
         "patchSetId": 32
