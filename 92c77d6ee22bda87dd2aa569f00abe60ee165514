@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "b1862125_fa81484b",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T18:24:02Z",
+      "side": 1,
+      "message": "nit: join lines?",
+      "revId": "92c77d6ee22bda87dd2aa569f00abe60ee165514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f4c48fd_4fde40c1",
         "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
         "patchSetId": 3
@@ -71,6 +88,46 @@
     },
     {
       "key": {
+        "uuid": "c2ca1a78_c15a9c73",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T18:24:02Z",
+      "side": 1,
+      "message": "consider in-lining submitted_change.",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 33
+      },
+      "revId": "92c77d6ee22bda87dd2aa569f00abe60ee165514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b6b062c_6b637916",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T18:24:02Z",
+      "side": 1,
+      "message": "Should we also perform this check in Gerrit?\n\nAlso, since the method does the same, should this be in the parent class?",
+      "revId": "92c77d6ee22bda87dd2aa569f00abe60ee165514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f2f3b127_273d7ee6",
         "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
         "patchSetId": 3
@@ -87,6 +144,29 @@
         "startChar": 12,
         "endLine": 244,
         "endChar": 17
+      },
+      "revId": "92c77d6ee22bda87dd2aa569f00abe60ee165514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c86f49fa_b787f5a7",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/cl_info_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-07-31T18:24:02Z",
+      "side": 1,
+      "message": "nit: commit_1",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 11
       },
       "revId": "92c77d6ee22bda87dd2aa569f00abe60ee165514",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
