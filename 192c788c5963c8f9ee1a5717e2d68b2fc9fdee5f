@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f30d31a8_3a0dfb9c",
+        "filename": "appengine/predator/app/common/model/crash_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-07-31T20:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7b63cf8_8f7573e0",
+      "range": {
+        "startLine": 50,
+        "startChar": 38,
+        "endLine": 50,
+        "endChar": 39
+      },
+      "revId": "192c788c5963c8f9ee1a5717e2d68b2fc9fdee5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c52a4b12_a92336e9",
         "filename": "appengine/predator/app/frontend/handlers/crash_config.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e6cc72aa_2c8d060d",
+        "filename": "appengine/predator/app/frontend/handlers/crash_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-07-31T20:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c52a4b12_a92336e9",
+      "range": {
+        "startLine": 104,
+        "startChar": 40,
+        "endLine": 104,
+        "endChar": 41
+      },
+      "revId": "192c788c5963c8f9ee1a5717e2d68b2fc9fdee5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "664e1bd1_4379af21",
         "filename": "appengine/predator/app/frontend/handlers/crash_config.py",
         "patchSetId": 3
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "05ac9b89_4b384886",
+        "filename": "appengine/predator/app/frontend/handlers/crash_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-07-31T20:01:13Z",
+      "side": 1,
+      "message": "Added a todo for that.",
+      "parentUuid": "664e1bd1_4379af21",
+      "revId": "192c788c5963c8f9ee1a5717e2d68b2fc9fdee5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30599fdc_8f764ea7",
         "filename": "appengine/predator/app/frontend/handlers/crash_config.py",
         "patchSetId": 3
@@ -76,6 +142,30 @@
       "writtenOn": "2017-07-31T18:30:46Z",
       "side": 1,
       "message": "Is this key required?\n\nThe empty list seems like a valid value from the example. If an empty list is a valid value, should we still make the key required?",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 34
+      },
+      "revId": "192c788c5963c8f9ee1a5717e2d68b2fc9fdee5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fb2dfd8_0b28cbe5",
+        "filename": "appengine/predator/app/frontend/handlers/crash_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-07-31T20:01:13Z",
+      "side": 1,
+      "message": "not required actually, but if it is present, it should be a list of strings.\n\nModified the check.",
+      "parentUuid": "30599fdc_8f764ea7",
       "range": {
         "startLine": 120,
         "startChar": 7,
