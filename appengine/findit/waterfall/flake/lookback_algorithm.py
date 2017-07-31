@@ -293,8 +293,10 @@ def GetNextRunPointNumber(data_points,
                           lower_bound_run_point_number=None,
                           upper_bound_run_point_number=None):
   """Determines the next point to analyze to be handled by the caller."""
+  print 'in GetNextRunPointNumber'
   if _ShouldRunBisect(lower_bound_run_point_number,
                       upper_bound_run_point_number):
+    print 'I shoudl run a bisect'
     next_run_point, suspected_point = _Bisect(data_points, algorithm_settings)
     return next_run_point, suspected_point, None
 
