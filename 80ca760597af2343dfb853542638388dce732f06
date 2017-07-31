@@ -22,6 +22,30 @@
       "revId": "80ca760597af2343dfb853542638388dce732f06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c913a14_2c65cc7f",
+        "filename": "appengine/third_party/findit_api/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-07-31T08:25:20Z",
+      "side": 1,
+      "message": "I\u0027ve rewritten the docstring. ptal and let me know if it\u0027s too much/too little!",
+      "parentUuid": "cff651a0_20a0d6e9",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 77
+      },
+      "revId": "80ca760597af2343dfb853542638388dce732f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
