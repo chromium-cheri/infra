@@ -22,6 +22,30 @@
       "revId": "37a099012ed786800d500e712d14acce99b2814f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58745429_1163f942",
+        "filename": "appengine/predator/analysis/linear/changelist_features/touch_crashed_directory.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-07-31T18:44:58Z",
+      "side": 1,
+      "message": "Done. Thanks for the suggestions.",
+      "parentUuid": "6fd6a400_b2ea2f52",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 68
+      },
+      "revId": "37a099012ed786800d500e712d14acce99b2814f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
