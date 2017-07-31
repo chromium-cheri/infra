@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce2d7958_e14e1921",
+        "filename": "appengine/flake-predictor/common/request_entity.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-31T11:52:47Z",
+      "side": 1,
+      "message": "Is this a parsed list of words? Please add a comment and indexed\u003dFalse to make sure that we are not creating expensive indices for this field (unless you think they will be useful for something).",
+      "range": {
+        "startLine": 29,
+        "startChar": 19,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "f48002fc497b08194e8617d8f1731fa6b1ac5860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f888f544_8c149949",
+        "filename": "appengine/flake-predictor/common/request_entity.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-31T11:52:47Z",
+      "side": 1,
+      "message": "Nice, haven\u0027t seen enums in ndb yet!",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 63
+      },
+      "revId": "f48002fc497b08194e8617d8f1731fa6b1ac5860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ad3584c_523324eb",
+        "filename": "appengine/flake-predictor/common/request_entity.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-31T11:52:47Z",
+      "side": 1,
+      "message": "I assume that this will be used as a singleton. Then I\u0027d suggest rewriting load/save/delete methods as following:\n\n  @staticmethod\n  def load():\n    return ndb.Key(\u0027RequestManager\u0027, \u0027singleton\u0027).get()\n\n  def save(self):\n    assert self.key.id() \u003d\u003d \u0027singleton\u0027\n    return self.put()\n\n  @staticmethod\n  def delete():\n    instance \u003d RequestManager.load()\n    ndb.delete_multi(instance.pending)\n    ndb.delete_multi(instance.running)\n    ndb.delete_multi(instance.completed)\n    instance.key.delete()\n\nThen you can use it as following:\n\n  manager \u003d RequestManager.load()\n  manager.add_request(request1)\n  manager.add_request(request2)\n  manager.add_request(request3)\n  manager.save()\n\nor\n\n  RequestManager.delete()",
+      "revId": "f48002fc497b08194e8617d8f1731fa6b1ac5860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e4b39e7_945b8f3e",
+        "filename": "appengine/flake-predictor/common/test/request_entity_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-07-31T11:52:47Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 37
+      },
+      "revId": "f48002fc497b08194e8617d8f1731fa6b1ac5860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
