@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3816856_797041cd",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-07-31T22:48:07Z",
+      "side": 1,
+      "message": "It seems that a new task will not be triggered based on the check at https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py#257?",
+      "range": {
+        "startLine": 863,
+        "startChar": 0,
+        "endLine": 866,
+        "endChar": 0
+      },
+      "revId": "af335ff4b3bd1d78d42227a238127784d482460f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
