@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8f673c6_53910323",
+        "filename": "appengine/predator/analysis/clusterfuzz_data.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-07-31T18:30:20Z",
+      "side": 1,
+      "message": "Why was this change needed?",
+      "revId": "ac60e9bc1dd6c2ab9aabbe6ca50ce29435b4b436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9b1602f_4f2a6093",
+        "filename": "appengine/predator/app/common/predator_app.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-07-31T18:30:20Z",
+      "side": 1,
+      "message": "It seems like this message is only interesting if the second half of the condition above was met.",
+      "revId": "ac60e9bc1dd6c2ab9aabbe6ca50ce29435b4b436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd2d9bc_938f8793",
+        "filename": "appengine/predator/app/common/test/predator_app_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-07-31T18:30:20Z",
+      "side": 1,
+      "message": "Please add a test for the case where redo is true and we have an existing analysis.",
+      "revId": "ac60e9bc1dd6c2ab9aabbe6ca50ce29435b4b436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
