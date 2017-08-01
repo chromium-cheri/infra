@@ -1,0 +1,400 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa0a62c5_177501ef",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "nit: since this is now used outside of recursive flake pipeline, let\u0027s rename it to something a bit more informative, like _DEFAULT_SWARMING_TASK_ITERATIONS_TO_RERUN or something. You may consider renaming some of the functions slightly for more clarity so they make sense both here (where they have little context) and in the calling code",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65417cf8_41ee2f75",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "nit: Also include in this docstring that the data points are sorted in ascending order by run point number",
+      "range": {
+        "startLine": 37,
+        "startChar": 51,
+        "endLine": 37,
+        "endChar": 62
+      },
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d712589c_24a60e1f",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "2017",
+      "range": {
+        "startLine": 1,
+        "startChar": 15,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53d27744_1d3d6333",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "nit: add \"next\" before build",
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e5f52f1_c98c6051",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "nit: rename swarming_parameters or swarming_rerun_parameters or something less confusing with \"algorithm_parameters\"",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 22
+      },
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce486a0c_9d08f1f5",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "nit: unnecessary parenthesis",
+      "range": {
+        "startLine": 27,
+        "startChar": 56,
+        "endLine": 27,
+        "endChar": 79
+      },
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3b48e17_7602ab5d",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "nit: remove 1 line",
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "938f18a0_14a25794",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "nit: oxford comma",
+      "range": {
+        "startLine": 521,
+        "startChar": 80,
+        "endLine": 521,
+        "endChar": 0
+      },
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b5b891d_30e779b6",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "nit: this fits on the same line on the else",
+      "range": {
+        "startLine": 556,
+        "startChar": 0,
+        "endLine": 556,
+        "endChar": 37
+      },
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c3491b8_f275b27d",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "nit: put this on the same line as the else",
+      "range": {
+        "startLine": 621,
+        "startChar": 4,
+        "endLine": 621,
+        "endChar": 39
+      },
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "231bfd88_4dbbaee5",
+        "filename": "appengine/findit/waterfall/flake/test/flake_analysis_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "2017",
+      "range": {
+        "startLine": 1,
+        "startChar": 15,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36ab971c_eed68302",
+        "filename": "appengine/findit/waterfall/flake/test/flake_analysis_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "not used?",
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d95ea07b_f49021bc",
+        "filename": "appengine/findit/waterfall/flake/test/flake_analysis_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "this function is no longer needed, DataPoint now has a Create method that this seems to be residual of",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e3be01d_758c676f",
+        "filename": "appengine/findit/waterfall/flake/test/next_build_number_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "2017, same with the rest",
+      "range": {
+        "startLine": 1,
+        "startChar": 14,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7090ce20_5f24d4fd",
+        "filename": "appengine/findit/waterfall/flake/test/next_build_number_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "same here, use DataPoint.Create()",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d2e44d6_bbeefa6f",
+        "filename": "appengine/findit/waterfall/flake/test/next_build_number_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "I would actually prefer each test explicitly crafting its own flake analysis and flake swarming tasks, even if there is some code duplication but this allows for tighter control for many test cases. IMO having these functions doesn\u0027t actually save that much ink anyway.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 29
+      },
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12e453cb_b30c9fc4",
+        "filename": "appengine/findit/waterfall/flake/test/next_build_number_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "if comments above are addressed then this marker is not needed",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 40
+      },
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d296fb6c_262f9b23",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 1,
+      "message": "same here as the comments in the other file about getting rid of _CreateAndSaveMasterFlakeAnalysis and CreatEAndSaveFlakeSwarmingTask",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

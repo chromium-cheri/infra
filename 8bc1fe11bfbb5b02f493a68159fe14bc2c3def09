@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4e9970b_8d9345d3",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T18:39:52Z",
+      "side": 0,
+      "message": "this isn\u0027t actually the same for recursive_flake_pipeline and recursive_flake_try_job_pipeline, note this one gets the value from \u0027try_job_rerun\u0027 and the other gets it from \u0027swarming_rerun\u0027. For now the values are actually set to the same, but consider adding the source to GetIterationsToRerun too so it knows which sub dict to reference",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 67
+      },
+      "revId": "8bc1fe11bfbb5b02f493a68159fe14bc2c3def09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
