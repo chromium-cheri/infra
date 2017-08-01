@@ -61,6 +61,15 @@ internal.
    of passing the name of the credentials file to the service on start. [See
    CL.](https://chrome-internal-review.googlesource.com/c/405268/)
 
+## From Go
+
+Use the
+[eventuploader](https://godoc.org/chromium.googlesource.com/infra/infra.git/go/src/infra/libs/eventupload)
+library to construct a synchronous Uploader or asynchronous BatchUploader
+depending on your use case. Using eventuploader takes care of some boilerplate
+and makes it easy to add monitoring for uploads. It also takes care of adding
+insertIDs, which BigQuery uses to deduplicate rows.
+
 ## From Python
 
 ### Dependencies
