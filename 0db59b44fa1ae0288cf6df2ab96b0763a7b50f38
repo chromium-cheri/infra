@@ -22,6 +22,30 @@
       "revId": "0db59b44fa1ae0288cf6df2ab96b0763a7b50f38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66954f22_cc7fac25",
+        "filename": "recipes/recipes/luci_go.expected/luci_go.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-08-01T13:01:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b35f8460_fc21a69c",
+      "range": {
+        "startLine": 82,
+        "startChar": 12,
+        "endLine": 82,
+        "endChar": 36
+      },
+      "revId": "0db59b44fa1ae0288cf6df2ab96b0763a7b50f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
