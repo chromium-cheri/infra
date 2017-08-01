@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b35f8460_fc21a69c",
+        "filename": "recipes/recipes/luci_go.expected/luci_go.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-08-01T12:59:01Z",
+      "side": 1,
+      "message": "FYI: This runs now one dir higher, where the .gclient file is, not in the checkout dir. But it shouldn\u0027t make a difference unless tools called by runhooks depend on the cwd.",
+      "range": {
+        "startLine": 82,
+        "startChar": 12,
+        "endLine": 82,
+        "endChar": 36
+      },
+      "revId": "0db59b44fa1ae0288cf6df2ab96b0763a7b50f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
