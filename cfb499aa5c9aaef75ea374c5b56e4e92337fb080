@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aaad6c82_68f04dc1",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-01T21:19:29Z",
+      "side": 1,
+      "message": "nit: other entries seem to have version up top.",
+      "range": {
+        "startLine": 315,
+        "startChar": 3,
+        "endLine": 315,
+        "endChar": 23
+      },
+      "revId": "cfb499aa5c9aaef75ea374c5b56e4e92337fb080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
