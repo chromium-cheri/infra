@@ -16,6 +16,24 @@
       "revId": "529e5b987270a58a75a7876c3b67df8dffea6503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e03be1b_8b131862",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T00:15:37Z",
+      "side": 1,
+      "message": "the branch that will call Reset() isn\u0027t actually reached in this case.",
+      "parentUuid": "b1955b79_25b62323",
+      "revId": "529e5b987270a58a75a7876c3b67df8dffea6503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
