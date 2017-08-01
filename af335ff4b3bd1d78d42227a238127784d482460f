@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bdab4ea7_32ea8b84",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T00:00:32Z",
+      "side": 1,
+      "message": "Effectively yes, if after 24 hours the task still says \"queued\" it\u0027s most likely something went wrong and the task will forever be \"queued\".",
+      "parentUuid": "c64df88b_3c9922c8",
+      "revId": "af335ff4b3bd1d78d42227a238127784d482460f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3816856_797041cd",
         "filename": "appengine/findit/findit_api.py",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "af335ff4b3bd1d78d42227a238127784d482460f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c43e215_7cae62f1",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T00:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3816856_797041cd",
+      "range": {
+        "startLine": 863,
+        "startChar": 0,
+        "endLine": 866,
+        "endChar": 0
+      },
+      "revId": "af335ff4b3bd1d78d42227a238127784d482460f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
