@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "bfc6d10c_b3918657",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T23:54:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04c03395_7dcdf8e0",
+      "range": {
+        "startLine": 312,
+        "startChar": 16,
+        "endLine": 312,
+        "endChar": 25
+      },
+      "revId": "3e749b417e8e4981ce3098d94b08d9561c9a6c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "045a48c8_084c1120",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
         "patchSetId": 3
@@ -68,6 +92,30 @@
       "revId": "3e749b417e8e4981ce3098d94b08d9561c9a6c19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecebc231_0ba94222",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-01T23:54:45Z",
+      "side": 1,
+      "message": "In some edge case commit_position or build_build number can be 0 which is valid so this has to be \"is not None\"",
+      "parentUuid": "045a48c8_084c1120",
+      "range": {
+        "startLine": 493,
+        "startChar": 4,
+        "endLine": 493,
+        "endChar": 44
+      },
+      "revId": "3e749b417e8e4981ce3098d94b08d9561c9a6c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
