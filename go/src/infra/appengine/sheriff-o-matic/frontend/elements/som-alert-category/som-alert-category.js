@@ -76,13 +76,15 @@
     ////////////////////// Checking Alerts ///////////////////////////
 
     _handleChecked: function(evt) {
-      let keys = {};
-      let alerts = Polymer.dom(this.root).querySelectorAll('.alert-item');
-      for (let i = 0; i < alerts.length; i++) {
-        let a = alerts[i];
-        keys[a.alert.key] = a.checked;
-      }
-      this._checkedAlertKeys = keys;
+      this.debounce('alertChecked', () => {
+        let keys = {};
+        let alerts = Polymer.dom(this.root).querySelectorAll('.alert-item');
+        for (let i = 0; i < alerts.length; i++) {
+          let a = alerts[i];
+          keys[a.alert.key] = a.checked;
+        }
+        this._checkedAlertKeys = keys;
+      }, 100);
     },
 
     uncheckAll: function(evt) {
