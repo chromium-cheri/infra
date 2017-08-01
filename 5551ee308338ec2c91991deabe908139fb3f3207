@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87fcc9dd_4e3bbbee",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-01T09:29:38Z",
+      "side": 1,
+      "message": "How would this work for existing entities that do not have it set and default to None? According to Python interpreter that would result in\n\n  \u003e\u003e\u003e None \u003c datetime.datetime.utcnow() - datetime.timedelta(hours\u003d24)\n  Traceback (most recent call last):\n    File \"\u003cstdin\u003e\", line 1, in \u003cmodule\u003e\n  TypeError: can\u0027t compare datetime.datetime to NoneType\n\nI guess this is why we get 503 when trying to request a build that was requested before: chromium.linux/Linux Tests (dbg)(1)/64966/browser_tests/SettingsAccesibilityTest.All",
+      "range": {
+        "startLine": 847,
+        "startChar": 13,
+        "endLine": 847,
+        "endChar": 32
+      },
+      "revId": "5551ee308338ec2c91991deabe908139fb3f3207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
