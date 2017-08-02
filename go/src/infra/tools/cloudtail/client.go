@@ -226,6 +226,7 @@ func (c *loggingClient) PushEntries(ctx context.Context, entries []*Entry) error
 			if err != nil {
 				return err
 			}
+			entry.TextPayload = ""
 			entry.JsonPayload = googleapi.RawMessage(p)
 		}
 		if e.Severity != "" {
