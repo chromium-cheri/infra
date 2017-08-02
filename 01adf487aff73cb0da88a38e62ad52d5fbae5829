@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8ba9fcc_ed9f00cf",
+        "filename": "appengine/predator/analysis/crash_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-02T20:50:49Z",
+      "side": 1,
+      "message": "can be",
+      "range": {
+        "startLine": 58,
+        "startChar": 25,
+        "endLine": 58,
+        "endChar": 28
+      },
+      "revId": "01adf487aff73cb0da88a38e62ad52d5fbae5829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abd655f9_3e6880ee",
+        "filename": "appengine/predator/app/frontend/handlers/result_feedback.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-02T20:50:49Z",
+      "side": 1,
+      "message": "So this value can be just renamed to stack_trace...",
+      "range": {
+        "startLine": 80,
+        "startChar": 23,
+        "endLine": 80,
+        "endChar": 37
+      },
+      "revId": "01adf487aff73cb0da88a38e62ad52d5fbae5829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
