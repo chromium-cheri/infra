@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f15b2a4_e8ff9f2f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-category/som-alert-category.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-02T00:01:33Z",
+      "side": 1,
+      "message": "100 sg but can it go higher? (human perception is something like 200 or 250ms?)\n\nAnd is .debounce a default method in 2.0? https://stackoverflow.com/questions/42773171/debouncer-in-polymer-2-0 (maybe it works because it\u0027s still using the legacy Polymer() function?",
+      "range": {
+        "startLine": 87,
+        "startChar": 9,
+        "endLine": 87,
+        "endChar": 12
+      },
+      "revId": "b6bdf140d838783ae948ee03c4a1bae5d498dd58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
