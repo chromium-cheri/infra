@@ -5,7 +5,6 @@
 import logging
 from collections import namedtuple
 
-from analysis.chromecrash_parser import ChromeCrashParser
 from analysis.stacktrace import Stacktrace
 
 PLATFORM_TO_NORMALIZED_PLATFORM = {'linux': 'unix'}
@@ -55,11 +54,13 @@ class CrashData(object):
     self._crashed_version = crash_data['chrome_version']
     self._signature = crash_data['signature']
     self._platform = self.NormalizePlatform(crash_data['platform'])
-    self._stacktrace_str = crash_data['stack_trace'] or ''
+    # The raw stacktrace can be a string, for fracas, it can also be a list
+    # of strings or other json format for cracas.
+    self._raw_stacktrace = crash_data['stack_trace'] or ''
 
   @property
-  def stacktrace_str(self):
-    return self._stacktrace_str
+  def raw_stacktrace(self):
+    return self._raw_stacktrace
 
   @property
   def crashed_version(self):
