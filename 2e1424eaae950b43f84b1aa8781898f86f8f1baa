@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a791652d_e3a65932",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-02T20:36:35Z",
+      "side": 1,
+      "message": "I see how. Perhaps this can be replaced with \"don\u0027t need to add their dependencies to the app\".",
+      "parentUuid": "4ee2eb6a_085a4725",
+      "range": {
+        "startLine": 11,
+        "startChar": 34,
+        "endLine": 12,
+        "endChar": 17
+      },
+      "revId": "2e1424eaae950b43f84b1aa8781898f86f8f1baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
