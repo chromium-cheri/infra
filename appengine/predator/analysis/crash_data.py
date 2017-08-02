@@ -56,6 +56,7 @@ class CrashData(object):
     self._signature = crash_data['signature']
     self._platform = self.NormalizePlatform(crash_data['platform'])
     self._stacktrace_str = crash_data['stack_trace'] or ''
+    self._redo = crash_data.get('redo', False)
 
   @property
   def stacktrace_str(self):
@@ -68,6 +69,10 @@ class CrashData(object):
   @property
   def signature(self):
     return self._signature
+
+  @property
+  def redo(self):
+    return self._redo
 
   @property
   def platform(self):
