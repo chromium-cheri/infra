@@ -1,0 +1,267 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d400c1a4_1e0a5e1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-02T14:37:53Z",
+      "side": 1,
+      "message": "bug?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad1c6a65_2d70e3a1",
+        "filename": "appengine/flake-predictor/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-02T14:37:53Z",
+      "side": 1,
+      "message": "I\u0027d suggest to prefix all cron-triggered endpoints with /cron/ to make them clearly distinct from non-cron endpoints.\n\nAlso please add a separate rule into app.yaml preceding the general /.* rule that will enforce that cron endpoints are only triggerable by admins (users with Editor role in the app, cron scheduler in AppEngine is treated as an admin too):\n\n- url: /cron/.*\n  script: main.app\n  login: admin\n  secure: always\n\nThis will significantly improve security of the app since no external party (person or robot) would be able to trigger pipeline, which is undesirable for a number of reasons.",
+      "range": {
+        "startLine": 3,
+        "startChar": 7,
+        "endLine": 3,
+        "endChar": 8
+      },
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c91c2a3a_91cbd277",
+        "filename": "appengine/flake-predictor/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-02T14:37:53Z",
+      "side": 1,
+      "message": "nit: trailing whitespace",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "097a462a_f6b58c0f",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-02T14:37:53Z",
+      "side": 1,
+      "message": "Wow, I am surprised there is no helper function to do this in aenum. I\u0027ve also checked enum34, but it seems not to have it either.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 49
+      },
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a335829e_0489b47c",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-02T14:37:53Z",
+      "side": 1,
+      "message": "not needed, also drop parenthesis around it",
+      "range": {
+        "startLine": 27,
+        "startChar": 51,
+        "endLine": 27,
+        "endChar": 59
+      },
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ecbbae6_8b1159a7",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-02T14:37:53Z",
+      "side": 1,
+      "message": "This will be logged for each element. The message seems to suggest that you wanted to log this once only.",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c8cfa5a_0dc4922f",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-02T14:37:53Z",
+      "side": 1,
+      "message": "Is there a way to only load/save manager after all new requests have been added? Otherwise we write and overwrite the entity for each new request in which case I wonder if we shouldn\u0027t be storing them as a set of separate entities instead. If the reason for you to put them all into the same entity to achieve NDB consistency, you can just have them all share a singleton entity parent.",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 18
+      },
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28356240_90c536c4",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-02T14:37:53Z",
+      "side": 1,
+      "message": "This definition seems to be quite narrow and assumes that test launcher does not retry successful results and that it only has 1 expected result. Have you verified that this is true for all browser_tests runs? If so, please add a comment explaining that and also a TODO comment to revise this definition when expanding to other test suites.",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f487fdb0_d210709c",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-02T14:37:53Z",
+      "side": 1,
+      "message": "Add a comment here explaining that we are only limiting to browser_tests temporarily and will extend it to all tests eventually.",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7babeb6_dfd86923",
+        "filename": "appengine/flake-predictor/dataflow/test/fetch_initial_data_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-02T14:37:53Z",
+      "side": 1,
+      "message": "I\u0027d also assert that the request has been created with correct parameters.",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f3e7076_d934a1b9",
+        "filename": "appengine/flake-predictor/dataflow/test/fetch_initial_data_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-02T14:37:53Z",
+      "side": 1,
+      "message": "This seems to be an integration test, yet it redefines the pipeline. IMHO we should either drop this test altogether or find a way to trigger entire pipeline as defined in the code under test.",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62613cc5_25af6440",
+        "filename": "appengine/flake-predictor/dataflow/test/fetch_initial_data_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-02T14:37:53Z",
+      "side": 1,
+      "message": "ditto - check parameters",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e17ba16_ab606c82",
+        "filename": "appengine/flake-predictor/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-02T14:37:53Z",
+      "side": 1,
+      "message": "IMHO TriggerPipelineHandler would be a better name. It doesn\u0027t just fetch the initial data, it also filters test results, creates NDB entities and will also trigger FindIt re-run tasks.",
+      "range": {
+        "startLine": 12,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 49
+      },
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
