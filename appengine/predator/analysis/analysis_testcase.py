@@ -135,3 +135,7 @@ class AnalysisTestCase(BaseTestCase):  #pragma: no cover.
     if client_id is not None: # pragma: no cover
       crash_data['client_id'] = client_id
     return crash_data
+
+  def GetDummyFracasCrashData(self, *args, **kwargs):
+    return self.GetDummyChromeCrashData(*args, **kwargs)
+
