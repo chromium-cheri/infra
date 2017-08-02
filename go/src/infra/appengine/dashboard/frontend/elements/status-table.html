@@ -17,6 +17,9 @@
         font: 1.2em "Roboto Regular";
         padding: 24px;
       }
+      .date-th {
+        width: 11.43%;
+      }
       .footer,
       th {
         height: 56px;
@@ -67,7 +70,7 @@
           <tr>
             <th>Current Status</th>
             <template is="dom-repeat" items="[[formattedDates]]">
-              <th>[[item]]</th>
+              <th class="date-th">[[item]]</th>
             </template>
           </tr>
           <template is="dom-repeat" items="[[services]]">
