@@ -1,5 +1,7 @@
 import webapp2
 
+from dataflow.fetch_initial_data import FetchInitialDataHandler
+
 class MainPage(webapp2.RequestHandler):
     def get(self):
         self.response.headers['Content-Type'] = 'text/plain'
@@ -7,4 +9,5 @@ class MainPage(webapp2.RequestHandler):
 
 app = webapp2.WSGIApplication([
     ('/', MainPage),
+    ('/trigger-pipeline', FetchInitialDataHandler)
 ], debug=True)
