@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "705113c6_47cd9819",
+        "filename": "appengine/findit/handlers/build_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-02T19:07:55Z",
+      "side": 1,
+      "message": "nit: add a , to the last one too so in case this dict grows again in future CLs the blamelist will show each line more accurately, same with the other dicts",
+      "range": {
+        "startLine": 109,
+        "startChar": 27,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "1bbd1f45de1135e6865bb291d8ac94cb7c038e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d953549_d875828d",
+        "filename": "appengine/findit/handlers/build_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-02T19:07:55Z",
+      "side": 1,
+      "message": "is False here necessary?",
+      "range": {
+        "startLine": 298,
+        "startChar": 42,
+        "endLine": 298,
+        "endChar": 47
+      },
+      "revId": "1bbd1f45de1135e6865bb291d8ac94cb7c038e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
