@@ -5,6 +5,7 @@
 package cloudtail
 
 import (
+	"reflect"
 	"testing"
 	"time"
 
@@ -37,11 +38,12 @@ func TestLogParserChain(t *testing.T) {
 }
 
 type textTestCase struct {
-	line          string
-	wantSuccess   bool
-	wantTimestamp string
-	wantSeverity  Severity
-	wantPayload   string
+	line           string
+	wantSuccess    bool
+	wantTimestamp  string
+	wantSeverity   Severity
+	wantPayload    string
+	wantJSONPaylod interface{}
 }
 
 func testTextLogsParser(t *testing.T, p LogParser, cases []textTestCase) {
@@ -59,6 +61,8 @@ func testTextLogsParser(t *testing.T, p LogParser, cases []textTestCase) {
 			t.Errorf("%d: ParseLogLine('%s').Severity -> %v, want %v", i, test.line, got.Severity, test.wantSeverity)
 		} else if test.wantSuccess && got.TextPayload != test.wantPayload {
 			t.Errorf("%d: ParseLogLine('%s').TextPayload -> %v, want %v", i, test.line, got.TextPayload, test.wantPayload)
+		} else if test.wantJSONPaylod != nil && !reflect.DeepEqual(got.JSONPayload, test.wantJSONPaylod) {
+			t.Errorf("%d: ParseLogLine('%s').JSONPayload -> %v, want %v", i, test.line, got.JSONPayload, test.wantJSONPaylod)
 		}
 	}
 }
@@ -189,6 +193,11 @@ func TestGlogLogsParser(t *testing.T) {
 			wantTimestamp: "2016-06-12T22:55:35.173471-07:00",
 			wantSeverity:  Info,
 			wantPayload:   "[tid:4608 example.cc:123] Hello World",
+			wantJSONPaylod: glogJSONPayload{
+				ThreadID: "4608",
+				Module:   "example.cc",
+				Caller:   "example.cc:123",
+			},
 		},
 	})
 }

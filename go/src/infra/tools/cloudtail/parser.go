@@ -296,6 +296,12 @@ var (
 	}
 )
 
+type glogJSONPayload struct {
+	ThreadID string `json:"threadID"`
+	Module   string `json:"module"`
+	Caller   string `json:"caller"`
+}
+
 type glogLogsParser struct {
 	// Inject current time for testing.
 	now *time.Time
@@ -336,7 +342,12 @@ func (p *glogLogsParser) ParseLogLine(line string) *Entry {
 			Timestamp:   timestamp,
 			Severity:    glogSeverities[severity],
 			TextPayload: fmt.Sprintf("[tid:%s %s:%d] %s", threadID, module, line, message),
-			ParsedBy:    p,
+			JSONPayload: glogJSONPayload{
+				ThreadID: threadID,
+				Module:   module,
+				Caller:   fmt.Sprintf("%s:%d", module, line),
+			},
+			ParsedBy: p,
 		}
 	}
 	return nil
