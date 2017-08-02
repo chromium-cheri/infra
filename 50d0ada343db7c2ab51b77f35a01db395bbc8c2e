@@ -1071,6 +1071,30 @@
     },
     {
       "key": {
+        "uuid": "0d69d402_51180b8a",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-02T04:13:06Z",
+      "side": 1,
+      "message": "_IsFinished here refers to build-level analysis, and the next step would then be revision-level analysis in InitializeFlakeTryJobPipeline if that helps clarify things",
+      "parentUuid": "b21bd6c8_3d7edfae",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 60
+      },
+      "revId": "50d0ada343db7c2ab51b77f35a01db395bbc8c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b5b891d_30e779b6",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 3
