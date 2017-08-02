@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "68320314_9eefd1b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-02T18:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa677f0b_4b43c6d7",
+      "revId": "bfe03b220158f3a8b0886a791a987d4b8fc1b745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2583e8e_541d8724",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2017-08-02T14:09:48Z",
       "side": 1,
       "message": "Why would remove __init__.py allow us to remove extra dependencies?",
+      "range": {
+        "startLine": 11,
+        "startChar": 34,
+        "endLine": 12,
+        "endChar": 17
+      },
+      "revId": "bfe03b220158f3a8b0886a791a987d4b8fc1b745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ee2eb6a_085a4725",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-02T18:00:22Z",
+      "side": 1,
+      "message": "I wrote that because if we kept it in then we would need to add links to all the things that apache_beam tests depend on. I suppose it isn\u0027t really removing dependencies though so maybe this is not the right wording.",
+      "parentUuid": "f2583e8e_541d8724",
       "range": {
         "startLine": 11,
         "startChar": 34,
