@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa30c776_734f24b4",
+        "filename": "go/src/infra/third_party/govanityurls/README.chrome_infra",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-08-02T03:23:16Z",
+      "side": 1,
+      "message": "\"gae.py upload -A chromium-go-url-redirector\" should work too. It will be better, since it records git revision in the GAE version string.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 96
+      },
+      "revId": "353e3e85d4d1fd2c53db5c5fc9628a8f0eb4d92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
