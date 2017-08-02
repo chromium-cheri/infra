@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e559cfc0_b504713b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-category/som-alert-category.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-08-02T18:43:29Z",
+      "side": 1,
+      "message": "Note, this is a legacy thing to support mixing in behaviors. This will be removed later, but it\u0027s nice that they have this since it prevents upgrading elements with shared behaviors from being all or nothing.",
+      "range": {
+        "startLine": 3,
+        "startChar": 31,
+        "endLine": 4,
+        "endChar": 31
+      },
+      "revId": "0af19000d3bf42742a97f9bb6f74e14e47e47a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
