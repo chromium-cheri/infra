@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8677cae0_bc898a44",
+        "filename": "appengine/findit/common/waterfall/test/failure_type_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-03T22:26:32Z",
+      "side": 1,
+      "message": "the built-in unittest is enough for this.",
+      "range": {
+        "startLine": 10,
+        "startChar": 22,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "8e596f9e94316b727332e7f5596a93a530dee492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
