@@ -17,9 +17,6 @@
     'build': '0',
     'gs': 'eae09f8bd00264ab297f93c28929fb381daad5d4.zip',
     'version': '2.0.0',
-    'only_on': [
-      'linux_x86_64',
-    ],
   },
   'argcomplete': {
     'version': '0.8.0',
@@ -70,6 +67,7 @@
     'version': '1.7',
     'only_on': [
       'linux_x86_64',
+      'macosx_x86_64',
     ],
   },
   'cryptography': {
@@ -157,12 +155,8 @@
   },
   'grpcio': {
     'build': '0',
-    'gs': 'cffa63ea492cd7a8336df0a48a24fd7455a61fae.tar.gz',
-    'only_on': [
-      'linux_i686',
-      'linux_x86_64',
-    ],
-    'version': '1.4.0',
+    'gs': '2b8b18a8506a7f0c170bb216d3c67812210a11d1.tar.gz',
+    'version': '1.2.0',
   },
   'httplib2': {
     'version': '0.9',
