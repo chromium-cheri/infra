@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f2bfca69_b75635b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-03T10:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d400c1a4_1e0a5e1e",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc56689f_0faa68ce",
         "filename": "appengine/flake-predictor/cron.yaml",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75ee9d50_f1a67a6e",
+        "filename": "appengine/flake-predictor/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-03T10:11:33Z",
+      "side": 1,
+      "message": "Yep, you\u0027re right! Thanks for the catch",
+      "parentUuid": "cc56689f_0faa68ce",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "0833a260_1f565400",
+        "filename": "appengine/flake-predictor/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-03T10:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad1c6a65_2d70e3a1",
+      "range": {
+        "startLine": 3,
+        "startChar": 7,
+        "endLine": 3,
+        "endChar": 8
+      },
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c91c2a3a_91cbd277",
         "filename": "appengine/flake-predictor/cron.yaml",
         "patchSetId": 2
@@ -79,6 +145,24 @@
       "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f788fe85_9bd99032",
+        "filename": "appengine/flake-predictor/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-03T10:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c91c2a3a_91cbd277",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "aae30c49_99585a31",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-03T10:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a335829e_0489b47c",
+      "range": {
+        "startLine": 27,
+        "startChar": 51,
+        "endLine": 27,
+        "endChar": 59
+      },
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ecbbae6_8b1159a7",
         "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
         "patchSetId": 2
@@ -148,6 +256,30 @@
       "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a93d650_6890f6d8",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-03T10:11:33Z",
+      "side": 1,
+      "message": "This was me debugging something and I missed it when I was removing them earlier. It\u0027s been removed!",
+      "parentUuid": "8ecbbae6_8b1159a7",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -198,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "43250391_a3686f3f",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-03T10:11:33Z",
+      "side": 1,
+      "message": "I did not think of that! But yes a combine function works here instead of a DoFn. I\u0027ve written a CombineFn so that the RequestManager is only loaded and saved once. This should solve the issue. ptal!\n\nThe best I could think of for the unique keys to the accumulator was just incrementing numbers. It works fine but let me know if there\u0027s something else I should use.",
+      "parentUuid": "763f8705_bf0f72c0",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 18
+      },
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28356240_90c536c4",
         "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
         "patchSetId": 2
@@ -209,6 +365,24 @@
       "writtenOn": "2017-08-02T14:37:53Z",
       "side": 1,
       "message": "This definition seems to be quite narrow and assumes that test launcher does not retry successful results and that it only has 1 expected result. Have you verified that this is true for all browser_tests runs? If so, please add a comment explaining that and also a TODO comment to revise this definition when expanding to other test suites.",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3971e0d9_130f814a",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-03T10:11:33Z",
+      "side": 1,
+      "message": "I have tested it and it is not true for all browser_tests. I think it was something like 10 in 1000 browser_test results have a combination of passes and failures and start with a pass. It was usually something like a PASS and TIMEOUT. I think I mentioned this to you and we decided this was negligible enough for browser_tests. I can change the query to check that t.actual just contains a FAIL, CRASH, or TIMEOUT, but as I recall this is a little tricky? Do you have an example of this I could pull from? \n\nOtherwise I will add a comment.",
+      "parentUuid": "28356240_90c536c4",
       "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -229,6 +403,24 @@
       "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbe04759_c43e6848",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-03T10:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f487fdb0_d210709c",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -266,6 +458,24 @@
     },
     {
       "key": {
+        "uuid": "265ec84d_af05c076",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-03T10:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcdcfffc_7a3082f1",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7babeb6_dfd86923",
         "filename": "appengine/flake-predictor/dataflow/test/fetch_initial_data_test.py",
         "patchSetId": 2
@@ -283,6 +493,24 @@
     },
     {
       "key": {
+        "uuid": "b7991668_2f098ed4",
+        "filename": "appengine/flake-predictor/dataflow/test/fetch_initial_data_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-03T10:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7babeb6_dfd86923",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f3e7076_d934a1b9",
         "filename": "appengine/flake-predictor/dataflow/test/fetch_initial_data_test.py",
         "patchSetId": 2
@@ -294,6 +522,24 @@
       "writtenOn": "2017-08-02T14:37:53Z",
       "side": 1,
       "message": "This seems to be an integration test, yet it redefines the pipeline. IMHO we should either drop this test altogether or find a way to trigger entire pipeline as defined in the code under test.",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2659099e_1a64b5f3",
+        "filename": "appengine/flake-predictor/dataflow/test/fetch_initial_data_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-03T10:11:33Z",
+      "side": 1,
+      "message": "The reason I did this is mainly for coverage. I tested filtering out bad results but this didn\u0027t hit the code that lets good results through. Turns out that testing this is a little wonky. There is a function in util that lets you assert that the elements of a pcollection are equal to some input, but my elements are dictionaries and the the function only compares the keys of the dictionary. So: \n\npipeline \u003d test_pipeline.TestPipeline()\n    result \u003d (pipeline\n              | beam.Create([{\u0027test_result\u0027:[3, 2]}])\n              | beam.ParDo(fetch_initial_data.FilterTestResults())\n    )\n    util.assert_that(result, util.is_equal({\u0027test_result\u0027:[3, 2]}))\n    pipeline.run()\n\nWould compare [\u0027test_result\u0027] and [{\u0027test_result\u0027:[3, 2]}], which fails the assertion. This doesn\u0027t seem intuitive to me so I decided to filter only bad results and check that the pcollection is empty. And this means that I needed to find another way to check that good results make it through the filter so I ended up with this test that allows me to check results made it through via the ndb entity. \n\nI can try to trigger the entire pipeline but I\u0027m not sure how to mock the results of the query that gets results from chrome_infra.test_results. Alternatively I can just check that there are two \u0027test_result\u0027 keys but this doesn\u0027t seem robust to me.",
+      "parentUuid": "0f3e7076_d934a1b9",
       "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -317,6 +563,24 @@
     },
     {
       "key": {
+        "uuid": "c63d9f14_c0c0db44",
+        "filename": "appengine/flake-predictor/dataflow/test/fetch_initial_data_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-03T10:11:33Z",
+      "side": 1,
+      "message": "Done. Dataflow runs in parallel so I don\u0027t think I can guarantee the order of the entities in the pending list. My code accounts for this but please let me know if you think there\u0027s a better way of doing it or if you think I should leave a comment explaining.",
+      "parentUuid": "62613cc5_25af6440",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e17ba16_ab606c82",
         "filename": "appengine/flake-predictor/main.py",
         "patchSetId": 2
@@ -328,6 +592,30 @@
       "writtenOn": "2017-08-02T14:37:53Z",
       "side": 1,
       "message": "IMHO TriggerPipelineHandler would be a better name. It doesn\u0027t just fetch the initial data, it also filters test results, creates NDB entities and will also trigger FindIt re-run tasks.",
+      "range": {
+        "startLine": 12,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 49
+      },
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dd52813_b0584826",
+        "filename": "appengine/flake-predictor/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-03T10:11:33Z",
+      "side": 1,
+      "message": "Do you think this rename should extend to the py file as well?",
+      "parentUuid": "2e17ba16_ab606c82",
       "range": {
         "startLine": 12,
         "startChar": 26,
