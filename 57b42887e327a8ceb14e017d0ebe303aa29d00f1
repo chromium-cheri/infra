@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "63d10a10_66639c81",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-03T22:59:11Z",
+      "side": 1,
+      "message": "I have accepted Roberto\u0027s suggestion and removed this map.",
+      "parentUuid": "17287136_af2521f0",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "57b42887e327a8ceb14e017d0ebe303aa29d00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08be76dc_3ac8dc34",
         "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "57b42887e327a8ceb14e017d0ebe303aa29d00f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc857c0f_e0197f15",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-03T22:59:11Z",
+      "side": 1,
+      "message": "Good idea! Done.",
+      "parentUuid": "08be76dc_3ac8dc34",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "57b42887e327a8ceb14e017d0ebe303aa29d00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "364f22e4_b52c3424",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-03T22:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8ba85cd_3a7e5f4b",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 7
+      },
+      "revId": "57b42887e327a8ceb14e017d0ebe303aa29d00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42842848_9111879c",
         "filename": "appengine/findit/templates/change_auto_revert_setting.html",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "57b42887e327a8ceb14e017d0ebe303aa29d00f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0368eb6_e92af41b",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-03T22:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42842848_9111879c",
+      "range": {
+        "startLine": 34,
+        "startChar": 30,
+        "endLine": 34,
+        "endChar": 37
+      },
+      "revId": "57b42887e327a8ceb14e017d0ebe303aa29d00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a13bd130_697f91e0",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-03T22:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7be923fe_2b550ef4",
+      "range": {
+        "startLine": 36,
+        "startChar": 30,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "57b42887e327a8ceb14e017d0ebe303aa29d00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bfa3819_361f5e47",
         "filename": "appengine/findit/templates/change_auto_revert_setting.html",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "57b42887e327a8ceb14e017d0ebe303aa29d00f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73a8ce67_482e045f",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-03T22:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bfa3819_361f5e47",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 126
+      },
+      "revId": "57b42887e327a8ceb14e017d0ebe303aa29d00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
