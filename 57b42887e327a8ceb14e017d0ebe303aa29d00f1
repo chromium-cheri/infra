@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "17287136_af2521f0",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-03T22:18:11Z",
+      "side": 1,
+      "message": "Could this be handled on the UI template instead?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "57b42887e327a8ceb14e017d0ebe303aa29d00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08be76dc_3ac8dc34",
         "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
         "patchSetId": 1
@@ -18,6 +41,98 @@
         "startChar": 0,
         "endLine": 56,
         "endChar": 41
+      },
+      "revId": "57b42887e327a8ceb14e017d0ebe303aa29d00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8ba85cd_3a7e5f4b",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-03T22:18:11Z",
+      "side": 1,
+      "message": "Can we use template instead of js?",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 7
+      },
+      "revId": "57b42887e327a8ceb14e017d0ebe303aa29d00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42842848_9111879c",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-03T22:18:11Z",
+      "side": 1,
+      "message": ": on",
+      "range": {
+        "startLine": 34,
+        "startChar": 30,
+        "endLine": 34,
+        "endChar": 37
+      },
+      "revId": "57b42887e327a8ceb14e017d0ebe303aa29d00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7be923fe_2b550ef4",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-03T22:18:11Z",
+      "side": 1,
+      "message": ": off",
+      "range": {
+        "startLine": 36,
+        "startChar": 30,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "57b42887e327a8ceb14e017d0ebe303aa29d00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bfa3819_361f5e47",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-03T22:18:11Z",
+      "side": 1,
+      "message": "we have the disable button, but we also need an enable button.",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 126
       },
       "revId": "57b42887e327a8ceb14e017d0ebe303aa29d00f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
