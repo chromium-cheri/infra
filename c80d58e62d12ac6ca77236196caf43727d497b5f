@@ -46,6 +46,75 @@
       "revId": "c80d58e62d12ac6ca77236196caf43727d497b5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95945137_5d90d8ba",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-03T23:53:58Z",
+      "side": 1,
+      "message": "Why not add an input textarea on the UI page, and let troopers or admin give a reason why to disable/enable auto-create or auto-commit of reverts? If we do that, we need to rethink about our UI: whether to update them separately with two buttons or just a single button to update them all together. I\u0027d go with the latter one, since it is simpler.\n\nWDYT?",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "c80d58e62d12ac6ca77236196caf43727d497b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6bc53a0_ab8f2912",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-03T23:53:58Z",
+      "side": 1,
+      "message": "this might be confusing. How about \"create_revert\"? Same for other places.",
+      "range": {
+        "startLine": 26,
+        "startChar": 60,
+        "endLine": 26,
+        "endChar": 82
+      },
+      "revId": "c80d58e62d12ac6ca77236196caf43727d497b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "effa4d3a_2cd9a056",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-03T23:53:58Z",
+      "side": 1,
+      "message": "nit: commit_revert?",
+      "range": {
+        "startLine": 38,
+        "startChar": 56,
+        "endLine": 38,
+        "endChar": 76
+      },
+      "revId": "c80d58e62d12ac6ca77236196caf43727d497b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
