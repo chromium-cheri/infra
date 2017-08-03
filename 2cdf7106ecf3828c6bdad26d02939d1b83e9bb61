@@ -166,6 +166,24 @@
     },
     {
       "key": {
+        "uuid": "5ae63a68_a2e3cfd7",
+        "filename": "appengine/flake-predictor/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-03T11:57:03Z",
+      "side": 1,
+      "message": "Still see it in patchset 4.",
+      "parentUuid": "f788fe85_9bd99032",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "097a462a_f6b58c0f",
         "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
         "patchSetId": 2
@@ -233,6 +251,30 @@
       "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e1ebe4f_86165604",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-03T11:57:03Z",
+      "side": 1,
+      "message": "Still see \"\u003d\u003d True\" in PS4.",
+      "parentUuid": "aae30c49_99585a31",
+      "range": {
+        "startLine": 27,
+        "startChar": 51,
+        "endLine": 27,
+        "endChar": 59
+      },
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -354,6 +396,30 @@
     },
     {
       "key": {
+        "uuid": "079d7288_034f12b0",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-03T11:57:03Z",
+      "side": 1,
+      "message": "Awesome. Much better.\n\nWhy do we need to use a dict and not a list? Is add_input going to be called from multipel threads? In that case len(accumulator)+1 is racy and we need to come up with thread-safe way of computing keys, e.g. you could just concatenate master_name+builder_name+build_number+step_name+test_name.",
+      "parentUuid": "43250391_a3686f3f",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 18
+      },
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28356240_90c536c4",
         "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
         "patchSetId": 2
@@ -383,6 +449,24 @@
       "side": 1,
       "message": "I have tested it and it is not true for all browser_tests. I think it was something like 10 in 1000 browser_test results have a combination of passes and failures and start with a pass. It was usually something like a PASS and TIMEOUT. I think I mentioned this to you and we decided this was negligible enough for browser_tests. I can change the query to check that t.actual just contains a FAIL, CRASH, or TIMEOUT, but as I recall this is a little tricky? Do you have an example of this I could pull from? \n\nOtherwise I will add a comment.",
       "parentUuid": "28356240_90c536c4",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "681f963c_998197cc",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-03T11:57:03Z",
+      "side": 1,
+      "message": "It\u0027s okay to ignore those \"strange\" results, but we need to modify the query to filter them out, e.g.\n\n  // Only allow results results where last result is PASS and rest is not PASS.\n  t.actual[offset(array_length(t.actual)-1)] \u003d 2 and\n  // Everything else is not PASS.\n  (select count(a) from t.actual a where a !\u003d 2) \u003d array_length(t.actual) - 1 and\n\nand given that this will only leave results that has [fail* pass], you can just check that the length of the array is more than one to guarantee that this is a failure:\n\n  array_length(t.actual) \u003e 1",
+      "parentUuid": "3971e0d9_130f814a",
       "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -424,6 +508,24 @@
     },
     {
       "key": {
+        "uuid": "98a80619_6c9d4772",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-03T11:57:03Z",
+      "side": 1,
+      "message": "Thanks for adding the comment, but please add another sentence that explains that we need to make sure that results from those other steps may come in all forms and shapes and we\u0027ll need to filter out the ones that do not follow the logic that we rely on, e.g. FAIL FAIL ... PASS structure.",
+      "parentUuid": "fbe04759_c43e6848",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "175c456d_92ba743a",
         "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
         "patchSetId": 2
@@ -435,6 +537,24 @@
       "writtenOn": "2017-08-02T16:09:22Z",
       "side": 1,
       "message": "You could use chops_beam here and it would be a little nicer:\n\np \u003d chops_beam.EventPipeline()\n_ \u003d (p | chops_beam.BQRead(q) | ...)",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "579cd97c_927235e6",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-03T11:57:03Z",
+      "side": 1,
+      "message": "How does one import chops_beam from an AppEngine app? It\u0027s located inside https://chromium.googlesource.com/infra/infra/+/master/packages subdirectory, which seems to suggest that it should be mirrored into a separate repository and imported into ENV like infra_libs is. Yes, I haven\u0027t seen in deps.pyl and therefore it\u0027s not inside ENV. Should we set up mirroring and import it via deps.pyl?\n\nNote that we\u0027ll still need to symlink it either from ENV or from packages into third_party dir in the app because appcfg.py/dev_appeserver.py does not upload/use packages from ENV onto/on the server/devserver and thus the application would fail with an import error.",
+      "parentUuid": "175c456d_92ba743a",
       "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -546,6 +666,24 @@
     },
     {
       "key": {
+        "uuid": "682d4950_748fe06a",
+        "filename": "appengine/flake-predictor/dataflow/test/fetch_initial_data_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-03T11:57:03Z",
+      "side": 1,
+      "message": "Do we have to use util to do assertions? Why not just use standard self.assertEquals assertions? Alternatively you can write your own assertion function that would compare dicts based on https://beam.apache.org/documentation/sdks/pydoc/2.0.0/_modules/apache_beam/testing/util.html. It seems like they are using PTransform for checking things.\n\nAs for mocking, I am pretty sure it\u0027s possible to write a mock that return mock data instead of making actual BQ calls. Please read the sources of beam.io.Read and beam.io.BigQuerySource to understand how they work and what would one need to mock.",
+      "parentUuid": "2659099e_1a64b5f3",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62613cc5_25af6440",
         "filename": "appengine/flake-predictor/dataflow/test/fetch_initial_data_test.py",
         "patchSetId": 2
@@ -578,6 +716,24 @@
       "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56dc11b3_202c036a",
+        "filename": "appengine/flake-predictor/dataflow/test/fetch_initial_data_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-03T11:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c63d9f14_c0c0db44",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
