@@ -15,6 +15,12 @@ from model import wf_config
 from waterfall import waterfall_config
 
 
+_SETTING_NAME_MESSAGE_MAP = {
+    'revert_compile_culprit': 'Auto Create Revert',
+    'commit_gerrit_revert': 'Auto Commit Revert'
+}
+
+
 class ChangeAutoRevertSetting(BaseHandler):
   PERMISSION_LEVEL = Permission.CORP_USER
 
@@ -22,10 +28,13 @@ class ChangeAutoRevertSetting(BaseHandler):
   def HandleGet(self):
     auto_revert_on = waterfall_config.GetActionSettings().get(
         'revert_compile_culprit', False)
+    auto_commit_on = waterfall_config.GetActionSettings().get(
+        'commit_gerrit_revert', False)
     return {
         'template': 'change_auto_revert_setting.html',
         'data': {
-            'auto_revert_on': auto_revert_on
+            'auto_revert_on': auto_revert_on,
+            'auto_commit_on': auto_commit_on
         }
     }
 
@@ -35,13 +44,13 @@ class ChangeAutoRevertSetting(BaseHandler):
     is_admin = users.IsCurrentUserAdmin()
 
     action_settings = copy.deepcopy(waterfall_config.GetActionSettings())
-    revert_compile_culprit_on = json.loads(
-        self.request.params.get('revert_compile_culprit'))
-    if revert_compile_culprit_on:
-      message = 'Enabling Auto Revert.'
-    else:
-      message = 'Disabling Auto Revert.'
-    action_settings['revert_compile_culprit'] = revert_compile_culprit_on
+
+    for setting_name in _SETTING_NAME_MESSAGE_MAP.keys():
+      if setting_name in self.request.params:
+        setting_value = json.loads(self.request.params[setting_name].lower())
+        message = 'Enabling' if setting_value else 'Disabling'
+        message += _SETTING_NAME_MESSAGE_MAP[setting_name]
+        action_settings[setting_name] = setting_value
 
     updated = wf_config.FinditConfig.Get().Update(
         user,
