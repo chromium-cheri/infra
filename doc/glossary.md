@@ -1,0 +1,72 @@
+# Glossary
+
+## Blink
+
+Chrome's rendering engine. Forked from WebKit in 2013.
+
+- [Source](https://chromium.googlesource.com/chromium/src/+/master/third_party/WebKit)
+
+## Buildbot
+
+A continuous integration framework that orchestrates builds. It is currently
+being replaced by [LUCI](#LUCI).
+
+- [Homepage](https://buildbot.net/)
+- [Documentation](http://docs.buildbot.net/current/index.html)
+
+## Chops
+
+Short for Chrome Operations.
+
+## Gerrit
+
+The current code review system.
+
+Named after Dutch designer Gerrit Rietveld.
+
+- https://chromium-review.googlesource.com
+
+## Go
+
+A compiled language used by all new projects in [Chops](#Chops). [LUCI](#LUCI) and
+[Sheriff-o-Matic](#Sheriff-o-Matic) are written in Go, for example.
+
+## LUCI
+
+Stands for Layered Continuous Integration.
+
+- [GitHub project](https://github.com/luci)
+- [Documentation (forthcoming)](http://luci.github.io/)
+
+## PolyGerrit
+
+A Polymer front-end for [Gerrit](#Gerrit).
+
+## Python
+
+Is the language much of infra's tools are built with, however new projects
+must use [Go](#Go).
+
+Much of WebKit and W3C's infrastructure is written in Python.
+
+## Recipe
+
+These are [Python](#Python) source files written within the recipe framework.
+
+## Rietveld
+
+The deprecated code review system Chromium used for many years.
+
+Named after Dutch designer Gerrit Rietveld.
+
+- https://codereview.chromium.org/
+
+## Sheriff
+
+A sheriff is someone who monitors builds to make sure the tree is always green.
+
+## Sheriff-o-Matic
+
+A tool to make the lives of Chromium [Sherrifs](#Sheriff) easier.
+
+- https://sheriff-o-matic.appspot.com
