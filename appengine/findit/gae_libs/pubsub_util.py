@@ -28,3 +28,22 @@ def PublishMessagesToTopic(messages_data, topic):  # pragma: no cover.
     messages.append({'data': base64.b64encode(message_data)})
   return CreatePubSubClient().projects().topics().publish(
       topic=topic, body={'messages': messages}).execute()
+
+
+def PullMessageFromTopic(
+    subscription_name, max_messages=10):  # pragma: no cover.
+  subscription = CreatePubSubClient().projects().subscriptions()
+  results = subscription.pull(
+      subscription=subscription_name,
+      body={'returnImmediately': True, 'maxMessages': max_messages}).execute()
+
+  ack_ids = [result['ackId'] for result in results['receivedMessages']]
+  messages = [result['message'] for result in results['receivedMessages']]
+  if not messages:
+    return messages
+
+  # Acknowledge received messages. If you do not acknowledge, Pub/Sub will
+  # redeliver the message.
+  subscription.acknowledge(
+      subscription=subscription_name, body={'ackIds': ack_ids}).execute()
+  return messages
