@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17b84e21_cb112f3a",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-03T00:54:27Z",
+      "side": 1,
+      "message": "Can \u0027.append(\u0027 fit in above line?",
+      "range": {
+        "startLine": 872,
+        "startChar": 0,
+        "endLine": 873,
+        "endChar": 44
+      },
+      "revId": "9f0cd9b028fc80bb261977a4a67a63055f508c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7989fd94_9b4c7246",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-03T00:54:27Z",
+      "side": 1,
+      "message": "What\u0027s wrong with using \u0027max(justification_dict[\u0027hints\u0027].values())\u0027 here?",
+      "range": {
+        "startLine": 884,
+        "startChar": 36,
+        "endLine": 884,
+        "endChar": 37
+      },
+      "revId": "9f0cd9b028fc80bb261977a4a67a63055f508c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
