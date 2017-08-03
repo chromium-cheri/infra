@@ -561,6 +561,24 @@
     },
     {
       "key": {
+        "uuid": "f734b7ce_c7d25d52",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-03T17:05:21Z",
+      "side": 1,
+      "message": "I have done all that already: https://codesearch.chromium.org/chromium/infra/bootstrap/deps.pyl?q\u003ddeps.pyl\u0026sq\u003dpackage:chromium\u0026l\u003d82",
+      "parentUuid": "579cd97c_927235e6",
+      "revId": "2cdf7106ecf3828c6bdad26d02939d1b83e9bb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bcdcfffc_7a3082f1",
         "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
         "patchSetId": 2
