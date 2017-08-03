@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08be76dc_3ac8dc34",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-03T00:46:33Z",
+      "side": 1,
+      "message": "I am finding this flow a bit hard to follow.\n\nWhy not\nSETTING_NAME_MESSAGE_MAP \u003d {\n    \u0027revert_compile_culprit\u0027: \u0027Auto Create Revert\u0027,\n    \u0027commit_gerrit_revert\u0027 : \u0027Auto Commit Revert\u0027\n}\n\nfor setting_name in [\u0027revert_compile_culprit\u0027, \u0027commit_gerrit_revert\u0027]:\n  if setting_name in self.request.params:\n    setting_value \u003d json.loads(self.request.params[setting_name].lower())\n    message \u003d \u0027Enabling\u0027 if setting_value else \u0027Disabling\u0027\n    message +\u003d SETTING_NAME_MESSAGE_MAP[setting_name]",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "57b42887e327a8ceb14e017d0ebe303aa29d00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
