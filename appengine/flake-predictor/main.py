@@ -1,4 +1,12 @@
+# Copyright 2017 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+
 import webapp2
+
+from dataflow.fetch_initial_data import TriggerPipelineHandler
+
 
 class MainPage(webapp2.RequestHandler):
     def get(self):
@@ -7,4 +15,5 @@ class MainPage(webapp2.RequestHandler):
 
 app = webapp2.WSGIApplication([
     ('/', MainPage),
+    ('/cron/trigger-pipeline', TriggerPipelineHandler)
 ], debug=True)
