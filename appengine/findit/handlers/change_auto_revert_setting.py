@@ -15,6 +15,12 @@ from model import wf_config
 from waterfall import waterfall_config
 
 
+_PARAMETER_MESSAGE_MAP = {
+    'true': 'Enabling',
+    'false': 'Disabling'
+}
+
+
 class ChangeAutoRevertSetting(BaseHandler):
   PERMISSION_LEVEL = Permission.CORP_USER
 
@@ -22,10 +28,13 @@ class ChangeAutoRevertSetting(BaseHandler):
   def HandleGet(self):
     auto_revert_on = waterfall_config.GetActionSettings().get(
         'revert_compile_culprit', False)
+    auto_commit_on = waterfall_config.GetActionSettings().get(
+        'commit_gerrit_revert', False)
     return {
         'template': 'change_auto_revert_setting.html',
         'data': {
-            'auto_revert_on': auto_revert_on
+            'auto_revert_on': auto_revert_on,
+            'auto_commit_on': auto_commit_on
         }
     }
 
@@ -35,13 +44,23 @@ class ChangeAutoRevertSetting(BaseHandler):
     is_admin = users.IsCurrentUserAdmin()
 
     action_settings = copy.deepcopy(waterfall_config.GetActionSettings())
-    revert_compile_culprit_on = json.loads(
-        self.request.params.get('revert_compile_culprit'))
-    if revert_compile_culprit_on:
-      message = 'Enabling Auto Revert.'
-    else:
-      message = 'Disabling Auto Revert.'
-    action_settings['revert_compile_culprit'] = revert_compile_culprit_on
+    revert_compile_culprit = self.request.params.get(
+        'revert_compile_culprit')
+    commit_gerrit_revert = self.request.params.get(
+        'commit_gerrit_revert')
+
+    if revert_compile_culprit:
+      message = '%s Auto Create Revert.' % _PARAMETER_MESSAGE_MAP.get(
+          revert_compile_culprit.lower(), '')
+      action_settings['revert_compile_culprit'] = json.loads(
+          revert_compile_culprit.lower())
+
+
+    if commit_gerrit_revert:
+      message = '%s Auto Commit Revert.' % _PARAMETER_MESSAGE_MAP.get(
+          commit_gerrit_revert.lower(), '')
+      action_settings['commit_gerrit_revert'] = json.loads(
+          commit_gerrit_revert.lower())
 
     updated = wf_config.FinditConfig.Get().Update(
         user,

@@ -1,33 +1,52 @@
 <!DOCTYPE html>
 <head>
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
-  <title>Change Auto Revert Setting</title>
+  <title>Change Auto Revert Settings</title>
   <meta charset="utf-8">
-  <link rel="stylesheet" href="/common.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
   <script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
   <link rel="import" href="/ui/elements/findit-app.html">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-</head>
   <script>
     $(function() {
+      document.getElementById('app').userInfo = {{ (user_info or {}) | tojson | safe }};
+
       var auto_revert_enabled = '{{ auto_revert_on }}';
       if (auto_revert_enabled != 'True') {
         // auto_revert is disabled.
-        $('#submit_button').attr('value', 'true');
-        $('#submit_button').text("Enable Auto Revert");
+        $('#submit_button_revert').attr('value', 'true');
+        $('#submit_button_revert').text("Enable Auto Create Revert");
+      }
+
+      var auto_commit_enabled = '{{ auto_commit_on }}';
+      if (auto_commit_enabled != 'True') {
+        // auto_commit is disabled.
+        $('#submit_button_commit').attr('value', 'true');
+        $('#submit_button_commit').text("Enable Auto Commit Revert");
       }
     });
   </script>
+</head>
 <body>
-  {% if auto_revert_on %}
-    <h1>Auto Revert is On.</h1>
-  {% else %}
-    <h1>Auto Revert is Off.</h1>
-  {% endif %}
-  <br><br>
-  <form id="change-auto-revert-setting-form" action="/waterfall/change-auto-revert-setting" method="post">
-    <input type="hidden" name="xsrf_token" value="{{xsrf_token}}"/>
-    <button type="submit" id="submit_button" name="revert_compile_culprit" value="false">Disable Auto Revert</button>
-  </form>
+  <findit-app id="app" login-required="true">
+    <form id="change-auto-revert-setting-form" action="/waterfall/change-auto-revert-setting" method="post">
+      <input type="hidden" name="xsrf_token" value="{{xsrf_token}}"/>
+      {% if auto_revert_on %}
+        <h1>Auto Create Revert is On.</h1>
+      {% else %}
+        <h1>Auto Create Revert is Off.</h1>
+      {% endif %}
+      <br><br>
+      <button type="submit" id="submit_button_revert" name="revert_compile_culprit" value="false">Disable Auto Revert</button>
+      <br><br><br><br>
+      {% if auto_commit_on %}
+        <h1>Auto Commit Revert is On.</h1>
+      {% else %}
+        <h1>Auto Commit Revert is Off.</h1>
+      {% endif %}
+      <br><br>
+      <button type="submit" id="submit_button_commit" name="commit_gerrit_revert" value="false">Disable Auto Commit</button>
+    </form>
+  </findit-app>>
+
 
 </body>

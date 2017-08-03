@@ -27,6 +27,7 @@ class ChangeAutoRevertSettingTest(wf_testcase.WaterfallTestCase):
 
     expected_response = {
         'auto_revert_on': True,
+        'auto_commit_on': True,
         'xsrf_token': response.json_body.get('xsrf_token')
     }
     self.assertEqual(200, response.status_int)
@@ -37,6 +38,17 @@ class ChangeAutoRevertSettingTest(wf_testcase.WaterfallTestCase):
     self.mock_current_user(user_email='test@google.com', is_admin=False)
 
     params = {'xsrf_token': 'token', 'revert_compile_culprit': 'false'}
+
+    response = self.test_app.post(
+        '/change-auto-revert-setting?format=json', params=params)
+    redirect_url = '/waterfall/change-auto-revert-setting'
+    self.assertTrue(response.headers.get('Location', '').endswith(redirect_url))
+
+  @mock.patch.object(token, 'ValidateAuthToken', return_value=(True, False))
+  def testChangeAutoRevertSettingPostDisableCommit(self, _):
+    self.mock_current_user(user_email='test@google.com', is_admin=False)
+
+    params = {'xsrf_token': 'token', 'commit_gerrit_revert': 'false'}
 
     response = self.test_app.post(
         '/change-auto-revert-setting?format=json', params=params)
