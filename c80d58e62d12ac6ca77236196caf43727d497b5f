@@ -22,6 +22,30 @@
       "revId": "c80d58e62d12ac6ca77236196caf43727d497b5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d92e2104_fafb57b3",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-03T23:52:35Z",
+      "side": 1,
+      "message": "Since we use buttons to send request to handler, I think each time only one setting should be updated.",
+      "parentUuid": "3e1de98c_ab2bb84e",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "c80d58e62d12ac6ca77236196caf43727d497b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
