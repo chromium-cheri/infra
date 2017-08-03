@@ -6,17 +6,39 @@
         display: none !important;
       }
       .incident {
+        display: table;
+        position: absolute;
+        top: 19px;
         left: var(--incident-left);
         width: var(--incident-width);
       }
+      .left {
+        border-bottom-left-radius: 10px;
+        border-top-left-radius: 10px;
+      }
+      .red {
+        background-color: red;
+      }
+      .center,
+      .right,
+      .left {
+        display: table-cell;
+        height: 10px;
+        width: 5px;
+      }
+      .right {
+        border-bottom-right-radius: 10px;
+        border-top-right-radius: 10px;
+      }
+      .yellow {
+        background-color: gold;
+      }
     </style>
     <link rel="stylesheet" type="text/css" href="/static/icons.css">
-    <div class="container">
-      <i id="jsIncident" class="incident">
-        <i id="jsLeft" class$="left [[_computeColor(incident)]]"></i>
-        <i id="jsRight" class$="right [[_computeColor(incident)]]"></i>
-      </i>
-    </div>
+    <i id="jsIncident" class="incident">
+      <i id="jsLeft" class$="left [[_computeColor(incident)]]"></i>
+      <i id="jsRight" class$="right [[_computeColor(incident)]]"></i>
+    </i>
   </template>
   <script>
     'use strict';
