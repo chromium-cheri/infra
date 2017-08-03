@@ -10,8 +10,6 @@ from analysis.linear.changelist_features.top_frame_index import (
     TopFrameIndexFeature)
 from analysis.linear.changelist_features.touch_crashed_component import (
     TouchCrashedComponentFeature)
-from analysis.linear.changelist_features.touch_crashed_directory import (
-    TouchCrashedDirectoryFeature)
 from analysis.linear.changelist_features.touch_crashed_file import (
     TouchCrashedFileFeature)
 from analysis.linear.changelist_features.touch_crashed_file_meta import (
@@ -43,7 +41,6 @@ class PredatorForUMASamplingProfiler(PredatorApp):
             'TopFrameIndex': Weight(1.),
             'TouchCrashedFile': Weight(1.),
         }),
-        'TouchCrashedDirectory': Weight(1.),
         'TouchCrashedComponent': Weight(0.),
         'NumberOfTouchedFiles': Weight(0.5)
     })
@@ -56,7 +53,6 @@ class PredatorForUMASamplingProfiler(PredatorApp):
                                       top_frame_index_feature,
                                       touch_crashed_file_feature],
                                      include_renamed_paths=True),
-         TouchCrashedDirectoryFeature(include_test_files=False),
          TouchCrashedComponentFeature(self._component_classifier),
          NumberOfTouchedFilesFeature()])
 
