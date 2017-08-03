@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e83a991d_d621bc89",
+        "filename": "appengine/findit/waterfall/flake/get_changelogs_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-03T21:48:40Z",
+      "side": 1,
+      "message": "Is there a special consideration that we don\u0027t use the api I suggested?\nhttps://cs.chromium.org/chromium/infra/appengine/findit/libs/gitiles/gitiles_repository.py?l\u003d205\n\nBTW, as I mentioned in the meeting, I\u0027d like to remove the PullChangeLog pipeline for the existing heuristic analysis, and switch to the above api?",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 49
+      },
+      "revId": "2165bb4509faba20fa0d9f886a2aa4892637b372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
