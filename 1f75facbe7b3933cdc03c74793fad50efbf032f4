@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54f952a6_6c944c7b",
+        "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-03T21:25:03Z",
+      "side": 1,
+      "message": "I suspect that at this point http://godoc.org/github.com/luci/luci-go/common/sync/parallel#WorkPool is going to be simpler",
+      "revId": "1f75facbe7b3933cdc03c74793fad50efbf032f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "317db1f6_7e4e5b8d",
+        "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-03T21:25:03Z",
+      "side": 1,
+      "message": "I think this might be more clearly written as:\n\n\n  defer close(done)  // done is always closed when this function exits.\n  keys :\u003d make([]*datastore.Key, 0, 500)\n  doDelete :\u003d func() {\n    keys2 :\u003d keys\n    taskC \u003c- func() error {\n      // ...\n    }\n  }\n  for key :\u003d range keyCh {  // loop terminates when channel closes\n    keys \u003d append(keys, key)\n    if len(keys) \u003d\u003d 500 {\n      doDelete()\n      keys \u003d make([]*datastore.Key, 0, 500)\n    }\n  }\n  if len(keys) \u003e 0 {\n    doDelete()\n  }\n\n\nAnd then synchronizing on done is just:\n\n  \u003c-done\n\nIn fact, I would put this in the body of the WorkPool function, and have the datastore query be the separate goroutine. So the code skeleton will look like:\n\n  var queryErr error\n  keyCh :\u003d make(chan *datastore.Key, 1000)\n\n  // query runs in parallel, stuffing keys into the channel. \n  go func() {\n   defer close(keyCh)\n   queryErr \u003d datastore.Run(..., func() { keyCh \u003c- keys })\n  )()\n\n  err :\u003d WorkPool(..., func(taskC) {\n    // loop over keyCh, dispatch batched deletions to taskC\n  })\n\n  // You may want to log/combine both of these errors, probably logging the query error first.\n  if err !\u003d nil { return err } // deletes failed\n  return queryErr  // maybe the query failed",
+      "revId": "1f75facbe7b3933cdc03c74793fad50efbf032f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
