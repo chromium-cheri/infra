@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e918ef58_d11bae2f",
+        "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-04T21:09:48Z",
+      "side": 1,
+      "message": "this use of done isn\u0027t needed; WorkPool already blocks on the callback\u0027s completion.",
+      "revId": "5eac94024f3120cf5e816cf26be6622565d8cc5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
