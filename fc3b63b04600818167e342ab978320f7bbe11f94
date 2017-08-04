@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a4b74030_8891e0a4",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-04T23:25:38Z",
+      "side": 1,
+      "message": "I added a check. Although on the page this field is required",
+      "parentUuid": "24d0bfc8_ed3de4d6",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 11
+      },
+      "revId": "fc3b63b04600818167e342ab978320f7bbe11f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee096179_e0d4aecb",
         "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "fc3b63b04600818167e342ab978320f7bbe11f94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc8e5be4_d4c223eb",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-04T23:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee096179_e0d4aecb",
+      "range": {
+        "startLine": 56,
+        "startChar": 39,
+        "endLine": 56,
+        "endChar": 73
+      },
+      "revId": "fc3b63b04600818167e342ab978320f7bbe11f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "aa9910a5_09dde602",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-04T23:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e8b775a_c0301a62",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 124
+      },
+      "revId": "fc3b63b04600818167e342ab978320f7bbe11f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9a2f9ae_320a83b2",
         "filename": "appengine/findit/templates/change_auto_revert_setting.html",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "55a103f3_94b47a13",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-04T23:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9a2f9ae_320a83b2",
+      "range": {
+        "startLine": 27,
+        "startChar": 30,
+        "endLine": 27,
+        "endChar": 50
+      },
+      "revId": "fc3b63b04600818167e342ab978320f7bbe11f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "491d7b5f_fb933fbf",
         "filename": "appengine/findit/ui/elements/findit-app.html",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "fc3b63b04600818167e342ab978320f7bbe11f94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a17987b2_4f72343b",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-04T23:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "491d7b5f_fb933fbf",
+      "range": {
+        "startLine": 51,
+        "startChar": 72,
+        "endLine": 51,
+        "endChar": 79
+      },
+      "revId": "fc3b63b04600818167e342ab978320f7bbe11f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
