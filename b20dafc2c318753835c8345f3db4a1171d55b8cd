@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2970fd44_85f9b695",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-08-04T17:44:33Z",
+      "side": 1,
+      "message": "considered, but then how do you keep the two in sync? :(",
+      "parentUuid": "9e7b0e04_18af78ec",
+      "range": {
+        "startLine": 25,
+        "startChar": 27,
+        "endLine": 25,
+        "endChar": 46
+      },
+      "revId": "b20dafc2c318753835c8345f3db4a1171d55b8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "152007bc_eafc0aa7",
         "filename": "recipes/recipe_modules/infra_checkout/api.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0003b35e_8d136362",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-08-04T17:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "152007bc_eafc0aa7",
+      "range": {
+        "startLine": 39,
+        "startChar": 42,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "b20dafc2c318753835c8345f3db4a1171d55b8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ccec6ff_c19f5114",
         "filename": "recipes/recipe_modules/infra_checkout/api.py",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "b20dafc2c318753835c8345f3db4a1171d55b8cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5750739e_c66ec3ec",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-08-04T17:44:33Z",
+      "side": 1,
+      "message": "made it required arg.",
+      "parentUuid": "3ccec6ff_c19f5114",
+      "range": {
+        "startLine": 57,
+        "startChar": 42,
+        "endLine": 57,
+        "endChar": 52
+      },
+      "revId": "b20dafc2c318753835c8345f3db4a1171d55b8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
