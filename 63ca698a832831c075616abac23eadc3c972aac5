@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "313c5b4c_522d17f2",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/fetch_initial_data.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-04T19:30:19Z",
+      "side": 1,
+      "message": "Please rename file and corresponding test to match handler class name: trigger_pipeline_handler.py and trigger_pipeline_handler_test.py.",
+      "revId": "63ca698a832831c075616abac23eadc3c972aac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4b1c520_dd6cfc22",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/fetch_initial_data.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-04T19:30:19Z",
+      "side": 1,
+      "message": "I wonder if this can be implemented as\n\n  return sum(accumulators)",
+      "revId": "63ca698a832831c075616abac23eadc3c972aac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
