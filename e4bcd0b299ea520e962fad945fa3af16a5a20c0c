@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9a4db639_8cc67303",
+        "filename": "appengine/flake-predictor/app.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-04T15:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ad4df31_665f7a2b",
+      "revId": "e4bcd0b299ea520e962fad945fa3af16a5a20c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60518d13_50a37e66",
         "filename": "appengine/flake-predictor/app.yaml",
         "patchSetId": 4
@@ -54,6 +72,42 @@
     },
     {
       "key": {
+        "uuid": "e21fd5a1_9bed509b",
+        "filename": "appengine/flake-predictor/app.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-04T15:35:33Z",
+      "side": 1,
+      "message": "I don\u0027t but I\u0027ll look into adding it :)",
+      "parentUuid": "54a444d1_db0f1e68",
+      "revId": "e4bcd0b299ea520e962fad945fa3af16a5a20c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d32df65_a2736afc",
+        "filename": "appengine/flake-predictor/app.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-04T15:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60518d13_50a37e66",
+      "revId": "e4bcd0b299ea520e962fad945fa3af16a5a20c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b812caac_74789750",
         "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
         "patchSetId": 4
@@ -65,6 +119,24 @@
       "writtenOn": "2017-08-03T17:05:21Z",
       "side": 1,
       "message": "Why?",
+      "revId": "e4bcd0b299ea520e962fad945fa3af16a5a20c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e8d4c05_880a39b0",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-04T15:35:33Z",
+      "side": 1,
+      "message": "As far as I understand the modules in ENV are not necessarily included in dev_appserver and the production server. If we want to use some of these modules then we must link to them directly from the app (this is why we have a third_party folder) and use path manipulations to import them. Otherwise we get import errors when trying to deploy the app.",
+      "parentUuid": "b812caac_74789750",
       "revId": "e4bcd0b299ea520e962fad945fa3af16a5a20c0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -91,6 +163,30 @@
       "revId": "e4bcd0b299ea520e962fad945fa3af16a5a20c0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "920ceb1c_d71b2b87",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-04T15:35:33Z",
+      "side": 1,
+      "message": "Changed the accumulator to a list so no need for unique keys!",
+      "parentUuid": "0031cb3d_ef68c956",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "e4bcd0b299ea520e962fad945fa3af16a5a20c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "96f4d646_bf4dac39",
+        "filename": "appengine/flake-predictor/dataflow/fetch_initial_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-04T15:35:33Z",
+      "side": 1,
+      "message": "Done! Had some caching errors with ndb. Turns out each thread gets its own in-context cache and because dataflow runs in parallel I had to turn off in-context caching for the request manager or else old versions of the manager would be loaded depending on the thread and its cached version. Glad to catch this early!",
+      "parentUuid": "254cad29_8016c3d0",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "e4bcd0b299ea520e962fad945fa3af16a5a20c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d4d8808_b0b455c5",
         "filename": "appengine/flake-predictor/dataflow/test/fetch_initial_data_test.py",
         "patchSetId": 4
@@ -161,6 +281,30 @@
       "revId": "e4bcd0b299ea520e962fad945fa3af16a5a20c0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30bf8f4a_07b197e6",
+        "filename": "appengine/flake-predictor/dataflow/test/fetch_initial_data_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-04T15:35:33Z",
+      "side": 1,
+      "message": "Neat, thanks",
+      "parentUuid": "2d4d8808_b0b455c5",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 54
+      },
+      "revId": "e4bcd0b299ea520e962fad945fa3af16a5a20c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
