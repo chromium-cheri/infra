@@ -22,6 +22,30 @@
       "revId": "353e3e85d4d1fd2c53db5c5fc9628a8f0eb4d92d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "862ea3d5_b4709f4c",
+        "filename": "go/src/infra/third_party/govanityurls/README.chrome_infra",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2017-08-04T00:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa30c776_734f24b4",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 96
+      },
+      "revId": "353e3e85d4d1fd2c53db5c5fc9628a8f0eb4d92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
