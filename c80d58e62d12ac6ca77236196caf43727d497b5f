@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "678a0e29_8d947d69",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-04T00:44:56Z",
+      "side": 1,
+      "message": "Sounds Good. \n\nAnd actually I think auto_revert should be over power auto_commit. So just disable auto_revert should be enough.",
+      "parentUuid": "95945137_5d90d8ba",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "c80d58e62d12ac6ca77236196caf43727d497b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6bc53a0_ab8f2912",
         "filename": "appengine/findit/templates/change_auto_revert_setting.html",
         "patchSetId": 2
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ec51a1d1_883647cf",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-04T00:44:56Z",
+      "side": 1,
+      "message": "I\u0027ll keep this since it\u0027s the same as the config name.",
+      "parentUuid": "b6bc53a0_ab8f2912",
+      "range": {
+        "startLine": 26,
+        "startChar": 60,
+        "endLine": 26,
+        "endChar": 82
+      },
+      "revId": "c80d58e62d12ac6ca77236196caf43727d497b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "effa4d3a_2cd9a056",
         "filename": "appengine/findit/templates/change_auto_revert_setting.html",
         "patchSetId": 2
@@ -106,6 +154,30 @@
       "writtenOn": "2017-08-03T23:53:58Z",
       "side": 1,
       "message": "nit: commit_revert?",
+      "range": {
+        "startLine": 38,
+        "startChar": 56,
+        "endLine": 38,
+        "endChar": 76
+      },
+      "revId": "c80d58e62d12ac6ca77236196caf43727d497b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e07299a3_7947c1d5",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-04T00:44:56Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "effa4d3a_2cd9a056",
       "range": {
         "startLine": 38,
         "startChar": 56,
