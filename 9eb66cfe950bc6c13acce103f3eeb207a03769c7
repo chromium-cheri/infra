@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23306672_5373f479",
+        "filename": "appengine/flake-predictor/app.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-04T16:34:45Z",
+      "side": 1,
+      "message": "Still here!",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 2
+      },
+      "revId": "9eb66cfe950bc6c13acce103f3eeb207a03769c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76fdeda6_bd35138b",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/fetch_initial_data.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-04T16:34:45Z",
+      "side": 1,
+      "message": "Sergiy, do we have our preferred import order documented anywhere?",
+      "revId": "9eb66cfe950bc6c13acce103f3eeb207a03769c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "478c3e92_21a5e567",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/fetch_initial_data.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-04T16:34:45Z",
+      "side": 1,
+      "message": "This is fine. I just looked it up again, and the problem I was thinking about is not that the Combine function may be called on the same element twice, but that it may be called multiple times with different subsets of elements. So, it should be commutative and associative, which this satisfies.",
+      "revId": "9eb66cfe950bc6c13acce103f3eeb207a03769c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8413d10b_c2d72a4c",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/fetch_initial_data.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-04T16:34:45Z",
+      "side": 1,
+      "message": "You should use chops_beam here too!",
+      "revId": "9eb66cfe950bc6c13acce103f3eeb207a03769c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "298cfa63_f90d76b4",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/test/fetch_initial_data_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-04T16:34:45Z",
+      "side": 1,
+      "message": "Store these in variables, \"accepted_test_result\" and \"bad_test_result\" or something of the like (\"skipped_test_result\" or whatever could be good too). This is great for two reasons:\n\n1. Someone decides to change the test case. Now, they have to change two values instead of one. This can lead to mistakes and bugs.\n2. It makes the code more readable and self-documenting.\n\nActually, I see that you use the same test results below, so you can create and store these on the test class in setUp(). Then you have access to self.skipped_test_result, self.passed_test_result, etc.",
+      "range": {
+        "startLine": 34,
+        "startChar": 29,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "9eb66cfe950bc6c13acce103f3eeb207a03769c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eb8d375_209f1e28",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/test/fetch_initial_data_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-04T16:34:45Z",
+      "side": 1,
+      "message": "Magic numbers. Can you do something that will indicate to the reader what these numbers refer to? Maybe use the constants from the script.",
+      "revId": "9eb66cfe950bc6c13acce103f3eeb207a03769c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d25b487e_1ce46aba",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/test/fetch_initial_data_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-04T16:34:45Z",
+      "side": 1,
+      "message": "Make you can create a helper function to assist here? Something like \"assert_entity_generated_correctly(entity, element)\". It looks like you\u0027d use this below as well.",
+      "revId": "9eb66cfe950bc6c13acce103f3eeb207a03769c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
