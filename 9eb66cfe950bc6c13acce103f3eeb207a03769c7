@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "456e6f6e_38d240d8",
+        "filename": "appengine/flake-predictor/app.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-04T17:21:01Z",
+      "side": 1,
+      "message": "It never ends! (I will definitely look into highlighting trailing whitespace)",
+      "parentUuid": "23306672_5373f479",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 2
+      },
+      "revId": "9eb66cfe950bc6c13acce103f3eeb207a03769c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76fdeda6_bd35138b",
         "filename": "appengine/flake-predictor/dataflow_pipeline/fetch_initial_data.py",
         "patchSetId": 5
@@ -36,6 +60,24 @@
       "writtenOn": "2017-08-04T16:34:45Z",
       "side": 1,
       "message": "Sergiy, do we have our preferred import order documented anywhere?",
+      "revId": "9eb66cfe950bc6c13acce103f3eeb207a03769c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aee9e7f8_87f202b0",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/fetch_initial_data.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-04T17:21:01Z",
+      "side": 1,
+      "message": "We actually talked about this earlier! I ordered it as we discussed but it would be helpful if it was indeed documented somewhere...",
+      "parentUuid": "76fdeda6_bd35138b",
       "revId": "9eb66cfe950bc6c13acce103f3eeb207a03769c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "3500a77e_8d917e89",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/fetch_initial_data.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-04T17:21:01Z",
+      "side": 1,
+      "message": "Ah okay I see what you mean.",
+      "parentUuid": "478c3e92_21a5e567",
+      "revId": "9eb66cfe950bc6c13acce103f3eeb207a03769c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8413d10b_c2d72a4c",
         "filename": "appengine/flake-predictor/dataflow_pipeline/fetch_initial_data.py",
         "patchSetId": 5
@@ -70,6 +130,24 @@
       "writtenOn": "2017-08-04T16:34:45Z",
       "side": 1,
       "message": "You should use chops_beam here too!",
+      "revId": "9eb66cfe950bc6c13acce103f3eeb207a03769c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbd2b7e8_33b0c591",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/fetch_initial_data.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-04T17:21:01Z",
+      "side": 1,
+      "message": "You mean the EventsPipeline?",
+      "parentUuid": "8413d10b_c2d72a4c",
       "revId": "9eb66cfe950bc6c13acce103f3eeb207a03769c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -116,6 +194,48 @@
     },
     {
       "key": {
+        "uuid": "b5ca554d_65120ffc",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/test/fetch_initial_data_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-04T17:21:01Z",
+      "side": 1,
+      "message": "Okay, I\u0027ve created the variables as you suggested and I refactored the tests a bit to all use the same entities. Before they varied as this test didn\u0027t need all the fields filled out but I think it looks a lot cleaner now.",
+      "parentUuid": "298cfa63_f90d76b4",
+      "range": {
+        "startLine": 34,
+        "startChar": 29,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "9eb66cfe950bc6c13acce103f3eeb207a03769c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "462f9a85_404ab917",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/test/fetch_initial_data_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-04T17:21:01Z",
+      "side": 1,
+      "message": "Yep! I\u0027ve changed it so they pull from the Enum I defined",
+      "parentUuid": "9eb8d375_209f1e28",
+      "revId": "9eb66cfe950bc6c13acce103f3eeb207a03769c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d25b487e_1ce46aba",
         "filename": "appengine/flake-predictor/dataflow_pipeline/test/fetch_initial_data_test.py",
         "patchSetId": 5
@@ -130,6 +250,24 @@
       "revId": "9eb66cfe950bc6c13acce103f3eeb207a03769c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5debb407_a9b5bd6b",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/test/fetch_initial_data_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-04T17:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d25b487e_1ce46aba",
+      "revId": "9eb66cfe950bc6c13acce103f3eeb207a03769c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
