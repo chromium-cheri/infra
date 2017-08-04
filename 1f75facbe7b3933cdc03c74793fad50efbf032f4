@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "10600169_54dbf2ba",
+        "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-04T07:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54f952a6_6c944c7b",
+      "revId": "1f75facbe7b3933cdc03c74793fad50efbf032f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "317db1f6_7e4e5b8d",
         "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "1f75facbe7b3933cdc03c74793fad50efbf032f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df156d24_faba2613",
+        "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-04T07:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "317db1f6_7e4e5b8d",
+      "revId": "1f75facbe7b3933cdc03c74793fad50efbf032f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
