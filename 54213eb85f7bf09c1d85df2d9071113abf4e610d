@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95be2033_b4e029ea",
+        "filename": "go/src/infra/monitoring/client/testresults.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-04T22:00:25Z",
+      "side": 1,
+      "message": "in-process cache isn\u0027t as useful with the analyzers running on appengine. This would probably be better implemented using memcache so it lives outside of server processes.",
+      "revId": "54213eb85f7bf09c1d85df2d9071113abf4e610d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd6f0b45_0326ee9e",
+        "filename": "go/src/infra/monitoring/client/testresults.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-04T22:00:25Z",
+      "side": 1,
+      "message": "The whole point of using WithTestResults(ctx, *host*) is to avoid hard-coded service locations. Use trc.Host + \"/data/builders\" or similar instead of this string.",
+      "revId": "54213eb85f7bf09c1d85df2d9071113abf4e610d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c9eab5f_51e13cb5",
+        "filename": "go/src/infra/monitoring/client/testresults.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-04T22:00:25Z",
+      "side": 1,
+      "message": "so this only populates the cache at creation time? I guess this avoids concurrent mutations of trCache, but what about results the become available after this client has been created?",
+      "revId": "54213eb85f7bf09c1d85df2d9071113abf4e610d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
