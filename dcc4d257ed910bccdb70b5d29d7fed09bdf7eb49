@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a861229a_f957071b",
+        "filename": "appengine/findit/gae_libs/pubsub_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-04T20:20:42Z",
+      "side": 1,
+      "message": "Adding some unittests with mocking?",
+      "range": {
+        "startLine": 34,
+        "startChar": 40,
+        "endLine": 34,
+        "endChar": 61
+      },
+      "revId": "dcc4d257ed910bccdb70b5d29d7fed09bdf7eb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
