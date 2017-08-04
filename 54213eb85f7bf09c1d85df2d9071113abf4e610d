@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "93e50d55_f7b582be",
+        "filename": "go/src/infra/monitoring/client/testresults.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-08-04T22:14:27Z",
+      "side": 1,
+      "message": "I could use memcache, but we\u0027re still gonna need to get it in memory at some point. Fetching it for each test results call would take too much time.\n\nDo you wanna store it in memory, and then only refresh it once a day? We could do that. That would mean all the different crons would share it, which would lessen the load on test results.",
+      "parentUuid": "95be2033_b4e029ea",
+      "revId": "54213eb85f7bf09c1d85df2d9071113abf4e610d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd6f0b45_0326ee9e",
         "filename": "go/src/infra/monitoring/client/testresults.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "d01422bc_e085ea26",
+        "filename": "go/src/infra/monitoring/client/testresults.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-08-04T22:14:27Z",
+      "side": 1,
+      "message": "Ah yeah, sorry, will change.",
+      "parentUuid": "dd6f0b45_0326ee9e",
+      "revId": "54213eb85f7bf09c1d85df2d9071113abf4e610d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c9eab5f_51e13cb5",
         "filename": "go/src/infra/monitoring/client/testresults.go",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2017-08-04T22:00:25Z",
       "side": 1,
       "message": "so this only populates the cache at creation time? I guess this avoids concurrent mutations of trCache, but what about results the become available after this client has been created?",
+      "revId": "54213eb85f7bf09c1d85df2d9071113abf4e610d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51198319_ca405326",
+        "filename": "go/src/infra/monitoring/client/testresults.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-08-04T22:14:27Z",
+      "side": 1,
+      "message": "We would miss them, but get them back the next time.\n\nIIRC this file is just \"have I ever seen any tests for this builder.\" So it should change relatively infrequently.",
+      "parentUuid": "8c9eab5f_51e13cb5",
       "revId": "54213eb85f7bf09c1d85df2d9071113abf4e610d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
