@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24d0bfc8_ed3de4d6",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-04T23:01:01Z",
+      "side": 1,
+      "message": "make sure it is not empty",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 11
+      },
+      "revId": "fc3b63b04600818167e342ab978320f7bbe11f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee096179_e0d4aecb",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-04T23:01:01Z",
+      "side": 1,
+      "message": "Ask the user to refresh the page?",
+      "range": {
+        "startLine": 56,
+        "startChar": 39,
+        "endLine": 56,
+        "endChar": 73
+      },
+      "revId": "fc3b63b04600818167e342ab978320f7bbe11f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e8b775a_c0301a62",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-04T23:01:01Z",
+      "side": 1,
+      "message": "do we need a label for this textarea to explain what it is for?",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 124
+      },
+      "revId": "fc3b63b04600818167e342ab978320f7bbe11f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a2f9ae_320a83b2",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-04T23:01:01Z",
+      "side": 1,
+      "message": "It seems we don\u0027t need the ids for the buttons now.",
+      "range": {
+        "startLine": 27,
+        "startChar": 30,
+        "endLine": 27,
+        "endChar": 50
+      },
+      "revId": "fc3b63b04600818167e342ab978320f7bbe11f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "491d7b5f_fb933fbf",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-04T23:01:01Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 51,
+        "startChar": 72,
+        "endLine": 51,
+        "endChar": 79
+      },
+      "revId": "fc3b63b04600818167e342ab978320f7bbe11f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
