@@ -37,6 +37,41 @@
     },
     {
       "key": {
+        "uuid": "2cb29991_d0c65e28",
+        "filename": "go/src/infra/monitoring/client/testresults.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-04T22:26:26Z",
+      "side": 1,
+      "message": "s/trCache/brCache\n\nor something besides tr because it doesn\u0027t cache test results themselves.",
+      "parentUuid": "93e50d55_f7b582be",
+      "revId": "54213eb85f7bf09c1d85df2d9071113abf4e610d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46125d66_e59be5f9",
+        "filename": "go/src/infra/monitoring/client/testresults.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-04T22:26:26Z",
+      "side": 1,
+      "message": "wouldn\u0027t this condition (and #33) be considered cache misses?  Shouldn\u0027t it go ahead and issue the rpc instead of returning nil in these cases?  Presumably, if someone calls .TestResults it\u0027s because they\u0027re inspecting a step output that indicated test results do exist, and they contain error information.",
+      "revId": "54213eb85f7bf09c1d85df2d9071113abf4e610d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd6f0b45_0326ee9e",
         "filename": "go/src/infra/monitoring/client/testresults.go",
         "patchSetId": 1
@@ -72,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "1d4e88c5_9d9b1ce7",
+        "filename": "go/src/infra/monitoring/client/testresults.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-04T22:26:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d01422bc_e085ea26",
+      "revId": "54213eb85f7bf09c1d85df2d9071113abf4e610d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c9eab5f_51e13cb5",
         "filename": "go/src/infra/monitoring/client/testresults.go",
         "patchSetId": 1
@@ -101,6 +154,24 @@
       "side": 1,
       "message": "We would miss them, but get them back the next time.\n\nIIRC this file is just \"have I ever seen any tests for this builder.\" So it should change relatively infrequently.",
       "parentUuid": "8c9eab5f_51e13cb5",
+      "revId": "54213eb85f7bf09c1d85df2d9071113abf4e610d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b94703b4_6021ca78",
+        "filename": "go/src/infra/monitoring/client/testresults.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-04T22:26:26Z",
+      "side": 1,
+      "message": "ok, note name change suggestion above since it doesn\u0027t actually cache test results.",
+      "parentUuid": "51198319_ca405326",
       "revId": "54213eb85f7bf09c1d85df2d9071113abf4e610d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
