@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/url"
 
+	"infra/appengine/test-results/model"
 	"infra/monitoring/messages"
 
 	"golang.org/x/net/context"
@@ -13,10 +14,30 @@ import (
 
 type testResults struct {
 	simpleClient
+	trCache trCache
 }
+
+// A cache of the test results /builders endpoint. This endpoints returns JSON
+// representing what tests it knows about.
+// format is master -> test -> list of builders
+type trCache map[string]map[string][]string
 
 // TestResults fetches the results of a step failure's test run.
 func (trc *testResults) TestResults(ctx context.Context, master *messages.MasterLocation, builderName, stepName string, buildNumber int64) (*messages.TestResults, error) {
+	masterValues := trc.trCache[master.Name()]
+	if len(masterValues) == 0 {
+		return nil, nil
+	}
+
+	testValues := masterValues[stepName]
+	if len(testValues) == 0 {
+		return nil, nil
+	}
+
+	if !contains(testValues, builderName) {
+		return nil, nil
+	}
+
 	v := url.Values{}
 	v.Add("name", "full_results.json")
 	v.Add("master", master.Name())
@@ -37,7 +58,28 @@ func (trc *testResults) TestResults(ctx context.Context, master *messages.Master
 
 // WithTestResults registers a new test-results client pointed at host.
 func WithTestResults(ctx context.Context, host string) context.Context {
-	trc := &testResults{simpleClient{Host: host, Client: nil}}
+	trc := &testResults{
+		simpleClient: simpleClient{Host: host, Client: nil},
+		trCache:      map[string]map[string][]string{},
+	}
+
+	URL := fmt.Sprintf("%s/data/builders", host)
+	tmpCache := &model.BuilderData{}
+	code, err := trc.getJSON(ctx, URL, tmpCache)
+	if err != nil {
+		panic(err)
+	}
+	if code > 400 {
+		panic(fmt.Errorf("test result cache request failed with code %v", code))
+	}
+
+	for _, master := range tmpCache.Masters {
+		trc.trCache[master.Name] = map[string][]string{}
+		for testName, test := range master.Tests {
+			trc.trCache[master.Name][testName] = test.Builders
+		}
+	}
+
 	return context.WithValue(ctx, testResultsKey, trc)
 }
 
