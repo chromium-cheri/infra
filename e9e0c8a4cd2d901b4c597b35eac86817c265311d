@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "636a747e_a235f5f9",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-05T01:05:51Z",
+      "side": 1,
+      "message": "I am finding the name of the functions a little confusing.\n\nWould it be clearer if this was _ShouldRevert, and the one below _CanRevert?\n\nThe idea is that ShouldRevert tells you whether it makes sense in theory for a revert for this culprit to happen, and CanRevert tells you, given the settings, amount of recent reverts, and the result of ShouldRevert, whether we are allowed (by policy) to do the revert.",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 34
+      },
+      "revId": "e9e0c8a4cd2d901b4c597b35eac86817c265311d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8341c115_554fcfe6",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-05T01:05:51Z",
+      "side": 1,
+      "message": "Should we be logging something or increasing a monitoring counter at this point?",
+      "revId": "e9e0c8a4cd2d901b4c597b35eac86817c265311d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
