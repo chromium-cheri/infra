@@ -16,6 +16,9 @@ from waterfall import create_revert_cl_pipeline
 from waterfall import suspected_cl_util
 from waterfall import waterfall_config
 
+_DEFAULT_AUTO_COMMIT_DAILY_THRESHOLD = 4
+_DEFAULT_CULPRIT_COMMIT_LIMIT_HOURS = 24
+
 
 @ndb.transactional
 def _ShouldCommitRevertInCurrentPipeline(repo_name, revision, pipeline_id):
@@ -54,21 +57,38 @@ def _UpdateCulprit(repo_name, revision, revert_submission_status=None):
 
   if culprit.revert_submission_status != status.RUNNING:
     culprit.submit_revert_pipeline_id = None
+
+  if culprit.revert_submission_status == status.COMPLETED:
+    culprit.revert_committed_time = time_util.GetUTCNow()
+
+  culprit.put()
   return culprit
+
+
+def _GetNumberOfCommitsInCurrentDay(limit):
+  today = time_util.GetMostRecentUTCMidnight()
+  return WfSuspectedCL.query(
+      WfSuspectedCL.revert_committed_time >= today).count(limit)
 
 
 def _ShouldCommitRevert(repo_name, revision, revert_status, pipeline_id):
   """Checks if the revert should be auto committed."""
+  action_settings = waterfall_config.GetActionSettings()
   if (not revert_status == create_revert_cl_pipeline.CREATED_BY_FINDIT or
-      not bool(
-          waterfall_config.GetActionSettings().get('commit_gerrit_revert'))):
+      not bool(action_settings.get('commit_gerrit_revert'))):
     return False
 
   if not _ShouldCommitRevertInCurrentPipeline(repo_name, revision, pipeline_id):
     return False
 
-  culprit_commit_limit_hours = waterfall_config.GetActionSettings().get(
-      'culprit_commit_limit_hours', 24)
+  auto_commit_daily_threshold = action_settings.get(
+      'auto_commit_daily_threshold', _DEFAULT_AUTO_COMMIT_DAILY_THRESHOLD)
+  if _GetNumberOfCommitsInCurrentDay(
+      auto_commit_daily_threshold) >= auto_commit_daily_threshold:
+    return False
+
+  culprit_commit_limit_hours = action_settings.get(
+      'culprit_commit_limit_hours', _DEFAULT_CULPRIT_COMMIT_LIMIT_HOURS)
 
   # Gets Culprit information.
   culprit = WfSuspectedCL.Get(repo_name, revision)

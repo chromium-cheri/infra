@@ -251,9 +251,7 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     culprit.put()
 
     pipeline = CreateRevertCLPipeline(repo_name, revision)
-    revert_status = pipeline.run(repo_name, revision)
-
-    self.assertEquals(revert_status, create_revert_cl_pipeline.SKIPPED)
+    self.assertIsNone(pipeline.run(repo_name, revision))
 
   def testLogUnexpectedAborting(self):
     repo_name = 'chromium'
@@ -300,9 +298,7 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
 
     pipeline = CreateRevertCLPipeline(repo_name, revision)
     pipeline.start_test()
-    revert_status = pipeline.run(repo_name, revision)
-
-    self.assertEquals(revert_status, create_revert_cl_pipeline.SKIPPED)
+    self.assertIsNone(pipeline.run(repo_name, revision))
 
     culprit = WfSuspectedCL.Get(repo_name, revision)
     self.assertEqual(culprit.revert_status, status.RUNNING)
@@ -316,3 +312,18 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     culprit.put()
     self.assertFalse(
         create_revert_cl_pipeline._ShouldRevert(repo_name, revision, None))
+
+  @mock.patch.object(
+      create_revert_cl_pipeline,
+      '_GetNumberOfRevertedCulpritsInCurrentDay',
+      return_value=10)
+  def testAutoRevertExceedsLimit(self, _):
+    repo_name = 'chromium'
+    revision = 'rev1'
+
+    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
+    culprit.put()
+
+    pipeline = CreateRevertCLPipeline(repo_name, revision)
+    pipeline.start_test()
+    self.assertIsNone(pipeline.run(repo_name, revision))
