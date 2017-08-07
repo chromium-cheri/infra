@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e9ae0a1_479c3f1a",
+        "filename": "appengine/findit/gae_libs/test/pubsub_util_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-07T22:13:56Z",
+      "side": 1,
+      "message": "nit: can we save those acked ids and then have an assertion for them.",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 8
+      },
+      "revId": "84f6d1e310e4cc3f6b9f1abd615fe205b979df51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
