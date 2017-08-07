@@ -16,6 +16,24 @@
       "revId": "5eac94024f3120cf5e816cf26be6622565d8cc5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27a166dd_c9061197",
+        "filename": "go/src/infra/appengine/test-results/frontend/cron.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-07T15:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e918ef58_d11bae2f",
+      "revId": "5eac94024f3120cf5e816cf26be6622565d8cc5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
