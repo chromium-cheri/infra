@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "23562ec6_57624e95",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-07T19:56:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5efe4260_4a285851",
+      "range": {
+        "startLine": 79,
+        "startChar": 19,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "revId": "d7c53834a737ebd78c0b74ef7d0b6d26566844cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2ff271b_bb2f39d0",
         "filename": "appengine/predator/scripts/grade_model.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "d7c53834a737ebd78c0b74ef7d0b6d26566844cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b465b3a_276e4b48",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-07T19:56:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2ff271b_bb2f39d0",
+      "range": {
+        "startLine": 82,
+        "startChar": 41,
+        "endLine": 82,
+        "endChar": 43
+      },
+      "revId": "d7c53834a737ebd78c0b74ef7d0b6d26566844cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "539fd42b_10a24404",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-07T19:56:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "198452fa_513d1236",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "d7c53834a737ebd78c0b74ef7d0b6d26566844cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d18392db_c5a0deaf",
         "filename": "appengine/predator/scripts/grade_model.py",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2017-08-07T19:24:03Z",
       "side": 1,
       "message": "Is it standard practice to use an environment variable for this for App Engine or Predator? We generally avoid environment variables for configuration because they tend to act as hidden dependencies, making it harder to set up a working configuration.",
+      "range": {
+        "startLine": 186,
+        "startChar": 42,
+        "endLine": 188,
+        "endChar": 31
+      },
+      "revId": "d7c53834a737ebd78c0b74ef7d0b6d26566844cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b76813e5_db0c8ef3",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-07T19:56:15Z",
+      "side": 1,
+      "message": "This is the standard practice for the other Predator scripts, so I did it to be consistent with them. I know of one App Engine script that uses another variable ``PROJECT_ID`` to mean the same thing, but I\u0027m not aware of any that use ``APP_ID``, so I think this is Predator-specific.\n\n@Sharu: I\u0027ll defer to your opinion on this one, since I\u0027ve never used this environment variable. If you find it useful I\u0027ll keep it in. If not, I can remove it, and open a new CL to do the same in the other scripts.",
+      "parentUuid": "d18392db_c5a0deaf",
       "range": {
         "startLine": 186,
         "startChar": 42,
