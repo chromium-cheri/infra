@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4d931a2_7cda15bf",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-07T22:42:32Z",
+      "side": 1,
+      "message": "my recent CL https://chromium-review.googlesource.com/c/590291 adds a flake_constants.py file which would be perfect to house this constant",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 41
+      },
+      "revId": "ddf2eb617221570c34b537a1434efba1d0e89789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
