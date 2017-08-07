@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5efe4260_4a285851",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-08-07T19:24:03Z",
+      "side": 1,
+      "message": "nit: this can be a generator expression:\nmax(suspect.confidence for suspect in suspects)",
+      "range": {
+        "startLine": 79,
+        "startChar": 19,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "revId": "d7c53834a737ebd78c0b74ef7d0b6d26566844cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2ff271b_bb2f39d0",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-08-07T19:24:03Z",
+      "side": 1,
+      "message": "nit: \u003d\u003d is fine here since the previous expression guarantees no suspects will be greater than max_confidence.",
+      "range": {
+        "startLine": 82,
+        "startChar": 41,
+        "endLine": 82,
+        "endChar": 43
+      },
+      "revId": "d7c53834a737ebd78c0b74ef7d0b6d26566844cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "198452fa_513d1236",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-08-07T19:24:03Z",
+      "side": 1,
+      "message": "a little simpler:\n\nany(GetCommitKeyFromUrl(correct_cl_url) \u003d\u003d GetCommitKeyFromUrl(suspect_url)\n    for suspect_url in top_suspect_urls)",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "d7c53834a737ebd78c0b74ef7d0b6d26566844cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d18392db_c5a0deaf",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-08-07T19:24:03Z",
+      "side": 1,
+      "message": "Is it standard practice to use an environment variable for this for App Engine or Predator? We generally avoid environment variables for configuration because they tend to act as hidden dependencies, making it harder to set up a working configuration.",
+      "range": {
+        "startLine": 186,
+        "startChar": 42,
+        "endLine": 188,
+        "endChar": 31
+      },
+      "revId": "d7c53834a737ebd78c0b74ef7d0b6d26566844cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
