@@ -16,6 +16,24 @@
       "revId": "adcf06a6ed7e905e6f3a4b16ddd54c20a6a370e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98502ba7_105728de",
+        "filename": "go/src/infra/monitoring/client/testresults.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-08-07T20:22:50Z",
+      "side": 1,
+      "message": "\u003e WithTestResults shouldn\u0027t make any network requests. This gets called at the beginning of each request, possibly before any auth stuff is added to ctx. Or at least this makes the calls order dependent, which seems tricky to debug. \n\nI see, true. WDYT of moving this to the TestResults call, with a `if trc.knownResults \u003d\u003d nil` in front of it?\n\n\u003e Also, cache gets blown away on every request. Is that intentional?\nWhy do you say this?",
+      "parentUuid": "50057e8a_1c97c8ee",
+      "revId": "adcf06a6ed7e905e6f3a4b16ddd54c20a6a370e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
