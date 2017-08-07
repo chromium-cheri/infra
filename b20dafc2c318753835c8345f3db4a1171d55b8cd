@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "cd6d84c5_1bfaec60",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-08-07T10:08:58Z",
+      "side": 1,
+      "message": "yep.",
+      "parentUuid": "526707df_23a61fca",
+      "range": {
+        "startLine": 25,
+        "startChar": 27,
+        "endLine": 25,
+        "endChar": 46
+      },
+      "revId": "b20dafc2c318753835c8345f3db4a1171d55b8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "152007bc_eafc0aa7",
         "filename": "recipes/recipe_modules/infra_checkout/api.py",
         "patchSetId": 3
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "Hmm, but with a required arg, this module can\u0027t easily be used in a CI context. Or you force clients to pass an explicit dummy all the time. But I don\u0027t have a much better idea right now either...",
       "parentUuid": "5750739e_c66ec3ec",
+      "range": {
+        "startLine": 57,
+        "startChar": 42,
+        "endLine": 57,
+        "endChar": 52
+      },
+      "revId": "b20dafc2c318753835c8345f3db4a1171d55b8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffcbe3b6_2a22d2e8",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-08-07T10:08:58Z",
+      "side": 1,
+      "message": "true. Well, i\u0027d improve it later if it starts hurting.",
+      "parentUuid": "5feb674a_e2d4c69c",
       "range": {
         "startLine": 57,
         "startChar": 42,
