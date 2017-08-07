@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17262294_fe52bd61",
+        "filename": "appengine/findit/waterfall/build_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-07T22:20:16Z",
+      "side": 1,
+      "message": "If a suspect is found by both old and new heuristic, the step will be added to map twice?",
+      "range": {
+        "startLine": 885,
+        "startChar": 12,
+        "endLine": 885,
+        "endChar": 29
+      },
+      "revId": "937fc8d0ad5ebbf90f7c8ff86a20ed2529281374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
