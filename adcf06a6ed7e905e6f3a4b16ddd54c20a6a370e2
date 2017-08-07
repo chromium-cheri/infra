@@ -34,6 +34,24 @@
       "revId": "adcf06a6ed7e905e6f3a4b16ddd54c20a6a370e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21d2bd52_8aabea4d",
+        "filename": "go/src/infra/monitoring/client/testresults.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-07T20:28:19Z",
+      "side": 1,
+      "message": "Doesn\u0027t that introduce a race condition? I guess you could guard it with a lock.",
+      "parentUuid": "98502ba7_105728de",
+      "revId": "adcf06a6ed7e905e6f3a4b16ddd54c20a6a370e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
