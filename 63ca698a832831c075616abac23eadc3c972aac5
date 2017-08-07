@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6e2a589c_cbd2283a",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/__init__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-07T09:26:44Z",
+      "side": 1,
+      "message": "I\u0027d prefer if you kept the files, but removed .coveragerc instead. This way you can still run tests locally with\n\n  ./test.py test appengine/flake-predictor\n\nbut they won\u0027t be run on the tryserver.",
+      "revId": "63ca698a832831c075616abac23eadc3c972aac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "313c5b4c_522d17f2",
         "filename": "appengine/flake-predictor/dataflow_pipeline/fetch_initial_data.py",
         "patchSetId": 7
