@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50057e8a_1c97c8ee",
+        "filename": "go/src/infra/monitoring/client/testresults.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-07T20:15:24Z",
+      "side": 1,
+      "message": "WithTestResults shouldn\u0027t make any network requests. This gets called at the beginning of each request, possibly before any auth stuff is added to ctx. Or at least this makes the calls order dependent, which seems tricky to debug. Also, cache gets blown away on every request. Is that intentional?",
+      "revId": "adcf06a6ed7e905e6f3a4b16ddd54c20a6a370e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
