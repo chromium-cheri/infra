@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "833da059_c13087c4",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-07T22:21:51Z",
+      "side": 1,
+      "message": "This script should be running on a well-triaged testset instead of querying from datastore using start_data and end_data, because users cannot guarantee the data are triaged (in most cases, they are not).\n\nSo we should read from a csv/dsv testset instead(locally, or ones we uploaded to google storage), and manually make sure that they are all triaged. Or ``IsTruePositive`` won\u0027t work.\nyou can refer to https://cs.chromium.org/chromium/infra/appengine/predator/scripts/delta_test/run-delta-test-on-testset.py.\n\nFYI.\nThere is a script https://cs.chromium.org/chromium/infra/appengine/predator/scripts/testset/update-testset.py\nthat can crawl data(including triage result if any) from datastore and dumps it to a local csv. But still, to make it a testset, you need to manually triage all of the testcases.",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "d7c53834a737ebd78c0b74ef7d0b6d26566844cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5efe4260_4a285851",
         "filename": "appengine/predator/scripts/grade_model.py",
         "patchSetId": 2
@@ -143,6 +166,29 @@
     },
     {
       "key": {
+        "uuid": "378368a7_be5099c6",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-07T22:21:51Z",
+      "side": 1,
+      "message": "As mentioned above, this function only works when you make sure that every testcase in the testset has its ``culprit_cls`` found, and ``culprit_cls`` is None only when the testcase is not supposed to have a culprit (for example, for chromecrash, some of the ``out-of-memory`` type of crashes don\u0027t have culprit)\n\nif the culprit_cls is empty, it can just be because people cannot find the right culprit (In many cases, people just click Incorrect without entering any culprit cl.), it doesn\u0027t necessarily mean the crash is negative.",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 22
+      },
+      "revId": "d7c53834a737ebd78c0b74ef7d0b6d26566844cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d18392db_c5a0deaf",
         "filename": "appengine/predator/scripts/grade_model.py",
         "patchSetId": 2
@@ -178,6 +224,30 @@
       "side": 1,
       "message": "This is the standard practice for the other Predator scripts, so I did it to be consistent with them. I know of one App Engine script that uses another variable ``PROJECT_ID`` to mean the same thing, but I\u0027m not aware of any that use ``APP_ID``, so I think this is Predator-specific.\n\n@Sharu: I\u0027ll defer to your opinion on this one, since I\u0027ve never used this environment variable. If you find it useful I\u0027ll keep it in. If not, I can remove it, and open a new CL to do the same in the other scripts.",
       "parentUuid": "d18392db_c5a0deaf",
+      "range": {
+        "startLine": 186,
+        "startChar": 42,
+        "endLine": 188,
+        "endChar": 31
+      },
+      "revId": "d7c53834a737ebd78c0b74ef7d0b6d26566844cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1037de76_2a117343",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-07T22:21:51Z",
+      "side": 1,
+      "message": "I am ok with removing it, because it won\u0027t be used in most of the time and we already have a good way to set the value by \u0027--app your-app-id\u0027",
+      "parentUuid": "b76813e5_db0c8ef3",
       "range": {
         "startLine": 186,
         "startChar": 42,
