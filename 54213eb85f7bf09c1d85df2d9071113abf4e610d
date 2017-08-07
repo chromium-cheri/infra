@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "b5b191d9_3c5eb61c",
+        "filename": "go/src/infra/monitoring/client/testresults.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-08-07T20:00:14Z",
+      "side": 1,
+      "message": "Renamed.",
+      "parentUuid": "2cb29991_d0c65e28",
+      "revId": "54213eb85f7bf09c1d85df2d9071113abf4e610d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46125d66_e59be5f9",
         "filename": "go/src/infra/monitoring/client/testresults.go",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "writtenOn": "2017-08-04T22:26:26Z",
       "side": 1,
       "message": "wouldn\u0027t this condition (and #33) be considered cache misses?  Shouldn\u0027t it go ahead and issue the rpc instead of returning nil in these cases?  Presumably, if someone calls .TestResults it\u0027s because they\u0027re inspecting a step output that indicated test results do exist, and they contain error information.",
+      "revId": "54213eb85f7bf09c1d85df2d9071113abf4e610d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffe210cc_ce1a523c",
+        "filename": "go/src/infra/monitoring/client/testresults.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-08-07T20:00:14Z",
+      "side": 1,
+      "message": "Calls into here are asking if there are any test results. There\u0027s no expectation about if there should be test results. This gets called on every step. So I don\u0027t think it should issue the RPC, if the data indicates that the server doesn\u0027t have any data.",
+      "parentUuid": "46125d66_e59be5f9",
       "revId": "54213eb85f7bf09c1d85df2d9071113abf4e610d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -175,6 +211,24 @@
       "revId": "54213eb85f7bf09c1d85df2d9071113abf4e610d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "195cfd90_6843f66a",
+        "filename": "go/src/infra/monitoring/client/testresults.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-08-07T20:00:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b94703b4_6021ca78",
+      "revId": "54213eb85f7bf09c1d85df2d9071113abf4e610d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
