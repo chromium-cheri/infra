@@ -111,17 +111,25 @@ def _MakeRow(left, right):
   Given two steps, compute their elapsed time and relative time difference and
   arrange this data in a list for tabular display.
   """
-  _DisplayRow = namedtuple('_DisplayRow', [
-      'left_name', 'left_time', 'right_name', 'right_time', 'time_diff'
-  ])
+
+  class _DisplayRow(object):
+
+    def __init__(self, step_name, left_time, right_time, time_diff):
+      self.step_name = step_name
+      self.left_time = left_time
+      self.right_time = right_time
+      self.time_diff = time_diff
+
+    def AsTuple(self):
+      return self.step_name, self.left_time, self.right_time, self.time_diff
 
   left = left or {}
   right = right or {}
   left_time = _ComputeElapsedTime(left)
   right_time = _ComputeElapsedTime(right)
+  diff = right_time - left_time
   return _DisplayRow(
-      left.get('name'), left_time,
-      right.get('name'), right_time, right_time - left_time)
+      left.get('name', right.get('name')), left_time, right_time, diff)
 
 
 class _ComparisonStats(object):
@@ -142,6 +150,10 @@ class _ComparisonStats(object):
     self._ComputeStats(steps_table)
 
   def _ComputeStats(self, steps_table):
+    max_left = 0
+    max_right = 0
+    max_diff = 0
+    min_diff = 0
     for i in range(len(steps_table[0])):
       row = _MakeRow(steps_table[0][i], steps_table[1][i])
       self.rows.append(row)
@@ -155,6 +167,33 @@ class _ComparisonStats(object):
       else:
         self.only_left += row.left_time
         self.left_only_steps = 1
+      max_left = max(max_left, row.left_time)
+      max_right = max(max_right, row.right_time)
+      max_diff = max(max_diff, row.time_diff)
+      min_diff = min(min_diff, row.time_diff)
+
+    for row in self.rows:
+      if not row.left_time:
+        row.left_time = 'Not run'
+      elif row.left_time == max_left:
+        row.left_time = '<b>%s</b>' % time_util.SecondsToHMS(row.left_time)
+        row.step_name = '<b>%s</b>' % row.step_name
+      else:
+        row.left_time = time_util.SecondsToHMS(row.left_time)
+
+      if not row.right_time:
+        row.right_time = 'Not run'
+      elif row.right_time == max_right:
+        row.right_time = '<b>%s</b>' % time_util.SecondsToHMS(row.right_time)
+        row.step_name = '<b>%s</b>' % row.step_name
+      else:
+        row.right_time = time_util.SecondsToHMS(row.right_time)
+
+      if row.time_diff == max_diff or row.time_diff == min_diff:
+        row.time_diff = '<b>%s</b>' % time_util.SecondsToHMS(row.time_diff)
+        row.step_name = '<b>%s</b>' % row.step_name
+      else:
+        row.time_diff = time_util.SecondsToHMS(row.time_diff)
 
 
 class StepByStepComparison(BaseHandler):
@@ -180,10 +219,11 @@ class StepByStepComparison(BaseHandler):
     stats = _ComparisonStats(steps_table)
 
     return {
+        'template': 'step_by_step.html',
         'data': {
             'left_url': left_url,
             'right_url': right_url,
-            'rows': stats.rows,
+            'rows': [row.AsTuple() for row in stats.rows],
             'common_left_sum': stats.common_left,
             'common_right_sum': stats.common_right,
             'common_steps_count': stats.common_steps,

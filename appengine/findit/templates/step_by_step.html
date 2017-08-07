@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<head>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <title>Swarmbucket Performance</title>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="/common.css">
+  <script src="/ui/js/common.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+  <link rel="import" href="/ui/elements/findit-app.html">
+</head>
+<body>
+  <findit-app id="app">
+    <b>Swarmbucket/Buildbot Jobs</b>
+    <div>
+      <table>
+        <tr>
+          <td><a href="{{ left_url }}">Swarmbucket Build</a></td>
+          <td><a href="{{ rigt_url }}">Buildbot Build</a></td>
+        </tr>
+        <tr>
+          <td colspan=2> Common steps: {{ common_steps_count }}</td>
+        </tr>
+        <tr>
+          <td> Common steps took swarmbucket {{ common_left_sum }} </td>
+          <td> Common steps took buildbot {{ common_right_sum }} </td>
+        </tr>
+        <tr>
+          <td> Swarmbucket-only steps: {{ only_left_count }} time: {{ only_left_sum }} </td>
+          <td> Buildbot-only steps: {{ only_right_count }} time: {{ only_right_sum }} </td>
+        </tr>
+      </table>
+
+        <table>
+          <thead>
+          <tr>
+            <th>Step</th>
+            <th>Swarmbucket Time</th>
+            <th>Buildbot Time</th>
+            <th>Difference</th>
+          </tr>
+          </thead>
+          <tbody>
+            {% for row in rows %}
+              <tr>
+                {% for val in row %}
+                <td>{{ val }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </findit-app>
+</body>

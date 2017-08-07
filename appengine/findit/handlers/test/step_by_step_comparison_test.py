@@ -266,9 +266,8 @@ class StepByStepComparisonTest(testing.AppengineTestCase):
           },
       ]
       mock_arrange.return_value = [swarmbucket_steps, buildbucket_steps]
-
-      self.assertEqual(200,
-                       self.test_app.get('/step_by_step?' + query).status_int)
+      response = self.test_app.get('/step_by_step?' + query)
+      self.assertEqual(200, response.status_int)
 
   def testGetBadParams(self):
     url_a = 'https://luci-milo.appspot.com/swarming/task/373733328e9e9d10'
