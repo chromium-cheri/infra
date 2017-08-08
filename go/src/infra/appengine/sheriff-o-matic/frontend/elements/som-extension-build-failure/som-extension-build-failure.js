@@ -142,6 +142,10 @@
       return cl && cl.revert_cl_url;
     },
 
+    _revertIsCommitted: function(cl) {
+      return _haveSuspectCLs(cl) && cl.revert_committed;
+    },
+
     _haveRegressionRanges: function(regression_ranges) {
       return regression_ranges && regression_ranges.length > 0;
     },
