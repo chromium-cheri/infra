@@ -94,6 +94,30 @@
       "revId": "8f95b0065bdfe10afd2dff6bc8d7ff08e01a5525",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f401c97_4a46a6ef",
+        "filename": "appengine/findit/common/constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-08T23:45:53Z",
+      "side": 1,
+      "message": "typo in last reply: at the meantime*\n\nOK. I think it\u0027s a good idea to try to land this CL and do a quick Findit deployment for the verification purpose as mentioned in the CL description :)",
+      "parentUuid": "fcecc57a_5caa0def",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "8f95b0065bdfe10afd2dff6bc8d7ff08e01a5525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
