@@ -25,7 +25,7 @@ class GetTestLocationPipeline(BasePipeline):
     task_output = swarming_util.GetIsolatedOutputForTask(
         task_id, HttpClientAppengine())
 
-    tests_locations = task_output.get('tests_locations')
+    tests_locations = task_output.get('test_locations')
 
     if tests_locations is None:
       logging.warning(
