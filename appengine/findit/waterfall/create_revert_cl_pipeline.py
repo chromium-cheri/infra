@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from datetime import timedelta
 import logging
 import textwrap
 
@@ -28,9 +29,11 @@ CULPRIT_OWNED_BY_FINDIT = 'Culprit is a revert created by Findit.'
 AUTO_REVERT_OFF = 'Author of the culprit revision has turned off auto-revert.'
 REVERTED_BY_SHERIFF = 'Culprit has been reverted by a sheriff or the CL owner.'
 
+_DEFAULT_AUTO_REVERT_DAILY_THRESHOLD = 10
+
 
 @ndb.transactional
-def _ShouldRevert(repo_name, revision, pipeline_id):
+def _CanRevert(repo_name, revision, pipeline_id):
   culprit = WfSuspectedCL.Get(repo_name, revision)
   assert culprit
   if ((culprit.revert_cl and culprit.revert_status == status.COMPLETED) or
@@ -68,20 +71,44 @@ def _UpdateCulprit(repo_name,
 
   if revert_cl:
     culprit.cr_notification_status = status.COMPLETED
+    culprit.revert_created_time = time_util.GetUTCNow()
     culprit.cr_notification_time = time_util.GetUTCNow()
   culprit.put()
   return culprit
+
+
+def _GetDailyNumberOfRevertedCulprits(limit):
+  earliest_time = time_util.GetUTCNow() - timedelta(days=1)
+  return WfSuspectedCL.query(
+      WfSuspectedCL.revert_created_time >= earliest_time).count(limit)
+
+
+def _ShouldRevert(repo_name, revision, pipeline_id):
+  action_settings = waterfall_config.GetActionSettings()
+  revert_compile_culprit = action_settings.get('revert_compile_culprit')
+  # Auto revert has been turned off.
+  if not bool(revert_compile_culprit):
+    return False
+
+  if not _CanRevert(repo_name, revision, pipeline_id):
+    # Either revert is done, skipped or handled by another pipeline.
+    return False
+
+  auto_revert_daily_threshold = action_settings.get(
+      'auto_revert_daily_threshold', _DEFAULT_AUTO_REVERT_DAILY_THRESHOLD)
+  # Auto revert has exceeded daily limit.
+  if _GetDailyNumberOfRevertedCulprits(
+      auto_revert_daily_threshold) >= auto_revert_daily_threshold:
+    return False
+
+  return True
 
 
 def _IsOwnerFindit(owner_email):
   return owner_email == constants.DEFAULT_SERVICE_ACCOUNT
 
 
-def _RevertCulprit(repo_name, revision, pipeline_id):
-
-  if not _ShouldRevert(repo_name, revision, pipeline_id):
-    # Either revert is done or skipped, use skipped as general case.
-    return SKIPPED
+def _RevertCulprit(repo_name, revision):
 
   culprit = _UpdateCulprit(repo_name, revision)
   # 0. Gets information about this culprit.
@@ -225,7 +252,6 @@ class CreateRevertCLPipeline(BasePipeline):
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   def run(self, repo_name, revision):
-    if waterfall_config.GetActionSettings().get('revert_compile_culprit',
-                                                False):
-      return _RevertCulprit(repo_name, revision, self.pipeline_id)
+    if _ShouldRevert(repo_name, revision, self.pipeline_id):
+      return _RevertCulprit(repo_name, revision)
     return None
