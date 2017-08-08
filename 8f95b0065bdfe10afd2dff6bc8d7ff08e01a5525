@@ -46,6 +46,30 @@
       "revId": "8f95b0065bdfe10afd2dff6bc8d7ff08e01a5525",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9afaf2d1_74b04e54",
+        "filename": "appengine/findit/common/constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-08T23:21:12Z",
+      "side": 1,
+      "message": "We have a findit-for-me-staging, but as we are still using hard-coded config, it is a bit tricky to whitelist som-staging. I will try to figure it out today and send a CL out later in the day.\n\nAt the meaning, is there any progress for the issue between Findit prod and SoM prod?",
+      "parentUuid": "e99d095d_e70f2e88",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "8f95b0065bdfe10afd2dff6bc8d7ff08e01a5525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
