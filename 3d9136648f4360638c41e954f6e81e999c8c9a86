@@ -22,6 +22,30 @@
       "revId": "3d9136648f4360638c41e954f6e81e999c8c9a86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8bb83cc_42e34235",
+        "filename": "appengine/predator/scripts/delta_test/run-delta-test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-08T19:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf192f17_98669cbf",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "3d9136648f4360638c41e954f6e81e999c8c9a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
