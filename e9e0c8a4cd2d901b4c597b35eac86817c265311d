@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "78727fca_ef29fb9d",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-08T18:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "636a747e_a235f5f9",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 34
+      },
+      "revId": "e9e0c8a4cd2d901b4c597b35eac86817c265311d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8341c115_554fcfe6",
         "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2017-08-05T01:05:51Z",
       "side": 1,
       "message": "Should we be logging something or increasing a monitoring counter at this point?",
+      "revId": "e9e0c8a4cd2d901b4c597b35eac86817c265311d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "590e340e_8803280e",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-08T18:49:43Z",
+      "side": 1,
+      "message": "I\u0027m querying the counts of culprits whose revert create time is within daily range.",
+      "parentUuid": "8341c115_554fcfe6",
       "revId": "e9e0c8a4cd2d901b4c597b35eac86817c265311d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
