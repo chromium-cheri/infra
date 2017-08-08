@@ -22,6 +22,29 @@
       "revId": "9386a8cda0cf55e8772d78bc202ddd4bb9bfc903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "576ec03e_10e9b59b",
+        "filename": "go/src/infra/appengine/test-results/model/aggregate_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-08T12:30:58Z",
+      "side": 1,
+      "message": "Variable \"k\" is of type string, so you probably want %s here.",
+      "range": {
+        "startLine": 635,
+        "startChar": 41,
+        "endLine": 635,
+        "endChar": 43
+      },
+      "revId": "9386a8cda0cf55e8772d78bc202ddd4bb9bfc903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
