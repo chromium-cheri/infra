@@ -13,7 +13,7 @@ from waterfall import build_util
 from waterfall import buildbot
 from waterfall.build_info import BuildInfo
 from waterfall.flake import regression_range_analysis_pipeline
-from waterfall.flake.recursive_flake_pipeline import NextBuildNumberPipeline
+from waterfall.flake.next_build_number_pipeline import NextBuildNumberPipeline
 from waterfall.flake.recursive_flake_pipeline import RecursiveFlakePipeline
 from waterfall.flake.regression_range_analysis_pipeline import (
     _CommitPositionRange)
