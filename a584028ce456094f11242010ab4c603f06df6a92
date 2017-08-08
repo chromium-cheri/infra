@@ -1,0 +1,262 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2127413b_7d6b8551",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-08T22:17:56Z",
+      "side": 1,
+      "message": "How about import all of flake_constants and just reference it as flake_constants.DEFAULT_SWARMING_TASK_ITERATIONS_TO_RERUN? If it\u0027s too long maybe drop the \"to_rerun\" part?",
+      "range": {
+        "startLine": 6,
+        "startChar": 4,
+        "endLine": 6,
+        "endChar": 45
+      },
+      "revId": "a584028ce456094f11242010ab4c603f06df6a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51850f74_f3d0e22b",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-08T22:17:56Z",
+      "side": 1,
+      "message": "Currently there are actually 2 versions of this function, there\u0027s another one in recursive_flake_try_job_pipeline that does the normalizing by commit_position instead of build_number.",
+      "revId": "a584028ce456094f11242010ab4c603f06df6a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbfa4355_2e4561e8",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-08T22:17:56Z",
+      "side": 1,
+      "message": "Maybe it\u0027s better for the calling code to take care of the sorting, since this function should primarily be responsible for turning data points into normalized_data_points",
+      "range": {
+        "startLine": 68,
+        "startChar": 9,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "a584028ce456094f11242010ab4c603f06df6a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecf33139_c60bfbe5",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-08T22:17:56Z",
+      "side": 1,
+      "message": "nit: How about alphabetize these so put this one on top?",
+      "revId": "a584028ce456094f11242010ab4c603f06df6a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba4cb393_c7e0cfc7",
+        "filename": "appengine/findit/waterfall/flake/lookback_algorithm.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-08T22:17:56Z",
+      "side": 1,
+      "message": "not related to your changes but while you\u0027re at it, how about make this function be based on the new constant for PASS_RATE_TEST_DOESN_NOT_EXIST?",
+      "revId": "a584028ce456094f11242010ab4c603f06df6a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "125a1017_4790f648",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-08T22:17:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be Yields? Also the return type can just be int, no need for PipelineFuture",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "a584028ce456094f11242010ab4c603f06df6a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64cec7a3_784fbbe6",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-08T22:17:56Z",
+      "side": 1,
+      "message": "nit: add 1 blank line before master_name",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "a584028ce456094f11242010ab4c603f06df6a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78499773_8b0b0638",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-08T22:17:56Z",
+      "side": 1,
+      "message": "nit: remove extra space",
+      "range": {
+        "startLine": 59,
+        "startChar": 24,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "a584028ce456094f11242010ab4c603f06df6a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2c0f274_26e0e073",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-08T22:17:56Z",
+      "side": 1,
+      "message": "if the other comment i left about sorting is addressed, the sort should happen here.\n\nnormalized_data_points \u003d flake_analysis_util.NormalizeDataPoints\nnormalized_data_points.sort() etc.",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 33
+      },
+      "revId": "a584028ce456094f11242010ab4c603f06df6a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d60af16_46d99b59",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-08T22:17:56Z",
+      "side": 1,
+      "message": "nit: 1 blank line before return",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 10
+      },
+      "revId": "a584028ce456094f11242010ab4c603f06df6a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9dac7eb_956fb8e6",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-08T22:17:56Z",
+      "side": 1,
+      "message": "move all of these to flake_constants",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "a584028ce456094f11242010ab4c603f06df6a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d9a44ac_fe2a3d5c",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-08T22:17:56Z",
+      "side": 1,
+      "message": "is this still going here to work if ProcessFlakeSwarmingTaskResultPipeline is the one responsible for updating error?",
+      "range": {
+        "startLine": 589,
+        "startChar": 8,
+        "endLine": 600,
+        "endChar": 0
+      },
+      "revId": "a584028ce456094f11242010ab4c603f06df6a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
