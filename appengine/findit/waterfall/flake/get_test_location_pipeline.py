@@ -25,7 +25,7 @@ class GetTestLocationPipeline(BasePipeline):
     task_output = swarming_util.GetIsolatedOutputForTask(
         task_id, HttpClientAppengine())
 
-    tests_locations = task_output.get('tests_locations')
+    tests_locations = task_output.get('test_locations')
 
     if tests_locations is None:
       logging.warning(
@@ -38,8 +38,8 @@ class GetTestLocationPipeline(BasePipeline):
     test_location = tests_locations.get(analysis.test_name)
 
     if test_location is None:
-      logging.warning(
-          'Failed to get test location for test %s', analysis.test_name)
+      logging.warning('Failed to get test location for test %s',
+                      analysis.test_name)
       return None
 
     return test_location
