@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46ce87be_bc853d51",
+        "filename": "appengine/findit/model/flake/flake_culprit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-08T22:51:47Z",
+      "side": 1,
+      "message": "confirmed? proven is a strong word.",
+      "range": {
+        "startLine": 17,
+        "startChar": 32,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "d749a302b9b33c7a52f762876f71b5e5699e8c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbaf22c3_93c26349",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-08T22:51:47Z",
+      "side": 1,
+      "message": "No need for lower bound if \u003d\u003d 0. It is implied by range(). do range(len(revision_range))",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 18
+      },
+      "revId": "d749a302b9b33c7a52f762876f71b5e5699e8c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96df0183_73af1133",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-08T22:51:47Z",
+      "side": 1,
+      "message": "Why not for revision in revision_range? I don\u0027t see the need for the index.",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "d749a302b9b33c7a52f762876f71b5e5699e8c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6cada6b_404f676f",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-08T22:51:47Z",
+      "side": 1,
+      "message": "You could use python set() arithmetic:\n\nreturn list(set(git_blame) \u0026 set(revision_range))\n# Or do this over more lines. Note that s1 \u0026 s2 is equal to s1.intersection(s2)",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 34
+      },
+      "revId": "d749a302b9b33c7a52f762876f71b5e5699e8c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d59cd12_5994924a",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-08T22:51:47Z",
+      "side": 1,
+      "message": "Why not do the .put() here instead of having the needs_updating flag. Is it necessary?",
+      "range": {
+        "startLine": 93,
+        "startChar": 7,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "d749a302b9b33c7a52f762876f71b5e5699e8c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
