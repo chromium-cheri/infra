@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9b5dd476_d7c2daf8",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-08T17:58:02Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. I wasn\u0027t familiar with those two scripts before, but now I see that\u0027s definitely a better way to do it. \n\nI made this change, and I tested it on a local CSV file and it works well.",
+      "parentUuid": "833da059_c13087c4",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "d7c53834a737ebd78c0b74ef7d0b6d26566844cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5efe4260_4a285851",
         "filename": "appengine/predator/scripts/grade_model.py",
         "patchSetId": 2
@@ -189,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "dd58de99_91dcadb1",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-08T17:58:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "378368a7_be5099c6",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 22
+      },
+      "revId": "d7c53834a737ebd78c0b74ef7d0b6d26566844cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d18392db_c5a0deaf",
         "filename": "appengine/predator/scripts/grade_model.py",
         "patchSetId": 2
@@ -257,6 +305,30 @@
       "revId": "d7c53834a737ebd78c0b74ef7d0b6d26566844cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc03c4e2_eb39a008",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-08T17:58:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1037de76_2a117343",
+      "range": {
+        "startLine": 186,
+        "startChar": 42,
+        "endLine": 188,
+        "endChar": 31
+      },
+      "revId": "d7c53834a737ebd78c0b74ef7d0b6d26566844cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
