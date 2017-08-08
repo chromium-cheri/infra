@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fa544f2_2c061cb3",
+        "filename": "appengine/flake-predictor/handlers/swarming_request_handler.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-08T19:35:13Z",
+      "side": 1,
+      "message": "This is confusing because this function doesn\u0027t return anything. It looks like this removes completed requests from the request manage pending queue. Is that correct? I would call it: update_pending_queue() and modify the comment to make this clearer.",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 10
+      },
+      "revId": "119f2d364737579c020c8ae741a38487b2b841b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "324cce7f_985ccfc4",
+        "filename": "appengine/flake-predictor/handlers/swarming_request_handler.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-08T19:35:13Z",
+      "side": 1,
+      "message": "What is an entity and why are we scheduling it? I\u0027d call this _schedule_test_reruns().",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "119f2d364737579c020c8ae741a38487b2b841b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98bd52d5_991b5f9c",
+        "filename": "appengine/flake-predictor/handlers/swarming_request_handler.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-08T19:35:13Z",
+      "side": 1,
+      "message": "Why are both conditions needed?",
+      "revId": "119f2d364737579c020c8ae741a38487b2b841b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f9112e3_20c12e1a",
+        "filename": "appengine/flake-predictor/handlers/swarming_request_handler.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-08T19:35:13Z",
+      "side": 1,
+      "message": "Does this update the request if it already exists?",
+      "revId": "119f2d364737579c020c8ae741a38487b2b841b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b860931_994cddd2",
+        "filename": "appengine/flake-predictor/handlers/swarming_request_handler.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-08T19:35:13Z",
+      "side": 1,
+      "message": "Nit: _update_running_queue()",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "119f2d364737579c020c8ae741a38487b2b841b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9361890a_885a85a3",
+        "filename": "appengine/flake-predictor/handlers/swarming_request_handler.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-08T19:35:13Z",
+      "side": 1,
+      "message": "When do entities get added to manager.running? Is that taken care of for requests with status RUNNING by manager.add_request()?",
+      "range": {
+        "startLine": 86,
+        "startChar": 21,
+        "endLine": 86,
+        "endChar": 36
+      },
+      "revId": "119f2d364737579c020c8ae741a38487b2b841b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0aa40bd_87cf7d60",
+        "filename": "appengine/flake-predictor/handlers/swarming_request_handler.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-08T19:35:13Z",
+      "side": 1,
+      "message": "Nit: RerunRequestHandler. Yes, the reruns will happen on swarming via findit, but this gives us a bit more context.",
+      "revId": "119f2d364737579c020c8ae741a38487b2b841b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
