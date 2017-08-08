@@ -16,6 +16,24 @@
       "revId": "619ebfc40243ae112950f30e2ea3fb64eead614c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db52b604_564a32b5",
+        "filename": "packages/dataflow/cq_attempts.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-08T21:55:31Z",
+      "side": 1,
+      "message": "So that I can make boolean fields default to False.",
+      "parentUuid": "b01c5362_add2ad93",
+      "revId": "619ebfc40243ae112950f30e2ea3fb64eead614c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
