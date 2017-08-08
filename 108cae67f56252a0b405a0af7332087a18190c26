@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3398add5_f6fbfebe",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/test/trigger_pipeline_handler_test.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-08T17:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b23fd931_f2713e57",
+      "revId": "108cae67f56252a0b405a0af7332087a18190c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eba661ae_f4de3236",
         "filename": "appengine/flake-predictor/dataflow_pipeline/trigger_pipeline_handler.py",
         "patchSetId": 11
@@ -39,6 +57,30 @@
       "revId": "108cae67f56252a0b405a0af7332087a18190c26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d508d321_0e56b747",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/trigger_pipeline_handler.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-08T17:57:53Z",
+      "side": 1,
+      "message": "As discussed in the sync, the test launcher should not try to rerun a test after it has passed once so these results are considered exceptions and we want to ignore them.",
+      "parentUuid": "eba661ae_f4de3236",
+      "range": {
+        "startLine": 82,
+        "startChar": 59,
+        "endLine": 82,
+        "endChar": 78
+      },
+      "revId": "108cae67f56252a0b405a0af7332087a18190c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
