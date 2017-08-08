@@ -22,6 +22,30 @@
       "revId": "8f95b0065bdfe10afd2dff6bc8d7ff08e01a5525",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e99d095d_e70f2e88",
+        "filename": "appengine/findit/common/constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-08T01:36:35Z",
+      "side": 1,
+      "message": "If there\u0027s a findit staging instance we can use for som-staging, that would probably be better. How would I add som-staging to its ACL?",
+      "parentUuid": "11f4780b_02fffbdd",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "8f95b0065bdfe10afd2dff6bc8d7ff08e01a5525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
