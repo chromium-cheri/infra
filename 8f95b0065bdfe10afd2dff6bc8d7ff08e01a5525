@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11f4780b_02fffbdd",
+        "filename": "appengine/findit/common/constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-08T01:30:07Z",
+      "side": 1,
+      "message": "qq: what\u0027s the convention to grant permission for staging infra apps/services? Do we allow them to connect to other prod apps/services that they depends on or just allow them to connect to corresponding staging ones?\n\nI asked because I learnt that staging should talk only to staging in some other integration scenarios. So I\u0027d like to double check on this before approving the CL.\n\nBTW, whitelisting SoM staging won\u0027t help the SoM prod, because all its requests will still be dropped https://cs.chromium.org/chromium/infra/appengine/findit/findit_api.py?l\u003d727\nWe still need to figure out the root cause.\n\nChan, can you investigate the Findit deployment on Jul 25, 2017, 11:40:19 AM, and confirm whether it is related? For example, temporarily rollbacking back to the previous version, and see whether the errors are gone or persist.",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "8f95b0065bdfe10afd2dff6bc8d7ff08e01a5525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
