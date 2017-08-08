@@ -632,11 +632,11 @@ func (at *AggregateTest) Merge(other AggregateTest) error {
 		// Not leaf node: merge subtree recursively.
 		at1, ok := (*at)[k].(AggregateTest)
 		if !ok {
-			return errors.New("model: Merge: expected AggregateTest")
+			return fmt.Errorf("model: Merge (*at)[%d]: expected AggregateTest: %v", k, (*at)[k])
 		}
 		at2, ok := v.(AggregateTest)
 		if !ok {
-			return errors.New("model: Merge: expected AggregateTest")
+			return fmt.Errorf("model: Merge (v): expected AggregateTest: %v", v)
 		}
 		if err := at1.Merge(at2); err != nil {
 			return err
