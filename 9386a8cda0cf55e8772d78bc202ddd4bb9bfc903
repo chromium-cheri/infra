@@ -45,6 +45,54 @@
       "revId": "9386a8cda0cf55e8772d78bc202ddd4bb9bfc903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "024d6d31_805b5248",
+        "filename": "go/src/infra/appengine/test-results/model/aggregate_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2017-08-08T13:46:55Z",
+      "side": 1,
+      "message": "Now that\u0027s a good catch. How did you notice that? Fixed.",
+      "parentUuid": "576ec03e_10e9b59b",
+      "range": {
+        "startLine": 635,
+        "startChar": 41,
+        "endLine": 635,
+        "endChar": 43
+      },
+      "revId": "9386a8cda0cf55e8772d78bc202ddd4bb9bfc903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "294cc475_928d8204",
+        "filename": "go/src/infra/appengine/test-results/model/aggregate_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1002740
+      },
+      "writtenOn": "2017-08-08T13:46:55Z",
+      "side": 1,
+      "message": "I\u0027d like to provide as much info as possible for debugging, and IMO the %#v output would not be hard to parse, see https://play.golang.org/p/Rl0bDQ1O9X .",
+      "parentUuid": "84e8e241_4794419f",
+      "range": {
+        "startLine": 635,
+        "startChar": 78,
+        "endLine": 635,
+        "endChar": 86
+      },
+      "revId": "9386a8cda0cf55e8772d78bc202ddd4bb9bfc903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
