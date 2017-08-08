@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84e8e241_4794419f",
+        "filename": "go/src/infra/appengine/test-results/model/aggregate_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-08T12:00:47Z",
+      "side": 1,
+      "message": "Based on https://play.golang.org/p/P4rkP6n6yS, this will print hardly-parsable output. How about just printing type name, e.g. reflect.GetType((*at)[k]).Name()?",
+      "range": {
+        "startLine": 635,
+        "startChar": 78,
+        "endLine": 635,
+        "endChar": 86
+      },
+      "revId": "9386a8cda0cf55e8772d78bc202ddd4bb9bfc903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
