@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "74760543_7cab95c3",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-09T22:39:58Z",
+      "side": 1,
+      "message": "Yeah honestly these are kinda confusing and haven\u0027t been given much thought. Since we\u0027re using returns in pretty much every other pipeline too let\u0027s just stick to returns",
+      "parentUuid": "967dc338_9d025360",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b814143_114b44ec",
         "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
         "patchSetId": 6
