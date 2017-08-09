@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f572587_9539b331",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-09T23:46:01Z",
+      "side": 1,
+      "message": "nit: later is still vague, as in off-peak hours? If so use \u0027off peak-hours when swarming bots are available\u0027 or something",
+      "range": {
+        "startLine": 5,
+        "startChar": 70,
+        "endLine": 5,
+        "endChar": 75
+      },
+      "revId": "f0878434748ae75a6b96348f14ac10e41c272994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
