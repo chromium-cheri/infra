@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8493f17_4d20237b",
+        "filename": "appengine/monorail/templates/tracker/issue-list-body.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-08-09T21:23:24Z",
+      "side": 1,
+      "message": "I realized that this won\u0027t catch the case if you modify the query before navigating. Maybe a JS solution to this problem is necessary.",
+      "revId": "ef091ac72771cb2a14bdeb9f5a96563e45fda46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
