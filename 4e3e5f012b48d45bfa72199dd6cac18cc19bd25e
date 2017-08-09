@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "6fffb479_e98edd02",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-09T18:15:04Z",
+      "side": 1,
+      "message": "suspect?",
+      "range": {
+        "startLine": 452,
+        "startChar": 2,
+        "endLine": 452,
+        "endChar": 19
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab101fc6_67b26d90",
+        "filename": "appengine/findit/waterfall/flake/generate_suspected_revisions_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-09T18:15:04Z",
+      "side": 1,
+      "message": "Identify?",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6bf6f34_03aaad62",
+        "filename": "appengine/findit/waterfall/flake/generate_suspected_revisions_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-09T18:15:04Z",
+      "side": 1,
+      "message": "suspected CLs means at revision level already?",
+      "range": {
+        "startLine": 15,
+        "startChar": 48,
+        "endLine": 15,
+        "endChar": 69
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63489b2c_a4f42aaf",
         "filename": "appengine/findit/waterfall/flake/generate_suspected_revisions_pipeline.py",
         "patchSetId": 4
@@ -18,6 +87,122 @@
         "startChar": 38,
         "endLine": 22,
         "endChar": 51
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37488482_4ae602b1",
+        "filename": "appengine/findit/waterfall/flake/generate_suspected_revisions_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-09T18:15:04Z",
+      "side": 1,
+      "message": "We can keep the line for optimization I think.",
+      "parentUuid": "63489b2c_a4f42aaf",
+      "range": {
+        "startLine": 22,
+        "startChar": 38,
+        "endLine": 22,
+        "endChar": 51
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6719a01_4c08e2b7",
+        "filename": "appengine/findit/waterfall/flake/generate_suspected_revisions_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-09T18:15:04Z",
+      "side": 1,
+      "message": "Do we need to check the if suspected_build_point is not None?",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9148d9b_387cf25c",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-09T18:15:04Z",
+      "side": 1,
+      "message": "what if for a suspect, we could not get change_log in SaveFlakeCulpritsForSuspectedRevisions? In that case that suspect is not saved in the analysis actually.",
+      "range": {
+        "startLine": 12,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 47
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "357f2787_cc506285",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-09T18:15:04Z",
+      "side": 1,
+      "message": "what happens for case where r3 and r4 are suspects?",
+      "range": {
+        "startLine": 21,
+        "startChar": 53,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63a9a58b_0aab3ae5",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-09T18:15:04Z",
+      "side": 1,
+      "message": "region?",
+      "range": {
+        "startLine": 49,
+        "startChar": 37,
+        "endLine": 49,
+        "endChar": 42
       },
       "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -48,6 +233,29 @@
     },
     {
       "key": {
+        "uuid": "7b813884_f7bcb703",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-09T18:15:04Z",
+      "side": 1,
+      "message": "space?",
+      "range": {
+        "startLine": 58,
+        "startChar": 59,
+        "endLine": 58,
+        "endChar": 68
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2cf893f5_eb7619bb",
         "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
         "patchSetId": 4
@@ -71,6 +279,75 @@
     },
     {
       "key": {
+        "uuid": "063eacfb_28a2fcd8",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-09T18:15:04Z",
+      "side": 1,
+      "message": "suspected_build_point?",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 22
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8592bf7_dc4bc543",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-09T18:15:04Z",
+      "side": 1,
+      "message": "suspects",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50c2a384_5395cb4a",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-09T18:15:04Z",
+      "side": 1,
+      "message": "suspect",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 11
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ea18a5b_321d2c53",
         "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
         "patchSetId": 4
@@ -87,6 +364,29 @@
         "startChar": 8,
         "endLine": 81,
         "endChar": 73
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0886b8e3_6989dabd",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-09T18:15:04Z",
+      "side": 1,
+      "message": "We should put the culprit regardless.",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 21
       },
       "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
