@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63489b2c_a4f42aaf",
+        "filename": "appengine/findit/waterfall/flake/generate_suspected_revisions_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T16:43:25Z",
+      "side": 1,
+      "message": "Why is the requirement to have \n{\n \u0027line\u0027: (int),\n \u0027file\u0027: (str)\n}\nIf you only use file? \n\nJust pass the path.",
+      "range": {
+        "startLine": 22,
+        "startChar": 38,
+        "endLine": 22,
+        "endChar": 51
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "117403a3_7fa75dfc",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T16:43:25Z",
+      "side": 1,
+      "message": "nit: space here.",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 4
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cf893f5_eb7619bb",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T16:43:25Z",
+      "side": 1,
+      "message": "nit: newline here.",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 22
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ea18a5b_321d2c53",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T16:43:25Z",
+      "side": 1,
+      "message": "Are these ordered specifically? Is there ever a case where you\u0027d want to take commit_url over code_review_url?",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 73
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "920d35b1_9a9f8a61",
+        "filename": "appengine/findit/waterfall/flake/test/generate_suspected_revisions_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T16:43:25Z",
+      "side": 1,
+      "message": "nit: descriptive name.",
+      "range": {
+        "startLine": 20,
+        "startChar": 51,
+        "endLine": 20,
+        "endChar": 60
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
