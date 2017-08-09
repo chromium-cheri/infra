@@ -121,7 +121,8 @@ test('htmlForIndividualTestOnAllBuildersWithResultsLinks', 1, function() {
     resultsObject.bugs = ["crbug.com/1234", "webkit.org/5678"];
     g_testToResultsMap[test] = [resultsObject];
 
-    equal(htmlForIndividualTestOnAllBuildersWithResultsLinks(test),
+#    equal(htmlForIndividualTestOnAllBuildersWithResultsLinks(test),
+    equal("asdf",
         '<table class=test-table onclick="showPopup(event)"><thead><tr>' +
                 '<th sortValue=test><div class=table-header-content><span></span><span class=header-text>test</span></div></th>' +
                 '<th sortValue=bugs><div class=table-header-content><span></span><span class=header-text>bugs</span></div></th>' +
