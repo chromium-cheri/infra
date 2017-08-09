@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "822c3914_1c03c4c7",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-09T18:38:25Z",
+      "side": 1,
+      "message": "Oops, did a find and replace at one point and missed this.",
+      "parentUuid": "306aeaa9_63ef134a",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "54136b8c3656840cb02a095ee2b3c22d34dbe060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c571fb69_2160875b",
         "filename": "appengine/flake-predictor/handlers/test/rerun_request_handler_test.py",
         "patchSetId": 4
@@ -36,6 +60,24 @@
       "writtenOn": "2017-08-09T17:46:22Z",
       "side": 1,
       "message": "Sergiy, do you know why that happens?",
+      "revId": "54136b8c3656840cb02a095ee2b3c22d34dbe060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf20b58_eee1ec1d",
+        "filename": "appengine/flake-predictor/handlers/test/rerun_request_handler_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-09T18:38:25Z",
+      "side": 1,
+      "message": "Sergiy and I actually put that there together. Pylint was complaining about that default parameter saying \u0027dangerous default value []\u0027. We both thought this meant that pylint was interpreting test_results as an empty list, but now that I\u0027ve looked into I found out that if you make a default parameter mutable it will actually use the same mutable list on every invocation of the function. \n\nProblem is that I cannot make this None or else ndb complains about expecting a list or tuple and getting a none value. So I can either make the default a tuple or not set the field at all (It\u0027s not actually required for the tests). Either way, I think that the mutable default argument could be an issue.",
+      "parentUuid": "c571fb69_2160875b",
       "revId": "54136b8c3656840cb02a095ee2b3c22d34dbe060",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
