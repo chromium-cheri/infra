@@ -16,6 +16,24 @@
       "revId": "ef091ac72771cb2a14bdeb9f5a96563e45fda46b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b50e9d4_47416bb0",
+        "filename": "appengine/monorail/templates/tracker/issue-list-body.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-08-09T23:47:45Z",
+      "side": 1,
+      "message": "Actually, it is OK if it does not keep a modified query that has never been submitted.  However, this does leave out all the other contextual query string parameters such as columns, start, num, and sort.  Also, the URL on this line is supposed to be the \"clean\" URL of the issue that has no contextual parameters.\n\nI was thinking that the way to solve it is to change the entire body of static/js/tracker/tracker-keystrokes.py function TKR_openArtifactAtCursor(), so that it calls the _goIssue() method defined in templates/tracker/issue-list-js.ezt.\n\n_goIssue() takes an issue index parameter that should be the same as TKR_selected, and the newWindow parameter can also be passed through to make keystroke \"o\" and \"O\" work.  But, one difficulty is that _goIssue() seems to be locally defined inside an anonymous function, so it is undefined in the place where we want to call it.  One way to make that would would be to just do window._goIssue \u003d _goIssue;.  Try it out.",
+      "parentUuid": "b8493f17_4d20237b",
+      "revId": "ef091ac72771cb2a14bdeb9f5a96563e45fda46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
