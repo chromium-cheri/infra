@@ -81,6 +81,24 @@
       "revId": "54136b8c3656840cb02a095ee2b3c22d34dbe060",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d99206c_f71c7c26",
+        "filename": "appengine/flake-predictor/handlers/test/rerun_request_handler_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-09T21:19:15Z",
+      "side": 1,
+      "message": "Oh, huh. Well, that doesn\u0027t seem like it should be a problem here. Still, you never know how this function could change in the future. If it were me I would just make the default None and add a line: test_results \u003d test_results if test_results else [AcceptedResults.Fail.Value].",
+      "parentUuid": "ccf20b58_eee1ec1d",
+      "revId": "54136b8c3656840cb02a095ee2b3c22d34dbe060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
