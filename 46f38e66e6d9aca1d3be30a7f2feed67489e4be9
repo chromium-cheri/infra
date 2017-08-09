@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca5c8c34_b831e363",
+        "filename": "go/src/infra/monitoring/analyzer/step/test_step_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-08-09T21:36:35Z",
+      "side": 1,
+      "message": "A bit complicated for a test :/",
+      "revId": "46f38e66e6d9aca1d3be30a7f2feed67489e4be9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73e2e9bd_2cdd0d61",
+        "filename": "go/src/infra/monitoring/client/test/fakeserver.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-08-09T21:36:35Z",
+      "side": 1,
+      "message": "Needed this.",
+      "revId": "46f38e66e6d9aca1d3be30a7f2feed67489e4be9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
