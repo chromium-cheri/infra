@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "651f99b3_b0c61944",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-09T19:22:47Z",
+      "side": 1,
+      "message": "nit: add that these values can only be swarming_rerun or try_job_rerun",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 37
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d12c211_d3bcb95a",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-09T19:22:47Z",
+      "side": 1,
+      "message": "Sort this outside in the calling code and update the docstring accordingly",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 77
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e52df32_346da6a3",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-09T19:22:47Z",
+      "side": 1,
+      "message": "add a comment for what this countdown should be for",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 32
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8c022a8_e8f28736",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-09T19:22:47Z",
+      "side": 1,
+      "message": "nit: countdown?",
+      "range": {
+        "startLine": 5,
+        "startChar": 5,
+        "endLine": 5,
+        "endChar": 15
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "200d4d47_c9b52dd9",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-09T19:22:47Z",
+      "side": 1,
+      "message": "add a comment for what the max build numbers is used for",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 31
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1efcc27e_1f16f24b",
         "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
         "patchSetId": 6
@@ -19,6 +134,46 @@
         "endLine": 51,
         "endChar": 10
       },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b814143_114b44ec",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-09T19:22:47Z",
+      "side": 1,
+      "message": "does this work? Shouldn\u0027t this specify queue name and all that?\n\nAnother way I think this can be done is instead of using pipeline.Abort() just use return None here and have recursive_flake_pipeline check if next_build_number is None and quit at the beginning, since the analysis status would already have been updated to include error here",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 39
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c0085cb_50841164",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-09T19:22:47Z",
+      "side": 1,
+      "message": "like in the comment in nextbuildnumberpipeline we may actually be able to check for error since we now have previous_build_number so we can get that swarming task\u0027s status and do the error checking and bailing out in this pipeline rather than nextbuildnumberpipeline if it makes more sense",
       "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -64,6 +219,29 @@
         "startChar": 4,
         "endLine": 478,
         "endChar": 77
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "997e5337_eb5223d4",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-09T19:22:47Z",
+      "side": 1,
+      "message": "nit: finished with build-level analysis, then calculate the confidence in the suspected build, etc..",
+      "range": {
+        "startLine": 501,
+        "startChar": 15,
+        "endLine": 501,
+        "endChar": 23
       },
       "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -132,6 +310,29 @@
         "startLine": 576,
         "startChar": 0,
         "endLine": 579,
+        "endChar": 24
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16fed289_ebbc7c51",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-09T19:22:47Z",
+      "side": 1,
+      "message": "any reason these aren\u0027t also in the pipeline.InOrder()? (I can\u0027t actually tell if it matters)",
+      "range": {
+        "startLine": 570,
+        "startChar": 8,
+        "endLine": 592,
         "endChar": 24
       },
       "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
