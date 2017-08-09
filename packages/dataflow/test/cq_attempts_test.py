@@ -46,6 +46,9 @@ class TestCQAttemptAccumulator(unittest.TestCase):
         'first_stop_msec': 2,
         'first_start_msec': 1,
         'attempt_start_msec': 0.0,
+        'issue': None,
+        'patchset': None,
+        'dry_run': False,
     }]
     incomplete_attempt_events = [
         {
