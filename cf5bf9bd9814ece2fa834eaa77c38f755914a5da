@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef1a6aba_261a6ad3",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-09T13:43:04Z",
+      "side": 1,
+      "message": "when a gRPC error is returned to the user, is it logged?\n\nAlso quoting the missing part could be useful to help point the user that the word is a keyword, e.g.\n\"missing \u0027project\u0027 field\"\n\"missing \u0027paths\u0027 field\"\n\"missing \u0027Gerrit\u0027 field\"\netc\n\nand having them consistent",
+      "revId": "cf5bf9bd9814ece2fa834eaa77c38f755914a5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c17e5435_5dd38a1b",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-09T13:43:04Z",
+      "side": 1,
+      "message": "testing?",
+      "revId": "cf5bf9bd9814ece2fa834eaa77c38f755914a5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e786807_50e351f6",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-09T13:43:04Z",
+      "side": 1,
+      "message": "I feel this should be done consistently at a much higher level.",
+      "revId": "cf5bf9bd9814ece2fa834eaa77c38f755914a5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
