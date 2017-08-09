@@ -3,7 +3,9 @@ package client
 import (
 	"fmt"
 	"net/url"
+	"sync"
 
+	"infra/appengine/test-results/model"
 	"infra/monitoring/messages"
 
 	"golang.org/x/net/context"
@@ -13,10 +15,42 @@ import (
 
 type testResults struct {
 	simpleClient
+	knownResults knownResults
+	cacheOnce    sync.Once
 }
+
+// A cache of the test results /builders endpoint. This endpoints returns JSON
+// representing what tests the test results server knows about.
+// format is master -> test -> list of builders
+type knownResults map[string]map[string][]string
 
 // TestResults fetches the results of a step failure's test run.
 func (trc *testResults) TestResults(ctx context.Context, master *messages.MasterLocation, builderName, stepName string, buildNumber int64) (*messages.TestResults, error) {
+	fmt.Printf("doing %v %v %v %v\n", master, builderName, stepName, buildNumber)
+	if err := trc.cacheKnownData(ctx); err != nil {
+		logging.Debugf(ctx, "NAH 1")
+		return nil, err
+	}
+	// Check if the test results server knows about this master builder test tuple
+	masterValues := trc.knownResults[master.Name()]
+	if len(masterValues) == 0 {
+		fmt.Printf("NAH 2\n")
+		return nil, nil
+	}
+
+	fmt.Printf("mv %v step %v\n", masterValues, stepName)
+	testValues := masterValues[stepName]
+	if len(testValues) == 0 {
+		fmt.Printf("NAH 3\n")
+		return nil, nil
+	}
+
+	if !contains(testValues, builderName) {
+		fmt.Printf("NAH 4")
+		return nil, nil
+	}
+	fmt.Printf("doing it for real")
+
 	v := url.Values{}
 	v.Add("name", "full_results.json")
 	v.Add("master", master.Name())
@@ -31,14 +65,50 @@ func (trc *testResults) TestResults(ctx context.Context, master *messages.Master
 		logging.Errorf(ctx, "Error (%d) fetching test results %s: %v", code, URL, err)
 		return nil, err
 	}
+	logging.Debugf(ctx, "got %v", tr)
 
 	return tr, nil
 }
 
 // WithTestResults registers a new test-results client pointed at host.
 func WithTestResults(ctx context.Context, host string) context.Context {
-	trc := &testResults{simpleClient{Host: host, Client: nil}}
+	trc := &testResults{
+		simpleClient: simpleClient{Host: host, Client: nil},
+	}
+
 	return context.WithValue(ctx, testResultsKey, trc)
+}
+
+// cacheKnownData caches known test results data from the given server.
+func (trc *testResults) cacheKnownData(ctx context.Context) error {
+	var errResult error
+	trc.cacheOnce.Do(func() {
+		// If we already have results, move on. Mostly used for testing.
+		if trc.knownResults != nil {
+			return
+		}
+		trc.knownResults = map[string]map[string][]string{}
+		URL := fmt.Sprintf("%s/data/builders", trc.Host)
+		tmpCache := &model.BuilderData{}
+		code, err := trc.getJSON(ctx, URL, tmpCache)
+		if err != nil {
+			errResult = err
+			return
+		}
+		if code > 400 {
+			errResult = fmt.Errorf("test result cache request failed with code %v", code)
+			return
+		}
+
+		for _, master := range tmpCache.Masters {
+			trc.knownResults[master.Name] = map[string][]string{}
+			for testName, test := range master.Tests {
+				trc.knownResults[master.Name][testName] = test.Builders
+			}
+		}
+		fmt.Printf("GOT %v\n", trc.knownResults)
+	})
+	return errResult
 }
 
 // GetTestResults returns the currently registered test-results client, or panics.
