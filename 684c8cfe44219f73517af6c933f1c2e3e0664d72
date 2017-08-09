@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2db51678_b1393b85",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T20:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "651f99b3_b0c61944",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 37
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d12c211_d3bcb95a",
         "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93f6b83d_86b8d793",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T20:03:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0d12c211_d3bcb95a",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 77
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,54 @@
     },
     {
       "key": {
+        "uuid": "02d58f2c_7da8395d",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T20:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e52df32_346da6a3",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 32
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7106feff_02cdf248",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T20:03:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b8c022a8_e8f28736",
+      "range": {
+        "startLine": 5,
+        "startChar": 5,
+        "endLine": 5,
+        "endChar": 15
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "200d4d47_c9b52dd9",
         "filename": "appengine/findit/waterfall/flake/flake_constants.py",
         "patchSetId": 6
@@ -114,6 +210,30 @@
       "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37f1d537_c8e6441a",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T20:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "200d4d47_c9b52dd9",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 31
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "967dc338_9d025360",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T20:03:42Z",
+      "side": 1,
+      "message": "Jeff had the exact opposite comment :P I\u0027ll change it back",
+      "parentUuid": "1efcc27e_1f16f24b",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b814143_114b44ec",
         "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
         "patchSetId": 6
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "754a150e_2b948f34",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T20:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b814143_114b44ec",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 39
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c0085cb_50841164",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 6
@@ -177,6 +345,24 @@
       "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07fe7b3f_01621c11",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T20:03:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c0085cb_50841164",
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "414df022_a4d79dad",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T20:03:42Z",
+      "side": 1,
+      "message": "Good point, changed to is None.",
+      "parentUuid": "eb606978_4fed25c5",
+      "range": {
+        "startLine": 475,
+        "startChar": 11,
+        "endLine": 475,
+        "endChar": 32
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "832429d7_bc2f4cfd",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 6
@@ -223,6 +433,30 @@
       "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "193b569d_8e220dbd",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T20:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "832429d7_bc2f4cfd",
+      "range": {
+        "startLine": 478,
+        "startChar": 4,
+        "endLine": 478,
+        "endChar": 77
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "1d9e564a_4cd02a03",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T20:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "997e5337_eb5223d4",
+      "range": {
+        "startLine": 501,
+        "startChar": 15,
+        "endLine": 501,
+        "endChar": 23
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5431d1c2_056268a4",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 6
@@ -269,6 +527,30 @@
       "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a7686f_3aa28466",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T20:03:42Z",
+      "side": 1,
+      "message": "That\u0027s true, I should replace next_build_number with _. But the suspected build is required to update the analysis with the results.",
+      "parentUuid": "5431d1c2_056268a4",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 80
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -295,6 +577,30 @@
     },
     {
       "key": {
+        "uuid": "cee301f9_848c742d",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T20:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c55af20b_04a1a30b",
+      "range": {
+        "startLine": 570,
+        "startChar": 34,
+        "endLine": 570,
+        "endChar": 57
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71d5a770_99e062a7",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 6
@@ -318,6 +624,30 @@
     },
     {
       "key": {
+        "uuid": "ed923d83_387b972d",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T20:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71d5a770_99e062a7",
+      "range": {
+        "startLine": 576,
+        "startChar": 0,
+        "endLine": 579,
+        "endChar": 24
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16fed289_ebbc7c51",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 6
@@ -338,6 +668,30 @@
       "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1565db70_24bb9cae",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-09T20:03:42Z",
+      "side": 1,
+      "message": "NextBuildNumber matters because it relies on the data points. recursive flake pipeline will resolve nextbuildnumber\u0027s future so it\u0027s ok that this is out of it.",
+      "parentUuid": "16fed289_ebbc7c51",
+      "range": {
+        "startLine": 570,
+        "startChar": 8,
+        "endLine": 592,
+        "endChar": 24
+      },
+      "revId": "684c8cfe44219f73517af6c933f1c2e3e0664d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
