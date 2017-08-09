@@ -614,6 +614,8 @@ function htmlForTestResults(test, revisions)
             if (currentResultArray) {
                 var encodedResults = currentResultArray[results.RLE.VALUE];
                 if (encodedResults.length > 1) {
+                  print encodedResults
+                  print results.FAILURE_MAP
                   resultString = 'FLAKY';
                   var failureMap = g_resultsByBuilder[builder.key()][results.FAILURE_MAP];
                   detailedResultString = '';
