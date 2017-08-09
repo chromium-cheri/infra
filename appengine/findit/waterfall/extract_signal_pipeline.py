@@ -138,22 +138,22 @@ class ExtractSignalPipeline(BasePipeline):
           failure_log = _GetReliableTestFailureLog(gtest_result)
 
         if gtest_result is None or failure_log == 'invalid':
-          use_ninja_output_log = (waterfall_config
-                                  .GetDownloadBuildDataSettings()
-                                  .get('use_ninja_output_log'))
+          use_ninja_output_log = (
+              waterfall_config.GetDownloadBuildDataSettings()
+              .get('use_ninja_output_log'))
           if step_name == 'compile' and use_ninja_output_log:
-            failure_log = buildbot.GetStepLog(master_name, builder_name,
-                                              build_number, step_name,
-                                              self.HTTP_CLIENT,
-                                              'json.output[ninja_info]')
-          if (step_name != 'compile' or not use_ninja_output_log
-              or not failure_log):
+            failure_log = buildbot.GetStepLog(
+                master_name, builder_name, build_number, step_name,
+                self.HTTP_CLIENT, 'json.output[ninja_info]')
+          if (step_name != 'compile' or not use_ninja_output_log or
+              not failure_log):
             try:
+              # TODO(yichunli): Add coverage for these blocks.
               if not lock_util.WaitUntilDownloadAllowed(
                   master_name):  # pragma: no cover
-                raise pipeline.Retry(('Failed to pull log of step %s',
-                                      ' of master %s') %
-                                     (step_name, master_name))
+                raise pipeline.Retry(
+                    'Failed to pull log of step %s of master %s' %
+                    (step_name, master_name))
               failure_log = buildbot.GetStepLog(master_name, builder_name,
                                                 build_number, step_name,
                                                 self.HTTP_CLIENT)
