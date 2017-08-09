@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "306aeaa9_63ef134a",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-09T17:46:22Z",
+      "side": 1,
+      "message": "findit_findit?",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "54136b8c3656840cb02a095ee2b3c22d34dbe060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c571fb69_2160875b",
+        "filename": "appengine/flake-predictor/handlers/test/rerun_request_handler_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-09T17:46:22Z",
+      "side": 1,
+      "message": "Sergiy, do you know why that happens?",
+      "revId": "54136b8c3656840cb02a095ee2b3c22d34dbe060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

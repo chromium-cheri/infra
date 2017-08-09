@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "8225207f_9b73a3b7",
+        "filename": "appengine/flake-predictor/handlers/swarming_request_handler.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-09T17:46:22Z",
+      "side": 1,
+      "message": "Ok. Add a comment explaining this.",
+      "parentUuid": "60381d02_9089d03b",
+      "revId": "119f2d364737579c020c8ae741a38487b2b841b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f9112e3_20c12e1a",
         "filename": "appengine/flake-predictor/handlers/swarming_request_handler.py",
         "patchSetId": 3
@@ -163,6 +181,24 @@
       "revId": "119f2d364737579c020c8ae741a38487b2b841b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22729f83_9938a095",
+        "filename": "appengine/flake-predictor/handlers/swarming_request_handler.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-09T17:46:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "50493a4e_c2245184",
+      "revId": "119f2d364737579c020c8ae741a38487b2b841b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -248,6 +284,30 @@
       "side": 1,
       "message": "Yep exactly. I use add_request because it will save the entity. If the entity doesn\u0027t already have a key, add_request takes care of generating the key and storing the key in the proper list on the manager.\n\nHowever, at this point in the pipeline we are not actually generating new requests so all of them already have keys. If it makes it more clear, I can add the entity keys to the list directly: \n\nmanager.running.append(request.key)\n\nInstead of using add_request. The caveat is that the entity won\u0027t be saved until the end of the get() function when the manager is saved (manager.save saves the manager and all of the entities it contains). I don\u0027t think this would be a problem but to be safe I would also save the manager at the end of each of these functions if I directly update its lists like this.",
       "parentUuid": "9361890a_885a85a3",
+      "range": {
+        "startLine": 86,
+        "startChar": 21,
+        "endLine": 86,
+        "endChar": 36
+      },
+      "revId": "119f2d364737579c020c8ae741a38487b2b841b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6329c31_12f621f8",
+        "filename": "appengine/flake-predictor/handlers/swarming_request_handler.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-09T17:46:22Z",
+      "side": 1,
+      "message": "It\u0027s fine to leave as is, thanks!",
+      "parentUuid": "6109b54b_e8553c95",
       "range": {
         "startLine": 86,
         "startChar": 21,
