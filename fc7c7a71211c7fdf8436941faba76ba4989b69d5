@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a977f18_7881f202",
+        "filename": "appengine/findit/gae_libs/test/pubsub_util_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-09T16:13:52Z",
+      "side": 1,
+      "message": "Should we assert the parameters as well?",
+      "range": {
+        "startLine": 43,
+        "startChar": 17,
+        "endLine": 43,
+        "endChar": 20
+      },
+      "revId": "fc7c7a71211c7fdf8436941faba76ba4989b69d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a87a930_ea95f259",
+        "filename": "appengine/findit/gae_libs/test/pubsub_util_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-09T16:13:52Z",
+      "side": 1,
+      "message": "here too?",
+      "range": {
+        "startLine": 47,
+        "startChar": 35,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "fc7c7a71211c7fdf8436941faba76ba4989b69d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
