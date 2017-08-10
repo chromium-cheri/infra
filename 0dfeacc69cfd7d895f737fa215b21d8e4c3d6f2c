@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b36ee20b_9b675364",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-10T12:31:50Z",
+      "side": 1,
+      "message": "What is this \"another source\". Did you mean FindIt here?",
+      "range": {
+        "startLine": 38,
+        "startChar": 64,
+        "endLine": 38,
+        "endChar": 78
+      },
+      "revId": "0dfeacc69cfd7d895f737fa215b21d8e4c3d6f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2508fe98_5a63532c",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-10T12:31:50Z",
+      "side": 1,
+      "message": "This can probably be done outside of loop once. No need to do it on each iteration.",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "0dfeacc69cfd7d895f737fa215b21d8e4c3d6f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e021ccbe_6064d322",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-10T12:31:50Z",
+      "side": 1,
+      "message": "re-runs?",
+      "range": {
+        "startLine": 59,
+        "startChar": 24,
+        "endLine": 59,
+        "endChar": 32
+      },
+      "revId": "0dfeacc69cfd7d895f737fa215b21d8e4c3d6f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85b0b5cb_ebe288d7",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-10T12:31:50Z",
+      "side": 1,
+      "message": "perhaps this is better written as\n\n    # When the \u0027queue\u0027 is missing or set to False, it means that request is not\n    # supported or an error occurred on FindIt side.",
+      "revId": "0dfeacc69cfd7d895f737fa215b21d8e4c3d6f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe3144e0_396edd49",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-10T12:31:50Z",
+      "side": 1,
+      "message": "Can we just assume that if param is not present then it\u0027s first run? Otherwise, you\u0027ll have to make sure that you specify this in the dataflow and it feels like this is an implementation detail that should stay in this module alone.\n\nSame for time_scheduled. If it\u0027s not specified - just default to utcnow. You can implement both above like this:\n\n  time_scheduled \u003d self.request.get(\u0027time_scheduled\u0027, datetime.datetime.utcnow())\n  num_times_scheduled \u003d self.request.get(\u0027num_times_scheduled\u0027, 1)",
+      "range": {
+        "startLine": 113,
+        "startChar": 7,
+        "endLine": 113,
+        "endChar": 31
+      },
+      "revId": "0dfeacc69cfd7d895f737fa215b21d8e4c3d6f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5ebdd5a_7cdc855d",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-10T12:31:50Z",
+      "side": 1,
+      "message": "Please rename to \"num_taskqueue_runs\"",
+      "range": {
+        "startLine": 119,
+        "startChar": 10,
+        "endLine": 119,
+        "endChar": 29
+      },
+      "revId": "0dfeacc69cfd7d895f737fa215b21d8e4c3d6f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4989b19b_b906ea2b",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-10T12:31:50Z",
+      "side": 1,
+      "message": "Please add a comment after the number\n\n  ..., countdown\u003d86400, # 24h\n\nIt will make it easier to read and not have to guess whether this value is in seconds and how many hours 86400 seconds correspond to.",
+      "range": {
+        "startLine": 128,
+        "startChar": 73,
+        "endLine": 128,
+        "endChar": 78
+      },
+      "revId": "0dfeacc69cfd7d895f737fa215b21d8e4c3d6f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
