@@ -22,6 +22,30 @@
       "revId": "f3fbb162d928722e42b9b59db8f652ae822b1fce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9648edae_40c55409",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-10T21:03:29Z",
+      "side": 1,
+      "message": "Yeah I think the asserts aren\u0027t necessary here. Since int() will already throw an exception.",
+      "parentUuid": "00b744be_dab5ab30",
+      "range": {
+        "startLine": 483,
+        "startChar": 4,
+        "endLine": 483,
+        "endChar": 32
+      },
+      "revId": "f3fbb162d928722e42b9b59db8f652ae822b1fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
