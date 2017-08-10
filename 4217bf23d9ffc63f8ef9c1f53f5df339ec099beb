@@ -16,6 +16,24 @@
       "revId": "4217bf23d9ffc63f8ef9c1f53f5df339ec099beb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e586e441_12c61220",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-10T22:04:34Z",
+      "side": 0,
+      "message": "the check is still done, it just moved into findit.go: https://chromium.googlesource.com/infra/infra/+/refs/changes/66/609466/1/go/src/infra/monitoring/client/findit.go#20",
+      "parentUuid": "58ec4095_df28f2b5",
+      "revId": "4217bf23d9ffc63f8ef9c1f53f5df339ec099beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
