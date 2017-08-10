@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2055f1f_1833e961",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-10T22:45:39Z",
+      "side": 1,
+      "message": "is this library supposed to be used only on AppEngine or any code? If the former, please scope this paragraph to AppEngine.\n\nI generally prefer fewer libraries/frameworks if possible (https://bitworking.org/news/2014/05/zero_framework_manifesto). They add layers of abstraction that causes complexity. If I were writing this doc, I\u0027d recommend the reader to use the native BigQuery client directly, but also mention that there is a helper library.",
+      "revId": "de07f0c605cf71fa5aa609e8840de676a69f4421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
