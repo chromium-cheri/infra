@@ -34,6 +34,24 @@
       "revId": "ef091ac72771cb2a14bdeb9f5a96563e45fda46b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12981e59_337dac98",
+        "filename": "appengine/monorail/templates/tracker/issue-list-body.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-08-10T18:24:51Z",
+      "side": 1,
+      "message": "Ah okay thanks! I was thinking the fix might not be as simple as a one line change. I\u0027ll try that out.",
+      "parentUuid": "3b50e9d4_47416bb0",
+      "revId": "ef091ac72771cb2a14bdeb9f5a96563e45fda46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
