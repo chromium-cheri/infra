@@ -112,6 +112,9 @@ _MOCK_CHECK_FLAKE_SETTINGS = {
         'use_nearby_neighbor': True,
         'max_iterations_to_rerun': 800,
         'per_iteration_timeout_seconds': 60,
+        'timeout_per_test_seconds': 120,
+        'timeout_per_swarming_task_seconds': 3600,
+        'data_point_sample_size': 5,
     },
     'try_job_rerun': {
         'lower_flake_threshold': 0.02,
@@ -964,7 +967,7 @@ class ConfigTest(testing.AppengineTestCase):
             'download_interval_seconds': 10,
             'memcache_master_download_expiration_seconds': 3600,
             'use_chrome_build_extract': False,
-            'use_ninja_output_log': 'blabla' # Should be a bool.
+            'use_ninja_output_log': 'blabla'  # Should be a bool.
         }))
     self.assertTrue(
         config._ValidateDownloadBuildDataSettings({
@@ -1203,6 +1206,9 @@ class ConfigTest(testing.AppengineTestCase):
             'max_build_numbers_to_look_back': 1000,
             'use_nearby_neighbor': True,
             'max_iterations_to_rerun': 800,
+            'timeout_per_test_seconds': 120,
+            'timeout_per_swarming_task_seconds': 3600,
+            'data_point_sample_size': 5,
         }))
     self.assertFalse(
         config._ValidateFlakeAnalyzerSwarmingRerunSettings({
@@ -1214,6 +1220,9 @@ class ConfigTest(testing.AppengineTestCase):
             'max_build_numbers_to_look_back': 1000,
             'use_nearby_neighbor': True,
             'max_iterations_to_rerun': 800,
+            'timeout_per_test_seconds': 120,
+            'timeout_per_swarming_task_seconds': 3600,
+            'data_point_sample_size': 5,
         }))
     self.assertFalse(
         config._ValidateFlakeAnalyzerSwarmingRerunSettings({
@@ -1225,6 +1234,9 @@ class ConfigTest(testing.AppengineTestCase):
             'max_build_numbers_to_look_back': 1000,
             'use_nearby_neighbor': True,
             'max_iterations_to_rerun': 800,
+            'timeout_per_test_seconds': 120,
+            'timeout_per_swarming_task_seconds': 3600,
+            'data_point_sample_size': 5,
         }))
     self.assertFalse(
         config._ValidateFlakeAnalyzerSwarmingRerunSettings({
@@ -1236,6 +1248,9 @@ class ConfigTest(testing.AppengineTestCase):
             'max_build_numbers_to_look_back': 1000,
             'use_nearby_neighbor': True,
             'max_iterations_to_rerun': 800,
+            'timeout_per_test_seconds': 120,
+            'timeout_per_swarming_task_seconds': 3600,
+            'data_point_sample_size': 5,
         }))
     self.assertFalse(
         config._ValidateFlakeAnalyzerSwarmingRerunSettings({
@@ -1258,6 +1273,9 @@ class ConfigTest(testing.AppengineTestCase):
             'max_build_numbers_to_look_back': 'a',  # Should be an int.
             'use_nearby_neighbor': True,
             'max_iterations_to_rerun': 800,
+            'timeout_per_test_seconds': 120,
+            'timeout_per_swarming_task_seconds': 3600,
+            'data_point_sample_size': 5,
         }))
     self.assertFalse(
         config._ValidateFlakeAnalyzerSwarmingRerunSettings({
@@ -1269,6 +1287,9 @@ class ConfigTest(testing.AppengineTestCase):
             'max_build_numbers_to_look_back': 100,
             'use_nearby_neighbor': [],  # Should be a bool.
             'max_iterations_to_rerun': 800,
+            'timeout_per_test_seconds': 120,
+            'timeout_per_swarming_task_seconds': 3600,
+            'data_point_sample_size': 5,
         }))
     self.assertFalse(
         config._ValidateFlakeAnalyzerSwarmingRerunSettings({
@@ -1280,6 +1301,9 @@ class ConfigTest(testing.AppengineTestCase):
             'max_build_numbers_to_look_back': 1000,
             'update_monorail_bug': 'True',  # Should be a bool.
             'max_iterations_to_rerun': 800,
+            'timeout_per_test_seconds': 120,
+            'timeout_per_swarming_task_seconds': 3600,
+            'data_point_sample_size': 5,
         }))
     self.assertFalse(
         config._ValidateFlakeAnalyzerSwarmingRerunSettings({
@@ -1293,6 +1317,9 @@ class ConfigTest(testing.AppengineTestCase):
             'max_dive_in_a_row': 4.0,  # Should be an int.
             'dive_rate_threshold': 0.4,
             'max_iterations_to_rerun': 800,
+            'timeout_per_test_seconds': 120,
+            'timeout_per_swarming_task_seconds': 3600,
+            'data_point_sample_size': 5,
         }))
     self.assertFalse(
         config._ValidateFlakeAnalyzerSwarmingRerunSettings({
@@ -1305,6 +1332,9 @@ class ConfigTest(testing.AppengineTestCase):
             'update_monorail_bug': True,
             'dive_rate_threshold': 40,  # Should be a float.
             'max_iterations_to_rerun': 800,
+            'timeout_per_test_seconds': 120,
+            'timeout_per_swarming_task_seconds': 3600,
+            'data_point_sample_size': 5,
         }))
     self.assertFalse(
         config._ValidateFlakeAnalyzerSwarmingRerunSettings({
@@ -1319,6 +1349,9 @@ class ConfigTest(testing.AppengineTestCase):
             'max_dive_in_a_row': 4,
             'dive_rate_threshold': 0.4,
             'max_iterations_to_rerun': 800.0,  # Should be an int.
+            'timeout_per_test_seconds': 120,
+            'timeout_per_swarming_task_seconds': 3600,
+            'data_point_sample_size': 5,
         }))
     self.assertFalse(
         config._ValidateFlakeAnalyzerSwarmingRerunSettings({
@@ -1333,7 +1366,64 @@ class ConfigTest(testing.AppengineTestCase):
             'max_dive_in_a_row': 4,
             'dive_rate_threshold': 0.4,
             'max_iterations_to_rerun': 800,
-            'per_iteration_timeout_seconds': {}  # Should be an int.
+            'per_iteration_timeout_seconds': {},  # Should be an int.
+            'timeout_per_test_seconds': 120,
+            'timeout_per_swarming_task_seconds': 3600,
+            'data_point_sample_size': 5,
+        }))
+    self.assertFalse(
+        config._ValidateFlakeAnalyzerSwarmingRerunSettings({
+            'lower_flake_threshold': 0.02,
+            'upper_flake_threshold': 0.98,
+            'max_flake_in_a_row': 4,
+            'max_stable_in_a_row': 4,
+            'iterations_to_rerun': 100,
+            'max_build_numbers_to_look_back': 1000,
+            'use_nearby_neighbor': True,
+            'update_monorail_bug': True,
+            'max_dive_in_a_row': 4,
+            'dive_rate_threshold': 0.4,
+            'max_iterations_to_rerun': 800,
+            'per_iteration_timeout_seconds': 'a',  # Should be an int.
+            'timeout_per_test_seconds': 120,
+            'timeout_per_swarming_task_seconds': 3600,
+            'data_point_sample_size': 5,
+        }))
+    self.assertFalse(
+        config._ValidateFlakeAnalyzerSwarmingRerunSettings({
+            'lower_flake_threshold': 0.02,
+            'upper_flake_threshold': 0.98,
+            'max_flake_in_a_row': 4,
+            'max_stable_in_a_row': 4,
+            'iterations_to_rerun': 100,
+            'max_build_numbers_to_look_back': 1000,
+            'use_nearby_neighbor': True,
+            'update_monorail_bug': True,
+            'max_dive_in_a_row': 4,
+            'dive_rate_threshold': 0.4,
+            'max_iterations_to_rerun': 800,
+            'per_iteration_timeout_seconds': 60,
+            'timeout_per_test_seconds': 120,
+            'timeout_per_swarming_task_seconds': 360.0,  # Should be an int.
+            'data_point_sample_size': 5,
+        }))
+    self.assertFalse(
+        config._ValidateFlakeAnalyzerSwarmingRerunSettings({
+            'lower_flake_threshold': 0.02,
+            'upper_flake_threshold': 0.98,
+            'max_flake_in_a_row': 4,
+            'max_stable_in_a_row': 4,
+            'iterations_to_rerun': 100,
+            'max_build_numbers_to_look_back': 1000,
+            'use_nearby_neighbor': True,
+            'update_monorail_bug': True,
+            'max_dive_in_a_row': 4,
+            'dive_rate_threshold': 0.4,
+            'max_iterations_to_rerun': 800,
+            'per_iteration_timeout_seconds': 60,
+            'timeout_per_test_seconds': 120,
+            'timeout_per_swarming_task_seconds': 3600,
+            'data_point_sample_size': {},  # Should be an int
         }))
     self.assertTrue(
         config._ValidateFlakeAnalyzerSwarmingRerunSettings({
@@ -1349,6 +1439,9 @@ class ConfigTest(testing.AppengineTestCase):
             'dive_rate_threshold': 0.4,
             'max_iterations_to_rerun': 800,
             'per_iteration_timeout_seconds': 60,
+            'timeout_per_test_seconds': 120,
+            'timeout_per_swarming_task_seconds': 3600,
+            'data_point_sample_size': 5,
         }))
 
   def testValidateCodeReviewSettings(self):

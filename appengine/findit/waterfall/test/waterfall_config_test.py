@@ -251,6 +251,7 @@ class MastersTest(wf_testcase.WaterfallTestCase):
     }, waterfall_config.GetActionSettings())
 
   def testGetCheckFlakeSettings(self):
+    print waterfall_config.GetCheckFlakeSettings()
     self.assertEqual({
         'swarming_rerun': {
             'lower_flake_threshold': 0.02,
@@ -263,6 +264,9 @@ class MastersTest(wf_testcase.WaterfallTestCase):
             'max_dive_in_a_row': 4,
             'dive_rate_threshold': 0.4,
             'max_iterations_to_rerun': 800,
+            'timeout_per_test_seconds': 120,
+            'timeout_per_swarming_task_seconds': 3600,
+            'data_point_sample_size': 5,
         },
         'try_job_rerun': {
             'lower_flake_threshold': 0.02,
