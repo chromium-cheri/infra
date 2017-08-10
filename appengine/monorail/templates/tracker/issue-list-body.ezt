@@ -30,7 +30,7 @@
      [is table_data.cells.type "ID"]
       <td class="id col_[table_data.cells.col_index]"
           [# TODO(jrobbins): re-implement preview_on_hover in polymer.]
-          ><a href="[table_data.issue_url]">
+          ><a href="[table_data.issue_url][if-any query]&q=[query][end]">
               [if-any is_cross_project][table_data.project_name]:[end][table_data.local_id]</a></td>
      [end]
 
