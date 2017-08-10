@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55102540_18573564",
+        "filename": "appengine/monorail/static/js/tracker/tracker-keystrokes.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-08-10T21:41:58Z",
+      "side": 1,
+      "message": "TKR_openArtifactAtCursor\u0027s linkCellIndex seems to be 1-indexed whereas _goIssue\u0027s linkCellIndex seems to be 0-indexed, unless I\u0027m missing something.",
+      "revId": "d87dfdb5b05b0c5aed504e97443e73ef3fff2f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfdca041_8bcdc92e",
+        "filename": "appengine/monorail/templates/tracker/issue-list-js.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-08-10T21:41:58Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with the JS structure of this project - would this solution work for now?",
+      "revId": "d87dfdb5b05b0c5aed504e97443e73ef3fff2f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
