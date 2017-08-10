@@ -22,6 +22,30 @@
       "revId": "e31502c8cf0f2b1058b2276e05d9585fd342307e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1a7cb44_0f3689e8",
+        "filename": "appengine/predator/app/common/predator_for_uma_sampling_profiler.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-10T00:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f47af36a_706c1cb6",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 3
+      },
+      "revId": "e31502c8cf0f2b1058b2276e05d9585fd342307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
