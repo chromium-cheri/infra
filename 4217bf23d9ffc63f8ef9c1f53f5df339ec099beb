@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58ec4095_df28f2b5",
+        "filename": "go/src/infra/monitoring/client/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-08-10T22:02:24Z",
+      "side": 0,
+      "message": "Does deleting this line matter at all? I don\u0027t like hard coding stuff like this, but I don\u0027t want to break perf with load or anything.",
+      "revId": "4217bf23d9ffc63f8ef9c1f53f5df339ec099beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
