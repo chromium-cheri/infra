@@ -34,6 +34,24 @@
       "revId": "10831994cf2a58f5a863d7d85b1ba3b0ddf2a312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab075852_eb1df679",
+        "filename": "go/src/infra/appengine/test-results/frontend/revision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-10T12:36:24Z",
+      "side": 1,
+      "message": "If you know how to do it without having to change the signature of the revisionHandler, please let me know.",
+      "parentUuid": "007b0739_5ba11010",
+      "revId": "10831994cf2a58f5a863d7d85b1ba3b0ddf2a312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
