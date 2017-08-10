@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47395a6b_9035b8c4",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-10T16:26:49Z",
+      "side": 0,
+      "message": "We don\u0027t need to return SKIPPED anymore? IIRC, other part of the code relies on the return value to determine posting a message or not, etc. Mind a double check?",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 18
+      },
+      "revId": "d0cfb256bffb7a1118a8a6cf23630d6c11559621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

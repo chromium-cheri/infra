@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6e2f8c2e_cd103055",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-10T16:26:49Z",
+      "side": 1,
+      "message": "Could we rename it to be more clear? This is for auto-creating reverts. Same for other occurrences if any.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 36
+      },
+      "revId": "e9e0c8a4cd2d901b4c597b35eac86817c265311d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "636a747e_a235f5f9",
         "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
         "patchSetId": 1
@@ -46,6 +69,29 @@
       "revId": "e9e0c8a4cd2d901b4c597b35eac86817c265311d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b1b650d_9ec18440",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-10T16:26:49Z",
+      "side": 1,
+      "message": "+1 for renaming\n\nBesides that, could we have docstrings for these functions?",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 34
+      },
+      "revId": "e9e0c8a4cd2d901b4c597b35eac86817c265311d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

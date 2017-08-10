@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b641879_ad46d67b",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-10T16:26:49Z",
+      "side": 1,
+      "message": "As you said, this won\u0027t handle the case that two pipelines revert two different culprits around the same time.\n\nBecause datastore is eventually-consistent, this query might miss some data entry if they are not committed into the datastore itself yet. You may check how datastore handle entry creation/update.\nBut since reverts are rare, it might be fine as is for now.\n\nSince that scenario is rare, it is OK to leave a TODO and file a bug for that corner case, and improve it in a follow-up CL.",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 70
+      },
+      "revId": "4ffcaa562ac1157cf84837054fd91722a11d8c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6bc8761_4531fc52",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-10T16:26:49Z",
+      "side": 1,
+      "message": "Could we have docstrings to briefly describe what this function and _CanRevert are for and what\u0027s the difference?",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 17
+      },
+      "revId": "4ffcaa562ac1157cf84837054fd91722a11d8c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb9e3fc8_66005554",
+        "filename": "appengine/findit/waterfall/submit_revert_cl_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-10T16:26:49Z",
+      "side": 1,
+      "message": "Same problem here as above.",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 72
+      },
+      "revId": "4ffcaa562ac1157cf84837054fd91722a11d8c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d124db9e_672b358c",
+        "filename": "appengine/findit/waterfall/submit_revert_cl_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-10T16:26:49Z",
+      "side": 1,
+      "message": "Should we have a log for this?",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 65
+      },
+      "revId": "4ffcaa562ac1157cf84837054fd91722a11d8c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
