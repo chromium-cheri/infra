@@ -16,13 +16,12 @@ from local_libs import script_util
 
 script_util.SetUpSystemPaths(_ROOT_DIR)
 
-_DEFAULT_APP_ID = 'predator-for-me'
-
 from analysis.type_enums import CrashClient
 from app.common.model import triage_status
 from local_libs import remote_api
 from scripts.delta_test import delta_test
 from scripts import run_predator
+from scripts import setup
 
 
 def RunModelOnTestSet(client_id, app_id, testset_path):  # pragma: no cover
@@ -191,11 +190,11 @@ if __name__ == '__main__':
   argparser.add_argument(
       '--app',
       '-a',
-      default=_DEFAULT_APP_ID,
+      default=setup.DEFAULT_APP_ID,
       help=('App id of the App engine app that query needs to access. '
             'Defaults to %s. \nNOTE, only appspot app ids are supported, '
             'the app_id of googleplex app will have access issues '
-            'due to internal proxy. ') % _DEFAULT_APP_ID)
+            'due to internal proxy. ') % setup.DEFAULT_APP_ID)
 
   args = argparser.parse_args()
   remote_api.EnableRemoteApi(args.app)
