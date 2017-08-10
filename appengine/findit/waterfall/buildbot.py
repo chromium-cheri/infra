@@ -355,8 +355,8 @@ def _CreateStdioLogUrl(master_name, builder_name, build_number, step_name):
                                          build_number, step_name)
 
 
-def _GetStepStdioFromBuildBot(master_name, builder_name, build_number,
-                              step_name, http_client):
+def GetStepStdioFromBuildBot(master_name, builder_name, build_number,
+                             step_name, http_client):
   """Returns the raw string of stdio of the specified step."""
   status_code, data = http_client.Get(
       _CreateStdioLogUrl(master_name,
@@ -376,10 +376,6 @@ def GetStepLog(master_name,
   data = logdog_util.GetStepLogLegacy(master_name, builder_name, build_number,
                                       full_step_name, log_type, http_client)
   if not data:
-    if log_type.lower() == 'stdout':
-      return _GetStepStdioFromBuildBot(master_name, builder_name, build_number,
-                                       full_step_name, http_client)
-    else:
       return None
 
   if log_type.lower() == 'json.output[ninja_info]':
