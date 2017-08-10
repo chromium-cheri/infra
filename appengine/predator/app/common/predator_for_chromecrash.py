@@ -128,11 +128,8 @@ class PredatorForCracas(PredatorForChromeCrash):
     # TODO: inline CracasCrashAnalysis.Get stuff here.
     return CracasCrashAnalysis.Get(crash_identifiers)
 
-  def GetPublishableResult(self, crash_identifiers, analysis):
+  def ResultMessageToClient(self, crash_identifiers):
     """Converts a culprit result into a publishable result for client.
-
-    Note, this function must be called by a concrete subclass of CrashAnalysis
-    which implements the ProcessResultForPublishing method.
 
     Args:
       crash_identifiers (dict): Dict containing identifiers that can uniquely
@@ -149,8 +146,8 @@ class PredatorForCracas(PredatorForChromeCrash):
     if crash_identifiers['regression_range'] is None:
       crash_identifiers['regression_range'] = []
 
-    return super(PredatorForCracas, self).GetPublishableResult(
-        crash_identifiers, analysis)
+    return super(PredatorForCracas, self).ResultMessageToClient(
+        crash_identifiers)
 
   @classmethod
   def CrashDataCls(cls):
