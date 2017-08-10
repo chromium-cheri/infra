@@ -65,6 +65,16 @@ class CQAttempt(BigQueryObject):
     self.patchset = None
     self.dry_run = False
 
+    self.first_verifier_trigger_msec = None
+    self.patch_verifier_pass_msec = None
+
+    self.cq_launch_latency_sec = None
+    self.verifier_pass_latency_sec = None
+    self.tree_check_and_throttle_latency_sec = None
+
+    self.no_tryjobs_launched = False
+    self.custom_trybots = False
+
   @staticmethod
   def get_bigquery_attributes():
     return [
@@ -80,6 +90,11 @@ class CQAttempt(BigQueryObject):
         'issue',
         'patchset',
         'dry_run',
+        'cq_launch_latency_sec',
+        'verifier_pass_latency_sec',
+        'tree_check_and_throttle_latency_sec',
+        'no_tryjobs_launched',
+        'custom_trybots',
     ]
 
 
