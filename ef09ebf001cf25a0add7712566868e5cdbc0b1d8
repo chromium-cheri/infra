@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bcd5c7c_67cd2f2c",
+        "filename": "appengine/findit/model/flake/flake_culprit.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-10T22:31:00Z",
+      "side": 1,
+      "message": "Is there a specific reason that we don\u0027t use ndb.KeyProperty ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 80
+      },
+      "revId": "ef09ebf001cf25a0add7712566868e5cdbc0b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d826f0a5_4d0919bc",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-10T22:31:00Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 452,
+        "startChar": 29,
+        "endLine": 452,
+        "endChar": 43
+      },
+      "revId": "ef09ebf001cf25a0add7712566868e5cdbc0b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59776d70_929edb74",
+        "filename": "appengine/findit/waterfall/flake/get_test_location_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-10T22:31:00Z",
+      "side": 1,
+      "message": "Should we rename the vars as well?",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "ef09ebf001cf25a0add7712566868e5cdbc0b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32271ac3_a7f3409b",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-10T22:31:00Z",
+      "side": 1,
+      "message": "Does the order of the commits in the range matter here and later?",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 18
+      },
+      "revId": "ef09ebf001cf25a0add7712566868e5cdbc0b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eb8c125_bc065b6b",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-10T22:31:00Z",
+      "side": 1,
+      "message": "I think this is good to start with, but later we might want to prioritize which suspect is the most likely one. A TODO here will be helpful.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 79
+      },
+      "revId": "ef09ebf001cf25a0add7712566868e5cdbc0b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba84db9_6ceba822",
+        "filename": "appengine/findit/waterfall/flake/identify_suspected_revisions_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-10T22:31:00Z",
+      "side": 1,
+      "message": "Sometimes these info are not available, so we have to account for that case.",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "ef09ebf001cf25a0add7712566868e5cdbc0b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
