@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "724308a9_659196fa",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-10T21:14:21Z",
+      "side": 1,
+      "message": "I think this reveal a problem in inconsistency for build number. Maybe file a bug as well, and add this as an example.",
+      "range": {
+        "startLine": 477,
+        "startChar": 4,
+        "endLine": 479,
+        "endChar": 53
+      },
+      "revId": "38f7954294d2b0ca2bcdc7369e813785deba020f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64da0aa7_26ba709f",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-10T21:14:21Z",
+      "side": 1,
+      "message": "As we see here, it seems a overkill to add such big test for just a small change.\nWe\u0027d better now start thinking about how to refactor the logic out of the pipeline flow for easier and better testing, and do the refactoring later.",
+      "range": {
+        "startLine": 609,
+        "startChar": 2,
+        "endLine": 612,
+        "endChar": 64
+      },
+      "revId": "38f7954294d2b0ca2bcdc7369e813785deba020f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
