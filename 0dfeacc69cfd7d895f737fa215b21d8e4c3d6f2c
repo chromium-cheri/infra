@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "48250c85_43fc6cd7",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-10T13:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b36ee20b_9b675364",
+      "range": {
+        "startLine": 38,
+        "startChar": 64,
+        "endLine": 38,
+        "endChar": 78
+      },
+      "revId": "0dfeacc69cfd7d895f737fa215b21d8e4c3d6f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2508fe98_5a63532c",
         "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "0dfeacc69cfd7d895f737fa215b21d8e4c3d6f2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "404136b7_b74685f8",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-10T13:56:32Z",
+      "side": 1,
+      "message": "It was meant to be outside the loop, oops. Thanks for catching this!",
+      "parentUuid": "2508fe98_5a63532c",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "0dfeacc69cfd7d895f737fa215b21d8e4c3d6f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "83262ba2_87f9b5ea",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-10T13:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e021ccbe_6064d322",
+      "range": {
+        "startLine": 59,
+        "startChar": 24,
+        "endLine": 59,
+        "endChar": 32
+      },
+      "revId": "0dfeacc69cfd7d895f737fa215b21d8e4c3d6f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85b0b5cb_ebe288d7",
         "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
         "patchSetId": 5
@@ -85,6 +157,24 @@
       "revId": "0dfeacc69cfd7d895f737fa215b21d8e4c3d6f2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b357fa32_268e01da",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-10T13:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85b0b5cb_ebe288d7",
+      "revId": "0dfeacc69cfd7d895f737fa215b21d8e4c3d6f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "47b9658c_ce2ceffd",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-10T13:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe3144e0_396edd49",
+      "range": {
+        "startLine": 113,
+        "startChar": 7,
+        "endLine": 113,
+        "endChar": 31
+      },
+      "revId": "0dfeacc69cfd7d895f737fa215b21d8e4c3d6f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5ebdd5a_7cdc855d",
         "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
         "patchSetId": 5
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "ea052e8e_014a3cfb",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-10T13:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5ebdd5a_7cdc855d",
+      "range": {
+        "startLine": 119,
+        "startChar": 10,
+        "endLine": 119,
+        "endChar": 29
+      },
+      "revId": "0dfeacc69cfd7d895f737fa215b21d8e4c3d6f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4989b19b_b906ea2b",
         "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
         "patchSetId": 5
@@ -154,6 +292,30 @@
       "revId": "0dfeacc69cfd7d895f737fa215b21d8e4c3d6f2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "171b9219_ae05070d",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-10T13:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4989b19b_b906ea2b",
+      "range": {
+        "startLine": 128,
+        "startChar": 73,
+        "endLine": 128,
+        "endChar": 78
+      },
+      "revId": "0dfeacc69cfd7d895f737fa215b21d8e4c3d6f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
