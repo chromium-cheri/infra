@@ -12,6 +12,7 @@ from model.wf_analysis import WfAnalysis
 from model.wf_step import WfStep
 from waterfall import buildbot
 from waterfall import extract_signal_pipeline
+from waterfall import lock_util
 from waterfall.extract_signal_pipeline import ExtractSignalPipeline
 from waterfall.test import wf_testcase
 
@@ -226,6 +227,29 @@ class ExtractSignalPipelineTest(wf_testcase.WaterfallTestCase):
 
   @mock.patch.object(buildbot, 'GetStepLog', return_value=COMPILE_FAILURE_LOG)
   def testGetCompileStepSignalFromStepLog(self, _):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 123
+
+    self._CreateAndSaveWfAnanlysis(master_name, builder_name, build_number)
+
+    pipeline = ExtractSignalPipeline()
+    signals = pipeline.run(COMPILE_FAILURE_INFO)
+
+    expected_failed_edges = [{
+        'output_nodes': ['a/b.o'],
+        'rule': 'CXX',
+        'dependencies': ['b.h', 'b.c']
+    }]
+
+    self.assertEqual(expected_failed_edges, signals['compile']['failed_edges'])
+
+  @mock.patch.object(lock_util, 'WaitUntilDownloadAllowed',
+                     return_value=True)
+  @mock.patch.object(buildbot, 'GetStepStdioFromBuildBot',
+                     return_value=COMPILE_FAILURE_LOG)
+  @mock.patch.object(buildbot, 'GetStepLog', return_value=None)
+  def testGetCompileStepSignalFromBuildbot(self, *_):
     master_name = 'm'
     builder_name = 'b'
     build_number = 123
