@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "fa51b440_587501eb",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-10T12:00:12Z",
+      "side": 1,
+      "message": "nit: add empty line before comment",
+      "revId": "54136b8c3656840cb02a095ee2b3c22d34dbe060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "306aeaa9_63ef134a",
         "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
         "patchSetId": 4
@@ -46,6 +63,52 @@
       "revId": "54136b8c3656840cb02a095ee2b3c22d34dbe060",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96587baf_d95b5ca6",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-10T12:00:12Z",
+      "side": 1,
+      "message": "nit: no spaces after \"\"\" (here and below)",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 6
+      },
+      "revId": "54136b8c3656840cb02a095ee2b3c22d34dbe060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faa391ee_77652516",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-10T12:00:12Z",
+      "side": 1,
+      "message": "nit: these parentheses aren\u0027t needed",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "54136b8c3656840cb02a095ee2b3c22d34dbe060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -99,6 +162,24 @@
       "revId": "54136b8c3656840cb02a095ee2b3c22d34dbe060",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a3315b7_607782e8",
+        "filename": "appengine/flake-predictor/handlers/test/rerun_request_handler_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-10T12:00:12Z",
+      "side": 1,
+      "message": "Thanks KatieD for looking into this more. Happy that you\u0027ve found actual reason for the warning.",
+      "parentUuid": "7d99206c_f71c7c26",
+      "revId": "54136b8c3656840cb02a095ee2b3c22d34dbe060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
