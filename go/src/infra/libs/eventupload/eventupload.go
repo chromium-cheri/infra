@@ -28,6 +28,10 @@ type idGenerator struct {
 	prefix  string
 }
 
+type eventUploader interface {
+	Put(src interface{}) error
+}
+
 // Uploader contains the necessary data for streaming data to BigQuery.
 type Uploader struct {
 	ctx       context.Context
