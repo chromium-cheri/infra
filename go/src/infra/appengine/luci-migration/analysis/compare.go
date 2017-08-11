@@ -94,9 +94,6 @@ func compare(groups []*group, minCorrectnessGroups int) *diff {
 	case comp.Correctness >= 1.0 && comp.Speed >= 1.0:
 		comp.Status = storage.StatusLUCIWAI
 		comp.StatusReason = "Correct and fast enough"
-	case comp.Correctness < 1.0 && comp.Speed < 1.0:
-		comp.Status = storage.StatusLUCINotWAI
-		comp.StatusReason = "Incorrect and too slow"
 	case comp.Correctness < 1.0:
 		comp.Status = storage.StatusLUCINotWAI
 		comp.StatusReason = "Incorrect"
