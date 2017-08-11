@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1511956e_67f52d13",
+        "filename": "appengine/predator/app/common/model/clusterfuzz_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-11T23:24:59Z",
+      "side": 1,
+      "message": "Yes, we want to rerun the whole analyzing process all over again, and it starts from parsing the json message (we have to, because we need to re parse the raw stacktrace string and raw historical data for cracas.), so we need this ToJson to return a json with the same format as the message.",
+      "parentUuid": "1598fe00_f07a2ce0",
+      "revId": "c3ec9f7086a8c4efd590520514c42e1a4ed02411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a80fb5a3_e159413e",
         "filename": "appengine/predator/app/common/model/test/clusterfuzz_analysis_test.py",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "2ec7ef8b_60cdf8f1",
+        "filename": "appengine/predator/app/common/model/test/clusterfuzz_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-11T23:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a80fb5a3_e159413e",
+      "range": {
+        "startLine": 101,
+        "startChar": 22,
+        "endLine": 101,
+        "endChar": 23
+      },
+      "revId": "c3ec9f7086a8c4efd590520514c42e1a4ed02411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f859c070_8e7c348d",
         "filename": "appengine/predator/app/common/model/test/clusterfuzz_analysis_test.py",
         "patchSetId": 2
@@ -62,6 +104,30 @@
       "revId": "c3ec9f7086a8c4efd590520514c42e1a4ed02411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e4f3b3f_bffcd124",
+        "filename": "appengine/predator/app/common/model/test/clusterfuzz_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-11T23:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f859c070_8e7c348d",
+      "range": {
+        "startLine": 134,
+        "startChar": 22,
+        "endLine": 134,
+        "endChar": 23
+      },
+      "revId": "c3ec9f7086a8c4efd590520514c42e1a4ed02411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
