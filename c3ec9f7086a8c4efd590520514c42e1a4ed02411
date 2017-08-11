@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1598fe00_f07a2ce0",
+        "filename": "appengine/predator/app/common/model/clusterfuzz_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-08-11T16:55:15Z",
+      "side": 1,
+      "message": "I guess the idea is just that we expect a different format in this case? Is there any specific reason for that?",
+      "revId": "c3ec9f7086a8c4efd590520514c42e1a4ed02411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a80fb5a3_e159413e",
+        "filename": "appengine/predator/app/common/model/test/clusterfuzz_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-08-11T16:55:15Z",
+      "side": 1,
+      "message": "Nit: delete this",
+      "range": {
+        "startLine": 101,
+        "startChar": 22,
+        "endLine": 101,
+        "endChar": 23
+      },
+      "revId": "c3ec9f7086a8c4efd590520514c42e1a4ed02411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f859c070_8e7c348d",
+        "filename": "appengine/predator/app/common/model/test/clusterfuzz_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-08-11T16:55:15Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 134,
+        "startChar": 22,
+        "endLine": 134,
+        "endChar": 23
+      },
+      "revId": "c3ec9f7086a8c4efd590520514c42e1a4ed02411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
