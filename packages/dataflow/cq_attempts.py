@@ -18,6 +18,13 @@ class CombineEventsToAttempt(beam.CombineFn):
   ACTION_PATCH_STOP = 'PATCH_STOP'
   ACTION_PATCH_THROTTLED = 'PATCH_THROTTLED'
   ACTION_PATCH_TREE_CLOSED = 'PATCH_TREE_CLOSED'
+  ACTION_PATCH_FAILED = 'PATCH_FAILED'
+  # Try job fail types
+  FAIL_TYPE_PATCH = 'FAIL_TYPE_PATCH'
+  FAIL_TYPE_INFRA = 'FAIL_TYPE_INFRA'
+  FAIL_TYPE_COMPILE = 'FAIL_TYPE_COMPILE'
+  FAIL_TYPE_TEST = 'FAIL_TYPE_TEST'
+  FAIL_TYPE_INVALID = 'FAIL_TYPE_INVALID'
 
   def __init__(self):
     super(CombineEventsToAttempt, self).__init__()
@@ -28,12 +35,15 @@ class CombineEventsToAttempt(beam.CombineFn):
         self.ACTION_PATCH_COMMITTING: set(['patch_started_to_commit_msec']),
         self.ACTION_PATCH_THROTTLED: set(['was_throttled']),
         self.ACTION_PATCH_TREE_CLOSED: set(['waited_for_tree']),
+        self.ACTION_PATCH_FAILED: set(['patch_failed_msec', 'failed',
+                                       'failure_reason']),
     }
     self.min_timestamp_fields = set([
         'first_start_msec',
         'first_stop_msec',
         'patch_committed_msec',
         'patch_started_to_commit_msec',
+        'patch_failed_msec'
     ])
     self.max_timestamp_fields = set([
         'last_start_msec',
@@ -43,6 +53,7 @@ class CombineEventsToAttempt(beam.CombineFn):
         'committed',
         'was_throttled',
         'waited_for_tree',
+        'failed',
     ])
     # Fields that are copied from event to attempt. Values for these fields are
     # the same for all events for a given attempt.
@@ -84,11 +95,19 @@ class CombineEventsToAttempt(beam.CombineFn):
 
   def extract_output(self, accumulator):
     attempt = objects.CQAttempt()
+
     for event in accumulator:
       attempt_start_msec = float(event.attempt_start_usec) / 1000
       assert(attempt.attempt_start_msec is None or
              attempt.attempt_start_msec == attempt_start_msec)
       attempt.attempt_start_msec = attempt_start_msec
+
+      if event.failure_reason and \
+          (attempt.max_failure_msec is None \
+           or event.timestamp_millis > attempt.max_failure_msec):
+        attempt.failure_reason = event.failure_reason
+        attempt.max_failure_msec = event.timestamp_millis
+        attempt.fail_type = attempt.failure_reason['fail_type']
 
       for field in self.consistent_fields:
         attempt_value = attempt.__dict__.get(field)
@@ -106,6 +125,21 @@ class CombineEventsToAttempt(beam.CombineFn):
                                         event.timestamp_millis)
         if field in self.logical_or_fields:
           attempt.__dict__[field] = True
+
+    if attempt.failure_reason:
+      for job in attempt.failure_reason.get('failed_try_jobs', []):
+        fail_type = job['fail_type']
+        attempt.total_failures += 1
+        if fail_type == self.FAIL_TYPE_INFRA:
+          attempt.infra_failures += 1
+        if fail_type == self.FAIL_TYPE_COMPILE:
+          attempt.compile_failures += 1
+        if fail_type == self.FAIL_TYPE_TEST:
+          attempt.test_failures += 1
+        if fail_type == self.FAIL_TYPE_INVALID:
+          attempt.invalid_test_results_failures += 1
+        if fail_type == self.FAIL_TYPE_PATCH:
+          attempt.patch_failures += 1
     return attempt.as_bigquery_row()
 
 
@@ -130,7 +164,7 @@ class ComputeAttempts(beam.PTransform):
 
 def main():
   q = ('SELECT timestamp_millis, action, attempt_start_usec, cq_name, issue,'
-       '  patchset, dry_run '
+       '  patchset, dry_run, failure_reason'
        'FROM `chrome-infra-events.raw_events.cq`')
   p = chops_beam.EventsPipeline()
   _ = (p
