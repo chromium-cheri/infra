@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3fb778c7_3c101d6f",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-08-11T14:59:24Z",
+      "side": 1,
+      "message": "Updated the error messages and changed so the same message is logged and returned.",
+      "parentUuid": "ef1a6aba_261a6ad3",
+      "revId": "cf5bf9bd9814ece2fa834eaa77c38f755914a5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c17e5435_5dd38a1b",
         "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "40787693_9b8fe175",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-08-11T14:59:24Z",
+      "side": 1,
+      "message": "Yes, locking down some values still in the demo flow.",
+      "parentUuid": "c17e5435_5dd38a1b",
+      "revId": "cf5bf9bd9814ece2fa834eaa77c38f755914a5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e786807_50e351f6",
         "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2017-08-09T13:43:04Z",
       "side": 1,
       "message": "I feel this should be done consistently at a much higher level.",
+      "revId": "cf5bf9bd9814ece2fa834eaa77c38f755914a5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c82b629_2338c255",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-08-11T14:59:24Z",
+      "side": 1,
+      "message": "You mean overall for all gerrit connections?",
+      "parentUuid": "6e786807_50e351f6",
       "revId": "cf5bf9bd9814ece2fa834eaa77c38f755914a5da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
