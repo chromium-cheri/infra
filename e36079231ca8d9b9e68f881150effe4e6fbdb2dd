@@ -22,6 +22,30 @@
       "revId": "e36079231ca8d9b9e68f881150effe4e6fbdb2dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7215973_ba53ed44",
+        "filename": "appengine/findit/handlers/flake/flake_culprit.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-11T01:07:50Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/610682 should fix this",
+      "parentUuid": "81981093_f618f5b7",
+      "range": {
+        "startLine": 64,
+        "startChar": 25,
+        "endLine": 64,
+        "endChar": 35
+      },
+      "revId": "e36079231ca8d9b9e68f881150effe4e6fbdb2dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
