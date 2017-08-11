@@ -77,7 +77,7 @@ class CrashData(object):
 
   @property
   def platform(self):
-    return self._platform
+    return self.NormalizePlatform(self._platform)
 
   @platform.setter
   def platform(self, platform):
