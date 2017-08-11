@@ -509,7 +509,7 @@ class BuildBotTest(unittest.TestCase):
     expected_url = ('https://build.chromium.org/p/a/builders/b%20c/builds/1/'
                     'steps/d%20f/logs/stdio/text')
     http_client = DummyHttpClient(200, 'abc')
-    data = buildbot._GetStepStdioFromBuildBot(
+    data = buildbot.GetStepStdioFromBuildBot(
         master_name, builder_name, build_number, step_name, http_client)
     self.assertEqual(http_client.response_content, data)
     self.assertEqual(1, len(http_client.requests))
@@ -523,7 +523,7 @@ class BuildBotTest(unittest.TestCase):
     expected_url = ('https://build.chromium.org/p/a/builders/b%20c/builds/1/'
                     'steps/d%20f/logs/stdio/text')
     http_client = DummyHttpClient(404, 'Not Found')
-    data = buildbot._GetStepStdioFromBuildBot(
+    data = buildbot.GetStepStdioFromBuildBot(
         master_name, builder_name, build_number, step_name, http_client)
     self.assertIsNone(data)
     self.assertEqual(1, len(http_client.requests))
@@ -534,27 +534,6 @@ class BuildBotTest(unittest.TestCase):
   @mock.patch.object(logdog_util, '_GetStreamForStep', return_value='stream')
   @mock.patch.object(logdog_util, 'GetStepLogLegacy', return_value='log1/nlog2')
   def testGetStepLogStdio(self, *_):
-    self.assertEqual('log1/nlog2',
-                     buildbot.GetStepLog(self.master_name, self.builder_name,
-                                         self.build_number, self.step_name,
-                                         self.http_client))
-
-  @mock.patch.object(
-      logdog_util, '_GetAnnotationsProtoForPath', return_value=None)
-  @mock.patch.object(
-      buildbot, '_GetStepStdioFromBuildBot', return_value='log1/nlog2')
-  def testGetStepLogStdioIfNoProto(self, *_):
-    self.assertEqual('log1/nlog2',
-                     buildbot.GetStepLog(self.master_name, self.builder_name,
-                                         self.build_number, self.step_name,
-                                         self.http_client))
-
-  @mock.patch.object(
-      logdog_util, '_GetAnnotationsProtoForPath', return_value='step')
-  @mock.patch.object(logdog_util, '_GetStreamForStep', return_value=None)
-  @mock.patch.object(
-      buildbot, '_GetStepStdioFromBuildBot', return_value='log1/nlog2')
-  def testGetStepLogStdioIfNoStream(self, *_):
     self.assertEqual('log1/nlog2',
                      buildbot.GetStepLog(self.master_name, self.builder_name,
                                          self.build_number, self.step_name,
