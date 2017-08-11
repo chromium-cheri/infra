@@ -761,10 +761,15 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         expected_args=[analysis.key.urlsafe(), iterations, user_range],
         expected_kwargs={})
 
+    pipeline = RecursiveFlakePipeline(
+        analysis.key.urlsafe(),
+        build_number,
+        None,
+        None,
+        None,
+        use_nearby_neighbor=False)
     # Convert generator to list to make sure it finished
-    _ = list(
-        recursive_flake_pipeline._FinishAnalysis(analysis, lower_bound,
-                                                 upper_bound, 100))
+    _ = list(pipeline._FinishAnalysis(analysis, lower_bound, upper_bound, 100))
     self.assertEqual(analysis_status.COMPLETED, analysis.status)
 
   @mock.patch.object(
