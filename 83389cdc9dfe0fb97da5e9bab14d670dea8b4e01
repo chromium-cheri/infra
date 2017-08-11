@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d94933cc_d6bedddb",
+        "filename": "appengine/monorail/static/js/tracker/tracker-keystrokes.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-08-11T19:39:10Z",
+      "side": 1,
+      "message": "Did you test this interactively using \u0027make serve\u0027?  I think you should use TKR_selected here.  linkCellIndex is a constant of either 1 or 5 passed in to allow this function to work with the regular issue list or hotlist issue list pages.",
+      "revId": "83389cdc9dfe0fb97da5e9bab14d670dea8b4e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
