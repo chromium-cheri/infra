@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a0e392fe_426fb5e7",
+        "filename": "appengine/findit/model/flake/flake_culprit.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-11T01:44:41Z",
+      "side": 1,
+      "message": "these will be used to display in the culprit page which is safest to use the urlsafe key, so we store them directly this way",
+      "parentUuid": "1bcd5c7c_67cd2f2c",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 80
+      },
+      "revId": "ef09ebf001cf25a0add7712566868e5cdbc0b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d826f0a5_4d0919bc",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-10T22:31:00Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 452,
+        "startChar": 29,
+        "endLine": 452,
+        "endChar": 43
+      },
+      "revId": "ef09ebf001cf25a0add7712566868e5cdbc0b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "768a7f22_02c03e48",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-11T01:44:41Z",
+      "side": 1,
+      "message": "For Flake culprits these can be either the ndb keys or the urlsafe keys and both should work as far as I can tell, is there a preference for one over the other? For analyses since the analysis will be passed between many pipelines it\u0027s safer just to leave it in urlsafe form the whole time, but for Flake culprit there\u0027s no real strong reason to do so as well",
+      "parentUuid": "d826f0a5_4d0919bc",
       "range": {
         "startLine": 452,
         "startChar": 29,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f9492209_c3604e1c",
+        "filename": "appengine/findit/waterfall/flake/get_test_location_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-11T01:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59776d70_929edb74",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "ef09ebf001cf25a0add7712566868e5cdbc0b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32271ac3_a7f3409b",
         "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2017-08-10T22:31:00Z",
       "side": 1,
       "message": "Does the order of the commits in the range matter here and later?",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 18
+      },
+      "revId": "ef09ebf001cf25a0add7712566868e5cdbc0b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1c5e78f_0dbde2db",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-11T01:44:41Z",
+      "side": 1,
+      "message": "Yes, the order matters. The commits should be in chronological order, which data_point.blame_list should already have taken care of. I\u0027ll add it to the docstring.",
+      "parentUuid": "32271ac3_a7f3409b",
       "range": {
         "startLine": 18,
         "startChar": 4,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "048e9b6c_08e77368",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-11T01:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eb8c125_bc065b6b",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 79
+      },
+      "revId": "ef09ebf001cf25a0add7712566868e5cdbc0b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ba84db9_6ceba822",
         "filename": "appengine/findit/waterfall/flake/identify_suspected_revisions_pipeline.py",
         "patchSetId": 5
@@ -137,6 +257,30 @@
       "revId": "ef09ebf001cf25a0add7712566868e5cdbc0b1d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "583ab667_485a017a",
+        "filename": "appengine/findit/waterfall/flake/identify_suspected_revisions_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-11T01:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ba84db9_6ceba822",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "ef09ebf001cf25a0add7712566868e5cdbc0b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -308,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "b289a40a_779ed46d",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-11T01:44:41Z",
+      "side": 1,
+      "message": "correct, if the try job pipeline confirms the culprit the culrpit already exists and we will just update masterflakeanalysis",
+      "parentUuid": "10d53782_7248b4b3",
+      "range": {
+        "startLine": 12,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 47
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "357f2787_cc506285",
         "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
         "patchSetId": 4
@@ -379,6 +403,30 @@
     },
     {
       "key": {
+        "uuid": "9848445d_44e0132a",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-11T01:44:41Z",
+      "side": 1,
+      "message": "I think this should be handled by the try job pipeline. If r3 and r4 are both suspect, then it will run r2, r3 first. if r3 is still stable, then it moves on and tries r3, r4. We can add a check that r3 already has data, so just run r4.",
+      "parentUuid": "ee624da9_d7de3683",
+      "range": {
+        "startLine": 21,
+        "startChar": 53,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63a9a58b_0aab3ae5",
         "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
         "patchSetId": 4
@@ -438,6 +486,30 @@
       "side": 1,
       "message": "Based on https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/findit/libs/gitiles/gitiles_repository.py#179, git blame is a Blame entity with regions.",
       "parentUuid": "20d55eb2_be0be6e0",
+      "range": {
+        "startLine": 49,
+        "startChar": 37,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "4e3e5f012b48d45bfa72199dd6cac18cc19bd25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "904a3e82_67d0e998",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-11T01:44:41Z",
+      "side": 1,
+      "message": "blame also has a .revision property which is what we\u0027re using for now. Later when we do the more sophisticated approach we can take region into account (e.g. line numbers), but that\u0027s not in the scope of this change",
+      "parentUuid": "84f27a34_eb5a4aed",
       "range": {
         "startLine": 49,
         "startChar": 37,
