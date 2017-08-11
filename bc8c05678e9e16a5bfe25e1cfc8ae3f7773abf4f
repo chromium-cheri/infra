@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69b7be1b_192c4b86",
+        "filename": "appengine/predator/app/common/predator_app.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-08-11T17:32:19Z",
+      "side": 1,
+      "message": "Is it expected that in the actual failure cases we\u0027ll have logged a warning/error beforehand? If so, info seems fine here.",
+      "revId": "bc8c05678e9e16a5bfe25e1cfc8ae3f7773abf4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b34bc72_915024c1",
+        "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-08-11T17:32:19Z",
+      "side": 1,
+      "message": "This pattern seems pretty common and it isn\u0027t very intuitive. Is there any way to simplify the return value here?",
+      "revId": "bc8c05678e9e16a5bfe25e1cfc8ae3f7773abf4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c0c1784_d3dfc156",
+        "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-08-11T17:32:19Z",
+      "side": 1,
+      "message": "This is a potentially confusing log message. Maybe something like: \u0027Skipping testcase because %s is not a supported platform. Supported platforms: %s.\u0027",
+      "revId": "bc8c05678e9e16a5bfe25e1cfc8ae3f7773abf4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
