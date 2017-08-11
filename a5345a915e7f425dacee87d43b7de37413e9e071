@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "167e10ae_6bc5ce9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-11T23:59:00Z",
+      "side": 1,
+      "message": "There is no other place we get stdout from buildbot. I didn\u0027t remove the function itself though. Or should I?",
+      "parentUuid": "bd265aa5_515ee04b",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 57
+      },
+      "revId": "a5345a915e7f425dacee87d43b7de37413e9e071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cf2e6d1_8a3d991c",
         "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "a5345a915e7f425dacee87d43b7de37413e9e071",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e69ea25_5f723f8f",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-11T23:59:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cf2e6d1_8a3d991c",
+      "range": {
+        "startLine": 93,
+        "startChar": 31,
+        "endLine": 93,
+        "endChar": 52
+      },
+      "revId": "a5345a915e7f425dacee87d43b7de37413e9e071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
