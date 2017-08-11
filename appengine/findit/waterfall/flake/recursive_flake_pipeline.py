@@ -325,53 +325,6 @@ def _IsFinished(next_build_number, earliest_build_number, latest_build_number,
           not iterations_to_rerun)
 
 
-def _FinishAnalysis(analysis, lower_bound_build_number,
-                    upper_bound_build_number, user_specified_iterations):
-  """Finish the build-level analysis.
-
-    Calculate the confidence, update the information and start
-    the try job pipeline.
-    
-    Args:
-      analysis (MasterFlakeAnalysis): Analysis that's finished.
-      lower_bound_build_number (int): The earliest build number to check. Pass
-          None to allow the look back algorithm to determine how far back to
-          look.
-      upper_bound_build_number (int): The latest build number to include in the
-          analysis. Pass None to allow the algorithm to determine where to start
-          the backward search from.
-      user_specified_iterations (int): The number of iterations to rerun the
-          test as specified by the user. If None, Findit will fallback to what
-          is in the analysis' algorithm parameters.
-  """
-  logging.info('%s/%s/%s/%s/%s Regression range analysis completed',
-               analysis.master_name, analysis.builder_name,
-               analysis.build_number, analysis.step_name, analysis.test_name)
-  data_points_within_range = analysis.GetDataPointsWithinBuildNumberRange(
-      lower_bound_build_number, upper_bound_build_number)
-  data_points = flake_analysis_util.NormalizeDataPointsByBuildNumber(
-      data_points_within_range)
-
-  _, suspected_build, _ = lookback_algorithm.GetNextRunPointNumber(
-      data_points, analysis.algorithm_parameters.get('swarming_rerun'))
-  build_confidence_score = _GetBuildConfidenceScore(analysis, suspected_build,
-                                                    data_points_within_range)
-
-  user_specified_range = _UserSpecifiedRange(lower_bound_build_number,
-                                             upper_bound_build_number)
-  _UpdateAnalysisResults(
-      analysis,
-      suspected_build,
-      analysis_status.COMPLETED,
-      None,
-      build_confidence_score=build_confidence_score)
-
-  with pipeline.InOrder():
-    yield InitializeFlakeTryJobPipeline(
-        analysis.key.urlsafe(), user_specified_iterations, user_specified_range)
-    yield UpdateFlakeBugPipeline(analysis.key.urlsafe())
-
-
 class RecursiveFlakePipeline(BasePipeline):
 
   def __init__(self,
@@ -471,6 +424,53 @@ class RecursiveFlakePipeline(BasePipeline):
   def finalized(self):
     self._LogUnexpectedAbort()
 
+  def _FinishAnalysis(self, analysis, lower_bound_build_number,
+                      upper_bound_build_number, user_specified_iterations):
+    """Finish the build-level analysis.
+
+        Calculate the confidence, update the information and start
+        the try job pipeline.
+        
+        Args:
+        analysis (MasterFlakeAnalysis): Analysis that's finished.
+        lower_bound_build_number (int): The earliest build number to check. Pass
+            None to allow the look back algorithm to determine how far back to
+            look.
+        upper_bound_build_number (int): The latest build number to include 
+            in the analysis. Pass None to allow the algorithm to determine 
+            where to start the backward search from.
+        user_specified_iterations (int): The number of iterations to rerun the
+            test as specified by the user. If None, Findit will fallback to what
+            is in the analysis' algorithm parameters.
+    """
+    logging.info('%s/%s/%s/%s/%s Regression range analysis completed',
+                 analysis.master_name, analysis.builder_name,
+                 analysis.build_number, analysis.step_name, analysis.test_name)
+    data_points_within_range = analysis.GetDataPointsWithinBuildNumberRange(
+        lower_bound_build_number, upper_bound_build_number)
+    data_points = flake_analysis_util.NormalizeDataPointsByBuildNumber(
+        data_points_within_range)
+
+    _, suspected_build, _ = lookback_algorithm.GetNextRunPointNumber(
+        data_points, analysis.algorithm_parameters.get('swarming_rerun'))
+    build_confidence_score = _GetBuildConfidenceScore(analysis, suspected_build,
+                                                      data_points_within_range)
+
+    user_specified_range = _UserSpecifiedRange(lower_bound_build_number,
+                                               upper_bound_build_number)
+    _UpdateAnalysisResults(
+        analysis,
+        suspected_build,
+        analysis_status.COMPLETED,
+        None,
+        build_confidence_score=build_confidence_score)
+
+    with pipeline.InOrder():
+      yield InitializeFlakeTryJobPipeline(analysis.key.urlsafe(),
+                                          user_specified_iterations,
+                                          user_specified_range)
+      yield UpdateFlakeBugPipeline(analysis.key.urlsafe())
+
   # Arguments number differs from overridden method - pylint: disable=W0221
   def run(self,
           analysis_urlsafe_key,
@@ -523,8 +523,8 @@ class RecursiveFlakePipeline(BasePipeline):
 
     # We've exauhsted our search. Complete the build analysis.
     if preferred_run_build_number is None:
-      _FinishAnalysis(analysis, lower_bound_build_number,
-                      upper_bound_build_number, user_specified_iterations)
+      self._FinishAnalysis(analysis, lower_bound_build_number,
+                           upper_bound_build_number, user_specified_iterations)
       return
 
     if previous_build_number is None:
@@ -560,8 +560,8 @@ class RecursiveFlakePipeline(BasePipeline):
     # We've exceeded the bounds for the build analysis.
     if _IsFinished(actual_run_build_number, earliest_build_number,
                    latest_build_number, iterations):
-      _FinishAnalysis(analysis, lower_bound_build_number,
-                      upper_bound_build_number, user_specified_iterations)
+      self._FinishAnalysis(analysis, lower_bound_build_number,
+                           upper_bound_build_number, user_specified_iterations)
       return
 
     # Not finished, continue analysis.
