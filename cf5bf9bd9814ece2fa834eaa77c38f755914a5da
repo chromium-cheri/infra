@@ -104,6 +104,24 @@
       "revId": "cf5bf9bd9814ece2fa834eaa77c38f755914a5da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3dd6f26_9206352e",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-11T15:34:42Z",
+      "side": 1,
+      "message": "Yes, eventually.",
+      "parentUuid": "0c82b629_2338c255",
+      "revId": "cf5bf9bd9814ece2fa834eaa77c38f755914a5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
