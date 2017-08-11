@@ -2,6 +2,166 @@
   "comments": [
     {
       "key": {
+        "uuid": "8191defe_12aa0bb8",
+        "filename": "appengine/flake-predictor/app.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T14:23:34Z",
+      "side": 1,
+      "message": "Why is this needed? What is the block below needed for?",
+      "revId": "ef357e1e5e615d9a17c22604bc410283666f29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed67b8d7_fc1feffc",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T14:23:34Z",
+      "side": 1,
+      "message": "Oh wow! I\u0027ve just realized I\u0027ve misspelled Findit everywhere. Second \"i\" is actually supposed to be lower-case according to https://findit-for-me.appspot.com/.",
+      "revId": "ef357e1e5e615d9a17c22604bc410283666f29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05696078_8fbc0a8a",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T14:23:34Z",
+      "side": 1,
+      "message": "nit: False",
+      "range": {
+        "startLine": 72,
+        "startChar": 34,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "ef357e1e5e615d9a17c22604bc410283666f29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aac2be86_5947a1fe",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T14:23:34Z",
+      "side": 1,
+      "message": "I actually worry that taskqueue may schedule the handler a few seconds before the day passes and this condition will be false, thus we\u0027ll waste a day without triggering any jobs. How about changing\n\n  datetime.timedelta(hours\u003d24)\n\nto\n\n datetime.timedelta(hours\u003d23, minutes\u003d50)\n\n?",
+      "range": {
+        "startLine": 120,
+        "startChar": 10,
+        "endLine": 121,
+        "endChar": 41
+      },
+      "revId": "ef357e1e5e615d9a17c22604bc410283666f29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4b3a65d_ecc4d73c",
+        "filename": "appengine/flake-predictor/handlers/rerun_request_handler.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T14:23:34Z",
+      "side": 1,
+      "message": "nit: sorry, my bad for providing wrong example in my comment, but inline comments should have 2 spaces after code, 1 space after #",
+      "range": {
+        "startLine": 130,
+        "startChar": 75,
+        "endLine": 130,
+        "endChar": 77
+      },
+      "revId": "ef357e1e5e615d9a17c22604bc410283666f29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52142d13_7a4f5383",
+        "filename": "appengine/flake-predictor/handlers/test/rerun_request_handler_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T14:23:34Z",
+      "side": 1,
+      "message": "Excellent unittests! Thank you.",
+      "revId": "ef357e1e5e615d9a17c22604bc410283666f29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5788fce_192c86f5",
+        "filename": "appengine/flake-predictor/handlers/test/rerun_request_handler_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T14:23:34Z",
+      "side": 1,
+      "message": "nit: one empty line between copyright header and imports",
+      "revId": "ef357e1e5e615d9a17c22604bc410283666f29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98ff532e_d4bdf4e3",
+        "filename": "appengine/flake-predictor/handlers/test/rerun_request_handler_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T14:23:34Z",
+      "side": 1,
+      "message": "Why is this needed? Please add a comment.",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "ef357e1e5e615d9a17c22604bc410283666f29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "591e9b2e_11dab1ea",
         "filename": "appengine/flake-predictor/handlers/test/rerun_request_handler_test.py",
         "patchSetId": 6
@@ -19,6 +179,46 @@
     },
     {
       "key": {
+        "uuid": "43bb259a_8f4eafd0",
+        "filename": "appengine/flake-predictor/handlers/test/rerun_request_handler_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T14:23:34Z",
+      "side": 1,
+      "message": "Also assert that the task was scheduled with correct parameters (here and below)",
+      "revId": "ef357e1e5e615d9a17c22604bc410283666f29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55386191_ac7b07cd",
+        "filename": "appengine/flake-predictor/handlers/test/rerun_request_handler_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T14:23:34Z",
+      "side": 1,
+      "message": "nit: please move this line right before \n\n   self.assertEqual(len(manager.pending), 4)\n\nabove to keep things related to taskqueue together (here and below)",
+      "range": {
+        "startLine": 161,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 31
+      },
+      "revId": "ef357e1e5e615d9a17c22604bc410283666f29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b747ce1_925b78f9",
         "filename": "appengine/flake-predictor/handlers/test/rerun_request_handler_test.py",
         "patchSetId": 6
@@ -30,6 +230,23 @@
       "writtenOn": "2017-08-10T16:17:42Z",
       "side": 1,
       "message": "Nit: test_subsequent_trigger()",
+      "revId": "ef357e1e5e615d9a17c22604bc410283666f29ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f721df1b_a3cf00e5",
+        "filename": "appengine/flake-predictor/handlers/test/rerun_request_handler_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T14:23:34Z",
+      "side": 1,
+      "message": "How about mocking one completed and one still-running response? IMHO this would provide better coverage without the need to add yet another test. E.g.\n\n  self.mock_findit.checkFlakeSwarmingTask.side_effect \u003d [\n      COMPLETED_SWARMING_RESPONSE, QUEUED_SWARMING_RESPONSE]\n\nand then update expectations below.",
       "revId": "ef357e1e5e615d9a17c22604bc410283666f29ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
