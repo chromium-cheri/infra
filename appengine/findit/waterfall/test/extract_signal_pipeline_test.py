@@ -6,6 +6,8 @@ import json
 import mock
 import os
 
+from google.appengine.api.urlfetch import ResponseTooLargeError
+
 from common.waterfall import failure_type
 from gae_libs.pipeline_wrapper import pipeline_handlers
 from model.wf_analysis import WfAnalysis
@@ -499,3 +501,20 @@ class ExtractSignalPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline = ExtractSignalPipeline()
     signals = pipeline.run(failure_info)
     self.assertEqual(FAILURE_SIGNALS, signals)
+
+  @mock.patch.object(buildbot, 'GetStepLog')
+  def testResponseTooLarge(self, mock_fun):
+    def MockSideEffect(*_):
+      raise ResponseTooLargeError('test')
+
+    mock_fun.side_effect = MockSideEffect
+
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 123
+    step_name = 'abc_test'
+    log = extract_signal_pipeline._GetStdoutLog(
+        master_name, builder_name, build_number, step_name, None)
+
+    self.assertEqual(log,
+                     'Stdio log is too large for urlfetch.')
