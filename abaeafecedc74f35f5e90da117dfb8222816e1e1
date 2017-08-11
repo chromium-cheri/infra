@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "5cf50dad_976b390f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-11T23:09:02Z",
+      "side": 1,
+      "message": "If so, let\u0027s remove the support for buildbot.\nthere is no plan to support webrtc. when we try to support it, i think the migration should be done.\n\nwdyt?",
+      "parentUuid": "78071cc2_970a5cee",
+      "range": {
+        "startLine": 7,
+        "startChar": 42,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "abaeafecedc74f35f5e90da117dfb8222816e1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1eff18c9_3deba9d5",
         "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
         "patchSetId": 1
