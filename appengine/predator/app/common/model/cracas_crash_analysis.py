@@ -5,6 +5,8 @@
 import logging
 import urllib
 
+from google.appengine.ext import ndb
+
 from analysis.type_enums import CrashClient
 from common.model.chrome_crash_analysis import ChromeCrashAnalysis
 
@@ -18,6 +20,8 @@ _CRACAS_BASE_URL = 'https://crash.corp.google.com/browse'
 
 class CracasCrashAnalysis(ChromeCrashAnalysis):
   """Represents an analysis of a Chrome crash on Cracas."""
+
+  stack_trace = ndb.JsonProperty(indexed=False)
 
   @property
   def client_id(self):  # pragma: no cover
