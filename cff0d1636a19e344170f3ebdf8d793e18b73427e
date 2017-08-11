@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73196385_5445495c",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-11T22:10:40Z",
+      "side": 1,
+      "message": "This function should be transactional. You\u0027re reading an alanysis, performing some logic, and potentially committing the result. This can result in concurrent updates, neither of which has seen the update from the other.\n\nThis is an edge case, but probably worth writing it in a transaction, just in case.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 18
+      },
+      "revId": "cff0d1636a19e344170f3ebdf8d793e18b73427e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e14f51f_783df98e",
+        "filename": "appengine/findit/waterfall/flake/identify_suspected_revisions_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-11T22:10:40Z",
+      "side": 1,
+      "message": "Are you calling this from anywhere?",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 40
+      },
+      "revId": "cff0d1636a19e344170f3ebdf8d793e18b73427e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
