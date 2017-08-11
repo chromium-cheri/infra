@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be0ef723_7146488c",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T15:42:40Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1226918_7f57c02c",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T15:42:40Z",
+      "side": 1,
+      "message": "This will fail. Range only accepts integers. I\u0027d replace this with FLAKENESS_THRESHOLD_MIN and FLAKENESS_THRESHOLD_MAX.",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 39
+      },
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1c846f2_e6317a78",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T15:42:40Z",
+      "side": 1,
+      "message": "nit: add empty line",
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d1f8534_0372ee7e",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T15:42:40Z",
+      "side": 1,
+      "message": "nit: identation",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 8
+      },
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1af294fc_36fce445",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T15:42:40Z",
+      "side": 1,
+      "message": "nit: remove spaces after \"\"\"",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 6
+      },
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "719839b0_fac8c21f",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T15:42:40Z",
+      "side": 1,
+      "message": "Assuming both are integers, this will always produce 0 unless num_rerun_fails \u003d\u003d reruns. Rewrite as\n\n    float(num_rerun_fails) / reruns\n\nMake sure that the values are indeed integers and not strings. If they are strings, then you\u0027ll need to convert both of them\n\n    float(num_rerun_fails) / float(reruns)\n\nand probably add logic for handling exceptions if they can not be parsed as floating point numbers.",
+      "range": {
+        "startLine": 74,
+        "startChar": 17,
+        "endLine": 74,
+        "endChar": 41
+      },
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "268f223d_bc83c7e9",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T15:42:40Z",
+      "side": 1,
+      "message": "This won\u0027t work... it will try to look up the value in the FLAKINESS_THRESHOLD list, which is incorrectly defined above. Instead replace the list with two constants and make two comparisons here, e.g.\n\n    flakiness \u003d float(num_rerun_fails) / reruns\n    is_flaky \u003d (flakiness \u003e\u003d FLAKINESS_THRESHOLD_MIN and\n                flakiness \u003c\u003d FLAKINESS_THRESHOLD_MAX)\n    label \u003d 1 if is_flaky else 0",
+      "range": {
+        "startLine": 74,
+        "startChar": 42,
+        "endLine": 74,
+        "endChar": 65
+      },
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a909b377_5f688d10",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T15:42:40Z",
+      "side": 1,
+      "message": "nit: remove spaces before \"\"\" too",
+      "range": {
+        "startLine": 79,
+        "startChar": 54,
+        "endLine": 79,
+        "endChar": 55
+      },
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90115581_333b0c8c",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T15:42:40Z",
+      "side": 1,
+      "message": "nit: I\u0027d rewrite this as\n\n    file_name \u003d (\n      \u0027training-data-\u0027 + datetime.datetime.utcnow().strftime(\u0027%Y-%m-%d\u0027))",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 56
+      },
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
