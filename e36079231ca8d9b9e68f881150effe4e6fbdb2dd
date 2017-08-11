@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81981093_f618f5b7",
+        "filename": "appengine/findit/handlers/flake/flake_culprit.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-11T00:38:09Z",
+      "side": 1,
+      "message": "This should be removed.",
+      "range": {
+        "startLine": 64,
+        "startChar": 25,
+        "endLine": 64,
+        "endChar": 35
+      },
+      "revId": "e36079231ca8d9b9e68f881150effe4e6fbdb2dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
