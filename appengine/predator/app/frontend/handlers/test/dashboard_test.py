@@ -153,8 +153,8 @@ class DashBoardTest(testing.AppengineTestCase):
         'version': crash.crashed_version,
         'channel': crash.channel,
         'platform': crash.platform,
-        'regression_range': ('' if not crash.has_regression_range else
-                             crash.result['regression_range']),
+        'regression_range': (crash.result.get('regression_range')
+                             if crash.result else None),
         'suspected_cls':crash.result['suspected_cls'],
         'suspected_project': crash.result['suspected_project'],
         'suspected_components': crash.result['suspected_components'],
@@ -184,7 +184,7 @@ class DashBoardTest(testing.AppengineTestCase):
             self.default_end_date.strftime(dashboard_util.DATE_FORMAT)))
     self.assertEqual(200, response_json.status_int)
 
-    self.assertEqual(expected_result, response_json.json_body)
+    self.assertDictEqual(expected_result, response_json.json_body)
 
   def testFilterWithFoundSuspects(self):
     expected_result = {
@@ -206,7 +206,7 @@ class DashBoardTest(testing.AppengineTestCase):
             self.default_end_date.strftime(dashboard_util.DATE_FORMAT)))
     self.assertEqual(200, response_json.status_int)
 
-    self.assertEqual(expected_result, response_json.json_body)
+    self.assertDictEqual(expected_result, response_json.json_body)
 
   def testFilterWithHasRegression(self):
     expected_result = {

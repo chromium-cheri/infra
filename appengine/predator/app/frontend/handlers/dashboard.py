@@ -66,8 +66,8 @@ class DashBoard(BaseHandler):
           'version': crash.crashed_version,
           'channel': crash.channel,
           'platform': crash.platform,
-          'regression_range': ('' if not crash.has_regression_range else
-                               crash.result['regression_range']),
+          'regression_range': (crash.result.get('regression_range')
+                               if crash.result else None),
           'suspected_cls': (crash.result.get('suspected_cls', [])
                             if crash.result else []),
           'suspected_project': (crash.result.get('suspected_project', '')
