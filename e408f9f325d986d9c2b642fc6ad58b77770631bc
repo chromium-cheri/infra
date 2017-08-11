@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7fa3cdc_ed64c8e1",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/last-updated-message.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-11T00:41:32Z",
+      "side": 1,
+      "message": "single quotes",
+      "range": {
+        "startLine": 55,
+        "startChar": 29,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "e408f9f325d986d9c2b642fc6ad58b77770631bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
