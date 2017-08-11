@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ca7fc93_1cdd787f",
+        "filename": "packages/dataflow/cq_attempts.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T11:48:42Z",
+      "side": 1,
+      "message": "nit: please use parenthesis instead of continuation operator, which is not forbidden, but not consistent with most of the code we have in infra.",
+      "range": {
+        "startLine": 105,
+        "startChar": 34,
+        "endLine": 105,
+        "endChar": 35
+      },
+      "revId": "8dc189ef4bf2afb3b096cd4c4db2734854634dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82d81327_071a942b",
+        "filename": "packages/dataflow/cq_attempts.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T11:48:42Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "range": {
+        "startLine": 106,
+        "startChar": 10,
+        "endLine": 107,
+        "endChar": 64
+      },
+      "revId": "8dc189ef4bf2afb3b096cd4c4db2734854634dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3e2d865_ee9e5629",
+        "filename": "packages/dataflow/cq_attempts.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-11T11:48:42Z",
+      "side": 1,
+      "message": "We should probably deprecate all of these since now we can use contributing_bbucket_ids and JOIN with completed_builds table. Can you please add a TODO to deprecate them here?",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 37
+      },
+      "revId": "8dc189ef4bf2afb3b096cd4c4db2734854634dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
