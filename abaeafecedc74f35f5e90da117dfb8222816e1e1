@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "7d501543_2b1811be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-11T06:18:07Z",
+      "side": 1,
+      "message": "I\u0027m wondering whether we still need to support buildbot. Has all the migration to Milo done already?\n\nYou may talk to hinoka@ on regarding this.",
+      "range": {
+        "startLine": 7,
+        "startChar": 42,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "abaeafecedc74f35f5e90da117dfb8222816e1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa59a312_97457372",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-11T06:18:07Z",
+      "side": 1,
+      "message": "stdout",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "abaeafecedc74f35f5e90da117dfb8222816e1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eff18c9_3deba9d5",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-11T06:18:07Z",
+      "side": 1,
+      "message": "Stdout?",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 13
+      },
+      "revId": "abaeafecedc74f35f5e90da117dfb8222816e1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37539d8a_e7835b0d",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-11T06:18:07Z",
+      "side": 1,
+      "message": "2 more spaces here as well.",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 11
+      },
+      "revId": "abaeafecedc74f35f5e90da117dfb8222816e1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44ba9b88_c4dde587",
         "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
         "patchSetId": 1
@@ -18,6 +110,29 @@
         "startChar": 8,
         "endLine": 101,
         "endChar": 19
+      },
+      "revId": "abaeafecedc74f35f5e90da117dfb8222816e1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b14a65f9_231416bf",
+        "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-11T06:18:07Z",
+      "side": 1,
+      "message": "Remove this TODO as it is invalid now.",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 62
       },
       "revId": "abaeafecedc74f35f5e90da117dfb8222816e1e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
