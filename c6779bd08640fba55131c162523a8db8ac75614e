@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f02fb2e_550cc36e",
+        "filename": "appengine/findit/waterfall/test/extract_signal_pipeline_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-12T00:08:07Z",
+      "side": 1,
+      "message": "IIRC, mock has an easier way to specify the exception to raise if the function is called. You may check it out.",
+      "range": {
+        "startLine": 507,
+        "startChar": 4,
+        "endLine": 510,
+        "endChar": 41
+      },
+      "revId": "c6779bd08640fba55131c162523a8db8ac75614e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

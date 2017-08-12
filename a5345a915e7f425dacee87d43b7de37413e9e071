@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0c4a0197_c61c4c95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-12T00:08:07Z",
+      "side": 1,
+      "message": "We should because it is dead code now. And this description is misleading as buildbot is not supported anymore.",
+      "parentUuid": "167e10ae_6bc5ce9a",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 57
+      },
+      "revId": "a5345a915e7f425dacee87d43b7de37413e9e071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cf2e6d1_8a3d991c",
         "filename": "appengine/findit/waterfall/extract_signal_pipeline.py",
         "patchSetId": 4
