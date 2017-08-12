@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "de3559b0_025f42e1",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-12T00:17:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73196385_5445495c",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 18
+      },
+      "revId": "cff0d1636a19e344170f3ebdf8d793e18b73427e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e14f51f_783df98e",
         "filename": "appengine/findit/waterfall/flake/identify_suspected_revisions_pipeline.py",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "cff0d1636a19e344170f3ebdf8d793e18b73427e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06e2bdaf_f37d50ed",
+        "filename": "appengine/findit/waterfall/flake/identify_suspected_revisions_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-12T00:17:39Z",
+      "side": 1,
+      "message": "Not at the moment, this is just the pipeline. The next CL is to hook up the pipelines together to call into this one. The next change is to adapt recursive_flake_try_job_pipeline to accept the output of this pipeline as input and act accordingly.",
+      "parentUuid": "6e14f51f_783df98e",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 40
+      },
+      "revId": "cff0d1636a19e344170f3ebdf8d793e18b73427e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
