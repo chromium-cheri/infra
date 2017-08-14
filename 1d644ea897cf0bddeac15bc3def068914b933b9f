@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "29b37379_b143aa16",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-14T07:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be0ef723_7146488c",
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1226918_7f57c02c",
         "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "9998d7c5_de2eeb2b",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-14T07:52:43Z",
+      "side": 1,
+      "message": "Ah yeah you\u0027re right. I was trying to make it simpler, but now that I think about this even if range worked with floats the default increment is 1 so this still wouldn\u0027t have worked.",
+      "parentUuid": "a1226918_7f57c02c",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 39
+      },
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1c846f2_e6317a78",
         "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35bf397f_138a5b5f",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-14T07:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1c846f2_e6317a78",
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "c422d144_3e61466b",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-14T07:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d1f8534_0372ee7e",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 8
+      },
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1af294fc_36fce445",
         "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
         "patchSetId": 1
@@ -102,6 +186,30 @@
       "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75b5bbd4_3b216865",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-14T07:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1af294fc_36fce445",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 6
+      },
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +259,54 @@
     },
     {
       "key": {
+        "uuid": "c1437f31_6f81507f",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-14T07:52:43Z",
+      "side": 1,
+      "message": "They are strings so you\u0027re right that they need to be converted. Added logic for handling if the conversion fails.",
+      "parentUuid": "719839b0_fac8c21f",
+      "range": {
+        "startLine": 74,
+        "startChar": 17,
+        "endLine": 74,
+        "endChar": 41
+      },
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b53df227_5046a34b",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-14T07:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "268f223d_bc83c7e9",
+      "range": {
+        "startLine": 74,
+        "startChar": 42,
+        "endLine": 74,
+        "endChar": 65
+      },
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a909b377_5f688d10",
         "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
         "patchSetId": 1
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "007c3fbe_19124c53",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-14T07:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a909b377_5f688d10",
+      "range": {
+        "startLine": 79,
+        "startChar": 54,
+        "endLine": 79,
+        "endChar": 55
+      },
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90115581_333b0c8c",
         "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
         "patchSetId": 1
@@ -194,6 +374,30 @@
       "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb22495_fb8dabd5",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-14T07:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90115581_333b0c8c",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 56
+      },
+      "revId": "1d644ea897cf0bddeac15bc3def068914b933b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
