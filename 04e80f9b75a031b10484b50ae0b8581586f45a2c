@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86e8cc98_88946ba0",
+        "filename": "appengine/predator/app/common/model/test/clusterfuzz_analysis_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-14T19:38:05Z",
+      "side": 1,
+      "message": "you may consider hard-coding the expected result instead of using the same code as the one in the functional code. Same for others below.",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 69
+      },
+      "revId": "04e80f9b75a031b10484b50ae0b8581586f45a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bed8e8ab_bfad865a",
+        "filename": "appengine/predator/app/common/model/test/clusterfuzz_analysis_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-14T19:38:05Z",
+      "side": 1,
+      "message": "nit: add an ending comma \",\". Same for others.",
+      "range": {
+        "startLine": 124,
+        "startChar": 24,
+        "endLine": 124,
+        "endChar": 28
+      },
+      "revId": "04e80f9b75a031b10484b50ae0b8581586f45a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9e3aa62_1e6978b1",
+        "filename": "appengine/predator/app/common/model/test/clusterfuzz_analysis_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-14T19:38:05Z",
+      "side": 1,
+      "message": "mind a double check on the style for this?",
+      "range": {
+        "startLine": 128,
+        "startChar": 25,
+        "endLine": 132,
+        "endChar": 44
+      },
+      "revId": "04e80f9b75a031b10484b50ae0b8581586f45a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
