@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cb849e57_8882569e",
+        "filename": "packages/dataflow/cq_attempts.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-14T15:14:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ca7fc93_1cdd787f",
+      "range": {
+        "startLine": 105,
+        "startChar": 34,
+        "endLine": 105,
+        "endChar": 35
+      },
+      "revId": "8dc189ef4bf2afb3b096cd4c4db2734854634dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82d81327_071a942b",
         "filename": "packages/dataflow/cq_attempts.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-11T11:48:42Z",
       "side": 1,
       "message": "Why is this needed?",
+      "range": {
+        "startLine": 106,
+        "startChar": 10,
+        "endLine": 107,
+        "endChar": 64
+      },
+      "revId": "8dc189ef4bf2afb3b096cd4c4db2734854634dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a706c336_77c29645",
+        "filename": "packages/dataflow/cq_attempts.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-14T15:14:28Z",
+      "side": 1,
+      "message": "We want to choose the lastest failure reason and these events aren\u0027t ordered.\n\nhttps://cs.corp.google.com/piper///depot/google3/configs/monitoring/chrome_infra/plx/cq_attempts.sql?l\u003d46",
+      "parentUuid": "82d81327_071a942b",
       "range": {
         "startLine": 106,
         "startChar": 10,
@@ -68,6 +116,30 @@
       "revId": "8dc189ef4bf2afb3b096cd4c4db2734854634dba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c91c292_284cfafe",
+        "filename": "packages/dataflow/cq_attempts.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-14T15:14:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3e2d865_ee9e5629",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 37
+      },
+      "revId": "8dc189ef4bf2afb3b096cd4c4db2734854634dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
