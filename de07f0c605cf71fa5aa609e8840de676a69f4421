@@ -34,6 +34,24 @@
       "revId": "de07f0c605cf71fa5aa609e8840de676a69f4421",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fc44a9e_c4980dc4",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-14T17:47:00Z",
+      "side": 1,
+      "message": "\u003e eventupload can be used for any code, but it especially good for things like appengine apps where you might be concerned about latency. \n\u003e\n\u003e I understand not wanting yet another library if we don\u0027t need it. However, the asynchronous uploading is not built into the bigquery client and a lot of our services are going to need that. \n\nI think eventuploader needs more work to be used on AppEngine as is. Its documentation/comments do not explain how to use it, so I assume one is supposed to create a BatchUploader in the beginning of an HTTP request, and close it in the end. That means it batches events only within one request and each request pays the price of making RPCs to BigQuery (via urlfetch) to load table metadata on uploader creation and to upload events themselves in the end. That increases latency of all requests that log events. If urlfetch or BigQuery has an outage, the app will be come unavailable because it will be trying to send events. If an event could not be saved, then we might have committed a datastore transaction without corresponding logs.\n\nDid you see bqlog implementation? https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/tokenserver/appengine/impl/utils/bqlog/bqlog.go?q\u003dbqlog\u0026sq\u003dpackage:chromium\u0026l\u003d1\n\nit stores batches in a form of pull tasks that has lower latency and are added within current datastore transaction. bqlog is used in production today.\n\nThe problem of logging events on appengine seems to be solved by bqlog. It is efficient and solve the problems above. Is it possible to combine the best of both libs, contribute to bqlog and promote it?\n \n\u003e I don\u0027t think sending events should require knowing about insertIDs, but we should use them. I could totally see someone learning the bare minimum to send events with the bq client, and not realize that insertIDs even exist.\n\nI just learned that insertID is optional. This is unfortunate. I wish it was required, so that it is impossible not to realize it exists. Now I see why you wrapped entire bq library.\n\nWrapping an entire library has a cost of extra abstraction layer though, that\u0027s why I feel it is over intrusive. I was going to suggest to provide id generation as a separate utility function/struct that one can use with native bq library. WDYT? That way eventupload package is a lib, not a framework.\n\n---\n\nI talked to people offline, there is a concern that the lib is using context untraditionally. For example, the recommendation (http://godoc.org/context) says \"Do not store Contexts inside a struct type; instead, pass a Context explicitly to each function that needs it.\". For example, the UploaderConfig has timeout field, but the typical way to specify timeout of an operation in Golang is to pass a context that has timeout to a library.\n\nAlso the lib uses \"log\" package. I didn\u0027t not check, but from what I understand it will result in text lines in stderr, which will be converted to errors in appengine logs. LuciGo approach is to have a common context-based logging library (https://godoc.org/go.chromium.org/luci/common/logging). Each app configures logging output (e.g. appengine log, or stderr) in the context, that context is passed to the test of the apps and log producers use e.g. logging.Infof(context, \"something happened\") function calls.\n\nAnother problem is that the lib seems to send unauthenticated requests? I don\u0027t see how it will work unless a table is world-writable.\n\nFeel free to setup a GVC if you find it useful.",
+      "parentUuid": "94d0b9c0_8c7ab7db",
+      "revId": "de07f0c605cf71fa5aa609e8840de676a69f4421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
