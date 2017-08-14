@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e43d444_33caebd3",
+        "filename": "appengine/predator/app/common/model/crash_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-14T19:30:11Z",
+      "side": 1,
+      "message": "nit: add a short explanation why we switch from StringProperty to TextProperty and why that fixes the problem.",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 44
+      },
+      "revId": "712019562409f82c7908132e7964f1d51ce4ac14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
