@@ -1,0 +1,642 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c450d8f_7090bb5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Capital S.",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2ee25f0_f467afe5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Findit",
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2e3c256_fdbcfe5a",
+        "filename": "appengine/findit/waterfall/base_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Is this function meant to be used outside this module?\n\nIf it\u0027s not append a _ to the function name.",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eb86887_8640f905",
+        "filename": "appengine/findit/waterfall/base_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Docstring with Args/Returns.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c0a0f25_fb361687",
+        "filename": "appengine/findit/waterfall/base_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Docstring with Args/Returns.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95fe8f58_97bdea52",
+        "filename": "appengine/findit/waterfall/base_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Is this function meant to be used outside this module?\n\nIf it\u0027s not append a _ to the function name.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7730034_dfa9ff76",
+        "filename": "appengine/findit/waterfall/base_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Is this function meant to be used outside this module?\n\nIf it\u0027s not append a _ to the function name.",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 24
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4ea778b_4e4453a3",
+        "filename": "appengine/findit/waterfall/base_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Add Args/Returns to the docstring.",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 21
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b4ad83f_70777443",
+        "filename": "appengine/findit/waterfall/base_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Be more descriptive of what your argument is here? I don\u0027t want to chase down DetectFirstFailurePipeline\u0027s documentation to understand this method.",
+      "range": {
+        "startLine": 85,
+        "startChar": 27,
+        "endLine": 85,
+        "endChar": 79
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3f76b33_02c2ceba",
+        "filename": "appengine/findit/waterfall/base_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Can you be more specific on what\u0027s it returning? Adding a description would help.",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 70
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51adf629_6400cf08",
+        "filename": "appengine/findit/waterfall/base_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "step_name?",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 19
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c40a3bb3_52d3138f",
+        "filename": "appengine/findit/waterfall/compile_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "docstring",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8d361fd_bece15cf",
+        "filename": "appengine/findit/waterfall/compile_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "You can remove this if you want. Variables declared in if scopes will stay around after.",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fd70282_9ed22663",
+        "filename": "appengine/findit/waterfall/compile_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "I thought we were going to remove these? Add a unit test for this.",
+      "range": {
+        "startLine": 39,
+        "startChar": 24,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7436b04d_53f1576c",
+        "filename": "appengine/findit/waterfall/compile_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Add a test for this.",
+      "range": {
+        "startLine": 48,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 46
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a79f18b9_6a55c61f",
+        "filename": "appengine/findit/waterfall/compile_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Docstring.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1951b149_f400819c",
+        "filename": "appengine/findit/waterfall/compile_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "ExtractCompileSignalPipe is more colloquial. It would also keep the related modules grouped in an ide.",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 34
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b96b7c27_8f84df38",
+        "filename": "appengine/findit/waterfall/test/base_extract_signal_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "We\u0027ve eliminated these helper methods in flake/. It only saves you one line of code; I think it\u0027s better to just define and save the model in the test itself.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87c7b660_0af929c9",
+        "filename": "appengine/findit/waterfall/test/compile_extract_signal_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Like I said before, this function doesn\u0027t do much. Might be better to just define these inline.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c81bd5b9_fa634250",
+        "filename": "appengine/findit/waterfall/test/test_extract_signal_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Like I said before, this function doesn\u0027t do much. Might be better to just define these inline.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 18
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d8f0896_87b274bf",
+        "filename": "appengine/findit/waterfall/test_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Unit test for this.",
+      "range": {
+        "startLine": 37,
+        "startChar": 54,
+        "endLine": 37,
+        "endChar": 73
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f2462bc_3ac08e98",
+        "filename": "appengine/findit/waterfall/test_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "string_io",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4925198e_84f0737a",
+        "filename": "appengine/findit/waterfall/test_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "this is o(n^3), maybe add a todo to clean this up?",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 72
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ec5e503_d6f1daca",
+        "filename": "appengine/findit/waterfall/test_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Docstring.",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 18
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09d0b1d4_fda32791",
+        "filename": "appengine/findit/waterfall/test_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Unit test.",
+      "range": {
+        "startLine": 82,
+        "startChar": 25,
+        "endLine": 82,
+        "endChar": 43
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "897a4f7b_0232b545",
+        "filename": "appengine/findit/waterfall/test_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Unit test.",
+      "range": {
+        "startLine": 90,
+        "startChar": 28,
+        "endLine": 90,
+        "endChar": 46
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "194d0e06_0535a705",
+        "filename": "appengine/findit/waterfall/test_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "Docstring.",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 15
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c9f2d8a_3a987d17",
+        "filename": "appengine/findit/waterfall/test_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-14T22:10:17Z",
+      "side": 1,
+      "message": "ExtractTestSignalPipeline is probably better naming, and it would keep the related modules grouped in an ide.",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 142,
+        "endChar": 31
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
