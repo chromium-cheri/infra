@@ -34,6 +34,24 @@
       "revId": "c8b3ea0458a1ebb93f92a2c38e4045cfdf01dc01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aea6c130_949e5d78",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-14T16:51:00Z",
+      "side": 1,
+      "message": "yes, we want to increment the counter and use the value for the insert id, but it can be done with less locking:\n\n{\n  newValue :\u003d atomic.AddUint64(\u0026id.counter, 1)\n  return fmt.Sprintf(\"%s:%d\", id.prefix, newValue)\n}",
+      "parentUuid": "d1cb75a0_948814c3",
+      "revId": "c8b3ea0458a1ebb93f92a2c38e4045cfdf01dc01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
