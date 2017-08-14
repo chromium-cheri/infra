@@ -16,6 +16,24 @@
       "revId": "de07f0c605cf71fa5aa609e8840de676a69f4421",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94d0b9c0_8c7ab7db",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-14T14:29:23Z",
+      "side": 1,
+      "message": "eventupload can be used for any code, but it especially good for things like appengine apps where you might be concerned about latency. \n\nI understand not wanting yet another library if we don\u0027t need it. However, the asynchronous uploading is not built into the bigquery client and a lot of our services are going to need that. \n\nI don\u0027t think sending events should require knowing about insertIDs, but we should use them. I could totally see someone learning the bare minimum to send events with the bq client, and not realize that insertIDs even exist.",
+      "parentUuid": "a2055f1f_1833e961",
+      "revId": "de07f0c605cf71fa5aa609e8840de676a69f4421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
