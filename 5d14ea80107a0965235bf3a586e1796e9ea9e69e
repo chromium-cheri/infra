@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c3adeaf_02c47c04",
+        "filename": "go/src/infra/libs/bqschema/buildevent/bq_completedbuild.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-14T22:37:25Z",
+      "side": 1,
+      "message": "Could we store the JSON in just one place?",
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dc983df_81dc9ca6",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-14T22:37:25Z",
+      "side": 1,
+      "message": "Do we still need this? Do we have data going back far enough to have an SVN revision?",
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03cd3666_284d1cfb",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-14T22:37:25Z",
+      "side": 1,
+      "message": "Since BigQuery doesn\u0027t have the concept of an Enum I think it makes sense to use strings instead. The biggest argument being that queries will be more readable.",
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
