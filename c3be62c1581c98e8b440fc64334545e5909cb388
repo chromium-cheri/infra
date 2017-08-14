@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e10e85da_d50067d2",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-14T16:38:28Z",
+      "side": 1,
+      "message": "Nit: COLUMN_ORDER",
+      "revId": "c3be62c1581c98e8b440fc64334545e5909cb388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c413818_3323174d",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-14T16:38:28Z",
+      "side": 1,
+      "message": "What if your job fails? Should you wait until it completes successfully to delete these records?",
+      "revId": "c3be62c1581c98e8b440fc64334545e5909cb388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a6a0a8b_d1f4f0f2",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-14T16:38:28Z",
+      "side": 1,
+      "message": "Avoid over-using comments and rely on self-documenting code instead. For example, define a constant FLAKY \u003d 1.",
+      "revId": "c3be62c1581c98e8b440fc64334545e5909cb388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a2c569b_7ca3672a",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-14T16:38:28Z",
+      "side": 1,
+      "message": "Nit: consistent naming. num_reruns and num_rerun_fails or rerun_fails and reruns",
+      "revId": "c3be62c1581c98e8b440fc64334545e5909cb388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f89bcb4d_bbddf148",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-14T16:38:28Z",
+      "side": 1,
+      "message": "Consider logging the error message as well.",
+      "revId": "c3be62c1581c98e8b440fc64334545e5909cb388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
