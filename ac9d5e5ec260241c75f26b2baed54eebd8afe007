@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e6c4a8a_9525631e",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T00:11:46Z",
+      "side": 1,
+      "message": "Doc string of main packages start with the tool name, e.g. http://godoc.org/github.com/golang/go/src/cmd/gofmt, so \"bqexport\" here",
+      "range": {
+        "startLine": 5,
+        "startChar": 3,
+        "endLine": 5,
+        "endChar": 15
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b2ed3a1_adfec13d",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T00:11:46Z",
+      "side": 1,
+      "message": "field",
+      "range": {
+        "startLine": 22,
+        "startChar": 51,
+        "endLine": 22,
+        "endChar": 57
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa11a386_6d1a0f45",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T00:11:46Z",
+      "side": 1,
+      "message": "I am not sure it is a good default. Do people actually use \"Table\" suffix in table names? E.g. \"Customers\" is a better name than \"CustomerTable\", but I realize that it is hard to pluralize a name programmatically",
+      "range": {
+        "startLine": 49,
+        "startChar": 114,
+        "endLine": 49,
+        "endChar": 119
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a90e03ae_3c515ba7",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T00:11:46Z",
+      "side": 1,
+      "message": "please indicate that this flag is optional",
+      "range": {
+        "startLine": 50,
+        "startChar": 36,
+        "endLine": 50,
+        "endChar": 65
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b802d974_ac685d1b",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T00:11:46Z",
+      "side": 1,
+      "message": "the first case does not always return, so this check may be skipped. Perhaps we have to use two if statements here",
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "418dcaca_582841f7",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T00:11:46Z",
+      "side": 1,
+      "message": "this is the only usage of p\np.ImportPath \u003d\u003d\u003d *pkg\n\u003d\u003e build.Import is unnecessary",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 16
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ade4821_ccfcce31",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T00:11:46Z",
+      "side": 1,
+      "message": "unused",
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "272e35bf_9480bafc",
+        "filename": "go/src/infra/cmd/bqexport/util/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T00:11:46Z",
+      "side": 1,
+      "message": "s/type/struct/\n?",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 26
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "245d957d_5094aa6b",
+        "filename": "go/src/infra/cmd/bqexport/util/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T00:11:46Z",
+      "side": 1,
+      "message": "Consider:\n\nstruct X {\n  A int `bigquery:\"B\"`\n  B int `bigquery:\"A\"`\n}\n\ngetFieldForBigQueryName(\"A\") will return field A, but should return field B.\n\nI think it should be `else if`, or to be more explicit\n\n  fn :\u003d sf.Tag.Get(\"bigquery\")\n  if fn \u003d\u003d \"\" {\n    fn \u003d sf.name\n  }\n  if fn \u003d\u003d name {\n    return \u0026sf\n  }",
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
