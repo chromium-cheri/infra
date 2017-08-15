@@ -539,6 +539,87 @@ class GerritTest(testing.AppengineTestCase):
   @mock.patch.object(
       time_util,
       'GetUTCNow',
+      return_value=datetime.datetime(2017, 2, 27, 20, 0, 0))
+  def testGenerateRevertCLDescriptionPassCQ(self, _):
+    change_id = 'I40bc1e744806f2c4aadf0ce6609aaa61b4019fa7'
+    reason = 'Reason'
+
+    expected_description = (
+        'Revert "cl title"\n\n'
+        'This reverts commit edda1046ce724695004242e943f59f5e1b2d00ff.\n\n'
+        'Reason for revert:\nReason\n\n'
+        'Original change\'s description:\n'
+        '> cl title\n> \n> some description\n> \n> NOAUTOREVERT= True\n> \n'
+        '> Change-Id: someid\n> Reviewed-on: cl_url\n> Commit-Queue: owner\n'
+        '> Reviewed-by: reviewers\n> \n> BUGS : 12345, 67890\n'
+        '> Cq-Include-Trybots: m1.b1:m2.b2\n\n'
+        'No-Presubmit: true\nNo-Tree-Checks: true\nNo-Try: true\n'
+        'BUGS : 12345, 67890\n'
+        'Cq-Include-Trybots: m1.b1:m2.b2')
+
+    with mock.patch.object(
+        self.gerrit,
+        '_Get',
+        return_value={
+            'change_id':
+                'I4303e1b7166aaab873587a3fda0ec907d3d8ace0',
+            'status':
+                'MERGED',
+            'owner': {
+                'email': 'abc@chromium.org'
+            },
+            'submitted':
+                '2017-02-27 18:56:54.000000000',
+            '_number':
+                446905,
+            'reviewers': {
+                'REVIEWER': [{
+                    'email': 'one@chromium.org'
+                }, {
+                    'email': 'commit-bot@chromium.org'
+                }, {
+                    'email': 'two@chromium.org'
+                }],
+                'CC': []
+            },
+            'messages': [{
+                'id': 'b7d6785c324297ec4f1e6b2de34cf83f4c58e87c',
+                'author': {
+                    'email': 'one@chromium.org'
+                },
+                'date': '2017-02-27 18:47:15.000000000',
+                'message': 'Patch Set 1: Commit-Queue+2',
+                '_revision_number': 1
+            }],
+            'current_revision':
+                'edda1046ce724695004242e943f59f5e1b2d00ff',
+            'revisions': {
+                'edda1046ce724695004242e943f59f5e1b2d00ff': {
+                    '_number': 2,
+                    'commit': {
+                        'committer': {
+                            'email': 'commit-bot@chromium.org',
+                        },
+                        'message': 'cl title\n\nsome description\n\n'
+                                   'NOAUTOREVERT= True\n\nChange-Id: '
+                                   'someid\nReviewed-on: cl_url\nCommit-Queue: '
+                                   'owner\nReviewed-by: reviewers\n\n'
+                                   'BUGS : 12345, 67890\n'
+                                   'Cq-Include-Trybots: m1.b1:m2.b2'
+                    },
+                }
+            },
+            'subject':
+                'cl title'
+        }):
+
+      self.assertEqual(expected_description,
+                       self.gerrit._GenerateRevertCLDescription(
+                           change_id, reason))
+
+  @mock.patch.object(
+      time_util,
+      'GetUTCNow',
       return_value=datetime.datetime(2017, 6, 1, 1, 0, 0))
   def testGenerateRevertCLDescription(self, _):
     change_id = 'I40bc1e744806f2c4aadf0ce6609aaa61b4019fa7'
@@ -552,8 +633,8 @@ class GerritTest(testing.AppengineTestCase):
         '> cl title\n> \n> some description\n> \n> NOAUTOREVERT= True\n> \n'
         '> Change-Id: someid\n> Reviewed-on: cl_url\n> Commit-Queue: owner\n'
         '> Reviewed-by: reviewers\n> \n> BUGS : 12345, 67890\n'
-        '> Cq-Include-Trybots: m1.b1:m2.b2\n'
-        '# Not skipping CQ checks because original CL landed > 1 day ago.\n'
+        '> Cq-Include-Trybots: m1.b1:m2.b2\n\n'
+        '# Not skipping CQ checks because original CL landed > 1 day ago.\n\n'
         'BUGS : 12345, 67890\n'
         'Cq-Include-Trybots: m1.b1:m2.b2')
 
