@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "95c43d50_81d4766c",
+        "filename": "go/src/infra/libs/bqschema/buildevent/bq_completedbuild.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:46:16Z",
+      "side": 1,
+      "message": "Yeah this was a mistake.",
+      "parentUuid": "8c3adeaf_02c47c04",
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "088383e5_495d5614",
         "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
         "patchSetId": 1
@@ -35,6 +53,99 @@
         "startChar": 30,
         "endLine": 14,
         "endChar": 40
+      },
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f45c18e_eab6733b",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:46:16Z",
+      "side": 1,
+      "message": "yep, any recommendations?",
+      "parentUuid": "088383e5_495d5614",
+      "range": {
+        "startLine": 14,
+        "startChar": 30,
+        "endLine": 14,
+        "endChar": 40
+      },
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69c84b4d_0983a65b",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:46:16Z",
+      "side": 1,
+      "message": "As far as I can tell, there are no current records holding this information.\n\nI might add \"Project\" back so we can use LUCI project.",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 68
+      },
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e93fafad_7043e27f",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:46:16Z",
+      "side": 1,
+      "message": "Nothing uses these AFACIT.",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 65
+      },
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99dc5032_5c79b878",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:46:16Z",
+      "side": 1,
+      "message": "diediediedie SVN",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 69
       },
       "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -59,6 +170,70 @@
     },
     {
       "key": {
+        "uuid": "1e8a6f04_033fe122",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:46:16Z",
+      "side": 1,
+      "message": "Nothing uses these AFAICT.",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 72
+      },
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4373de60_1e07c995",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:46:16Z",
+      "side": 1,
+      "message": "No we do not. Next CL will remove fields that I couldn\u0027t find a use for.",
+      "parentUuid": "0dc983df_81dc9ca6",
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "812924a8_618dc4f1",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:46:16Z",
+      "side": 1,
+      "message": "Nothing uses this AFAICT.",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 9
+      },
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03cd3666_284d1cfb",
         "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
         "patchSetId": 1
@@ -70,6 +245,24 @@
       "writtenOn": "2017-08-14T22:37:25Z",
       "side": 1,
       "message": "Since BigQuery doesn\u0027t have the concept of an Enum I think it makes sense to use strings instead. The biggest argument being that queries will be more readable.",
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6605ae84_bb903fc6",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:46:16Z",
+      "side": 1,
+      "message": "Agreed, next CL does this.",
+      "parentUuid": "03cd3666_284d1cfb",
       "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
