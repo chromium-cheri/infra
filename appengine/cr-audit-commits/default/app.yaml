@@ -1,0 +1,36 @@
+# Copyright 2017 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+#
+# To check locally (couldn't fetch from cloud storage because
+# dev_appserver doesn't support service account)
+#  $ ../goenv.sh goapp serve
+#
+# To deploy
+#  $ ../goenv.sh goapp deploy
+#
+application: cr-audit-commits
+version: 1
+runtime: go
+api_version: go1.8
+
+handlers:
+- url: /(.+\.ico)
+  static_files: static/\1
+  mime_type: image/x-icon
+  upload: static/(.+\.ico)
+
+- url: /(robots\.txt)
+  static_files: static/\1
+  mime_type: text/plain
+  upload: static/(robots\.txt)
+
+# view_alert handles links embedded in alerts.
+- url: /view_alert.*
+  script: _go_app
+  login: required
+
+# All other endpoints require admin access.
+- url: /.*
+  script: _go_app
+  login: admin
