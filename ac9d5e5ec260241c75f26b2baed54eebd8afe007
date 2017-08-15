@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a6973e08_09b52624",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de242363_e1259717",
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e6c4a8a_9525631e",
         "filename": "go/src/infra/cmd/bqexport/main.go",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1d6a60f_fff6d4ec",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e6c4a8a_9525631e",
+      "range": {
+        "startLine": 5,
+        "startChar": 3,
+        "endLine": 5,
+        "endChar": 15
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "1b928f2e_8f77df0e",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b2ed3a1_adfec13d",
+      "range": {
+        "startLine": 22,
+        "startChar": 51,
+        "endLine": 22,
+        "endChar": 57
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa11a386_6d1a0f45",
         "filename": "go/src/infra/cmd/bqexport/main.go",
         "patchSetId": 1
@@ -76,6 +142,30 @@
       "writtenOn": "2017-08-15T00:11:46Z",
       "side": 1,
       "message": "I am not sure it is a good default. Do people actually use \"Table\" suffix in table names? E.g. \"Customers\" is a better name than \"CustomerTable\", but I realize that it is hard to pluralize a name programmatically",
+      "range": {
+        "startLine": 49,
+        "startChar": 114,
+        "endLine": 49,
+        "endChar": 119
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62989a13_8332b94f",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:36:11Z",
+      "side": 1,
+      "message": "I think it\u0027s fine. For any given schema name, a reasonable table name for that schema would be \"the table that holds this schema\", or \"\u003cschema\u003eTable\".\n\nIf we find that everyone is overriding this, we can change the default.",
+      "parentUuid": "fa11a386_6d1a0f45",
       "range": {
         "startLine": 49,
         "startChar": 114,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "b089baeb_9a0e4302",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a90e03ae_3c515ba7",
+      "range": {
+        "startLine": 50,
+        "startChar": 36,
+        "endLine": 50,
+        "endChar": 65
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a33a2c43_b6920f6a",
         "filename": "go/src/infra/cmd/bqexport/main.go",
         "patchSetId": 1
@@ -122,6 +236,30 @@
       "writtenOn": "2017-08-15T13:54:44Z",
       "side": 1,
       "message": "Is this naming conventional for go? If so, what does it mean?\n\nIt looks like you\u0027re creating a \"main.go\" in the temp directory with the template defined above, and then running that. That template then calls into the bqexport util to emit the tabledef. \n\nCould it be called something like emitTableDef() to make that clearer?",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 13
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a03f499f_6dbd548b",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:36:11Z",
+      "side": 1,
+      "message": "The \"main\" method is very specific: it is the entry point, and has no return value.\n\nI like to have it jump into \"mainImpl\", which can return an error, since the layout of this sort of function is a lot more standard, namely an error object is returned on failure.\n\nIn this model, \"main\" is responsible for jumping into \"mainImpl\" and translating a non-nil error into a non-zero return code, and \"mainImpl\" and all of its logic can behave like a normal Go function.",
+      "parentUuid": "a33a2c43_b6920f6a",
       "range": {
         "startLine": 76,
         "startChar": 5,
@@ -151,6 +289,24 @@
     },
     {
       "key": {
+        "uuid": "81a82700_ae936420",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:36:11Z",
+      "side": 1,
+      "message": "oops, it used to. Fixed, good eye.",
+      "parentUuid": "b802d974_ac685d1b",
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3a50672f_44f59875",
         "filename": "go/src/infra/cmd/bqexport/main.go",
         "patchSetId": 1
@@ -168,6 +324,24 @@
     },
     {
       "key": {
+        "uuid": "31c7f8e0_4044a6d7",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:36:11Z",
+      "side": 1,
+      "message": "Nope, Go \"flags\" doesn\u0027t have the concept of a required flag.",
+      "parentUuid": "3a50672f_44f59875",
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9bf9bca_d6ec2130",
         "filename": "go/src/infra/cmd/bqexport/main.go",
         "patchSetId": 1
@@ -179,6 +353,30 @@
       "writtenOn": "2017-08-15T13:54:44Z",
       "side": 1,
       "message": "Nit: could you pull this out and name it \"normalizeTableDef\" or something like that?",
+      "range": {
+        "startLine": 97,
+        "startChar": 35,
+        "endLine": 102,
+        "endChar": 15
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b75a6b1_7fa3300f",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:36:11Z",
+      "side": 1,
+      "message": "I dunno, it\u0027s not going to be re-used elsewhere, so I think it\u0027s best to have it in the context of its usage. It\u0027s a simple enough function.",
+      "parentUuid": "f9bf9bca_d6ec2130",
       "range": {
         "startLine": 97,
         "startChar": 35,
@@ -214,6 +412,30 @@
     },
     {
       "key": {
+        "uuid": "996e51bc_4e8a2fc5",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:36:11Z",
+      "side": 1,
+      "message": "I could, but why? If I do that, it breaks the linear workflow up, which makes it harder to piece together and easier to misuse. I\u0027ll extract this full body out though so \"mainImpl\" is a little shorter.",
+      "parentUuid": "42d7b2a2_0b8a739f",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 24
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "418dcaca_582841f7",
         "filename": "go/src/infra/cmd/bqexport/main.go",
         "patchSetId": 1
@@ -225,6 +447,30 @@
       "writtenOn": "2017-08-15T00:11:46Z",
       "side": 1,
       "message": "this is the only usage of p\np.ImportPath \u003d\u003d\u003d *pkg\n\u003d\u003e build.Import is unnecessary",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 16
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6caa336_83f2bb42",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:36:11Z",
+      "side": 1,
+      "message": "Not correct. For inferred import path, where \"*pkg\" is \".\", this resolution needs to happen.",
+      "parentUuid": "418dcaca_582841f7",
       "range": {
         "startLine": 123,
         "startChar": 4,
@@ -254,6 +500,24 @@
     },
     {
       "key": {
+        "uuid": "c927a8ae_864adfc9",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ade4821_ccfcce31",
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e58e106_f3e78138",
         "filename": "go/src/infra/cmd/bqexport/util/util.go",
         "patchSetId": 1
@@ -277,6 +541,30 @@
     },
     {
       "key": {
+        "uuid": "64d8081e_fcef8cd3",
+        "filename": "go/src/infra/cmd/bqexport/util/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e58e106_f3e78138",
+      "range": {
+        "startLine": 22,
+        "startChar": 38,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbc00b53_85c012e6",
         "filename": "go/src/infra/cmd/bqexport/util/util.go",
         "patchSetId": 1
@@ -288,6 +576,30 @@
       "writtenOn": "2017-08-15T13:54:44Z",
       "side": 1,
       "message": "With this approach, is it possible to encode descriptions in the schema?",
+      "range": {
+        "startLine": 36,
+        "startChar": 18,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff474b78_93313f5d",
+        "filename": "go/src/infra/cmd/bqexport/util/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:36:11Z",
+      "side": 1,
+      "message": "I don\u0027t think so. I\u0027ll add a \"bqexport\" tag for this.",
+      "parentUuid": "fbc00b53_85c012e6",
       "range": {
         "startLine": 36,
         "startChar": 18,
@@ -323,6 +635,30 @@
     },
     {
       "key": {
+        "uuid": "36741fea_37161c5f",
+        "filename": "go/src/infra/cmd/bqexport/util/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "272e35bf_9480bafc",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 26
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "245d957d_5094aa6b",
         "filename": "go/src/infra/cmd/bqexport/util/util.go",
         "patchSetId": 1
@@ -334,6 +670,24 @@
       "writtenOn": "2017-08-15T00:11:46Z",
       "side": 1,
       "message": "Consider:\n\nstruct X {\n  A int `bigquery:\"B\"`\n  B int `bigquery:\"A\"`\n}\n\ngetFieldForBigQueryName(\"A\") will return field A, but should return field B.\n\nI think it should be `else if`, or to be more explicit\n\n  fn :\u003d sf.Tag.Get(\"bigquery\")\n  if fn \u003d\u003d \"\" {\n    fn \u003d sf.name\n  }\n  if fn \u003d\u003d name {\n    return \u0026sf\n  }",
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa2e8b07_e60ffd8c",
+        "filename": "go/src/infra/cmd/bqexport/util/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T16:36:11Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "245d957d_5094aa6b",
       "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
