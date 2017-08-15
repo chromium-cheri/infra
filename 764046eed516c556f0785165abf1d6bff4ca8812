@@ -169,6 +169,24 @@
       "revId": "764046eed516c556f0785165abf1d6bff4ca8812",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cc6c73a_8f551011",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T21:59:48Z",
+      "side": 1,
+      "message": "indeed. I am fine making optional the default",
+      "parentUuid": "8fbfda9a_e8a5f910",
+      "revId": "764046eed516c556f0785165abf1d6bff4ca8812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
