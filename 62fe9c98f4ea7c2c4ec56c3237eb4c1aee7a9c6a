@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "92e63170_42ea35f5",
+        "filename": "bootstrap/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T16:16:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "258fe9c0_c25e42ac",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 7
+      },
+      "revId": "62fe9c98f4ea7c2c4ec56c3237eb4c1aee7a9c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ee35f7b_b8837fcf",
         "filename": "infra/tools/dockerbuild/resources/Dockerfile.template",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-15T15:03:07Z",
       "side": 1,
       "message": "That is bizarre. Wow.",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 7
+      },
+      "revId": "62fe9c98f4ea7c2c4ec56c3237eb4c1aee7a9c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd847063_fa3cb5ec",
+        "filename": "infra/tools/dockerbuild/resources/Dockerfile.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T16:16:32Z",
+      "side": 1,
+      "message": "Yup.",
+      "parentUuid": "3ee35f7b_b8837fcf",
       "range": {
         "startLine": 46,
         "startChar": 3,
