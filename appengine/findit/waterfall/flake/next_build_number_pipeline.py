@@ -14,6 +14,8 @@ from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from waterfall import waterfall_config
 from waterfall.flake import flake_analysis_util, lookback_algorithm
+from waterfall.flake import lookback_algorithm
+from waterfall.flake import flake_constants
 from waterfall.flake.update_flake_bug_pipeline import UpdateFlakeBugPipeline
 
 
@@ -27,6 +29,43 @@ def _UpdateAnalysisWithSwarmingTaskError(flake_swarming_task, analysis):
   }
   analysis.Update(
       status=analysis_status.ERROR, error=error, end_time=time_util.GetUTCNow())
+
+
+def _IsFinished(next_build_number, earliest_build_number, latest_build_number,
+                iterations_to_rerun):
+  """Determines whether or not to stop checking more build numbers.
+
+    An analysis at the build number level is complete if the next suggested
+    build number has already been run, is beyond the lower bound, or determined
+    to be stable as indicated by iterations_to_rerun returned by
+    lookback_algorithm.
+
+  Args:
+    next_build_number (int): The proposed next build number to run.
+    earliest_build_number (int): The lower bound build number to compare.
+    latest_build_number (int): The upper bound build number to compare.
+    iterations_to_rerun (int): The number of iterations the lookback algorithm
+        proposes to run, or None indicating it should bail out.
+  """
+  return ((next_build_number < earliest_build_number or
+           next_build_number >= latest_build_number) and
+          not iterations_to_rerun)
+
+
+def _GetEarliestBuildNumber(lower_bound_build_number, triggering_build_number,
+                            algorithm_settings):
+  if lower_bound_build_number is not None:
+    return lower_bound_build_number
+
+  max_build_numbers_to_look_back = algorithm_settings.get(
+      'max_build_numbers_to_look_back',
+      flake_constants.DEFAULT_MAX_BUILD_NUMBERS)
+
+  return max(0, triggering_build_number - max_build_numbers_to_look_back)
+
+
+def _GetLatestBuildNumber(upper_bound_build_number, triggering_build_number):
+  return upper_bound_build_number or triggering_build_number
 
 
 class NextBuildNumberPipeline(BasePipeline):
@@ -82,6 +121,7 @@ class NextBuildNumberPipeline(BasePipeline):
 
     analysis.Update(
         algorithm_parameters=waterfall_config.GetCheckFlakeSettings())
+    algorithm_settings = analysis.algorithm_parameters.get('swarming_rerun')
 
     # Figure out what build_number to trigger a swarming rerun on next, if any.
     data_points_within_range = analysis.GetDataPointsWithinBuildNumberRange(
@@ -92,8 +132,8 @@ class NextBuildNumberPipeline(BasePipeline):
     data_points = flake_analysis_util.NormalizeDataPointsByBuildNumber(
         data_points_within_range)
     next_build_number, suspected_build, updated_iterations_to_rerun = (
-        lookback_algorithm.GetNextRunPointNumber(
-            data_points, analysis.algorithm_parameters.get('swarming_rerun')))
+        lookback_algorithm.GetNextRunPointNumber(data_points,
+                                                 algorithm_settings))
     logging.info(('%s/%s/%s/%s/%s next_build_number: %s, suspected_build: %s '
                   'updated_iterations_to_rerun: %s'), master_name, builder_name,
                  triggering_build_number, step_name, test_name,
@@ -103,13 +143,26 @@ class NextBuildNumberPipeline(BasePipeline):
     if updated_iterations_to_rerun and user_specified_iterations is None:
       # The lookback algorithm determined the build needs to be rerun with more
       # iterations.
+      logging.info('%s/%s/%s/%s/%s Updating iterations to rerun because'
+                   'the results were inconclusive')
       flake_analysis_util.UpdateIterationsToRerun(analysis,
                                                   updated_iterations_to_rerun)
       analysis.RemoveDataPointWithBuildNumber(next_build_number)
       analysis.put()
 
-    logging.info(('%s/%s/%s/%s/%s Starting RecursiveFlakePipeline on the '
-                  'next build number: %s'), master_name, builder_name,
+    earliest_build_number = _GetEarliestBuildNumber(
+        lower_bound_build_number, triggering_build_number, algorithm_settings)
+    latest_build_number = _GetLatestBuildNumber(upper_bound_build_number,
+                                                triggering_build_number)
+    if _IsFinished(next_build_number, earliest_build_number,
+                   latest_build_number, updated_iterations_to_rerun):
+      logging.info('%s/%s/%s/%s/%s Determined that the build '
+                   'level analysis is complete.', master_name, builder_name,
+                   triggering_build_number, step_name, test_name)
+      return None
+
+    logging.info('%s/%s/%s/%s/%s Returning the next build number to recursive'
+                 'flake pipeline: %s', master_name, builder_name,
                  triggering_build_number, step_name, test_name,
                  next_build_number)
 
