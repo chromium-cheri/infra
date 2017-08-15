@@ -49,6 +49,52 @@
     },
     {
       "key": {
+        "uuid": "8b8aeaae_1a96f4c4",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-15T17:34:44Z",
+      "side": 1,
+      "message": "how about make bail out more specific, something like \"or None to indicate the test was still stable even with the maximum number of iterations\"",
+      "range": {
+        "startLine": 48,
+        "startChar": 44,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "4c2637c47df831e78153eac583bcfb1668c3b2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20a26809_920baa0d",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-15T17:34:44Z",
+      "side": 1,
+      "message": "optional: This is redundant since None \u003c any number, but you may want to put\n\nreturn ((next_build_number is None or\n         next_build_number \u003c earliest_build_number or\n         next_build_number \u003e\u003d latest_build_number) and\n        iterations_to_rerun is not None)\n\njust to be absolutely clear what the requirements are, though technically what\u0027s already there should be functionally equivalent and is shorter",
+      "range": {
+        "startLine": 50,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 34
+      },
+      "revId": "4c2637c47df831e78153eac583bcfb1668c3b2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1826ef72_886b2498",
         "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
         "patchSetId": 3
@@ -65,6 +111,29 @@
         "startChar": 20,
         "endLine": 160,
         "endChar": 34
+      },
+      "revId": "4c2637c47df831e78153eac583bcfb1668c3b2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c589969_0f01fc6a",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-15T17:34:44Z",
+      "side": 1,
+      "message": "is this comment still valid?",
+      "range": {
+        "startLine": 372,
+        "startChar": 3,
+        "endLine": 374,
+        "endChar": 32
       },
       "revId": "4c2637c47df831e78153eac583bcfb1668c3b2b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
