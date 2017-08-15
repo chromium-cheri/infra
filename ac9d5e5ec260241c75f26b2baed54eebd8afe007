@@ -178,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "491469b7_63f74f91",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T18:39:11Z",
+      "side": 1,
+      "message": "I was kind of thinking this too. Maybe this should be a required flag?",
+      "parentUuid": "62989a13_8332b94f",
+      "range": {
+        "startLine": 49,
+        "startChar": 114,
+        "endLine": 49,
+        "endChar": 119
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a90e03ae_3c515ba7",
         "filename": "go/src/infra/cmd/bqexport/main.go",
         "patchSetId": 1
