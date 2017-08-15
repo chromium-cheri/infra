@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "97304b17_43f62b87",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T19:52:08Z",
+      "side": 1,
+      "message": "suggestion: make \"legacy\" suffix, not prefix? so that both tables have same prefix",
+      "range": {
+        "startLine": 17,
+        "startChar": 30,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "428b971429b493937e3a09749630255bb79e78e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0decc56_bc2ea1b4",
         "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
         "patchSetId": 5
@@ -48,6 +71,47 @@
     },
     {
       "key": {
+        "uuid": "c369953d_b52f3546",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T19:52:08Z",
+      "side": 1,
+      "message": "extra fields won\u0027t hurt. This field allow associating a table row with a swarming task.\n\nperhaps, we will have this, or similar, field in the new table too",
+      "parentUuid": "ff733ebc_6aab7d0c",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 60
+      },
+      "revId": "428b971429b493937e3a09749630255bb79e78e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ccb52d2_b808ff65",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/buildcompleted.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T19:52:08Z",
+      "side": 1,
+      "message": "remove?",
+      "revId": "428b971429b493937e3a09749630255bb79e78e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d6c00bc_3acba187",
         "filename": "go/src/infra/tools/bqschemaupdater/rawevents/legacy_build_completed.json",
         "patchSetId": 5
@@ -59,6 +123,24 @@
       "writtenOn": "2017-08-15T18:25:10Z",
       "side": 1,
       "message": "No type defaults to string?",
+      "revId": "428b971429b493937e3a09749630255bb79e78e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fd1b89c_9ed5d340",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/legacy_build_completed.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T19:52:08Z",
+      "side": 1,
+      "message": "yeah, looks like String is not here because it is 0 value of tabledef.Type, but it should be here because absence and \"STRING\" are distinct in JSON",
+      "parentUuid": "3d6c00bc_3acba187",
       "revId": "428b971429b493937e3a09749630255bb79e78e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
