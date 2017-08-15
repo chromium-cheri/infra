@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "ea949bf6_2b7dd1bf",
+        "filename": "go/src/infra/cmd/bqexport/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T21:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "367232b3_5755d734",
+      "revId": "764046eed516c556f0785165abf1d6bff4ca8812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c5c2219_f8305ee0",
         "filename": "go/src/infra/cmd/bqexport/README.md",
         "patchSetId": 7
@@ -77,6 +95,24 @@
       "writtenOn": "2017-08-15T19:40:59Z",
       "side": 1,
       "message": "ftr i wish we parsed comments, but it is not easy",
+      "revId": "764046eed516c556f0785165abf1d6bff4ca8812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f934fc9_f7cc4a54",
+        "filename": "go/src/infra/cmd/bqexport/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T21:27:17Z",
+      "side": 1,
+      "message": "Yeah agreed, and that was basically my thought process.",
+      "parentUuid": "2c5c2219_f8305ee0",
       "revId": "764046eed516c556f0785165abf1d6bff4ca8812",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -112,6 +148,24 @@
       "side": 1,
       "message": "I think required is a better default because\n1) one cannot make a optional field required in a live table, only vice versa: \"Modifying fields is not permitted aside from making REQUIRED fields NULLABLE.\" in https://cloud.google.com/bigquery/docs/tables#update-schema\n2) InferSchema makes all fields required https://godoc.org/cloud.google.com/go/bigquery#InferSchema",
       "parentUuid": "a6d38d1f_3b5b856e",
+      "revId": "764046eed516c556f0785165abf1d6bff4ca8812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fbfda9a_e8a5f910",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T21:27:17Z",
+      "side": 1,
+      "message": "I\u0027m thinking katthomas@ idea is the way to go. If you add a new field to a struct and forget to mark it optional, you will always be doing the wrong thing, since, as a new field, it MUST be optional.\n\nCurious: is there any advantage to marking a field \"required\"?",
+      "parentUuid": "426989a9_766cc4b7",
       "revId": "764046eed516c556f0785165abf1d6bff4ca8812",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
