@@ -49,6 +49,9 @@ class TestCQAttemptAccumulator(unittest.TestCase):
       event.update({'action': action[0], 'timestamp_millis': action[1]})
       events.append(event)
 
+    events[-2]['contributing_buildbucket_ids'] = [1]
+    events[-1]['contributing_buildbucket_ids'] = [2, 3]
+
     attempt = objects.CQAttempt()
     attempt.cq_name = cq_name
     attempt.attempt_start_msec = attempt_start
@@ -62,6 +65,7 @@ class TestCQAttemptAccumulator(unittest.TestCase):
     attempt.verifier_pass_latency_sec = 4.0
     attempt.tree_check_and_throttle_latency_sec = 1.0
     attempt.committed = True
+    attempt.contributing_bbucket_ids = [2, 3]
 
     return (events, attempt.as_bigquery_row())
 

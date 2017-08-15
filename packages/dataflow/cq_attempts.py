@@ -117,6 +117,12 @@ class CombineEventsToAttempt(beam.CombineFn):
         if field in self.logical_or_fields:
           attempt.__dict__[field] = True
 
+      if (event.contributing_buildbucket_ids and
+          (attempt.max_bbucket_ids_msec is None or
+           event.timestamp_millis > attempt.max_bbucket_ids_msec)):
+        attempt.contributing_bbucket_ids = event.contributing_buildbucket_ids
+        attempt.max_bbucket_ids_msec = event.timestamp_millis
+
     if attempt.first_verifier_trigger_msec:
       attempt.cq_launch_latency_sec = (attempt.first_verifier_trigger_msec -
                                        attempt.attempt_start_msec) / 1000.0
@@ -153,7 +159,7 @@ class ComputeAttempts(beam.PTransform):
 
 def main():
   q = ('SELECT timestamp_millis, action, attempt_start_usec, cq_name, issue,'
-       '  patchset, dry_run '
+       '  patchset, dry_run, contributing_buildbucket_ids'
        'FROM `chrome-infra-events.raw_events.cq`')
   p = chops_beam.EventsPipeline()
   _ = (p

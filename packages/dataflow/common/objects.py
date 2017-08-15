@@ -78,6 +78,9 @@ class CQAttempt(BigQueryObject):
     self.no_tryjobs_launched = False
     self.custom_trybots = False
 
+    self.max_bbucket_ids_msec = None
+    self.contributing_bbucket_ids = None
+
   @staticmethod
   def get_bigquery_attributes():
     return [
@@ -98,6 +101,7 @@ class CQAttempt(BigQueryObject):
         'tree_check_and_throttle_latency_sec',
         'no_tryjobs_launched',
         'custom_trybots',
+        'contributing_bbucket_ids',
     ]
 
 
@@ -114,6 +118,7 @@ class CQEvent(BigQueryObject):
     self.issue = None
     self.patchset = None
     self.dry_run = False
+    self.contributing_buildbucket_ids = None
 
   @staticmethod
   def get_bigquery_attributes():
@@ -125,4 +130,5 @@ class CQEvent(BigQueryObject):
         'issue',
         'patchset',
         'dry_run',
+        'contributing_buildbucket_ids',
     ]
