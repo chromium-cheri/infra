@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "de242363_e1259717",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T13:54:44Z",
+      "side": 1,
+      "message": "Can you also update the docs to reference this so people know it\u0027s available? \n\nhttps://chromium.googlesource.com/infra/infra/+/master/doc/users/event_pipeline.md#Creating-a-new-raw-events-table\n\nhttps://codesearch.chromium.org/chromium/infra/go/src/infra/tools/bqschemaupdater/README.md",
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e6c4a8a_9525631e",
         "filename": "go/src/infra/cmd/bqexport/main.go",
         "patchSetId": 1
@@ -94,6 +111,29 @@
     },
     {
       "key": {
+        "uuid": "a33a2c43_b6920f6a",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T13:54:44Z",
+      "side": 1,
+      "message": "Is this naming conventional for go? If so, what does it mean?\n\nIt looks like you\u0027re creating a \"main.go\" in the temp directory with the template defined above, and then running that. That template then calls into the bqexport util to emit the tabledef. \n\nCould it be called something like emitTableDef() to make that clearer?",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 13
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b802d974_ac685d1b",
         "filename": "go/src/infra/cmd/bqexport/main.go",
         "patchSetId": 1
@@ -105,6 +145,69 @@
       "writtenOn": "2017-08-15T00:11:46Z",
       "side": 1,
       "message": "the first case does not always return, so this check may be skipped. Perhaps we have to use two if statements here",
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a50672f_44f59875",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T13:54:44Z",
+      "side": 1,
+      "message": "There is no way to make a flag required?",
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9bf9bca_d6ec2130",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T13:54:44Z",
+      "side": 1,
+      "message": "Nit: could you pull this out and name it \"normalizeTableDef\" or something like that?",
+      "range": {
+        "startLine": 97,
+        "startChar": 35,
+        "endLine": 102,
+        "endChar": 15
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d7b2a2_0b8a739f",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T13:54:44Z",
+      "side": 1,
+      "message": "Nit: Could you break this up into a couple functions (generateMain(), runMain())?",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 24
+      },
       "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -145,6 +248,52 @@
       "writtenOn": "2017-08-15T00:11:46Z",
       "side": 1,
       "message": "unused",
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e58e106_f3e78138",
+        "filename": "go/src/infra/cmd/bqexport/util/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T13:54:44Z",
+      "side": 1,
+      "message": "TableDef protobuf?",
+      "range": {
+        "startLine": 22,
+        "startChar": 38,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbc00b53_85c012e6",
+        "filename": "go/src/infra/cmd/bqexport/util/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T13:54:44Z",
+      "side": 1,
+      "message": "With this approach, is it possible to encode descriptions in the schema?",
+      "range": {
+        "startLine": 36,
+        "startChar": 18,
+        "endLine": 36,
+        "endChar": 50
+      },
       "revId": "ac9d5e5ec260241c75f26b2baed54eebd8afe007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
