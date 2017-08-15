@@ -33,7 +33,8 @@
   'avro': {
     'build': '0',
     'gs': 'e1f36a7f8c542cb18df0c1b0970e25a0943a6ffe.tar.gz',
-    'version': '1.8.1'
+    'version': '1.8.1',
+    'implicit': True, # Required by apache_beam
   },
   'backports.ssl_match_hostname': {
     'build': '0',
@@ -75,6 +76,7 @@
       'linux_i686',
       'macosx_x86_64',
     ],
+    'implicit': True, # Required by apache_beam
   },
   'cryptography': {
     'version': '1.4',
@@ -92,7 +94,8 @@
   'dill': {
     'build': '0',
     'gs': '98ae6835db2bd5f1b7f1bc420275c1e9709f1a64.zip',
-    'version': '0.2.6'
+    'version': '0.2.6',
+    'implicit': True, # Required by apache_beam
   },
   'docker': {
     'version': '2.0.1',
@@ -168,6 +171,7 @@
       'linux_i686',
       'macosx_x86_64',
     ],
+    'implicit': True, # Required by apache_beam
   },
   'httplib2': {
     'version': '0.9',
