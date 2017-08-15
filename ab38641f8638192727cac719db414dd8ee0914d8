@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c236fd0_4865d477",
+        "filename": "packages/dataflow/cq_attempts.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-15T15:49:12Z",
+      "side": 1,
+      "message": "nit: consider:\n\n...join([part or \u0027\u0027 for part in parts])",
+      "range": {
+        "startLine": 117,
+        "startChar": 21,
+        "endLine": 117,
+        "endChar": 41
+      },
+      "revId": "ab38641f8638192727cac719db414dd8ee0914d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
