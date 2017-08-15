@@ -553,7 +553,7 @@ def search(
     buckets=None, tags=None,
     status=None, result=None, failure_reason=None, cancelation_reason=None,
     created_by=None, max_builds=None, start_cursor=None,
-    retry_of=None, canary=None):
+    retry_of=None, canary=None, build_key_oldest=None, build_key_newest=None):
   """Searches for builds.
 
   Args:
@@ -596,7 +596,8 @@ def search(
 
   search_args = (
     buckets, tags, status, result, failure_reason, cancelation_reason,
-    created_by, max_builds, start_cursor, retry_of, canary)
+    created_by, max_builds, start_cursor, retry_of, canary,
+    build_key_oldest, build_key_newest)
 
   is_tag_index_cursor = (
     start_cursor and TAG_INDEX_SEARCH_CURSOR_RE.match(start_cursor))
@@ -635,7 +636,8 @@ def search(
 
 def _query_search(
     buckets, tags, status, result, failure_reason, cancelation_reason,
-    created_by, max_builds, start_cursor, retry_of, canary):
+    created_by, max_builds, start_cursor, retry_of, canary,
+    build_key_oldest, build_key_newest):
   """Searches for builds using NDB query. For args doc, see search().
 
   Assumes:
@@ -653,6 +655,7 @@ def _query_search(
   q = model.Build.query()
   for t in tags:
     q = q.filter(model.Build.tags == t)
+
   filter_if = lambda p, v: q if v is None else q.filter(p == v)
   q = filter_if(model.Build.status, status)
   q = filter_if(model.Build.result, result)
@@ -665,6 +668,10 @@ def _query_search(
   if buckets and not check_buckets_locally:
     q = q.filter(model.Build.bucket.IN(buckets))
   q = q.order(model.Build.key)
+  if build_key_oldest:
+    q = q.filter(model.Build.key <= build_key_oldest)
+  if build_key_newest:
+    q = q.filter(model.Build.key > build_key_newest)
 
   local_predicate = None
 
@@ -684,7 +691,8 @@ def _query_search(
 
 def _tag_index_search(
     buckets, tags, status, result, failure_reason, cancelation_reason,
-    created_by, max_builds, start_cursor, retry_of, canary):
+    created_by, max_builds, start_cursor, retry_of, canary,
+    build_key_oldest, build_key_newest):
   """Searches for builds using TagIndex entities. For args doc, see search().
 
   Assumes:
@@ -803,6 +811,12 @@ def _tag_index_search(
         inconsistent_entries += 1
         continue
       # Check user-supplied filters.
+      if build_key_oldest and b.key > build_key_oldest:
+        skipped_entries += 1
+        continue
+      if build_key_newest and b.key <= build_key_newest:
+        skipped_entries += 1
+        continue
       if any(getattr(b, a) != v for a, v in scalar_filters):
         skipped_entries += 1
         continue

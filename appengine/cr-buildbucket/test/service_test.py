@@ -677,6 +677,61 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     )
     self.assertEqual(builds, [build2])
 
+  def test_search_by_creation_time_range(self):
+    older_id = model.create_build_id(model.BEGINING_OF_THE_WORLD)
+    older_key = ndb.Key(model.Build, older_id)
+    newer_id = model.create_build_id(datetime.datetime(2012, 12, 5))
+    newer_key = ndb.Key(model.Build, newer_id)
+
+    old_build = model.Build(
+        id=model.create_build_id(datetime.datetime(2011, 2, 4)),
+        bucket=self.test_build.bucket,
+        tags=[self.INDEXED_TAG],
+        created_by=auth.Identity.from_bytes('user:x@chromium.org')
+    )
+    self.put_build(old_build)
+    self.put_build(self.test_build)
+
+    builds, _ = service.search(
+        build_key_oldest=older_key,
+        buckets=[self.test_build.bucket],
+    )
+    print builds
+    print [self.test_build, old_build]
+    self.assertEqual(builds, [self.test_build, old_build])
+    builds, _ = service.search(
+        build_key_oldest=older_key,
+        buckets=[self.test_build.bucket],
+        tags=[self.INDEXED_TAG],
+    )
+    self.assertEqual(builds, [self.test_build, old_build])
+
+    builds, _ = service.search(
+        build_key_oldest=newer_key,
+        buckets=[self.test_build.bucket],
+    )
+    self.assertEqual(builds, [self.test_build])
+    builds, _ = service.search(
+        build_key_oldest=newer_key,
+        buckets=[self.test_build.bucket],
+        tags=[self.INDEXED_TAG],
+    )
+    self.assertEqual(builds, [self.test_build])
+
+    builds, _ = service.search(
+        build_key_oldest=older_key,
+        build_key_newest=newer_key,
+        buckets=[self.test_build.bucket],
+    )
+    self.assertEqual(builds, [old_build])
+    builds, _ = service.search(
+        build_key_oldest=older_key,
+        build_key_newest=newer_key,
+        buckets=[self.test_build.bucket],
+        tags=[self.INDEXED_TAG],
+    )
+    self.assertEqual(builds, [old_build])
+
   def test_search_by_retry_of(self):
     self.put_build(self.test_build)
     build2 = model.Build(

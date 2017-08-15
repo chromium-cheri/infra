@@ -287,6 +287,8 @@ class BuildBucketApi(remote.Service):
       max_builds=messages.IntegerField(9, variant=messages.Variant.INT32),
       retry_of=messages.IntegerField(10),
       canary=messages.BooleanField(11),
+      creation_ts_low=messages.IntegerField(12),
+      creation_ts_high=messages.IntegerField(13)
       # search by canary_preference is not supported
   )
 
@@ -302,6 +304,7 @@ class BuildBucketApi(remote.Service):
   def search(self, request):
     """Searches for builds."""
     assert isinstance(request.tag, list)
+    make_key = lambda ts: model.timestamp_to_build_key(ts) if ts else None
     builds, next_cursor = service.search(
         buckets=request.bucket,
         tags=request.tag,
@@ -314,6 +317,8 @@ class BuildBucketApi(remote.Service):
         start_cursor=request.start_cursor,
         retry_of=request.retry_of,
         canary=request.canary,
+        build_key_oldest=make_key(request.creation_ts_low),
+        build_key_newest=make_key(request.creation_ts_high)
     )
     return self.SearchResponseMessage(
         builds=map(api_common.build_to_message, builds),

@@ -241,18 +241,35 @@ class TagIndex(ndb.Model):
   entries = ndb.LocalStructuredProperty(
       TagIndexEntry, repeated=True, indexed=False)
 
+def create_build_id(dtime, include_random=True):
+  """Returns a valid ndb.Key based on a datetime for use with a Build.
+
+  See model.Build's docstring, "Build key" section.
+  """
+  # Build ID bits: "0N{43}R{16}V{4}"
+  # where N is now bits, R is random bits and V is version bits.
+  assert dtime
+  assert dtime >= BEGINING_OF_THE_WORLD
+  delta = dtime - BEGINING_OF_THE_WORLD
+  now = int(round(delta.total_seconds() * 1000.))
+  inverted_now = ~now & ((1 << 43) - 1)
+  suffix = 0 if not include_random else random.getrandbits(16)
+  return int((inverted_now << 20) | (suffix << 4))
+
+def timestamp_to_build_key(timestamp):
+  """Given an integer-based UTC timestamp, generates a non-random Build key.
+
+  Used for converting input timestamps into keys.
+  """
+  assert timestamp
+  dtime = utils.timestamp_to_datetime(timestamp)
+  build_id = create_build_id(dtime, include_random=False)
+  return ndb.Key(Build, build_id)
 
 def new_build_id():
   """Returns a valid ndb.Key for a new Build.
 
   See model.Build's docstring, "Build key" section.
   """
-  # Build ID bits: "0N{43}R{16}V{4}"
-  # where N is now bits, R is random bits and V is version bits.
-  utcnow = utils.utcnow()
-  assert utcnow >= BEGINING_OF_THE_WORLD
-  delta = utcnow - BEGINING_OF_THE_WORLD
-  now = int(round(delta.total_seconds() * 1000.))
-  inverted_now = ~now & ((1 << 43) - 1)
-  suffix = random.getrandbits(16)
-  return int((inverted_now << 20) | (suffix << 4))
+  return create_build_id(utils.utcnow())
+
