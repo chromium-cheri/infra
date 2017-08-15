@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b50a2868_2577798a",
+        "filename": "appengine/cr-audit-commits/default/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-15T17:26:34Z",
+      "side": 1,
+      "message": "Why this explanation is needed?",
+      "range": {
+        "startLine": 5,
+        "startChar": 20,
+        "endLine": 6,
+        "endChar": 47
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c6a1e81_3e36e112",
+        "filename": "appengine/cr-audit-commits/default/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-15T17:26:34Z",
+      "side": 1,
+      "message": "Do we need this?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce6ff9e5_b51a9b98",
+        "filename": "appengine/cr-audit-commits/default/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-15T17:26:34Z",
+      "side": 1,
+      "message": "Do we have this?",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ff40b11_abb16473",
+        "filename": "appengine/cr-audit-commits/default/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-15T17:26:34Z",
+      "side": 1,
+      "message": "It seems we don\u0027t have this yet.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cf6c288_796b8c30",
+        "filename": "appengine/cr-audit-commits/default/commit_auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-15T17:26:34Z",
+      "side": 1,
+      "message": "Add docs/comments on API definition.",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29cdec94_4598e501",
+        "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-15T17:26:34Z",
+      "side": 1,
+      "message": "Add a definition of input parameters (including format) and behavior of this handler?",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0116a8fe_179dcc07",
+        "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-15T17:26:34Z",
+      "side": 1,
+      "message": "Could the rule be a hard-coded mapping from repo/branch/account to a list rule function instead of a config in ndb?",
+      "range": {
+        "startLine": 55,
+        "startChar": 15,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "182eac75_533d3b54",
+        "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-15T17:26:34Z",
+      "side": 1,
+      "message": "Should the repo/branch be part of the key as well?\n\nThis could be a TODO in a follow-up CL.",
+      "range": {
+        "startLine": 62,
+        "startChar": 34,
+        "endLine": 62,
+        "endChar": 65
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1988c287_efba5f56",
+        "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-15T17:26:34Z",
+      "side": 1,
+      "message": "Could we just pass over the rck \u0026 repo info and let the commitAuditor to handle the rest?",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 50
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a497b332_f8e3b48a",
+        "filename": "appengine/cr-audit-commits/default/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-15T17:26:34Z",
+      "side": 1,
+      "message": "Do we need to manually create this config? Could it be done automatically when the cronjob is run for the first time?",
+      "range": {
+        "startLine": 28,
+        "startChar": 26,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f949bb28_c4398fe2",
+        "filename": "appengine/cr-audit-commits/default/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-15T17:26:34Z",
+      "side": 1,
+      "message": "Why we need this info?",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 27
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3277d89_ba23d114",
+        "filename": "appengine/cr-audit-commits/default/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-15T17:26:34Z",
+      "side": 1,
+      "message": "As we are applying a rule to a commit, why this has to be a list? If it is for rule like \"no more than 4 reverts in last 24 hours\", could we have all the info in the message instead?",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 26
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bbdade6_12bca4b1",
+        "filename": "appengine/cr-audit-commits/gopath/src/commitlog/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-15T17:26:34Z",
+      "side": 1,
+      "message": "add definition of this api like ordering of returned commits etc?",
+      "range": {
+        "startLine": 6,
+        "startChar": 5,
+        "endLine": 6,
+        "endChar": 12
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b6f1f68_6f8615b5",
+        "filename": "appengine/cr-audit-commits/gopath/src/commitlog/commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-15T17:26:34Z",
+      "side": 1,
+      "message": "\u003e80 chars",
+      "range": {
+        "startLine": 7,
+        "startChar": 70,
+        "endLine": 7,
+        "endChar": 83
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
