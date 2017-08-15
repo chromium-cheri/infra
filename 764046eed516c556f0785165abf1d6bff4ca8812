@@ -25,6 +25,64 @@
     },
     {
       "key": {
+        "uuid": "7c38b1f2_6ad13b34",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T19:40:59Z",
+      "side": 1,
+      "message": "(marking resolved)",
+      "parentUuid": "d4fd964a_0e76433d",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "764046eed516c556f0785165abf1d6bff4ca8812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "367232b3_5755d734",
+        "filename": "go/src/infra/cmd/bqexport/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T19:40:59Z",
+      "side": 1,
+      "message": "nit: +1 space indent, so that list item lines are aligned",
+      "revId": "764046eed516c556f0785165abf1d6bff4ca8812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c5c2219_f8305ee0",
+        "filename": "go/src/infra/cmd/bqexport/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T19:40:59Z",
+      "side": 1,
+      "message": "ftr i wish we parsed comments, but it is not easy",
+      "revId": "764046eed516c556f0785165abf1d6bff4ca8812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6d38d1f_3b5b856e",
         "filename": "go/src/infra/cmd/bqexport/main.go",
         "patchSetId": 7
@@ -36,6 +94,24 @@
       "writtenOn": "2017-08-15T18:39:11Z",
       "side": 1,
       "message": "I said this in the other CL, but it makes more sense here. Should we default to optional and have the tag be \"required\"? This is more consistent with what protos do anyway, right?",
+      "revId": "764046eed516c556f0785165abf1d6bff4ca8812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "426989a9_766cc4b7",
+        "filename": "go/src/infra/cmd/bqexport/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-15T19:40:59Z",
+      "side": 1,
+      "message": "I think required is a better default because\n1) one cannot make a optional field required in a live table, only vice versa: \"Modifying fields is not permitted aside from making REQUIRED fields NULLABLE.\" in https://cloud.google.com/bigquery/docs/tables#update-schema\n2) InferSchema makes all fields required https://godoc.org/cloud.google.com/go/bigquery#InferSchema",
+      "parentUuid": "a6d38d1f_3b5b856e",
       "revId": "764046eed516c556f0785165abf1d6bff4ca8812",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
