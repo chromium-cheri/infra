@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "bbf37f89_2dbc2452",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-15T18:01:02Z",
+      "side": 1,
+      "message": "Jeff: can you make an improvement for the lookback_algorithm for this?\n\nBrandon: can we add an explanation on the returned values of lookback_algorithm here as well?",
+      "parentUuid": "501f8931_aa4b80b6",
+      "range": {
+        "startLine": 40,
+        "startChar": 20,
+        "endLine": 40,
+        "endChar": 52
+      },
+      "revId": "4c2637c47df831e78153eac583bcfb1668c3b2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b8aeaae_1a96f4c4",
         "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
         "patchSetId": 3
