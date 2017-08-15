@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0decc56_bc2ea1b4",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T18:25:10Z",
+      "side": 1,
+      "message": "Maybe it makes sense to default to optional and have the tag indicate required instead?",
+      "range": {
+        "startLine": 37,
+        "startChar": 65,
+        "endLine": 37,
+        "endChar": 68
+      },
+      "revId": "428b971429b493937e3a09749630255bb79e78e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff733ebc_6aab7d0c",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T18:25:10Z",
+      "side": 1,
+      "message": "This should be in the new table and not the legacy table, correct?",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 60
+      },
+      "revId": "428b971429b493937e3a09749630255bb79e78e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d6c00bc_3acba187",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/legacy_build_completed.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T18:25:10Z",
+      "side": 1,
+      "message": "No type defaults to string?",
+      "revId": "428b971429b493937e3a09749630255bb79e78e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5bfc75be_d2f2ae5d",
+        "filename": "go/src/infra/libs/bqschema/buildevent/bq_completedbuild.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T18:25:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "95c43d50_81d4766c",
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "088383e5_495d5614",
         "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
         "patchSetId": 1
@@ -84,6 +102,30 @@
     },
     {
       "key": {
+        "uuid": "55107a0a_40cc482f",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T18:25:10Z",
+      "side": 1,
+      "message": "Right now we have \"raw_events\" and \"aggregated\". This kind of replicates what we had before with the separation of chrome_infra_log events and the chrome_infa computed tables. In that scheme, this table belongs in \"aggregated.\" \n\nTableId should probably be completed_builds. \n\nI\u0027ve been copying descriptions from what we have in comments in the chrome_infra_log proto and PLX workflow protos. This one doesn\u0027t have much, so you can make something up.\n\nSince you\u0027re going to get rid of this one soon, it probably doesn\u0027t matter much.",
+      "parentUuid": "6f45c18e_eab6733b",
+      "range": {
+        "startLine": 14,
+        "startChar": 30,
+        "endLine": 14,
+        "endChar": 40
+      },
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "69c84b4d_0983a65b",
         "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
         "patchSetId": 1
@@ -104,6 +146,30 @@
       "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0940f28f_3cb25b34",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T18:25:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "69c84b4d_0983a65b",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 68
+      },
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -130,6 +196,30 @@
     },
     {
       "key": {
+        "uuid": "be749d59_19970693",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T18:25:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e93fafad_7043e27f",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 65
+      },
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99dc5032_5c79b878",
         "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
         "patchSetId": 1
@@ -150,6 +240,30 @@
       "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "753cc531_d7d23579",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T18:25:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99dc5032_5c79b878",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 69
+      },
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -211,6 +325,48 @@
     },
     {
       "key": {
+        "uuid": "83a7154a_4cffd79a",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T18:25:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4373de60_1e07c995",
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "955a4cd6_e6d60f2c",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T18:25:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1e8a6f04_033fe122",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 72
+      },
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "812924a8_618dc4f1",
         "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
         "patchSetId": 1
@@ -231,6 +387,30 @@
       "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa4813bf_427687b6",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T18:25:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "812924a8_618dc4f1",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 9
+      },
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -266,6 +446,24 @@
       "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "980d9f61_848df017",
+        "filename": "go/src/infra/libs/bqschema/buildevent/event.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-15T18:25:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6605ae84_bb903fc6",
+      "revId": "5d14ea80107a0965235bf3a586e1796e9ea9e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
