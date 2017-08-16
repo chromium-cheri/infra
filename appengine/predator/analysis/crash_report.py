@@ -28,7 +28,7 @@ class _FrozenDict(dict):
 
 
 class CrashReport(namedtuple(
-    'CrashReport', ['crashed_version', 'signature', 'platform', 'stacktrace',
+    'CrashReport', ['crash_version', 'signature', 'platform', 'stacktrace',
                     'regression_range', 'dependencies', 'dependency_rolls'])):
   """A crash report with all information needed for analysis for clients.
 
@@ -39,7 +39,7 @@ class CrashReport(namedtuple(
   the library we keep inputs and outputs entirely distinct.
 
   Properties:
-    crashed_version (str): The version of Chrome in which the crash occurred.
+    crash_version (str): The version of Chrome in which the crash occurred.
     signature (str): The signature of the crash on the Chrome crash server.
     platform (str): The platform affected by the crash; e.g., 'win',
       'mac', 'linux', 'android', 'ios', etc.
@@ -50,7 +50,7 @@ class CrashReport(namedtuple(
       ``first_bad_version``. The regression_range can be ``None``.
     dependencies (_FrozenDict): An immutable dict from dependency paths to
       ``Dependency`` objects. The keys are all those deps which are
-      used by both the ``crashed_version`` of the code, and at least
+      used by both the ``crash_version`` of the code, and at least
       one frame in the ``stacktrace.crash_stack``.
     dependency_rolls (_FrozenDict) An immutable dict from dependency
       paths to ``DependencyRoll`` objects. The keys are all those
@@ -60,10 +60,10 @@ class CrashReport(namedtuple(
   """
   __slots__ = ()
 
-  def __new__(cls, crashed_version, signature, platform, stacktrace,
+  def __new__(cls, crash_version, signature, platform, stacktrace,
               regression_range, dependencies, dependency_rolls):
     return super(CrashReport, cls).__new__(
-        cls, crashed_version, signature, platform, stacktrace,
+        cls, crash_version, signature, platform, stacktrace,
         tuple(regression_range) if regression_range else None,
         _FrozenDict(dependencies) if dependencies else {},
         _FrozenDict(dependency_rolls) if dependency_rolls else {})

@@ -79,14 +79,14 @@ class ChromeCrashDataTest(AnalysisTestCase):
   def testDependencies(self, mock_get_dependencies, mock_stacktrace):
     """Tests that ``dependencies`` calls GetDependencies."""
     crash_data = ChromeCrashData(self.GetDummyChromeCrashData(), None)
-    crashed_version_deps = {'src/': Dependency('src/', 'https://repo', 'rev')}
-    mock_get_dependencies.return_value = crashed_version_deps
+    crash_version_deps = {'src/': Dependency('src/', 'https://repo', 'rev')}
+    mock_get_dependencies.return_value = crash_version_deps
     stack = CallStack(0, frame_list=[
         StackFrame(0, 'src/', 'func', 'a.cc', 'src/a.cc', [5])])
     stacktrace = Stacktrace([stack], stack)
     mock_stacktrace.return_value = stacktrace
 
-    self.assertEqual(crash_data.dependencies, crashed_version_deps)
+    self.assertEqual(crash_data.dependencies, crash_version_deps)
     mock_get_dependencies.assert_called_with(
         [crash_data.stacktrace.crash_stack])
 

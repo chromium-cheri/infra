@@ -239,7 +239,7 @@ class MinDistanceFeature(Feature):
       else:
         changed_files = MinDistanceFeature.ChangedFiles(
               suspect, touched_file_to_distance,
-              report.crashed_version)
+              report.crash_version)
 
       return FeatureValue(name=self.name,
                           value=value,
@@ -249,14 +249,14 @@ class MinDistanceFeature(Feature):
     return FeatureValueGivenReport
 
   @staticmethod
-  def ChangedFiles(suspect, touched_file_to_distance, crashed_version):
+  def ChangedFiles(suspect, touched_file_to_distance, crash_version):
     """Get all the changed files causing this feature to blame this result.
 
     Arg:
       suspect (Suspect): the suspect being blamed.
       touched_file_to_distance (dict): Dict mapping file name to
         ``Distance``s.
-      crashed_version (str): Crashed version.
+      crash_version (str): Crashed version.
 
     Returns:
       List of ``ChangedFile`` objects sorted by frame index. For example:
@@ -279,7 +279,7 @@ class MinDistanceFeature(Feature):
 
       frame_index_to_changed_files[distance.frame.index] = ChangedFile(
               name=file_name,
-              blame_url=distance.frame.BlameUrl(crashed_version),
+              blame_url=distance.frame.BlameUrl(crash_version),
               reasons=['Distance between touched lines and stacktrace lines is'
                        ' %d, in frame #%d' % (distance.distance,
                                               distance.frame.index)])

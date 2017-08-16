@@ -72,7 +72,7 @@ class ResultFeedback(BaseHandler):
         'client': self.client,
         'crash_url': analysis.crash_url,
         'signature': analysis.signature,
-        'version': analysis.crashed_version,
+        'version': analysis.crash_version,
         'platform': analysis.platform,
         'regression_range': analysis.result.get(
             'regression_range') if analysis.result else None,

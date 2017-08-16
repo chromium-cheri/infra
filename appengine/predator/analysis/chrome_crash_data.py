@@ -17,7 +17,7 @@ class ChromeCrashData(CrashData):
   Properties:
     identifiers (dict): The key value pairs to uniquely identify a
       ``CrashData``.
-    crashed_version (str): The version of project in which the crash occurred.
+    crash_version (str): The version of project in which the crash occurred.
     signature (str): The signature of the crash.
     platform (str): The platform name; e.g., 'win', 'mac', 'linux', 'android',
       'ios', etc.
@@ -35,7 +35,7 @@ class ChromeCrashData(CrashData):
       return some results at least.
     dependencies (dict): A dict from dependency paths to
       ``Dependency`` objects. The keys are all those deps which are
-      used by both the ``crashed_version`` of the code, and at least
+      used by both the ``crash_version`` of the code, and at least
       one frame in the ``stacktrace.crash_stack``.
     dependency_rolls (dict) A dict from dependency
       paths to ``DependencyRoll`` objects. The keys are all those
@@ -91,13 +91,14 @@ class ChromeCrashData(CrashData):
       top_n_frames (int): number of the frames in stacktrace we should parse.
     """
     super(ChromeCrashData, self).__init__(crash_data)
+    self._crash_version = crash_data['chrome_version']
     self._channel = crash_data['customized_data']['channel']
     self._historical_metadata = crash_data['customized_data'][
         'historical_metadata']
 
     self._top_n_frames = top_n_frames
     self._dependency_analyzer = DependencyAnalyzer(self._platform,
-                                                   self._crashed_version,
+                                                   self._crash_version,
                                                    self.regression_range,
                                                    dep_fetcher)
 

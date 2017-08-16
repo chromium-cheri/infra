@@ -30,7 +30,7 @@ class TriageAnalysisTest(AppengineTestCase):
     super(TriageAnalysisTest, self).setUp()
     analysis = FracasCrashAnalysis.Create({'signature': 'signature'})
     analysis.signature = 'signature'
-    analysis.crashed_version = '53.0.2750.0'
+    analysis.crash_version = '53.0.2750.0'
     analysis.stack_trace = 'dummy\nframe1\nframe2'
     analysis.platform = 'android'
     analysis.channel = 'canary'

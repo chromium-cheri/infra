@@ -100,7 +100,7 @@ class UMASamplingProfilerDataTest(AnalysisTestCase):
     self.assertEquals(uma_data.chrome_releases,
                       [{'version': '54.0.2834.0', 'channel': 'canary'},
                        {'version': '54.0.2835.0', 'channel': 'canary'}])
-    self.assertEquals(uma_data.crashed_version, '54.0.2835.0')
+    self.assertEquals(uma_data.crash_version, '54.0.2835.0')
     self.assertEquals(uma_data.regression_range, ('54.0.2834.0', '54.0.2835.0'))
     self.assertEquals(uma_data.identifiers, {
         'platform': 'win',

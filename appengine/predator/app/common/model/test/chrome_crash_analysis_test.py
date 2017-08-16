@@ -22,7 +22,7 @@ class ChromeCrashAnalysisTest(AppengineTestCase):
     }
     ChromeCrashAnalysis.Create(crash_identifiers).put()
     analysis = ChromeCrashAnalysis.Get(crash_identifiers)
-    self.assertIsNone(analysis.crashed_version)
+    self.assertIsNone(analysis.crash_version)
     self.assertIsNone(analysis.signature)
     self.assertIsNone(analysis.channel)
     self.assertIsNone(analysis.platform)

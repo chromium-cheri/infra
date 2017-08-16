@@ -22,7 +22,7 @@ class CrashAnalysis(ndb.Model):
   ################### Properties for the crash itself. ###################
   # In which version or revision of Chrome the crash occurred. Either a version
   # number for Chrome build or a git commit hash/position for chromium build.
-  crashed_version = ndb.StringProperty(indexed=False)
+  crash_version = ndb.StringProperty(indexed=False)
 
   # The parsed ``Stacktrace`` object.
   stacktrace = ndb.PickleProperty(indexed=False)
@@ -41,7 +41,7 @@ class CrashAnalysis(ndb.Model):
   # Chrome regression range.
   regression_range = ndb.JsonProperty(indexed=False)
 
-  # Dict of ``Dependency``s of ``crashed_version``, which appears in crash stack
+  # Dict of ``Dependency``s of ``crash_version``, which appears in crash stack
   # N.B. ``dependencies`` includes chromium itself.
   dependencies = ndb.PickleProperty(indexed=False)
 
@@ -175,7 +175,7 @@ class CrashAnalysis(ndb.Model):
     self.Reset()
 
     # Set the version.
-    self.crashed_version = crash_data.crashed_version
+    self.crash_version = crash_data.crash_version
 
     # Set (other) common properties.
     try:
@@ -198,7 +198,7 @@ class CrashAnalysis(ndb.Model):
 
   def ToCrashReport(self):
     """Converts this model to ``CrashReport`` to give to Predator library."""
-    return CrashReport(self.crashed_version, self.signature, self.platform,
+    return CrashReport(self.crash_version, self.signature, self.platform,
                        self.stacktrace, self.regression_range,
                        self.dependencies, self.dependency_rolls)
 
@@ -225,7 +225,6 @@ class CrashAnalysis(ndb.Model):
         self.stacktrace.ToString() if self.stacktrace else None)
 
     return {
-        'chrome_version': self.crashed_version,
         'signature': self.signature,
         'platform': self.platform,
         'stack_trace': raw_stacktrace

@@ -19,7 +19,7 @@ class UMASamplingProfilerData(CrashData):
   Properties:
     identifiers (dict): The key value pairs to uniquely identify a
       ``CrashData``.
-    crashed_version (str): The version of project in which the regression
+    crash_version (str): The version of project in which the regression
       occurred.
     signature (str): The signature of the regression.
     platform (str): The platform name; e.g., 'win', 'mac', 'linux', 'android',
@@ -30,7 +30,7 @@ class UMASamplingProfilerData(CrashData):
       versions.
     dependencies (dict): A dict from dependency paths to
       ``Dependency`` objects. The keys are all those deps which are
-      used by both the ``crashed_version`` of the code, and at least
+      used by both the ``crash_version`` of the code, and at least
       one frame in the ``stacktrace.stacks``.
     dependency_rolls (dict) A dict from dependency
       paths to ``DependencyRoll`` objects. The keys are all those
@@ -86,10 +86,10 @@ class UMASamplingProfilerData(CrashData):
     # Depth of the root of the subtree in the stacks, with the root at depth 0:
     self.subtree_root_depth = regression_data['subtree_root_depth']
     self.subtree_stacks = regression_data['subtree_stacks']
-    self._crashed_version = regression_data['chrome_releases'][1]['version']
+    self._crash_version = regression_data['chrome_releases'][1]['version']
     self._raw_stacktrace = ''
     self._dependency_analyzer = DependencyAnalyzer(self._platform,
-                                                   self._crashed_version,
+                                                   self._crash_version,
                                                    self.regression_range,
                                                    dep_fetcher)
     self._redo = regression_data.get('redo', False)
