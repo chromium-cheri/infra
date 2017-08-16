@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20db228d_6334fca0",
+        "filename": "appengine/predator/analysis/clusterfuzz_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2017-08-16T20:48:27Z",
+      "side": 1,
+      "message": "Should we change self._crash_version ?",
+      "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7526359f_3044f4f7",
+        "filename": "appengine/predator/app/common/model/clusterfuzz_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2017-08-16T20:48:27Z",
+      "side": 1,
+      "message": "Lets remove this, before we forget about it. Marty can change code asap.",
+      "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
