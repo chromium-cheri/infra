@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4edf171e_107bf2c4",
+        "filename": "appengine/cr-audit-commits/gopath/src/commitlog/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:34Z",
+      "side": 1,
+      "message": "I googled a lot and didn\u0027t find one. Most posts say roll your own.",
+      "parentUuid": "33873b28_4e78fb33",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "d24b4bef03601a0d85617753954f794bb7bc55c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b50969d3_2944f930",
         "filename": "appengine/cr-audit-commits/gopath/src/commitlog/client.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "d24b4bef03601a0d85617753954f794bb7bc55c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f9f5423_c7c512ff",
+        "filename": "appengine/cr-audit-commits/gopath/src/commitlog/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b50969d3_2944f930",
+      "range": {
+        "startLine": 52,
+        "startChar": 16,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "d24b4bef03601a0d85617753954f794bb7bc55c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
