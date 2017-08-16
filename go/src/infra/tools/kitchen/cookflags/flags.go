@@ -8,6 +8,9 @@ import (
 	"flag"
 	"strconv"
 
+	"infra/libs/infraenv"
+
+	"go.chromium.org/luci/client/authcli"
 	"go.chromium.org/luci/common/flag/stringlistflag"
 	"go.chromium.org/luci/common/flag/stringmapflag"
 )
@@ -42,7 +45,10 @@ type CookFlags struct {
 	RecipeName string `json:"recipe_name"`
 	WorkDir    string `json:"work_dir"`
 
+	SystemAccount string `json:"system_account"`
+
 	LogDogFlags LogDogFlags `json:"logdog_flags"`
+	AuthFlags   authcli.Flags
 }
 
 // Register the CookFlags with the provided FlagSet.
@@ -143,7 +149,17 @@ func (c *CookFlags) Register(fs *flag.FlagSet) {
 		"",
 		"An optional URL to the build, which can be used to link to the build in LogDog.")
 
+	fs.StringVar(&c.SystemAccount,
+		"system-account",
+		"",
+		"If present, use this LUCI context account for system-level operations. Will likely be 'system'.")
+
 	c.LogDogFlags.register(fs)
+
+	// AuthFlags are overridden by the user. They will not need to be manipulated
+	// programmatically, and should not be supplied to any production Kitchen
+	// invocations.
+	c.AuthFlags.Register(fs, infraenv.DefaultAuthOptions())
 }
 
 // Dump returns a []string command line argument which matches this CookFlags.
@@ -168,6 +184,7 @@ func (c *CookFlags) Dump() []string {
 
 	ret.list("prefix-path-env", c.PrefixPathENV)
 	ret.stringMap("set-env-abspath", c.SetEnvAbspath)
+	ret.str("system-account", c.SystemAccount)
 
 	return append(ret, c.LogDogFlags.Dump()...)
 }
