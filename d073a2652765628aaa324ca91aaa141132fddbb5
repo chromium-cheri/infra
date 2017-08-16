@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "299dd6c0_f606cc30",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-16T22:35:00Z",
+      "side": 1,
+      "message": "We could keep this, but I\u0027m wondering whether we should read from the global config each time when the algorithm parameters are needed.\n\nThis is an open question to follow up.",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 76
+      },
+      "revId": "d073a2652765628aaa324ca91aaa141132fddbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
