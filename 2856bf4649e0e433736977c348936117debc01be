@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de2537e6_90666f17",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2017-08-16T20:03:02Z",
+      "side": 1,
+      "message": "Why do you have . ?",
+      "revId": "2856bf4649e0e433736977c348936117debc01be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd81dc10_421666e4",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2017-08-16T20:03:02Z",
+      "side": 1,
+      "message": "Why do you have . ?",
+      "revId": "2856bf4649e0e433736977c348936117debc01be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b6b068_7188bad9",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2017-08-16T20:03:02Z",
+      "side": 1,
+      "message": "Recheck this, this seems wrong.",
+      "revId": "2856bf4649e0e433736977c348936117debc01be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dc5284c_99f1b757",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2017-08-16T20:03:02Z",
+      "side": 1,
+      "message": "Instead of (?|Crash)\nProbably do (Allocation|Free)",
+      "revId": "2856bf4649e0e433736977c348936117debc01be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb995847_66b8694f",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2017-08-16T20:03:02Z",
+      "side": 1,
+      "message": "Error: ThreadSanitizer",
+      "revId": "2856bf4649e0e433736977c348936117debc01be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19e2a62c_f4065451",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2017-08-16T20:03:02Z",
+      "side": 1,
+      "message": "^ and $ are not needed.",
+      "revId": "2856bf4649e0e433736977c348936117debc01be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77702458_8372ce14",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2017-08-16T20:03:02Z",
+      "side": 1,
+      "message": "Just do ERROR: MemorySanitizer",
+      "revId": "2856bf4649e0e433736977c348936117debc01be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f814f9f_573b8129",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2017-08-16T20:03:02Z",
+      "side": 1,
+      "message": "Just do Error: AddressSanitizer",
+      "revId": "2856bf4649e0e433736977c348936117debc01be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0f96917_820c12b1",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2017-08-16T20:03:02Z",
+      "side": 1,
+      "message": "Just \u0027Direct leak of \u0027 is enough, please see regexes in stack_analyzer. Too much specific regex can be an issue and can miss signatures. We need to keep these generic.",
+      "revId": "2856bf4649e0e433736977c348936117debc01be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08d0af1b_719a9d01",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2017-08-16T20:03:02Z",
+      "side": 1,
+      "message": "Just \u0027Indirect leak of\u0027 is enough.",
+      "revId": "2856bf4649e0e433736977c348936117debc01be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
