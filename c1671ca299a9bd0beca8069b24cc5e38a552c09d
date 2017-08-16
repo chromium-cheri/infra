@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f47e8db9_9d20b911",
+        "filename": "appengine/flake-predictor/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-16T13:51:06Z",
+      "side": 1,
+      "message": "IMHO this section is not needed anymore since ./test.py is the default way to run tests.",
+      "revId": "c1671ca299a9bd0beca8069b24cc5e38a552c09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
