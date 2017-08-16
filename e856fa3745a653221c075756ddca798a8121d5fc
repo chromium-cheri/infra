@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d123b432_90dc74d9",
+        "filename": "appengine/cr-audit-commits/default/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T00:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b50a2868_2577798a",
+      "range": {
+        "startLine": 5,
+        "startChar": 20,
+        "endLine": 6,
+        "endChar": 47
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c6a1e81_3e36e112",
         "filename": "appengine/cr-audit-commits/default/app.yaml",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4962fbde_add3a2c9",
+        "filename": "appengine/cr-audit-commits/default/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T00:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c6a1e81_3e36e112",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "45ce4217_ad9f9b87",
+        "filename": "appengine/cr-audit-commits/default/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T00:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce6ff9e5_b51a9b98",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ff40b11_abb16473",
         "filename": "appengine/cr-audit-commits/default/app.yaml",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb267368_4a5bfe81",
+        "filename": "appengine/cr-audit-commits/default/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T00:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff40b11_abb16473",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6a0bfd0c_acdc3189",
+        "filename": "appengine/cr-audit-commits/default/commit_auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T00:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cf6c288_796b8c30",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29cdec94_4598e501",
         "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d2f96c4_e886bce0",
+        "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T00:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29cdec94_4598e501",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "00764dc3_ad67ccba",
+        "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T00:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0116a8fe_179dcc07",
+      "range": {
+        "startLine": 55,
+        "startChar": 15,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "182eac75_533d3b54",
         "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
         "patchSetId": 2
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "6dcbfd85_2154fb90",
+        "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T00:20:54Z",
+      "side": 1,
+      "message": "Added TODO.",
+      "parentUuid": "182eac75_533d3b54",
+      "range": {
+        "startLine": 62,
+        "startChar": 34,
+        "endLine": 62,
+        "endChar": 65
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1988c287_efba5f56",
         "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
         "patchSetId": 2
@@ -197,6 +389,30 @@
       "writtenOn": "2017-08-15T17:26:34Z",
       "side": 1,
       "message": "Could we just pass over the rck \u0026 repo info and let the commitAuditor to handle the rest?",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 50
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0345bf9_1c889bb8",
+        "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T00:20:54Z",
+      "side": 1,
+      "message": "I thought that at first, but we are not saving to the whole commit info to the datastore, only the hash.\n\nIf we only pass the key (or the hash) to the auditor, should we:\na) Save the whole commit data to datastore, or\nb) Make the auditor query gitiles again\n?",
+      "parentUuid": "1988c287_efba5f56",
       "range": {
         "startLine": 74,
         "startChar": 23,
@@ -232,6 +448,54 @@
     },
     {
       "key": {
+        "uuid": "169ee775_6e608eaf",
+        "filename": "appengine/cr-audit-commits/default/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T00:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a497b332_f8e3b48a",
+      "range": {
+        "startLine": 28,
+        "startChar": 26,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b5e50c1_534a0445",
+        "filename": "appengine/cr-audit-commits/default/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T00:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a497b332_f8e3b48a",
+      "range": {
+        "startLine": 28,
+        "startChar": 26,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f949bb28_c4398fe2",
         "filename": "appengine/cr-audit-commits/default/model.go",
         "patchSetId": 2
@@ -243,6 +507,30 @@
       "writtenOn": "2017-08-15T17:26:34Z",
       "side": 1,
       "message": "Why we need this info?",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 27
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5db97f6_40764039",
+        "filename": "appengine/cr-audit-commits/default/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T00:20:54Z",
+      "side": 1,
+      "message": "I guess the triggering commit is no longer necessary as we are going to use the linked list approach.\n\nThe idea behind the timestamp was to create an audit trail to validate the integrity of the stored data. But I guess I was getting ahead of myself. Removing for now.",
+      "parentUuid": "f949bb28_c4398fe2",
       "range": {
         "startLine": 52,
         "startChar": 1,
@@ -278,6 +566,30 @@
     },
     {
       "key": {
+        "uuid": "58ef4592_76680036",
+        "filename": "appengine/cr-audit-commits/default/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T00:20:54Z",
+      "side": 1,
+      "message": "Agreed. Removing.",
+      "parentUuid": "b3277d89_ba23d114",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 26
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6bbdade6_12bca4b1",
         "filename": "appengine/cr-audit-commits/gopath/src/commitlog/client.go",
         "patchSetId": 2
@@ -301,6 +613,30 @@
     },
     {
       "key": {
+        "uuid": "9e1c7236_8bf63f97",
+        "filename": "appengine/cr-audit-commits/gopath/src/commitlog/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T00:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bbdade6_12bca4b1",
+      "range": {
+        "startLine": 6,
+        "startChar": 5,
+        "endLine": 6,
+        "endChar": 12
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b6f1f68_6f8615b5",
         "filename": "appengine/cr-audit-commits/gopath/src/commitlog/commit.go",
         "patchSetId": 2
@@ -321,6 +657,30 @@
       "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a4926ac_eb2725b2",
+        "filename": "appengine/cr-audit-commits/gopath/src/commitlog/commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T00:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b6f1f68_6f8615b5",
+      "range": {
+        "startLine": 7,
+        "startChar": 70,
+        "endLine": 7,
+        "endChar": 83
+      },
+      "revId": "e856fa3745a653221c075756ddca798a8121d5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
