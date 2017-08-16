@@ -22,6 +22,30 @@
       "revId": "712019562409f82c7908132e7964f1d51ce4ac14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5751ac3_981ee98a",
+        "filename": "appengine/predator/app/common/model/crash_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-16T00:14:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e43d444_33caebd3",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 44
+      },
+      "revId": "712019562409f82c7908132e7964f1d51ce4ac14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
