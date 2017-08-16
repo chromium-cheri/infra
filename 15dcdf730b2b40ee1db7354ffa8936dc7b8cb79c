@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7329c6c7_a61e412e",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2017-08-16T20:51:44Z",
+      "side": 1,
+      "message": "Remove 182-183 and use it here. This regex is bad, just use\n.*ERROR: AddressSanitizer",
+      "revId": "15dcdf730b2b40ee1db7354ffa8936dc7b8cb79c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
