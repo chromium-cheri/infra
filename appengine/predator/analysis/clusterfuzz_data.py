@@ -136,7 +136,7 @@ class ClusterfuzzData(CrashData):
     """Parses stacktrace and returns parsed ``Stacktrace`` object."""
     stacktrace = ClusterfuzzParser().Parse(
         self._raw_stacktrace, self.dependencies, self.job_type,
-        self.sanitizer, signature=self.signature,
+        self.sanitizer, self.crashed_type, signature=self.signature,
         top_n_frames=self._top_n_frames, crash_address=self.crashed_address)
     if not stacktrace:
       logging.warning('Failed to parse the stacktrace %s',
