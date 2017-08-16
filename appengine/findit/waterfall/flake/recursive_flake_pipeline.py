@@ -355,7 +355,7 @@ class RecursiveFlakePipeline(BasePipeline):
     previous_build_number = int(previous_build_number)
     step_size = previous_build_number - preferred_run_build_number
 
-    analysis = self.analysis_urlsafe_key.get()
+    analysis = ndb.Key(urlsafe=analysis_urlsafe_key).get()
     assert analysis
     analysis.Update(
         start_time=time_util.GetUTCNow(), status=analysis_status.RUNNING)

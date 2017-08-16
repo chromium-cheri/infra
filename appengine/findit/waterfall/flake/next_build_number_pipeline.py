@@ -126,8 +126,9 @@ class NextBuildNumberPipeline(BasePipeline):
       logging.warning('Swarming task %s ended in error.', flake_swarming_task)
       raise pipeline.Abort()
 
-    analysis.Update(
-        algorithm_parameters=waterfall_config.GetCheckFlakeSettings())
+    if not analysis.algorithm_parameters:
+      analysis.Update(
+          algorithm_parameters=waterfall_config.GetCheckFlakeSettings())
     algorithm_settings = analysis.algorithm_parameters.get('swarming_rerun')
 
     # Figure out what build_number to trigger a swarming rerun on next, if any.
