@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60afa8b9_a499c0f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-08-16T23:34:41Z",
+      "side": 1,
+      "message": "Please have a tracking bug for this work",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 4
+      },
+      "revId": "cc1a83f847304cba1fd6984eaf372d246a0fe448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b5b9bcc_2a1ca5be",
+        "filename": "appengine/cr-audit-commits/default/app.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-08-16T23:34:41Z",
+      "side": 1,
+      "message": "Endpoints which should only be called by cron jobs are usually in a separate \"namespace\", like /cron/scan_commits or something like that. That way you can restrict access to them with app.yaml.",
+      "range": {
+        "startLine": 14,
+        "startChar": 18,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "cc1a83f847304cba1fd6984eaf372d246a0fe448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e01ea40b_e1d7845a",
+        "filename": "appengine/cr-audit-commits/default/app.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-08-16T23:34:41Z",
+      "side": 1,
+      "message": "The app should have a root handler which serves documentation and perhaps links to an admin interface. This means that all paths shouldn\u0027t be restricted to admin only.",
+      "revId": "cc1a83f847304cba1fd6984eaf372d246a0fe448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fb409a6_c86f550d",
+        "filename": "appengine/cr-audit-commits/default/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-08-16T23:34:41Z",
+      "side": 1,
+      "message": "Shouldn\u0027t a RepoConfig also contain, like, the name and url of the repo?",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "cc1a83f847304cba1fd6984eaf372d246a0fe448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
