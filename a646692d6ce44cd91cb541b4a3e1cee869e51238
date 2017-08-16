@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91fc616d_b98ef4f2",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/test/convert_data_pipeline_handler_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-16T18:59:01Z",
+      "side": 1,
+      "message": "So this is where you get the 404, correct?\n\nTo answer your direct question, I don\u0027t know how beam.io.WriteToText works. I\u0027ve only ever used it in development. \n\n404 is a not found error. Have you tried looking at the test bucket to see what is there? Is it possible that you\u0027re getting an error in the writing to that bucket that isn\u0027t being surfaced for whatever reason? \n\nIt would be interesting to know the answers to these questions. I also think it would be reasonable to just mock WriteToText instead.",
+      "revId": "a646692d6ce44cd91cb541b4a3e1cee869e51238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
