@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2447fb01_df029b24",
+        "filename": "appengine/flake-predictor/handlers/test/rerun_request_handler_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-16T12:10:56Z",
+      "side": 1,
+      "message": "I\u0027d rewrite this as\n\n  self.assertEqual(params[\u0027time_scheduled\u0027], \u00272017-08-08 01:00:00\u0027)\n\nIt\u0027s shorter and does the same job.",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 50
+      },
+      "revId": "ab84431d448207d249b9459dcad20836f57724ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69c8e10b_7d99da38",
+        "filename": "appengine/flake-predictor/handlers/test/rerun_request_handler_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-16T12:10:56Z",
+      "side": 1,
+      "message": "Please use un-padded \"0\" to be consistent with other mocks above and below.",
+      "range": {
+        "startLine": 169,
+        "startChar": 38,
+        "endLine": 169,
+        "endChar": 44
+      },
+      "revId": "ab84431d448207d249b9459dcad20836f57724ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ead2373a_0e9e0499",
+        "filename": "appengine/flake-predictor/handlers/test/rerun_request_handler_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-16T12:10:56Z",
+      "side": 1,
+      "message": "ditto:\n\n  self.assertEqual(params[\u0027time_scheduled\u0027], \u00272017-08-09 01:00:00\u0027)",
+      "revId": "ab84431d448207d249b9459dcad20836f57724ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
