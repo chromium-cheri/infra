@@ -6,8 +6,10 @@
 import webapp2
 
 from dataflow_pipeline.trigger_pipeline_handler import TriggerPipelineHandler
-
+from dataflow_pipeline.convert_data_pipeline_handler import (
+    ConvertDataPipelineHandler)
 
 app = webapp2.WSGIApplication([
-    ('/cron/trigger-pipeline', TriggerPipelineHandler)
+    ('/cron/trigger-pipeline', TriggerPipelineHandler),
+    ('/convert-data-pipeline', ConvertDataPipelineHandler)
 ], debug=True)
