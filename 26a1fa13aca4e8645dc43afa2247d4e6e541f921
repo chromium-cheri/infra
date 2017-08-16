@@ -1,0 +1,232 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "857a1566_7e7f08cc",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:22:37Z",
+      "side": 1,
+      "message": "please swap build id args, so that low is before high",
+      "revId": "26a1fa13aca4e8645dc43afa2247d4e6e541f921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94063264_46983cd6",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:22:37Z",
+      "side": 1,
+      "message": "nit: and",
+      "range": {
+        "startLine": 246,
+        "startChar": 45,
+        "endLine": 246,
+        "endChar": 48
+      },
+      "revId": "26a1fa13aca4e8645dc43afa2247d4e6e541f921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1412c1d7_700d7725",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:22:37Z",
+      "side": 1,
+      "message": "first statement of a docstring must be fit one line. I think \"for use with a Build\" is unnecessary because we already say that it is a build id",
+      "revId": "26a1fa13aca4e8645dc43afa2247d4e6e541f921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed3e6b78_e5e5a614",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:22:37Z",
+      "side": 1,
+      "message": "all this function does is conversion from unix timestamp to datetime.datetime before calling create_build_id with include_random\u003dFalse. I think this function is unnecessary. Also all timestamp-datetime conversion happen in api.py. None of other functions in this file accept unix timestamps (only datetime instances).",
+      "revId": "26a1fa13aca4e8645dc43afa2247d4e6e541f921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eae6f64_af1f4fb9",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:22:37Z",
+      "side": 1,
+      "message": "please update this too: the func returns an id, not a key",
+      "range": {
+        "startLine": 275,
+        "startChar": 21,
+        "endLine": 275,
+        "endChar": 28
+      },
+      "revId": "26a1fa13aca4e8645dc43afa2247d4e6e541f921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7ce3e34_753e5e2b",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:22:37Z",
+      "side": 1,
+      "message": "please invert the order of build id parameters here and below",
+      "revId": "26a1fa13aca4e8645dc43afa2247d4e6e541f921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0db0658_aa001097",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:22:37Z",
+      "side": 1,
+      "message": "not sure why blank line was added here. It makes sense to surround all filtering by blank lines though",
+      "revId": "26a1fa13aca4e8645dc43afa2247d4e6e541f921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46eac28c_44b81533",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:22:37Z",
+      "side": 1,
+      "message": "please check for None, not falseness\nsame below",
+      "revId": "26a1fa13aca4e8645dc43afa2247d4e6e541f921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4872fe7_48054d8f",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:22:37Z",
+      "side": 1,
+      "message": "note that this check, which is generally useful, happens only if there is a cursor. If there is no cursor and someone is searching for low\u003d2, high\u003d1, we will fetch the index\n\nmaybe this check in the search() function",
+      "revId": "26a1fa13aca4e8645dc43afa2247d4e6e541f921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1548dfc5_756655e8",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:22:37Z",
+      "side": 1,
+      "message": "check for None, please",
+      "range": {
+        "startLine": 807,
+        "startChar": 9,
+        "endLine": 807,
+        "endChar": 22
+      },
+      "revId": "26a1fa13aca4e8645dc43afa2247d4e6e541f921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38e3c3f6_a1506c43",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:22:37Z",
+      "side": 1,
+      "message": "ordered?",
+      "range": {
+        "startLine": 808,
+        "startChar": 29,
+        "endLine": 808,
+        "endChar": 36
+      },
+      "revId": "26a1fa13aca4e8645dc43afa2247d4e6e541f921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfc9404c_fe4bb2e3",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:22:37Z",
+      "side": 1,
+      "message": "it is not obvious that in the next iteration of the outer loop, this inner loop will result in entries_to_fetch to be [], which will cause eof to be set to True and the outer loop to exit\n\nto make it more obvious, please set entry_index to -1 too",
+      "revId": "26a1fa13aca4e8645dc43afa2247d4e6e541f921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
