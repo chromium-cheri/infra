@@ -88,6 +88,29 @@
     },
     {
       "key": {
+        "uuid": "59dcec50_aecae274",
+        "filename": "appengine/findit/waterfall/base_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-16T07:05:41Z",
+      "side": 1,
+      "message": "Should this be the first check in this function? And why we just return here?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 13
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c0a0f25_fb361687",
         "filename": "appengine/findit/waterfall/base_extract_signal_pipeline.py",
         "patchSetId": 1
@@ -134,6 +157,52 @@
     },
     {
       "key": {
+        "uuid": "e494e691_2a462418",
+        "filename": "appengine/findit/waterfall/base_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-16T07:05:41Z",
+      "side": 1,
+      "message": "Can we get rid of this with a small test case?",
+      "range": {
+        "startLine": 40,
+        "startChar": 31,
+        "endLine": 40,
+        "endChar": 52
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1a49202_0db2ec2a",
+        "filename": "appengine/findit/waterfall/base_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-16T07:05:41Z",
+      "side": 1,
+      "message": "This is not within the base pipeline.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7730034_dfa9ff76",
         "filename": "appengine/findit/waterfall/base_extract_signal_pipeline.py",
         "patchSetId": 1
@@ -157,6 +226,29 @@
     },
     {
       "key": {
+        "uuid": "dee457f3_54bc8c3f",
+        "filename": "appengine/findit/waterfall/base_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-16T07:05:41Z",
+      "side": 1,
+      "message": "Since there is no concrete shared code for pipeline flow, I\u0027d suggest not adding this base pipeline.\n\nCompile signal and test signals could be in different format if we don\u0027t have a base pipeline. But we need to think twice on this decision whether to have different format. If so, we need to have well-defined interface.",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4ea778b_4e4453a3",
         "filename": "appengine/findit/waterfall/base_extract_signal_pipeline.py",
         "patchSetId": 1
@@ -173,6 +265,29 @@
         "startChar": 6,
         "endLine": 64,
         "endChar": 21
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f03e9f26_c9a5321b",
+        "filename": "appengine/findit/waterfall/base_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-16T07:05:41Z",
+      "side": 1,
+      "message": "Maybe check this even before we start any pipeline to run the analysis so that pipelines don\u0027t have to handle it.",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 71
       },
       "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -265,6 +380,29 @@
         "startChar": 4,
         "endLine": 17,
         "endChar": 18
+      },
+      "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "784393c1_937c8271",
+        "filename": "appengine/findit/waterfall/compile_extract_signal_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-16T07:05:41Z",
+      "side": 1,
+      "message": "For compile failure, do we still need a step name?",
+      "range": {
+        "startLine": 17,
+        "startChar": 60,
+        "endLine": 17,
+        "endChar": 69
       },
       "revId": "689c35b51f0db244a356460d42fd1ad23f9d38d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
