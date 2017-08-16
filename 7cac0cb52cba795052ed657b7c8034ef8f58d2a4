@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2009c350_79c41cb6",
+        "filename": "appengine/cr-audit-commits/default/commit_auditor.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "Decided to move this to a new config.go",
+      "parentUuid": "b6255927_17466a3b",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 14
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c437f7ce_df46ff61",
         "filename": "appengine/cr-audit-commits/default/commit_auditor.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "174c1ef9_6a529c62",
+        "filename": "appengine/cr-audit-commits/default/commit_auditor.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c437f7ce_df46ff61",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 73
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ee14c8cf_924723a4",
+        "filename": "appengine/cr-audit-commits/default/commit_auditor.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a92256a_1b30a295",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a72d7f4_63ef3f8c",
         "filename": "appengine/cr-audit-commits/default/commit_auditor.go",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24ccc9d5_dc6f0a69",
+        "filename": "appengine/cr-audit-commits/default/commit_auditor.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a72d7f4_63ef3f8c",
+      "range": {
+        "startLine": 26,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "395ca7fd_533335c9",
+        "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd5ec324_da1af0af",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6056238_28cbe66a",
         "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "019576d1_41070472",
+        "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6056238_28cbe66a",
+      "range": {
+        "startLine": 39,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +330,54 @@
     },
     {
       "key": {
+        "uuid": "48e52321_50ab89d4",
+        "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a8c943a_41e24c91",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9db6d12d_7401c95e",
+        "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b664f178_1377dffd",
+      "range": {
+        "startLine": 40,
+        "startChar": 61,
+        "endLine": 40,
+        "endChar": 86
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ffbcd35_abb8eef5",
         "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
         "patchSetId": 4
@@ -206,6 +398,30 @@
       "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da96afd6_20ff586d",
+        "filename": "appengine/cr-audit-commits/default/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "Not needed. This will not be written concurrently, and the read will be wrapped in a transaction.",
+      "parentUuid": "0ffbcd35_abb8eef5",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "72bf104a_7176bd24",
+        "filename": "appengine/cr-audit-commits/default/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e8196d0_8b2f5d27",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c531cf7_b44ca825",
         "filename": "appengine/cr-audit-commits/default/model.go",
         "patchSetId": 4
@@ -252,6 +492,30 @@
       "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f718675_4b6335ab",
+        "filename": "appengine/cr-audit-commits/default/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c531cf7_b44ca825",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "a15f273c_7b1b812b",
+        "filename": "appengine/cr-audit-commits/default/rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "Removed. I will revisit this if necessary when I implement the rules.",
+      "parentUuid": "c0712121_f74c8df7",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 1
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65dfcca4_e6bed87d",
         "filename": "appengine/cr-audit-commits/default/rules.go",
         "patchSetId": 4
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "cffc8eed_89358dce",
+        "filename": "appengine/cr-audit-commits/default/rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65dfcca4_e6bed87d",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19164578_e4306c57",
         "filename": "appengine/cr-audit-commits/default/rules.go",
         "patchSetId": 4
@@ -312,6 +624,30 @@
       "writtenOn": "2017-08-16T07:50:53Z",
       "side": 1,
       "message": "Could we make this more extendable? Have you checked my comment on this structure in your design doc?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f05c77c9_618dd88e",
+        "filename": "appengine/cr-audit-commits/default/rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "I could not find anything specific in the comments. Could you clarify?.",
+      "parentUuid": "19164578_e4306c57",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "23982769_7511d565",
+        "filename": "appengine/cr-audit-commits/default/rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c2f5911_dcdac1ff",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 80
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3118bda4_8669226f",
         "filename": "appengine/cr-audit-commits/default/rules.go",
         "patchSetId": 4
@@ -358,6 +718,30 @@
       "writtenOn": "2017-08-16T07:50:53Z",
       "side": 1,
       "message": "Could this be in the unittest instead of in the functional code?",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 14
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "149a1bea_7eb019a9",
+        "filename": "appengine/cr-audit-commits/default/rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "This is a placeholder only it will be completely removed when the first rule is implemented. It is only meant to illustrate the signature of a rule implementation.",
+      "parentUuid": "3118bda4_8669226f",
       "range": {
         "startLine": 41,
         "startChar": 5,
@@ -393,6 +777,30 @@
     },
     {
       "key": {
+        "uuid": "e42de686_3921ca04",
+        "filename": "appengine/cr-audit-commits/gopath/src/commitlog/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "Will address this on the next CL (LogFrom implementation)",
+      "parentUuid": "4808eb3e_cc2b4fbf",
+      "range": {
+        "startLine": 13,
+        "startChar": 26,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d6c9380_89ba25f0",
         "filename": "appengine/cr-audit-commits/gopath/src/commitlog/repo.go",
         "patchSetId": 4
@@ -416,6 +824,30 @@
     },
     {
       "key": {
+        "uuid": "5086abb1_81cb0705",
+        "filename": "appengine/cr-audit-commits/gopath/src/commitlog/repo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "repo.go will not be necessary because repo names will be hardcoded.\n\nI renamed client.go to gitiles.go however.",
+      "parentUuid": "5d6c9380_89ba25f0",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18a1b331_21cabce9",
         "filename": "appengine/cr-audit-commits/gopath/src/commitlog/repo.go",
         "patchSetId": 4
@@ -427,6 +859,30 @@
       "writtenOn": "2017-08-16T07:50:53Z",
       "side": 1,
       "message": "googlesource.com ?",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 11,
+        "endChar": 31
+      },
+      "revId": "7cac0cb52cba795052ed657b7c8034ef8f58d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9e1ff2a_fe5f0965",
+        "filename": "appengine/cr-audit-commits/gopath/src/commitlog/repo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-16T23:15:18Z",
+      "side": 1,
+      "message": "not needed anymore.",
+      "parentUuid": "18a1b331_21cabce9",
       "range": {
         "startLine": 11,
         "startChar": 29,
