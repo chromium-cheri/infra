@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "5d7c3cc9_ea23e3c0",
+        "filename": "packages/dataflow/cq_attempts.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-16T12:53:20Z",
+      "side": 1,
+      "message": "Ah, I see. Yes, that makes sense. Please add a comment along the lines that I\u0027ve added into the original script.",
+      "parentUuid": "a706c336_77c29645",
+      "range": {
+        "startLine": 106,
+        "startChar": 10,
+        "endLine": 107,
+        "endChar": 64
+      },
+      "revId": "8dc189ef4bf2afb3b096cd4c4db2734854634dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3e2d865_ee9e5629",
         "filename": "packages/dataflow/cq_attempts.py",
         "patchSetId": 2
