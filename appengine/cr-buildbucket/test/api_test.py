@@ -260,6 +260,7 @@ class ApiTests(object):
     self.test_build.put()
     search.return_value = ([self.test_build], 'the cursor')
 
+    search_timestamp = utils.datetime_to_timestamp(model.BEGINING_OF_THE_WORLD)
     req = {
       'bucket': ['chromium'],
       'cancelation_reason': 'CANCELED_EXPLICITLY',
@@ -269,6 +270,7 @@ class ApiTests(object):
       'tag': ['important'],
       'retry_of': '42',
       'canary': True,
+      'creation_ts_low': search_timestamp
     }
 
     res = self.call_api('search', req).json_body
@@ -285,6 +287,8 @@ class ApiTests(object):
       start_cursor=None,
       retry_of=42,
       canary=True,
+      build_id_high=model.timestamp_to_build_id(search_timestamp),
+      build_id_low=None
     )
     self.assertEqual(len(res['builds']), 1)
     self.assertEqual(res['builds'][0]['id'], str(self.test_build.key.id()))

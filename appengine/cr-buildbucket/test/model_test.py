@@ -24,6 +24,13 @@ class BuildTest(testing.AppengineTestCase):
     with self.assertRaises(AssertionError):
       build.put()
 
+  def test_timestamp_to_build_key(self):
+    timestamp = utils.datetime_to_timestamp(model.BEGINING_OF_THE_WORLD)
+    tid = model.timestamp_to_build_id(timestamp)
+    bid = model.create_build_id(model.BEGINING_OF_THE_WORLD,
+                                include_random=False)
+    self.assertEquals(tid, bid)
+
   @mock.patch('components.utils.utcnow', autospec=True)
   def test_new_build_id_generates_monotonicaly_decreasing_ids(self, utcnow):
     now = datetime.datetime(2015, 2, 24)
