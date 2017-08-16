@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8fa1ddbb_a93b99a3",
+        "filename": "appengine/predator/app/common/model/test/clusterfuzz_analysis_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-16T00:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86e8cc98_88946ba0",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 69
+      },
+      "revId": "04e80f9b75a031b10484b50ae0b8581586f45a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bed8e8ab_bfad865a",
         "filename": "appengine/predator/app/common/model/test/clusterfuzz_analysis_test.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c8661c6f_b37d5adc",
+        "filename": "appengine/predator/app/common/model/test/clusterfuzz_analysis_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-16T00:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bed8e8ab_bfad865a",
+      "range": {
+        "startLine": 124,
+        "startChar": 24,
+        "endLine": 124,
+        "endChar": 28
+      },
+      "revId": "04e80f9b75a031b10484b50ae0b8581586f45a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9e3aa62_1e6978b1",
         "filename": "appengine/predator/app/common/model/test/clusterfuzz_analysis_test.py",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "04e80f9b75a031b10484b50ae0b8581586f45a2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b04980b5_fff709d0",
+        "filename": "appengine/predator/app/common/model/test/clusterfuzz_analysis_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-16T00:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9e3aa62_1e6978b1",
+      "range": {
+        "startLine": 128,
+        "startChar": 25,
+        "endLine": 132,
+        "endChar": 44
+      },
+      "revId": "04e80f9b75a031b10484b50ae0b8581586f45a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
