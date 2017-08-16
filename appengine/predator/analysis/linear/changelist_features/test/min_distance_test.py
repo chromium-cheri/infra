@@ -316,7 +316,7 @@ class MinDistanceTest(AnalysisTestCase):
               [ChangedFile(name='file',
                            blame_url=('%s/+blame/%s/f.cc#%d' %
                                       (frame.repo_url,
-                                       report.crashed_version,
+                                       report.crash_version,
                                        frame.crashed_line_numbers[0])),
                            reasons=['Distance between touched lines and'
                                     ' stacktrace lines is %d, in frame #%d'

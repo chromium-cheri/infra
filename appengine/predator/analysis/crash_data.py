@@ -22,7 +22,7 @@ class CrashData(object):
   Properties:
     identifiers (dict): The key value pairs to uniquely identify a
       ``CrashData``.
-    crashed_version (str): The version of project in which the crash occurred.
+    crash_version (str): The version of project in which the crash occurred.
     signature (str): The signature of the crash.
     platform (str): The platform name; e.g., 'win', 'mac', 'linux', 'android',
       'ios', etc.
@@ -52,7 +52,7 @@ class CrashData(object):
           }
       }
     """
-    self._crashed_version = crash_data['chrome_version']
+    self._crash_version = None
     self._signature = crash_data['signature']
     self._platform = self.NormalizePlatform(crash_data['platform'])
     # The raw_stacktrace can be a string or a list of strings, or any json
@@ -65,8 +65,8 @@ class CrashData(object):
     return self._raw_stacktrace
 
   @property
-  def crashed_version(self):
-    return self._crashed_version
+  def crash_version(self):
+    return self._crash_version
 
   @property
   def signature(self):

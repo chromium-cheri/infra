@@ -72,7 +72,7 @@ class DashBoardTest(testing.AppengineTestCase):
 
       analysis = self._CreateAnalysisResult(crash_identifiers)
       analysis.signature = 'sig%d' % i
-      analysis.crashed_version = '53.0.275%d.0' % i
+      analysis.crash_version = '53.0.275%d.0' % i
       analysis.stack_trace = 'dummy\nframe1\nframe2'
       analysis.platform = 'android'
       analysis.channel = 'canary'
@@ -150,7 +150,7 @@ class DashBoardTest(testing.AppengineTestCase):
     crash = self.handler.crash_analysis_cls.Get(crash_identifiers)
     return {
         'signature': crash.signature,
-        'version': crash.crashed_version,
+        'version': crash.crash_version,
         'channel': crash.channel,
         'platform': crash.platform,
         'regression_range': ('' if not crash.has_regression_range else

@@ -66,7 +66,7 @@ class DashBoard(BaseHandler):
     for crash in crash_list:
       display_data = {
           'signature': crash.signature,
-          'version': crash.crashed_version,
+          'version': crash.crash_version,
           'channel': crash.channel,
           'platform': crash.platform,
           'regression_range': ('' if not crash.has_regression_range else

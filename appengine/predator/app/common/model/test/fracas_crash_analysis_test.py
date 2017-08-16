@@ -20,7 +20,7 @@ class FracasCrashAnalysisTest(AppengineTestCase):
     }
     FracasCrashAnalysis.Create(crash_identifiers).put()
     analysis = FracasCrashAnalysis.Get(crash_identifiers)
-    self.assertIsNone(analysis.crashed_version)
+    self.assertIsNone(analysis.crash_version)
     self.assertIsNone(analysis.signature)
     self.assertIsNone(analysis.channel)
     self.assertIsNone(analysis.platform)

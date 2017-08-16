@@ -38,7 +38,7 @@ class ResultFeedbackTest(AppengineTestCase):
 
     analysis = FracasCrashAnalysis.Create({'signature': 'signature'})
     analysis.signature = 'signature'
-    analysis.crashed_version = '53.0.2750.0'
+    analysis.crash_version = '53.0.2750.0'
     analysis.stack_trace = 'dummy\nframe1\nframe2'
     analysis.platform = 'android'
     analysis.channel = 'canary'
@@ -89,7 +89,7 @@ class ResultFeedbackTest(AppengineTestCase):
         'client': self.handler.client,
         'crash_url': '',
         'signature': analysis.signature,
-        'version': analysis.crashed_version,
+        'version': analysis.crash_version,
         'channel': analysis.channel,
         'platform': analysis.platform,
         'regression_range': analysis.result.get('regression_range'),
