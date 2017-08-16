@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf8676d5_a2186e72",
+        "filename": "go/src/infra/libs/eventupload/upload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:50:45Z",
+      "side": 1,
+      "message": "this is perfect",
+      "revId": "dda0c594798b72251564e3bc14fa4fd0a255e7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "163e29ef_07282676",
+        "filename": "go/src/infra/libs/eventupload/upload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:50:45Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "dda0c594798b72251564e3bc14fa4fd0a255e7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9ed71750_fb7bb4dc",
+        "filename": "go/src/infra/libs/eventupload/id.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:50:45Z",
+      "side": 1,
+      "message": "yes, this is process startup time.Now. My point is adding time.Now to the prefix does not contribute to the uniqueness, given process id is already there. It makes sense only if it is not in init()",
+      "parentUuid": "4be24da8_b3f29202",
+      "range": {
+        "startLine": 37,
+        "startChar": 57,
+        "endLine": 37,
+        "endChar": 80
+      },
+      "revId": "997b6828dcc9c2ced66f413e390a1024cae26d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56556432_aee3d228",
         "filename": "go/src/infra/libs/eventupload/id.go",
         "patchSetId": 1
