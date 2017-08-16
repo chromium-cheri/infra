@@ -33,6 +33,40 @@
       "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "209c2a8e_fa647040",
+        "filename": "appengine/predator/app/frontend/handlers/dashboard.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-16T21:07:33Z",
+      "side": 1,
+      "message": "Will this work if I want to look at an old entity on the dashboard? I.e. one that still has \u0027crashed_version\u0027?",
+      "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e740d132_05530f83",
+        "filename": "appengine/predator/app/frontend/handlers/result_feedback.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-16T21:07:33Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
