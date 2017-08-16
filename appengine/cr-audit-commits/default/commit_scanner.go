@@ -63,7 +63,7 @@ func commitScanner(resp http.ResponseWriter, req *http.Request) {
 		}
 	}
 
-	commits, err := commitlog.LogFrom(repo, c.LastKnownCommit)
+	logResp, err := commitlog.LogFrom(ctx, repo, c.LastKnownCommit)
 	if err != nil {
 		http.Error(resp, err.Error(), 500)
 		return
@@ -73,9 +73,9 @@ func commitScanner(resp http.ResponseWriter, req *http.Request) {
 	defer func() {
 		datastore.Put(ctx, ck, c)
 	}()
-	for _, commit := range commits {
+	for _, commit := range logResp.Log {
 		c.LastKnownCommit = commit.CommitHash
-		accounts := [2]string{commit.AuthorEmail, commit.CommitterEmail}
+		accounts := [2]string{commit.Author.Email, commit.Committer.Email}
 		for _, account := range accounts {
 			if rules := RuleMap[repo][account]; rules != nil {
 				if c.LastRelevantCommit != commit.CommitHash {
