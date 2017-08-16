@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3ca7670_c2e7d6fe",
+        "filename": "appengine/findit/waterfall/flake/analyze_flake_for_build_number_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-16T16:59:15Z",
+      "side": 1,
+      "message": "how about move the helper functions in this code to flake_analysis_util and import all of flake_analysis_util?",
+      "range": {
+        "startLine": 25,
+        "startChar": 48,
+        "endLine": 25,
+        "endChar": 68
+      },
+      "revId": "ae15437b3803675dbe41fe13d6f1d9e7041e1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31ef8b6b_9765d9f1",
+        "filename": "appengine/findit/waterfall/flake/analyze_flake_for_build_number_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-16T16:59:15Z",
+      "side": 1,
+      "message": "nit: remove extra space",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "ae15437b3803675dbe41fe13d6f1d9e7041e1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54d57628_842fab8d",
+        "filename": "appengine/findit/waterfall/flake/analyze_flake_for_build_number_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-16T16:59:15Z",
+      "side": 1,
+      "message": "nit: get rid of \"this loop\" since there\u0027s no loop here. How about \"Number of iterations to perform within a swarming task timeout\"",
+      "range": {
+        "startLine": 40,
+        "startChar": 47,
+        "endLine": 40,
+        "endChar": 51
+      },
+      "revId": "ae15437b3803675dbe41fe13d6f1d9e7041e1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d96759d2_3dce1761",
+        "filename": "appengine/findit/waterfall/flake/analyze_flake_for_build_number_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-16T16:59:15Z",
+      "side": 1,
+      "message": "nit: how about \"EstimateFlakeTaskTimeout\"?",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 14
+      },
+      "revId": "ae15437b3803675dbe41fe13d6f1d9e7041e1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a453a523_8b58c48b",
+        "filename": "appengine/findit/waterfall/flake/analyze_flake_for_build_number_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-16T16:59:15Z",
+      "side": 1,
+      "message": "nit: This comment is unnecessary",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 38
+      },
+      "revId": "ae15437b3803675dbe41fe13d6f1d9e7041e1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "797d53db_8fbef54a",
+        "filename": "appengine/findit/waterfall/flake/analyze_flake_for_build_number_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-16T16:59:15Z",
+      "side": 1,
+      "message": "nit: how about name this last_n_points?",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 8
+      },
+      "revId": "ae15437b3803675dbe41fe13d6f1d9e7041e1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54c05724_5c1b08d0",
+        "filename": "appengine/findit/waterfall/flake/analyze_flake_for_build_number_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-16T16:59:15Z",
+      "side": 1,
+      "message": "this part looks like it can be a helper function or even define one inside _CalculateFlakeTaskTimeout\n\ne.g.\n\ndef _CalculateFlakeTaskTimeout(analysis):\n  if not len(analysis.data_points):\n    ...\n  ...\n  def _CalculateTotalExecutionTime(data_points):\n    tasks \u003d [...]\n    time_deltas \u003d [...]\n    return sum(time_delta)\n\n  total_time \u003d _CalculateTotalExecutionTime(...)\n  ...",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 32
+      },
+      "revId": "ae15437b3803675dbe41fe13d6f1d9e7041e1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01580df0_2d72a479",
+        "filename": "appengine/findit/waterfall/flake/analyze_flake_for_build_number_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-16T16:59:15Z",
+      "side": 1,
+      "message": "should these functions be part of flake_analysis_util?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 0
+      },
+      "revId": "ae15437b3803675dbe41fe13d6f1d9e7041e1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56a007f2_08cbca55",
+        "filename": "appengine/findit/waterfall/flake/analyze_flake_for_build_number_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-16T16:59:15Z",
+      "side": 1,
+      "message": "nit: remove this space",
+      "range": {
+        "startLine": 110,
+        "startChar": 10,
+        "endLine": 110,
+        "endChar": 11
+      },
+      "revId": "ae15437b3803675dbe41fe13d6f1d9e7041e1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e77f1c73_7c8ee56e",
+        "filename": "appengine/findit/waterfall/flake/analyze_flake_for_build_number_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-16T16:59:15Z",
+      "side": 1,
+      "message": "nit: add an extra line before this log",
+      "range": {
+        "startLine": 145,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 11
+      },
+      "revId": "ae15437b3803675dbe41fe13d6f1d9e7041e1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5a6c856_21cce41a",
+        "filename": "appengine/findit/waterfall/test/waterfall_config_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-16T16:59:15Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 50
+      },
+      "revId": "ae15437b3803675dbe41fe13d6f1d9e7041e1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
