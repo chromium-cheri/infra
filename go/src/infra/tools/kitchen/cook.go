@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/luci/common/system/environ"
 	"go.chromium.org/luci/common/system/exitcode"
 	"go.chromium.org/luci/common/system/filesystem"
+	"go.chromium.org/luci/lucictx"
 
 	"infra/tools/kitchen/build"
 	"infra/tools/kitchen/cookflags"
@@ -339,6 +340,11 @@ func (c *cookRun) Run(a subcommands.Application, args []string, env subcommands.
 
 // run runs the cook subcommmand and returns cook result.
 func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *build.BuildRunResult {
+	mon := Monitoring{
+		cookRun: c,
+	}
+	mon.beginExecution(ctx)
+
 	fail := func(err error) *build.BuildRunResult {
 		return &build.BuildRunResult{InfraFailure: infraFailure(err)}
 	}
@@ -418,6 +424,17 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *buil
 
 	// Run the recipe.
 	result := c.ensureAndRunRecipe(ctx, env)
+
+	// Send our "build completed" monitoring event. If this fails, we will log
+	// the failure, but it is non-fatal.
+	mon.endExecution(ctx, result)
+	err = c.withSystemAccount(ctx, func(ctx context.Context) error {
+		return mon.sendBuildCompletedReport(ctx)
+	})
+	if err != nil {
+		log.Errorf(ctx, "Failed to send 'build completed' monitoring report: %s", err)
+	}
+
 	bootstrapSuccess = result.InfraFailure == nil
 	return result
 }
@@ -476,6 +493,26 @@ func (c *cookRun) updateEnv(env environ.Env) {
 	for _, v := range []string{"TEMPDIR", "TMPDIR", "TEMP", "TMP", "MAC_CHROMIUM_TMPDIR"} {
 		env.Set(v, c.TempDir)
 	}
+}
+
+// withSystemAccount runs the provided function with a Context whose LUCI
+// context is bound to the system account.
+//
+// If no system account is provided (via "-system-account" command-line flag),
+// withSystemAccount will not change LUCI contexts, and fn will be invoked with
+// the original Context.
+//
+// Returns an error if the LUCI context could not be switched, or fn's return
+// value otherwise.
+func (c *cookRun) withSystemAccount(ctx context.Context, fn func(context.Context) error) error {
+	if v := c.CookFlags.SystemAccount; v != "" {
+		cc, err := lucictx.SwitchLocalAccount(ctx, v)
+		if err != nil {
+			return errors.Annotate(err, "failed to switch to system account %q", v).Err()
+		}
+		ctx = cc
+	}
+	return fn(ctx)
 }
 
 func parseProperties(properties map[string]interface{}, propertiesFile string) (result map[string]interface{}, err error) {
