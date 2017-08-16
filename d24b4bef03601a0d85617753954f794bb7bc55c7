@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33873b28_4e78fb33",
+        "filename": "appengine/cr-audit-commits/gopath/src/commitlog/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-16T08:02:25Z",
+      "side": 1,
+      "message": "does Golang have a built-in order function or reverse func?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "d24b4bef03601a0d85617753954f794bb7bc55c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b50969d3_2944f930",
+        "filename": "appengine/cr-audit-commits/gopath/src/commitlog/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-16T08:02:25Z",
+      "side": 1,
+      "message": "also add \"n\u003d5000\" in the query as well.",
+      "range": {
+        "startLine": 52,
+        "startChar": 16,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "d24b4bef03601a0d85617753954f794bb7bc55c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
