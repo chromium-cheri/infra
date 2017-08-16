@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3185026_b041b874",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-08-16T18:24:47Z",
+      "side": 1,
+      "message": "I don\u0027t think we should make a separate metric for this. I believe it will make various queries that compare canary and non-canary builds look awkward.\n\nFrom monarch storage PoV, the proposed metrics structure will consume same amount of storage as a single \u0027buildbucket/builds/completed\u0027 metric with \u0027canary\u0027 field (it\u0027s same number of streams).\n\nI believe we should add \u0027canary\u0027 to \u0027buildbucket/builds/completed\u0027, but drop \u0027cancelation_reason\u0027 there (since it\u0027s already conveyed by \u0027failure_reason\u0027 or \u0027result\u0027, I think...).",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 58
+      },
+      "revId": "234116a62b03065a378b61304b6b36fcdb256291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
