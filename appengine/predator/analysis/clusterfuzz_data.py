@@ -12,8 +12,10 @@ from analysis.crash_data import CrashData
 from analysis.stacktrace import Stacktrace
 from analysis.type_enums import SanitizerType
 from decorators import cached_property
+from gae_libs.http.http_client_appengine import HttpClientAppengine
 from libs.deps.dependency import Dependency
 from libs.deps.dependency import DependencyRoll
+from libs.gitiles.gitiles_repository import GitilesRepository
 
 _SANITIZER_SHORT_NAME_TO_SANITIZER_TYPE = {
     'SYZYASAN': SanitizerType.SYZYASAN,
@@ -166,3 +168,11 @@ class ClusterfuzzData(CrashData):
   @property
   def identifiers(self):
     return self.testcase
+
+  @cached_property
+  def commits_in_regression_range(self):  # pragma: no cover.
+    repository = GitilesRepository(HttpClientAppengine(),
+                                   self.dependencies['src'].repo_url)
+    dep_roll = self.dependency_rolls['src']
+    return len(repository.GetCommitsBetweenRevisions(dep_roll.old_revision,
+                                                     dep_roll.new_revision))
