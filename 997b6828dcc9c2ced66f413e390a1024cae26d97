@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4be24da8_b3f29202",
+        "filename": "go/src/infra/libs/eventupload/id.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-16T23:24:46Z",
+      "side": 1,
+      "message": "This is process startup \"time.Now()\".",
+      "parentUuid": "eae66458_69b301af",
+      "range": {
+        "startLine": 37,
+        "startChar": 57,
+        "endLine": 37,
+        "endChar": 80
+      },
+      "revId": "997b6828dcc9c2ced66f413e390a1024cae26d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56556432_aee3d228",
         "filename": "go/src/infra/libs/eventupload/id.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-16T22:31:02Z",
       "side": 1,
       "message": "I don\u0027t see why this is needed (given the counter), but I don\u0027t mind either",
+      "range": {
+        "startLine": 74,
+        "startChar": 40,
+        "endLine": 74,
+        "endChar": 56
+      },
+      "revId": "997b6828dcc9c2ced66f413e390a1024cae26d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ebbf240_5f5fbcee",
+        "filename": "go/src/infra/libs/eventupload/id.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-16T23:24:46Z",
+      "side": 1,
+      "message": "My only thought was protection against int64 wrapping. It\u0027s unlikely, but it\u0027s even less likely that it\u0027ll wrap in the timespan of one clock tick :x",
+      "parentUuid": "56556432_aee3d228",
       "range": {
         "startLine": 74,
         "startChar": 40,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "745ba3fe_71b9dfe2",
+        "filename": "go/src/infra/libs/eventupload/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-16T23:24:46Z",
+      "side": 1,
+      "message": "Oh sick. OK I\u0027ll delete this.",
+      "parentUuid": "470b5478_2ffdadfb",
+      "revId": "997b6828dcc9c2ced66f413e390a1024cae26d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92b19040_0112b036",
         "filename": "go/src/infra/libs/eventupload/upload.go",
         "patchSetId": 1
@@ -76,6 +142,24 @@
       "writtenOn": "2017-08-16T22:31:02Z",
       "side": 1,
       "message": "Why would one override this?\n\nInsertIDGenerator is a struct, so I cannot customize insert id generation. They only thing I can customize is process prefix, and location of the counter. Why would I do that?\n\nI don\u0027t see why we need this field unless its type is an interface, that would allow id generation customization. But at the same time, I don\u0027t know why would one need that customization.",
+      "revId": "997b6828dcc9c2ced66f413e390a1024cae26d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07c76f37_c496c75d",
+        "filename": "go/src/infra/libs/eventupload/upload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-16T23:24:46Z",
+      "side": 1,
+      "message": "I\u0027ll generalize this to a function.",
+      "parentUuid": "92b19040_0112b036",
       "revId": "997b6828dcc9c2ced66f413e390a1024cae26d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -96,6 +180,24 @@
       "revId": "997b6828dcc9c2ced66f413e390a1024cae26d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0779f69_9a478038",
+        "filename": "go/src/infra/libs/eventupload/upload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-16T23:24:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5e4b5011_60cfac80",
+      "revId": "997b6828dcc9c2ced66f413e390a1024cae26d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
