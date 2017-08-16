@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e76427a5_b4829b8d",
+        "filename": "appengine/predator/analysis/clusterfuzz_data.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2017-08-16T23:57:45Z",
+      "side": 1,
+      "message": "will you change this to crash_type later ?",
+      "revId": "128e3c9939b58bb0b7ab24f866ec730f1595a564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
