@@ -39,18 +39,48 @@ class TestCQAttemptAccumulator(unittest.TestCase):
             'issue': '1',
             'patchset': '1',
         },
+        {
+            'timestamp_millis': 3,
+            'action': self.combFn.ACTION_PATCH_FAILED,
+            'attempt_start_usec': 0,
+            'cq_name': 'test_cq',
+            'failure_reason': {
+                'fail_type': 'FAIL_TYPE_1',
+                'failed_try_jobs': [
+                    {'fail_type': self.combFn.FAIL_TYPE_TEST},
+                    {'fail_type': self.combFn.FAIL_TYPE_TEST},
+                    {'fail_type': self.combFn.FAIL_TYPE_TEST},
+                    {'fail_type': self.combFn.FAIL_TYPE_PATCH},
+                ]
+            },
+        },
+        {
+            'timestamp_millis': 4,
+            'action': self.combFn.ACTION_PATCH_FAILED,
+            'attempt_start_usec': 0,
+            'cq_name': 'test_cq',
+            'failure_reason': {
+                'fail_type': 'FAIL_TYPE_2',
+                'failed_try_jobs': [
+                    {'fail_type': self.combFn.FAIL_TYPE_COMPILE},
+                    {'fail_type': self.combFn.FAIL_TYPE_INVALID},
+                ]
+            },
+        },
     ]
-    complete_attempt_expected = [{
-        'was_throttled': False,
-        'waited_for_tree': False,
-        'committed': False,
-        'last_stop_msec': 2,
-        'cq_name': 'test_cq',
-        'last_start_msec': 1,
-        'first_stop_msec': 2,
-        'first_start_msec': 1,
-        'attempt_start_msec': 0.0,
-    }]
+    complete_attempt = objects.CQAttempt()
+    complete_attempt.last_stop_msec = 2
+    complete_attempt.cq_name = 'test_cq'
+    complete_attempt.last_start_msec = 1
+    complete_attempt.first_stop_msec = 2
+    complete_attempt.first_start_msec = 1
+    complete_attempt.attempt_start_msec = 0.0
+    complete_attempt.failed = True
+    complete_attempt.fail_type = 'FAIL_TYPE_2'
+    complete_attempt.invalid_test_results_failures = 1
+    complete_attempt.compile_failures = 1
+    complete_attempt.total_failures = 2
+    complete_attempt_expected = [complete_attempt.as_bigquery_row()]
     incomplete_attempt_events = [
         {
             'timestamp_millis': 2,
