@@ -83,15 +83,20 @@ def _build_fields(*names):
   return [_BUILD_FIELDS[n][1](n) for n in names]
 
 
-def _incrementer(metric):
-  """Returns a function that increments the metric.
+def _incrementer(*metrics):
+  """Returns a function that increments the metrics.
 
   Metric fields must conform _BUILD_FIELDS.
 
   The returned function accepts a build.
   """
-  fields_for = _fields_for_fn(metric.field_spec)
-  return lambda b: metric.increment(fields_for(b))   # pragma: no cover
+  metric_fields = [(m, _fields_for_fn(m.field_spec)) for m in metrics]
+
+  def inc(b):  # pragma: no cover
+    for m, get_fields in metric_fields:
+      m.increment(get_fields(b))
+
+  return inc
 
 
 def _adder(metric, value_fn):
@@ -109,17 +114,23 @@ def _adder(metric, value_fn):
 inc_created_builds = _incrementer(gae_ts_mon.CounterMetric(
     'buildbucket/builds/created',
     'Build creation',
-    _build_fields('bucket', 'builder', 'user_agent')))
+    _build_fields('bucket', 'builder')))
 inc_started_builds = _incrementer(gae_ts_mon.CounterMetric(
     'buildbucket/builds/started',
     'Build start',
-    _build_fields('bucket', 'builder', 'canary')))
-inc_completed_builds = _incrementer(gae_ts_mon.CounterMetric(
-    'buildbucket/builds/completed',
-    'Build completion, including success, failure and cancellation',
-    _build_fields(
-        'bucket', 'builder', 'result', 'failure_reason', 'cancelation_reason',
-        'canary')))
+    _build_fields('bucket', 'builder')))
+inc_completed_builds = _incrementer(
+    gae_ts_mon.CounterMetric(
+      'buildbucket/builds/completed',
+      'Build completion, including success, failure and cancellation',
+      _build_fields(
+          'bucket', 'builder', 'result', 'failure_reason',
+          'cancelation_reason')),
+    gae_ts_mon.CounterMetric(
+        'buildbucket/builds/completed/canary',
+        'Build completion, with "canary" field',
+        _build_fields(
+            'bucket', 'result', 'failure_reason', 'canary')))
 inc_heartbeat_failures = _incrementer(gae_ts_mon.CounterMetric(
     'buildbucket/builds/heartbeats',
     'Failures to extend a build lease',
@@ -134,17 +145,12 @@ inc_leases = _incrementer(gae_ts_mon.CounterMetric(
     _build_fields('bucket', 'builder')))
 
 
-_BUILD_DURATION_FIELDS = _build_fields(
-    'bucket', 'builder', 'result', 'failure_reason', 'cancelation_reason',
-    'canary')
-
-
 # requires the argument to have non-None create_time and complete_time.
 add_build_cycle_duration = _adder(  # pragma: no branch
     gae_ts_mon.NonCumulativeDistributionMetric(
         'buildbucket/builds/cycle_durations',
         'Duration between build creation and completion',
-        _BUILD_DURATION_FIELDS,
+        _build_fields('bucket', 'builder', 'result'),
         bucketer=BUCKETER_48_HR,
         units=gae_ts_mon.MetricsDataUnits.SECONDS),
     lambda b: (b.complete_time - b.create_time).total_seconds())
@@ -155,7 +161,7 @@ add_build_run_duration = _adder(  # pragma: no branch
     gae_ts_mon.NonCumulativeDistributionMetric(
         'buildbucket/builds/run_durations',
         'Duration between build start and completion',
-        _BUILD_DURATION_FIELDS,
+        _build_fields('bucket', 'builder', 'result', 'canary'),
         bucketer=BUCKETER_48_HR,
         units=gae_ts_mon.MetricsDataUnits.SECONDS),
     lambda b: (b.complete_time - b.start_time).total_seconds())
@@ -166,7 +172,7 @@ add_build_scheduling_duration = _adder(  # pragma: no branch
     gae_ts_mon.NonCumulativeDistributionMetric(
         'buildbucket/builds/scheduling_durations',
         'Duration between build creation and start',
-        _BUILD_DURATION_FIELDS,
+        _build_fields('bucket', 'builder'),
         bucketer=BUCKETER_48_HR,
         units=gae_ts_mon.MetricsDataUnits.SECONDS),
     lambda b: (b.start_time - b.create_time).total_seconds())
