@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4120ab36_0c3b8116",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:35:33Z",
+      "side": 1,
+      "message": "commit message needs to be updated because we add completed steps too",
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25074278_31155ea5",
+        "filename": "go/src/infra/libs/bqschema/buildevent/completedbuild.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:35:33Z",
+      "side": 1,
+      "message": "candidates",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 17
+      },
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf27ad16_99e22670",
+        "filename": "go/src/infra/libs/bqschema/buildevent/completedbuild.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:35:33Z",
+      "side": 1,
+      "message": "let\u0027s be consistent by using camel case for bq fields here too",
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91926b71_68a883ce",
+        "filename": "go/src/infra/libs/bqschema/buildevent/completedstep.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:35:33Z",
+      "side": 1,
+      "message": "3 files in this package define a package docstring. I think it should be one",
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f68aec55_5a354af8",
+        "filename": "go/src/infra/libs/bqschema/buildevent/completedstep.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:35:33Z",
+      "side": 1,
+      "message": "candidates",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55031cd5_624d0ef2",
+        "filename": "go/src/infra/libs/bqschema/buildevent/completedstep.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:35:33Z",
+      "side": 1,
+      "message": "use camel case for consistency?",
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "930604fc_4924ac0c",
+        "filename": "go/src/infra/libs/bqschema/buildevent/generate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:35:33Z",
+      "side": 1,
+      "message": "let\u0027s make \"legacy\" a suffix here too?",
+      "range": {
+        "startLine": 10,
+        "startChar": 96,
+        "endLine": 10,
+        "endChar": 117
+      },
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7ad6ce9_9c78ca4f",
+        "filename": "go/src/infra/libs/bqschema/buildevent/generate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:35:33Z",
+      "side": 1,
+      "message": "i think putting go:generate comments to generate.go is fine when there is no better place for them, but in this case I think it is best to place them close to the types itself",
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "355f8474_3e7affff",
+        "filename": "go/src/infra/libs/bqschema/buildevent/generate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:35:33Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 11,
+        "startChar": 95,
+        "endLine": 11,
+        "endChar": 101
+      },
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f64f424_2280302c",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/legacy_build_completed.json",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:35:33Z",
+      "side": 1,
+      "message": "there are two json files for completed builds",
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41012457_3f724214",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/legacy_completed_build.json",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-16T23:35:33Z",
+      "side": 1,
+      "message": "why type is not string?",
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
