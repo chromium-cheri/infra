@@ -179,6 +179,8 @@ class AsanDetector(CallStackDetector):
       r'^==(\d+)== ?([A-Z]+:|\w+Sanitizer)')
   ASAN_CRASH_CALLSTACK_START_REGEX2 = re.compile(
       r'^(READ|WRITE) of size \d+ at|^backtrace:')
+  ASAN_CRASH_CALLSTACK_START_REGEX3 = re.compile(
+      r'.*ERROR:')
 
   ASAN_FREED_CALLSTACK_START_PATTERN = (
       r'^freed by thread T\d+ (.* )?here:')
@@ -203,6 +205,11 @@ class AsanDetector(CallStackDetector):
 
     # Crash stack gets priority 0.
     if AsanDetector.ASAN_CRASH_CALLSTACK_START_REGEX2.match(line):
+      return StartOfCallStack(0, CallStackFormatType.DEFAULT,
+                              LanguageType.CPP, {})
+
+    # Crash stack gets priority 0.
+    if AsanDetector.ASAN_CRASH_CALLSTACK_START_REGEX3.match(line):
       return StartOfCallStack(0, CallStackFormatType.DEFAULT,
                               LanguageType.CPP, {})
 

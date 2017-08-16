@@ -102,6 +102,9 @@ class CallStackDetectorTest(AnalysisTestCase):
         stack_detector('==123== ERROR:AddressSanitizer'),
         StartOfCallStack(0, CallStackFormatType.DEFAULT, LanguageType.CPP,
                          {'pid': 123}))
+    self.assertTupleEqual(
+        stack_detector('==123:456== ERROR:AddressSanitizer'),
+        StartOfCallStack(0, CallStackFormatType.DEFAULT, LanguageType.CPP, {}))
     # After the ``is_first_stack_flag`` is set to False, the priority will be
     # 1.
     self.assertTupleEqual(
