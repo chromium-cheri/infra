@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "8c2eae15_c1d2158b",
+        "filename": "appengine/predator/analysis/clusterfuzz_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-08-16T22:31:39Z",
+      "side": 1,
+      "message": "If any of this code is shared between CF, Crash, and Fracas that would probably be more trouble than it\u0027s worth. If it isn\u0027t, maybe just using the different names in the different places is worth it, but I don\u0027t think that\u0027s much of a win.",
+      "parentUuid": "20db228d_6334fca0",
+      "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5c7fad7_fe850c86",
+        "filename": "appengine/predator/app/common/model/chrome_crash_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-08-16T22:31:39Z",
+      "side": 1,
+      "message": "Do we actually need this? If so, rather than landing, could you just deploy or stage this for the switch and land without it? It\u0027s not a big deal either way, but seems preferable to avoid it if we can.",
+      "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7526359f_3044f4f7",
         "filename": "appengine/predator/app/common/model/clusterfuzz_analysis.py",
         "patchSetId": 2
@@ -30,6 +65,24 @@
       "writtenOn": "2017-08-16T20:48:27Z",
       "side": 1,
       "message": "Lets remove this, before we forget about it. Marty can change code asap.",
+      "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b25ba810_79bcffe0",
+        "filename": "appengine/predator/app/common/model/clusterfuzz_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-08-16T22:31:39Z",
+      "side": 1,
+      "message": "Agreed. Let\u0027s just resend the CF data.",
+      "parentUuid": "7526359f_3044f4f7",
       "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
