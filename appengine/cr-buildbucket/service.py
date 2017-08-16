@@ -553,7 +553,7 @@ def search(
     buckets=None, tags=None,
     status=None, result=None, failure_reason=None, cancelation_reason=None,
     created_by=None, max_builds=None, start_cursor=None,
-    retry_of=None, canary=None):
+    retry_of=None, canary=None, build_id_high=None, build_id_low=None):
   """Searches for builds.
 
   Args:
@@ -572,6 +572,10 @@ def search(
     retry_of (int): value of retry_of attribute.
     canary (bool): if not None, value of "canary" field.
       Search by canary_preference is not supported.
+    build_id_high (int): if not None, used to upper bound the age of a
+      build (by its creation time) in the search results.
+    build_id_low (int): if not None, used to lower bound the age of a
+      build (by its creation time) in the search results.
 
   Returns:
     A tuple:
@@ -596,7 +600,8 @@ def search(
 
   search_args = (
     buckets, tags, status, result, failure_reason, cancelation_reason,
-    created_by, max_builds, start_cursor, retry_of, canary)
+    created_by, max_builds, start_cursor, retry_of, canary,
+    build_id_high, build_id_low)
 
   is_tag_index_cursor = (
     start_cursor and TAG_INDEX_SEARCH_CURSOR_RE.match(start_cursor))
@@ -635,7 +640,8 @@ def search(
 
 def _query_search(
     buckets, tags, status, result, failure_reason, cancelation_reason,
-    created_by, max_builds, start_cursor, retry_of, canary):
+    created_by, max_builds, start_cursor, retry_of, canary,
+    build_id_high, build_id_low):
   """Searches for builds using NDB query. For args doc, see search().
 
   Assumes:
@@ -653,6 +659,7 @@ def _query_search(
   q = model.Build.query()
   for t in tags:
     q = q.filter(model.Build.tags == t)
+
   filter_if = lambda p, v: q if v is None else q.filter(p == v)
   q = filter_if(model.Build.status, status)
   q = filter_if(model.Build.result, result)
@@ -664,6 +671,10 @@ def _query_search(
   # buckets is None if the current identity has access to ALL buckets.
   if buckets and not check_buckets_locally:
     q = q.filter(model.Build.bucket.IN(buckets))
+  if build_id_high:
+    q = q.filter(model.Build.key < ndb.Key(model.Build, build_id_high))
+  if build_id_low:
+    q = q.filter(model.Build.key >= ndb.Key(model.Build, build_id_low))
   q = q.order(model.Build.key)
 
   local_predicate = None
@@ -684,7 +695,8 @@ def _query_search(
 
 def _tag_index_search(
     buckets, tags, status, result, failure_reason, cancelation_reason,
-    created_by, max_builds, start_cursor, retry_of, canary):
+    created_by, max_builds, start_cursor, retry_of, canary,
+    build_id_high, build_id_low):
   """Searches for builds using TagIndex entities. For args doc, see search().
 
   Assumes:
@@ -738,11 +750,19 @@ def _tag_index_search(
 
   # Skip entries with build ids that are less or equal to the id in the cursor.
   if start_cursor:
-    # The cursor is an minimum build id, exclusive. Such cursor is resilient
+    # The cursor is a minimum build id, exclusive. Such cursor is resilient
     # to duplicates and additions of index entries to beginning or end.
     assert TAG_INDEX_SEARCH_CURSOR_RE.match(start_cursor)
     min_id_exclusive = int(start_cursor[len('id>'):])
-    # TODO(nodir): optimization: use binary search.
+    # min_id_exclusive might go further than the request calls for
+    if build_id_low and build_id_low > min_id_exclusive:
+      # If the minimum build id requested is greater than the cursor, we need
+      # to skip more entries. Subtract 1 because build_id_low is inclusive.
+      min_id_exclusive = build_id_low - 1
+    if build_id_high and min_id_exclusive >= build_id_high:
+      # If the min id is greater than the requested max, we should give up.
+      return [], None
+    # TODO(nodir): optimization: binary search
     while entry_index >= 0:
       if idx.entries[entry_index].build_id > min_id_exclusive:
         break
@@ -781,6 +801,13 @@ def _tag_index_search(
       if prev and prev.build_id == e.build_id:
         # Tolerate duplicates.
         continue
+      if build_id_low and e.build_id < build_id_low:
+        # Skip build ids smaller than the ones requested.
+        continue
+      if build_id_high and e.build_id >= build_id_high:
+        # Since the index is checked by ascending build ids, if we exceed
+        # build_id_high, we should stop.
+        break
       # If we filter by bucket, check it here without fetching the build.
       # This is not a security check.
       if buckets and e.bucket not in buckets:
