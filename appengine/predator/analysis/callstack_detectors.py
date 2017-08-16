@@ -214,6 +214,30 @@ class AsanDetector(CallStackDetector):
     return None
 
 
+class DirectLeakDetector(CallStackDetector):
+  """Detects the ``Direct-leak`` type of crash for clusterfuzz callstack."""
+  DIRECT_LEAK_REGEX = re.compile(r'Direct leak of .* allocated from:')
+
+  def __call__(self, line, flags=None):
+    if DirectLeakDetector.DIRECT_LEAK_REGEX.match(line):
+      return StartOfCallStack(0, CallStackFormatType.DEFAULT,
+                              LanguageType.CPP, {})
+
+    return None
+
+
+class IndirectLeakDetector(CallStackDetector):
+  """Detects the ``Indirect-leak`` type of crash for clusterfuzz callstack."""
+  INDIRECT_LEAK_REGEX = re.compile(r'Indirect leak of .* allocated from:')
+
+  def __call__(self, line, flags=None):
+    if IndirectLeakDetector.INDIRECT_LEAK_REGEX.match(line):
+      return StartOfCallStack(0, CallStackFormatType.DEFAULT,
+                              LanguageType.CPP, {})
+
+    return None
+
+
 class ChromeCrashStackDetector(CallStackDetector):
   """Detects the start of an chromecrash(Fracas/Cracas) callstack."""
   CHROME_CRASH_CALLSTACK_START_REGEX = re.compile(r'CRASHED \[(.*) @ 0x(.*)\]')

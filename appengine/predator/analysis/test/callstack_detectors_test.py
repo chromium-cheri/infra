@@ -118,6 +118,24 @@ class CallStackDetectorTest(AnalysisTestCase):
         StartOfCallStack(1, CallStackFormatType.DEFAULT, LanguageType.CPP, {}))
     self.assertIsNone(stack_detector('dummy'))
 
+  def testDirectLeakDetector(self):
+    """Tests that ``DirectLeakDectector`` detects ``Direct-Leak`` crash."""
+    stack_detector = callstack_detectors.DirectLeakDetector()
+    self.assertTupleEqual(
+        stack_detector('Direct leak of 8 byte(s) in 1 object(s) allocated '
+                       'from:'),
+        StartOfCallStack(0, CallStackFormatType.DEFAULT, LanguageType.CPP, {}))
+    self.assertIsNone(stack_detector('dummy'))
+
+  def testIndirectLeakDetector(self):
+    """Tests that ``IndirectLeakDectector`` detects ``Indirect-Leak`` crash."""
+    stack_detector = callstack_detectors.IndirectLeakDetector()
+    self.assertTupleEqual(
+        stack_detector('Indirect leak of 80 byte(s) in 1 object(s) allocated '
+                       'from:'),
+        StartOfCallStack(0, CallStackFormatType.DEFAULT, LanguageType.CPP, {}))
+    self.assertIsNone(stack_detector('dummy'))
+
   def testChromeCrashDetector(self):
     """Tests that ``ChromeCrashDetector`` detects Fracas/Cracas callstack."""
     stack_detector = callstack_detectors.ChromeCrashStackDetector()
