@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d565ea55_73b1aed0",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T19:42:30Z",
+      "side": 1,
+      "message": "so far all state in this struct was input, and these two new fields are output. At the same time there is other output, encapsulated in build.BuildRunResult.\n\nI think these two items should go to the BuildRunResult instead",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd5c9033_0dff8f29",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 2
@@ -25,6 +42,23 @@
     },
     {
       "key": {
+        "uuid": "449245c7_82fe7981",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T19:42:30Z",
+      "side": 1,
+      "message": "please simplify this to\n\nwithSystemaAccount(context.Context) (context.Context, error)\n\nI think this is what we do in all other cases when we change a context",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ce73be8_57699831",
         "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
         "patchSetId": 2
@@ -42,6 +76,285 @@
         "endLine": 147,
         "endChar": 69
       },
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba43ccb6_aa369a1e",
+        "filename": "go/src/infra/tools/kitchen/cookflags/flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T19:42:30Z",
+      "side": 1,
+      "message": "why do we need this? do we still need it if we can call kitchen in authutil context?",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b015dd8b_3fbb5531",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T19:42:30Z",
+      "side": 1,
+      "message": "nil",
+      "range": {
+        "startLine": 88,
+        "startChar": 18,
+        "endLine": 88,
+        "endChar": 21
+      },
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4537da9f_ced9984f",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T19:42:30Z",
+      "side": 1,
+      "message": "gitGetRevision",
+      "range": {
+        "startLine": 107,
+        "startChar": 3,
+        "endLine": 107,
+        "endChar": 14
+      },
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "016b3264_c1bb0eec",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T19:42:30Z",
+      "side": 1,
+      "message": "period",
+      "range": {
+        "startLine": 108,
+        "startChar": 10,
+        "endLine": 108,
+        "endChar": 11
+      },
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61bdf84a_c6e7a024",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T19:42:30Z",
+      "side": 1,
+      "message": "please move this comment back. It does not make much sense in this context",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a7a73e_25fa5181",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T19:42:30Z",
+      "side": 1,
+      "message": "runGit and git were separate in that past because there were git invocations that needed the output and that did not need output (output was sent to stdout directly, bypassing process memory). Now with this change, this function does both things. Although slightly less efficient, I think this is good because ALL git invocations are not surfaced in kitchen stdout, but let\u0027s collapse runGit and git functions into one (\"git\"); in fact, there is only call of \"git\", it is in \"runGit\".",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31ca8418_88c05c7c",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T19:42:30Z",
+      "side": 1,
+      "message": "I think it would be much simpler to use io.MultiWriter(os.Stdout, \u0026buf) here, and we can still use the simpler cmd.Run",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a974f89a_9bdf980c",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T19:42:30Z",
+      "side": 1,
+      "message": "please make these 3 methods \"public\", so it is clear that the rest is not a part of Monitoring API",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6808395_d5572c91",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T19:42:30Z",
+      "side": 1,
+      "message": "Vadim, is this right? I thought we should be using luci-contexed-based auth here",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87a96570_f15e0dfe",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T19:42:30Z",
+      "side": 1,
+      "message": "values in m.Properties are JSON. I think you may end up wit `\"a master\"` here\n\nplease trim \" in all string properties or parse JSON in rebuildPropertyMap (and then you don\u0027t need maybeNumber)",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3703f879_ba724ba9",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T19:42:30Z",
+      "side": 1,
+      "message": "we have another piece of code in kitchen that parses this and saves to BuildRunResult (m.result). Let\u0027s try to use m.result.InfraFailure and m.result.RecipeResult",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc82d096_63e657f0",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T19:42:30Z",
+      "side": 1,
+      "message": "you will need hostname for build id",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef2b4603_cbc776de",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T19:42:30Z",
+      "side": 1,
+      "message": "kitchen definitely does not need this. please remove other fields unless they are used",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3257537b_b87b3def",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T19:42:30Z",
+      "side": 1,
+      "message": "micro is 1e6 and it will never change, same for nano. I don\u0027t see a value in executable code for their computation, as opposed to constants.\n\nConsider this one liner: https://cs.chromium.org/chromium/infra/go/src/infra/appengine/luci-migration/bbutil/bbutil.go?q\u003dbbutil\u0026sq\u003dpackage:chromium\u0026l\u003d56",
+      "range": {
+        "startLine": 275,
+        "startChar": 37,
+        "endLine": 275,
+        "endChar": 67
+      },
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b2d6388_f1835bcb",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T19:42:30Z",
+      "side": 1,
+      "message": "same here",
       "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
