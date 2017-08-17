@@ -16,6 +16,24 @@
       "revId": "a646692d6ce44cd91cb541b4a3e1cee869e51238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5fd9fc6_a18a24d8",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/test/convert_data_pipeline_handler_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-17T13:18:13Z",
+      "side": 1,
+      "message": "So I played around a bit and I have a few theories. I can upload to the flake-predictor-data bucket using beam.io.WriteToText when I run locally and it does actually write to the bucket. \n\nHowever, when I run the test in the test suite, nothing ends up in the test bucket. I can list the files in the bucket and there is nothing there. Interestingly, when I try to list the files in a bucket that I know exists and I know has files I also get that that bucket is empty (a 404 error and not an authentication error) There must be something somewhere in the test suite that beam doesn\u0027t play nice with but I\u0027m not sure what.\n\nMaybe WriteToText is working fine but there is some error in the test suite that isn\u0027t surfacing as you said. I can just mock WriteToText but I am hesitant to do that because I might not be able to test the pipeline in production (we are having a hard time with the dev_appserver error that Sergiy has talked to you about.) If the error is from AppEngine and not just the test suite, we won\u0027t be able to test it before I leave probably.\n\nAlternatively, I can write my own \u0027WriteTo\u0027 transform that writes the file to gcs using the cloudstorage api. I know this will work since I\u0027ve used it before and will be able to test it. I can leave a TODO comment in this case saying that we would rather use beam.io.WriteToText and should investigate further. \n\nwdyt?",
+      "parentUuid": "91fc616d_b98ef4f2",
+      "revId": "a646692d6ce44cd91cb541b4a3e1cee869e51238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
