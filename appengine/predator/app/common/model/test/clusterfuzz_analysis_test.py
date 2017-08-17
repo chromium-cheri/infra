@@ -54,16 +54,22 @@ class ClusterfuzzAnalysisTest(AppengineTestCase):
       def dependency_rolls(self):
         return {}
 
+      @property
+      def commits_in_regression_range(self):
+        return 3
+
     predator.GetCrashData = mock.Mock(
         return_value=MockClusterfuzzData(raw_crash_data))
 
     crash_data = predator.GetCrashData(raw_crash_data)
+
     analysis = ClusterfuzzAnalysis()
     analysis.Initialize(crash_data)
     self.assertEqual(analysis.crash_type, crash_data.crash_type)
     self.assertEqual(analysis.crash_address, crash_data.crash_address)
     self.assertEqual(analysis.job_type, crash_data.job_type)
     self.assertEqual(analysis.sanitizer, crash_data.sanitizer)
+    self.assertEqual(analysis.commits_in_regression_range, 3)
 
   def testProperties(self):
     testcase_id = '1232435'
@@ -145,7 +151,7 @@ class ClusterfuzzAnalysisTest(AppengineTestCase):
     analysis.testcase_id = testcase_id
     analysis.job_type = job_type
     analysis.dependency_rolls = {
-        'src/': DependencyRoll('src/', 'https://repo', 'rev1', 'rev2'),
+        'src': DependencyRoll('src', 'https://repo', 'rev1', 'rev2'),
         'src/v8': DependencyRoll('src/v8', 'https://repo/v8', 'rev3', 'rev4')
     }
 

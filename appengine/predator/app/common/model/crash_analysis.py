@@ -36,7 +36,7 @@ class CrashAnalysis(ndb.Model):
   signature = ndb.StringProperty(indexed=True)
 
   # The platform of this crash.
-  platform = ndb.StringProperty(indexed=False)
+  platform = ndb.StringProperty()
 
   # Chrome regression range.
   regression_range = ndb.JsonProperty(indexed=False)
@@ -105,6 +105,9 @@ class CrashAnalysis(ndb.Model):
 
   # Triage note.
   note = ndb.StringProperty(indexed=False)
+
+  error_stack = ndb.StringProperty(indexed=False)
+  error_name = ndb.StringProperty(indexed=False)
 
   def Reset(self):
     self.pipeline_status_path = None
