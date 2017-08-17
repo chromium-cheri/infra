@@ -21,6 +21,7 @@ class ClusterfuzzAnalysis(CrashAnalysis):
   sanitizer = ndb.StringProperty()
   job_type = ndb.StringProperty()
   testcase_id = ndb.StringProperty()
+  commits_in_regression_range = ndb.IntegerProperty(indexed=False)
 
   def Reset(self):
     super(ClusterfuzzAnalysis, self).Reset()
@@ -38,6 +39,7 @@ class ClusterfuzzAnalysis(CrashAnalysis):
     self.sanitizer = crash_data.sanitizer
     self.job_type = crash_data.job_type
     self.testcase_id = crash_data.testcase_id
+    self.commits_in_regression_range = crash_data.commits_in_regression_range
 
   @property
   def client_id(self):  # pragma: no cover

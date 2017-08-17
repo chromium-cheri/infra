@@ -38,6 +38,7 @@ class ClusterfuzzDashBoard(DashBoard):
           'testcase_id': crash.testcase_id,
           'version': crash.crashed_version,
           'job_type': crash.job_type,
+          'crash_type': crash.crash_type,
           'platform': crash.platform,
           'regression_range': crash.regression_range,
           'commits': crash.commits_in_regression_range,
@@ -48,7 +49,7 @@ class ClusterfuzzDashBoard(DashBoard):
                                 if crash.result else ''),
           'suspected_components': (crash.result.get('suspected_components', [])
                                    if crash.result else []),
-          'key': crash.key.urlsafe()
+          'key': crash.key.urlsafe(),
       }
       crashes.append(display_data)
 
