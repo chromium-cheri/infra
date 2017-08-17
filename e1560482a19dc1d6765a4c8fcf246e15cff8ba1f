@@ -70,6 +70,30 @@
       "revId": "e1560482a19dc1d6765a4c8fcf246e15cff8ba1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bc38918_47e19e8f",
+        "filename": "go/src/infra/tools/bqschemaupdater/aggregated/cq_attempts.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-17T20:43:22Z",
+      "side": 1,
+      "message": "Yes, I realize that. Could we do it the other way around? Go struct/TableDef use the enum, but the tool writes lowercase? We currently have lowercase dataset ids that are already being written to.",
+      "parentUuid": "891c7028_800aee7f",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "e1560482a19dc1d6765a4c8fcf246e15cff8ba1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
