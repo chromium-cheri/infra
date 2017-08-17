@@ -9,7 +9,6 @@ from common import constants
 from gae_libs.pipeline_wrapper import pipeline_handlers
 from libs import analysis_status
 from model.flake.flake_swarming_task import FlakeSwarmingTask
-from model.flake.master_flake_analysis import DataPoint
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from model.wf_swarming_task import WfSwarmingTask
 
@@ -19,15 +18,12 @@ from waterfall.flake import recursive_flake_pipeline
 
 from waterfall.flake.finish_build_analysis_pipeline import (
     FinishBuildAnalysisPipeline)
-from waterfall.flake.initialize_flake_try_job_pipeline import (
-    InitializeFlakeTryJobPipeline)
 from waterfall.flake.next_build_number_pipeline import NextBuildNumberPipeline
 from waterfall.flake.recursive_flake_pipeline import RecursiveFlakePipeline
 from waterfall.flake.save_last_attempted_swarming_task_id_pipeline import (
     SaveLastAttemptedSwarmingTaskIdPipeline)
 from waterfall.flake.update_flake_analysis_data_points_pipeline import (
     UpdateFlakeAnalysisDataPointsPipeline)
-from waterfall.flake.update_flake_bug_pipeline import UpdateFlakeBugPipeline
 from waterfall.test import wf_testcase
 from waterfall.test.wf_testcase import DEFAULT_CONFIG_DATA
 
@@ -99,6 +95,12 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         NextBuildNumberPipeline,
         None,
         expected_args=[analysis.key.urlsafe(), build_number, None, None, None])
+
+    self.MockPipeline(
+        FinishBuildAnalysisPipeline,
+        '',
+        expected_args=[analysis.key.urlsafe(), None, None, None],
+        expected_kwargs={})
 
     pipeline_job = RecursiveFlakePipeline(
         analysis.key.urlsafe(),
@@ -173,6 +175,15 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
             upper_bound_build_number, iterations_to_rerun
         ])
 
+    self.MockPipeline(
+        FinishBuildAnalysisPipeline,
+        '',
+        expected_args=[
+            analysis.key.urlsafe(), lower_bound_build_number,
+            upper_bound_build_number, iterations_to_rerun
+        ],
+        expected_kwargs={})
+
     pipeline_job = RecursiveFlakePipeline(
         analysis.key.urlsafe(),
         run_build_number,
@@ -243,6 +254,15 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
             analysis.key.urlsafe(), run_build_number, lower_bound_build_number,
             upper_bound_build_number, None
         ])
+
+    self.MockPipeline(
+        FinishBuildAnalysisPipeline,
+        '',
+        expected_args=[
+            analysis.key.urlsafe(), lower_bound_build_number,
+            upper_bound_build_number, None
+        ],
+        expected_kwargs={})
 
     pipeline_job = RecursiveFlakePipeline(
         analysis.key.urlsafe(),
@@ -316,6 +336,15 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
             upper_bound_build_number, None
         ])
 
+    self.MockPipeline(
+        FinishBuildAnalysisPipeline,
+        '',
+        expected_args=[
+            analysis.key.urlsafe(), lower_bound_build_number,
+            upper_bound_build_number, None
+        ],
+        expected_kwargs={})
+
     pipeline_job = RecursiveFlakePipeline(
         analysis.key.urlsafe(),
         run_build_number,
@@ -381,6 +410,12 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         NextBuildNumberPipeline,
         None,
         expected_args=[analysis.key.urlsafe(), build_number, None, None, None])
+
+    self.MockPipeline(
+        FinishBuildAnalysisPipeline,
+        '',
+        expected_args=[analysis.key.urlsafe(), None, None, None],
+        expected_kwargs={})
 
     pipeline_job = RecursiveFlakePipeline(
         analysis.key.urlsafe(),
@@ -568,6 +603,11 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         None,
         expected_args=[analysis.key.urlsafe(), build_number, None, None, None])
 
+    self.MockPipeline(
+        FinishBuildAnalysisPipeline,
+        '',
+        expected_args=[analysis.key.urlsafe(), None, None, None])
+
     pipeline_job = RecursiveFlakePipeline(
         analysis.key.urlsafe(),
         build_number,
@@ -644,6 +684,11 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
             int(build_number), None, None, None
         ])
 
+    self.MockPipeline(
+        FinishBuildAnalysisPipeline,
+        '',
+        expected_args=[analysis.key.urlsafe(), None, None, None])
+
     pipeline_job = RecursiveFlakePipeline(
         analysis.key.urlsafe(),
         build_number,
@@ -653,10 +698,6 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
         use_nearby_neighbor=False)
     pipeline_job.start(queue_name=queue_name)
     self.execute_queued_tasks()
-
-  #######################################
-  #      Function unit tests.           #
-  #######################################
 
   def testGetBestBuildNumberToRunWithNearbyNeighborRunning(self):
     master_name = 'm'
