@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fb1b5e7_84acff87",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-17T17:58:29Z",
+      "side": 1,
+      "message": "Nit: I think this file uses ctx everywhere else. Do that to be consistent.",
+      "range": {
+        "startLine": 151,
+        "startChar": 16,
+        "endLine": 151,
+        "endChar": 17
+      },
+      "revId": "706b9b151b6d0d36e0f6337a713bb26cd7c69df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b440022_30428505",
+        "filename": "go/src/infra/libs/eventupload/upload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-17T17:58:29Z",
+      "side": 1,
+      "message": "This is what Uploader.Put()\n\nAfter talking to Nodir, I understand not wanting to wrap the client and was going to refactor eventuploader to do that. Want to just do that now?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "706b9b151b6d0d36e0f6337a713bb26cd7c69df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
