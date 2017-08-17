@@ -113,9 +113,15 @@ class ProfilerStackFrame(namedtuple('ProfilerStackFrame',
 
   @property
   def crashed_line_numbers(self):
-    if self.function_start_line is None:
-      return None
-    return (self.function_start_line,)
+    line_numbers = []
+    if self.function_start_line is not None:
+      line_numbers.append(self.function_start_line)
+    if self.lines_old is not None:
+      line_numbers += [l.line for l in self.lines_old]
+    if self.lines_new is not None:
+      line_numbers += [l.line for l in self.lines_new]
+
+    return tuple(sorted(line_numbers)) or None
 
   @staticmethod
   def Parse(frame_dict, index, deps):
