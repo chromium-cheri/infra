@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e96d088f_9f042d58",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-08-17T22:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "764d59e4_9c137eea",
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "847df510_13711f55",
         "filename": "appengine/cr-buildbucket/service.py",
         "patchSetId": 5
@@ -39,6 +57,30 @@
       "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "151c2a38_439823db",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-08-17T22:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "847df510_13711f55",
+      "range": {
+        "startLine": 677,
+        "startChar": 2,
+        "endLine": 677,
+        "endChar": 18
+      },
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "81772717_5597f9f5",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-08-17T22:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8459e73d_b475fb57",
+      "range": {
+        "startLine": 809,
+        "startChar": 9,
+        "endLine": 809,
+        "endChar": 22
+      },
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "714f2196_fd275d06",
         "filename": "appengine/cr-buildbucket/test/api_test.py",
         "patchSetId": 5
@@ -79,6 +145,24 @@
       "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b740ac02_d6add122",
+        "filename": "appengine/cr-buildbucket/test/api_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-08-17T22:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "714f2196_fd275d06",
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "7d71b95d_5b759d8c",
+        "filename": "appengine/cr-buildbucket/test/api_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-08-17T22:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c6b9c36_d5e401a5",
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcb50ee5_d736a122",
         "filename": "appengine/cr-buildbucket/test/api_test.py",
         "patchSetId": 5
@@ -113,6 +215,24 @@
       "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc36b9d_6a8110a7",
+        "filename": "appengine/cr-buildbucket/test/api_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-08-17T22:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcb50ee5_d736a122",
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "bfa9f7ec_ba871d8e",
+        "filename": "appengine/cr-buildbucket/test/service_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-08-17T22:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1966a707_13368845",
+      "range": {
+        "startLine": 688,
+        "startChar": 65,
+        "endLine": 688,
+        "endChar": 66
+      },
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15787095_8d2fe463",
         "filename": "appengine/cr-buildbucket/test/service_test.py",
         "patchSetId": 5
@@ -156,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "471a2881_c03a800d",
+        "filename": "appengine/cr-buildbucket/test/service_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-08-17T22:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15787095_8d2fe463",
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13b470ad_52f167d1",
         "filename": "appengine/cr-buildbucket/test/service_test.py",
         "patchSetId": 5
@@ -167,6 +329,24 @@
       "writtenOn": "2017-08-17T18:26:01Z",
       "side": 1,
       "message": "it should not return a cursor because there are no more builds to return",
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeef71f9_e77a4a0b",
+        "filename": "appengine/cr-buildbucket/test/service_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-08-17T22:31:10Z",
+      "side": 1,
+      "message": "Done, turns out it was returning a cursor because of the check for entry_index in the outer loop and it would break out of the loop before eof could be set. However, I don\u0027t know what the rationale was behind checking entry_index in the outer loop, so I could be missing something. Is there ever a case where we could hit the end of the index entries (after filtering out by start_cursor) but still have more builds to page through?\n\nThe tests seem to pass, but there may not be test for such an edge case. I can\u0027t think of one off the top of my head...",
+      "parentUuid": "13b470ad_52f167d1",
       "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
