@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ef624c80_a5b8c0ee",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-17T23:35:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fb1b5e7_84acff87",
+      "range": {
+        "startLine": 151,
+        "startChar": 16,
+        "endLine": 151,
+        "endChar": 17
+      },
+      "revId": "706b9b151b6d0d36e0f6337a713bb26cd7c69df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b440022_30428505",
         "filename": "go/src/infra/libs/eventupload/upload.go",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-17T17:58:29Z",
       "side": 1,
       "message": "This is what Uploader.Put()\n\nAfter talking to Nodir, I understand not wanting to wrap the client and was going to refactor eventuploader to do that. Want to just do that now?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "706b9b151b6d0d36e0f6337a713bb26cd7c69df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0022c912_61b5ffb0",
+        "filename": "go/src/infra/libs/eventupload/upload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-17T23:35:21Z",
+      "side": 1,
+      "message": "hmm, OK. I\u0027ll take a shot at it, LMK if this is what you were thinking.",
+      "parentUuid": "8b440022_30428505",
       "range": {
         "startLine": 27,
         "startChar": 0,
