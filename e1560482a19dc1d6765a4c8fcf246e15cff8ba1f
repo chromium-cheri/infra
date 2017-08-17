@@ -46,6 +46,30 @@
       "revId": "e1560482a19dc1d6765a4c8fcf246e15cff8ba1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "891c7028_800aee7f",
+        "filename": "go/src/infra/tools/bqschemaupdater/aggregated/cq_attempts.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-17T19:41:13Z",
+      "side": 1,
+      "message": "(Oh also this wasn\u0027t generated via the tool)",
+      "parentUuid": "ee92b6aa_af57d601",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "e1560482a19dc1d6765a4c8fcf246e15cff8ba1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
