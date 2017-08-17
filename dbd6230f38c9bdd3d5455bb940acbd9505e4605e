@@ -22,6 +22,30 @@
       "revId": "dbd6230f38c9bdd3d5455bb940acbd9505e4605e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6ad543b_6674e91b",
+        "filename": "go/src/infra/cmd/bqexport/export.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-17T19:35:56Z",
+      "side": 1,
+      "message": "Yeah \"outDir\" is basically always going to be a package-relative path to \"bqschemaupdater\". Problem is that path changes based on the current package, so it needs to be specified.",
+      "parentUuid": "62d3be85_f072ec70",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 14
+      },
+      "revId": "dbd6230f38c9bdd3d5455bb940acbd9505e4605e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

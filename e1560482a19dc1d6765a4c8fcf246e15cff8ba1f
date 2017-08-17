@@ -22,6 +22,30 @@
       "revId": "e1560482a19dc1d6765a4c8fcf246e15cff8ba1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee92b6aa_af57d601",
+        "filename": "go/src/infra/tools/bqschemaupdater/aggregated/cq_attempts.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-17T19:35:56Z",
+      "side": 1,
+      "message": "It will write the enumeration value, so will be upper-case.",
+      "parentUuid": "73c1513f_95d4d714",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "e1560482a19dc1d6765a4c8fcf246e15cff8ba1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
