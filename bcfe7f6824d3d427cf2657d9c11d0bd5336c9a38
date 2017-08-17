@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "764d59e4_9c137eea",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T18:26:01Z",
+      "side": 1,
+      "message": "use parenthesis instead of \\, to be consistent with the rest of the code base and follow google python styleguide\n\nif (.........\n    and .....\n    and ....)",
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "847df510_13711f55",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T18:26:01Z",
+      "side": 1,
+      "message": "please check for None. This could be 0.",
+      "range": {
+        "startLine": 677,
+        "startChar": 2,
+        "endLine": 677,
+        "endChar": 18
+      },
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8459e73d_b475fb57",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T18:26:01Z",
+      "side": 1,
+      "message": "check for None please",
+      "range": {
+        "startLine": 809,
+        "startChar": 9,
+        "endLine": 809,
+        "endChar": 22
+      },
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "714f2196_fd275d06",
+        "filename": "appengine/cr-buildbucket/test/api_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T18:26:01Z",
+      "side": 1,
+      "message": "please undo this change. The comma is there to reduce diff when adding more lines",
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c6b9c36_d5e401a5",
+        "filename": "appengine/cr-buildbucket/test/api_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T18:26:01Z",
+      "side": 1,
+      "message": "add comma here and in other similar places",
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb50ee5_d736a122",
+        "filename": "appengine/cr-buildbucket/test/api_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T18:26:01Z",
+      "side": 1,
+      "message": "utcnow is mocked @L42",
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1966a707_13368845",
+        "filename": "appengine/cr-buildbucket/test/service_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T18:26:01Z",
+      "side": 1,
+      "message": "in this file too",
+      "range": {
+        "startLine": 688,
+        "startChar": 65,
+        "endLine": 688,
+        "endChar": 66
+      },
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15787095_8d2fe463",
+        "filename": "appengine/cr-buildbucket/test/service_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T18:26:01Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b470ad_52f167d1",
+        "filename": "appengine/cr-buildbucket/test/service_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T18:26:01Z",
+      "side": 1,
+      "message": "it should not return a cursor because there are no more builds to return",
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
