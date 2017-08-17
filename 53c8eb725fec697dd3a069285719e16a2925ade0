@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "266973b0_a12226e6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/app.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T22:34:10Z",
+      "side": 1,
+      "message": "I think this could be achieved by restricting the access with login:admin in the app.yaml file.",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 70
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e554e14_c32023e8",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/app.go",
         "patchSetId": 2
@@ -39,6 +62,29 @@
       "range": {
         "startLine": 44,
         "startChar": 11,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2c68e97_65d0b0ff",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/app.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T22:34:10Z",
+      "side": 1,
+      "message": "Should this be _task as it is expected to be from task queue?",
+      "range": {
+        "startLine": 44,
+        "startChar": 10,
         "endLine": 44,
         "endChar": 16
       },
@@ -145,6 +191,29 @@
     },
     {
       "key": {
+        "uuid": "8a89d743_2ceaf5d5",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T22:34:10Z",
+      "side": 1,
+      "message": "Should we check this first at #36?",
+      "range": {
+        "startLine": 48,
+        "startChar": 18,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a214a5d6_4c13f6d2",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
         "patchSetId": 2
@@ -161,6 +230,29 @@
         "startChar": 9,
         "endLine": 50,
         "endChar": 34
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d93bc6d2_6b1d329b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T22:34:10Z",
+      "side": 1,
+      "message": "Should this be a 4XX for bad requests instead of 5XX for internal errors?",
+      "range": {
+        "startLine": 58,
+        "startChar": 63,
+        "endLine": 58,
+        "endChar": 66
       },
       "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -306,6 +398,29 @@
     },
     {
       "key": {
+        "uuid": "ab39b4a8_dd886a00",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T22:34:10Z",
+      "side": 1,
+      "message": "Why do we need this check? The returned commit log includes the last relevant commit?",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 48
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbfb17ed_b46c291b",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
         "patchSetId": 2
@@ -415,6 +530,52 @@
     },
     {
       "key": {
+        "uuid": "efdcbc7d_99d58576",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T22:34:10Z",
+      "side": 1,
+      "message": "Assuming that this update will be persisted via code #74-76, if we fail to schedule a task, we still move ahead by one commit and it is skipped. How do we recover from this?",
+      "range": {
+        "startLine": 94,
+        "startChar": 5,
+        "endLine": 94,
+        "endChar": 41
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e88a4117_6c28437c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T22:34:10Z",
+      "side": 1,
+      "message": "How about merging this into the rule map below so that it would be more obvious that both rules and task queues should be added together?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5b9e5d3_28153ae1",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/config.go",
         "patchSetId": 2
@@ -438,6 +599,29 @@
     },
     {
       "key": {
+        "uuid": "3cbe2deb_a6e51f2a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T22:34:10Z",
+      "side": 1,
+      "message": "gitiles.go has an assumption on the url format, so it is better to define it here and maybe add some validation after the definition of this map.",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 61
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b9cb954_e34663fb",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 2
@@ -454,6 +638,29 @@
         "startChar": 0,
         "endLine": 9,
         "endChar": 5
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebe75128_665858c7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T22:34:10Z",
+      "side": 1,
+      "message": "Maybe add a field to record the repo/branch as well. A later potential improvement is to provide a dashboard that could show how close the scanning is to the HEAD. This dashboard might not be needed, but adding the repo/branch field would help for investigation.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 15
       },
       "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -511,6 +718,98 @@
         "startChar": 14,
         "endLine": 13,
         "endChar": 18
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9f3b36a_c39e8d07",
+        "filename": "go/src/infra/appengine/cr-audit-commits/buildstatus/milo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T22:34:10Z",
+      "side": 1,
+      "message": "Does this support concurrent executions? I meant two different audits are sending two http requests at the same time.",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c817bc3e_b0f619b8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/buildstatus/milo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T22:34:10Z",
+      "side": 1,
+      "message": "Better to add some doc/comments on parameters.",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dfd4848_d228a7bc",
+        "filename": "go/src/infra/appengine/cr-audit-commits/buildstatus/milo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T22:34:10Z",
+      "side": 1,
+      "message": "We also want to check that it is a compile failure. It seems better to avoid two separate http requests.",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 6
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6b76567_95798251",
+        "filename": "go/src/infra/appengine/cr-audit-commits/commitlog/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T22:34:10Z",
+      "side": 1,
+      "message": "I think there is an assumption for this to be b.Next instead of a.Next, better to make it clear.",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 14
       },
       "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
