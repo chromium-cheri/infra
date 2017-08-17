@@ -178,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "f34ca7ff_e0ce5b33",
+        "filename": "appengine/predator/app/frontend/handlers/dashboard.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-17T00:19:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e59866ff_b2105af6",
+      "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e740d132_05530f83",
         "filename": "appengine/predator/app/frontend/handlers/result_feedback.py",
         "patchSetId": 2
@@ -210,6 +228,24 @@
       "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d5eb732_f1418067",
+        "filename": "appengine/predator/app/frontend/handlers/result_feedback.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-17T00:19:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7071ca82_88f4b575",
+      "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
