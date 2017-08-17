@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "a3c4e0ac_2bdac667",
+        "filename": "go/src/infra/libs/eventupload/id.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-17T00:26:41Z",
+      "side": 1,
+      "message": "I copied this from \"eventupload.go\". Are you recommending that I change it?\n\nActually thinking about this, it\u0027s entirely possible that the same host will spawn a process with the same PID at some point in the future. Adding a timestamp here addresses that.",
+      "parentUuid": "9ed71750_fb7bb4dc",
+      "range": {
+        "startLine": 37,
+        "startChar": 57,
+        "endLine": 37,
+        "endChar": 80
+      },
+      "revId": "997b6828dcc9c2ced66f413e390a1024cae26d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56556432_aee3d228",
         "filename": "go/src/infra/libs/eventupload/id.go",
         "patchSetId": 1
