@@ -52,6 +52,24 @@
       "revId": "10831994cf2a58f5a863d7d85b1ba3b0ddf2a312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ace678_1ca842fe",
+        "filename": "go/src/infra/appengine/test-results/frontend/revision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-17T08:57:38Z",
+      "side": 1,
+      "message": "I am going to land this as is. Please let me know how to do it otherwise and I\u0027ll update the code in a follow-up CL.",
+      "parentUuid": "ab075852_eb1df679",
+      "revId": "10831994cf2a58f5a863d7d85b1ba3b0ddf2a312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
