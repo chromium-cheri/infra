@@ -12,6 +12,7 @@ from analysis.component import Component
 from analysis.component_classifier import ComponentClassifier
 from analysis.project import Project
 from analysis.project_classifier import ProjectClassifier
+from common import exceptions
 from gae_libs import appengine_util
 from libs import analysis_status
 from libs import time_util
@@ -255,8 +256,7 @@ class PredatorApp(object):
   def FindCulprit(self, crash_report): # pragma: no cover
     """Given a ``CrashReport``, returns a ``Culprit``."""
     if crash_report.stacktrace is None:
-      logging.info('Failed to parse stacktrace. '
-                   'Cannot get culprit for this crash.')
-      return None
+      message = 'Failed to parse stacktrace. Cannot get culprit for this crash.'
+      raise exceptions.FailedToParseStacktrace(message)
 
     return self._Predator().FindCulprit(crash_report)
