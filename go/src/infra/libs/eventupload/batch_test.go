@@ -9,24 +9,35 @@ import (
 	"testing"
 	"time"
 
+	"infra/libs/bqschema/tabledef"
+
 	"cloud.google.com/go/bigquery"
+
+	"golang.org/x/net/context"
 )
 
-type mockUploader chan []fakeEvent
+var testTable = &tabledef.TableDef{
+	DatasetId: "dataset",
+	TableId:   "table",
+}
 
-func (u mockUploader) Put(src interface{}) error {
-	srcs := src.([]interface{})
-	var fes []fakeEvent
-	for _, fe := range srcs {
-		fes = append(fes, fe.(fakeEvent))
+type mockUploader chan []*fakeEvent
+
+func (u mockUploader) Put(ctx context.Context, ss interface{}) error {
+	events := ss.([]*bigquery.StructSaver)
+	var fes []*fakeEvent
+	for _, evt := range events {
+		fes = append(fes, evt.Struct.(*fakeEvent))
 	}
 	u <- fes
 	return nil
 }
 
-type fakeEvent struct{}
+type fakeEvent struct {
+	Foo string
+}
 
-func expectPutCalled(t *testing.T, u mockUploader, want []fakeEvent) {
+func expectPutCalled(t *testing.T, u mockUploader, want []*fakeEvent) {
 	select {
 	case got := <-u:
 		if !reflect.DeepEqual(got, want) {
@@ -41,10 +52,9 @@ func TestClose(t *testing.T) {
 	t.Parallel()
 
 	u := make(mockUploader, 1)
-	bu, err := NewBatchUploader(u)
-	if err != nil {
-		t.Fatal(err)
-	}
+	bu := NewBatchUploader(&Uploader{
+		testPut: u.Put,
+	})
 
 	closed := false
 	defer func() {
@@ -55,7 +65,7 @@ func TestClose(t *testing.T) {
 
 	bu.TickC = make(chan time.Time)
 
-	bu.Stage(fakeEvent{})
+	bu.Stage(&fakeEvent{})
 	if got, want := len(bu.pending), 1; got != want {
 		t.Errorf("got: %d; want: %d", got, want)
 	}
@@ -66,92 +76,61 @@ func TestClose(t *testing.T) {
 	if got, want := len(bu.pending), 0; got != want {
 		t.Errorf("got: %d; want: %d", got, want)
 	}
-	expectPutCalled(t, u, []fakeEvent{{}})
+	expectPutCalled(t, u, []*fakeEvent{&fakeEvent{}})
 }
 
 func TestUpload(t *testing.T) {
 	t.Parallel()
 
 	u := make(mockUploader, 1)
-	bu, err := NewBatchUploader(&u)
-	if err != nil {
-		t.Fatal(err)
-	}
+	bu := NewBatchUploader(&Uploader{
+		testPut: u.Put,
+	})
 	defer bu.Close()
 
 	tickc := make(chan time.Time)
 	bu.TickC = tickc
 
-	bu.Stage(fakeEvent{})
+	bu.Stage(&fakeEvent{})
 	if got, want := len(u), 0; got != want {
 		t.Errorf("got: %d; want: %d", got, want)
 	}
 	tickc <- time.Time{}
-	expectPutCalled(t, u, []fakeEvent{{}})
-}
-
-func TestPrepareSrc(t *testing.T) {
-	t.Parallel()
-
-	type testCase struct {
-		src     interface{}
-		wantLen int
-	}
-	tcs := []testCase{
-		{
-			src:     fakeEvent{},
-			wantLen: 1,
-		},
-		{
-			src:     []fakeEvent{{}, {}},
-			wantLen: 2,
-		},
-	}
-	for _, tc := range tcs {
-		s, err := bigquery.InferSchema(fakeEvent{})
-		if err != nil {
-			t.Fatal(err)
-		}
-		sss := prepareSrc(s, tc.src)
-		if got, want := len(sss), tc.wantLen; got != want {
-			t.Errorf("got: %d; want: %d", got, want)
-		}
-	}
+	expectPutCalled(t, u, []*fakeEvent{&fakeEvent{}})
 }
 
 func TestStage(t *testing.T) {
 	t.Parallel()
 
 	type testCase struct {
-		src     interface{}
+		src     []interface{}
 		wantLen int
 	}
 	tcs := []testCase{
 		{
-			src:     fakeEvent{},
+			src:     []interface{}{&fakeEvent{}},
 			wantLen: 1,
 		},
 		{
-			src:     []fakeEvent{{}, {}},
+			src:     []interface{}{&fakeEvent{}, &fakeEvent{}},
 			wantLen: 2,
 		},
 	}
 	for _, tc := range tcs {
 		u := make(mockUploader, 1)
-		bu, err := NewBatchUploader(&u)
-		if err != nil {
-			t.Fatal(err)
-		}
+		bu := NewBatchUploader(&Uploader{
+			testPut: u.Put,
+		})
 		defer bu.Close()
 
-		bu.Stage(tc.src)
+		bu.Stage(tc.src...)
 		if got, want := len(bu.pending), tc.wantLen; got != want {
 			t.Errorf("got: %d; want: %d", got, want)
 		}
 		got := reflect.ValueOf(bu.pending[0]).Kind()
-		want := reflect.Struct
+		want := reflect.Ptr
 		if got != want {
-			t.Errorf("got: %d; want: %d", got, want)
+			t.Errorf("got: %s; want: %s", got, want)
 		}
 	}
 }
