@@ -1,0 +1,520 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e554e14_c32023e8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/app.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "add the cron-only middleware (https://chromium.googlesource.com/infra/luci/luci-go/+/master/appengine/gaemiddleware/appengine.go#34) and then don\u0027t do any auth for this. Set secure: always and stuff in app.yaml for /_cron/.* too.",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 14
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "877f620a_3da0fdef",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/app.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "use this guy https://godoc.org/go.chromium.org/luci/appengine/tq",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9da30640_673d92e3",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "todo: ctx has a deadline mechanism that you should use here so that you don\u0027t run out of time. In particular cron deadlines are like 10 min or so; I would definitely make sure that this only runs for ~5 minutes at a time so that it can always exit cleanly.",
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "342002ef_464fcd84",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "rule, hasRule :\u003d RepoMap[repo]\nif !hasRule {\n  // error\n}",
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "432cb638_3b04bbb4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "c :\u003d \u0026RepoConfig{RepoURL: \"something\"}\nerr :\u003d datastore.Get(ctx, c)",
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8f99675_b4ab2ca7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "For get and write by key, you don\u0027t want transactions. You only want a transaction if you\u0027re doing an atomic read-modify-write to some entity group.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ae5744b_b8fdef71",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "switch err :\u003d datastore.Get(ctx, c); err {\ncase datastore.ErrNoSuchEntity:\ndefault:\n}",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 3
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a214a5d6_4c13f6d2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "datastore.Put(ctx, c)  // with the RepoConfig change below\n\nActually... I would just not put this until the end of the scan below; everything that gets here is going to have the same value of rev anyway.",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c2308ea_f1beb2ee",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "move as many of these to the top of the function as possible",
+      "range": {
+        "startLine": 61,
+        "startChar": 22,
+        "endLine": 61,
+        "endChar": 39
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b19e5a0_c307562b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "`rev`",
+      "range": {
+        "startLine": 67,
+        "startChar": 46,
+        "endLine": 67,
+        "endChar": 63
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cb388e0_d34bde45",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "I would at least log the error:\n\n  // maybe also log the panic? or not...\n  if err :\u003d datastore.Put(ctx, c); err !\u003d nil {\n    logging.WithError(err).Errorf(\"a bad thing happened\")\n  }\n\nI would also (strongly) suggest doing this with normal control flow instead of a defer.",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 2
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7da30e11_a731aad9",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "this should probably only be updated after the commit has been processed (especially with the defer thingy)",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 39
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5df1da0_daf3c3cc",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "drop the 2 and this will a slice of automatic length.",
+      "range": {
+        "startLine": 79,
+        "startChar": 15,
+        "endLine": 79,
+        "endChar": 16
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65510ee5_88c5e44a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "maybe factor into a separate function",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 3
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbfb17ed_b46c291b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "nit: we use:\n  rc :\u003d \u0026RelevantCommit{}\n  var rc *RelevantCommit   // very rare, mostly when trying to capture err in if statement",
+      "range": {
+        "startLine": 83,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e70f4172_02f5b5c5",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "rc :\u003d \u0026RelevantCommit{\n  commit.CommitHash,\n  ...\n}",
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "748e62f0_4c87ac4a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "Status -\u003e TaskqueueName string\n\nAlso consider:\n  * do datastore read + write + schedule in the same transaction.\n  * don\u0027t do taskqueue, use cron job to look for unprocessed commits\n    * tumble (https://godoc.org/go.chromium.org/luci/tumble) is a good library for this",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 14
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "828e6506_3d3a0172",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "/RelevantCommits,\"https://chromium....../+/master\"/RelevantCommit,\"deadbeef...\"/",
+      "range": {
+        "startLine": 89,
+        "startChar": 11,
+        "endLine": 89,
+        "endChar": 12
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e32b0b24_90654443",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "datastore.Put(ctx, rc)",
+      "range": {
+        "startLine": 90,
+        "startChar": 14,
+        "endLine": 90,
+        "endChar": 41
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5b9e5d3_28153ae1",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "map[string][]struct {\n Account string\n Rule RuleFunc\n}",
+      "range": {
+        "startLine": 14,
+        "startChar": 25,
+        "endLine": 14,
+        "endChar": 46
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b9cb954_e34663fb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "type someThing int\n\nconst (\n  thingA someThing \u003d iota\n  thingB\n  thingC\n)",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 5
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01a5a585_4c588dd0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "RepoURL  string `gae:\"$id\"`",
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77649abc_b85b296c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "add `gae:\"$id\"` after the string\n\n(maybe some \"lite\" reading: https://godoc.org/go.chromium.org/gae/service/datastore#GetPLS)\n\nAlso:\n   type RelevantCommit struct {\n     ForRepoConfig *datastore.Key `gae:\"$parent\"`  // point at the RepoConfig\n     ...\n   }\n\nSee also: datastore.KeyForObj(\u0026RepoConfig{....}) -\u003e *datstore.Key",
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2253e8a8_d8f06ccc",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-17T22:07:27Z",
+      "side": 1,
+      "message": "repoURL and username could be passed in too",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "53c8eb725fec697dd3a069285719e16a2925ade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
