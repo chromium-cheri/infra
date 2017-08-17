@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a16e3cfc_7d8331ac",
+        "filename": "go/src/infra/libs/eventupload/batch.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T23:58:44Z",
+      "side": 1,
+      "message": "`eventuploader` does not seem to exist anymore",
+      "revId": "b642d1ab1f8b7a3a14c14da6d0e610550c75132e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f18c15f_b4b77347",
+        "filename": "go/src/infra/libs/eventupload/upload.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T23:58:44Z",
+      "side": 1,
+      "message": "please mention that it has exactly one field, of type string, representing status of upload.\nOtherwise L154 will probably fail.",
+      "revId": "b642d1ab1f8b7a3a14c14da6d0e610550c75132e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6931784_5b31decb",
+        "filename": "go/src/infra/libs/eventupload/upload.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T23:58:44Z",
+      "side": 1,
+      "message": "nice!",
+      "revId": "b642d1ab1f8b7a3a14c14da6d0e610550c75132e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "107b8c8b_0d26e6bf",
+        "filename": "go/src/infra/libs/eventupload/upload.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T23:58:44Z",
+      "side": 1,
+      "message": "\"If src is a slice of ValueSavers, structs, or struct pointers, then each element of the slice is treated as above, and multiple rows are uploaded.\" in http://godoc.org/cloud.google.com/go/bigquery#Uploader.Put\nmakes me think that a slice of structs (not pointers) would work too, and require less allocations",
+      "revId": "b642d1ab1f8b7a3a14c14da6d0e610550c75132e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27354218_983e215d",
+        "filename": "go/src/infra/libs/eventupload/upload.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-17T23:58:44Z",
+      "side": 1,
+      "message": "consider moving the \"if CounterMetric \u003d\u003d nil\" part to L162, because it is common for both failures and successes",
+      "revId": "b642d1ab1f8b7a3a14c14da6d0e610550c75132e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
