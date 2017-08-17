@@ -87,7 +87,7 @@ func LoadAll(c context.Context) (*FileSet, error) {
 	ret := &FileSet{}
 	errs := []error{}
 
-	for _ = range LayoutTestExpectations {
+	for range LayoutTestExpectations {
 		r := <-rCh
 		if r.err != nil {
 			errs = append(errs, r.err)
