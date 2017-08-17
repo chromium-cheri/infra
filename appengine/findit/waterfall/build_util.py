@@ -39,9 +39,6 @@ def DownloadBuildData(master_name, builder_name, build_number):
 
       if build.data:
         build.data_source = CHROME_BUILD_EXTRACT
-      elif not lock_util.WaitUntilDownloadAllowed(
-          master_name):  # pragma: no cover
-        return None
 
     if not build.data or not use_cbe:
       # Retrieve build data from build master.

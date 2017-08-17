@@ -18,7 +18,6 @@ from model.wf_build import WfBuild
 from model.wf_step import WfStep
 from waterfall import buildbot
 from waterfall import detect_first_failure_pipeline
-from waterfall import lock_util
 from waterfall.build_info import BuildInfo
 from waterfall.detect_first_failure_pipeline import DetectFirstFailurePipeline
 from waterfall.test import wf_testcase
@@ -32,11 +31,6 @@ class DetectFirstFailureTest(wf_testcase.WaterfallTestCase):
 
     with self.mock_urlfetch() as urlfetch:
       self.mocked_urlfetch = urlfetch
-
-    def _WaitUntilDownloadAllowed(*_):
-      return True
-
-    self.mock(lock_util, 'WaitUntilDownloadAllowed', _WaitUntilDownloadAllowed)
 
   def _TimeBeforeNowBySeconds(self, seconds):
     return datetime.datetime.utcnow() - datetime.timedelta(0, seconds, 0)
