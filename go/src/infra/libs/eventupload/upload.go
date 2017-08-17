@@ -57,7 +57,7 @@ func (cfg *UploadConfig) Upload(c context.Context, t *tabledef.TableDef, s ...in
 		}
 	}
 
-	up := cfg.Client.Dataset(t.DatasetId).Table(t.TableId).Uploader()
+	up := cfg.Client.Dataset(t.Dataset.ID()).Table(t.TableId).Uploader()
 	return up.Put(c, ss)
 }
 
