@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6742459e_bf15c742",
+        "filename": "appengine/predator/analysis/crash_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T00:42:27Z",
+      "side": 0,
+      "message": "just double check: if this is removed, do we set it correctly in other places for Cracas and Fracas?",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 56
+      },
+      "revId": "76affc0c1d8d424b9a7533c00bac4f9e1278aa99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
