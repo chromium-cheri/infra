@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73c1513f_95d4d714",
+        "filename": "go/src/infra/tools/bqschemaupdater/aggregated/cq_attempts.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-17T18:31:46Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the tool be writing the lowercase version here?",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "e1560482a19dc1d6765a4c8fcf246e15cff8ba1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

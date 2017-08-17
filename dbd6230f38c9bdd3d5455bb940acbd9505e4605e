@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62d3be85_f072ec70",
+        "filename": "go/src/infra/cmd/bqexport/export.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-17T18:31:46Z",
+      "side": 1,
+      "message": "Will we need to write schema places other than go/src/infra/tools/bqschemaupdater? If you have the TableDef, can you construct the outdir from that with the DatasetID?",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 14
+      },
+      "revId": "dbd6230f38c9bdd3d5455bb940acbd9505e4605e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
