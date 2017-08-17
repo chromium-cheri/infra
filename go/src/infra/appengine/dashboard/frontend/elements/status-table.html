@@ -81,14 +81,10 @@
           <template is="dom-repeat" items="[[services]]">
             <tr>
               <td>
-                <template is="dom-repeat" items="[[_computeCurrentIncidents(item.incidents)]]">
-                  <span class="circle-container">
-                    <i class$="circle [[item]]"></i>
-                    <template is="dom-if" if="{{_showToolTip(item)}}">
-                      <paper-tooltip>Details coming soon!</paper-tooltip>
-                    </template>
-                  </span>
-                </template>
+                <span class="circle-container">
+                  <i class$="circle [[_computeCurrentStatus(item.incidents)]]"></i>
+                  <paper-tooltip>Details coming soon!</paper-tooltip>
+                </span>
                 [[item.name]]
               </td>
               <td colspan="7">
@@ -173,14 +169,14 @@
         }
       }
 
-      _computeCurrentIncidents(incidents) {
-        let currInc = [];
+      _computeCurrentStatus(incidents) {
+        let currInc = 'green';
         incidents.forEach(incident => {
           if(incident['open']) {
-            currInc.push(incident['severity'].toLowerCase());
+            currInc = incident['severity'].toLowerCase()
+            if (currInc == 'red') { return currInc; }
           }
         });
-        if (!currInc.length) { currInc.push('green'); }
         return currInc;
       }
 
