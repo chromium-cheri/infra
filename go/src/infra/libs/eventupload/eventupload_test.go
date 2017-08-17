@@ -10,6 +10,8 @@ import (
 	"time"
 
 	"cloud.google.com/go/bigquery"
+
+	"golang.org/x/net/context"
 )
 
 type mockUploader chan []fakeEvent
@@ -112,7 +114,7 @@ func TestPrepareSrc(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		sss := prepareSrc(s, tc.src)
+		sss := prepareSrc(context.Background(), s, tc.src)
 		if got, want := len(sss), tc.wantLen; got != want {
 			t.Errorf("got: %d; want: %d", got, want)
 		}
