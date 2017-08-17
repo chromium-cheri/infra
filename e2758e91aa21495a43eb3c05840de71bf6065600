@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1aa5b5df_a2cc4a2a",
+        "filename": "appengine/predator/analysis/clusterfuzz_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-17T00:05:12Z",
+      "side": 1,
+      "message": "I will change the crash_version back to crashed_version. \nAnd other changes won\u0027t impact Crash and fracas.",
+      "parentUuid": "8c2eae15_c1d2158b",
+      "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5c7fad7_fe850c86",
         "filename": "appengine/predator/app/common/model/chrome_crash_analysis.py",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2017-08-16T22:31:39Z",
       "side": 1,
       "message": "Do we actually need this? If so, rather than landing, could you just deploy or stage this for the switch and land without it? It\u0027s not a big deal either way, but seems preferable to avoid it if we can.",
+      "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d923159_3a2ff8ce",
+        "filename": "appengine/predator/app/common/model/chrome_crash_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-17T00:05:12Z",
+      "side": 1,
+      "message": "Now we decide not to keep the old data, will delete it.",
+      "parentUuid": "a5c7fad7_fe850c86",
       "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -89,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "94610602_0c212398",
+        "filename": "appengine/predator/app/common/model/clusterfuzz_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-17T00:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b25ba810_79bcffe0",
+      "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "209c2a8e_fa647040",
         "filename": "appengine/predator/app/frontend/handlers/dashboard.py",
         "patchSetId": 2
@@ -106,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "e59866ff_b2105af6",
+        "filename": "appengine/predator/app/frontend/handlers/dashboard.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-17T00:05:12Z",
+      "side": 1,
+      "message": "I planed to rerun the analysis, but it should be much easier to just keep it ``crashed_version``. Changed it back.",
+      "parentUuid": "209c2a8e_fa647040",
+      "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e740d132_05530f83",
         "filename": "appengine/predator/app/frontend/handlers/result_feedback.py",
         "patchSetId": 2
@@ -117,6 +189,24 @@
       "writtenOn": "2017-08-16T21:07:33Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7071ca82_88f4b575",
+        "filename": "appengine/predator/app/frontend/handlers/result_feedback.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-17T00:05:12Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "e740d132_05530f83",
       "revId": "e2758e91aa21495a43eb3c05840de71bf6065600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
