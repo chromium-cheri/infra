@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2876f6ea_6ceb341f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T16:22:33Z",
+      "side": 1,
+      "message": "the lock was to throttle requests to buildbot master instead of checking for buildbot\u0027s availability. So this might be misleading.",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "a4f60a5ef9fe5ee5bb47228c237f5b37c92cdd87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d2ff5bd_7b7b94ce",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T16:22:33Z",
+      "side": 1,
+      "message": "This could be removed as well. We could just use Milo and Logdog for everything now. buildbot.py needs some clean-up as well.",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 48
+      },
+      "revId": "a4f60a5ef9fe5ee5bb47228c237f5b37c92cdd87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60742f0d_759f57bd",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T16:22:33Z",
+      "side": 1,
+      "message": "rename it to FromMilo",
+      "range": {
+        "startLine": 45,
+        "startChar": 40,
+        "endLine": 45,
+        "endChar": 55
+      },
+      "revId": "a4f60a5ef9fe5ee5bb47228c237f5b37c92cdd87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "142e1111_9fe8a05f",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-17T16:22:33Z",
+      "side": 1,
+      "message": "set to MILO instead, or maybe just remove.",
+      "range": {
+        "startLine": 47,
+        "startChar": 26,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "a4f60a5ef9fe5ee5bb47228c237f5b37c92cdd87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
