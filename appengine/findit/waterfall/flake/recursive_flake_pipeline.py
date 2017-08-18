@@ -263,16 +263,34 @@ class RecursiveFlakePipeline(BasePipeline):
     self.retries = retries
     self.force = force
 
-  def _StartOffPSTPeakHours(self, *args, **kwargs):
-    """Starts the pipeline off PST peak hours if not triggered manually."""
+  def _StartOffPSTPeakHours(self, analysis_urlsafe_key, *args, **kwargs):
+    """Starts the pipeline off PST peak hours if not triggered manually.
+
+    Args:
+      analysis_urlsafe_key (str): A url-safe key corresponding to a
+          MasterFlakeAnalysis for which this analysis represents.
+    """
+    analysis = ndb.Key(urlsafe=analysis_urlsafe_key).get()
+    assert analysis
     kwargs['eta'] = swarming_util.GetETAToStartAnalysis(self.manually_triggered)
     self.start(*args, **kwargs)
+    analysis.pipeline_status_path = self.pipeline_status_path()
+    analysis.put()
 
-  def _RetryWithDelay(self, *args, **kwargs):
-    """Trys to start the pipeline later."""
+  def _RetryWithDelay(self, analysis_urlsafe_key, *args, **kwargs):
+    """Trys to start the pipeline later.
+
+    Args:
+      analysis_urlsafe_key (str): A url-safe key corresponding to a
+          MasterFlakeAnalysis for which this analysis represents.
+    """
+    analysis = ndb.Key(urlsafe=analysis_urlsafe_key).get()
+    assert analysis
     kwargs['countdown'] = kwargs.get(
         'retries', 1) * flake_constants.BASE_COUNT_DOWN_SECONDS
     self.start(*args, **kwargs)
+    analysis.pipeline_status_path = self.pipeline_status_path()
+    analysis.put()
 
   def _LogUnexpectedAbort(self):
     if not self.was_aborted:
@@ -449,16 +467,18 @@ class RecursiveFlakePipeline(BasePipeline):
           appengine_util.GetTargetNameForModule(constants.WATERFALL_BACKEND))
 
       if retries > flake_constants.MAX_RETRY_TIMES:
-        pipeline_job._StartOffPSTPeakHours(queue_name=self.queue_name or
-                                           constants.DEFAULT_QUEUE)
+        pipeline_job._StartOffPSTPeakHours(
+            analysis_urlsafe_key,
+            queue_name=self.queue_name or constants.DEFAULT_QUEUE)
         logging.info('Retrys exceed max count, RecursiveFlakePipeline on '
                      'MasterFlakeAnalysis %s/%s/%s/%s/%s will start off peak '
                      'hour', self.master_name, self.builder_name,
                      self.triggering_build_number, self.step_name,
                      self.test_name)
       else:
-        pipeline_job._RetryWithDelay(queue_name=self.queue_name or
-                                     constants.DEFAULT_QUEUE)
+        pipeline_job._RetryWithDelay(
+            analysis_urlsafe_key,
+            queue_name=self.queue_name or constants.DEFAULT_QUEUE)
         countdown = retries * flake_constants.BASE_COUNT_DOWN_SECONDS
         logging.info('No available swarming bots, RecursiveFlakePipeline on '
                      'MasterFlakeAnalysis %s/%s/%s/%s/%s will be tried after'

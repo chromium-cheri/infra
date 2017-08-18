@@ -370,11 +370,13 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     queue_name = constants.DEFAULT_QUEUE
     task_id = 'task_id'
     timeout = 10800
+    status_path = 'foobar'
 
     analysis = MasterFlakeAnalysis.Create(
         master_name, builder_name, master_build_number, step_name, test_name)
     analysis.status = analysis_status.PENDING
     analysis.algorithm_parameters = DEFAULT_CONFIG_DATA['check_flake_settings']
+    analysis.pipeline_status_path = status_path
     analysis.put()
 
     task = FlakeSwarmingTask.Create(master_name, builder_name, run_build_number,
@@ -426,6 +428,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
 
     pipeline_job.start(queue_name=queue_name)
     self.execute_queued_tasks()
+    self.assertNotEqual(status_path, analysis.pipeline_status_path)
 
   @mock.patch.object(RecursiveFlakePipeline, 'was_aborted', return_value=True)
   def testRecursiveFlakePipelineAborted(self, *_):
@@ -554,11 +557,13 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     test_name = 't'
     queue_name = constants.DEFAULT_QUEUE
     task_id = 'task_id'
+    status_path = 'foobar'
 
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
     analysis.status = analysis_status.PENDING
     analysis.algorithm_parameters = DEFAULT_CONFIG_DATA['check_flake_settings']
+    analysis.pipeline_status_path = status_path
     analysis.put()
 
     task = FlakeSwarmingTask.Create(master_name, builder_name, build_number,
@@ -620,6 +625,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
 
     pipeline_job.start(queue_name=queue_name)
     self.execute_queued_tasks()
+    self.assertNotEqual(status_path, analysis.pipeline_status_path)
 
   @mock.patch.object(swarming_util, 'BotsAvailableForTask', return_value=True)
   def testRecursiveFlakePipelineWithStringBuildNumber(self, *_):
