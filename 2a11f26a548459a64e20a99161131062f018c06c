@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a17dfdd_c2467096",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-08-18T17:28:13Z",
+      "side": 1,
+      "message": "nit: r\u0027\\b[0-9A-Fa-f]{40}\\b\u0027 to ensure this doesn\u0027t match within \u003e40 character strings",
+      "range": {
+        "startLine": 57,
+        "startChar": 20,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "2a11f26a548459a64e20a99161131062f018c06c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
