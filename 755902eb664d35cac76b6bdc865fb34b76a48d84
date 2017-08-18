@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82fbe0e1_e4080666",
+        "filename": "appengine/cr-buildbucket/test/api_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-18T15:59:18Z",
+      "side": 1,
+      "message": "it is not obvious why this is bad. Consider changing this to say 1 or BOFW-1day",
+      "range": {
+        "startLine": 346,
+        "startChar": 20,
+        "endLine": 346,
+        "endChar": 78
+      },
+      "revId": "755902eb664d35cac76b6bdc865fb34b76a48d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
