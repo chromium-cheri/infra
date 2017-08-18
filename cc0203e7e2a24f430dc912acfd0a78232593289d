@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8bed984f_14569d8c",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d565ea55_73b1aed0",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd5c9033_0dff8f29",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "403e282f_869e0a3c",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd5c9033_0dff8f29",
+      "range": {
+        "startLine": 443,
+        "startChar": 7,
+        "endLine": 443,
+        "endChar": 26
+      },
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "449245c7_82fe7981",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc981f4d_c13b0a15",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "449245c7_82fe7981",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "4af51a4c_41c0dc01",
+        "filename": "go/src/infra/tools/kitchen/cookflags/flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "I was thinking for user testing and if we use Kitchen in places w/out the context (e.g., BuildBot w/ LUCI Emulation Mode).\n\nVadim proposed a solution via an authutil daemon, but for BuildBot we might want to just specify the service account.",
+      "parentUuid": "ba43ccb6_aa369a1e",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b015dd8b_3fbb5531",
         "filename": "go/src/infra/tools/kitchen/git.go",
         "patchSetId": 2
@@ -119,6 +197,30 @@
       "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c34da0df_9da3604c",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b015dd8b_3fbb5531",
+      "range": {
+        "startLine": 88,
+        "startChar": 18,
+        "endLine": 88,
+        "endChar": 21
+      },
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "be861da5_91c07b3c",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4537da9f_ced9984f",
+      "range": {
+        "startLine": 107,
+        "startChar": 3,
+        "endLine": 107,
+        "endChar": 14
+      },
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "016b3264_c1bb0eec",
         "filename": "go/src/infra/tools/kitchen/git.go",
         "patchSetId": 2
@@ -168,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "35875c96_7428d313",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "016b3264_c1bb0eec",
+      "range": {
+        "startLine": 108,
+        "startChar": 10,
+        "endLine": 108,
+        "endChar": 11
+      },
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61bdf84a_c6e7a024",
         "filename": "go/src/infra/tools/kitchen/git.go",
         "patchSetId": 2
@@ -182,6 +332,24 @@
       "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e54ed39_d5a984b5",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61bdf84a_c6e7a024",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -202,6 +370,24 @@
     },
     {
       "key": {
+        "uuid": "1ee0a3d7_9b7e3b0e",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55a7a73e_25fa5181",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31ca8418_88c05c7c",
         "filename": "go/src/infra/tools/kitchen/git.go",
         "patchSetId": 2
@@ -216,6 +402,24 @@
       "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c92a2d6c_a24bd7cb",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31ca8418_88c05c7c",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -236,6 +440,24 @@
     },
     {
       "key": {
+        "uuid": "589d3e8b_5c25bb8c",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a974f89a_9bdf980c",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6808395_d5572c91",
         "filename": "go/src/infra/tools/kitchen/monitoring.go",
         "patchSetId": 2
@@ -247,6 +469,24 @@
       "writtenOn": "2017-08-17T19:42:30Z",
       "side": 1,
       "message": "Vadim, is this right? I thought we should be using luci-contexed-based auth here",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db6cb6fa_a7329a26",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "Vadim says that using AutoSelectMethod (default) will automatically use LUCI Context.",
+      "parentUuid": "a6808395_d5572c91",
       "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -270,6 +510,24 @@
     },
     {
       "key": {
+        "uuid": "05f7090a_ee8edc26",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "Good point. Created \"stringProperty\" to do this.",
+      "parentUuid": "87a96570_f15e0dfe",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3703f879_ba724ba9",
         "filename": "go/src/infra/tools/kitchen/monitoring.go",
         "patchSetId": 2
@@ -281,6 +539,24 @@
       "writtenOn": "2017-08-17T19:42:30Z",
       "side": 1,
       "message": "we have another piece of code in kitchen that parses this and saves to BuildRunResult (m.result). Let\u0027s try to use m.result.InfraFailure and m.result.RecipeResult",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abc00c88_e9deb007",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "Talked offline, using Milo annotation proto for now, letting Kitchen result override for infra failure, linking bug to fix recipe result proto in TODO.",
+      "parentUuid": "3703f879_ba724ba9",
       "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -304,6 +580,24 @@
     },
     {
       "key": {
+        "uuid": "0d56f955_65662d69",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc82d096_63e657f0",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef2b4603_cbc776de",
         "filename": "go/src/infra/tools/kitchen/monitoring.go",
         "patchSetId": 2
@@ -318,6 +612,24 @@
       "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d410a08_aef21930",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef2b4603_cbc776de",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -344,6 +656,30 @@
     },
     {
       "key": {
+        "uuid": "0b73bd9f_f8523654",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "This isn\u0027t executable. The compiler will calculate this at compile-time.",
+      "parentUuid": "3257537b_b87b3def",
+      "range": {
+        "startLine": 275,
+        "startChar": 37,
+        "endLine": 275,
+        "endChar": 67
+      },
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b2d6388_f1835bcb",
         "filename": "go/src/infra/tools/kitchen/monitoring.go",
         "patchSetId": 2
@@ -355,6 +691,24 @@
       "writtenOn": "2017-08-17T19:42:30Z",
       "side": 1,
       "message": "same here",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab2234ef_1c7099ce",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "(same)",
+      "parentUuid": "0b2d6388_f1835bcb",
       "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

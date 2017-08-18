@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "be1c8eb3_d68dab74",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "Sending to different tables.",
+      "parentUuid": "e2096700_cafd682a",
+      "revId": "590021b054b35ca8669659d3217c96e2d8d8fdd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3bef51e_af57871c",
         "filename": "go/src/infra/tools/kitchen/monitoring.go",
         "patchSetId": 4
@@ -53,6 +71,30 @@
       "writtenOn": "2017-08-18T22:02:58Z",
       "side": 1,
       "message": "Is this used anywhere?",
+      "range": {
+        "startLine": 423,
+        "startChar": 5,
+        "endLine": 423,
+        "endChar": 20
+      },
+      "revId": "590021b054b35ca8669659d3217c96e2d8d8fdd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6e56235_e876ec6a",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T23:34:42Z",
+      "side": 1,
+      "message": "oops, not anymore.",
+      "parentUuid": "c3bef51e_af57871c",
       "range": {
         "startLine": 423,
         "startChar": 5,
