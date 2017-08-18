@@ -52,6 +52,24 @@
       "revId": "a646692d6ce44cd91cb541b4a3e1cee869e51238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94715127_c060c100",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/test/convert_data_pipeline_handler_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-18T15:37:20Z",
+      "side": 1,
+      "message": "Thanks! I\u0027m glad I got to learn so much about testing since its something I was never taught in school :)\n\nI\u0027ve got some updates and interesting tidbits. I implemented a transform for uploading to cloudstorage and was still getting a 404 error. At this point we decided to Mock beam.io.WriteToText (which Sergiy helped me with) and in the process found out that the reason nothing was being written to cloudstorage was because the pipeline wasn\u0027t completed when the handler terminated so the pipeline got killed before it was done. \n\nThe (semi?) good news is that when I added a wait to the pipeline, I got authentication errors! There isn\u0027t really a work-around for giving beam.io.WriteToText permission to write to a stubbed service so we have to mock it anyways, but I feel better about it since I know WriteToText can write to my bucket from local tests and we found the cause of the 404\u0027s.\n\nSo we still have to mock but also found some potential bugs and I\u0027m confident we\u0027ve covered the bases now. ptal!",
+      "parentUuid": "8c43b421_99f2c7cc",
+      "revId": "a646692d6ce44cd91cb541b4a3e1cee869e51238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
