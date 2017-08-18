@@ -22,6 +22,20 @@ message BuildRunResult {
   // URL where the annotations (above) can be fetched from.
   // In practice, a LogDog URL.
   string annotation_url = 5;
+
+  // The name of the recipe that was executed.
+  string recipe = 6;
+  // RecipeCheckout represents metadata about the recipe engine's checkout.
+  message RecipeCheckout {
+    // Repository is the recipe repository that was checked out.
+  // will not have a revision field.
+    string repository = 1;
+    // The revision of the recipe repository.
+    string revision = 2;
+  }
+  // Information about the recipe checkout that was used. If the recipe engine
+  // wasn't checked out (e.g., isolated bundle, local), this will be empty.
+  RecipeCheckout recipe_checkout = 7;
 }
 
 // An int32 that can be distinguished from absence of the value.
