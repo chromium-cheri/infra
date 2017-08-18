@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ae2e3870_5bf0e6a4",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T18:23:58Z",
+      "side": 1,
+      "message": "We\u0027re using the \"system\" LUCI context logical account. I\u0027ll update the comments, but I think unfortunately one needs to know some details about LUCI context before any of this makes sense :)",
+      "parentUuid": "5fa718cd_e3d6223e",
+      "range": {
+        "startLine": 511,
+        "startChar": 27,
+        "endLine": 511,
+        "endChar": 41
+      },
+      "revId": "c33841d7227f6fa97226b905f52d1915a59e9289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e2c98c4_4cfcfc27",
         "filename": "go/src/infra/tools/kitchen/monitoring.go",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2017-08-17T16:37:34Z",
       "side": 1,
       "message": "Can you write tests for this?",
+      "revId": "c33841d7227f6fa97226b905f52d1915a59e9289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09a53d03_c962bbc7",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T18:23:58Z",
+      "side": 1,
+      "message": "\u003e Can you write tests for this?\n\nEventually. I want to get the actual implementation and approach approved before I spend time implementing tests around it.",
+      "parentUuid": "4e2c98c4_4cfcfc27",
       "revId": "c33841d7227f6fa97226b905f52d1915a59e9289",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "c53c259c_917b0edc",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T18:23:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acf1c94a_4724a4df",
+      "revId": "c33841d7227f6fa97226b905f52d1915a59e9289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb4ec345_b3411a97",
         "filename": "go/src/infra/tools/kitchen/monitoring.go",
         "patchSetId": 3
@@ -79,6 +139,30 @@
       "revId": "c33841d7227f6fa97226b905f52d1915a59e9289",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b3b289e_d31d278c",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T18:23:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb4ec345_b3411a97",
+      "range": {
+        "startLine": 105,
+        "startChar": 90,
+        "endLine": 105,
+        "endChar": 95
+      },
+      "revId": "c33841d7227f6fa97226b905f52d1915a59e9289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
