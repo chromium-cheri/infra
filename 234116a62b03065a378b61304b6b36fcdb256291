@@ -46,6 +46,30 @@
       "revId": "234116a62b03065a378b61304b6b36fcdb256291",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cd3f813_4b0214f7",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-18T18:50:36Z",
+      "side": 1,
+      "message": "btw splitting a metric is one of recommendations when users are approaching the metric cardinality limit",
+      "parentUuid": "e23877be_5cff38a8",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 58
+      },
+      "revId": "234116a62b03065a378b61304b6b36fcdb256291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
