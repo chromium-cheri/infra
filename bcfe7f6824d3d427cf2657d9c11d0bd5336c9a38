@@ -386,6 +386,24 @@
       "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91d8e659_63df1121",
+        "filename": "appengine/cr-buildbucket/test/service_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-18T00:55:59Z",
+      "side": 1,
+      "message": "i think it is fine, patchset 6 can be landed as is\ndo you have permissions to set Commit-Queue label to +2?",
+      "parentUuid": "c3908862_d0ca6af0",
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
