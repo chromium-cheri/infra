@@ -1,0 +1,114 @@
+{
+  "tableId": "completed-builds-legacy",
+  "name": "Legacy completed builds",
+  "description": "Record of legacy completed build records.",
+  "fields": [
+    {
+      "name": "master"
+    },
+    {
+      "name": "builder"
+    },
+    {
+      "name": "build_number",
+      "type": "INTEGER"
+    },
+    {
+      "name": "build_sched_msec",
+      "type": "INTEGER"
+    },
+    {
+      "name": "build_started_msec",
+      "type": "INTEGER"
+    },
+    {
+      "name": "build_finished_msec",
+      "type": "INTEGER"
+    },
+    {
+      "name": "host_name"
+    },
+    {
+      "name": "result"
+    },
+    {
+      "name": "queue_duration_s",
+      "type": "FLOAT"
+    },
+    {
+      "name": "execution_duration_s",
+      "type": "FLOAT"
+    },
+    {
+      "name": "total_duration_s",
+      "type": "FLOAT"
+    },
+    {
+      "name": "patch_url"
+    },
+    {
+      "name": "category"
+    },
+    {
+      "name": "bbucket_id"
+    },
+    {
+      "name": "bbucket_user_agent"
+    },
+    {
+      "name": "head_revision_git_hash"
+    },
+    {
+      "name": "build_id"
+    },
+    {
+      "name": "BuildScheduled",
+      "type": "TIMESTAMP"
+    },
+    {
+      "name": "BuildStarted",
+      "type": "TIMESTAMP"
+    },
+    {
+      "name": "BuildFinished",
+      "type": "TIMESTAMP"
+    },
+    {
+      "name": "swarming",
+      "type": "RECORD",
+      "schema": [
+        {
+          "name": "host"
+        },
+        {
+          "name": "run_id"
+        }
+      ]
+    },
+    {
+      "name": "kitchen",
+      "type": "RECORD",
+      "schema": [
+        {
+          "name": "version"
+        }
+      ]
+    },
+    {
+      "name": "recipes",
+      "type": "RECORD",
+      "schema": [
+        {
+          "name": "repository"
+        },
+        {
+          "name": "revision"
+        },
+        {
+          "name": "name"
+        }
+      ]
+    }
+  ],
+  "partitionTable": true
+}

@@ -1,0 +1,69 @@
+{
+  "tableId": "completed-steps-legacy",
+  "name": "Legacy build events",
+  "description": "Legacy record of build steps.",
+  "fields": [
+    {
+      "name": "master"
+    },
+    {
+      "name": "builder"
+    },
+    {
+      "name": "build_number",
+      "type": "INTEGER"
+    },
+    {
+      "name": "build_sched_msec",
+      "type": "INTEGER"
+    },
+    {
+      "name": "step_name"
+    },
+    {
+      "name": "step_text"
+    },
+    {
+      "name": "step_number",
+      "type": "INTEGER"
+    },
+    {
+      "name": "host_name"
+    },
+    {
+      "name": "result"
+    },
+    {
+      "name": "step_started_msec",
+      "type": "INTEGER"
+    },
+    {
+      "name": "step_duration_s",
+      "type": "FLOAT"
+    },
+    {
+      "name": "patch_url"
+    },
+    {
+      "name": "project"
+    },
+    {
+      "name": "bbucket_id"
+    },
+    {
+      "name": "bbucket_user_agent"
+    },
+    {
+      "name": "build_id"
+    },
+    {
+      "name": "StepStarted",
+      "type": "TIMESTAMP"
+    },
+    {
+      "name": "StepFinished",
+      "type": "TIMESTAMP"
+    }
+  ],
+  "partitionTable": true
+}
