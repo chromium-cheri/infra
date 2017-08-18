@@ -5,6 +5,7 @@
 import argparse
 import logging
 import os
+import re
 import sys
 
 _ROOT_DIR = os.path.realpath(os.path.join(os.path.dirname(__file__),
@@ -53,12 +54,11 @@ def RunModelOnTestSet(client_id, app_id, testset_path):  # pragma: no cover
 
 def GetCommitKeyFromUrl(commit_url):
   """Given the URL of a chromium commit, return the commit key."""
-  PREFIXES = (
-    'https://chromium.googlesource.com/chromium/src.git/+/',
-    'https://chromium.googlesource.com/chromium/src/+/',
-  )
-  assert any(commit_url.startswith(prefix) for prefix in PREFIXES)
-  return commit_url.split('/')[-1]
+  match = re.search(r'\b[0-9A-Fa-f]{40}\b', commit_url)
+  if match is None:
+    raise ValueError("Unable to find commit key in URL: %s" % commit_url)
+
+  return match.group(0)
 
 
 def IsTruePositive(correct_cl_url, suspects):  # pragma: no cover
