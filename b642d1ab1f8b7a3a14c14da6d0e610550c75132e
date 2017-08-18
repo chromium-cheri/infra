@@ -271,6 +271,24 @@
     },
     {
       "key": {
+        "uuid": "6d185240_b40059da",
+        "filename": "go/src/infra/libs/eventupload/upload.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-18T16:27:23Z",
+      "side": 1,
+      "message": "let me answer this one. Below I wrote \"nice!\" because this approach has a nice tradeoff:\n\n++ public API of this package does not require an internal symbol (eventUploader)\n   We don\u0027t have document Uploader implements eventUploader.\n   In fact, this testing aspect is entirely hidden from the users of this package.\n+ a function is a simpler than an interface\n+ still, does not reference symbols defined in _test.go\n- has some code related to testing in prod code",
+      "parentUuid": "1d6cc17a_b92a63b0",
+      "revId": "b642d1ab1f8b7a3a14c14da6d0e610550c75132e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6931784_5b31decb",
         "filename": "go/src/infra/libs/eventupload/upload.go",
         "patchSetId": 10
