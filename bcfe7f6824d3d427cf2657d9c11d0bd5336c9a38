@@ -350,6 +350,24 @@
       "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61d13b72_f54c2928",
+        "filename": "appengine/cr-buildbucket/test/service_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-18T00:10:53Z",
+      "side": 1,
+      "message": "\u003e Done, turns out it was returning a cursor because of the check for entry_index in the outer loop and it would break out of the loop before eof could be set. \n\u003e\n\u003e However, I don\u0027t know what the rationale was behind checking entry_index in the outer loop, so I could be missing something. \n\nThe rationale is not go into the loop if there are no entries\n\n\u003e Is there ever a case where we could hit the end of the index entries (after filtering out by start_cursor) but still have more builds to page through?\n\nI don\u0027t think so.\n\nIf we don\u0027t have that check and we reach the end (index_entry\u003d\u003d-1) in line \"entry_index -\u003d 1\", then another iteration of the outer loop will start unnecessarily. I was trying to prevent that.\n\nI admin that this code is a bit complicated",
+      "parentUuid": "aeef71f9_e77a4a0b",
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
