@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/luci/common/system/environ"
 	"go.chromium.org/luci/common/system/exitcode"
 	grpcLogging "go.chromium.org/luci/grpc/logging"
+
 	"go.chromium.org/luci/logdog/client/annotee"
 	"go.chromium.org/luci/logdog/client/annotee/annotation"
 	"go.chromium.org/luci/logdog/client/butler"
@@ -137,20 +138,21 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRun, env en
 	var o output.Output
 	if flags.FilePath == "" {
 		// Set up authentication.
-		authOpts := infraenv.DefaultAuthOptions()
+		authOpts, err := c.CookFlags.AuthFlags.Options()
+		if err != nil {
+			return 0, nil, errors.Annotate(err, "failed to generate auth options").Err()
+		}
 		authOpts.Scopes = out.Scopes()
-		switch {
-		case flags.ServiceAccountJSONPath != "":
-			authOpts.ServiceAccountJSONPath = flags.ServiceAccountJSONPath
-			authOpts.Method = auth.ServiceAccountMethod
 
+		// TODO: Replace all of this with LUCI Context auth when available.
+		switch {
 		case infraenv.OnGCE():
 			authOpts.Method = auth.GCEMetadataMethod
-			break
 
-		default:
-			// No service account specified, so load the LogDog credentials from the
-			// local bot deployment.
+		case authOpts.ServiceAccountJSONPath == "":
+			// We're not specifying a service account, and we're not automatically
+			// getting one from GCE, so use the default Puppet-managed LogDog service
+			// account from the local bot deployment.
 			credPath, err := infraenv.GetLogDogServiceAccountJSON()
 			if err != nil {
 				return 0, nil, errors.Annotate(err, "failed to get LogDog service account JSON path").Err()
@@ -172,7 +174,6 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, rr *recipeRun, env en
 			PublishContext: withNonCancel(ctx),
 		}
 
-		var err error
 		if o, err = ocfg.Register(ctx); err != nil {
 			return 0, nil, errors.Annotate(err, "failed to create LogDog Output instance").Err()
 		}
