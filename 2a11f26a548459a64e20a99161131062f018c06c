@@ -22,6 +22,30 @@
       "revId": "2a11f26a548459a64e20a99161131062f018c06c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fc6a899_9b1a8cf2",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-18T17:49:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a17dfdd_c2467096",
+      "range": {
+        "startLine": 57,
+        "startChar": 20,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "2a11f26a548459a64e20a99161131062f018c06c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
