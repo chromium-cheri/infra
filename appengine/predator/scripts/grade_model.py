@@ -21,6 +21,7 @@ _DEFAULT_APP_ID = 'predator-for-me'
 from analysis.type_enums import CrashClient
 from app.common.model import triage_status
 from local_libs import remote_api
+import re
 from scripts.delta_test import delta_test
 from scripts import run_predator
 
@@ -53,12 +54,11 @@ def RunModelOnTestSet(client_id, app_id, testset_path):  # pragma: no cover
 
 def GetCommitKeyFromUrl(commit_url):
   """Given the URL of a chromium commit, return the commit key."""
-  PREFIXES = (
-    'https://chromium.googlesource.com/chromium/src.git/+/',
-    'https://chromium.googlesource.com/chromium/src/+/',
-  )
-  assert any(commit_url.startswith(prefix) for prefix in PREFIXES)
-  return commit_url.split('/')[-1]
+  match = re.match(r'https://chromium.googlesource.com/.+/\+/(.+)', commit_url)
+  if match is None:
+    raise ValueError("Unrecognised commit_url: %s" % commit_url)
+
+  return match.group(1)
 
 
 def IsTruePositive(correct_cl_url, suspects):  # pragma: no cover
