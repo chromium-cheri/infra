@@ -7,10 +7,12 @@ import logging
 from google.appengine.ext import ndb
 
 from common import constants
+from common.waterfall import failure_type
 from gae_libs import appengine_util
 from libs import analysis_status
 from libs import time_util
 from model.wf_analysis import WfAnalysis
+from waterfall import build_failure_services
 from waterfall.analyze_build_failure_pipeline import AnalyzeBuildFailurePipeline
 
 
@@ -98,10 +100,18 @@ def ScheduleAnalysisIfNeeded(master_name,
   Returns:
     A WfAnalysis instance.
   """
-  if NeedANewAnalysis(master_name, builder_name, build_number, failed_steps,
-                      build_completed, force):
-    pipeline_job = AnalyzeBuildFailurePipeline(
-        master_name, builder_name, build_number, build_completed, force)
+  failure_info = build_failure_services.GetBuildFailureInfo(
+      master_name, builder_name, build_number)
+
+  if (NeedANewAnalysis(master_name, builder_name, build_number, failed_steps,
+                       build_completed, force) and
+      failure_info['failed'] and
+      failure_info['chromium_revision'] and
+      failure_info['failure_type'] in [failure_type.COMPILE, failure_type.TEST]
+     ):
+    pipeline_job = AnalyzeBuildFailurePipeline(master_name, builder_name,
+                                               build_number, failure_info,
+                                               build_completed, force)
     # Explicitly run analysis in the backend module "waterfall-backend".
     # Note: Just setting the target in queue.yaml does NOT work for pipeline
     # when deployed to App Engine, but it does work in dev-server locally.
