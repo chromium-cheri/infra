@@ -492,6 +492,30 @@
       "revId": "ae15437b3803675dbe41fe13d6f1d9e7041e1448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30a7c9a0_0128c59e",
+        "filename": "appengine/findit/waterfall/test/waterfall_config_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-18T18:16:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5a6c856_21cce41a",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 50
+      },
+      "revId": "ae15437b3803675dbe41fe13d6f1d9e7041e1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
