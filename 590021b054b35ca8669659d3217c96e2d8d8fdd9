@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09b60de9_0a01f743",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-18T22:02:58Z",
+      "side": 1,
+      "message": "Update comment",
+      "range": {
+        "startLine": 119,
+        "startChar": 75,
+        "endLine": 119,
+        "endChar": 92
+      },
+      "revId": "590021b054b35ca8669659d3217c96e2d8d8fdd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2096700_cafd682a",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-18T22:02:58Z",
+      "side": 1,
+      "message": "Why send individual events in parallel? (As opposed to using the BatchUploader.)",
+      "revId": "590021b054b35ca8669659d3217c96e2d8d8fdd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3bef51e_af57871c",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-18T22:02:58Z",
+      "side": 1,
+      "message": "Is this used anywhere?",
+      "range": {
+        "startLine": 423,
+        "startChar": 5,
+        "endLine": 423,
+        "endChar": 20
+      },
+      "revId": "590021b054b35ca8669659d3217c96e2d8d8fdd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
