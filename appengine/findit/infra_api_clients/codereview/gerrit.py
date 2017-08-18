@@ -142,7 +142,8 @@ class Gerrit(codereview.CodeReview):
     try:
       for reviewer in reviewers:
         # reviewer must be an email string.
-        assert len(reviewer.split('@')) == 2
+        if len(reviewer.split('@')) != 2:
+          continue
         if reviewer in current_reviewers:
           # Only add reviewers not currently assinged to the change.
           continue
@@ -162,11 +163,7 @@ class Gerrit(codereview.CodeReview):
                                                      new_reviewer))
     except (TypeError, KeyError, IndexError):
       return False
-    finally:
-      # Post the message even if failed to add reviewers.
-      success = not message or self.PostMessage(change_id, message)
-
-    return success
+    return True
 
   def GetClDetails(self, change_id):
     # Create cl info based on the url.

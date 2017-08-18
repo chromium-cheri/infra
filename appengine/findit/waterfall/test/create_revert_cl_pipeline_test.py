@@ -49,6 +49,7 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
 
   @mock.patch.object(time_util, 'GetUTCNow',
                      return_value=datetime(2017, 2, 1, 16, 0, 0))
+  @mock.patch.object(_CODEREVIEW, 'PostMessage', return_value=True)
   @mock.patch.object(_CODEREVIEW, 'AddReviewers', return_value=True)
   @mock.patch.object(rotations, 'current_sheriffs', return_value=['a@b.com'])
   @mock.patch.object(
@@ -70,10 +71,6 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     culprit = WfSuspectedCL.Create(repo_name, revision, commit_position)
     culprit.builds = {'m/b/1': {'status': None}}
     culprit.put()
-
-    culprit1 = WfSuspectedCL.Create(repo_name, 'rev11', 111)
-    culprit1.revert_created_time = datetime(2017, 2, 1, 3, 0, 0)
-    culprit1.put()
 
     pipeline = CreateRevertCLPipeline(repo_name, revision)
     revert_status = pipeline.run(repo_name, revision)
@@ -122,12 +119,13 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     self.assertIsNone(culprit.revert_cl)
     self.assertIsNone(culprit.revert_pipeline_id)
 
+  @mock.patch.object(_CODEREVIEW, 'PostMessage', return_value=False)
   @mock.patch.object(_CODEREVIEW, 'AddReviewers', return_value=True)
   @mock.patch.object(rotations, 'current_sheriffs', return_value=['a@b.com'])
   @mock.patch.object(
       codereview_util, 'GetCodeReviewForReview', return_value=_CODEREVIEW)
   @mock.patch.object(_CODEREVIEW, 'GetClDetails')
-  def testRevertCLNotSaved(self, mock_fn, *_):
+  def testRevertCLSendMessageFailed(self, mock_fn, *_):
     repo_name = 'chromium'
     revision = 'rev1'
 
@@ -147,18 +145,53 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     revert_status = pipeline.run(repo_name, revision)
 
     self.assertEquals(revert_status,
-                      create_revert_cl_pipeline.CREATED_BY_FINDIT)
+                      create_revert_cl_pipeline.ERROR)
 
     culprit = WfSuspectedCL.Get(repo_name, revision)
-    self.assertEqual(culprit.revert_status, status.COMPLETED)
+    self.assertEqual(culprit.revert_status, status.ERROR)
     self.assertIsNotNone(culprit.revert_cl)
+
+
+  @mock.patch.object(_CODEREVIEW, 'PostMessage', return_value=True)
+  @mock.patch.object(_CODEREVIEW, 'AddReviewers', return_value=False)
+  @mock.patch.object(rotations, 'current_sheriffs', return_value=['a@b.com'])
+  @mock.patch.object(
+      codereview_util, 'GetCodeReviewForReview', return_value=_CODEREVIEW)
+  @mock.patch.object(_CODEREVIEW, 'GetClDetails')
+  def testRevertAddReviewerFailed(self, mock_fn, *_):
+    repo_name = 'chromium'
+    revision = 'rev1'
+
+    cl_info = ClInfo(self.review_server_host, self.review_change_id)
+    cl_info.commits.append(
+        Commit('20001', 'rev1', datetime(2017, 2, 1, 0, 0, 0)))
+    cl_info.owner_email = 'abc@chromium.org'
+    revert_cl = ClInfo('revert_review_host', '123V3127')
+    revert_cl.url = 'https://codereview.chromium.org/54321'
+    cl_info.reverts.append(
+        Revert('20001', revert_cl, constants.DEFAULT_SERVICE_ACCOUNT,
+               datetime(2017, 2, 1, 1, 0, 0)))
+    mock_fn.return_value = cl_info
+
+    WfSuspectedCL.Create(repo_name, revision, 123).put()
+    pipeline = CreateRevertCLPipeline(repo_name, revision)
+    revert_status = pipeline.run(repo_name, revision)
+
+    self.assertEquals(revert_status,
+                      create_revert_cl_pipeline.ERROR)
+
+    culprit = WfSuspectedCL.Get(repo_name, revision)
+    self.assertEqual(culprit.revert_status, status.ERROR)
+    self.assertIsNotNone(culprit.revert_cl)
+    self.assertEqual(status.COMPLETED, culprit.cr_notification_status)
 
   @mock.patch.object(_CODEREVIEW, 'AddReviewers', return_value=True)
   @mock.patch.object(rotations, 'current_sheriffs', return_value=['a@b.com'])
   @mock.patch.object(
       codereview_util, 'GetCodeReviewForReview', return_value=_CODEREVIEW)
+  @mock.patch.object(_CODEREVIEW, 'PostMessage')
   @mock.patch.object(_CODEREVIEW, 'GetClDetails')
-  def testAddedReviewerFailedBefore(self, mock_fn, *_):
+  def testAddedReviewerFailedBefore(self, mock_fn, mock_send, *_):
     repo_name = 'chromium'
     revision = 'rev1'
 
@@ -176,6 +209,7 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     culprit = WfSuspectedCL.Create(repo_name, revision, 123)
     culprit.revert_cl = RevertCL()
     culprit.revert_status = status.RUNNING
+    culprit.cr_notification_status = status.COMPLETED
     culprit.put()
     pipeline = CreateRevertCLPipeline(repo_name, revision)
     revert_status = pipeline.run(repo_name, revision)
@@ -186,6 +220,7 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     culprit = WfSuspectedCL.Get(repo_name, revision)
     self.assertEqual(culprit.revert_status, status.COMPLETED)
     self.assertIsNotNone(culprit.revert_cl)
+    mock_send.assert_has_not_called()
 
   @mock.patch.object(
       codereview_util, 'GetCodeReviewForReview', return_value=_CODEREVIEW)
