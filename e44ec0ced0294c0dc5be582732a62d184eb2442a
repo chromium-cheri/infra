@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bf23cb9_8d5c54d9",
+        "filename": "appengine/findit/waterfall/build_failure_analysis_pipelines.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-18T07:19:29Z",
+      "side": 1,
+      "message": "I think we should check this first. The NeedANewAnalysis will read/write datastore record.",
+      "range": {
+        "startLine": 108,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 79
+      },
+      "revId": "e44ec0ced0294c0dc5be582732a62d184eb2442a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9097f79_f9836e17",
+        "filename": "appengine/findit/waterfall/build_failure_services.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-18T07:19:29Z",
+      "side": 1,
+      "message": "I feel this module is still a mix of quite a few functions that are for different purpose. It seems better to further separate them.\n\ndetect_first_failure is more to identify regression range.",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "e44ec0ced0294c0dc5be582732a62d184eb2442a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f817cc1b_6838ef3a",
+        "filename": "appengine/findit/waterfall/build_failure_services.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-18T07:19:29Z",
+      "side": 1,
+      "message": "We don\u0027t have to say it is services, although most code here is logically in service layer or underneath.\n\nOn the other hand, the function here is more of data processing.\n\nbtw, we could remove \"services\" from file name as well.",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 11
+      },
+      "revId": "e44ec0ced0294c0dc5be582732a62d184eb2442a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ef1c46_97b0fd87",
+        "filename": "appengine/findit/waterfall/build_failure_services.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-18T07:19:29Z",
+      "side": 1,
+      "message": "let\u0027s have a exceptions.py module to include all customized exceptions?",
+      "range": {
+        "startLine": 17,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 39
+      },
+      "revId": "e44ec0ced0294c0dc5be582732a62d184eb2442a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71fd50c0_d6023470",
+        "filename": "appengine/findit/waterfall/build_failure_services.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-18T07:19:29Z",
+      "side": 1,
+      "message": "This is related to test and it could be shared with Flake Analyzer as well. Could we have a module called gtest.py for such?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "e44ec0ced0294c0dc5be582732a62d184eb2442a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d2097a3_a188fdb4",
+        "filename": "appengine/findit/waterfall/build_failure_services.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-18T07:19:29Z",
+      "side": 1,
+      "message": "Do you think this could fit in as a method in the BuildInfo class?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "e44ec0ced0294c0dc5be582732a62d184eb2442a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c277a134_79db5198",
+        "filename": "appengine/findit/waterfall/build_failure_services.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-18T07:19:29Z",
+      "side": 1,
+      "message": "Downloading build metadata is a HTTP request to Milo, so HttpClient should retry by itself already.\nI\u0027d suggest raise a simple Exception instead of a PipelineException.\n\nCode in service layer should know nothing about pipeline/retry which is pipeline flow or concept.",
+      "range": {
+        "startLine": 65,
+        "startChar": 10,
+        "endLine": 65,
+        "endChar": 32
+      },
+      "revId": "e44ec0ced0294c0dc5be582732a62d184eb2442a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1e95e0f_2c2bbcd4",
+        "filename": "appengine/findit/waterfall/build_failure_services.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-18T07:19:29Z",
+      "side": 1,
+      "message": "This is for parsing gtest result, so it is better to make it in gtest.py",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 40
+      },
+      "revId": "e44ec0ced0294c0dc5be582732a62d184eb2442a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

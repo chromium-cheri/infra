@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b94164a9_5aff33bd",
+        "filename": "appengine/findit/waterfall/detect_first_failure_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-18T07:19:29Z",
+      "side": 0,
+      "message": "Make sure we update this in other place. This list is used to determine whether there is new failed step that worths a new analysis.",
+      "range": {
+        "startLine": 508,
+        "startChar": 4,
+        "endLine": 508,
+        "endChar": 59
+      },
+      "revId": "6b920e73f29b3b16ac2eb33580485ea52c8da6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
