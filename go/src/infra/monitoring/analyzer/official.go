@@ -78,8 +78,10 @@ func getVersionNumberFromProperties(b *messages.Build) (string, error) {
 func (a *Analyzer) officialImportantFailures(ctx context.Context, master *messages.MasterLocation, builderName string, recentBuildIDs []int64) ([]*messages.BuildStep, error) {
 	buildPerVersion := make(map[string]int64)
 	for _, buildNum := range recentBuildIDs {
+
 		b, err := client.Build(ctx, master, builderName, buildNum)
 		if err != nil {
+			logging.Errorf(ctx, "error getting build: %s/%s/%d: %v", master, builderName, buildNum, err)
 			return nil, err
 		}
 
