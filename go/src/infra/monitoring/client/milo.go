@@ -8,38 +8,27 @@ import (
 	"bytes"
 	"compress/gzip"
 	"encoding/json"
-	"net/http"
-	"time"
 
 	"golang.org/x/net/context"
 
 	"infra/monitoring/messages"
 
-	"go.chromium.org/gae/service/urlfetch"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/grpc/prpc"
 	milo "go.chromium.org/luci/milo/api/proto"
 )
 
 const (
-	buildBotSvcName = "milo.Buildbot"
+	buildBotSvcName  = "milo.Buildbot"
+	buildInfoSvcName = "milo.BuildInfo"
 )
 
 type miloReader struct {
-	*reader
-	host string
 }
 
-// WithMilo adds a milo reader instance to the context.
-func WithMilo(c context.Context, baseURL string) context.Context {
-	r, err := newReader(c, &http.Client{Transport: urlfetch.Get(c)})
-	if err != nil {
-		panic("error registering milo service dependency")
-	}
-	mr := &miloReader{
-		host:   baseURL,
-		reader: r,
-	}
+// TODO: remove these.
+// WithMilo registers a milo client pointed at host.
+func WithMilo(c context.Context) context.Context {
+	mr := &miloReader{}
 	return context.WithValue(c, miloKey, mr)
 }
 
@@ -54,16 +43,14 @@ func GetMilo(c context.Context) *miloReader {
 }
 
 func (r *miloReader) Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*messages.Build, error) {
-	miloClient := &prpc.Client{
-		Host:    r.host,
-		C:       &http.Client{Transport: urlfetch.Get(ctx)},
-		Options: prpc.DefaultOptions(),
-	}
-
+	buildbotSvc := GetBuildbot(ctx)
 	req := &milo.BuildbotBuildRequest{Master: master.Name(), Builder: builder, BuildNum: buildNum}
-	resp := &milo.BuildbotBuildJSON{}
 
-	if err := miloClient.Call(ctx, buildBotSvcName, "GetBuildbotBuildJSON", req, resp); err != nil {
+	logging.Errorf(ctx, "calling buildbotSvc.GetBuildbotBuildJSON(ctx, req):\nsvc: %+v\nctx: %v\nreq: %+v", buildbotSvc, ctx, req)
+
+	resp, err := buildbotSvc.GetBuildbotBuildJSON(ctx, req)
+	logging.Errorf(ctx, "build %s/%s/%d: %v", master.Name(), builder, buildNum, resp)
+	if err != nil {
 		logging.Errorf(ctx, "error getting build %s/%s/%d: %v", master.Name(), builder, buildNum, err)
 		return nil, err
 	}
@@ -73,9 +60,34 @@ func (r *miloReader) Build(ctx context.Context, master *messages.MasterLocation,
 		return nil, err
 	}
 
+	logging.Errorf(ctx, "bb data: %s", string(resp.Data))
+
 	stripUnusedFields(build)
 
 	return build, nil
+}
+
+func (r *miloReader) GetBuildInfo(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*milo.BuildInfoResponse, error) {
+	buildInfoSvc := GetBuildInfo(ctx)
+
+	req := &milo.BuildInfoRequest{
+		Build: &milo.BuildInfoRequest_Buildbot{
+			&milo.BuildInfoRequest_BuildBot{
+				MasterName:  master.Name(),
+				BuilderName: builder,
+				BuildNumber: buildNum,
+			},
+		},
+	}
+
+	resp, err := buildInfoSvc.Get(ctx, req)
+
+	if err != nil {
+		logging.Errorf(ctx, "error getting buildinfo for %s/%s/%d: %v", master.Name(), builder, buildNum, err)
+		return nil, err
+	}
+
+	return resp, nil
 }
 
 func stripUnusedFields(b *messages.Build) {
@@ -91,17 +103,12 @@ func stripUnusedFields(b *messages.Build) {
 }
 
 func (r *miloReader) LatestBuilds(ctx context.Context, master *messages.MasterLocation, builder string) ([]*messages.Build, error) {
-	miloClient := &prpc.Client{
-		Host:    r.host,
-		C:       &http.Client{Transport: urlfetch.Get(ctx)},
-		Options: prpc.DefaultOptions(),
-	}
-
+	buildbotSvc := GetBuildbot(ctx)
 	req := &milo.BuildbotBuildsRequest{Master: master.Name(), Builder: builder, IncludeCurrent: true}
-	resp := &milo.BuildbotBuildsJSON{}
 
-	if err := miloClient.Call(ctx, buildBotSvcName, "GetBuildbotBuildsJSON", req, resp); err != nil {
-		logging.Errorf(ctx, "error getting builds for %s/%s: %v", master.Name(), builder, err)
+	resp, err := buildbotSvc.GetBuildbotBuildsJSON(ctx, req)
+	if err != nil {
+		logging.Errorf(ctx, "error getting builds %s/%s/%d: %v", master.Name(), builder, err)
 		return nil, err
 	}
 
@@ -117,19 +124,11 @@ func (r *miloReader) LatestBuilds(ctx context.Context, master *messages.MasterLo
 }
 
 func (r *miloReader) BuildExtract(ctx context.Context, master *messages.MasterLocation) (*messages.BuildExtract, error) {
-	ctx, cancelFunc := context.WithTimeout(ctx, 60*time.Second)
-	defer cancelFunc()
-
-	miloClient := &prpc.Client{
-		Host:    r.host,
-		C:       &http.Client{Transport: urlfetch.Get(ctx)},
-		Options: prpc.DefaultOptions(),
-	}
-
+	buildbotSvc := GetBuildbot(ctx)
 	req := &milo.MasterRequest{Name: master.Name()}
-	resp := &milo.CompressedMasterJSON{}
+	resp, err := buildbotSvc.GetCompressedMasterJSON(ctx, req)
 
-	if err := miloClient.Call(ctx, buildBotSvcName, "GetCompressedMasterJSON", req, resp); err != nil {
+	if err != nil {
 		logging.Errorf(ctx, "error getting build extract for %s: %v", master.Name(), err)
 		return nil, err
 	}

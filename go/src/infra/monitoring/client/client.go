@@ -20,11 +20,12 @@ import (
 
 	"golang.org/x/net/context"
 
+	"go.chromium.org/luci/common/logging"
+	milo "go.chromium.org/luci/milo/api/proto"
+	"go.chromium.org/luci/server/auth"
+
 	"infra/monitoring/messages"
 	"infra/monorail"
-
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/server/auth"
 )
 
 type contextKey string
@@ -38,9 +39,11 @@ const (
 	clientReaderKey = contextKey("infra-client-reader")
 
 	crRevKey       = contextKey("infra-client-crrev")
-	buildBotKey    = contextKey("infra-client-buildbot")
+	buildbotKey    = contextKey("infra-client-buildbot")
+	buildInfoKey   = contextKey("infra-client-buildinfo")
 	finditKey      = contextKey("infra-client-findit")
 	gerritKey      = contextKey("infra-client-gerrit")
+	logdogKey      = contextKey("infra-client-logdog")
 	miloKey        = contextKey("infra-client-milo")
 	monorailKey    = contextKey("infra-client-monorail")
 	swarmingKey    = contextKey("infra-client-swarming")
@@ -112,7 +115,7 @@ type Writer interface {
 // Build fetches the build summary for master, builder and buildNum
 // from build.chromium.org.
 func Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*messages.Build, error) {
-	return GetReader(ctx).Build(ctx, master, builder, buildNum)
+	return GetMilo(ctx).Build(ctx, master, builder, buildNum)
 }
 
 // LatestBuilds fetches a list of recent build summaries for master and builder
@@ -497,6 +500,32 @@ func getAsSelfOAuthClient(c context.Context) (*http.Client, error) {
 	return &http.Client{Transport: t}, nil
 }
 
+func WithBuildbot(c context.Context, bbs milo.BuildbotServer) context.Context {
+	return context.WithValue(c, buildbotKey, bbs)
+}
+
+func GetBuildbot(c context.Context) milo.BuildbotServer {
+	ret, ok := c.Value(buildbotKey).(milo.BuildbotServer)
+	if !ok {
+		panic("No buildbot server registered in context.")
+	}
+
+	return ret
+}
+
+func WithBuildInfo(c context.Context, bis milo.BuildInfoServer) context.Context {
+	return context.WithValue(c, buildInfoKey, bis)
+}
+
+func GetBuildInfo(c context.Context) milo.BuildInfoServer {
+	ret, ok := c.Value(buildInfoKey).(milo.BuildInfoServer)
+	if !ok {
+		panic("No buildInfo server registered in context.")
+	}
+
+	return ret
+}
+
 // WithMonorail registers a new Monorail client instance pointed at baseURL.
 func WithMonorail(c context.Context, baseURL string) context.Context {
 	client, err := getAsSelfOAuthClient(c)
@@ -526,7 +555,8 @@ func WithProdClients(ctx context.Context) context.Context {
 	ctx = WithCrRev(ctx, "https://cr-rev.appspot.com")
 	ctx = WithFindit(ctx, "https://findit-for-me.appspot.com")
 	// TODO: see if this will work with http:// prefix.
-	ctx = WithMilo(ctx, "luci-milo.appspot.com")
+	ctx = WithMilo(ctx)
+	// TODO: Buildbot, BuildInfo
 	ctx = WithMonorail(ctx, "https://monorail-prod.appspot.com")
 	ctx = WithTestResults(ctx, "https://test-results.appspot.com")
 

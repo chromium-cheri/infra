@@ -832,9 +832,11 @@ func (a *Analyzer) findImportantFailures(ctx context.Context, master *messages.M
 }
 
 // stepFailures returns the steps that have failed recently on builder builderName.
+// TODO: pass in the whole build message, instead of re-fetching it.
 func (a *Analyzer) stepFailures(ctx context.Context, master *messages.MasterLocation, builderName string, bID int64) ([]*messages.BuildStep, error) {
 	var err error // To avoid re-scoping b in the nested conditional below with a :=.
 	b, err := client.Build(ctx, master, builderName, bID)
+	logging.Errorf(ctx, "client.Build results: %v %v", err, b)
 	if err != nil || b == nil {
 		logging.Errorf(ctx, "Error fetching build %s/%s/%d: %v", master, builderName, bID, err)
 		return nil, err

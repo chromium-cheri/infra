@@ -81,20 +81,20 @@ func GetAnalyzeHandler(ctx *router.Context) {
 	a := analyzer.New(5, 100)
 	a.Gatekeeper = gkRules
 
-	if client.GetReader(c) == nil {
-		transport, err := auth.GetRPCTransport(c, auth.AsSelf, auth.WithScopes("https://www.googleapis.com/auth/gerritcodereview", "https://www.googleapis.com/auth/userinfo.email"))
-		if err != nil {
-			errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error getting transport: %v", err))
-			return
-		}
-
-		c = urlfetch.Set(c, transport)
-
-		miloReader := client.GetMilo(c)
-
-		memcachingReader := client.NewMemcacheReader(miloReader)
-		c = client.WithReader(c, memcachingReader)
+	//	if client.GetReader(c) == nil {
+	transport, err := auth.GetRPCTransport(c, auth.AsSelf, auth.WithScopes("https://www.googleapis.com/auth/gerritcodereview", "https://www.googleapis.com/auth/userinfo.email"))
+	if err != nil {
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error getting transport: %v", err))
+		return
 	}
+
+	c = urlfetch.Set(c, transport)
+
+	//miloReader := client.GetMilo(c)
+
+	//memcachingReader := client.NewMemcacheReader(miloReader)
+	//c = client.WithReader(c, memcachingReader)
+	//}
 
 	alerts := []messages.Alert{}
 	for _, treeCfg := range treeCfgs {
