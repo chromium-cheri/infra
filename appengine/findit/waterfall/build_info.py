@@ -37,5 +37,5 @@ class BuildInfo(object):  # pragma: no cover
     print 'Failed steps: %s' % ', '.join(self.failed_steps)
     print 'Passed steps: %s' % ', '.join(self.passed_steps)
     print 'Not-passed steps: %s' % ', '.join(self.not_passed_steps)
-    print 'Parent builder: %s' % ', '.join(self.parent_buildername)
-    print 'Parent master: %s' % ', '.join(self.parent_mastername)
+    print 'Parent builder: %s' % ', '.join(str(self.parent_buildername))
+    print 'Parent master: %s' % ', '.join(str(self.parent_mastername))

@@ -11,6 +11,7 @@ from libs import analysis_status
 from model.wf_analysis import WfAnalysis
 from gae_libs.pipeline_wrapper import pipeline_handlers
 from waterfall import build_failure_analysis_pipelines
+from waterfall import build_failure_services
 
 
 class BuildFailureAnalysisPipelinesTest(testing.AppengineTestCase):
@@ -143,9 +144,14 @@ class BuildFailureAnalysisPipelinesTest(testing.AppengineTestCase):
 
     self.assertTrue(need_analysis)
 
+  @mock.patch.object(
+      build_failure_services,
+      'GetBuildFailureInfo',
+      return_value={'failed': True,
+                    'chromium_revision': 'rev'})
   @mock.patch(
       'waterfall.build_failure_analysis_pipelines.AnalyzeBuildFailurePipeline')
-  def testStartPipelineForNewAnalysis(self, mocked_pipeline):
+  def testStartPipelineForNewAnalysis(self, mocked_pipeline, _):
     master_name = 'm'
     builder_name = 'b'
     build_number = 124
@@ -164,9 +170,14 @@ class BuildFailureAnalysisPipelinesTest(testing.AppengineTestCase):
     mocked_pipeline.assert_has_calls(
         [mock.call().start(queue_name=constants.DEFAULT_QUEUE)])
 
+  @mock.patch.object(
+      build_failure_services,
+      'GetBuildFailureInfo',
+      return_value={'failed': True,
+                    'chromium_revision': 'rev'})
   @mock.patch(
       'waterfall.build_failure_analysis_pipelines.AnalyzeBuildFailurePipeline')
-  def testNotStartPipelineForNewAnalysis(self, mocked_pipeline):
+  def testNotStartPipelineForNewAnalysis(self, mocked_pipeline, _):
     master_name = 'm'
     builder_name = 'b'
     build_number = 123
