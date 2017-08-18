@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d0b555b_84737bf7",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-18T05:56:22Z",
+      "side": 0,
+      "message": "Do we need to support the old format? If not, it would be great to add some explanation in CL description regarding those parser regex changes.",
+      "range": {
+        "startLine": 88,
+        "startChar": 59,
+        "endLine": 88,
+        "endChar": 70
+      },
+      "revId": "321123adade21b9101b2be03ced263d4c8626b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
