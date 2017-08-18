@@ -63,7 +63,8 @@ def _UpdateCulprit(repo_name,
                    revision,
                    revert_status=None,
                    revert_cl=None,
-                   skip_revert_reason=None):
+                   skip_revert_reason=None,
+                   sent_message=False):
   culprit = WfSuspectedCL.Get(repo_name, revision)
 
   culprit.should_be_reverted = True
@@ -76,8 +77,10 @@ def _UpdateCulprit(repo_name,
     culprit.revert_pipeline_id = None
 
   if revert_cl:
-    culprit.cr_notification_status = status.COMPLETED
     culprit.revert_created_time = time_util.GetUTCNow()
+
+  if sent_message:
+    culprit.cr_notification_status = status.COMPLETED
     culprit.cr_notification_time = time_util.GetUTCNow()
   culprit.put()
   return culprit
@@ -222,22 +225,31 @@ def _RevertCulprit(repo_name, revision):
 
   # 3. Add reviewers.
   sheriffs = rotations.current_sheriffs()
-  message = textwrap.dedent("""
-      Sheriffs, CL owner or CL reviewers:
+  add_reviewer_success = codereview.AddReviewers(revert_change_id, sheriffs)
 
-      Please confirm and "Quick L-G-T-M & CQ" this revert if it is correct.
-      If it is a false positive, please close it.
+  if culprit.cr_notification_status != status.COMPLETED:
+    message = textwrap.dedent("""
+        Sheriffs, CL owner or CL reviewers:
 
-      Findit (https://goo.gl/kROfz5) identified the original CL as the culprit
-      for failures in the build cycles as shown on:
-      https://findit-for-me.appspot.com/waterfall/culprit?key=%s""") % (
-      culprit.key.urlsafe())
-  success = codereview.AddReviewers(revert_change_id, sheriffs, message)
+        Please confirm and "Quick L-G-T-M & CQ" this revert if it is correct.
+        If it is a false positive, please close it.
 
-  if not success:  # pragma: no cover
+        Findit (https://goo.gl/kROfz5) identified the original CL as the culprit
+        for failures in the build cycles as shown on:
+        https://findit-for-me.appspot.com/waterfall/culprit?key=%s""") % (
+        culprit.key.urlsafe())
+    send_message_success = codereview.PostMessage(revert_change_id, message)
+    if not send_message_success:
+      _UpdateCulprit(repo_name, revision, status.ERROR)
+      logging.error('Failed to post message for revert of culprit %s/%s' % (
+          repo_name, revision))
+      return ERROR
+    _UpdateCulprit(repo_name, revision, sent_message=True)
+
+  if not add_reviewer_success:  # pragma: no cover
     _UpdateCulprit(repo_name, revision, status.ERROR)
-    logging.error('Failed to add reviewers or post message for revert of'
-                  ' culprit %s/%s' % (repo_name, revision))
+    logging.error('Failed to add reviewers for revert of culprit %s/%s' % (
+        repo_name, revision))
     return ERROR
 
   _UpdateCulprit(repo_name, revision, revert_status=status.COMPLETED)

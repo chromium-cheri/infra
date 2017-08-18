@@ -197,8 +197,8 @@ class GerritTest(testing.AppengineTestCase):
                                              '{}')
     self.assertTrue(
         self.gerrit.AddReviewers(change_id, [
-            'new@dummy.org', 'newtoo@dummy.org', 'old@dummy.org'
-        ], 'message'))
+            'new@dummy.org', 'newtoo@dummy.org', 'old@dummy.org',
+            'xxx@a.org@b.com'], 'message'))
 
   def testAddReviewerFailure(self):
     change_id = 'Iabc12345'
