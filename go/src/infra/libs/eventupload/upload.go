@@ -62,8 +62,8 @@ type Uploader struct {
 // client and bound to the provided TableDef.
 func NewUploader(client *bigquery.Client, t *tabledef.TableDef) *Uploader {
 	return &Uploader{
-		Uploader:  client.Dataset(t.DatasetId).Table(t.TableId).Uploader(),
-		DatasetID: t.DatasetId,
+		Uploader:  client.Dataset(t.Dataset.ID()).Table(t.TableId).Uploader(),
+		DatasetID: t.Dataset.ID(),
 		TableID:   t.TableId,
 	}
 }

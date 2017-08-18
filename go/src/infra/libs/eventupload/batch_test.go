@@ -23,8 +23,8 @@ import (
 )
 
 var testTable = &tabledef.TableDef{
-	DatasetId: "dataset",
-	TableId:   "table",
+	Dataset: tabledef.TableDef_RAW_EVENTS,
+	TableId: "table",
 }
 
 type fakeEvent struct {
