@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "937f5053_32914088",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-18T16:00:52Z",
+      "side": 1,
+      "message": "Nit: Update commit message",
+      "range": {
+        "startLine": 10,
+        "startChar": 17,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "b642d1ab1f8b7a3a14c14da6d0e610550c75132e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "808cc955_2da24c42",
+        "filename": "go/src/infra/libs/eventupload/batch.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-18T16:00:52Z",
+      "side": 1,
+      "message": "Nit: maybe just put sends on the next line.",
+      "range": {
+        "startLine": 18,
+        "startChar": 69,
+        "endLine": 18,
+        "endChar": 74
+      },
+      "revId": "b642d1ab1f8b7a3a14c14da6d0e610550c75132e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a16e3cfc_7d8331ac",
         "filename": "go/src/infra/libs/eventupload/batch.go",
         "patchSetId": 10
@@ -19,6 +65,40 @@
     },
     {
       "key": {
+        "uuid": "9fcf619f_ee3af684",
+        "filename": "go/src/infra/libs/eventupload/id.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-18T16:00:52Z",
+      "side": 1,
+      "message": "Nit: Since many of these comments run over one line anyway, can you split them so that they don\u0027t exceed the line length?",
+      "revId": "b642d1ab1f8b7a3a14c14da6d0e610550c75132e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a18ba83_41c5e410",
+        "filename": "go/src/infra/libs/eventupload/upload.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-18T16:00:52Z",
+      "side": 1,
+      "message": "Nit: same comment about the line-length on the comments. Here and elsewhere.",
+      "revId": "b642d1ab1f8b7a3a14c14da6d0e610550c75132e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f18c15f_b4b77347",
         "filename": "go/src/infra/libs/eventupload/upload.go",
         "patchSetId": 10
@@ -30,6 +110,23 @@
       "writtenOn": "2017-08-17T23:58:44Z",
       "side": 1,
       "message": "please mention that it has exactly one field, of type string, representing status of upload.\nOtherwise L154 will probably fail.",
+      "revId": "b642d1ab1f8b7a3a14c14da6d0e610550c75132e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d6cc17a_b92a63b0",
+        "filename": "go/src/infra/libs/eventupload/upload.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-18T16:00:52Z",
+      "side": 1,
+      "message": "Why not use an interface instead and implement a mock? That way we don\u0027t have to have test code mixed in.",
       "revId": "b642d1ab1f8b7a3a14c14da6d0e610550c75132e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
