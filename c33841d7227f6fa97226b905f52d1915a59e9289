@@ -39,6 +39,46 @@
       "revId": "c33841d7227f6fa97226b905f52d1915a59e9289",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acf1c94a_4724a4df",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-18T00:13:12Z",
+      "side": 1,
+      "message": "this code is dead",
+      "revId": "c33841d7227f6fa97226b905f52d1915a59e9289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb4ec345_b3411a97",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-18T00:13:12Z",
+      "side": 1,
+      "message": "it never returns an error",
+      "range": {
+        "startLine": 105,
+        "startChar": 90,
+        "endLine": 105,
+        "endChar": 95
+      },
+      "revId": "c33841d7227f6fa97226b905f52d1915a59e9289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
