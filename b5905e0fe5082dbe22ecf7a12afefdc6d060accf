@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b327b449_2da31494",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-18T01:10:23Z",
+      "side": 1,
+      "message": "https://apis-explorer.appspot.com/apis-explorer/?base\u003dhttps://11285-b5905e0-dot-cr-buildbucket-dev.appspot.com/_ah/api#p/buildbucket/v1/buildbucket.search?bucket\u003dluci.chromium.try\u0026creation_ts_low\u003d100\u0026_h\u003d1\u0026\nreturns HTTP 500, should return HTTP 400\n\nplease check that the datetime in both high and low are after the BEGINNING_OF_THE_WORLD",
+      "revId": "b5905e0fe5082dbe22ecf7a12afefdc6d060accf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
