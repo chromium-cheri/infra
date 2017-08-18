@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "fdffc65c_c5422087",
+        "filename": "go/src/infra/libs/eventupload/batch.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-18T17:23:42Z",
+      "side": 1,
+      "message": "Oh I see. My tab width was 8. I changed it. Nevermind...",
+      "parentUuid": "70a798b2_6f2332cc",
+      "range": {
+        "startLine": 18,
+        "startChar": 69,
+        "endLine": 18,
+        "endChar": 74
+      },
+      "revId": "b642d1ab1f8b7a3a14c14da6d0e610550c75132e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a16e3cfc_7d8331ac",
         "filename": "go/src/infra/libs/eventupload/batch.go",
         "patchSetId": 10
@@ -163,6 +187,24 @@
       "revId": "b642d1ab1f8b7a3a14c14da6d0e610550c75132e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b0ccc24_52496e6d",
+        "filename": "go/src/infra/libs/eventupload/id.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-18T17:23:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56b01668_148027a6",
+      "revId": "b642d1ab1f8b7a3a14c14da6d0e610550c75132e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -286,6 +328,24 @@
       "revId": "b642d1ab1f8b7a3a14c14da6d0e610550c75132e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4476e73_9031c2b5",
+        "filename": "go/src/infra/libs/eventupload/upload.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-18T17:23:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6d185240_b40059da",
+      "revId": "b642d1ab1f8b7a3a14c14da6d0e610550c75132e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

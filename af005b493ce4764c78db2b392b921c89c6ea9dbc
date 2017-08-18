@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b42cc6d0_6bcaabb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-18T17:23:42Z",
+      "side": 1,
+      "message": "You can delete this. This is no Upload method. Put() does this.",
+      "range": {
+        "startLine": 10,
+        "startChar": 17,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "af005b493ce4764c78db2b392b921c89c6ea9dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
