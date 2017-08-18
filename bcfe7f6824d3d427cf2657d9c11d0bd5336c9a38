@@ -368,6 +368,24 @@
       "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3908862_d0ca6af0",
+        "filename": "appengine/cr-buildbucket/test/service_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-08-18T00:25:57Z",
+      "side": 1,
+      "message": "Oh oops, I see. That makes sense. I could add an extra check early on in case the index is empty. I could also add another one at the end of the loop \"if entry_index \u003d\u003d -1\". What do you think?",
+      "parentUuid": "61d13b72_f54c2928",
+      "revId": "bcfe7f6824d3d427cf2657d9c11d0bd5336c9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
