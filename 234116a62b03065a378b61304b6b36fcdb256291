@@ -22,6 +22,30 @@
       "revId": "234116a62b03065a378b61304b6b36fcdb256291",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e23877be_5cff38a8",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-18T18:47:07Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t think we should make a separate metric for this. I believe it will make various queries that compare canary and non-canary builds look awkward.\n\u003e\n\u003e From monarch storage PoV, the proposed metrics structure will consume same amount of storage as a single \u0027buildbucket/builds/completed\u0027 metric with \u0027canary\u0027 field (it\u0027s same number of streams).\n\nAre you sure? Note that this metric does not have a builder field, so its cardinality is |buckets|*|result+failure_reason|*2\n\n\u003e I believe we should add \u0027canary\u0027 to \u0027buildbucket/builds/completed\u0027, but drop \u0027cancelation_reason\u0027 there (since it\u0027s already conveyed by \u0027failure_reason\u0027 or \u0027result\u0027, I think...).\n\ncancelation_reason is a reason why status\u003d\u003dCANCELED. It is not empty only iff status\u003d\u003dCANCELED\nif status\u003dCANCELED, failure_reason is \"\"",
+      "parentUuid": "f3185026_b041b874",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 58
+      },
+      "revId": "234116a62b03065a378b61304b6b36fcdb256291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
