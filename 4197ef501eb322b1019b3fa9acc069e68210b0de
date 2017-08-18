@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0a3c966_49b5be1b",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-18T15:57:00Z",
+      "side": 1,
+      "message": "i don\u0027t think this is needed",
+      "revId": "4197ef501eb322b1019b3fa9acc069e68210b0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1e17700_fb59b146",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-18T15:57:00Z",
+      "side": 1,
+      "message": "please remove debugging statements",
+      "revId": "4197ef501eb322b1019b3fa9acc069e68210b0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6939dc7e_d527b805",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/test/convert_data_pipeline_handler_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-18T15:57:00Z",
+      "side": 1,
+      "message": "don\u0027t think this is needed... you are not mocking anything in the setUp",
+      "revId": "4197ef501eb322b1019b3fa9acc069e68210b0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06b2e53f_a0ec8424",
+        "filename": "appengine/flake-predictor/main.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-18T15:57:00Z",
+      "side": 1,
+      "message": "Why was this necessary?",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "4197ef501eb322b1019b3fa9acc069e68210b0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
