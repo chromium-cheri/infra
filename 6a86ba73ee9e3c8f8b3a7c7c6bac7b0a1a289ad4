@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bc2efd81_42e42f12",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-18T19:48:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4859e6ab_5f17d670",
+      "range": {
+        "startLine": 47,
+        "startChar": 64,
+        "endLine": 47,
+        "endChar": 68
+      },
+      "revId": "6a86ba73ee9e3c8f8b3a7c7c6bac7b0a1a289ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd8d9194_cd2016a3",
         "filename": "go/src/infra/appengine/sheriff-o-matic/README.md",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-18T19:09:03Z",
       "side": 1,
       "message": "Long-term, it\u0027d be nice to move away from having to copy and paste miscellaneous data strings as part of the set up process. But this is a good call to include for now!",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 131
+      },
+      "revId": "6a86ba73ee9e3c8f8b3a7c7c6bac7b0a1a289ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "902e514c_42c74925",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-18T19:48:01Z",
+      "side": 1,
+      "message": "Yes, long-term we should put this information in version control rather than a settings page.",
+      "parentUuid": "dd8d9194_cd2016a3",
       "range": {
         "startLine": 133,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4749d2a7_38b83b0c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-18T19:48:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceeca896_7c47d840",
+      "range": {
+        "startLine": 146,
+        "startChar": 58,
+        "endLine": 146,
+        "endChar": 59
+      },
+      "revId": "6a86ba73ee9e3c8f8b3a7c7c6bac7b0a1a289ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30d81e5e_19be64f6",
         "filename": "go/src/infra/appengine/sheriff-o-matic/README.md",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "6a86ba73ee9e3c8f8b3a7c7c6bac7b0a1a289ad4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b20d087b_b393d8bf",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-18T19:48:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30d81e5e_19be64f6",
+      "range": {
+        "startLine": 188,
+        "startChar": 23,
+        "endLine": 188,
+        "endChar": 24
+      },
+      "revId": "6a86ba73ee9e3c8f8b3a7c7c6bac7b0a1a289ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
