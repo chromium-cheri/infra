@@ -19,5 +19,10 @@ class GradeModelTest(AppengineTestCase):
           'https://chromium.googlesource.com/chromium/src.git/+/7b1c46d4cb2783c9f12982b199a2ecfce334bb35'), # pylint: disable=line-too-long
         '7b1c46d4cb2783c9f12982b199a2ecfce334bb35')
 
-    with self.assertRaises(AssertionError):
+    self.assertEqual(
+        grade_model.GetCommitKeyFromUrl(
+            'https://chromium.googlesource.com/angle/angle.git/+/cccf2b0029b3e223f111594bbd4af054fb0b1fad'), # pylint: disable=line-too-long
+        'cccf2b0029b3e223f111594bbd4af054fb0b1fad')
+
+    with self.assertRaises(ValueError):
       grade_model.GetCommitKeyFromUrl('https://www.google.com/')
