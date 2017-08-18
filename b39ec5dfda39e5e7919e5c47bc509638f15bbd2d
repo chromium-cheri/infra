@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd520f73_e3284505",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-08-18T14:56:43Z",
+      "side": 1,
+      "message": "This goes in the top import block.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "b39ec5dfda39e5e7919e5c47bc509638f15bbd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "348105e4_bb3d644e",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-08-18T14:56:43Z",
+      "side": 1,
+      "message": "Could we just match on the 40 character SHA1 hash? That would be insensitive to URL format.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 79
+      },
+      "revId": "b39ec5dfda39e5e7919e5c47bc509638f15bbd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
