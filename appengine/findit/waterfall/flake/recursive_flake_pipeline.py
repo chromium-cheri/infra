@@ -18,6 +18,8 @@ from waterfall import swarming_util
 from waterfall import waterfall_config
 from waterfall.flake import flake_analysis_util
 from waterfall.flake import flake_constants
+from waterfall.flake.analyze_flake_for_build_number_pipeline import (
+    AnalyzeFlakeForBuildNumberPipeline)
 from waterfall.flake.next_build_number_pipeline import NextBuildNumberPipeline
 from waterfall.flake.save_last_attempted_swarming_task_id_pipeline import (
     SaveLastAttemptedSwarmingTaskIdPipeline)
@@ -176,36 +178,6 @@ def _CanEstimateExecutionTimeFromReferenceSwarmingTask(swarming_task):
           swarming_task.started_time and swarming_task.completed_time and
           swarming_task.tests_statuses and swarming_task.parameters and
           swarming_task.parameters.get('iterations_to_rerun'))
-
-
-def _GetHardTimeoutSeconds(master_name, builder_name, reference_build_number,
-                           step_name, iterations_to_rerun):
-  flake_settings = waterfall_config.GetCheckFlakeSettings()
-  flake_swarming_settings = flake_settings.get('swarming_rerun', {})
-  reference_task = WfSwarmingTask.Get(master_name, builder_name,
-                                      reference_build_number, step_name)
-
-  if _CanEstimateExecutionTimeFromReferenceSwarmingTask(reference_task):
-    delta = reference_task.completed_time - reference_task.started_time
-    execution_time = delta.total_seconds()
-    number_of_tests = len(reference_task.tests_statuses)
-    number_of_iterations = reference_task.parameters['iterations_to_rerun']
-    time_per_test_per_iteration = (execution_time /
-                                   (number_of_iterations * number_of_tests))
-    estimated_execution_time = int(
-        (time_per_test_per_iteration * iterations_to_rerun))
-  else:
-    # Use default settings if the reference task is unavailable or malformed.
-    estimated_execution_time = flake_swarming_settings.get(
-        'per_iteration_timeout_seconds', 60) * iterations_to_rerun
-
-  # To account for variance and pending time, use a factor of 2x estimated
-  # execution time.
-  estimated_time_needed = estimated_execution_time * 2
-
-  return min(
-      max(estimated_time_needed, flake_constants.ONE_HOUR_IN_SECONDS),
-      flake_constants.MAX_TIMEOUT_SECONDS)
 
 
 def _IsFinished(next_build_number, earliest_build_number, latest_build_number,
@@ -399,9 +371,6 @@ class RecursiveFlakePipeline(BasePipeline):
 
     iterations = flake_analysis_util.GetIterationsToRerun(
         user_specified_iterations, analysis)
-    hard_timeout_seconds = _GetHardTimeoutSeconds(
-        self.master_name, self.builder_name, self.triggering_build_number,
-        self.step_name, iterations)
     actual_run_build_number = _GetBestBuildNumberToRun(
         self.master_name, self.builder_name, preferred_run_build_number,
         self.step_name, self.test_name, lower_bound_build_number,
@@ -428,53 +397,30 @@ class RecursiveFlakePipeline(BasePipeline):
     can_start_analysis = (swarming_util.BotsAvailableForTask(step_metadata) if
                           retries <= flake_constants.MAX_RETRY_TIMES else True)
     if can_start_analysis:
-      # Bots are available or pipeline starts off peak hours,
-      # trigger the task.
-      logging.info(('%s/%s/%s/%s/%s Bots are avialable to analyze build '
-                    '%s with %s iterations and %dsec timeout'),
-                   analysis.master_name, analysis.builder_name,
-                   analysis.build_number, analysis.step_name,
-                   analysis.test_name, actual_run_build_number, iterations,
-                   hard_timeout_seconds)
-
-      task_id = yield TriggerFlakeSwarmingTaskPipeline(
-          self.master_name,
-          self.builder_name,
-          actual_run_build_number,
-          self.step_name, [self.test_name],
-          iterations,
-          hard_timeout_seconds,
-          force=force)
-
       with pipeline.InOrder():
-        yield SaveLastAttemptedSwarmingTaskIdPipeline(
-            analysis_urlsafe_key, task_id, actual_run_build_number)
-
-        yield ProcessFlakeSwarmingTaskResultPipeline(
-            self.master_name, self.builder_name, actual_run_build_number,
-            self.step_name, task_id, self.triggering_build_number,
-            self.test_name, analysis.version_number)
-
-        yield UpdateFlakeAnalysisDataPointsPipeline(analysis_urlsafe_key,
-                                                    actual_run_build_number)
+        yield AnalyzeFlakeForBuildNumberPipeline(
+            analysis_urlsafe_key,
+            actual_run_build_number,
+            user_specified_iterations=user_specified_iterations,
+            rerun=force)
 
         next_build_number = yield NextBuildNumberPipeline(
             analysis.key.urlsafe(), actual_run_build_number,
             lower_bound_build_number, upper_bound_build_number,
             user_specified_iterations)
 
-      yield RecursiveFlakePipeline(
-          analysis_urlsafe_key,
-          next_build_number,
-          lower_bound_build_number,
-          upper_bound_build_number,
-          user_specified_iterations,
-          step_metadata=step_metadata,
-          manually_triggered=manually_triggered,
-          use_nearby_neighbor=use_nearby_neighbor,
-          previous_build_number=actual_run_build_number,
-          retries=retries,
-          force=force)
+        yield RecursiveFlakePipeline(
+            analysis_urlsafe_key,
+            next_build_number,
+            lower_bound_build_number,
+            upper_bound_build_number,
+            user_specified_iterations,
+            step_metadata=step_metadata,
+            manually_triggered=manually_triggered,
+            use_nearby_neighbor=use_nearby_neighbor,
+            previous_build_number=actual_run_build_number,
+            retries=retries,
+            force=force)
     else:  # Can't start analysis, reschedule.
       retries += 1
       pipeline_job = RecursiveFlakePipeline(

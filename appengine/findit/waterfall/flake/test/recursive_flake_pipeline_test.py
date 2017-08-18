@@ -17,6 +17,8 @@ from waterfall import swarming_util
 from waterfall.flake import flake_constants
 from waterfall.flake import recursive_flake_pipeline
 
+from waterfall.flake.analyze_flake_for_build_number_pipeline import (
+    AnalyzeFlakeForBuildNumberPipeline)
 from waterfall.flake.finish_build_analysis_pipeline import (
     FinishBuildAnalysisPipeline)
 from waterfall.flake.initialize_flake_try_job_pipeline import (
@@ -48,13 +50,10 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
   def testRecursiveFlakePipeline(self, *_):
     master_name = 'm'
     builder_name = 'b'
-    master_build_number = 100
     build_number = 100
-    run_build_number = 100
     step_name = 's'
     test_name = 't'
     queue_name = constants.DEFAULT_QUEUE
-    task_id = 'task_id'
 
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
@@ -68,34 +67,11 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     task.put()
 
     self.MockPipeline(
-        recursive_flake_pipeline.TriggerFlakeSwarmingTaskPipeline,
-        'task_id',
-        expected_args=[
-            master_name, builder_name, run_build_number, step_name, [test_name],
-            100, 3 * 60 * 60
-        ],
-        expected_kwargs={'force': False})
-
-    self.MockPipeline(
-        SaveLastAttemptedSwarmingTaskIdPipeline,
-        '',
-        expected_args=[analysis.key.urlsafe(), task_id, run_build_number],
-        expected_kwargs={})
-
-    self.MockPipeline(
-        recursive_flake_pipeline.ProcessFlakeSwarmingTaskResultPipeline,
-        'test_result_future',
-        expected_args=[
-            master_name, builder_name, run_build_number, step_name, task_id,
-            master_build_number, test_name, analysis.version_number
-        ],
-        expected_kwargs={})
-
-    self.MockPipeline(
-        UpdateFlakeAnalysisDataPointsPipeline,
-        '',
-        expected_args=[analysis.key.urlsafe(), run_build_number],
-        expected_kwargs={})
+        AnalyzeFlakeForBuildNumberPipeline,
+        'future',
+        expected_args=[analysis.key.urlsafe(), build_number],
+        expected_kwargs={'rerun': False,
+                         'user_specified_iterations': None})
 
     self.MockPipeline(
         NextBuildNumberPipeline,
@@ -126,7 +102,6 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     step_name = 's'
     test_name = 't'
     queue_name = constants.DEFAULT_QUEUE
-    task_id = 'task_id'
 
     analysis = MasterFlakeAnalysis.Create(
         master_name, builder_name, master_build_number, step_name, test_name)
@@ -140,34 +115,13 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     task.put()
 
     self.MockPipeline(
-        recursive_flake_pipeline.TriggerFlakeSwarmingTaskPipeline,
-        'task_id',
-        expected_args=[
-            master_name, builder_name, run_build_number, step_name, [test_name],
-            iterations_to_rerun, 3 * 60 * 60
-        ],
-        expected_kwargs={'force': False})
-
-    self.MockPipeline(
-        SaveLastAttemptedSwarmingTaskIdPipeline,
-        '',
-        expected_args=[analysis.key.urlsafe(), task_id, run_build_number],
-        expected_kwargs={})
-
-    self.MockPipeline(
-        recursive_flake_pipeline.ProcessFlakeSwarmingTaskResultPipeline,
-        'test_result_future',
-        expected_args=[
-            master_name, builder_name, run_build_number, step_name, task_id,
-            master_build_number, test_name, analysis.version_number
-        ],
-        expected_kwargs={})
-
-    self.MockPipeline(
-        UpdateFlakeAnalysisDataPointsPipeline,
-        '',
+        AnalyzeFlakeForBuildNumberPipeline,
+        'future',
         expected_args=[analysis.key.urlsafe(), run_build_number],
-        expected_kwargs={})
+        expected_kwargs={
+            'rerun': False,
+            'user_specified_iterations': iterations_to_rerun
+        })
 
     self.MockPipeline(
         NextBuildNumberPipeline,
@@ -200,7 +154,6 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     step_name = 's'
     test_name = 't'
     queue_name = constants.DEFAULT_QUEUE
-    task_id = 'task_id'
 
     analysis = MasterFlakeAnalysis.Create(
         master_name, builder_name, master_build_number, step_name, test_name)
@@ -214,33 +167,11 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     task.put()
 
     self.MockPipeline(
-        recursive_flake_pipeline.TriggerFlakeSwarmingTaskPipeline,
-        'task_id',
-        expected_args=[
-            master_name, builder_name, run_build_number, step_name, [test_name],
-            master_build_number, 3 * 60 * 60
-        ],
-        expected_kwargs={'force': False})
-
-    self.MockPipeline(
-        SaveLastAttemptedSwarmingTaskIdPipeline,
-        '',
-        expected_args=[analysis.key.urlsafe(), task_id, run_build_number],
-        expected_kwargs={})
-
-    self.MockPipeline(
-        recursive_flake_pipeline.ProcessFlakeSwarmingTaskResultPipeline,
-        'test_result_future',
-        expected_args=[
-            master_name, builder_name, run_build_number, step_name, task_id,
-            master_build_number, test_name, analysis.version_number
-        ],
-        expected_kwargs={})
-
-    self.MockPipeline(
-        UpdateFlakeAnalysisDataPointsPipeline,
-        '',
-        expected_args=[analysis.key.urlsafe(), run_build_number])
+        AnalyzeFlakeForBuildNumberPipeline,
+        'future',
+        expected_args=[analysis.key.urlsafe(), run_build_number],
+        expected_kwargs={'rerun': False,
+                         'user_specified_iterations': None})
 
     self.MockPipeline(
         NextBuildNumberPipeline,
@@ -273,7 +204,6 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     step_name = 's'
     test_name = 't'
     queue_name = constants.DEFAULT_QUEUE
-    task_id = 'task_id'
 
     analysis = MasterFlakeAnalysis.Create(
         master_name, builder_name, master_build_number, step_name, test_name)
@@ -287,34 +217,11 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     task.put()
 
     self.MockPipeline(
-        recursive_flake_pipeline.TriggerFlakeSwarmingTaskPipeline,
-        'task_id',
-        expected_args=[
-            master_name, builder_name, run_build_number, step_name, [test_name],
-            master_build_number, 3 * 60 * 60
-        ],
-        expected_kwargs={'force': True})
-
-    self.MockPipeline(
-        SaveLastAttemptedSwarmingTaskIdPipeline,
-        '',
-        expected_args=[analysis.key.urlsafe(), task_id, run_build_number],
-        expected_kwargs={})
-
-    self.MockPipeline(
-        recursive_flake_pipeline.ProcessFlakeSwarmingTaskResultPipeline,
-        'test_result_future',
-        expected_args=[
-            master_name, builder_name, run_build_number, step_name, task_id,
-            master_build_number, test_name, analysis.version_number
-        ],
-        expected_kwargs={})
-
-    self.MockPipeline(
-        UpdateFlakeAnalysisDataPointsPipeline,
-        '',
+        AnalyzeFlakeForBuildNumberPipeline,
+        'future',
         expected_args=[analysis.key.urlsafe(), run_build_number],
-        expected_kwargs={})
+        expected_kwargs={'rerun': True,
+                         'user_specified_iterations': None})
 
     self.MockPipeline(
         NextBuildNumberPipeline,
@@ -349,7 +256,6 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     step_name = 's'
     test_name = 't'
     queue_name = constants.DEFAULT_QUEUE
-    task_id = 'task_id'
 
     analysis = MasterFlakeAnalysis.Create(
         master_name, builder_name, master_build_number, step_name, test_name)
@@ -363,21 +269,11 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     task.put()
 
     self.MockPipeline(
-        recursive_flake_pipeline.TriggerFlakeSwarmingTaskPipeline,
-        'task_id',
-        expected_args=[
-            master_name, builder_name, run_build_number, step_name, [test_name]
-        ],
-        expected_kwargs={})
-
-    self.MockPipeline(
-        recursive_flake_pipeline.ProcessFlakeSwarmingTaskResultPipeline,
-        'test_result_future',
-        expected_args=[
-            master_name, builder_name, run_build_number, step_name, task_id,
-            master_build_number, test_name, analysis.version_number
-        ],
-        expected_kwargs={})
+        AnalyzeFlakeForBuildNumberPipeline,
+        'future',
+        expected_args=[analysis.key.urlsafe(), run_build_number],
+        expected_kwargs={'rerun': False,
+                         'user_specified_iterations': None})
 
     self.MockPipeline(
         NextBuildNumberPipeline,
@@ -563,13 +459,10 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
   def testRetriesExceedMax(self, mock_flake_swarming_task, *_):
     master_name = 'm'
     builder_name = 'b'
-    master_build_number = 100
     build_number = 100
-    run_build_number = 100
     step_name = 's'
     test_name = 't'
     queue_name = constants.DEFAULT_QUEUE
-    task_id = 'task_id'
 
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
@@ -584,34 +477,11 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     mock_flake_swarming_task.return_value = task
 
     self.MockPipeline(
-        recursive_flake_pipeline.TriggerFlakeSwarmingTaskPipeline,
-        'task_id',
-        expected_args=[
-            master_name, builder_name, run_build_number, step_name, [test_name],
-            100, 3 * 60 * 60
-        ],
-        expected_kwargs={'force': False})
-
-    self.MockPipeline(
-        SaveLastAttemptedSwarmingTaskIdPipeline,
-        '',
-        expected_args=[analysis.key.urlsafe(), task_id, build_number],
-        expected_kwargs={})
-
-    self.MockPipeline(
-        recursive_flake_pipeline.ProcessFlakeSwarmingTaskResultPipeline,
-        'test_result_future',
-        expected_args=[
-            master_name, builder_name, run_build_number, step_name, task_id,
-            master_build_number, test_name, analysis.version_number
-        ],
-        expected_kwargs={})
-
-    self.MockPipeline(
-        UpdateFlakeAnalysisDataPointsPipeline,
-        '',
+        AnalyzeFlakeForBuildNumberPipeline,
+        'future',
         expected_args=[analysis.key.urlsafe(), build_number],
-        expected_kwargs={})
+        expected_kwargs={'rerun': False,
+                         'user_specified_iterations': None})
 
     self.MockPipeline(
         NextBuildNumberPipeline,
@@ -642,7 +512,6 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     step_name = 's'
     test_name = 't'
     queue_name = constants.DEFAULT_QUEUE
-    task_id = 'task_id'
 
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
                                           build_number, step_name, test_name)
@@ -656,37 +525,12 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     task.put()
 
     self.MockPipeline(
-        recursive_flake_pipeline.TriggerFlakeSwarmingTaskPipeline,
-        'task_id',
-        expected_args=[
-            master_name, builder_name,
-            int(build_number), step_name, [test_name], 100, 3 * 60 * 60
-        ],
-        expected_kwargs={'force': False})
-
-    self.MockPipeline(
-        SaveLastAttemptedSwarmingTaskIdPipeline,
-        '',
-        expected_args=[analysis.key.urlsafe(), task_id,
-                       int(build_number)],
-        expected_kwargs={})
-
-    self.MockPipeline(
-        recursive_flake_pipeline.ProcessFlakeSwarmingTaskResultPipeline,
-        'test_result_future',
-        expected_args=[
-            master_name, builder_name,
-            int(build_number), step_name, task_id,
-            int(build_number), test_name, analysis.version_number
-        ],
-        expected_kwargs={})
-
-    self.MockPipeline(
-        UpdateFlakeAnalysisDataPointsPipeline,
-        '',
+        AnalyzeFlakeForBuildNumberPipeline,
+        'future',
         expected_args=[analysis.key.urlsafe(),
                        int(build_number)],
-        expected_kwargs={})
+        expected_kwargs={'rerun': False,
+                         'user_specified_iterations': None})
 
     self.MockPipeline(
         NextBuildNumberPipeline,
