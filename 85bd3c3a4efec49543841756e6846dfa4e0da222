@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c8cc5b1c_2bebcc74",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T18:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4120ab36_0c3b8116",
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34d6d518_d787b49e",
         "filename": "go/src/infra/libs/bqschema/buildevent/completedbuild.go",
         "patchSetId": 10
@@ -39,6 +57,30 @@
       "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5748e6fa_8bc1e061",
+        "filename": "go/src/infra/libs/bqschema/buildevent/completedbuild.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T18:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34d6d518_d787b49e",
+      "range": {
+        "startLine": 18,
+        "startChar": 30,
+        "endLine": 18,
+        "endChar": 42
+      },
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +187,24 @@
     },
     {
       "key": {
+        "uuid": "07f8bf8d_38948297",
+        "filename": "go/src/infra/libs/bqschema/buildevent/completedstep.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T18:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91926b71_68a883ce",
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f68aec55_5a354af8",
         "filename": "go/src/infra/libs/bqschema/buildevent/completedstep.go",
         "patchSetId": 10
@@ -168,6 +228,30 @@
     },
     {
       "key": {
+        "uuid": "a1295f52_5a4f4430",
+        "filename": "go/src/infra/libs/bqschema/buildevent/completedstep.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T18:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f68aec55_5a354af8",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55031cd5_624d0ef2",
         "filename": "go/src/infra/libs/bqschema/buildevent/completedstep.go",
         "patchSetId": 10
@@ -185,6 +269,24 @@
     },
     {
       "key": {
+        "uuid": "db12f850_06e21dd8",
+        "filename": "go/src/infra/libs/bqschema/buildevent/completedstep.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T18:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55031cd5_624d0ef2",
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "930604fc_4924ac0c",
         "filename": "go/src/infra/libs/bqschema/buildevent/generate.go",
         "patchSetId": 10
@@ -196,6 +298,30 @@
       "writtenOn": "2017-08-16T23:35:33Z",
       "side": 1,
       "message": "let\u0027s make \"legacy\" a suffix here too?",
+      "range": {
+        "startLine": 10,
+        "startChar": 96,
+        "endLine": 10,
+        "endChar": 117
+      },
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79e1051c_ad3c6831",
+        "filename": "go/src/infra/libs/bqschema/buildevent/generate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T18:19:18Z",
+      "side": 1,
+      "message": "Next CL these filenames will be automatically generated, but will still have \"legacy\" prefix b/c of struct name. I\u0027ll change the struct name, I guess.",
+      "parentUuid": "930604fc_4924ac0c",
       "range": {
         "startLine": 10,
         "startChar": 96,
@@ -248,6 +374,48 @@
     },
     {
       "key": {
+        "uuid": "8d832708_cfcf1e57",
+        "filename": "go/src/infra/libs/bqschema/buildevent/generate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T18:19:18Z",
+      "side": 1,
+      "message": "(a) I\u0027d like a single \"go install\" command.\n(b) I actually prefer \"generate.go\" so there\u0027s a single place to look to answer the question, \"what will be generated in this package?\"",
+      "parentUuid": "e7ad6ce9_9c78ca4f",
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91415e0d_c4ce2955",
+        "filename": "go/src/infra/libs/bqschema/buildevent/generate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T18:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "355f8474_3e7affff",
+      "range": {
+        "startLine": 11,
+        "startChar": 95,
+        "endLine": 11,
+        "endChar": 101
+      },
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f64f424_2280302c",
         "filename": "go/src/infra/tools/bqschemaupdater/rawevents/legacy_build_completed.json",
         "patchSetId": 10
@@ -262,6 +430,24 @@
       "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac64be0c_9979a5bb",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/legacy_build_completed.json",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T18:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f64f424_2280302c",
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -282,6 +468,24 @@
     },
     {
       "key": {
+        "uuid": "4aeaa773_b782dd93",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/legacy_build_completed.json",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T18:19:18Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c33a79ba_547ab9e0",
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41012457_3f724214",
         "filename": "go/src/infra/tools/bqschemaupdater/rawevents/legacy_completed_build.json",
         "patchSetId": 10
@@ -293,6 +497,24 @@
       "writtenOn": "2017-08-16T23:35:33Z",
       "side": 1,
       "message": "why type is not string?",
+      "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19baad77_be8aac71",
+        "filename": "go/src/infra/tools/bqschemaupdater/rawevents/legacy_completed_build.json",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-18T18:19:18Z",
+      "side": 1,
+      "message": "(wasn\u0027t emitting default values, am now).",
+      "parentUuid": "41012457_3f724214",
       "revId": "85bd3c3a4efec49543841756e6846dfa4e0da222",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
