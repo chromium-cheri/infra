@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "225a9a87_4322ebe7",
+        "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-19T04:36:00Z",
+      "side": 1,
+      "message": "Return?",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 76
+      },
+      "revId": "a22e9a482a1e604d8712abc9bd6ab45b24749f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40a7543b_a6ef16a1",
+        "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-19T04:36:00Z",
+      "side": 1,
+      "message": "Let\u0027s remove if we don\u0027t support Windows?",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 66
+      },
+      "revId": "a22e9a482a1e604d8712abc9bd6ab45b24749f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
