@@ -17,9 +17,9 @@ type LogDogFlags struct {
 	GlobalTags             streamproto.TagMap `json:"global_tags"`
 	LogDogOnly             bool               `json:"logdog_only"`
 	LogDogSendIOKeepAlives bool               `json:"send_io_keepalives"`
+	ServiceAccount         string             `json:"serivce_account"`
 
-	FilePath               string `json:"file_path"`
-	ServiceAccountJSONPath string `json:"service_account_json_path"`
+	FilePath string `json:"file_path"`
 }
 
 func (p *LogDogFlags) register(fs *flag.FlagSet) {
@@ -43,16 +43,16 @@ func (p *LogDogFlags) register(fs *flag.FlagSet) {
 		"logdog-debug-out-file",
 		"",
 		"If specified, write all generated logs to this path instead of sending them.")
-	fs.StringVar(
-		&p.ServiceAccountJSONPath,
-		"logdog-service-account-json-path",
-		"",
-		"If specified, use the service account JSON file at this path. Otherwise, autodetect.")
 	fs.Var(
 		&p.GlobalTags,
 		"logdog-tag",
 		"Specify key[=value] tags to be applied to all log streams. Individual streams may override. Can "+
 			"be specified multiple times.")
+	fs.StringVar(
+		&p.ServiceAccount,
+		"logdog-service-account",
+		"",
+		"Use the specified LogDog service account instead of local authentication.")
 }
 
 // Active returns true iff LogDog is active for this run.
@@ -103,6 +103,6 @@ func (p *LogDogFlags) Dump() []string {
 	ret.boolean("logdog-only", p.LogDogOnly)
 	ret.boolean("logdog-send-io-keepalives", p.LogDogSendIOKeepAlives)
 	ret.str("logdog-debug-out-file", p.FilePath)
-	ret.str("logdog-service-account-json-path", p.ServiceAccountJSONPath)
+	ret.str("logdog-service-account", p.ServiceAccount)
 	return ret
 }
