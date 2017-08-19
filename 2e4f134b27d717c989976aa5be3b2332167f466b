@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0556ac7_d8ba80ff",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-19T00:07:53Z",
+      "side": 1,
+      "message": "Though it\u0027s very unlikely that cls from 2 different repos will have the same git_hash, but still I don\u0027t think to just compare the commit is a good way, we should also compare the repo_url.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "2e4f134b27d717c989976aa5be3b2332167f466b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
