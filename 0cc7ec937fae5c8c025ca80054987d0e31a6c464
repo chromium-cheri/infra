@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a82736d3_cde1fea8",
+        "filename": "go/src/infra/tools/kitchen/cookflags/logdog_flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-08-19T01:00:49Z",
+      "side": 1,
+      "message": "Maybe we should  use this for ALL kitchen operations, since we may need \"LUCI emulation mode\" for BigQuery stuff too.\n\nSo kitchen can be called in one of the two modes:\n\nkitchen -pkey-system-account \u003cpath to JSON\u003e\nkitchen -luci-system-account system\n\nAnd the decision can be done in c.systemAuthenticator() (which will be reused for BigQuery stuff)",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "0cc7ec937fae5c8c025ca80054987d0e31a6c464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
