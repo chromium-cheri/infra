@@ -42,6 +42,8 @@ type CookFlags struct {
 	RecipeName string `json:"recipe_name"`
 	WorkDir    string `json:"work_dir"`
 
+	SystemAccount string `json:"system_account"`
+
 	LogDogFlags LogDogFlags `json:"logdog_flags"`
 }
 
@@ -143,6 +145,11 @@ func (c *CookFlags) Register(fs *flag.FlagSet) {
 		"",
 		"An optional URL to the build, which can be used to link to the build in LogDog.")
 
+	fs.StringVar(&c.SystemAccount,
+		"system-account",
+		"",
+		"If present, use this LUCI context account for system-level operations. Will likely be 'system'.")
+
 	c.LogDogFlags.register(fs)
 }
 
@@ -168,6 +175,7 @@ func (c *CookFlags) Dump() []string {
 
 	ret.list("prefix-path-env", c.PrefixPathENV)
 	ret.stringMap("set-env-abspath", c.SetEnvAbspath)
+	ret.str("system-account", c.SystemAccount)
 
 	return append(ret, c.LogDogFlags.Dump()...)
 }
