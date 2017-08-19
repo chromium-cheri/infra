@@ -22,6 +22,30 @@
       "revId": "0cc7ec937fae5c8c025ca80054987d0e31a6c464",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6168a5d_33382898",
+        "filename": "go/src/infra/tools/kitchen/cookflags/logdog_flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-19T01:09:21Z",
+      "side": 1,
+      "message": "OK, that sounds like a good idea.\n\nI went with: \"-luci-system-account-json\" b/c it renders immediately after \"-luci-system-account\", so it\u0027s more clearly associated as an alternative option.",
+      "parentUuid": "a82736d3_cde1fea8",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "0cc7ec937fae5c8c025ca80054987d0e31a6c464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
