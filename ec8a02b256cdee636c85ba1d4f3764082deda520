@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b86a1c7b_235788fd",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-19T00:11:39Z",
+      "side": 1,
+      "message": "Can you explain the lines_old and lines_new here? maybe a comment why it can improve the results?",
+      "range": {
+        "startLine": 119,
+        "startChar": 12,
+        "endLine": 119,
+        "endChar": 21
+      },
+      "revId": "ec8a02b256cdee636c85ba1d4f3764082deda520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
