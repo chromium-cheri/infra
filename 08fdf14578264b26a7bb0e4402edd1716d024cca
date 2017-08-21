@@ -46,6 +46,30 @@
       "revId": "08fdf14578264b26a7bb0e4402edd1716d024cca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "734ae9c6_2514da32",
+        "filename": "packages/infra_libs/setup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-21T15:22:45Z",
+      "side": 1,
+      "message": "Ack. Thanks for explaining. I\u0027ve just usually bumped patch version and has never given a thought to why. Your approach is a lot saner.",
+      "parentUuid": "d9d8d23a_36d49ac3",
+      "range": {
+        "startLine": 9,
+        "startChar": 15,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "08fdf14578264b26a7bb0e4402edd1716d024cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
