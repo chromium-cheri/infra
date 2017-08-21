@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6c217257_0e40ba65",
+        "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-21T23:49:54Z",
+      "side": 1,
+      "message": "good catch, the not analysis.result should be the same as analysis.failed, since even when we don\u0027t find anything, the result is still {\u0027found\u0027: false}. I will delete the analysis.result.\n\nand moving this checkout to PublishResult at the very beginning.",
+      "parentUuid": "a58e9ed7_7d2d400c",
+      "revId": "6b4831a448ef6733718b66dd8af0323a7daf3549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2686ae7a_4569f8c9",
         "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-08-21T21:24:23Z",
       "side": 1,
       "message": "Some of this feels like the wrong place to be doing this. Why do we ever store the regression range in the first place? Why don\u0027t we add these other fields where we are doing that now?\n\nIf there is a good reason to do it here that\u0027s fine, but I\u0027m curious as to why this would be needed.",
+      "revId": "6b4831a448ef6733718b66dd8af0323a7daf3549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61ab3e30_b1884466",
+        "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-21T23:49:54Z",
+      "side": 1,
+      "message": "This is because for crash and fracas, the regression range is also a result from Predator, so we define a Culprit class which contains regression range as a result. The code is writing in a way that all clients has same format of Culprit. https://cs.chromium.org/chromium/infra/appengine/predator/analysis/predator.py?q\u003dpredator\u0026sq\u003df:%5E(infra%7Cbuild)/+package:chromium\u0026l\u003d1\n\nI can change the logic if you want.",
+      "parentUuid": "2686ae7a_4569f8c9",
       "revId": "6b4831a448ef6733718b66dd8af0323a7daf3549",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
