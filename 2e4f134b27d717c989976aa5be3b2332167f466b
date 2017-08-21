@@ -22,6 +22,30 @@
       "revId": "2e4f134b27d717c989976aa5be3b2332167f466b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb5f525b_35d18353",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-21T21:03:55Z",
+      "side": 1,
+      "message": "How about this approach? It compares the whole URL while avoiding the \u0027.git\u0027 problem.",
+      "parentUuid": "e0556ac7_d8ba80ff",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "2e4f134b27d717c989976aa5be3b2332167f466b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
