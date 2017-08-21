@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import copy
 import json
 import logging
 
@@ -81,6 +82,36 @@ class PredatorForClusterfuzz(PredatorApp):
   def GetCrashData(self, raw_crash_data):
     """Gets ``ClusterfuzzData`` from ``raw_crash_data``."""
     return ClusterfuzzData(raw_crash_data)
+
+  def ResultMessageToClient(self, crash_identifiers):
+    """Converts culprit into publishable result to client.
+
+    Args:
+      crash_identifiers (dict): Dict containing identifiers that can uniquely
+        identify CrashAnalysis entity.
+
+    Returns:
+      A dict of the given ``crash_identifiers``, this model's
+      ``client_id``, and a publishable version of this model's ``result``.
+    """
+    analysis = self.GetAnalysis(crash_identifiers)
+    if not analysis or not analysis.result or analysis.failed:
+      logging.info('Can\'t publish result to %s because analysis failed:\n%s',
+                   self.client_id, repr(crash_identifiers))
+      return
+
+    result = copy.deepcopy(analysis.result)
+    result['feedback_url'] = analysis.feedback_url
+    if 'regression_range' in result:
+      del result['regression_range']
+
+    result['error_message'] = analysis.error_name
+
+    return {
+        'crash_identifiers': crash_identifiers,
+        'client_id': self.client_id,
+        'result': result
+    }
 
   def MessageToTryBot(self, crash_identifiers):
     """Gets messages to push to try bot topic."""
