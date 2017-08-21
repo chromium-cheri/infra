@@ -22,6 +22,30 @@
       "revId": "72b6602d57489d06a470bbe130addbb1e1f14a99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8f96c61_f3c3c720",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-21T23:28:29Z",
+      "side": 1,
+      "message": "Yes, FinishBuildAnalysisPipeline wasn\u0027t being properly mocked in prior CLs that introduced it causing the heuristic analysis pipeline to run for real",
+      "parentUuid": "65833655_07727a53",
+      "range": {
+        "startLine": 178,
+        "startChar": 9,
+        "endLine": 178,
+        "endChar": 21
+      },
+      "revId": "72b6602d57489d06a470bbe130addbb1e1f14a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

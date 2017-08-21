@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f80db5b1_c111ac5e",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-21T23:28:29Z",
+      "side": 1,
+      "message": "For now, yes. We don\u0027t know how reliable the results are yet and would like to monitor first",
+      "parentUuid": "2583e975_e9aea947",
+      "range": {
+        "startLine": 386,
+        "startChar": 12,
+        "endLine": 386,
+        "endChar": 30
+      },
+      "revId": "b5291640d1dcfc437c058c9abd218392ad373d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a77f35f_7b969da9",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "52484888_c1bfe144",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-21T23:28:29Z",
+      "side": 1,
+      "message": "We need suspected build first to do heuristic analysis so there won\u0027t be suspected_culprits without suspected_flake",
+      "parentUuid": "7a77f35f_7b969da9",
+      "range": {
+        "startLine": 389,
+        "startChar": 14,
+        "endLine": 389,
+        "endChar": 29
+      },
+      "revId": "b5291640d1dcfc437c058c9abd218392ad373d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fae7cec0_0f9b1621",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2017-08-21T23:07:36Z",
       "side": 1,
       "message": "What are the tags you want to use here?",
+      "range": {
+        "startLine": 398,
+        "startChar": 10,
+        "endLine": 398,
+        "endChar": 22
+      },
+      "revId": "b5291640d1dcfc437c058c9abd218392ad373d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a006d6d_20e1e74b",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-21T23:28:29Z",
+      "side": 1,
+      "message": "oops the \u003c/br\u003e is a typo. Should be \u003cbr\u003e",
+      "parentUuid": "fae7cec0_0f9b1621",
       "range": {
         "startLine": 398,
         "startChar": 10,
