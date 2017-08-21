@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b0333ba_54d756f1",
+        "filename": "packages/infra_libs/setup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-21T13:22:28Z",
+      "side": 1,
+      "message": "Any reason to bump minor version and not build?",
+      "range": {
+        "startLine": 9,
+        "startChar": 15,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "08fdf14578264b26a7bb0e4402edd1716d024cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
