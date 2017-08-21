@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c9103df_3f151472",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-21T21:27:40Z",
+      "side": 1,
+      "message": "Use the \".ID()\" method here.",
+      "range": {
+        "startLine": 98,
+        "startChar": 32,
+        "endLine": 98,
+        "endChar": 38
+      },
+      "revId": "d791b7ceb4eba46d4eb1eecfbb9b7b754a29696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d005e42_68259ea1",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-21T21:27:40Z",
+      "side": 1,
+      "message": "(and here)",
+      "range": {
+        "startLine": 122,
+        "startChar": 17,
+        "endLine": 122,
+        "endChar": 26
+      },
+      "revId": "d791b7ceb4eba46d4eb1eecfbb9b7b754a29696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
