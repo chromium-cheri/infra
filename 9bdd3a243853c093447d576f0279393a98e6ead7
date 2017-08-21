@@ -210,6 +210,30 @@
       "revId": "9bdd3a243853c093447d576f0279393a98e6ead7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65f697e5_3e53aead",
+        "filename": "appengine/predator/app/common/model/cracas_crash_analysis.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T23:26:50Z",
+      "side": 1,
+      "message": "If you decide to switch later, you have to risk for breaking legacy data or have to update legacy data and use a new var name.\nI\u0027d suggest use LocalStructuredProperty or StructuredProperty if possible from the very beginning. But it\u0027s up to you on the final decision.",
+      "parentUuid": "d3509f93_ab5bd967",
+      "range": {
+        "startLine": 24,
+        "startChar": 20,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "9bdd3a243853c093447d576f0279393a98e6ead7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
