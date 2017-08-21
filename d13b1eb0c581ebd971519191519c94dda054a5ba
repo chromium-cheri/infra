@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b1a7aa70_ade3812b",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-21T22:15:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fadbb76a_2ace3fb0",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 20
+      },
+      "revId": "d13b1eb0c581ebd971519191519c94dda054a5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b857fc92_940a33fa",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-17T23:02:17Z",
       "side": 1,
       "message": "Merge with the debug options already on the page.",
+      "range": {
+        "startLine": 386,
+        "startChar": 6,
+        "endLine": 401,
+        "endChar": 17
+      },
+      "revId": "d13b1eb0c581ebd971519191519c94dda054a5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0dd72fc_41258748",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-21T22:15:01Z",
+      "side": 1,
+      "message": "I think for now it\u0027s better to separate them, as we may consider showing exposing heuristic results in general should they prove useful, whereas the pipeline status debug output should be hidden from regular users",
+      "parentUuid": "b857fc92_940a33fa",
       "range": {
         "startLine": 386,
         "startChar": 6,
@@ -68,6 +116,30 @@
       "revId": "d13b1eb0c581ebd971519191519c94dda054a5ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8feb6d81_be91df7d",
+        "filename": "appengine/findit/waterfall/flake/finish_build_analysis_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-21T22:15:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80b7788f_0215cedd",
+      "range": {
+        "startLine": 167,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 58
+      },
+      "revId": "d13b1eb0c581ebd971519191519c94dda054a5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
