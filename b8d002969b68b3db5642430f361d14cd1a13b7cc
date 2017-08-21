@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0525f4f_3104fca1",
+        "filename": "appengine/predator/analysis/clusterfuzz_parser.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-08-21T21:01:27Z",
+      "side": 1,
+      "message": "I don\u0027t remember the reasoning behind this but it seems wrong to me. Shouldn\u0027t we do these checks for Android jobs, then follow up with the rest of the checks if we don\u0027t find a java stack?",
+      "revId": "b8d002969b68b3db5642430f361d14cd1a13b7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
