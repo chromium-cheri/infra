@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2583e975_e9aea947",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-21T23:07:36Z",
+      "side": 1,
+      "message": "Suspects info is only for admins?",
+      "range": {
+        "startLine": 386,
+        "startChar": 12,
+        "endLine": 386,
+        "endChar": 30
+      },
+      "revId": "b5291640d1dcfc437c058c9abd218392ad373d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a77f35f_7b969da9",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-21T23:07:36Z",
+      "side": 1,
+      "message": "Should this be if suspected_culprits? Having suspected build doesn\u0027t necessarily mean having suspected CLs, right?",
+      "range": {
+        "startLine": 389,
+        "startChar": 14,
+        "endLine": 389,
+        "endChar": 29
+      },
+      "revId": "b5291640d1dcfc437c058c9abd218392ad373d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fae7cec0_0f9b1621",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-21T23:07:36Z",
+      "side": 1,
+      "message": "What are the tags you want to use here?",
+      "range": {
+        "startLine": 398,
+        "startChar": 10,
+        "endLine": 398,
+        "endChar": 22
+      },
+      "revId": "b5291640d1dcfc437c058c9abd218392ad373d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
