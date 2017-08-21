@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c47a913_568695f8",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-21T21:49:48Z",
+      "side": 1,
+      "message": "Note: the \"slice\" case doesn\u0027t handle about pointers to structs",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 178,
+        "endChar": 20
+      },
+      "revId": "e534910537872e697f18d87df722914acff6dd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b91a2ac8_1547952e",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-21T21:49:48Z",
+      "side": 1,
+      "message": "If this logic persists, you should just combine cases:\n\ncase reflect.Struct, reflect.Ptr:",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 185,
+        "endChar": 17
+      },
+      "revId": "e534910537872e697f18d87df722914acff6dd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad3e09cf_8da6b8cc",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-21T21:49:48Z",
+      "side": 1,
+      "message": "You should verify that this is actually a pointer to a struct.\n\nOr ... well, since you don\u0027t actually have to care (since \"StructSaver\" will deal with bad values itself), you might want to just do:\n1) Remove support for slices.\n2) Forward \"src\" directly to the StructSaver without reflecting.\n\nThe slice support thing is potentially useful, but I think ultimately not so great of an API.",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 27
+      },
+      "revId": "e534910537872e697f18d87df722914acff6dd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
