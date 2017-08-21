@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "809cbbb7_8601725e",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-21T22:39:32Z",
+      "side": 1,
+      "message": "We usually separate the model and ``if __name__ \u003d\u003d \u0027__main__\u0027 script (for here, it should be grade_model.py and compute-grade.py, something like that.), especially when the grade model is to be expanded later.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "c46348325ff3bca492744de48ed58d45bedcfab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "358c0ade_545deae9",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-21T22:39:32Z",
+      "side": 1,
+      "message": "Ideally, we can upload a triaged dataset to datastore and make script to download from it, it doesn\u0027t have to be in this cl, can you add a TODO about this pls?",
+      "range": {
+        "startLine": 38,
+        "startChar": 37,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "c46348325ff3bca492744de48ed58d45bedcfab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
