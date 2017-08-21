@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b141b02_96c78074",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-21T18:04:25Z",
+      "side": 1,
+      "message": "Just want to mention that the distance only make sense when the lines are in the same file of the same revision. \n\nWe calculate the distance for a regression range [old_revision, new_revision] like this, we blame on the new_revision lines, and only for those lines whose blame cl is old_revision, we can calculate the distance (others doesn\u0027t matter and doesn\u0027t make sense). So I doubt that mixing lines from both versions together to calculate the distance will ever work. Maybe just include the lines_new? Or can you explain how mixing them works in real case?",
+      "range": {
+        "startLine": 125,
+        "startChar": 7,
+        "endLine": 125,
+        "endChar": 21
+      },
+      "revId": "173aa8eb34ded67fa6c53fc4681b0c7a84ce9486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
