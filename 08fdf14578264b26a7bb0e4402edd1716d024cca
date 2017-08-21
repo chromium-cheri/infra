@@ -22,6 +22,30 @@
       "revId": "08fdf14578264b26a7bb0e4402edd1716d024cca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9d8d23a_36d49ac3",
+        "filename": "packages/infra_libs/setup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-08-21T13:53:11Z",
+      "side": 1,
+      "message": "i guess you meant s/build/patch? Because AFAIK, x.y.z \u003d\u003d major (backwards incompatible changes), minor (backwards compatible), patch (bugfixes)\nAnd then x.y.z.b  is same but with build numbers.\n\nSince this isn\u0027t bugfix and yet backwards compatible, I chose to bump minor.",
+      "parentUuid": "1b0333ba_54d756f1",
+      "range": {
+        "startLine": 9,
+        "startChar": 15,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "08fdf14578264b26a7bb0e4402edd1716d024cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
