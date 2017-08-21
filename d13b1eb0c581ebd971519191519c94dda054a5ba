@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "c5cbeaf7_a9df462b",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-21T23:36:41Z",
+      "side": 1,
+      "message": "That\u0027s fine, just pass another condition in instead. That way you can change/remove it later. Having two if show_debug_options produces smelly code imo.",
+      "parentUuid": "c0dd72fc_41258748",
+      "range": {
+        "startLine": 386,
+        "startChar": 6,
+        "endLine": 401,
+        "endChar": 17
+      },
+      "revId": "d13b1eb0c581ebd971519191519c94dda054a5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80b7788f_0215cedd",
         "filename": "appengine/findit/waterfall/flake/finish_build_analysis_pipeline.py",
         "patchSetId": 2
