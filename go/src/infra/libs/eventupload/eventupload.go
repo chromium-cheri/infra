@@ -31,12 +31,11 @@ type idGenerator struct {
 // eventUploader is an interface for types which implement a Put method. It
 // exists for the purpose of mocking Uploader in tests.
 type eventUploader interface {
-	Put(src interface{}) error
+	Put(ctx context.Context, src interface{}) error
 }
 
 // Uploader contains the necessary data for streaming data to BigQuery.
 type Uploader struct {
-	ctx       context.Context
 	datasetID string
 	tableID   string
 	u         *bigquery.Uploader
@@ -114,7 +113,6 @@ func NewUploader(ctx context.Context, datasetID, tableID string, cfg UploaderCon
 	}
 
 	return &Uploader{
-		ctx,
 		datasetID,
 		tableID,
 		bqu,
@@ -124,11 +122,11 @@ func NewUploader(ctx context.Context, datasetID, tableID string, cfg UploaderCon
 	}, nil
 }
 
-func (u *Uploader) updateUploads(count int64, status string) {
+func (u *Uploader) updateUploads(ctx context.Context, count int64, status string) {
 	if u.uploads == nil || count == 0 {
 		return
 	}
-	err := u.uploads.Add(u.ctx, count, status)
+	err := u.uploads.Add(ctx, count, status)
 	if err != nil {
 		log.Printf("eventupload: metric.Counter.Add: %v", err)
 	}
@@ -147,8 +145,8 @@ func (u *Uploader) updateUploads(count int64, status string) {
 //
 // See bigquery documentation and source code for detailed information on how
 // struct values are mapped to rows.
-func (u Uploader) Put(src interface{}) error {
-	ctx, cancel := context.WithTimeout(u.ctx, u.timeout)
+func (u Uploader) Put(ctx context.Context, src interface{}) error {
+	ctx, cancel := context.WithTimeout(ctx, u.timeout)
 	defer cancel()
 	var failed int64
 	sss := prepareSrc(u.s, src)
@@ -160,13 +158,13 @@ func (u Uploader) Put(src interface{}) error {
 		} else {
 			failed = int64(len(sss))
 		}
-		u.updateUploads(failed, "failure")
+		u.updateUploads(ctx, failed, "failure")
 	}
 	succeeded := int64(len(sss)) - failed
 	if succeeded < 0 {
 		log.Printf("eventupload: Uploader.Put succeeded < 0: %v", succeeded)
 	} else {
-		u.updateUploads(succeeded, "success")
+		u.updateUploads(ctx, succeeded, "success")
 	}
 	return err
 }
@@ -222,7 +220,7 @@ type BatchUploader struct {
 	started bool
 }
 
-func (bu *BatchUploader) start() {
+func (bu *BatchUploader) start(ctx context.Context) {
 	if bu.TickC == nil {
 		bu.tick = time.NewTicker(time.Minute)
 		bu.TickC = bu.tick.C
@@ -234,7 +232,7 @@ func (bu *BatchUploader) start() {
 		for {
 			select {
 			case <-bu.TickC:
-				bu.upload()
+				bu.upload(ctx)
 			case <-bu.stopc:
 				return
 			}
@@ -259,12 +257,12 @@ func NewBatchUploader(u eventUploader) (*BatchUploader, error) {
 // be a struct matching the schema in Uploader, or a slice containing
 // such structs. Stage returns immediately and batches of rows will be sent to
 // BigQuery at regular intervals according to the configuration of TickC.
-func (bu *BatchUploader) Stage(src interface{}) {
+func (bu *BatchUploader) Stage(ctx context.Context, src interface{}) {
 	bu.mu.Lock()
 	defer bu.mu.Unlock()
 
 	if !bu.started {
-		bu.start()
+		bu.start(ctx)
 		bu.started = true
 	}
 
@@ -282,7 +280,7 @@ func (bu *BatchUploader) Stage(src interface{}) {
 // upload streams a batch of event rows to BigQuery. Put takes care of retrying,
 // so if it returns an error there is either an issue with the data it is trying
 // to upload, or BigQuery itself is experiencing a failure. So, we don't retry.
-func (bu *BatchUploader) upload() {
+func (bu *BatchUploader) upload(ctx context.Context) {
 	bu.mu.Lock()
 	pending := bu.pending
 	bu.pending = nil
@@ -292,17 +290,17 @@ func (bu *BatchUploader) upload() {
 		return
 	}
 
-	_ = bu.u.Put(pending)
+	_ = bu.u.Put(ctx, pending)
 }
 
 // Close flushes any pending event rows and releases any resources held by the
 // uploader. Close should be called when the logger is no longer needed.
-func (bu *BatchUploader) Close() {
+func (bu *BatchUploader) Close(ctx context.Context) {
 	close(bu.stopc)
 	bu.wg.Wait()
 
 	// Final upload.
-	bu.upload()
+	bu.upload(ctx)
 
 	if bu.tick != nil {
 		bu.tick.Stop()
