@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83e43df1_7d7a1c2b",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-21T13:01:37Z",
+      "side": 1,
+      "message": "why not just pass in dict?",
+      "range": {
+        "startLine": 122,
+        "startChar": 25,
+        "endLine": 122,
+        "endChar": 50
+      },
+      "revId": "c57f7fd32eb38fd2b307d1df57d30a4e9af10345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
