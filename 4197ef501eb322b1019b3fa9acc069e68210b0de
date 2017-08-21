@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6ae63286_bcdf44ce",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-21T16:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0a3c966_49b5be1b",
+      "revId": "4197ef501eb322b1019b3fa9acc069e68210b0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4842121_def1ea7d",
         "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2017-08-18T21:12:09Z",
       "side": 1,
       "message": "This is late to say this, so I apologize, but this seems handy. Could you generalize it and add it to common/combine_fns.py?",
+      "revId": "4197ef501eb322b1019b3fa9acc069e68210b0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1bc06cc_1ddb31fe",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-21T16:40:46Z",
+      "side": 1,
+      "message": "Okay! I\u0027ve generalized it and created the combine_fns.py file in common. I will update this to use the general version once thats reviewed.",
+      "parentUuid": "b4842121_def1ea7d",
       "revId": "4197ef501eb322b1019b3fa9acc069e68210b0de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "43f9a2e4_a23c9ed0",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/convert_data_pipeline_handler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-21T16:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1e17700_fb59b146",
+      "revId": "4197ef501eb322b1019b3fa9acc069e68210b0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6939dc7e_d527b805",
         "filename": "appengine/flake-predictor/dataflow_pipeline/test/convert_data_pipeline_handler_test.py",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "4197ef501eb322b1019b3fa9acc069e68210b0de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdb49b1e_2ef139fa",
+        "filename": "appengine/flake-predictor/dataflow_pipeline/test/convert_data_pipeline_handler_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-21T16:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6939dc7e_d527b805",
+      "revId": "4197ef501eb322b1019b3fa9acc069e68210b0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
