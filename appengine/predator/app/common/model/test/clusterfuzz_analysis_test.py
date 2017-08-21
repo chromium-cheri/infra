@@ -9,8 +9,6 @@ from analysis.clusterfuzz_data import ClusterfuzzData
 from analysis.type_enums import CrashClient
 from common.appengine_testcase import AppengineTestCase
 from common.model.clusterfuzz_analysis import ClusterfuzzAnalysis
-from libs.deps.dependency import Dependency
-from libs.deps.dependency import DependencyRoll
 
 
 class ClusterfuzzAnalysisTest(AppengineTestCase):
@@ -19,13 +17,13 @@ class ClusterfuzzAnalysisTest(AppengineTestCase):
   def testClusterfuzzAnalysisReset(self):
     """Tests ``Reset`` reset all properties."""
     analysis = ClusterfuzzAnalysis()
-    analysis.crash_type = 'check'
+    analysis.crashed_type = 'check'
     analysis.crash_address = '0x0000'
     analysis.sanitizer = 'ASAN'
     analysis.job_type = 'android_asan_win'
     analysis.Reset()
-    self.assertIsNone(analysis.crash_type)
-    self.assertIsNone(analysis.crash_address)
+    self.assertIsNone(analysis.crashed_type)
+    self.assertIsNone(analysis.crashed_address)
     self.assertIsNone(analysis.sanitizer)
     self.assertIsNone(analysis.job_type)
 
@@ -60,114 +58,40 @@ class ClusterfuzzAnalysisTest(AppengineTestCase):
     crash_data = predator.GetCrashData(raw_crash_data)
     analysis = ClusterfuzzAnalysis()
     analysis.Initialize(crash_data)
-    self.assertEqual(analysis.crash_type, crash_data.crash_type)
-    self.assertEqual(analysis.crash_address, crash_data.crash_address)
+    self.assertEqual(analysis.crashed_type, crash_data.crashed_type)
+    self.assertEqual(analysis.crashed_address, crash_data.crashed_address)
     self.assertEqual(analysis.job_type, crash_data.job_type)
     self.assertEqual(analysis.sanitizer, crash_data.sanitizer)
 
   def testProperties(self):
-    testcase_id = '1232435'
+    testcase = '1232435'
 
-    analysis = ClusterfuzzAnalysis.Create(testcase_id)
-    analysis.identifiers = testcase_id
+    analysis = ClusterfuzzAnalysis.Create(testcase)
+    analysis.identifiers = testcase
 
-    self.assertEqual(analysis.identifiers, testcase_id)
+    self.assertEqual(analysis.identifiers, testcase)
 
   def testToJson(self):
-    testcase_id = '1234'
+    testcase = '1234'
     job_type = 'asan'
-    analysis = ClusterfuzzAnalysis.Create(testcase_id)
-    analysis.testcase_id = testcase_id
+    analysis = ClusterfuzzAnalysis.Create(testcase)
+    analysis.testcase = testcase
     analysis.job_type = job_type
 
     expected_json = {
         'regression_range': None,
         'dependencies': None,
         'dependency_rolls': None,
-        'crash_type': None,
-        'crash_address': None,
+        'crashed_type': None,
+        'crashed_address': None,
         'sanitizer': None,
         'job_type': job_type,
-        'testcase_id': testcase_id,
+        'testcase': testcase
     }
 
     self.assertDictEqual(analysis.ToJson(),
                          {'customized_data': expected_json,
                           'platform': None,
                           'stack_trace': None,
-                          'crash_revision': None,
-                          'signature': None})
-
-  def testToJsonForNonEmptyDependencies(self):
-    """Tests ``ToJson`` for non-empty self.dependencies."""
-    testcase_id = '1234'
-    job_type = 'asan'
-    analysis = ClusterfuzzAnalysis.Create(testcase_id)
-    analysis.testcase_id = testcase_id
-    analysis.job_type = job_type
-    analysis.dependencies = {
-        'src': Dependency('src', 'https://repo', 'rev'),
-        'src/v8': Dependency('src/v8', 'https://repo/v8', 'rev2')
-    }
-
-    dependencies_json = [{'dep_path': 'src',
-                          'repo_url': 'https://repo',
-                          'revision': 'rev'},
-                         {'dep_path': 'src/v8',
-                          'repo_url': 'https://repo/v8',
-                          'revision': 'rev2'}]
-    expected_json = {
-        'regression_range': None,
-        'dependencies': dependencies_json,
-        'dependency_rolls': None,
-        'crash_type': None,
-        'crash_address': None,
-        'sanitizer': None,
-        'job_type': job_type,
-        'testcase_id': testcase_id,
-    }
-
-    self.assertDictEqual(
-        analysis.ToJson(),
-        {
-            'customized_data': expected_json,
-            'platform': None,
-            'stack_trace': None,
-            'crash_revision': None,
-            'signature': None
-        })
-
-  def testToJsonForNonEmptyDependencyRolls(self):
-    """Tests ``ToJson`` for non-empty self.dependency_rolls."""
-    testcase_id = '1234'
-    job_type = 'asan'
-    analysis = ClusterfuzzAnalysis.Create(testcase_id)
-    analysis.testcase_id = testcase_id
-    analysis.job_type = job_type
-    analysis.dependency_rolls = {
-        'src/': DependencyRoll('src/', 'https://repo', 'rev1', 'rev2'),
-        'src/v8': DependencyRoll('src/v8', 'https://repo/v8', 'rev3', 'rev4')
-    }
-
-    dependency_rolls_json = [
-        {'dep_path': dep.path, 'repo_url': dep.repo_url,
-         'old_revision': dep.old_revision, 'new_revision': dep.new_revision}
-        for dep in analysis.dependency_rolls.itervalues()
-    ]
-    expected_json = {
-        'regression_range': None,
-        'dependencies': None,
-        'dependency_rolls': dependency_rolls_json,
-        'crash_type': None,
-        'crash_address': None,
-        'sanitizer': None,
-        'job_type': job_type,
-        'testcase_id': testcase_id
-    }
-
-    self.assertDictEqual(analysis.ToJson(),
-                         {'customized_data': expected_json,
-                          'platform': None,
-                          'stack_trace': None,
-                          'crash_revision': None,
+                          'chrome_version': None,
                           'signature': None})

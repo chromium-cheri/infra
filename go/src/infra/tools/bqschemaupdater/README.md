@@ -5,9 +5,7 @@ default. We can add support for different projects when needed in the future.
 
 # Usage
 
-```
-bqschemaupdater <path to json schema file> [--help] [--dry-run]
-```
+```bqschemaupdater <path to json schema file> [--help] [--dry-run]```
 
 # Supported Uses
 
@@ -16,10 +14,3 @@ The operations supported by this tool include:
 * Creating a new table
 * Adding NULLABLE or REPEATED columns to an existing table
 * Making REQUIRED fields NULLABLE in an existing table
-
-## Schema Generation
-
-The [bqexport](../../cmd/bqexport) tool is a Go generator utility
-that can generate `bqschemaupdater`-compatible table definitions from BigQuery
-Go structs. See [bqexport documentation](../../cmd/bqexport) for
-more information.

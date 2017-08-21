@@ -27,10 +27,11 @@ class CrashAnalysis(ndb.Model):
   # The parsed ``Stacktrace`` object.
   stacktrace = ndb.PickleProperty(indexed=False)
 
-  # The raw stacktrace string sent by client. The stacktrace string can be very
-  # big, in order to store such big string, use TextProperty instead of
-  # StringProperty.
-  stack_trace = ndb.TextProperty()
+  # TODO(katesonia): We keep this property because there are many legacy data
+  # which only have ``stack_trace`` string, not the parsed ``stacktrace``.
+  # Remove this property after we convert those legacy data.
+  # The stacktrace string.
+  stack_trace = ndb.StringProperty(indexed=False)
 
   # The signature of the crash.
   signature = ndb.StringProperty(indexed=True)
@@ -225,6 +226,7 @@ class CrashAnalysis(ndb.Model):
         self.stacktrace.ToString() if self.stacktrace else None)
 
     return {
+        'chrome_version': self.crashed_version,
         'signature': self.signature,
         'platform': self.platform,
         'stack_trace': raw_stacktrace

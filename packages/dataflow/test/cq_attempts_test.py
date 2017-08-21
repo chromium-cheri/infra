@@ -21,8 +21,8 @@ class TestCQAttemptAccumulator(unittest.TestCase):
     self.later_timestamp = self.timestamp_msec + 1
     self.combFn = job.CombineEventsToAttempt()
 
-  @staticmethod
-  def construct_attempt_values(attempt_start, actions, failure_reasons=None):
+  def complete_attempt_values(self):
+    attempt_start = 0
     cq_name = 'test_cq'
     issue = '1'
     patchset = '1'
@@ -34,72 +34,6 @@ class TestCQAttemptAccumulator(unittest.TestCase):
       'patchset': patchset,
     }
 
-    events = []
-    for i, action in enumerate(actions):
-      event = event_basic.copy()
-      event.update({
-        'action': action[0],
-        'timestamp_millis': action[1],
-        'failure_reason': failure_reasons[i] if failure_reasons else None,
-      })
-      events.append(event)
-
-    attempt = objects.CQAttempt()
-    attempt.cq_name = cq_name
-    attempt.attempt_start_msec = float(attempt_start) / 1000
-    attempt.issue = issue
-    attempt.patchset = patchset
-
-    return (events, attempt)
-
-
-  def failed_attempt_values(self, attempt_start):
-    actions = [
-      (self.combFn.ACTION_PATCH_START, 1000),
-      (self.combFn.ACTION_PATCH_FAILED, 5000),
-      (self.combFn.ACTION_PATCH_FAILED, 6000),
-      (self.combFn.ACTION_PATCH_STOP, 9000),
-    ]
-
-    failure_reasons = [
-      None,
-      {
-        'fail_type': 'FAIL_TYPE_1',
-        'failed_try_jobs': [
-          {'fail_type': self.combFn.FAIL_TYPE_TEST},
-          {'fail_type': self.combFn.FAIL_TYPE_TEST},
-          {'fail_type': self.combFn.FAIL_TYPE_TEST},
-          {'fail_type': self.combFn.FAIL_TYPE_PATCH},
-        ]
-      },
-      {
-        'fail_type': 'FAIL_TYPE_2',
-        'failed_try_jobs': [
-          {'fail_type': self.combFn.FAIL_TYPE_COMPILE},
-          {'fail_type': self.combFn.FAIL_TYPE_INVALID},
-        ]
-      },
-      None,
-    ]
-
-    events, attempt = self.construct_attempt_values(attempt_start, actions,
-                                                    failure_reasons)
-
-    attempt.first_start_msec = 1000
-    attempt.last_start_msec = 1000
-    attempt.last_stop_msec = 9000
-    attempt.first_stop_msec = 9000
-    attempt.fail_type = 'FAIL_TYPE_2'
-    attempt.failed = True
-    attempt.patch_failed_msec = 5000
-    attempt.invalid_test_results_failures = 1
-    attempt.compile_failures = 1
-    attempt.total_failures = 2
-
-    return (events, attempt.as_bigquery_row())
-
-
-  def complete_attempt_values(self, attempt_start):
     actions = [
       (self.combFn.ACTION_PATCH_START, 1000),
       (self.combFn.ACTION_VERIFIER_TRIGGER, 3000),
@@ -109,11 +43,17 @@ class TestCQAttemptAccumulator(unittest.TestCase):
       (self.combFn.ACTION_PATCH_STOP, 9000),
     ]
 
-    events, attempt = self.construct_attempt_values(attempt_start, actions)
+    events = []
+    for action in actions:
+      event = event_basic.copy()
+      event.update({'action': action[0], 'timestamp_millis': action[1]})
+      events.append(event)
 
-    events[-2]['contributing_buildbucket_ids'] = [1]
-    events[-1]['contributing_buildbucket_ids'] = [2, 3]
-
+    attempt = objects.CQAttempt()
+    attempt.cq_name = cq_name
+    attempt.attempt_start_msec = attempt_start
+    attempt.issue = issue
+    attempt.patchset = patchset
     attempt.first_start_msec = 1000
     attempt.last_start_msec = 1000
     attempt.last_stop_msec = 9000
@@ -122,13 +62,11 @@ class TestCQAttemptAccumulator(unittest.TestCase):
     attempt.verifier_pass_latency_sec = 4.0
     attempt.tree_check_and_throttle_latency_sec = 1.0
     attempt.committed = True
-    attempt.contributing_bbucket_ids = [2, 3]
 
     return (events, attempt.as_bigquery_row())
 
   def test_compute_attempts(self):
-    complete_attempt_events, complete_attempt = self.complete_attempt_values(0)
-    failed_attempt_events, failed_attempt = self.failed_attempt_values(1)
+    complete_attempt_events, complete_attempt = self.complete_attempt_values()
 
     incomplete_attempt_events = [
         {
@@ -140,10 +78,10 @@ class TestCQAttemptAccumulator(unittest.TestCase):
             'patchset': '1',
         },
     ]
+    incomplete_attempt_expected = []
 
-    events = (complete_attempt_events + failed_attempt_events +
-              incomplete_attempt_events)
-    expected_attempts = [complete_attempt, failed_attempt]
+    events = complete_attempt_events + incomplete_attempt_events
+    expected_attempts = [complete_attempt] + incomplete_attempt_expected
 
     p = test_pipeline.TestPipeline()
     pcoll = (p
@@ -219,7 +157,8 @@ class TestCQAttemptAccumulator(unittest.TestCase):
         self.basic_event(attempt_start_usec=self.attempt_start_usec),
         self.basic_event(attempt_start_usec=self.attempt_start_usec+1000)
     ]
-    self.assertIsNone(self.combFn.extract_output(accumulator))
+    with self.assertRaises(AssertionError):
+      self.combFn.extract_output(accumulator)
 
   def test_extract_consistent_field(self):
     event = self.basic_event()
@@ -232,7 +171,8 @@ class TestCQAttemptAccumulator(unittest.TestCase):
         self.basic_event(),
         self.basic_event(cq_name='different_cq_name')
     ]
-    self.assertIsNone(self.combFn.extract_output(accumulator))
+    with self.assertRaises(AssertionError):
+      self.combFn.extract_output(accumulator)
 
   def test_extract_logical_or(self):
     accumulator = [self.basic_event(action=self.combFn.ACTION_PATCH_COMMITTED)]

@@ -6,10 +6,8 @@
 import webapp2
 
 from dataflow_pipeline.trigger_pipeline_handler import TriggerPipelineHandler
-from handlers.rerun_request_handler import RerunRequestHandler
 
 
 app = webapp2.WSGIApplication([
-    ('/cron/trigger-pipeline', TriggerPipelineHandler),
-    ('/handlers/rerun-request-handler', RerunRequestHandler),
+    ('/cron/trigger-pipeline', TriggerPipelineHandler)
 ], debug=True)
