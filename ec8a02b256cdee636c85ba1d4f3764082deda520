@@ -22,6 +22,30 @@
       "revId": "ec8a02b256cdee636c85ba1d4f3764082deda520",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "900ea1c9_cd9059c4",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-21T15:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b86a1c7b_235788fd",
+      "range": {
+        "startLine": 119,
+        "startChar": 12,
+        "endLine": 119,
+        "endChar": 21
+      },
+      "revId": "ec8a02b256cdee636c85ba1d4f3764082deda520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
