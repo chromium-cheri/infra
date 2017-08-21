@@ -135,6 +135,8 @@ class PredatorForFracasTest(AppengineTestCase):
     crash_identifiers = {'signature': 'sig'}
     analysis = FracasCrashAnalysis.Create(crash_identifiers)
     analysis.result = {'other': 'data'}
+    analysis.status = analysis_status.COMPLETED
+    analysis.put()
     expected_processed_suspect = {
         'client_id': self._client.client_id,
         'crash_identifiers': {'signature': 'sig'},
@@ -145,8 +147,7 @@ class PredatorForFracasTest(AppengineTestCase):
         }
     }
 
-    self.assertDictEqual(self._client.GetPublishableResult(crash_identifiers,
-                                                           analysis),
+    self.assertDictEqual(self._client.ResultMessageToClient(crash_identifiers),
                          expected_processed_suspect)
 
 
@@ -173,25 +174,23 @@ class PredatorForCracasTest(AppengineTestCase):
     analysis.put()
     self.assertEqual(analysis, self.predator.GetAnalysis(ids))
 
-  @mock.patch('common.predator_app.PredatorApp.GetPublishableResult')
-  def testGetPublishableResultIfRegressionRangIsNone(self, mock_super_method):
-    """Tests ``GetPublishableResult`` method when regression range is None."""
+  @mock.patch('common.predator_app.PredatorApp.ResultMessageToClient')
+  def testResultMessageToClientIfRegressionRangIsNone(self, mock_super_method):
+    """Tests ``ResultMessageToClient`` method when regression range is None."""
     mock_super_method.side_effect = lambda *args: args
     crash_identifiers = {'regression_range': None}
 
-    modified_crash_identifiers, _ = self.predator.GetPublishableResult(
-        crash_identifiers, None)
-    self.assertEqual(modified_crash_identifiers['regression_range'], [])
+    args = self.predator.ResultMessageToClient(crash_identifiers)
+    self.assertEqual(args[0]['regression_range'], [])
 
-  @mock.patch('common.predator_app.PredatorApp.GetPublishableResult')
-  def testGetPublishableResult(self, mock_super_method):
-    """Tests ``GetPublishableResult`` when regression range is not None."""
+  @mock.patch('common.predator_app.PredatorApp.ResultMessageToClient')
+  def testResultMessageToClient(self, mock_super_method):
+    """Tests ``ResultMessageToClient`` when regression range is not None."""
     mock_super_method.side_effect = lambda *args: args
     crash_identifiers = {'regression_range': ['2', '3']}
 
-    modified_crash_identifiers, _ = self.predator.GetPublishableResult(
-        crash_identifiers, None)
-    self.assertEqual(modified_crash_identifiers, crash_identifiers)
+    args = self.predator.ResultMessageToClient(crash_identifiers)
+    self.assertEqual(args[0], crash_identifiers)
 
   def testCrashDataCls(self):
     """Tests ``CrashDataCls`` returns the class of the crash data."""
