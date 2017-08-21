@@ -12,8 +12,10 @@ from analysis.crash_data import CrashData
 from analysis.stacktrace import Stacktrace
 from analysis.type_enums import SanitizerType
 from decorators import cached_property
+from gae_libs.http.http_client_appengine import HttpClientAppengine
 from libs.deps.dependency import Dependency
 from libs.deps.dependency import DependencyRoll
+from libs.gitiles.gitiles_repository import GitilesRepository
 
 _SANITIZER_SHORT_NAME_TO_SANITIZER_TYPE = {
     'SYZYASAN': SanitizerType.SYZYASAN,
