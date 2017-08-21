@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c26c2985_bc8675c8",
+        "filename": "appengine/findit/waterfall/build_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T16:28:15Z",
+      "side": 1,
+      "message": "It seems better to move this logic to the NeedNewAnalysis checking before running the pipeline. That code place is a better fit to initialize state like this, while it is a bit hidden here and hard to debug.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 18
+      },
+      "revId": "5a61e73df041fa3d119b6e40d176a43b276f2d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "752a1532_607a7d24",
+        "filename": "appengine/findit/waterfall/build_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T16:28:15Z",
+      "side": 1,
+      "message": "nit: end with a comma \",\".",
+      "range": {
+        "startLine": 166,
+        "startChar": 60,
+        "endLine": 166,
+        "endChar": 71
+      },
+      "revId": "5a61e73df041fa3d119b6e40d176a43b276f2d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1af4f701_a7b87e4e",
+        "filename": "appengine/findit/waterfall/build_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T16:28:15Z",
+      "side": 1,
+      "message": "Add a docstring about input, output and side-effect (updating analysis) of this function?",
+      "range": {
+        "startLine": 352,
+        "startChar": 4,
+        "endLine": 352,
+        "endChar": 23
+      },
+      "revId": "5a61e73df041fa3d119b6e40d176a43b276f2d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7db02195_81741bbe",
+        "filename": "appengine/findit/waterfall/build_failure_analysis_pipelines.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T16:28:15Z",
+      "side": 1,
+      "message": "Will this set the status of the analysis properly for cases that no pipeline is run like for infra failures?",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 22
+      },
+      "revId": "5a61e73df041fa3d119b6e40d176a43b276f2d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "890ab3a4_67521e08",
+        "filename": "appengine/findit/waterfall/detect_first_failure_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T16:28:15Z",
+      "side": 1,
+      "message": "First failure is already detected?",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "revId": "5a61e73df041fa3d119b6e40d176a43b276f2d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dadb1114_79859270",
+        "filename": "appengine/findit/waterfall/gtest_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T16:28:15Z",
+      "side": 1,
+      "message": "removes.",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 11
+      },
+      "revId": "5a61e73df041fa3d119b6e40d176a43b276f2d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
