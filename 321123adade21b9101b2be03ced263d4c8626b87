@@ -22,6 +22,30 @@
       "revId": "321123adade21b9101b2be03ced263d4c8626b87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0afb398e_c668fca4",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-21T20:29:05Z",
+      "side": 0,
+      "message": "Sure, this still supports the old format\nWe make this change because the old regex is too general, after discussion, we agree on this format.",
+      "parentUuid": "0d0b555b_84737bf7",
+      "range": {
+        "startLine": 88,
+        "startChar": 59,
+        "endLine": 88,
+        "endChar": 70
+      },
+      "revId": "321123adade21b9101b2be03ced263d4c8626b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
