@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9b10eb4_9a95c970",
+        "filename": "appengine/findit/waterfall/revert_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T18:44:20Z",
+      "side": 1,
+      "message": "Instead of naming these new module FEATURE_util.py, maybe just name them FEATURE.py like auto_revert.py or revert.py, etc.",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "a1596b4629c6f3529f48a9eb4bc758e19b2fbdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbd3daf6_79903dd3",
+        "filename": "appengine/findit/waterfall/revert_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T18:44:20Z",
+      "side": 1,
+      "message": "Add docstring for input, output and behavior of this function like the one above.",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 18
+      },
+      "revId": "a1596b4629c6f3529f48a9eb4bc758e19b2fbdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c635ba88_b2e9e82c",
+        "filename": "appengine/findit/waterfall/revert_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T18:44:20Z",
+      "side": 1,
+      "message": "Add a reason why we reset the pipeline id here.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 37
+      },
+      "revId": "a1596b4629c6f3529f48a9eb4bc758e19b2fbdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fb05d89_e2c31c1e",
+        "filename": "appengine/findit/waterfall/revert_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T18:44:20Z",
+      "side": 1,
+      "message": "Is this code from the other CL?",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 56
+      },
+      "revId": "a1596b4629c6f3529f48a9eb4bc758e19b2fbdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b5962b6_ed7e993e",
+        "filename": "appengine/findit/waterfall/revert_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T18:44:20Z",
+      "side": 1,
+      "message": "Add docstring.",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 17
+      },
+      "revId": "a1596b4629c6f3529f48a9eb4bc758e19b2fbdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a5afe42_a7283316",
+        "filename": "appengine/findit/waterfall/revert_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T18:44:20Z",
+      "side": 1,
+      "message": "Is this flag read from the global config? If not yet, let\u0027s do so.",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 36
+      },
+      "revId": "a1596b4629c6f3529f48a9eb4bc758e19b2fbdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2be6c13_53616b7a",
+        "filename": "appengine/findit/waterfall/revert_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T18:44:20Z",
+      "side": 1,
+      "message": "Failed",
+      "range": {
+        "startLine": 206,
+        "startChar": 8,
+        "endLine": 206,
+        "endChar": 14
+      },
+      "revId": "a1596b4629c6f3529f48a9eb4bc758e19b2fbdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
