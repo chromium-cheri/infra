@@ -42,6 +42,48 @@
     },
     {
       "key": {
+        "uuid": "48cc568c_f952d010",
+        "filename": "appengine/predator/analysis/analysis_testcase.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-21T20:57:04Z",
+      "side": 1,
+      "message": "Should have deleted... Done.",
+      "parentUuid": "ca2289b6_efe9f103",
+      "range": {
+        "startLine": 139,
+        "startChar": 6,
+        "endLine": 139,
+        "endChar": 29
+      },
+      "revId": "9bdd3a243853c093447d576f0279393a98e6ead7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "694ec931_12fcd6e0",
+        "filename": "appengine/predator/analysis/analysis_testcase.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-21T20:57:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cf232f9_58503b2c",
+      "revId": "9bdd3a243853c093447d576f0279393a98e6ead7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "522dbaa2_f280d387",
         "filename": "appengine/predator/analysis/chromecrash_parser.py",
         "patchSetId": 8
@@ -53,6 +95,24 @@
       "writtenOn": "2017-08-15T18:28:55Z",
       "side": 1,
       "message": "Considering that self is never used above, the split here also feels a bit off to me. If you think this is cleaner or that it might make more sense to have the separation in the future it\u0027s fine as-is.",
+      "revId": "9bdd3a243853c093447d576f0279393a98e6ead7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d543070_ba0f777f",
+        "filename": "appengine/predator/analysis/chromecrash_parser.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-21T20:57:04Z",
+      "side": 1,
+      "message": "The Cracas format is being changed to be different from Fracas (The stacktrace of Cracas is a list of strings, however it is still a string for fracas), so I think it makes senses to separate them.",
+      "parentUuid": "522dbaa2_f280d387",
       "revId": "9bdd3a243853c093447d576f0279393a98e6ead7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "4b9cd392_d082f467",
+        "filename": "appengine/predator/analysis/test/chromecrash_parser_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-21T20:57:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac75a1d5_70564529",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 60
+      },
+      "revId": "9bdd3a243853c093447d576f0279393a98e6ead7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "745c6c29_3e05f4fa",
         "filename": "appengine/predator/app/common/model/cracas_crash_analysis.py",
         "patchSetId": 8
@@ -93,6 +177,30 @@
       "writtenOn": "2017-08-16T06:33:47Z",
       "side": 1,
       "message": "you may consider LocalStructuredProperty or StructuredProperty instead.\n\nOn Findit, we are trying to move away from JsonProperty because its format is unpredictable.",
+      "range": {
+        "startLine": 24,
+        "startChar": 20,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "9bdd3a243853c093447d576f0279393a98e6ead7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3509f93_ab5bd967",
+        "filename": "appengine/predator/app/common/model/cracas_crash_analysis.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-21T20:57:04Z",
+      "side": 1,
+      "message": "There are a bunch of JsonProperty s, added a TODO to move it later in another cl.",
+      "parentUuid": "745c6c29_3e05f4fa",
       "range": {
         "startLine": 24,
         "startChar": 20,
