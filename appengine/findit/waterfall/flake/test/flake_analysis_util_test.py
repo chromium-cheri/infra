@@ -1,8 +1,11 @@
 # Copyright 2017 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
+from datetime import datetime
+import mock
 
 from model.flake.master_flake_analysis import DataPoint
+from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 
 from waterfall.flake import flake_analysis_util
@@ -73,3 +76,68 @@ class FlakeAnalysisUtilTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(normalized_data_points[0].pass_rate, 1.0)
     self.assertEqual(normalized_data_points[1].pass_rate, 0.9)
     self.assertEqual(normalized_data_points[2].pass_rate, 0.8)
+
+  def testEstimateSwarmingTaskTimeoutWithAnalysisWithNoDataPoints(self):
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.algorithm_parameters = DEFAULT_CONFIG_DATA['check_flake_settings']
+    analysis.put()
+
+    timeout = flake_analysis_util.EstimateSwarmingTaskTimeout(analysis)
+
+    self.assertEqual(timeout, 120)
+
+  def testCalculateNumberOfIterationsToFitSwarmingTask(self):
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.algorithm_parameters = DEFAULT_CONFIG_DATA['check_flake_settings']
+    analysis.put()
+
+    iterations = 60
+    timeout_per_test = 60
+    self.assertEqual(
+        flake_analysis_util.CalculateNumberOfIterationsToFitSwarmingTask(
+            analysis, iterations, timeout_per_test), 60)
+
+  @mock.patch.object(FlakeSwarmingTask, 'Get')
+  def testEstimateSwarmingTaskTimeoutWithAnalysisLessDataPoints(
+      self, mocked_swarming_task_call):
+    flake_task = FlakeSwarmingTask.Create('m', 'b', '123', 's', 't')
+    flake_task.started_time = datetime(1, 1, 1, 1, 1, 0)
+    flake_task.completed_time = datetime(1, 1, 1, 1, 1, 20)
+    mocked_swarming_task_call.return_value = flake_task
+
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.algorithm_parameters = DEFAULT_CONFIG_DATA['check_flake_settings']
+    analysis.data_points = [
+        DataPoint.Create(),
+        DataPoint.Create(),
+        DataPoint.Create()
+    ]
+    analysis.put()
+
+    timeout = flake_analysis_util.EstimateSwarmingTaskTimeout(analysis)
+
+    self.assertEqual(timeout, 25)
+
+  @mock.patch.object(FlakeSwarmingTask, 'Get')
+  def testEstimateSwarmingTaskTimeoutWithMoreThanDefaultDataPointsSampleSize(
+      self, mocked_swarming_task_call):
+    flake_task = FlakeSwarmingTask.Create('m', 'b', '123', 's', 't')
+    flake_task.started_time = datetime(1, 1, 1, 1, 1, 0)
+    flake_task.completed_time = datetime(1, 1, 1, 1, 1, 20)
+    mocked_swarming_task_call.return_value = flake_task
+
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.algorithm_parameters = DEFAULT_CONFIG_DATA['check_flake_settings']
+    analysis.data_points = [
+        DataPoint.Create(),
+        DataPoint.Create(),
+        DataPoint.Create(),
+        DataPoint.Create(),
+        DataPoint.Create(),
+        DataPoint.Create()
+    ]
+    analysis.put()
+
+    timeout = flake_analysis_util.EstimateSwarmingTaskTimeout(analysis)
+
+    self.assertEqual(timeout, 25)
