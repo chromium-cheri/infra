@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b9a5e32_0284a8aa",
+        "filename": "appengine/predator/analysis/changelist_classifier.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-08-21T20:32:31Z",
+      "side": 1,
+      "message": "Does this have to be explicit?",
+      "range": {
+        "startLine": 66,
+        "startChar": 25,
+        "endLine": 66,
+        "endChar": 32
+      },
+      "revId": "48470ea53bb071ded9fb15625d8e42c6639c2c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c51ce606_8409b9a9",
+        "filename": "appengine/predator/analysis/exceptions.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-08-21T20:32:31Z",
+      "side": 1,
+      "message": "I don\u0027t think it needs to be done in this CL since it would require a bit more plumbing, but it seems like it would be ideal to have this take a more fine-grained failure reason, and format it into a reasonable exception message here.\n\nIt may simply not be needed for this particular error type, but something to keep in mind for future ones as well.",
+      "range": {
+        "startLine": 15,
+        "startChar": 21,
+        "endLine": 15,
+        "endChar": 28
+      },
+      "revId": "48470ea53bb071ded9fb15625d8e42c6639c2c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e425d2f_1767345e",
+        "filename": "appengine/predator/app/frontend/templates/result_feedback.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-08-21T20:32:31Z",
+      "side": 1,
+      "message": "Nit: capitalize for consistency",
+      "revId": "48470ea53bb071ded9fb15625d8e42c6639c2c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
