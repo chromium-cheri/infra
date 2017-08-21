@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a58e9ed7_7d2d400c",
+        "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-08-21T21:24:23Z",
+      "side": 1,
+      "message": "We really shouldn\u0027t have to check all 3 of these cases to see if a failure happened. Ideally, we\u0027d always have a reason (and analysis object with the reason) when we fail, and wouldn\u0027t need to check for a result. This pattern seems to have come up in a few other places as well.",
+      "revId": "6b4831a448ef6733718b66dd8af0323a7daf3549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2686ae7a_4569f8c9",
+        "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-08-21T21:24:23Z",
+      "side": 1,
+      "message": "Some of this feels like the wrong place to be doing this. Why do we ever store the regression range in the first place? Why don\u0027t we add these other fields where we are doing that now?\n\nIf there is a good reason to do it here that\u0027s fine, but I\u0027m curious as to why this would be needed.",
+      "revId": "6b4831a448ef6733718b66dd8af0323a7daf3549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
