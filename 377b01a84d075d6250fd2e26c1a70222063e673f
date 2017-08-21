@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e92913c_ebd25c77",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T07:33:51Z",
+      "side": 0,
+      "message": "This changed the behavior of the API. As we haven\u0027t removed the support for Rietveld yet, it seems better to handle that properly as well. Otherwise, the pipeline change will post another message to Rietveld, while it works as expected for Gerrit.",
+      "range": {
+        "startLine": 167,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 67
+      },
+      "revId": "377b01a84d075d6250fd2e26c1a70222063e673f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

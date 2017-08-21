@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b3155dc_676460fa",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T07:33:51Z",
+      "side": 1,
+      "message": "I think I brought it up before. But if not done yet, it might be a good time to talk to Gerrit team on the API behind the \"Reply\"-\"Send\" button on the UI. That feature could add reviewers and post message at the same time. It could simplify the code here and the pipeline code change below.\n\nRegarding adding and posting separately from seeing the behavior of Gerrit, it is more of an internal implementation.",
+      "range": {
+        "startLine": 140,
+        "startChar": 6,
+        "endLine": 140,
+        "endChar": 60
+      },
+      "revId": "c8bfeecb82f37f54c625f9d4a1294e57c7fd023b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcbf2b34_61702211",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T07:33:51Z",
+      "side": 1,
+      "message": "I think we\u0027d better keep this assert, and instead in rotation.py handle the case XX@chromium.org by removing anything after the \"@\".\n\nIf not an assert here, I guess we are gonna to not know this error at all.",
+      "range": {
+        "startLine": 145,
+        "startChar": 8,
+        "endLine": 146,
+        "endChar": 18
+      },
+      "revId": "c8bfeecb82f37f54c625f9d4a1294e57c7fd023b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "782aa43e_2dd4647a",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T07:33:51Z",
+      "side": 1,
+      "message": "For Rietveld, this will post an additional message which is not desired.",
+      "range": {
+        "startLine": 241,
+        "startChar": 27,
+        "endLine": 241,
+        "endChar": 76
+      },
+      "revId": "c8bfeecb82f37f54c625f9d4a1294e57c7fd023b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7ee0d39_04b91af4",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-21T07:33:51Z",
+      "side": 1,
+      "message": "Double check: if we mark it as an error for not adding the reviewers or not posting the message, will retry work as expected to not add reviewers twice and not post comments twice?",
+      "range": {
+        "startLine": 250,
+        "startChar": 4,
+        "endLine": 250,
+        "endChar": 53
+      },
+      "revId": "c8bfeecb82f37f54c625f9d4a1294e57c7fd023b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
