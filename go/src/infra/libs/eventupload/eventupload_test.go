@@ -103,7 +103,18 @@ func TestPrepareSrc(t *testing.T) {
 			wantLen: 1,
 		},
 		{
+			src:     &fakeEvent{},
+			wantLen: 1,
+		},
+		{
 			src:     []fakeEvent{{}, {}},
+			wantLen: 2,
+		},
+		{
+			src: []*fakeEvent{
+				{},
+				{},
+			},
 			wantLen: 2,
 		},
 	}

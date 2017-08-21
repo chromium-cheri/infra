@@ -135,9 +135,9 @@ func (u *Uploader) updateUploads(count int64, status string) {
 }
 
 // Put uploads one or more rows to the BigQuery service. src is expected to
-// be a struct matching the schema in Uploader, or a slice containing
-// such structs. Put takes care of adding InsertIDs, used by BigQuery to
-// deduplicate rows.
+// be a struct (or a pointer to a struct) matching the schema in Uploader, or a
+// slice containing such values. Put takes care of adding InsertIDs, used by
+// BigQuery to deduplicate rows.
 //
 // Put returns a PutMultiError if one or more rows failed to be uploaded.
 // The PutMultiError contains a RowInsertionError for each failed row.
@@ -181,6 +181,8 @@ func prepareSrc(s bigquery.Schema, src interface{}) []*bigquery.StructSaver {
 			srcs = append(srcs, v.Index(i).Interface())
 		}
 	case reflect.Struct:
+		srcs = []interface{}{src}
+	case reflect.Ptr:
 		srcs = []interface{}{src}
 	}
 
