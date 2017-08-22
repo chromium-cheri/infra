@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc842e0d_aef2c72e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/RELNOTES.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-22T17:14:55Z",
+      "side": 1,
+      "message": "extra ws. weird, the template might have a bug.",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 2
+      },
+      "revId": "851b6379c0f38616fe2205a69df102cb78d0a36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
