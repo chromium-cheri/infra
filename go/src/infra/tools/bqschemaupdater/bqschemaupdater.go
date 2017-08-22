@@ -18,7 +18,9 @@ import (
 	"cloud.google.com/go/bigquery"
 	"github.com/golang/protobuf/jsonpb"
 	"golang.org/x/net/context"
+
 	pb "infra/libs/bqschema/tabledef"
+	"infra/libs/infraenv"
 )
 
 func bqSchema(fields []*pb.FieldSchema) bigquery.Schema {
@@ -58,11 +60,7 @@ func updateFromTableDef(ctx context.Context, ts tableStore, td *pb.TableDef) err
 		var options []bigquery.CreateTableOption
 		if td.PartitionTable {
 			i := int(td.PartitionExpirationSeconds)
-			d, err := time.ParseDuration(strconv.Itoa(i) + "s")
-			if err != nil {
-				return err
-			}
-			tp := bigquery.TimePartitioning{Expiration: d}
+			tp := bigquery.TimePartitioning{Expiration: itime.Duration(i) * time.Second}
 			options = append(options, tp)
 		}
 		err = ts.createTable(ctx, td.Dataset.ID(), td.TableId, options...)
@@ -93,7 +91,7 @@ func main() {
 	td := tableDef(r)
 
 	ctx := context.Background()
-	c, err := bigquery.NewClient(ctx, "chrome-infra-events")
+	c, err := bigquery.NewClient(ctx, infraenv.ChromeInfraEventsProject)
 	if err != nil {
 		log.Fatal(err)
 	}
