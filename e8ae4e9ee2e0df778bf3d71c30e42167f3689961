@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "02df5977_ea20c7c8",
+        "filename": "appengine/findit/common/acl.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-22T23:31:23Z",
+      "side": 1,
+      "message": "So it appears that the only client id in the white list is the API Explore. But just to minimize the needed change when we need to whitelist another client id, how about save a list of client_ids in constant.py and here check if the client_id is in that list?",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "e8ae4e9ee2e0df778bf3d71c30e42167f3689961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ee73683_64b206df",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-22T23:31:23Z",
+      "side": 1,
+      "message": "Should we move this function to acl.py?",
+      "range": {
+        "startLine": 226,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 22
+      },
+      "revId": "e8ae4e9ee2e0df778bf3d71c30e42167f3689961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd4dc598_cfa441be",
         "filename": "appengine/findit/handlers/test/process_flake_swarming_task_request_test.py",
         "patchSetId": 1
