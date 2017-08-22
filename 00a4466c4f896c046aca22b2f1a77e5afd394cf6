@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b9c6763_f0500450",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-22T17:13:02Z",
+      "side": 1,
+      "message": "since ctx is passed explicitly, I think timeout should be removed from Uploader. If the caller needs a timeout, they can call context.WithTimeout themselves",
+      "revId": "00a4466c4f896c046aca22b2f1a77e5afd394cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f7a92cd_d6e8aeca",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-22T17:13:02Z",
+      "side": 1,
+      "message": "in general, if a context is cancelled, operations that use it should not proceed. This is a good place for this check because it just waited for a tick. Please add a switch case for ctx.Done",
+      "revId": "00a4466c4f896c046aca22b2f1a77e5afd394cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60ef168b_a51c074f",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-22T17:13:02Z",
+      "side": 1,
+      "message": "if you agree with the comment above, maybe mention that the ctx is going to be used in another goroutine, otherwise someone may write\n\nctx, cancel \u003d context.WithCancel(ctx)\nbuStage(ctx, ...)\ncancel()\n\nand it will cause cancelation right away",
+      "revId": "00a4466c4f896c046aca22b2f1a77e5afd394cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
