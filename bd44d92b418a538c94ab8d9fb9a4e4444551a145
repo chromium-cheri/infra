@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cfed8d1_1b343c98",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-22T20:44:08Z",
+      "side": 1,
+      "message": "Can you add a test case for this? You can mock out pipeline.Retry and assert it\u0027s called. Using side effect with GetBuildInfo can let you return None, then a real value.",
+      "range": {
+        "startLine": 68,
+        "startChar": 22,
+        "endLine": 68,
+        "endChar": 40
+      },
+      "revId": "bd44d92b418a538c94ab8d9fb9a4e4444551a145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cc483ce_c3bb20da",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-22T20:44:08Z",
+      "side": 1,
+      "message": "previous_build_info",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 18
+      },
+      "revId": "bd44d92b418a538c94ab8d9fb9a4e4444551a145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a579b58f_76d16373",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-22T20:44:08Z",
+      "side": 1,
+      "message": "previous_build_info",
+      "range": {
+        "startLine": 79,
+        "startChar": 11,
+        "endLine": 79,
+        "endChar": 21
+      },
+      "revId": "bd44d92b418a538c94ab8d9fb9a4e4444551a145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
