@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "6fcb8207_cde248f2",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-22T21:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7f0d162_9e16df63",
+      "range": {
+        "startLine": 518,
+        "startChar": 41,
+        "endLine": 518,
+        "endChar": 45
+      },
+      "revId": "d043904c57c28f00b3bca0953c95dccaa5b0eb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ea1b3b0_645bb959",
         "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
         "patchSetId": 7
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "904f6b25_a9465b7e",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-22T21:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ea1b3b0_645bb959",
+      "range": {
+        "startLine": 140,
+        "startChar": 31,
+        "endLine": 140,
+        "endChar": 63
+      },
+      "revId": "d043904c57c28f00b3bca0953c95dccaa5b0eb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35f506d1_4e7dbf8f",
         "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
         "patchSetId": 7
@@ -82,6 +130,30 @@
       "writtenOn": "2017-08-22T21:07:24Z",
       "side": 1,
       "message": "why is there a \"first\" run and a \"sample\" run/why are there 2 calls to AnalyzeFlakeForBuildNumberPipeline?",
+      "range": {
+        "startLine": 190,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 72
+      },
+      "revId": "d043904c57c28f00b3bca0953c95dccaa5b0eb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd6864b5_f98ca0de",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-22T21:20:08Z",
+      "side": 1,
+      "message": "Because that\u0027s how the strategy works. It takes a full run, then a sample run and compares the relative pass rate.",
+      "parentUuid": "35f506d1_4e7dbf8f",
       "range": {
         "startLine": 190,
         "startChar": 6,
@@ -137,6 +209,30 @@
       "revId": "d043904c57c28f00b3bca0953c95dccaa5b0eb16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6f6aac5_ba369d36",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-22T21:20:08Z",
+      "side": 1,
+      "message": "Did it in recursive flake pipeline just now.",
+      "parentUuid": "52d030a9_c7fdebbf",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 65
+      },
+      "revId": "d043904c57c28f00b3bca0953c95dccaa5b0eb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
