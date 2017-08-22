@@ -81,6 +81,41 @@
       "revId": "8aae312fe1ef188aa3137a33150e08d1ff15200b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4779a69d_c44742ac",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/testresults.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-22T16:58:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c7828ff7_f32622f4",
+      "revId": "8aae312fe1ef188aa3137a33150e08d1ff15200b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "954681f2_6d1fdaca",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/testresults.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-22T16:58:25Z",
+      "side": 1,
+      "message": "https://godoc.org/cloud.google.com/go/bigquery#RowIterator.Next does the bq client library take care of this for you if you use the same field names in your struct and the result set? The dremel client libraries are a bit different so I might have the wrong idea about how to decode result sets into structs. Manual casting seems brittle though.",
+      "revId": "8aae312fe1ef188aa3137a33150e08d1ff15200b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
