@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9b5f6f7d_969c9891",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/testresults.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-08-22T15:18:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "062e9ce9_84275346",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "8aae312fe1ef188aa3137a33150e08d1ff15200b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95e2fd88_b3ffef44",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/testresults.go",
         "patchSetId": 4
@@ -36,6 +60,24 @@
       "writtenOn": "2017-08-22T09:36:25Z",
       "side": 1,
       "message": "is there code to execute this query?",
+      "revId": "8aae312fe1ef188aa3137a33150e08d1ff15200b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7828ff7_f32622f4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/testresults.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-08-22T15:18:17Z",
+      "side": 1,
+      "message": "I haven\u0027t written that yet.\nAlso, just adding this so we know that getResultsFromBQRows is parsing the columns correctly",
+      "parentUuid": "95e2fd88_b3ffef44",
       "revId": "8aae312fe1ef188aa3137a33150e08d1ff15200b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
