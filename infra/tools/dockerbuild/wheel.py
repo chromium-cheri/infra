@@ -528,5 +528,6 @@ SPECS = {s.spec.tag: s for s in (
   Universal('setuptools', '34.3.2'),
   Universal('six', '1.10.0'),
   Universal('uritemplate', '3.0.0'),
+  BuildWheel('scan-build', '2.0.8'),
 )}
 SPEC_NAMES = sorted(SPECS.keys())
