@@ -111,6 +111,24 @@
     },
     {
       "key": {
+        "uuid": "222f0e00_957bd9a5",
+        "filename": "appengine/predator/app/common/predator_app.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-22T05:48:49Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "69b7be1b_192c4b86",
+      "revId": "bc8c05678e9e16a5bfe25e1cfc8ae3f7773abf4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b34bc72_915024c1",
         "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
         "patchSetId": 3
@@ -122,6 +140,24 @@
       "writtenOn": "2017-08-11T17:32:19Z",
       "side": 1,
       "message": "This pattern seems pretty common and it isn\u0027t very intuitive. Is there any way to simplify the return value here?",
+      "revId": "bc8c05678e9e16a5bfe25e1cfc8ae3f7773abf4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a6b1996_fa3a50b1",
+        "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-22T05:48:49Z",
+      "side": 1,
+      "message": "I moved the check to PublishResult at the very beginning.",
+      "parentUuid": "9b34bc72_915024c1",
       "revId": "bc8c05678e9e16a5bfe25e1cfc8ae3f7773abf4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -151,6 +187,30 @@
     },
     {
       "key": {
+        "uuid": "fc53c3dc_b7d038b9",
+        "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-22T05:48:49Z",
+      "side": 1,
+      "message": "Good point, I moved it to PublishResult.",
+      "parentUuid": "6389559e_4ffcad9d",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 52
+      },
+      "revId": "bc8c05678e9e16a5bfe25e1cfc8ae3f7773abf4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c0c1784_d3dfc156",
         "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
         "patchSetId": 3
@@ -165,6 +225,24 @@
       "revId": "bc8c05678e9e16a5bfe25e1cfc8ae3f7773abf4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb18bb33_964ceca0",
+        "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-22T05:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c0c1784_d3dfc156",
+      "revId": "bc8c05678e9e16a5bfe25e1cfc8ae3f7773abf4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
