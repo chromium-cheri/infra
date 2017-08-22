@@ -5,6 +5,8 @@
 import mock
 import unittest
 
+import endpoints
+
 from common import acl
 from common import constants
 
@@ -19,6 +21,12 @@ class AclTest(unittest.TestCase):
   def testUnknownUserIsNotPrivilegedUser(self):
     self.assertFalse(acl.IsPrivilegedUser('test@gmail.com', False))
 
+  def testWhitelistedClientId(self):
+    self.assertTrue(acl.IsWhitelistedClientId(endpoints.API_EXPLORER_CLIENT_ID))
+
+  def testUnknownClientIdIsNotWhitelisted(self):
+    self.assertFalse(acl.IsWhitelistedClientId('unknown_id'))
+
   def testAdminCanTriggerNewAnalysis(self):
     self.assertTrue(acl.CanTriggerNewAnalysis('test@chromium.org', True))
 
@@ -28,12 +36,12 @@ class AclTest(unittest.TestCase):
   @mock.patch.object(acl.appengine_util, 'IsStaging', return_value=False)
   def testWhitelistedAppAccountCanTriggerNewAnalysis(self, _):
     for email in constants.WHITELISTED_APP_ACCOUNTS:
-      self.assertTrue(acl.CanTriggerNewAnalysis(email, False))
+      self.assertTrue(acl.CanServiceAccountTriggerNewAnalysis(email))
 
   @mock.patch.object(acl.appengine_util, 'IsStaging', return_value=True)
   def testWhitelistedStagingAppAccountCanTriggerNewAnalysis(self, _):
     for email in constants.WHITELISTED_STAGING_APP_ACCOUNTS:
-      self.assertTrue(acl.CanTriggerNewAnalysis(email, False))
+      self.assertTrue(acl.CanServiceAccountTriggerNewAnalysis(email))
 
   def testUnkownUserCanNotTriggerNewAnalysis(self):
     self.assertFalse(acl.CanTriggerNewAnalysis('test@gmail.com', False))
