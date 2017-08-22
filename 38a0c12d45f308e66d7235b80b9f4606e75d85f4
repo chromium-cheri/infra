@@ -34,6 +34,24 @@
       "revId": "38a0c12d45f308e66d7235b80b9f4606e75d85f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55305113_56687a8a",
+        "filename": "appengine/monorail/tracker/issueattachmenttext.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-08-22T20:09:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "57f4188f_48a1f835",
+      "revId": "38a0c12d45f308e66d7235b80b9f4606e75d85f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
