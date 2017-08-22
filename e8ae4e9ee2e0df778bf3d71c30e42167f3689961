@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd4dc598_cfa441be",
+        "filename": "appengine/findit/handlers/test/process_flake_swarming_task_request_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-22T21:07:30Z",
+      "side": 1,
+      "message": "Jeff: mind reviewing this one closely? The test didn\u0027t use any mocking, and some real http request was sent somehow.",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 50
+      },
+      "revId": "e8ae4e9ee2e0df778bf3d71c30e42167f3689961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
