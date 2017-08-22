@@ -12,11 +12,11 @@ from gae_libs.handlers.base_handler import Permission
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 
 
-def GetCommitsInRegressionRange(regression_range, get_repository):
-  repository = get_repository(regression_range['repo_url'])
+def GetCommitsInRegressionRange(regression_repo, get_repository):
+  repository = get_repository(regression_repo['repo_url'])
   return len(repository.GetCommitsBetweenRevisions(
-      regression_range['old_revision'],
-      regression_range['new_revision']))
+      regression_repo['old_revision'],
+      regression_repo['new_revision']))
 
 
 class ClusterfuzzDashBoard(DashBoard):
@@ -61,7 +61,7 @@ class ClusterfuzzDashBoard(DashBoard):
           'sanitizer': crash.sanitizer,
           'regression_range': [crash.regression_range['old_revision'],
                                crash.regression_range['new_revision']],
-          'commits': GetCommitsInRegressionRange(crash.regression_range,
+          'commits': GetCommitsInRegressionRange(crash.regression_repo,
                                                  get_repository),
           'error_name': crash.error_name or '',
           'suspected_cls': (crash.result.get('suspected_cls', [])
