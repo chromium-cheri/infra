@@ -92,7 +92,7 @@ class ClusterfuzzData(CrashData):
     super(ClusterfuzzData, self).__init__(crash_data)
     self._crashed_version = crash_data['crash_revision']
     customized_data = crash_data['customized_data']
-    self._regression_range = customized_data['regression_range']
+    self._regression_repo = customized_data['regression_range']
 
     self._raw_dependencies = customized_data['dependencies']
     self._raw_dependency_rolls = customized_data['dependency_rolls']
@@ -146,7 +146,15 @@ class ClusterfuzzData(CrashData):
 
   @property
   def regression_range(self):
-    return self._regression_range
+    if not self._regression_repo:
+      return None
+
+    return (self._regression_repo['old_revision'],
+            self._regression_repo['new_revision'])
+
+  @property
+  def regression_repo(self):
+    return self._regression_repo
 
   @cached_property
   def dependencies(self):

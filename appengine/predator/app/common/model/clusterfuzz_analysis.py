@@ -22,6 +22,7 @@ class ClusterfuzzAnalysis(CrashAnalysis):
   job_type = ndb.StringProperty()
   testcase_id = ndb.StringProperty()
   security_flag = ndb.BooleanProperty(default=False)
+  regression_repo = ndb.JsonProperty()
 
   def Reset(self):
     super(ClusterfuzzAnalysis, self).Reset()
@@ -31,6 +32,7 @@ class ClusterfuzzAnalysis(CrashAnalysis):
     self.job_type = None
     self.testcase_id = None
     self.security_flag = False
+    self.regression_repo = None
 
   def Initialize(self, crash_data):
     """(Re)Initializes a CrashAnalysis ndb.Model from ``ClusterfuzzData``."""
@@ -41,6 +43,7 @@ class ClusterfuzzAnalysis(CrashAnalysis):
     self.job_type = crash_data.job_type
     self.testcase_id = crash_data.testcase_id
     self.security_flag = crash_data.security_flag
+    self.regression_repo = crash_data.regression_repo
 
   @property
   def client_id(self):  # pragma: no cover
@@ -54,7 +57,7 @@ class ClusterfuzzAnalysis(CrashAnalysis):
   @property
   def customized_data(self):
     return {
-        'regression_range': self.regression_range,
+        'regression_range': self.regression_repo,
         'crash_type': self.crash_type,
         'crash_address': self.crash_address,
         'dependencies': self.dependencies,
