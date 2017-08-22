@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "605fb6d6_0b446159",
+        "filename": "go/src/infra/tools/kitchen/bqevent/upload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-22T22:06:30Z",
+      "side": 1,
+      "message": "nit: I think a slice of structs (not pointers) would work too [1] and would be a little more efficient\n\n[1]: \"If src is a slice of ValueSavers, structs, or struct pointers, then each element of the slice is treated as above, and multiple rows are uploaded.\" in https://godoc.org/cloud.google.com/go/bigquery#Uploader.Put",
+      "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f51f773_69c42c87",
+        "filename": "go/src/infra/tools/kitchen/build/result.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-22T22:06:30Z",
+      "side": 1,
+      "message": "I think recipe, repository and revision are very related and I think they should be a part of the same thing, at the same level, e.g.\n\nmessage Recipe {\n  string repository \u003d 1;\n  string revision \u003d 2;\n  string name \u003d 3;  // or \"recipe\" field name\n}\n\nRecipe recipe \u003d 6;",
+      "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92bd7d86_55236ec5",
+        "filename": "go/src/infra/tools/kitchen/build/result.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-22T22:06:30Z",
+      "side": 1,
+      "message": "this is recipe checkout, not recipe engine",
+      "range": {
+        "startLine": 28,
+        "startChar": 50,
+        "endLine": 28,
+        "endChar": 63
+      },
+      "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eedae6d_9db62e1e",
+        "filename": "go/src/infra/tools/kitchen/build/result.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-22T22:06:30Z",
+      "side": 1,
+      "message": "recipe engine is checked out by the recipe that we checkout here",
+      "range": {
+        "startLine": 36,
+        "startChar": 65,
+        "endLine": 36,
+        "endChar": 78
+      },
+      "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8d686e0_10c35c4f",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-22T22:06:30Z",
+      "side": 1,
+      "message": "result.RecipeCheckout is never assigned?",
+      "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a52cd1e_9771c07b",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-22T22:06:30Z",
+      "side": 1,
+      "message": "buildnumber is a number property, I don\u0027t think it would be successfully parsed by p.stringProperty",
+      "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e066b91_55bea154",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-22T22:06:30Z",
+      "side": 1,
+      "message": "I didn\u0027t deploy this Hostname thing yet. I will",
+      "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

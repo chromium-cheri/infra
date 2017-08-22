@@ -493,6 +493,24 @@
     },
     {
       "key": {
+        "uuid": "be7bbe54_b5ff9de3",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-22T22:06:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "db6cb6fa_a7329a26",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87a96570_f15e0dfe",
         "filename": "go/src/infra/tools/kitchen/monitoring.go",
         "patchSetId": 2
@@ -680,6 +698,30 @@
     },
     {
       "key": {
+        "uuid": "af14af43_4a102d4f",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-22T22:06:30Z",
+      "side": 1,
+      "message": "executable by the compiler. Dunno, my point is that there is no value in coding calculation of a mathematical constant. I will mark it resolved because it is not critical.",
+      "parentUuid": "0b73bd9f_f8523654",
+      "range": {
+        "startLine": 275,
+        "startChar": 37,
+        "endLine": 275,
+        "endChar": 67
+      },
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b2d6388_f1835bcb",
         "filename": "go/src/infra/tools/kitchen/monitoring.go",
         "patchSetId": 2
@@ -712,6 +754,24 @@
       "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3829c68f_404f042b",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-22T22:06:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ab2234ef_1c7099ce",
+      "revId": "cc0203e7e2a24f430dc912acfd0a78232593289d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
