@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e29362ba_c8d34797",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-22T18:50:29Z",
+      "side": 1,
+      "message": "nit: collections is standard library imports should be put into first group.\nhttps://google.github.io/styleguide/pyguide.html#Imports_formatting",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 34
+      },
+      "revId": "5e0ed5025bedb8875c0ab8f991b8445f775e9a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f1c3dea_bf4269c5",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-22T18:50:29Z",
+      "side": 1,
+      "message": "why changed back to return a list? yielding elements seems more efficient. If you want to iterate it several times, you can just store the result in a list. But I don\u0027t have strong opinions towards it though.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "5e0ed5025bedb8875c0ab8f991b8445f775e9a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2be4997d_162db22d",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-22T18:50:29Z",
+      "side": 1,
+      "message": "I remember it is fixed, rebase issue?",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 77
+      },
+      "revId": "5e0ed5025bedb8875c0ab8f991b8445f775e9a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "795a5083_456ba52c",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-22T18:50:29Z",
+      "side": 1,
+      "message": "Actually the confidence only have relative meaning among suspects for the same crash/regression. You can think it as a score (not probability) in the range from (-inf, inf), and it is not normalized, so I doubt the threshold thing is very meaningful because it apples to all crashes/regressions, and they have different scale. For example, for a crash, it can have a suspect with 4.0 confidence, however it doesn\u0027t mean it is more likely to be the culprit than a suspect with 1.0 for another crash.\nSame reason why we choose ``FilterLessLikelySuspect`` filter instead of threshold:\nhttps://cs.chromium.org/chromium/infra/appengine/predator/analysis/changelist_classifier.py?l\u003d46\n\nI think the value you really want is the probability of a suspect, which we do have a way to compute, but it requires a lot of computation, and I don\u0027t think is worth it.\nhttps://cs.chromium.org/chromium/infra/appengine/predator/analysis/linear/model.py?l\u003d303.\n\nWhat\u0027s more, the threshold thing should be part of the algorithm we need to experiment out. It doesn\u0027t really make senses that we use different threshold to compute precision, recall and etc. We cannot avoid trade offs, I\u0027d suggest experimenting different filtering methods to maximize the metric.\nhttps://cs.chromium.org/chromium/infra/appengine/predator/analysis/changelist_classifier.py?l\u003d170",
+      "range": {
+        "startLine": 283,
+        "startChar": 6,
+        "endLine": 283,
+        "endChar": 34
+      },
+      "revId": "5e0ed5025bedb8875c0ab8f991b8445f775e9a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
