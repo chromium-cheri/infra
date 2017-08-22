@@ -22,6 +22,30 @@
       "revId": "851b6379c0f38616fe2205a69df102cb78d0a36b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76f26239_976a8719",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/RELNOTES.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-08-22T17:22:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc842e0d_aef2c72e",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 2
+      },
+      "revId": "851b6379c0f38616fe2205a69df102cb78d0a36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
