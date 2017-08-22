@@ -16,6 +16,24 @@
       "revId": "38a0c12d45f308e66d7235b80b9f4606e75d85f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57f4188f_48a1f835",
+        "filename": "appengine/monorail/tracker/issueattachmenttext.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-08-22T17:54:37Z",
+      "side": 1,
+      "message": "I thought about that, but looking at the other calls to self.abort() I see that we use the numeric literals.  I seem to recall that the decision to do that was based on previous code review feedback that web developers are actually more familiar with the status code numbers 200, 301, 400, 403, 500 than they are with the constant names, which rings true with me.",
+      "parentUuid": "c19d5f1a_8ea24873",
+      "revId": "38a0c12d45f308e66d7235b80b9f4606e75d85f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
