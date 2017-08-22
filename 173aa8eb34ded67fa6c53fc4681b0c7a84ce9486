@@ -22,6 +22,30 @@
       "revId": "173aa8eb34ded67fa6c53fc4681b0c7a84ce9486",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "551efd41_72b031e8",
+        "filename": "appengine/predator/analysis/stacktrace.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-22T01:58:16Z",
+      "side": 1,
+      "message": "I\u0027ll switch to just using the lines_new. I tested it and it and it doesn\u0027t seem to make any difference to the outcome, so we may as well use the method that makes more sense.",
+      "parentUuid": "4b141b02_96c78074",
+      "range": {
+        "startLine": 125,
+        "startChar": 7,
+        "endLine": 125,
+        "endChar": 21
+      },
+      "revId": "173aa8eb34ded67fa6c53fc4681b0c7a84ce9486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
