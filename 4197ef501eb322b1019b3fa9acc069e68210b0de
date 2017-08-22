@@ -186,6 +186,30 @@
       "revId": "4197ef501eb322b1019b3fa9acc069e68210b0de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2e431f9_550ca326",
+        "filename": "appengine/flake-predictor/main.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-22T17:03:35Z",
+      "side": 1,
+      "message": "For context, we\u0027ve discussed this offline and decided that prefix is needed to be able to set access rules in app.yaml for all these handlers, e.g. `login: admin` and `secure: always`. We chose /internal, since this is API used internally by the app itself (as opposed by external apps) and not used by the users directly.",
+      "parentUuid": "0e7ee971_c6f65539",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "4197ef501eb322b1019b3fa9acc069e68210b0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
