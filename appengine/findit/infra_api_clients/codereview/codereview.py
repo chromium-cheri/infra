@@ -53,7 +53,7 @@ class CodeReview(object):  # pragma: no cover.
       review_url = review_url[:-1]
     return review_url.split('/')[-1]
 
-  def PostMessage(self, change_id, message, should_email=True):
+  def PostMessage(self, change_id, message, should_email=True, reviewers=None):
     """Posts the given message to the CL codereview of the given change id.
 
     Args:
@@ -61,6 +61,7 @@ class CodeReview(object):  # pragma: no cover.
           number of the CL on Rietveld.
       message(str): The message to be posted to the codereview.
       should_email (bool): Should send an email when posting the message or not.
+      reviewers (list): A list of dicts like {'reviewer': 'a@dummy.org'}.
     """
     raise NotImplementedError()
 

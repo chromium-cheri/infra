@@ -4,6 +4,7 @@
 
 import datetime
 import json
+import logging
 import mock
 
 from testing_utils import testing
@@ -27,13 +28,6 @@ class DummyHttpClient(retry_http_client.RetryHttpClient):
   def _MakeResponse(self, response):
     """Convert a json-able object into a string as returned by gerrit."""
     return ')]}\'' + json.dumps(response)
-
-  def _AddReviewerResponse(self, host, change_id, reviewer):
-    url = 'https://%s/a/changes/%s/reviewers' % (host, change_id)
-    response = {'reviewers': []}
-    if reviewer:
-      response['reviewers'].append({'email': reviewer})
-    self.SetResponse(url, (200, self._MakeResponse(response)))
 
   def _SetReviewersResponse(self, host, change_id, reviewers):
     url = 'https://%s/a/changes/%s/detail' % (host, change_id)
@@ -97,10 +91,6 @@ class DummyHttpClient(retry_http_client.RetryHttpClient):
       url = url.split('?')[0]
     if url not in self.responses:
       return (404, 'Not Found')
-    if len(self.responses[url]) > 1:
-      # Treat the list like a pop-front/push-end pipe.
-      return self.responses[url].pop(0)
-    # If there's only one, don't pop it.
     return self.responses[url][0]
 
   def _Put(self, *_):  # pragma: no cover
@@ -129,7 +119,7 @@ class GerritTest(testing.AppengineTestCase):
                                              response_str)
     # This message should not change when being urlencoded or jsonized
     message = 'FinditWasHere'
-    self.assertTrue(self.gerrit.PostMessage(change_id, message))
+    self.assertEqual({}, self.gerrit.PostMessage(change_id, message))
     _url, data, _headers = self.http_client.requests[0]
     self.assertIn(message, data)
 
@@ -140,7 +130,7 @@ class GerritTest(testing.AppengineTestCase):
                                              response_str)
     # This message should not change when being urlencoded or jsonized
     message = 'FinditWasHere'
-    self.assertTrue(self.gerrit.PostMessage(change_id, message, False))
+    self.assertEqual({}, self.gerrit.PostMessage(change_id, message, False))
     _url, data, _headers = self.http_client.requests[0]
     self.assertIn(message, data)
 
@@ -148,62 +138,112 @@ class GerritTest(testing.AppengineTestCase):
     change_id = 'Iabc12345'
     self.http_client._SetReviewersResponse(self.server_hostname, change_id,
                                            ['old@dummy.org'])
-    self.http_client._AddReviewerResponse(self.server_hostname, change_id,
-                                          'new@dummy.org')
+    response = {
+        'reviewers': {
+            'new@dummy.org': {
+                  'input': 'new@dummy.org',
+                  'reviewers': [
+                    {
+                        'email': 'new@dummy.org'
+                    }
+                ]
+            }
+        }
+    }
     self.http_client._SetPostMessageResponse(self.server_hostname, change_id,
-                                             '{}')
+                                             json.dumps(response))
     self.assertTrue(
         self.gerrit.AddReviewers(change_id, ['new@dummy.org'], 'message'))
-
-  def testAddReviewerNewAliased(self):
-    change_id = 'Iabc12345'
-    self.http_client._SetReviewersResponse(self.server_hostname, change_id,
-                                           ['old@dummy.org'])
-    self.http_client._AddReviewerResponse(self.server_hostname, change_id,
-                                          'new@dummy.org')
-    self.http_client._SetPostMessageResponse(self.server_hostname, change_id,
-                                             '{}')
-    self.assertTrue(
-        self.gerrit.AddReviewers(change_id, ['alias@dummy.org'], 'message'))
 
   def testAddReviewerExisting(self):
     change_id = 'Iabc12345'
     self.http_client._SetReviewersResponse(self.server_hostname, change_id,
                                            ['old@dummy.org'])
-    self.http_client._SetPostMessageResponse(self.server_hostname, change_id,
-                                             '{}')
     self.assertTrue(
         self.gerrit.AddReviewers(change_id, ['old@dummy.org'], 'message'))
 
-  def testAddReviewerExistingAliased(self):
+  @mock.patch.object(logging, 'warning')
+  def testAddReviewerAlias(self, mock_logging):
     change_id = 'Iabc12345'
     self.http_client._SetReviewersResponse(self.server_hostname, change_id,
-                                           ['old@dummy.org'])
-    self.http_client._AddReviewerResponse(self.server_hostname, change_id, None)
+                                           ['dummy@old.org'])
+    response = {
+        'reviewers': {
+            'dummy@new.org': {
+                  'input': 'new@dummy.org',
+                  'reviewers': []
+            }
+        }
+    }
     self.http_client._SetPostMessageResponse(self.server_hostname, change_id,
-                                             '{}')
+                                             json.dumps(response))
     self.assertTrue(
-        self.gerrit.AddReviewers(change_id, ['alias@dummy.org'], 'message'))
+        self.gerrit.AddReviewers(change_id, ['dummy@new.org'], 'message'))
+    mock_logging.assert_has_called_with(
+        'Reviewer dummy@new.org already assigned to cl Iabc12345 under a '
+        'different email.')
 
-  def testAddReviewerMany(self):
+  @mock.patch.object(logging, 'error')
+  def testAddReviewerMany(self, mock_logging):
     change_id = 'Iabc12345'
     self.http_client._SetReviewersResponse(self.server_hostname, change_id,
                                            ['old@dummy.org'])
-    self.http_client._AddReviewerResponse(self.server_hostname, change_id,
-                                          'new@dummy.org')
-    self.http_client._AddReviewerResponse(self.server_hostname, change_id,
-                                          'newtoo@dummy.org')
+    response = {
+        'reviewers': {
+            'new@dummy.org': {
+                  'input': 'new@dummy.org',
+                  'reviewers': [
+                    {
+                        'email': 'new@dummy.org'
+                    }
+                ]
+            },
+            'newtoo@dummy.org': {
+                'input': 'newtoo@dummy.org',
+                'reviewers': [
+                    {
+                        'email': 'newtoo@dummy.org'
+                    }
+                ]
+            },
+            'old@dummy.org': {
+                'input': 'old@dummy.org',
+                'reviewers': [
+                    {
+                        'email': 'old@dummy.org'
+                    }
+                ]
+            },
+        }
+    }
     self.http_client._SetPostMessageResponse(self.server_hostname, change_id,
-                                             '{}')
+                                             json.dumps(response))
     self.assertTrue(
         self.gerrit.AddReviewers(change_id, [
-            'new@dummy.org', 'newtoo@dummy.org', 'old@dummy.org'
-        ], 'message'))
+            'new@dummy.org', 'newtoo@dummy.org', 'old@dummy.org',
+            'new@dummy.org@d.com'], 'message'))
+    mock_logging.assert_has_called_with('Reviewer\'s email is in wrong format: '
+                                        'new@dummy.org@d.com')
 
   def testAddReviewerFailure(self):
     change_id = 'Iabc12345'
     self.http_client._SetReviewersResponse(self.server_hostname, change_id,
                                            ['old@dummy.org'])
+    self.assertFalse(self.gerrit.AddReviewers(change_id, ['new@dummy.org']))
+
+  def testAddReviewerException(self):
+    change_id = 'Iabc12345'
+    self.http_client._SetReviewersResponse(self.server_hostname, change_id,
+                                           ['old@dummy.org'])
+    response = {
+        'reviewers': {
+            'new@dummy.org': {
+                  'input': 'new@dummy.org',
+            }
+        }
+    }
+    self.http_client._SetPostMessageResponse(self.server_hostname, change_id,
+                                             json.dumps(response))
     self.assertFalse(self.gerrit.AddReviewers(change_id, ['new@dummy.org']))
 
   def testGetClInfoCQCommit(self):

@@ -108,7 +108,7 @@ class Rietveld(codereview.CodeReview):
     headers['Content-Type'] = content_type
     return self.HTTP_CLIENT.Post(url, data=body, headers=headers)
 
-  def PostMessage(self, change_id, message, should_email=True):
+  def PostMessage(self, change_id, message, should_email=True, reviewers=None):
     url_path = '/%s/publish' % change_id
     form_fields = {
         'message': message,
