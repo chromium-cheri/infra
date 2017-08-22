@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3f23710_1f56dc0a",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-22T18:36:53Z",
+      "side": 1,
+      "message": "This should probably return ([]interface{}, error) and return an error rather than printing a log. This would allow the caller to handle the error, either printing it or forwarding it.",
+      "range": {
+        "startLine": 176,
+        "startChar": 33,
+        "endLine": 176,
+        "endChar": 46
+      },
+      "revId": "0ef004d05e16439f5b34256b08afead744e2965a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8332428f_dd9a6c94",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-22T18:36:53Z",
+      "side": 1,
+      "message": "If you use:\n\n\"go.chromium.org/luci/common/errors\"\n\nYou can do:\nreturn nil, errors.Reason(\"pointer types must point to structs, not %q\", srcV.Elem()).Err()",
+      "range": {
+        "startLine": 188,
+        "startChar": 14,
+        "endLine": 188,
+        "endChar": 65
+      },
+      "revId": "0ef004d05e16439f5b34256b08afead744e2965a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aafd986e_f63cc7ad",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-22T18:36:53Z",
+      "side": 1,
+      "message": "Consider making an inline function:\n\nvalidateSingleType :\u003d func(typ reflect.Type) error {\n  // Handle struct and ptr-to-struct, else error.\n}",
+      "range": {
+        "startLine": 181,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 3
+      },
+      "revId": "0ef004d05e16439f5b34256b08afead744e2965a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb530078_a0b8eec8",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-22T18:36:53Z",
+      "side": 1,
+      "message": "And you can use \"validateSingleType\" here, so the logic would be:\n\nvalidateSingleType :\u003d func(...){...}\n\nif srcV.Kind() \u003d\u003d reflect.Slice {\n  for i :\u003d 0; i \u003c srcV.Len(); i++ {\n    if err :\u003d validateSingleType(srcV.Index(i).Type()); err !\u003d nil {\n      return nil, errors.Annotate(err, \"invalid element #%d\", i).Err()\n    }\n} else {\n  if err :\u003d validateSingleType(srcV.Type()); err !\u003d nil {\n    return nil, err\n  }\n}",
+      "revId": "0ef004d05e16439f5b34256b08afead744e2965a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
