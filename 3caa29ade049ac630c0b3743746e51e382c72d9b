@@ -16,6 +16,24 @@
       "revId": "3caa29ade049ac630c0b3743746e51e382c72d9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13bdf187_e1213200",
+        "filename": "appengine/predator/analysis/changelist_classifier.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-22T17:18:21Z",
+      "side": 1,
+      "message": "Oops, this is a rebase problem, fixed it.",
+      "parentUuid": "2122ca55_5105f026",
+      "revId": "3caa29ade049ac630c0b3743746e51e382c72d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
