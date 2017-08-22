@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "41d2664a_9fcca6cc",
+        "filename": "appengine/findit/waterfall/revert_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-22T00:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9b10eb4_9a95c970",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "a1596b4629c6f3529f48a9eb4bc758e19b2fbdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbd3daf6_79903dd3",
         "filename": "appengine/findit/waterfall/revert_util.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "a1596b4629c6f3529f48a9eb4bc758e19b2fbdf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a39536b7_668835b2",
+        "filename": "appengine/findit/waterfall/revert_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-22T00:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbd3daf6_79903dd3",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 18
+      },
+      "revId": "a1596b4629c6f3529f48a9eb4bc758e19b2fbdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "43eb917a_2434be1b",
+        "filename": "appengine/findit/waterfall/revert_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-22T00:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c635ba88_b2e9e82c",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 37
+      },
+      "revId": "a1596b4629c6f3529f48a9eb4bc758e19b2fbdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fb05d89_e2c31c1e",
         "filename": "appengine/findit/waterfall/revert_util.py",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "a1596b4629c6f3529f48a9eb4bc758e19b2fbdf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d97959f0_9ced7951",
+        "filename": "appengine/findit/waterfall/revert_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-22T00:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fb05d89_e2c31c1e",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 56
+      },
+      "revId": "a1596b4629c6f3529f48a9eb4bc758e19b2fbdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "164c9dda_9ed58485",
+        "filename": "appengine/findit/waterfall/revert_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-22T00:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b5962b6_ed7e993e",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 17
+      },
+      "revId": "a1596b4629c6f3529f48a9eb4bc758e19b2fbdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a5afe42_a7283316",
         "filename": "appengine/findit/waterfall/revert_util.py",
         "patchSetId": 1
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "13762ceb_f6577368",
+        "filename": "appengine/findit/waterfall/revert_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-22T00:36:10Z",
+      "side": 1,
+      "message": "This is not from flag. It\u0027s the support for NOAUTOREVERT\u003dTrue flag in CL description.",
+      "parentUuid": "8a5afe42_a7283316",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 36
+      },
+      "revId": "a1596b4629c6f3529f48a9eb4bc758e19b2fbdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2be6c13_53616b7a",
         "filename": "appengine/findit/waterfall/revert_util.py",
         "patchSetId": 1
@@ -160,6 +304,30 @@
       "revId": "a1596b4629c6f3529f48a9eb4bc758e19b2fbdf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6883cef7_b0ca1668",
+        "filename": "appengine/findit/waterfall/revert_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-22T00:36:10Z",
+      "side": 1,
+      "message": "Changed to Sample Failed Build",
+      "parentUuid": "d2be6c13_53616b7a",
+      "range": {
+        "startLine": 206,
+        "startChar": 8,
+        "endLine": 206,
+        "endChar": 14
+      },
+      "revId": "a1596b4629c6f3529f48a9eb4bc758e19b2fbdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
