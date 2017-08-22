@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60823501_dd71f36d",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-22T21:07:24Z",
+      "side": 1,
+      "message": "nit: add .",
+      "range": {
+        "startLine": 130,
+        "startChar": 66,
+        "endLine": 130,
+        "endChar": 4
+      },
+      "revId": "d043904c57c28f00b3bca0953c95dccaa5b0eb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7f0d162_9e16df63",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-22T21:07:24Z",
+      "side": 1,
+      "message": "remove \"been\"",
+      "range": {
+        "startLine": 518,
+        "startChar": 41,
+        "endLine": 518,
+        "endChar": 45
+      },
+      "revId": "d043904c57c28f00b3bca0953c95dccaa5b0eb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ea1b3b0_645bb959",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-22T21:07:24Z",
+      "side": 1,
+      "message": "It seems this was renamed?",
+      "range": {
+        "startLine": 140,
+        "startChar": 31,
+        "endLine": 140,
+        "endChar": 63
+      },
+      "revId": "d043904c57c28f00b3bca0953c95dccaa5b0eb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35f506d1_4e7dbf8f",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-22T21:07:24Z",
+      "side": 1,
+      "message": "why is there a \"first\" run and a \"sample\" run/why are there 2 calls to AnalyzeFlakeForBuildNumberPipeline?",
+      "range": {
+        "startLine": 190,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 72
+      },
+      "revId": "d043904c57c28f00b3bca0953c95dccaa5b0eb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d02feb33_b170cb40",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-22T21:07:24Z",
+      "side": 1,
+      "message": "It seems my comments on the last patch have not been addressed?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 37
+      },
+      "revId": "d043904c57c28f00b3bca0953c95dccaa5b0eb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52d030a9_c7fdebbf",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-22T21:07:24Z",
+      "side": 1,
+      "message": "Shouldn\u0027t somewhere in here reset the number of attempts the last swarming task needed?",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 65
+      },
+      "revId": "d043904c57c28f00b3bca0953c95dccaa5b0eb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
