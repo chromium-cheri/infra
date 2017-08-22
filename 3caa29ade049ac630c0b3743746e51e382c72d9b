@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2122ca55_5105f026",
+        "filename": "appengine/predator/analysis/changelist_classifier.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2017-08-22T17:12:06Z",
+      "side": 1,
+      "message": "Why is this if repeated, this is also below.",
+      "revId": "3caa29ade049ac630c0b3743746e51e382c72d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
