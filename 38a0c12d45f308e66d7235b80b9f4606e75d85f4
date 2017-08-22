@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c19d5f1a_8ea24873",
+        "filename": "appengine/monorail/tracker/issueattachmenttext.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-08-22T17:39:04Z",
+      "side": 1,
+      "message": "Would it be useful to keep httplib.BAD_REQUEST, or do you think HTTP 400 is self-explanatory?",
+      "revId": "38a0c12d45f308e66d7235b80b9f4606e75d85f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
