@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1ae45aee_a17f686b",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-22T22:16:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e29362ba_c8d34797",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 34
+      },
+      "revId": "5e0ed5025bedb8875c0ab8f991b8445f775e9a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f1c3dea_bf4269c5",
         "filename": "appengine/predator/scripts/grade_model.py",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "5e0ed5025bedb8875c0ab8f991b8445f775e9a3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8458057_239c4ded",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-22T22:16:04Z",
+      "side": 1,
+      "message": "The only reason was because I needed to iterate it several times. I considered casting the result to a list, but I think it\u0027s simpler to just return it as a list in the first place rather than expecting the caller to do that.",
+      "parentUuid": "1f1c3dea_bf4269c5",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "5e0ed5025bedb8875c0ab8f991b8445f775e9a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5ed343d3_37080471",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-22T22:16:04Z",
+      "side": 1,
+      "message": "I just had to wait for that CL to be submitted so I could rebase onto master. Fixed now.",
+      "parentUuid": "2be4997d_162db22d",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 77
+      },
+      "revId": "5e0ed5025bedb8875c0ab8f991b8445f775e9a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "795a5083_456ba52c",
         "filename": "appengine/predator/scripts/grade_model.py",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2017-08-22T18:50:29Z",
       "side": 1,
       "message": "Actually the confidence only have relative meaning among suspects for the same crash/regression. You can think it as a score (not probability) in the range from (-inf, inf), and it is not normalized, so I doubt the threshold thing is very meaningful because it apples to all crashes/regressions, and they have different scale. For example, for a crash, it can have a suspect with 4.0 confidence, however it doesn\u0027t mean it is more likely to be the culprit than a suspect with 1.0 for another crash.\nSame reason why we choose ``FilterLessLikelySuspect`` filter instead of threshold:\nhttps://cs.chromium.org/chromium/infra/appengine/predator/analysis/changelist_classifier.py?l\u003d46\n\nI think the value you really want is the probability of a suspect, which we do have a way to compute, but it requires a lot of computation, and I don\u0027t think is worth it.\nhttps://cs.chromium.org/chromium/infra/appengine/predator/analysis/linear/model.py?l\u003d303.\n\nWhat\u0027s more, the threshold thing should be part of the algorithm we need to experiment out. It doesn\u0027t really make senses that we use different threshold to compute precision, recall and etc. We cannot avoid trade offs, I\u0027d suggest experimenting different filtering methods to maximize the metric.\nhttps://cs.chromium.org/chromium/infra/appengine/predator/analysis/changelist_classifier.py?l\u003d170",
+      "range": {
+        "startLine": 283,
+        "startChar": 6,
+        "endLine": 283,
+        "endChar": 34
+      },
+      "revId": "5e0ed5025bedb8875c0ab8f991b8445f775e9a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79acd914_b1a69a0b",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1213290
+      },
+      "writtenOn": "2017-08-22T22:16:04Z",
+      "side": 1,
+      "message": "I wasn\u0027t aware of the method for calculating probability. That sounds like it might be more appropriate for what I have in mind here. However I also need whatever value I use to be included on the PubSub result, which the confidence already is.\n\nIn any case, just using the confidence has worked quite well for me, at least on the datasets I have. Although the confidence isn\u0027t normalized, it seems pretty consistent across regressions. For example in my experience a suspect with confidence 3.0 is far more likely to be correct than one with 1.0, regardless of the particular regression in question.\n\nAlso the reason for using a threshold afterwards rather than in Predator itself is so that we can adapt the model for different purposes. One of the planned use cases is an automated email notification that is sent to the author of a CL if Predator detects that the CL has caused a regression/improvement. In this case we want to set the threshold to maximize for precision, since we don\u0027t want to bother people with emails unless we\u0027re very confident the suspect is correct. However in other use cases, e.g. displaying results on a dashboard, we would adjust the threshold down to maximize for accuracy or recall instead. This is why I\u0027m using different thresholds to compute each metric. Should I add documentation to explain the reasoning here?",
+      "parentUuid": "795a5083_456ba52c",
       "range": {
         "startLine": 283,
         "startChar": 6,
