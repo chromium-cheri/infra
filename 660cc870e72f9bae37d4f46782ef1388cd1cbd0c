@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "eb2bdc3a_3fd8c1a6",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T20:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baa54812_f1ea825f",
+      "revId": "660cc870e72f9bae37d4f46782ef1388cd1cbd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea4a4ee1_ec6b1aa7",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-08-23T18:17:54Z",
       "side": 1,
       "message": "nit, to-be-irrelevant: if you use a literal (0), the compiler will cast it to the expected type automatically, so \n\nif timeout \u003d\u003d 0 {\n\nwould work too",
+      "revId": "660cc870e72f9bae37d4f46782ef1388cd1cbd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fca9d447_d2216208",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T20:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea4a4ee1_ec6b1aa7",
       "revId": "660cc870e72f9bae37d4f46782ef1388cd1cbd0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "7e16374e_498e216a",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T20:16:44Z",
+      "side": 1,
+      "message": "Oops, yup :)",
+      "parentUuid": "77e78dc3_046975ef",
+      "range": {
+        "startLine": 264,
+        "startChar": 38,
+        "endLine": 264,
+        "endChar": 42
+      },
+      "revId": "660cc870e72f9bae37d4f46782ef1388cd1cbd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a7f25ed_d9f14dd4",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 3
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "f6614510_0b906255",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T20:16:44Z",
+      "side": 1,
+      "message": "Added to my TODO list, thanks!",
+      "parentUuid": "5a7f25ed_d9f14dd4",
+      "revId": "660cc870e72f9bae37d4f46782ef1388cd1cbd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa703169_c0489a02",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 3
@@ -87,6 +165,24 @@
       "writtenOn": "2017-08-23T17:56:20Z",
       "side": 1,
       "message": "for another CL: it is more idiomatic to use sync.Once for one-time things, like starting a goroutine",
+      "revId": "660cc870e72f9bae37d4f46782ef1388cd1cbd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d87f928a_3cce5d76",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T20:16:44Z",
+      "side": 1,
+      "message": "Also added to my TODO list!",
+      "parentUuid": "fa703169_c0489a02",
       "revId": "660cc870e72f9bae37d4f46782ef1388cd1cbd0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
