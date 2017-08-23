@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baa54812_f1ea825f",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-23T17:56:20Z",
+      "side": 1,
+      "message": "this is probably from the rebase, but anyway: there is no DataSetID or TableID parameters in this function. Perhaps you meant td.",
+      "revId": "660cc870e72f9bae37d4f46782ef1388cd1cbd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77e78dc3_046975ef",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-23T17:56:20Z",
+      "side": 1,
+      "message": "that\n?",
+      "range": {
+        "startLine": 264,
+        "startChar": 38,
+        "endLine": 264,
+        "endChar": 42
+      },
+      "revId": "660cc870e72f9bae37d4f46782ef1388cd1cbd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a7f25ed_d9f14dd4",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-23T17:56:20Z",
+      "side": 1,
+      "message": "for another CL: this function should panic if BatchUploader is closed, since the uploader goroutine is not running anymore",
+      "revId": "660cc870e72f9bae37d4f46782ef1388cd1cbd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa703169_c0489a02",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-23T17:56:20Z",
+      "side": 1,
+      "message": "for another CL: it is more idiomatic to use sync.Once for one-time things, like starting a goroutine",
+      "revId": "660cc870e72f9bae37d4f46782ef1388cd1cbd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "141cf4d0_15978212",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-23T17:56:20Z",
+      "side": 1,
+      "message": "nit: bu or BatchUploader",
+      "range": {
+        "startLine": 304,
+        "startChar": 45,
+        "endLine": 304,
+        "endChar": 51
+      },
+      "revId": "660cc870e72f9bae37d4f46782ef1388cd1cbd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

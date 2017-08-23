@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f7100662_34763de1",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-23T17:56:20Z",
+      "side": 1,
+      "message": "I see the problem you are trying to solve: prevent infinite retries.\n\nI think a simple solution would be to add a deadline of 1min (the default you chose) if there is no deadline currently. See ctx.Deadline() and context.WithTimeout\n\nThis implies that we don\u0027t need Timeout neither in Uploader nor UploaderConfig.",
+      "parentUuid": "f57021e7_2ea2f59c",
+      "revId": "00a4466c4f896c046aca22b2f1a77e5afd394cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f7a92cd_d6e8aeca",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 1
