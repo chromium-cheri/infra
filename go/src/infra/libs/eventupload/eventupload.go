@@ -6,7 +6,6 @@
 package eventupload
 
 import (
-	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -16,6 +15,7 @@ import (
 	"time"
 
 	"cloud.google.com/go/bigquery"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"golang.org/x/net/context"
@@ -135,9 +135,9 @@ func (u *Uploader) updateUploads(count int64, status string) {
 }
 
 // Put uploads one or more rows to the BigQuery service. src is expected to
-// be a struct matching the schema in Uploader, or a slice containing
-// such structs. Put takes care of adding InsertIDs, used by BigQuery to
-// deduplicate rows.
+// be a struct (or a pointer to a struct) matching the schema in Uploader, or a
+// slice containing such values. Put takes care of adding InsertIDs, used by
+// BigQuery to deduplicate rows.
 //
 // Put returns a PutMultiError if one or more rows failed to be uploaded.
 // The PutMultiError contains a RowInsertionError for each failed row.
@@ -171,19 +171,48 @@ func (u Uploader) Put(src interface{}) error {
 	return err
 }
 
-func prepareSrc(s bigquery.Schema, src interface{}) []*bigquery.StructSaver {
+// Removes values that aren't one of the following types: struct,
+// pointer-to-struct, slice of structs, slice of pointers-to-struct.
+func filterSrc(src interface{}) []interface{} {
 	var srcs []interface{}
 
-	switch reflect.ValueOf(src).Kind() {
-	case reflect.Slice:
-		v := reflect.ValueOf(src)
-		for i := 0; i < v.Len(); i++ {
-			srcs = append(srcs, v.Index(i).Interface())
+	srcV := reflect.ValueOf(src)
+	if srcV.Kind() == reflect.Slice {
+		for i := 0; i < srcV.Len(); i++ {
+			itemV := srcV.Index(i)
+			if err := validateSingleValue(itemV); err != nil {
+				log.Print(err)
+			} else {
+				srcs = append(srcs, itemV.Interface())
+			}
 		}
-	case reflect.Struct:
-		srcs = []interface{}{src}
+	} else {
+		if err := validateSingleValue(srcV); err != nil {
+			log.Print(err)
+		} else {
+			srcs = []interface{}{src}
+		}
 	}
 
+	return srcs
+}
+
+func validateSingleValue(v reflect.Value) error {
+	switch v.Kind() {
+	case reflect.Struct:
+		return nil
+	case reflect.Ptr:
+		ptrK := v.Elem().Kind()
+		if ptrK == reflect.Struct {
+			return nil
+		}
+		return errors.Reason("pointer types must point to structs, not %v", ptrK).Err()
+	}
+	return errors.Reason("invalid type: %v", v.Kind()).Err()
+}
+
+func prepareSrc(s bigquery.Schema, src interface{}) []*bigquery.StructSaver {
+	srcs := filterSrc(src)
 	var prepared []*bigquery.StructSaver
 	for _, src := range srcs {
 		ss := &bigquery.StructSaver{
