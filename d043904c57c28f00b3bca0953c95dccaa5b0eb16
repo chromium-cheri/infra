@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "89bbe56d_a2dbd5ed",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-23T22:12:06Z",
+      "side": 1,
+      "message": "rename the pipelines and iterations_for_task etc. accordingly to make it more clear of this strategy, otherwise this looks like a copy paste error",
+      "parentUuid": "cd6864b5_f98ca0de",
+      "range": {
+        "startLine": 190,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 72
+      },
+      "revId": "d043904c57c28f00b3bca0953c95dccaa5b0eb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d02feb33_b170cb40",
         "filename": "appengine/findit/waterfall/flake/flake_constants.py",
         "patchSetId": 7

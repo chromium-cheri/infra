@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bc8316c_1f699751",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-23T22:12:06Z",
+      "side": 1,
+      "message": "nit: add an empty line before return",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 62
+      },
+      "revId": "3d6f7e6d3479920a83296b29a1bebabadab8c5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81e244ee_a15c7cd9",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-23T22:12:06Z",
+      "side": 1,
+      "message": "comments should end with .",
+      "revId": "3d6f7e6d3479920a83296b29a1bebabadab8c5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ca6df6a_406ec122",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-23T22:12:06Z",
+      "side": 1,
+      "message": "alphabetize these with the other constants? Some of these aren\u0027t necessarily constants for triggering analyses for build numbers only since eventually we may want to consider a similar strategy for try jobs too",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "3d6f7e6d3479920a83296b29a1bebabadab8c5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4372697c_0026a3f3",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-23T22:12:06Z",
+      "side": 1,
+      "message": "it\u0027s probably better to put this in determine true pass rate pipeline after checking all indeed went well and the pass rates have converged. This way swarming_task_attempts_for_build is modified in only 1 file",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 232,
+        "endChar": 20
+      },
+      "revId": "3d6f7e6d3479920a83296b29a1bebabadab8c5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c05c61c_48e63dbf",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-23T22:12:06Z",
+      "side": 1,
+      "message": "if possible, move this logic to determine true pass rate pipeline so this value is modified in 1 file only",
+      "range": {
+        "startLine": 109,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "3d6f7e6d3479920a83296b29a1bebabadab8c5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
