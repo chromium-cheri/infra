@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f57021e7_2ea2f59c",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T00:42:15Z",
+      "side": 1,
+      "message": "Is there a way to keep it that would be more acceptable? I want to keep it because Put will retry on transient errors and will do so indefinitely without a timeout specified, so it\u0027s good to have a default.",
+      "parentUuid": "6b9c6763_f0500450",
+      "revId": "00a4466c4f896c046aca22b2f1a77e5afd394cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f7a92cd_d6e8aeca",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a67453ed_cefbb438",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T00:42:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f7a92cd_d6e8aeca",
+      "revId": "00a4466c4f896c046aca22b2f1a77e5afd394cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60ef168b_a51c074f",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "00a4466c4f896c046aca22b2f1a77e5afd394cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fd9f1a5_800e39ac",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T00:42:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60ef168b_a51c074f",
+      "revId": "00a4466c4f896c046aca22b2f1a77e5afd394cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
