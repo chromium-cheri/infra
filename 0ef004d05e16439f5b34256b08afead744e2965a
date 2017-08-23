@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ccec1c3d_b9fbb874",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T01:54:30Z",
+      "side": 1,
+      "message": "Oh yeah, makes sense.",
+      "parentUuid": "c3f23710_1f56dc0a",
+      "range": {
+        "startLine": 176,
+        "startChar": 33,
+        "endLine": 176,
+        "endChar": 46
+      },
+      "revId": "0ef004d05e16439f5b34256b08afead744e2965a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8332428f_dd9a6c94",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "0ef004d05e16439f5b34256b08afead744e2965a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af93f0e4_fb1f1669",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T01:54:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8332428f_dd9a6c94",
+      "range": {
+        "startLine": 188,
+        "startChar": 14,
+        "endLine": 188,
+        "endChar": 65
+      },
+      "revId": "0ef004d05e16439f5b34256b08afead744e2965a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fe379b4d_623598f5",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aafd986e_f63cc7ad",
+      "range": {
+        "startLine": 181,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 3
+      },
+      "revId": "0ef004d05e16439f5b34256b08afead744e2965a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb530078_a0b8eec8",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 2
@@ -82,6 +154,24 @@
       "writtenOn": "2017-08-22T18:36:53Z",
       "side": 1,
       "message": "And you can use \"validateSingleType\" here, so the logic would be:\n\nvalidateSingleType :\u003d func(...){...}\n\nif srcV.Kind() \u003d\u003d reflect.Slice {\n  for i :\u003d 0; i \u003c srcV.Len(); i++ {\n    if err :\u003d validateSingleType(srcV.Index(i).Type()); err !\u003d nil {\n      return nil, errors.Annotate(err, \"invalid element #%d\", i).Err()\n    }\n} else {\n  if err :\u003d validateSingleType(srcV.Type()); err !\u003d nil {\n    return nil, err\n  }\n}",
+      "revId": "0ef004d05e16439f5b34256b08afead744e2965a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "321f1e8e_e7a637ae",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T01:54:30Z",
+      "side": 1,
+      "message": "This is nicer, thanks!",
+      "parentUuid": "fb530078_a0b8eec8",
       "revId": "0ef004d05e16439f5b34256b08afead744e2965a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
