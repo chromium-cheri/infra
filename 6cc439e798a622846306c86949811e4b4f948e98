@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "df697208_f3efb658",
+        "filename": "infra/tools/bbroll/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-23T18:33:56Z",
+      "side": 1,
+      "message": "😮",
+      "parentUuid": "f3aea856_a1417bf4",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 63
+      },
+      "revId": "6cc439e798a622846306c86949811e4b4f948e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4a5d868_5d8e50fe",
         "filename": "infra/tools/bbroll/__main__.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-21T21:34:45Z",
       "side": 1,
       "message": "Let\u0027s make sure this gets cleaned up.",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "6cc439e798a622846306c86949811e4b4f948e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "285ba266_7bf632ae",
+        "filename": "infra/tools/bbroll/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-23T18:33:56Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "e4a5d868_5d8e50fe",
       "range": {
         "startLine": 50,
         "startChar": 7,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5ff73735_a1ff0592",
+        "filename": "infra/tools/bbroll/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-23T18:33:56Z",
+      "side": 1,
+      "message": "😋",
+      "parentUuid": "202bdebb_3560504e",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 19
+      },
+      "revId": "6cc439e798a622846306c86949811e4b4f948e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14b12ca0_07d566cb",
         "filename": "infra/tools/bbroll/__main__.py",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c3933a98_bb36510a",
+        "filename": "infra/tools/bbroll/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-23T18:33:56Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "14b12ca0_07d566cb",
+      "range": {
+        "startLine": 104,
+        "startChar": 10,
+        "endLine": 104,
+        "endChar": 12
+      },
+      "revId": "6cc439e798a622846306c86949811e4b4f948e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18ec856d_7f8185cf",
         "filename": "infra/tools/bbroll/__main__.py",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2017-08-21T21:34:45Z",
       "side": 1,
       "message": "nit: Note that this returns None if no latest version could be found.",
+      "range": {
+        "startLine": 113,
+        "startChar": 11,
+        "endLine": 114,
+        "endChar": 25
+      },
+      "revId": "6cc439e798a622846306c86949811e4b4f948e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ab0a694_530b2167",
+        "filename": "infra/tools/bbroll/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-23T18:33:56Z",
+      "side": 1,
+      "message": "👌",
+      "parentUuid": "18ec856d_7f8185cf",
       "range": {
         "startLine": 113,
         "startChar": 11,
