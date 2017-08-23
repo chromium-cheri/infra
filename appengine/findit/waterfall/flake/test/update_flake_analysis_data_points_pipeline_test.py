@@ -4,6 +4,7 @@
 import mock
 
 from common import constants
+from libs import analysis_status
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from gae_libs.pipeline_wrapper import pipeline_handlers
 from model.flake.flake_swarming_task import FlakeSwarmingTask
@@ -186,3 +187,29 @@ class UpdateFlakeAnalysisDataPointsPipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(len(analysis.data_points), 1)
     self.assertIn(expected_data_point, analysis.data_points)
     self.assertIsNotNone(analysis.swarming_rerun_results)
+
+  def testUpdateFlakeAnalysisDataPointsPipelineWithSwarmingError(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 123
+    step_name = 's'
+    test_name = 't'
+
+    analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
+                                          build_number, step_name, test_name)
+    analysis.put()
+
+    flake_swarming_task = FlakeSwarmingTask.Create(
+        master_name, builder_name, build_number, step_name, test_name)
+    flake_swarming_task.status = analysis_status.ERROR
+    flake_swarming_task.put()
+
+    pipeline_job = UpdateFlakeAnalysisDataPointsPipeline(
+        analysis.key.urlsafe(), build_number)
+
+    self.assertEqual(0, analysis.swarming_task_attempts_for_build)
+
+    pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
+    self.execute_queued_tasks()
+
+    self.assertEqual(1, analysis.swarming_task_attempts_for_build)
