@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c0153d22_bd69194d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-23T00:32:46Z",
+      "side": 1,
+      "message": "Does \"Bug:\" work? I have only seen \"BUG\u003d\".",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "8d7144b7829d363307d98a63780855a1443cd834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8973d320_48429f40",
         "filename": "go/src/infra/libs/eventupload/insertid.go",
         "patchSetId": 2
