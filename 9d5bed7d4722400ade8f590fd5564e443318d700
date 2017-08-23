@@ -16,6 +16,24 @@
       "revId": "9d5bed7d4722400ade8f590fd5564e443318d700",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b25d4e6_c5943695",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-23T23:01:29Z",
+      "side": 1,
+      "message": "oops, Done.",
+      "parentUuid": "70887b0b_31418a76",
+      "revId": "9d5bed7d4722400ade8f590fd5564e443318d700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

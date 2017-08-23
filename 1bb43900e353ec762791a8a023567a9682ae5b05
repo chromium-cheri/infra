@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0225b12e_9760cb79",
+        "filename": "go/src/infra/libs/infraenv/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-23T23:01:29Z",
+      "side": 1,
+      "message": "I will actually rebase that on top of this.",
+      "parentUuid": "c1250cf4_f31a11bf",
+      "revId": "1bb43900e353ec762791a8a023567a9682ae5b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c19dfe95_5d3be44f",
         "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-08-23T18:08:54Z",
       "side": 1,
       "message": "thanks. I felt that this is needed",
+      "revId": "1bb43900e353ec762791a8a023567a9682ae5b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ae29b24_0ec6ef83",
+        "filename": "go/src/infra/tools/bqschemaupdater/bqschemaupdater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-23T23:01:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c19dfe95_5d3be44f",
       "revId": "1bb43900e353ec762791a8a023567a9682ae5b05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
