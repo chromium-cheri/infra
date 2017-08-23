@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "695d112c_6f658ce4",
+        "filename": "appengine/findit/waterfall/extract_deps_info_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-23T23:47:20Z",
+      "side": 1,
+      "message": "This will be removed when merge this pipeline into IdentifyCulpritPipeline.",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "2d31dfbe549347fae028c9561e57e5a86772cc47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
