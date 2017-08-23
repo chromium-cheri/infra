@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62098e3c_a3684d21",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-23T21:13:53Z",
+      "side": 1,
+      "message": "nit: you can name the parameter directly, ctx",
+      "range": {
+        "startLine": 132,
+        "startChar": 41,
+        "endLine": 132,
+        "endChar": 66
+      },
+      "revId": "1a196ea251e433ad9d163cd8c1f92e18bbeab784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a8d47e6_5f085127",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-23T21:13:53Z",
+      "side": 1,
+      "message": "nit: a more go-idiomatic way to write this might be to combine these two lines\n\nif _, ok :\u003d ctx.Deadline(); !ok {",
+      "revId": "1a196ea251e433ad9d163cd8c1f92e18bbeab784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

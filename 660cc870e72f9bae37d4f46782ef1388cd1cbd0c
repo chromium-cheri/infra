@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2672d5fe_a20836f4",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-23T21:13:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e16374e_498e216a",
+      "range": {
+        "startLine": 264,
+        "startChar": 38,
+        "endLine": 264,
+        "endChar": 42
+      },
+      "revId": "660cc870e72f9bae37d4f46782ef1388cd1cbd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a7f25ed_d9f14dd4",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 3
@@ -154,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "25e035b5_300ae2ec",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-23T21:13:53Z",
+      "side": 1,
+      "message": "resolved",
+      "parentUuid": "f6614510_0b906255",
+      "revId": "660cc870e72f9bae37d4f46782ef1388cd1cbd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa703169_c0489a02",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 3
@@ -186,6 +228,24 @@
       "revId": "660cc870e72f9bae37d4f46782ef1388cd1cbd0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1de414c3_e64d3c5e",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-23T21:13:53Z",
+      "side": 1,
+      "message": "resolved",
+      "parentUuid": "d87f928a_3cce5d76",
+      "revId": "660cc870e72f9bae37d4f46782ef1388cd1cbd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
