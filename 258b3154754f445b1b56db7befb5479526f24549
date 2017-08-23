@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "3128e9c4_f4df38ce",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T20:24:39Z",
+      "side": 1,
+      "message": "Yeah, but a panic could potentially cause downtime correct? I guess I feel like the inability to send events (even if due to a bug in the code) should not cause downtime. We should have proper monitoring in place to catch these kinds of things (like alerts on error log levels) in other ways.",
+      "parentUuid": "f96b20e1_34514633",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 12
+      },
+      "revId": "258b3154754f445b1b56db7befb5479526f24549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0635c424_db7f4322",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 4
