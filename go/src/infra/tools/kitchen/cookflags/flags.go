@@ -8,6 +8,9 @@ import (
 	"flag"
 	"strconv"
 
+	"infra/libs/infraenv"
+
+	"go.chromium.org/luci/client/authcli"
 	"go.chromium.org/luci/common/flag/stringlistflag"
 	"go.chromium.org/luci/common/flag/stringmapflag"
 )
@@ -46,6 +49,7 @@ type CookFlags struct {
 	SystemAccountJSON string `json:"system_account_json"`
 
 	LogDogFlags LogDogFlags `json:"logdog_flags"`
+	AuthFlags   authcli.Flags
 }
 
 // Register the CookFlags with the provided FlagSet.
@@ -158,6 +162,11 @@ func (c *CookFlags) Register(fs *flag.FlagSet) {
 		"Explicitly authenticate system operations using this service account JSON file.")
 
 	c.LogDogFlags.register(fs)
+
+	// AuthFlags are overridden by the user. They will not need to be manipulated
+	// programmatically, and should not be supplied to any production Kitchen
+	// invocations.
+	c.AuthFlags.Register(fs, infraenv.DefaultAuthOptions())
 }
 
 // Dump returns a []string command line argument which matches this CookFlags.
