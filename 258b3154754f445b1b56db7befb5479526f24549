@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f96b20e1_34514633",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-23T17:53:54Z",
+      "side": 1,
+      "message": "I\u0027d agree if it was a casual event sending error. In this case, it\u0027s actually a bug in the code (sending wrong type to function) that is not caught at compile-time because of a shortcoming in Go (no generics).\n\nIf we make this panic, it is more representative of the latter (\"something is fundamentally wrong in your code\") rather than the former (\"something went wrong, here\u0027s what\").\n\ne.g., in \"luci/gae\", passing the wrong type to the datastore layer will panic for similar reason.",
+      "parentUuid": "87358941_d6754d9d",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 12
+      },
+      "revId": "258b3154754f445b1b56db7befb5479526f24549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0635c424_db7f4322",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 4
