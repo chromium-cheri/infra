@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7667550f_7e7c38ab",
+        "filename": "go/src/infra/tools/kitchen/bqevent/upload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-23T00:05:41Z",
+      "side": 1,
+      "message": "Problem is that I need to set InsertID.",
+      "parentUuid": "605fb6d6_0b446159",
+      "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f51f773_69c42c87",
         "filename": "go/src/infra/tools/kitchen/build/result.proto",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da8113af_6ef8c2e1",
+        "filename": "go/src/infra/tools/kitchen/build/result.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-23T00:05:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f51f773_69c42c87",
+      "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "1c909851_2c975f42",
+        "filename": "go/src/infra/tools/kitchen/build/result.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-23T00:05:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "92bd7d86_55236ec5",
+      "range": {
+        "startLine": 28,
+        "startChar": 50,
+        "endLine": 28,
+        "endChar": 63
+      },
+      "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2eedae6d_9db62e1e",
         "filename": "go/src/infra/tools/kitchen/build/result.proto",
         "patchSetId": 5
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "9cce39b1_22e7d983",
+        "filename": "go/src/infra/tools/kitchen/build/result.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-23T00:05:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2eedae6d_9db62e1e",
+      "range": {
+        "startLine": 36,
+        "startChar": 65,
+        "endLine": 36,
+        "endChar": 78
+      },
+      "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8d686e0_10c35c4f",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 5
@@ -96,6 +180,24 @@
       "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9edd54f8_52f734e5",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-23T00:05:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8d686e0_10c35c4f",
+      "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "bb01e9c0_cce28508",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-23T00:05:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a52cd1e_9771c07b",
+      "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e066b91_55bea154",
         "filename": "go/src/infra/tools/kitchen/monitoring.go",
         "patchSetId": 5
@@ -130,6 +250,24 @@
       "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3adb93dc_3f846a3c",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-23T00:05:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0e066b91_55bea154",
+      "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
