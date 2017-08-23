@@ -73,6 +73,8 @@ class CrashHandler(BaseHandler):
                    pubsub_message['message_id'],
                    received_message['subscription'])
       logging.info('Crash data is %s', json.dumps(json_crash_data))
+      logging.info('Regression range is %s',
+                   repr(json_crash_data['customized_data'].get('regression_range')))
 
       need_analysis, crash_data = NeedNewAnalysis(json_crash_data)
       if need_analysis:
