@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c63ebf_27477ef3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/testresults.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-08-23T06:41:12Z",
+      "side": 1,
+      "message": "Using these interfaces for testing mocks. I don\u0027t know if it\u0027s worth it. I don\u0027t know if this is the best way. Please advise.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "49e3fa40a42bfe8555c4637e5388de5c82dcb108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
