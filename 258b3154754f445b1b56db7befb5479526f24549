@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "87358941_d6754d9d",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T16:20:29Z",
+      "side": 1,
+      "message": "I was thinking the client would probably want to log the error. I don\u0027t think event sending should cause a panic, it\u0027s too disruptive.",
+      "parentUuid": "1b167212_bdffe093",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 12
+      },
+      "revId": "258b3154754f445b1b56db7befb5479526f24549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0635c424_db7f4322",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "258b3154754f445b1b56db7befb5479526f24549",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e880353b_40fa63fc",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T16:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0635c424_db7f4322",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 28
+      },
+      "revId": "258b3154754f445b1b56db7befb5479526f24549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "462668c1_a2332be5",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T16:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55db1cbe_74b2feb3",
+      "range": {
+        "startLine": 187,
+        "startChar": 5,
+        "endLine": 187,
+        "endChar": 25
+      },
+      "revId": "258b3154754f445b1b56db7befb5479526f24549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8dec564_697819c8",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2017-08-23T02:11:37Z",
       "side": 1,
       "message": "Note: \"%v\" isn\u0027t being converted. I\u0027d recommend using \"go.chromium.org/luci/common/errors\" method:\n\nimport \"go.chromium.org/luci/common/errors\"\nreturn errors.Reason(\"pointer types must point to structs, not %s\", ptrK).Err()\n\nYou can replace your \"import errors\" with the go.chromium.org package, since it\u0027s a superior superset.",
+      "range": {
+        "startLine": 196,
+        "startChar": 9,
+        "endLine": 196,
+        "endChar": 25
+      },
+      "revId": "258b3154754f445b1b56db7befb5479526f24549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cc3b36d_a64279f4",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T16:20:29Z",
+      "side": 1,
+      "message": "Oh yeah, oops. I forgot to pass the value.",
+      "parentUuid": "d8dec564_697819c8",
       "range": {
         "startLine": 196,
         "startChar": 9,
@@ -114,6 +210,30 @@
       "revId": "258b3154754f445b1b56db7befb5479526f24549",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7c50445_bca192a2",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T16:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0d47004_67d13165",
+      "range": {
+        "startLine": 211,
+        "startChar": 3,
+        "endLine": 211,
+        "endChar": 7
+      },
+      "revId": "258b3154754f445b1b56db7befb5479526f24549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
