@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "14772e73_26a0e6d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T17:01:46Z",
+      "side": 1,
+      "message": "Oh, idk. This is what git cl upload did.",
+      "parentUuid": "c0153d22_bd69194d",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "8d7144b7829d363307d98a63780855a1443cd834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8973d320_48429f40",
         "filename": "go/src/infra/libs/eventupload/insertid.go",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-23T00:31:48Z",
       "side": 1,
       "message": "nit: \"log.Printf\" can do variable substitutions, you don\u0027t need to wrap it in an additional \"fmt.Sprintf\".\n\nIn fact, this is a little \"dangerous\" b/c it\u0027s possible (unlikely) that \"err\" could have a \"%\" character in it, and in that case \"log.Printf\" would try and substitute it and note the resulting error.",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 12
+      },
+      "revId": "8d7144b7829d363307d98a63780855a1443cd834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bf0ed32_d1f4c9b7",
+        "filename": "go/src/infra/libs/eventupload/insertid.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T17:01:46Z",
+      "side": 1,
+      "message": "Oh yeah, oops!",
+      "parentUuid": "8973d320_48429f40",
       "range": {
         "startLine": 26,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cd516886_d11e6b46",
+        "filename": "go/src/infra/libs/eventupload/insertid.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T17:01:46Z",
+      "side": 1,
+      "message": "Because when I was using a value receiver, it did not work with int64 directly because a copy was being made every time. Thanks for helping me figure that out!",
+      "parentUuid": "3cae5a75_012e8759",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "8d7144b7829d363307d98a63780855a1443cd834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1021b480_afd17fdb",
         "filename": "go/src/infra/libs/eventupload/insertid.go",
         "patchSetId": 2
@@ -85,6 +157,24 @@
       "revId": "8d7144b7829d363307d98a63780855a1443cd834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7aec8a8_2c83cc40",
+        "filename": "go/src/infra/libs/eventupload/insertid.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-23T17:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1021b480_afd17fdb",
+      "revId": "8d7144b7829d363307d98a63780855a1443cd834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
