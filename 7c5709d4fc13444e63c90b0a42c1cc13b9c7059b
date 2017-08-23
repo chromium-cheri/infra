@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "e05eb65f_0ad26ee3",
+        "filename": "go/src/infra/tools/kitchen/bqevent/upload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-23T18:13:08Z",
+      "side": 1,
+      "message": "Oh I see what you meant. Yeah sure, will do.",
+      "parentUuid": "7ed0b1b3_bd5fa104",
+      "revId": "7c5709d4fc13444e63c90b0a42c1cc13b9c7059b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f51f773_69c42c87",
         "filename": "go/src/infra/tools/kitchen/build/result.proto",
         "patchSetId": 5
