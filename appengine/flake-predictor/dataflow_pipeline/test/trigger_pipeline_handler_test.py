@@ -1,7 +1,7 @@
 # Copyright 2017 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
+import threading
 
 from mock import patch
 import unittest
@@ -69,11 +69,13 @@ class FetchInitialDataTest(testing.AppengineTestCase):
          | beam.CombineGlobally(trigger_pipeline_handler.GenerateNDBEntities())
     )
     pipeline.run().wait_until_finish(duration=2000)
+    print 'pipeline should run', threading.active_count()
     manager = RequestManager.load()
     entity = manager.pending[0].get()
     self.assertEqual(len(manager.pending), 1)
     self.assert_accepted_entity_generated_correctly(
         entity, self.accepted_test_result)
+    assert False
 
   @patch.object(chops_beam, 'BQRead')
   def test_entire_pipeline(self, mock_bq_read):

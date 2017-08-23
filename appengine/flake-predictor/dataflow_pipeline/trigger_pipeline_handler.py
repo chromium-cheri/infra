@@ -1,7 +1,8 @@
 # Copyright 2017 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
+import time
+import threading
 
 import logging
 import os
@@ -36,6 +37,8 @@ class FilterTestResults(beam.DoFn):
 class GenerateNDBEntities(beam.CombineFn):
   """ Create an ndb entity for each test and store them in request manager """
   def create_accumulator(self):
+    print threading.current_thread()
+    print threading.active_count()
     return []
 
   def add_input(self, accumulator, element):
