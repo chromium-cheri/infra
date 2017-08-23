@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f45bbb01_c0654676",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-23T18:04:23Z",
+      "side": 1,
+      "message": "there is some code dup in numberProperty and stringProperty. It is not a big deal, but if you care\n\nproperty(k string, v interface{})\nstringProperty(k string) string\nnumberProperty(k string) int64",
+      "revId": "3385f3911d1ae525d6523ab40c404e4672d789fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
