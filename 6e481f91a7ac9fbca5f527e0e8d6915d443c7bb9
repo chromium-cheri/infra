@@ -22,6 +22,30 @@
       "revId": "6e481f91a7ac9fbca5f527e0e8d6915d443c7bb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f540c282_cbf8e491",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-24T20:49:00Z",
+      "side": 1,
+      "message": "Yes it is. You can see roughly the same thing when I store it in initialize flake pipeline.\n\nhttps://cs.chromium.org/chromium/infra/appengine/findit/waterfall/flake/initialize_flake_pipeline.py?q\u003diniti+file:%5Einfra/appengine/findit/+package:%5Echromium$\u0026l\u003d180",
+      "parentUuid": "89d88b4b_e1f6c082",
+      "range": {
+        "startLine": 277,
+        "startChar": 36,
+        "endLine": 277,
+        "endChar": 63
+      },
+      "revId": "6e481f91a7ac9fbca5f527e0e8d6915d443c7bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
