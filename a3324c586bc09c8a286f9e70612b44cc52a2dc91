@@ -1,0 +1,302 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86957dc2_76ebe4f9",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-24T22:25:02Z",
+      "side": 1,
+      "message": "What if the data_point is for a build? Will there be commit_position?",
+      "range": {
+        "startLine": 381,
+        "startChar": 26,
+        "endLine": 381,
+        "endChar": 65
+      },
+      "revId": "a3324c586bc09c8a286f9e70612b44cc52a2dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "513d3af3_9aebc6be",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-24T22:25:02Z",
+      "side": 1,
+      "message": "This comment is a little confusing.\n\nIIUC, this is to record how many swarming task attempts for a particular build?",
+      "range": {
+        "startLine": 518,
+        "startChar": 41,
+        "endLine": 518,
+        "endChar": 47
+      },
+      "revId": "a3324c586bc09c8a286f9e70612b44cc52a2dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cb67368_33f24e13",
+        "filename": "appengine/findit/waterfall/flake/analyze_flake_for_build_number_pipeline.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-24T22:25:02Z",
+      "side": 1,
+      "message": "iterations?",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "a3324c586bc09c8a286f9e70612b44cc52a2dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30ada2c0_4f152824",
+        "filename": "appengine/findit/waterfall/flake/analyze_flake_for_build_number_pipeline.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-24T22:25:02Z",
+      "side": 1,
+      "message": "Also add docstring for timeout?",
+      "revId": "a3324c586bc09c8a286f9e70612b44cc52a2dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4025fa25_f488af76",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-24T22:25:02Z",
+      "side": 1,
+      "message": "Add one line below.",
+      "revId": "a3324c586bc09c8a286f9e70612b44cc52a2dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2911d077_cd5e7c24",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-24T22:25:02Z",
+      "side": 1,
+      "message": "This empty line can be removed.",
+      "revId": "a3324c586bc09c8a286f9e70612b44cc52a2dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d6a628e_48687543",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-24T22:25:02Z",
+      "side": 1,
+      "message": "nit: in",
+      "range": {
+        "startLine": 36,
+        "startChar": 56,
+        "endLine": 36,
+        "endChar": 58
+      },
+      "revId": "a3324c586bc09c8a286f9e70612b44cc52a2dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce8a1178_88e11973",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-24T22:25:02Z",
+      "side": 1,
+      "message": "So rerun is equivalent to force in RecursiveFlakePipeline, right?",
+      "range": {
+        "startLine": 87,
+        "startChar": 10,
+        "endLine": 87,
+        "endChar": 15
+      },
+      "revId": "a3324c586bc09c8a286f9e70612b44cc52a2dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e340027f_af5832b4",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-24T22:25:02Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we save this value in config and in flake_constants save a default value?",
+      "range": {
+        "startLine": 136,
+        "startChar": 24,
+        "endLine": 136,
+        "endChar": 59
+      },
+      "revId": "a3324c586bc09c8a286f9e70612b44cc52a2dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4ee1850_d5e55d63",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-24T22:25:02Z",
+      "side": 1,
+      "message": "If swarming tasks keep failing on a build, there should be no results for the analysis, are there? Do we have anything we can update bug for?",
+      "range": {
+        "startLine": 142,
+        "startChar": 34,
+        "endLine": 142,
+        "endChar": 56
+      },
+      "revId": "a3324c586bc09c8a286f9e70612b44cc52a2dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d1cf5e3_1039f2d5",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-24T22:25:02Z",
+      "side": 1,
+      "message": "Why do you yield the AnalyzeFlakeForBuildNumberPipeline again? \n\nWhat\u0027s the sample for? Since this pipeline is recursive, I don\u0027t understand the necessity of running a sample task here.",
+      "range": {
+        "startLine": 207,
+        "startChar": 33,
+        "endLine": 207,
+        "endChar": 67
+      },
+      "revId": "a3324c586bc09c8a286f9e70612b44cc52a2dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "831235b2_63a5386e",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-24T22:25:02Z",
+      "side": 1,
+      "message": "an iteration.",
+      "range": {
+        "startLine": 113,
+        "startChar": 25,
+        "endLine": 113,
+        "endChar": 40
+      },
+      "revId": "a3324c586bc09c8a286f9e70612b44cc52a2dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e13fd7c_48c3adb4",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-24T22:25:02Z",
+      "side": 1,
+      "message": "As discussed offline, also get total_iterations \u003d sum([task.iterations\n                   for task in tasks])",
+      "revId": "a3324c586bc09c8a286f9e70612b44cc52a2dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1cb2c52_5b93bb36",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-24T22:25:02Z",
+      "side": 1,
+      "message": "int(cushion_multiplier * total_time / total_iterations)",
+      "range": {
+        "startLine": 138,
+        "startChar": 9,
+        "endLine": 138,
+        "endChar": 62
+      },
+      "revId": "a3324c586bc09c8a286f9e70612b44cc52a2dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
