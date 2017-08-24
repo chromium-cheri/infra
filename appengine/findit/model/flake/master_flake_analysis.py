@@ -485,3 +485,6 @@ class MasterFlakeAnalysis(BaseAnalysis, BaseBuildModel, VersionedModel,
 
   # The revision the last-attempted try job tried to run on.
   last_attempted_revision = ndb.StringProperty(indexed=False)
+
+  # Set this to true if you want to cancel a running analysis.
+  root_pipeline_id = ndb.IntegerProperty(indexed=False)
