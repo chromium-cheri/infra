@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25b3d9cb_81c85a5e",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-08-24T22:32:33Z",
+      "side": 1,
+      "message": "probably better to have it as a SHARD_COUNT constant (or something), since it appears 4 times in the code",
+      "range": {
+        "startLine": 96,
+        "startChar": 28,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "64bb49d32a0cdb80b7bc89d6edecb4aaa957067e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc476c0_d2d78876",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-08-24T22:32:33Z",
+      "side": 1,
+      "message": "nit:\n\n for project_id, shard_in in keys:\n   ...",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 19
+      },
+      "revId": "64bb49d32a0cdb80b7bc89d6edecb4aaa957067e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1bd451a_4c9a80ed",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-08-24T22:32:33Z",
+      "side": 1,
+      "message": "are you sure this query is efficient? It may have almost same efficiency as non-sharded query (mysql will fetch everything, and then just drop 90% of the results).\n\nOh... You shard to workaround 1MB limit of the memcache? (So we\u0027ll effectively have 10MB limit)? If so, please note this in LabelRowTwoLevelCache doc string.",
+      "range": {
+        "startLine": 111,
+        "startChar": 24,
+        "endLine": 111,
+        "endChar": 37
+      },
+      "revId": "64bb49d32a0cdb80b7bc89d6edecb4aaa957067e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f40f4ab_d3e669ba",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-08-24T22:32:33Z",
+      "side": 1,
+      "message": "We\u0027ll be burning some more CPU now. Previously we cached all 27000 rows, in their sorted order. Now each backend process will sort all 27000 rows during each query. Will it be super complicated to shard only memcache entry, keeping the rest of the logic intact, e.g:\n\nOn cache miss:\n1. Fetch everything.\n2. Sort everything.\n3. Split into 10 memcache items, store them.\n\nWhen fetching:\n1. Fetch all 10 memcache items. If at least one is missing, report \"cache miss\".\n2. Join 10 memcache items to get back the full sorted list.\n\nBut I have no idea about tradeoffs here *shrug*",
+      "range": {
+        "startLine": 506,
+        "startChar": 4,
+        "endLine": 506,
+        "endChar": 63
+      },
+      "revId": "64bb49d32a0cdb80b7bc89d6edecb4aaa957067e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
