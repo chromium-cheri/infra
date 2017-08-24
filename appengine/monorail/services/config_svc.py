@@ -93,23 +93,55 @@ class LabelRowTwoLevelCache(caches.AbstractTwoLevelCache):
     """Convert DB result rows into a dict {project_id: [row, ...]}."""
     result_dict = collections.defaultdict(list)
     for label_id, project_id, rank, label, docstr, deprecated in label_def_rows:
-      result_dict[project_id].append(
+      shard_id = label_id % 10
+      result_dict[(project_id, shard_id)].append(
           (label_id, project_id, rank, label, docstr, deprecated))
 
     return result_dict
 
   def FetchItems(self, cnxn, keys):
     """On RAM and memcache miss, hit the database."""
-    label_def_rows = self.config_service.labeldef_tbl.Select(
-        cnxn, cols=LABELDEF_COLS, project_id=keys,
-        order_by=[('rank DESC', []), ('label DESC', [])])
-    label_rows_dict = self._DeserializeLabelRows(label_def_rows)
-
     # Make sure that every requested project is represented in the result
-    for project_id in keys:
-      label_rows_dict.setdefault(project_id, [])
+    label_rows_dict = {}
+    for key in keys:
+      label_rows_dict.setdefault(key, [])
+
+    for key in keys:
+      project_id, shard_id = key
+      shard_clause = [('id %% %s = %s', [10, shard_id])]
+
+      label_def_rows = self.config_service.labeldef_tbl.Select(
+          cnxn, cols=LABELDEF_COLS, project_id=project_id,
+          where=shard_clause)
+      label_rows_dict.update(self._DeserializeLabelRows(label_def_rows))
 
     return label_rows_dict
+
+  def InvalidateKeys(self, cnxn, project_ids):
+    """Drop the given keys from both RAM and memcache."""
+    self.cache.InvalidateKeys(cnxn, project_ids)
+    memcache.delete_multi(
+        [self._KeyToStr((project_id, shard_id))
+         for project_id in project_ids for shard_id in range(0, 10)], seconds=5,
+        key_prefix=self.memcache_prefix)
+
+  def InvalidateAllKeys(self, cnxn, project_ids):
+    """Drop the given keys from memcache and invalidate all keys in RAM.
+
+    Useful for avoiding inserting many rows into the Invalidate table when
+    invalidating a large group of keys all at once. Only use when necessary.
+    """
+    self.cache.InvalidateAll(cnxn)
+    memcache.delete_multi(
+        [self._KeyToStr((project_id, shard_id))
+         for project_id in project_ids for shard_id in range(0, 10)], seconds=5,
+        key_prefix=self.memcache_prefix)
+
+  def _StrToKey(self, key_str):
+    """Convert memcache keys back to the tuples that we use as IDs."""
+    key_str = key_str.strip('()')
+    project_id_str, shard_id_str = key_str.split(',')
+    return int(project_id_str), int(shard_id_str)
 
 
 class StatusRowTwoLevelCache(caches.AbstractTwoLevelCache):
@@ -462,10 +494,17 @@ class ConfigService(object):
 
   def GetLabelDefRows(self, cnxn, project_id, use_cache=True):
     """Get SQL result rows for all labels used in the specified project."""
-    pids_to_label_rows, misses = self.label_row_2lc.GetAll(
-        cnxn, [project_id], use_cache=use_cache)
-    assert not misses
-    return pids_to_label_rows[project_id]
+    result = []
+    for shard_id in range(0, 10):
+      key = (project_id, shard_id)
+      pids_to_label_rows_shard, _misses = self.label_row_2lc.GetAll(
+        cnxn, [key], use_cache=use_cache)
+      result.extend(pids_to_label_rows_shard[key])
+
+    # Sort in python to reduce DB load and integrate results from shards.
+    # row[2] is rank, row[3] is label name.
+    result.sort(key=lambda row: (row[2], row[3]), reverse=True)
+    return result
 
   def GetLabelDefRowsAnyProject(self, cnxn, where=None):
     """Get all LabelDef rows for the whole site. Used in whole-site search."""
