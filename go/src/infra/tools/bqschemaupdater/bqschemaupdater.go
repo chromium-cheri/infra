@@ -9,6 +9,7 @@ package main
 
 import (
 	"flag"
+	"io/ioutil"
 	"log"
 	"os"
 	"time"
@@ -19,21 +20,42 @@ import (
 	"go.chromium.org/luci/common/auth"
 
 	"cloud.google.com/go/bigquery"
-	"github.com/golang/protobuf/jsonpb"
+	"github.com/golang/protobuf/proto"
 	"google.golang.org/api/option"
 
 	"golang.org/x/net/context"
 )
 
+func bqSchema(fields []*pb.FieldSchema) bigquery.Schema {
+	var s bigquery.Schema
+	for _, f := range fields {
+		s = append(s, bqField(f))
+	}
+	return s
+}
+
+func bqField(f *pb.FieldSchema) *bigquery.FieldSchema {
+	fs := &bigquery.FieldSchema{
+		Name:        f.Name,
+		Description: f.Description,
+		Type:        bigquery.FieldType(f.Type.String()),
+		Repeated:    f.IsRepeated,
+		Required:    f.IsRequired,
+	}
+	if fs.Type == bigquery.RecordFieldType {
+		fs.Schema = bqSchema(f.Schema)
+	}
+	return fs
+}
+
 func loadTableDef(path string) (*pb.TableDef, error) {
-	r, err := os.Open(path)
+	content, err := ioutil.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
-	defer r.Close()
 
 	td := &pb.TableDef{}
-	if err := jsonpb.Unmarshal(r, td); err != nil {
+	if err := proto.UnmarshalText(string(content), td); err != nil {
 		return nil, err
 	}
 	return td, nil
@@ -56,7 +78,7 @@ func updateFromTableDef(ctx context.Context, ts tableStore, td *pb.TableDef) err
 	md := bigquery.TableMetadataToUpdate{
 		Name:        td.Name,
 		Description: td.Description,
-		Schema:      pb.BQSchema(td.Fields),
+		Schema:      bqSchema(td.Fields),
 	}
 	err = ts.updateTable(ctx, td.Dataset.ID(), td.TableId, md)
 	return err
