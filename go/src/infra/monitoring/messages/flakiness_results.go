@@ -25,7 +25,7 @@ type BuilderResults struct {
 
 // Results holds the test result from one build.
 type Results struct {
-	BuildNumber  string `json:"build_number"`
-	TestActual   string `json:"test_actual"`
-	TestExpected string `json:"test_expected"`
+	BuildNumber string `json:"build_number" bigquery:"build_number"`
+	Actual      string `json:"test_actual" bigquery:"actual"`
+	Expected    string `json:"test_expected" bigquery:"expected"`
 }
