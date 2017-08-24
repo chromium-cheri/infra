@@ -41,6 +41,8 @@ LUCI: https://ci.chromium.org/buildbucket/{{.Builder.LUCIBuildbucketBucket|pathE
 I will be posting updates on changes of the migration status.
 For the latest status, see
 https://{{.Hostname}}/masters/{{.Builder.ID.Master|pathEscape}}/builders/{{.Builder.ID.Builder|pathEscape}}
+
+I will close this bug when the builder is entirely migrated from Buildbot to LUCI.
 `)))
 
 // createBuilderBug creates a Monorail issue to migrate the builder to LUCI.
