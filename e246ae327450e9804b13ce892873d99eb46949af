@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50a3b1a3_ae6046c1",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-24T18:09:49Z",
+      "side": 1,
+      "message": "nit: \"katthomas@\"",
+      "range": {
+        "startLine": 66,
+        "startChar": 45,
+        "endLine": 66,
+        "endChar": 54
+      },
+      "revId": "e246ae327450e9804b13ce892873d99eb46949af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d7a6a4a_09036e11",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-24T18:09:49Z",
+      "side": 1,
+      "message": "nit: \"insert IDs\"",
+      "range": {
+        "startLine": 70,
+        "startChar": 29,
+        "endLine": 70,
+        "endChar": 38
+      },
+      "revId": "e246ae327450e9804b13ce892873d99eb46949af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "548447e8_cc1ee4bc",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-24T18:09:49Z",
+      "side": 1,
+      "message": "nit: consider surrounding this and other coding terms in backticks so it shows up as fixed-width: `eventuploader`",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 18
+      },
+      "revId": "e246ae327450e9804b13ce892873d99eb46949af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef975830_abcfb196",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-24T18:09:49Z",
+      "side": 1,
+      "message": "I\u0027m not sure this paragraphis super useful. You might want to just link to the package and let the user read about it and all that it has to offer.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 7
+      },
+      "revId": "e246ae327450e9804b13ce892873d99eb46949af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
