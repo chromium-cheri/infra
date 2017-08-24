@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04ef1b8a_297370b0",
+        "filename": "appengine/predator/analysis/clusterfuzz_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-08-24T21:30:41Z",
+      "side": 1,
+      "message": "It doesn\u0027t necessarily seem useful to store this in the raw format. Probably better to keep regression range as it was, and also store the repository.",
+      "revId": "4e4cde516d56c9702ac33ab41ba6f8059f84e051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
