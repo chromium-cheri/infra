@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e696490e_4bc3cff9",
+        "filename": "appengine/flake-predictor/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-24T15:22:12Z",
+      "side": 1,
+      "message": "You have to comment whole entry (lines 2-6) to avoid errors when uploading to AppEngine.",
+      "revId": "6a9528423d736eb497202880a570229afe2380ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
