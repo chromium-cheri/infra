@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2759cda4_8c18d7dd",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-08-24T23:03:57Z",
+      "side": 1,
+      "message": "Done.  I named it LABEL_ROW_SHARDS.",
+      "parentUuid": "25b3d9cb_81c85a5e",
+      "range": {
+        "startLine": 96,
+        "startChar": 28,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "64bb49d32a0cdb80b7bc89d6edecb4aaa957067e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1cc476c0_d2d78876",
         "filename": "appengine/monorail/services/config_svc.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "64bb49d32a0cdb80b7bc89d6edecb4aaa957067e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88894e17_154a54d2",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-08-24T23:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc476c0_d2d78876",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 19
+      },
+      "revId": "64bb49d32a0cdb80b7bc89d6edecb4aaa957067e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5141e7ba_a3f73d4d",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-08-24T23:03:57Z",
+      "side": 1,
+      "message": "Right, my main goal here is to get a result that fits into memcache so that the various GAE instances can read from memcache most of the time rather than each one hitting the DB.  Also, the lack of ORDER BY should allow the DB to use less temporary storage.",
+      "parentUuid": "b1bd451a_4c9a80ed",
+      "range": {
+        "startLine": 111,
+        "startChar": 24,
+        "endLine": 111,
+        "endChar": 37
+      },
+      "revId": "64bb49d32a0cdb80b7bc89d6edecb4aaa957067e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f40f4ab_d3e669ba",
         "filename": "appengine/monorail/services/config_svc.py",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2017-08-24T22:32:33Z",
       "side": 1,
       "message": "We\u0027ll be burning some more CPU now. Previously we cached all 27000 rows, in their sorted order. Now each backend process will sort all 27000 rows during each query. Will it be super complicated to shard only memcache entry, keeping the rest of the logic intact, e.g:\n\nOn cache miss:\n1. Fetch everything.\n2. Sort everything.\n3. Split into 10 memcache items, store them.\n\nWhen fetching:\n1. Fetch all 10 memcache items. If at least one is missing, report \"cache miss\".\n2. Join 10 memcache items to get back the full sorted list.\n\nBut I have no idea about tradeoffs here *shrug*",
+      "range": {
+        "startLine": 506,
+        "startChar": 4,
+        "endLine": 506,
+        "endChar": 63
+      },
+      "revId": "64bb49d32a0cdb80b7bc89d6edecb4aaa957067e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ed48c78_3a6e51ca",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-08-24T23:03:57Z",
+      "side": 1,
+      "message": "Good point.  Let me test in staging with some times logged.  I\u0027ll reply to this comment with details.",
+      "parentUuid": "6f40f4ab_d3e669ba",
       "range": {
         "startLine": 506,
         "startChar": 4,
