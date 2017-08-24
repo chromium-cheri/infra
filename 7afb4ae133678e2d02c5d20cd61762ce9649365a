@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d128c312_1052f4d0",
+        "filename": "go/src/infra/cmd/bqexport/export.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-24T16:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9c4c49_f39b10f5",
+      "revId": "7afb4ae133678e2d02c5d20cd61762ce9649365a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "418fc45e_4fafa77a",
         "filename": "go/src/infra/cmd/bqexport/export.go",
         "patchSetId": 8
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "199ca322_db93f0e1",
+        "filename": "go/src/infra/cmd/bqexport/export.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-24T16:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "418fc45e_4fafa77a",
+      "revId": "7afb4ae133678e2d02c5d20cd61762ce9649365a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f077890f_e6b0350b",
         "filename": "go/src/infra/cmd/bqexport/export.go",
         "patchSetId": 8
@@ -50,6 +86,24 @@
       "revId": "7afb4ae133678e2d02c5d20cd61762ce9649365a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8b4a595_a30a194d",
+        "filename": "go/src/infra/cmd/bqexport/export.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-24T16:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f077890f_e6b0350b",
+      "revId": "7afb4ae133678e2d02c5d20cd61762ce9649365a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "ed54250b_a4c8865a",
+        "filename": "go/src/infra/cmd/bqexport/export.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-24T16:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff8ecbd_c96d3afb",
+      "range": {
+        "startLine": 178,
+        "startChar": 19,
+        "endLine": 178,
+        "endChar": 22
+      },
+      "revId": "7afb4ae133678e2d02c5d20cd61762ce9649365a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27909b53_8811791b",
         "filename": "go/src/infra/cmd/bqexport/export.go",
         "patchSetId": 8
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "fca53ac5_d1f5bfe7",
+        "filename": "go/src/infra/cmd/bqexport/export.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-24T16:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27909b53_8811791b",
+      "range": {
+        "startLine": 188,
+        "startChar": 19,
+        "endLine": 188,
+        "endChar": 22
+      },
+      "revId": "7afb4ae133678e2d02c5d20cd61762ce9649365a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "321751c4_1af8d7f4",
         "filename": "go/src/infra/libs/bqschema/buildevent/completedbuild.go",
         "patchSetId": 8
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "9ea491f7_1fc4e045",
+        "filename": "go/src/infra/libs/bqschema/buildevent/completedbuild.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-24T16:38:26Z",
+      "side": 1,
+      "message": "I\u0027d say, \"no\"? I\u0027m fine killing them, but OTOH if someone wants to use this package to query BuildBot builds, they might be useful here.",
+      "parentUuid": "321751c4_1af8d7f4",
+      "revId": "7afb4ae133678e2d02c5d20cd61762ce9649365a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b370640_0be447c9",
         "filename": "go/src/infra/tools/bqschemaupdater/raw_events/buildevent_completed_build_legacy.json",
         "patchSetId": 8
@@ -127,6 +247,30 @@
       "writtenOn": "2017-08-24T16:15:11Z",
       "side": 1,
       "message": "this is not about your CL\n\n\"RAW\" always confused me. It kinda of suggests that it is so raw that is not suitable for use, but this is false. These events are perfectly fine to be used and queried. The fact that we didn\u0027t have to transform them doesn\u0027t make them raw.",
+      "range": {
+        "startLine": 2,
+        "startChar": 14,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "7afb4ae133678e2d02c5d20cd61762ce9649365a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f91b87df_ad93884c",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/buildevent_completed_build_legacy.json",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-24T16:38:26Z",
+      "side": 1,
+      "message": "Don\u0027t disagree, but I\u0027m also much more indifferent now that it\u0027s an enumeration instead of an arbitrary string. Maybe let\u0027s start a chat w/ katthomas@ and see if there\u0027s anything actionable here?",
+      "parentUuid": "9b370640_0be447c9",
       "range": {
         "startLine": 2,
         "startChar": 14,
