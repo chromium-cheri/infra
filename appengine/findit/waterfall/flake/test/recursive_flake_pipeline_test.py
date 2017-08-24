@@ -7,6 +7,7 @@ import mock
 
 from common import constants
 from gae_libs.pipeline_wrapper import pipeline_handlers
+from gae_libs.pipeline_wrapper import pipeline
 from libs import analysis_status
 from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
@@ -498,9 +499,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
             analysis.key.urlsafe(), lower_bound, upper_bound, iterations, False
         ])
 
-    pipeline = RecursiveFlakePipeline(analysis.key.urlsafe(), None, lower_bound,
-                                      upper_bound, iterations)
-    pipeline.start(queue_name=constants.DEFAULT_QUEUE)
+    pipeline_job = RecursiveFlakePipeline(analysis.key.urlsafe(), None,
+                                          lower_bound, upper_bound, iterations)
+    pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
   def testRecursiveFlakePipelineFinishesIfBuildNumberIsNone(self):
@@ -532,9 +533,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
             analysis.key.urlsafe(), lower_bound, upper_bound, iterations, False
         ])
 
-    pipeline = RecursiveFlakePipeline(analysis.key.urlsafe(), None, lower_bound,
-                                      upper_bound, iterations)
-    pipeline.start(queue_name=constants.DEFAULT_QUEUE)
+    pipeline_job = RecursiveFlakePipeline(analysis.key.urlsafe(), None,
+                                          lower_bound, upper_bound, iterations)
+    pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
   @mock.patch.object(swarming_util, 'GetETAToStartAnalysis', return_value=None)
