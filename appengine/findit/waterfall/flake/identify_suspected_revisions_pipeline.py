@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import logging
+
 from google.appengine.ext import ndb
 
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
@@ -35,8 +37,12 @@ class IdentifySuspectedRevisionsPipeline(BasePipeline):
     """
     analysis = ndb.Key(urlsafe=analysis_urlsafe_key).get()
     assert analysis
+
     suspected_build_point = analysis.GetDataPointOfSuspectedBuild()
-    assert suspected_build_point
+    if suspected_build_point is None:
+      logging.info('Skipping heuristic analysis due no suspected build being '
+                   'identified')
+      return []
 
     file_path = test_location.get('file')
     if not file_path:
