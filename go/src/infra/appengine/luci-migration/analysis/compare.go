@@ -11,6 +11,9 @@ import (
 	"infra/appengine/luci-migration/storage"
 )
 
+const lowSpeed = 0.8
+const highSpeed = 0.9
+
 // This file is the heart of this package.
 // We anticipate this code to get smarter as we discover new patterns of flakes.
 
@@ -37,7 +40,7 @@ func (d *diff) RejectedCorrectnessGroups() int {
 }
 
 // compare compares Buildbot and LUCI builds within groups.
-func compare(groups []*group, minCorrectnessGroups int) *diff {
+func compare(groups []*group, minCorrectnessGroups int, currentStatus storage.MigrationStatus) *diff {
 	comp := &diff{
 		BuilderMigration: storage.BuilderMigration{AnalysisTime: time.Now().UTC()},
 		TotalGroups:      len(groups),
@@ -93,9 +96,12 @@ func compare(groups []*group, minCorrectnessGroups int) *diff {
 	case comp.Correctness < 1.0:
 		comp.Status = storage.StatusLUCINotWAI
 		comp.StatusReason = "Incorrect"
-	case comp.Speed < 0.9:
+	case comp.Speed < lowSpeed || comp.Speed < highSpeed && currentStatus == storage.StatusLUCINotWAI:
 		comp.Status = storage.StatusLUCINotWAI
-		comp.StatusReason = "Too slow"
+		comp.StatusReason = "Too slow; want 90%"
+	case comp.Speed > lowSpeed && currentStatus == storage.StatusLUCIWAI:
+		comp.Status = storage.StatusLUCIWAI
+		comp.StatusReason = "Correct and fast enough. Speed is flactuating"
 	default:
 		comp.Status = storage.StatusLUCIWAI
 		comp.StatusReason = "Correct and fast enough"
