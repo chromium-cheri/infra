@@ -16,11 +16,31 @@ class GetTestLocationPipeline(BasePipeline):
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   def run(self, analysis_urlsafe_key):
-    """Extracts the location of the flaky test from swarming."""
+    """Extracts the location of the flaky test from swarming as a dict.
+
+    Args:
+      analysis_urlsafe_key (str): The urlsafe key of a MasterFlakeAnalysis.
+
+    Returns:
+      test_location (dict): A dict containing the file and line number of the
+          test location, or None if either no suspected build point is
+          identified or the test location could not be determined. test_location
+          should be in the format:
+          {
+              'file': (str),
+              'line': (int),
+          }
+    """
     analysis = ndb.Key(urlsafe=analysis_urlsafe_key).get()
     assert analysis
 
     suspected_build_point = analysis.GetDataPointOfSuspectedBuild()
+
+    if suspected_build_point is None:
+      logging.info('Cannot get test location due to no suspected flake build '
+                   'being identified')
+      return None
+
     task_id = suspected_build_point.task_id
     task_output = swarming_util.GetIsolatedOutputForTask(
         task_id, HttpClientAppengine())
