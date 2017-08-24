@@ -217,8 +217,6 @@ func (a *Analyzer) BuilderAlerts(ctx context.Context, tree string, master *messa
 		}
 	}
 
-	ret = a.mergeAlertsByReason(ctx, ret)
-
 	return ret
 }
 
