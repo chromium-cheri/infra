@@ -1,0 +1,83 @@
+table_id: "completed_step_legacy"
+name: "Legacy information about completed build steps"
+description: "Legacy record of build steps."
+fields: <
+  name: "master"
+  description: "The name of the BuildBot master."
+>
+fields: <
+  name: "builder"
+  description: "The name of the BuildBot builder."
+>
+fields: <
+  name: "build_number"
+  description: "The BuildBot build number."
+  type: INTEGER
+>
+fields: <
+  name: "build_sched_msec"
+  description: "The build schedule time, in milliseconds from epoch."
+  type: INTEGER
+>
+fields: <
+  name: "step_name"
+  description: "The name of this step."
+>
+fields: <
+  name: "step_text"
+  description: "Step text output."
+>
+fields: <
+  name: "step_number"
+  description: "The ordinal of this step, relative to other steps in the build."
+  type: INTEGER
+>
+fields: <
+  name: "host_name"
+  description: "The builder host name."
+>
+fields: <
+  name: "result"
+  description: "The step result (enum)."
+>
+fields: <
+  name: "step_started_msec"
+  description: "The step's started time, in milliseconds from epoch."
+  type: INTEGER
+>
+fields: <
+  name: "step_duration_s"
+  description: "The step's duration, in seconds."
+  type: FLOAT
+>
+fields: <
+  name: "patch_url"
+  description: "The patch URL."
+>
+fields: <
+  name: "project"
+  description: "The build's project."
+>
+fields: <
+  name: "bbucket_id"
+  description: "The BuildBucket ID."
+>
+fields: <
+  name: "bbucket_user_agent"
+  description: "The BuildBucket user agent."
+>
+fields: <
+  name: "build_id"
+  description: "An identifier unique to this build. Shared with 'build_id' in builds table."
+>
+fields: <
+  name: "step_started"
+  description: "The time when the step started."
+	type: TIMESTAMP
+>
+fields: <
+  name: "step_finished"
+  description: "The time when the step finished."
+	type: TIMESTAMP
+>
+partition_table: true
