@@ -4,6 +4,7 @@
 import mock
 
 from common import constants
+from libs import analysis_status
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from gae_libs.pipeline_wrapper import pipeline_handlers
 from model.flake.flake_swarming_task import FlakeSwarmingTask
