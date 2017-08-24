@@ -187,6 +187,30 @@
       "revId": "5260b750b89a54f2cbfe214e224a95603ff5d58d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3add628_71555fb6",
+        "filename": "go/src/infra/appengine/luci-migration/storage/migration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-24T17:28:46Z",
+      "side": 1,
+      "message": "i meant, yeah, it is necessary",
+      "parentUuid": "e48b532c_e35c4cae",
+      "range": {
+        "startLine": 40,
+        "startChar": 18,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "5260b750b89a54f2cbfe214e224a95603ff5d58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
