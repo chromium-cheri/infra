@@ -280,6 +280,30 @@
       "revId": "7afb4ae133678e2d02c5d20cd61762ce9649365a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55a66728_762751ac",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/buildevent_completed_build_legacy.json",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-24T16:41:59Z",
+      "side": 1,
+      "message": "Yeah, I agree. What do you suggest instead?",
+      "parentUuid": "f91b87df_ad93884c",
+      "range": {
+        "startLine": 2,
+        "startChar": 14,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "7afb4ae133678e2d02c5d20cd61762ce9649365a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
