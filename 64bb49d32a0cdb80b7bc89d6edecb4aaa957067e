@@ -187,6 +187,30 @@
       "revId": "64bb49d32a0cdb80b7bc89d6edecb4aaa957067e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2173e827_f80832fa",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-08-24T23:48:50Z",
+      "side": 1,
+      "message": "The staging server has 21777 labels, which is less than prod but should still give us a good idea of how long these operations take.\n\nWith the old version: cache miss took 716ms, cache hit took ~100ms (I didn\u0027t measure that part).\n\nWith this CL:\ncache miss: 447ms DB retrieval + 124ms sorting \u003d 571ms total\ncache hit: 116 memcache retrieval + 119ms sorting \u003d 235ms total\n\nSo, it might be ~120ms slower due to the repeated sorting in the more frequent cache hit case.  The cache miss case might actually be a little faster, which could help when we spin up new instances.  The site seems usably fast, so I think that we should go with it.",
+      "parentUuid": "7ed48c78_3a6e51ca",
+      "range": {
+        "startLine": 506,
+        "startChar": 4,
+        "endLine": 506,
+        "endChar": 63
+      },
+      "revId": "64bb49d32a0cdb80b7bc89d6edecb4aaa957067e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
