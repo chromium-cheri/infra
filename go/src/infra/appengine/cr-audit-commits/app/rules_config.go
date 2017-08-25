@@ -6,7 +6,19 @@
 package crauditcommits
 
 import (
+	"fmt"
+	"time"
+
+	"golang.org/x/net/context"
+
+	ds "go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/api/gitiles"
+)
+
+const (
+	// MaxAutoCommitsPerDay indicates how many commits may be landed by the
+	// findit service account in any 24 hour period.
+	MaxAutoCommitsPerDay = 4
 )
 
 // RuleMap maps each monitored repository to a list of account/rule structs.
@@ -14,7 +26,7 @@ var RuleMap = map[string][]Rule{
 	"https://chromium.googlesource.com/chrmium/src.git/+/master": {
 		Rule{
 			Account: "findit-for-me@appspot.gserviceaccount.com",
-			Func:    DummyRule,
+			Func:    AutoCommitsPerDay,
 		},
 	},
 }
@@ -26,20 +38,87 @@ type Rule struct {
 }
 
 // RuleFunc is the function type for audit rules.
-type RuleFunc func(*gitiles.Commit) *RuleResult
-
-// DummyRule is useless, only meant as a placeholder.
 //
-// Rules are expected to accept a Commit and return a
-// reference to a RuleResult
-func DummyRule(c *gitiles.Commit) *RuleResult {
+// They are expected to accept a context, a gitiles.Commit, its corresponding
+// datastore entity, which is needed because it links to previous relevant
+// commits, and finally, a triggering account..
+//
+// Rules are expected to panic if they cannot determine whether a policy has
+// been broken or not.
+//
+// Rules should return a reference to a RuleResult
+type RuleFunc func(context.Context, *gitiles.Commit, *RelevantCommit, string) *RuleResult
+
+// Run calls the appropriate function and passes the triggering account.
+func (r Rule) Run(ctx context.Context, c *gitiles.Commit, rc *RelevantCommit) *RuleResult {
+	return r.Func(ctx, c, rc, r.Account)
+}
+
+// getRecentRelevantCommits follows the relevant commits previous pointer until
+// a commit older than the cutoff time is found, and returns them in a slice.
+// excluding the initial RelevantCommit given as parameter rc.
+//
+// Panics upondatastore error.
+func getRecentRelevantCommits(ctx context.Context, rc *RelevantCommit, cutoff time.Time) []*RelevantCommit {
+	recent := []*RelevantCommit{}
+	current := rc
+	for {
+		if current.PreviousRelevantCommit == "" {
+			break
+		}
+
+		current = &RelevantCommit{
+			CommitHash:    current.PreviousRelevantCommit,
+			ForRepoConfig: rc.ForRepoConfig,
+		}
+		err := ds.Get(ctx, current)
+		if err != nil {
+			panic(fmt.Sprintf("Could not retrieve relevant commit with hash %s", current.CommitHash))
+		}
+
+		if current.CommitTime.After(cutoff) {
+			recent = append(recent, current)
+		} else {
+			break
+		}
+
+	}
+	return recent
+}
+
+// AutoCommitsPerDay verifies that at most MaxAutoCommitsPerDay commits in the 24 hours preceding
+// the triggering commit were committed by the triggering account sent as
+// parameter ta.
+func AutoCommitsPerDay(ctx context.Context, c *gitiles.Commit, rc *RelevantCommit, ta string) *RuleResult {
 	result := &RuleResult{}
-	result.RuleName = "dummy_rule_name"
-	if c.Commit != "deadbeef" {
-		result.RuleResultStatus = rulePassed
-	} else {
-		result.RuleResultStatus = ruleFailed
-		result.Message = "DummyProperty or the commit hash was deadbeef"
+	result.RuleName = "AutoCommitsPerDay"
+	result.RuleResultStatus = rulePassed
+	g, err := getGitilesClient(ctx)
+	if err != nil {
+		panic(err)
+	}
+
+	autoCommits := 0
+	if c.Committer.Email == ta {
+		autoCommits++
+	}
+	cutoff := rc.CommitTime.Add(time.Duration(-24) * time.Hour)
+	rcs := getRecentRelevantCommits(ctx, rc, cutoff)
+	for _, currentRC := range rcs {
+		c, err := currentRC.FromGitiles(ctx, g)
+		if err != nil {
+			panic(err)
+		}
+		if c.Committer.Email == ta {
+			autoCommits++
+		}
+		if autoCommits > MaxAutoCommitsPerDay {
+			result.RuleResultStatus = ruleFailed
+			result.Message = fmt.Sprintf(
+				"More than %d commits were committed by %s account in 24 hours", MaxAutoCommitsPerDay, ta)
+			break
+		}
+
 	}
 	return result
 }
