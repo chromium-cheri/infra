@@ -187,6 +187,30 @@
       "revId": "5e0ed5025bedb8875c0ab8f991b8445f775e9a3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4795bd13_88c19fb1",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-08-25T20:57:57Z",
+      "side": 1,
+      "message": "The reasoning makes sense, you add documentation to explain it.\n\nAs for the confidence, I am still very convinced, but that\u0027s what we have (probability is too resource-consuming to compute, and it\u0027s not worth it), so I am ok with it.",
+      "parentUuid": "79acd914_b1a69a0b",
+      "range": {
+        "startLine": 283,
+        "startChar": 6,
+        "endLine": 283,
+        "endChar": 34
+      },
+      "revId": "5e0ed5025bedb8875c0ab8f991b8445f775e9a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
