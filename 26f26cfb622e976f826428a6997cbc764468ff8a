@@ -19,6 +19,47 @@
     },
     {
       "key": {
+        "uuid": "8548bcba_d6c678be",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/test_results.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-25T14:41:08Z",
+      "side": 1,
+      "message": "(FWIW type defaults to STRING, zero-value). But yeah should be explicit and also this doesn\u0027t look like it should be a string.",
+      "parentUuid": "262b245f_af51cb90",
+      "revId": "26f26cfb622e976f826428a6997cbc764468ff8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6e4064c_baabe070",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/test_results.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-08-25T14:41:08Z",
+      "side": 1,
+      "message": "You\u0027re in a \"tests\" record, no need to prefix these entries with \"test_\".",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "26f26cfb622e976f826428a6997cbc764468ff8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aff81b4e_1fba280d",
         "filename": "go/src/infra/tools/bqschemaupdater/raw_events/test_results.pb.txt",
         "patchSetId": 1
