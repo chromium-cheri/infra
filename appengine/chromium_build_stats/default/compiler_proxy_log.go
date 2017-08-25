@@ -74,9 +74,9 @@ var (
 
 <h2>Duration per num active tasks</h2>
 <table>
-<tr><th># of tasks <th>duration
+<tr><th># of tasks <th>duration <th> duration sum
 {{range $i, $d := .DurationDistribution}}
- <tr><td>{{$i}} <td>{{$d}}
+ <tr><td>{{$i}} <td>{{$d.Duration}} <td>{{$d.DurationSum}}
 {{end}}
 </table>
 
@@ -181,6 +181,10 @@ type byCompileMode struct {
 }
 
 func compilerProxyLogSummary(w http.ResponseWriter, logPath string, cpl *compilerproxylog.CompilerProxyLog) error {
+	type DurationPair struct {
+		Duration time.Duration
+		DurationSum time.Duration
+	}
 	data := struct {
 		Path             string
 		CompilerProxyLog *compilerproxylog.CompilerProxyLog
@@ -190,7 +194,7 @@ func compilerProxyLogSummary(w http.ResponseWriter, logPath string, cpl *compile
 
 		ByCompileMode map[compilerproxylog.CompileMode]byCompileMode
 
-		DurationDistribution []time.Duration
+		DurationDistribution []DurationPair
 	}{
 		Path:             logPath,
 		CompilerProxyLog: cpl,
@@ -251,7 +255,12 @@ func compilerProxyLogSummary(w http.ResponseWriter, logPath string, cpl *compile
 		bcm.Min = tasks[len(tasks)-1].Duration()
 		data.ByCompileMode[mode] = bcm
 	}
-	data.DurationDistribution = compilerproxylog.DurationDistribution(cpl.Created, data.Tasks)
+
+	var dsum time.Duration
+	for _, d := range compilerproxylog.DurationDistribution(cpl.Created, data.Tasks){
+		data.DurationDistribution = append(data.DurationDistribution, DurationPair{d, d + dsum})
+		dsum += d
+	}
 
 	var buf bytes.Buffer
 	err := compilerProxyLogIndexTempl.Execute(&buf, data)
