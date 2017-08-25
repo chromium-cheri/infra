@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "68410813_7899af5b",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-08-25T16:04:37Z",
+      "side": 1,
+      "message": "Removed EMEA and APAC, and added note saying those time zones were no longer supported.",
+      "parentUuid": "63b2fcd1_6a15bb9c",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "3c3b997c7aa8cfabed737ae66a2ee520d750a0f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af8f105a_250c7d88",
         "filename": "doc/users/contacting_troopers.md",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "3c3b997c7aa8cfabed737ae66a2ee520d750a0f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62caf296_57812362",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-08-25T16:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af8f105a_250c7d88",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 65
+      },
+      "revId": "3c3b997c7aa8cfabed737ae66a2ee520d750a0f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
