@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b32734ba_2172b57a",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-25T21:22:42Z",
+      "side": 1,
+      "message": "404 is for not found. I think it is 400 here?",
+      "range": {
+        "startLine": 365,
+        "startChar": 76,
+        "endLine": 365,
+        "endChar": 79
+      },
+      "revId": "a36f42c3d4561ca8958ece5448a4b154d7eab4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a685e5de_791a29a5",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-25T21:22:42Z",
+      "side": 1,
+      "message": "it is not aborted in the code below yet.",
+      "range": {
+        "startLine": 372,
+        "startChar": 7,
+        "endLine": 372,
+        "endChar": 20
+      },
+      "revId": "a36f42c3d4561ca8958ece5448a4b154d7eab4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9724d4c4_f49a76c7",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-25T21:22:42Z",
+      "side": 1,
+      "message": "to reduce indent, try below:\n\nif not root_pipeline:\n   return self.CreateError(...\n# abort the pipeline",
+      "range": {
+        "startLine": 381,
+        "startChar": 4,
+        "endLine": 383,
+        "endChar": 0
+      },
+      "revId": "a36f42c3d4561ca8958ece5448a4b154d7eab4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
