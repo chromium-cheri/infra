@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de054f94_368f0f16",
+        "filename": "appengine/findit/waterfall/revert_and_notify_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-25T19:34:24Z",
+      "side": 1,
+      "message": "Should it be GetRecentCompletedBuilds[0] instead? And why it is +1?\nWhat if there is no next build after the latest complete one?",
+      "range": {
+        "startLine": 25,
+        "startChar": 51,
+        "endLine": 25,
+        "endChar": 77
+      },
+      "revId": "8ee24a8c1ea3b0c70daea1aec3e171d7533799a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "294f89a4_eddbaffa",
+        "filename": "appengine/findit/waterfall/revert_and_notify_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-25T19:34:24Z",
+      "side": 1,
+      "message": "Could we use functions in build_util.py ?",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "8ee24a8c1ea3b0c70daea1aec3e171d7533799a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
