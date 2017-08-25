@@ -22,6 +22,30 @@
       "revId": "7551e36d81ffa4286e5e3862ee06f31a09ce0f2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06dc7b68_1f354a7a",
+        "filename": "appengine/chromium_build_stats/default/compiler_proxy_log.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1151126
+      },
+      "writtenOn": "2017-08-25T09:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00db8c5a_7c8b6cbd",
+      "range": {
+        "startLine": 77,
+        "startChar": 37,
+        "endLine": 77,
+        "endChar": 49
+      },
+      "revId": "7551e36d81ffa4286e5e3862ee06f31a09ce0f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
