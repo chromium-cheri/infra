@@ -22,6 +22,30 @@
       "revId": "5d46d8730b0cc0a572ed21313a298d90e65d2d68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90aa3894_5d2c763c",
+        "filename": "appengine/findit/waterfall/revert.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-25T18:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "701d2883_7e7b1d7e",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 31
+      },
+      "revId": "5d46d8730b0cc0a572ed21313a298d90e65d2d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
