@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77ec56c5_750715ce",
+        "filename": "appengine/findit/waterfall/build_failure.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-25T22:49:51Z",
+      "side": 1,
+      "message": ".lower()",
+      "range": {
+        "startLine": 218,
+        "startChar": 6,
+        "endLine": 218,
+        "endChar": 38
+      },
+      "revId": "4a30eaafe463d90578ee15518da05dc015c87269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
