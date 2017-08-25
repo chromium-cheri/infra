@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9e50931_3812c22b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/templates/pages/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-25T22:08:40Z",
+      "side": 1,
+      "message": "Once I got an advice to not use go links in public repo, while someone mentioned that it is fine if the link name itself is not sensitive. You may double check with folks working on go/src/infra for this.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 62
+      },
+      "revId": "073328d5e8e22c8e684710c768c20a39d87ad716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
