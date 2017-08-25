@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10780df0_8badd1f9",
+        "filename": "appengine/predator/app/frontend/handlers/test/clusterfuzz_dashboard_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-25T00:13:31Z",
+      "side": 1,
+      "message": "is this test meant still to be here?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 72
+      },
+      "revId": "654fffa1dc97962f1231378dead19fe56f12a733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
