@@ -555,7 +555,7 @@ class GerritTest(testing.AppengineTestCase):
         '> Cq-Include-Trybots: m1.b1:m2.b2\n\n'
         'No-Presubmit: true\nNo-Tree-Checks: true\nNo-Try: true\n'
         'BUGS : 12345, 67890\n'
-        'Cq-Include-Trybots: m1.b1:m2.b2\n')
+        'Cq-Include-Trybots: m1.b1:m2.b2')
 
     with mock.patch.object(
         self.gerrit,
@@ -636,7 +636,7 @@ class GerritTest(testing.AppengineTestCase):
         '> Cq-Include-Trybots: m1.b1:m2.b2\n\n'
         '# Not skipping CQ checks because original CL landed > 1 day ago.\n\n'
         'BUGS : 12345, 67890\n'
-        'Cq-Include-Trybots: m1.b1:m2.b2\n')
+        'Cq-Include-Trybots: m1.b1:m2.b2')
 
     with mock.patch.object(
         self.gerrit,

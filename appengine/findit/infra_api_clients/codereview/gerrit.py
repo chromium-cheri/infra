@@ -97,6 +97,9 @@ class Gerrit(codereview.CodeReview):
         original_cl_commit_timestamp)
     revert_cl_description += self._GetBugLine(original_cl_description)
     revert_cl_description += self._GetCQTryBotLine(original_cl_description)
+    revert_cl_description = (revert_cl_description[:-len('\n')]
+                             if revert_cl_description.endswith('\n') else
+                             revert_cl_description)
     return revert_cl_description
 
   def _Get(self, path_parts, params=None, headers=None):
