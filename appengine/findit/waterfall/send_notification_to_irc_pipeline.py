@@ -8,7 +8,7 @@ import textwrap
 from gae_libs.pipeline_wrapper import BasePipeline
 from libs.irc_client import IRCClient
 from model.wf_suspected_cl import WfSuspectedCL
-from waterfall import revert
+from services import revert
 
 
 _IRC_HOST = 'irc.freenode.net'

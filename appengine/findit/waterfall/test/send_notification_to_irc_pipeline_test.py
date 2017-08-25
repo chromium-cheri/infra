@@ -8,7 +8,7 @@ import textwrap
 
 from model.base_suspected_cl import RevertCL
 from model.wf_suspected_cl import WfSuspectedCL
-from waterfall import revert
+from services import revert
 from waterfall import send_notification_to_irc_pipeline
 from waterfall.send_notification_to_irc_pipeline import (
     SendNotificationToIrcPipeline)

@@ -6,19 +6,16 @@ from datetime import datetime
 import mock
 import textwrap
 
-from common import constants
 from common import rotations
 from infra_api_clients.codereview import codereview_util
 from infra_api_clients.codereview.cl_info import ClInfo
 from infra_api_clients.codereview.cl_info import Commit
-from infra_api_clients.codereview.cl_info import Revert
 from infra_api_clients.codereview.rietveld import Rietveld
 from libs import analysis_status as status
 from libs import time_util
-from model.base_suspected_cl import RevertCL
 from model.wf_suspected_cl import WfSuspectedCL
+from services import revert
 from waterfall import buildbot
-from waterfall import revert
 from waterfall import suspected_cl_util
 from waterfall import waterfall_config
 from waterfall.create_revert_cl_pipeline import CreateRevertCLPipeline
