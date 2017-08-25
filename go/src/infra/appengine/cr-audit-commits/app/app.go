@@ -28,6 +28,7 @@ func init() {
 	gaemiddleware.InstallHandlers(r)
 
 	r.GET("/", templatesmw, index)
+	r.GET("/_cron/commitauditor", cronmw, CommitAuditor)
 	r.GET("/_cron/commitscanner", cronmw, CommitScanner)
 	r.GET("/admin/smoketest", authmw, SmokeTest)
 

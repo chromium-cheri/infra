@@ -1,0 +1,163 @@
+// Copyright 2017 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Package crauditcommits implements cr-audit-commits.appspot.com services.
+package crauditcommits
+
+import (
+	"net/http"
+	"strings"
+
+	"golang.org/x/net/context"
+
+	ds "go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/common/api/gitiles"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/server/router"
+)
+
+const (
+	// MaxWorkers is how many worker threads to spawn. There's nothing
+	// special about 16, but it seems like a reasonable number of threads
+	// to share a cpu while waiting for i/o.
+	MaxWorkers = 16
+	// MaxCommits is 10 commits per thread. To keep the life of the cron job
+	// short. It is unlikely that we'll ever have to audit more than this
+	// many commits in a single run of the cron job.
+	MaxCommits = 160
+)
+
+// To send tasks to the worker threads.
+var jobs chan *RelevantCommit
+
+// To receive results from the worker threads.
+var audited chan *RelevantCommit
+
+// Every worker is guaranteed to signal this channel.
+var workerFinished chan bool
+
+// But only those that finish cleanly will signal this one.
+var finishedCleanly chan bool
+
+// These read-only globals are meant to be read by the threads.
+var rules []Rule
+var baseRepoURL string
+
+// CommitAuditor is a handler meant to be periodically run to get all commits
+// designated by the CommitScanner handler as needing to be audited.
+//
+// It expects the 'repo' form parameter to contain the url of the repository.
+//
+// Using a pool of worker threads it will execute a list of rules, gather the
+// results and update the RelevantCommit entries in the datastore inside a
+// transaction.
+func CommitAuditor(rc *router.Context) {
+	ctx, resp, req := rc.Context, rc.Writer, rc.Request
+	repoURL := req.FormValue("repo")
+	baseRepoURL = strings.Split(repoURL, "/+/")[0]
+	cfg := &RepoConfig{RepoURL: repoURL}
+	if err := ds.Get(ctx, cfg); err != nil {
+		http.Error(resp, err.Error(), 500)
+		return
+	}
+	cfgk, err := ds.KeyForObjErr(ctx, cfg)
+	if err != nil {
+		http.Error(resp, err.Error(), 500)
+		return
+	}
+	cq := ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", auditScheduled).Limit(MaxCommits)
+	rules = RuleMap[repoURL]
+	startAuditWorkers(ctx)
+	// Send audit jobs to workers.
+	ds.Run(ctx, cq, scheduleAudit)
+	// Signal that no more jobs will be sent.
+	close(jobs)
+	// Wait for all workers to finish.
+	for i := 0; i < MaxWorkers; i++ {
+		<-workerFinished
+	}
+	// Read results into a map.
+	modified := make(map[string]*RelevantCommit)
+	close(audited)
+	for rc := range audited {
+		modified[rc.CommitHash] = rc
+	}
+
+	err = ds.RunInTransaction(ctx, func(ctx context.Context) error {
+		cq := ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", auditScheduled)
+		// Get up to twice as many records as some new commits may have
+		// been added and we don't want to miss the ones we already
+		// audited.
+		asRead := make([]*RelevantCommit, MaxCommits*2)
+		saveThese := make([]*RelevantCommit, MaxCommits)
+		if err = ds.GetAll(ctx, cq, asRead); err != nil {
+			return err
+		}
+		for _, crc := range asRead {
+			if n, ok := modified[crc.CommitHash]; ok {
+				if crc.Status == auditScheduled {
+					crc.Status = auditCompleted
+					crc.Result = n.Result
+					saveThese = append(saveThese, crc)
+				}
+			}
+		}
+		if err = ds.Put(ctx, saveThese); err != nil {
+			return err
+		}
+		return nil
+	}, nil)
+
+	if err != nil {
+		http.Error(resp, err.Error(), 500)
+	} else if len(finishedCleanly) != MaxWorkers {
+		http.Error(resp, "At least one of the audit workers did not finish cleanly", 500)
+	}
+}
+
+// scheduleAudit gets run by datastore for each entity in the query's result.
+func scheduleAudit(rc *RelevantCommit) {
+	jobs <- rc
+}
+
+// Initialize the channels and spawn the threads.
+func startAuditWorkers(ctx context.Context) {
+	jobs = make(chan *RelevantCommit, MaxCommits)
+	audited = make(chan *RelevantCommit, MaxCommits)
+	workerFinished = make(chan bool, MaxWorkers)
+	finishedCleanly = make(chan bool, MaxWorkers)
+	for i := 0; i < MaxWorkers; i++ {
+		go audit(ctx, i)
+	}
+}
+
+// This is the main goroutine for each auditing thread.
+func audit(ctx context.Context, n int) {
+	defer func() { workerFinished <- true }()
+	// Each thread gets its own client.
+	c, err := getGitilesClient(ctx)
+	if err == nil {
+		for job, hasJobs := <-jobs; hasJobs; {
+			runRules(ctx, job, c)
+		}
+		finishedCleanly <- true
+	}
+}
+
+// The worker threads call this for each commit.
+func runRules(ctx context.Context, rc *RelevantCommit, g *gitiles.Client) {
+	commits, err := g.Log(ctx, baseRepoURL, rc.CommitHash, 1)
+	if err == nil && len(commits) == 1 {
+		commit := &commits[0]
+		for _, rs := range rules {
+			switch rs.Account {
+			case commit.Author.Email, commit.Committer.Email:
+				rc.Result = append(rc.Result, rs.Func(commit))
+			}
+		}
+		audited <- rc
+		return
+	}
+	logging.WithError(err).Errorf(ctx, "Error getting commit details for %s", rc.CommitHash)
+}
