@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "707ef723_f3187956",
+        "filename": "go/src/infra/appengine/cr-audit-commits/buildstatus/milo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-25T23:06:30Z",
+      "side": 1,
+      "message": "Is the response a json or a jsonp? If later, do we need to strip the prefix?",
+      "range": {
+        "startLine": 43,
+        "startChar": 25,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "fdd70a91cbfd117a32d19cd46713e3ce852036bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7dc1a8d_7d820954",
+        "filename": "go/src/infra/appengine/cr-audit-commits/buildstatus/milo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-25T23:06:30Z",
+      "side": 1,
+      "message": "I don\u0027t know go, but just ask in case: do we have to return the error or it is automatically propagated to the caller?",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 8
+      },
+      "revId": "fdd70a91cbfd117a32d19cd46713e3ce852036bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
