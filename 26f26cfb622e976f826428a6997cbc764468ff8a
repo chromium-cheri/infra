@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "66fad19f_4e3d4cd8",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/test_results.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-25T17:46:40Z",
+      "side": 1,
+      "message": "Because I made a mistake. :) Thanks",
+      "parentUuid": "8548bcba_d6c678be",
+      "revId": "26f26cfb622e976f826428a6997cbc764468ff8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6e4064c_baabe070",
         "filename": "go/src/infra/tools/bqschemaupdater/raw_events/test_results.pb.txt",
         "patchSetId": 1
@@ -84,6 +102,30 @@
     },
     {
       "key": {
+        "uuid": "ec51f5f8_0ab134a3",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/test_results.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-25T17:46:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb270e6d_d4ffdb28",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "26f26cfb622e976f826428a6997cbc764468ff8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aff81b4e_1fba280d",
         "filename": "go/src/infra/tools/bqschemaupdater/raw_events/test_results.pb.txt",
         "patchSetId": 1
@@ -95,6 +137,24 @@
       "writtenOn": "2017-08-25T04:26:07Z",
       "side": 1,
       "message": "This was simply \"actual\"... When was it renamed? Same for \"expected\" below.",
+      "revId": "26f26cfb622e976f826428a6997cbc764468ff8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccaf13eb_af1089e4",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/test_results.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-25T17:46:40Z",
+      "side": 1,
+      "message": "Because \"test_result_type\" was recorded in the enum before. I can put that in the description though.",
+      "parentUuid": "aff81b4e_1fba280d",
       "revId": "26f26cfb622e976f826428a6997cbc764468ff8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
