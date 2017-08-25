@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91c614be_8847520e",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-08-25T01:13:32Z",
+      "side": 0,
+      "message": "fyi, this uid check was moved down into main since all it does is log",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 43
+      },
+      "revId": "9d01cf04bcb2a0b44f2b7d9ac9af8b00f5f63531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad225004_c145df99",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-08-25T01:13:32Z",
+      "side": 0,
+      "message": "fyi, this chunk of code was moved down below into the per-device flock",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 23
+      },
+      "revId": "9d01cf04bcb2a0b44f2b7d9ac9af8b00f5f63531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
