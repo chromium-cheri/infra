@@ -450,6 +450,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
         this._mergeBuilders(group.extension.builders,
                             alert.extension.builders,
                             alert.extension.stages);
+        this._mergeRegressionRanges(group.extension, alert.extension);
       }
       group.alerts.push(alert);
       if (resolved) {
@@ -458,6 +459,90 @@ class SomAlertView extends Polymer.mixinBehaviors(
     } else {
       // Ungrouped alert.
       alertItems.push(alert);
+    }
+  }
+
+  _mergeRegressionRanges(group_extension, alert_extension) {
+    if (!alert_extension.regression_ranges) {
+      return;
+    }
+
+    if (!group_extension.regression_ranges) {
+      group_extension.regression_ranges = alert_extension.regression_ranges;
+      return;
+    }
+
+    let byRepo = {};
+    group_extension.regression_ranges.forEach((range) => {
+      if (!byRepo[range.repo]) {
+        byRepo[range.repo] = [];
+      }
+
+      byRepo[range.repo].push(range);
+    });
+
+    alert_extension.regression_ranges.forEach((range) => {
+      if (!byRepo[range.repo]) {
+        byRepo[range.repo] = [];
+      }
+
+      byRepo[range.repo].push(range);
+    });
+
+    group_extension.regression_ranges = [];
+    for (let repo in byRepo) {
+      group_extension.regression_ranges.push(
+          byRepo[repo].reduce(this._mergeRegressionRange.bind(this));
+    }
+  }
+
+  _mergeRegressionRange(group_range, alert_range) {
+    // Short for groupRegressionRanges
+    let gRR = group_range.positions.map(this._parseCommitPosition);
+    // Short for alertRegressionRanges
+    let aRR = alert_range.positions.map(this._parseCommitPosition);
+
+    /* There are 5 possible cases we can encounter
+     * 1
+     *       [  ]
+     *   [ ]
+     * 2
+     *      [  ]
+     *   [   ]
+     * 3
+     *     [  ]
+     *   [      ]
+     * 4
+     *    [  ]
+     *     [  ]
+     * 5
+     *    [  ]
+     *         [  ]
+     * In case 1 and 5, the regression ranges are conflicting; they don't
+     * intersect at all. In this case, we record the error, and show the user
+     * that this group of alerts doesn't have a common regression range.
+     *
+     * In the other cases, it's assumed that the error probably happened because
+     * of a CL in the intersection of the regression ranges. The math below
+     * finds the intersection of the two intervals.
+    */
+    let lower = Math.max(gRR[0], aRR[0]);
+    let upper = Math.min(gRR[gRR.length - 1], aRR[gRR.length - 1]);
+    if (lower > upper) {
+      console.error("Bad regression ranges", gRR, aRR)
+    }
+
+    let copy = Object.assign({}, group_range);
+    copy.positions = [lower, upper].map((cp) => {
+      return 'refs/heads/master@{#' + cp + '}';
+    });
+    return copy;
+  }
+
+  _parseCommitPosition(pos) {
+    let groups = /refs\/heads\/master@{#([0-9]+)}/.exec(pos);
+    if (groups && groups.length == 2) {
+      return Number(groups[1]);
     }
   }
 
