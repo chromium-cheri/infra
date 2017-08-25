@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fd1d1007_42f0b2ba",
+        "filename": "appengine/findit/waterfall/revert_and_notify_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-25T22:11:27Z",
+      "side": 1,
+      "message": "It indeed should be latest_build_numbers[0], since the list is reversed.\n\n+1 to make sure we check the latest build as well.\n\nif no latter build, the range is empty so don\u0027t get in loop.",
+      "parentUuid": "de054f94_368f0f16",
+      "range": {
+        "startLine": 25,
+        "startChar": 51,
+        "endLine": 25,
+        "endChar": 77
+      },
+      "revId": "8ee24a8c1ea3b0c70daea1aec3e171d7533799a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "294f89a4_eddbaffa",
         "filename": "appengine/findit/waterfall/revert_and_notify_culprit_pipeline.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "8ee24a8c1ea3b0c70daea1aec3e171d7533799a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09a195ce_6273acbd",
+        "filename": "appengine/findit/waterfall/revert_and_notify_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-25T22:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "294f89a4_eddbaffa",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "8ee24a8c1ea3b0c70daea1aec3e171d7533799a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
