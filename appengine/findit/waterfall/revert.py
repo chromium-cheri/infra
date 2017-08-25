@@ -242,9 +242,8 @@ def RevertCulprit(repo_name, revision):
   success = codereview.AddReviewers(revert_change_id, sheriffs, message)
   if not success:  # pragma: no cover
     _UpdateCulprit(repo_name, revision, status.ERROR)
-    logging.error('Failed to add reviewers or post message for revert of'
+    logging.error('Failed to add reviewers for revert of'
                   ' culprit %s/%s' % (repo_name, revision))
     return ERROR
   _UpdateCulprit(repo_name, revision, revert_status=status.COMPLETED)
   return CREATED_BY_FINDIT
-
