@@ -14,6 +14,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/appengine/luci-migration/config"
+	"time"
 )
 
 // BuilderKind is kind of Builder entities.
@@ -44,6 +45,13 @@ type Builder struct {
 	Migration BuilderMigration
 
 	ExperimentPercentage int
+
+	MostRecentNotification Notification // nil if never sent
+}
+
+type Notification struct {
+	Time   time.Time
+	Status MigrationStatus
 }
 
 // IssueID globally identifies a Monorail issue.
