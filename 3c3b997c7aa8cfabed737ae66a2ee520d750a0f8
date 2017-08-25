@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "13fb8771_e32f4eff",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-08-25T16:13:16Z",
+      "side": 1,
+      "message": "oh, whoops. This part is up-to-date now",
+      "parentUuid": "68410813_7899af5b",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "3c3b997c7aa8cfabed737ae66a2ee520d750a0f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af8f105a_250c7d88",
         "filename": "doc/users/contacting_troopers.md",
         "patchSetId": 1
