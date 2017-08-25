@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ebf0553_b67ae595",
+        "filename": "appengine/findit/waterfall/build_failure.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-25T19:30:59Z",
+      "side": 1,
+      "message": "nit: add .",
+      "range": {
+        "startLine": 103,
+        "startChar": 61,
+        "endLine": 103,
+        "endChar": 66
+      },
+      "revId": "5ccced6398ad2d4df64ad4553c42857d803b31b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04db6ce7_8003e182",
+        "filename": "appengine/findit/waterfall/build_failure.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-25T19:30:59Z",
+      "side": 1,
+      "message": "this looks like it should be easy to add a test for",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 191,
+        "endChar": 16
+      },
+      "revId": "5ccced6398ad2d4df64ad4553c42857d803b31b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67d18b8a_043afb84",
+        "filename": "appengine/findit/waterfall/build_failure.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-25T19:30:59Z",
+      "side": 1,
+      "message": "same here, this should be easy to test",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 15
+      },
+      "revId": "5ccced6398ad2d4df64ad4553c42857d803b31b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34f50c25_7c90b823",
+        "filename": "appengine/findit/waterfall/build_failure.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-25T19:30:59Z",
+      "side": 1,
+      "message": "nit: use .lower() to be safe",
+      "range": {
+        "startLine": 275,
+        "startChar": 7,
+        "endLine": 275,
+        "endChar": 20
+      },
+      "revId": "5ccced6398ad2d4df64ad4553c42857d803b31b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "417e9cbb_f018e8ee",
+        "filename": "appengine/findit/waterfall/build_failure.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-25T19:30:59Z",
+      "side": 1,
+      "message": "farthest? Does this work in both directions? If not how about earliest_last_pass or latest_last_pass for clarity? If this isn\u0027t true feel free to ignore this comment",
+      "range": {
+        "startLine": 310,
+        "startChar": 8,
+        "endLine": 310,
+        "endChar": 26
+      },
+      "revId": "5ccced6398ad2d4df64ad4553c42857d803b31b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
