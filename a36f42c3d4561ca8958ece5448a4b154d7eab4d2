@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5ad6cfae_93e60535",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-25T22:43:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b32734ba_2172b57a",
+      "range": {
+        "startLine": 365,
+        "startChar": 76,
+        "endLine": 365,
+        "endChar": 79
+      },
+      "revId": "a36f42c3d4561ca8958ece5448a4b154d7eab4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a685e5de_791a29a5",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5a93240f_627f5430",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-25T22:43:41Z",
+      "side": 1,
+      "message": "Good point. Initially I was using a flag to abort like you suggested, then I found from_id function, but didn\u0027t actually call abort.",
+      "parentUuid": "a685e5de_791a29a5",
+      "range": {
+        "startLine": 372,
+        "startChar": 7,
+        "endLine": 372,
+        "endChar": 20
+      },
+      "revId": "a36f42c3d4561ca8958ece5448a4b154d7eab4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9724d4c4_f49a76c7",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "a36f42c3d4561ca8958ece5448a4b154d7eab4d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9db6671_846f44e2",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-25T22:43:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9724d4c4_f49a76c7",
+      "range": {
+        "startLine": 381,
+        "startChar": 4,
+        "endLine": 383,
+        "endChar": 0
+      },
+      "revId": "a36f42c3d4561ca8958ece5448a4b154d7eab4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
