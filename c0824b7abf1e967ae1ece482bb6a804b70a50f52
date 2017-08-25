@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64a2f967_4e39259d",
+        "filename": "appengine/chromium_build_stats/default/compiler_proxy_log.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2017-08-25T10:14:28Z",
+      "side": 1,
+      "message": "why not change this name?",
+      "range": {
+        "startLine": 79,
+        "startChar": 45,
+        "endLine": 79,
+        "endChar": 56
+      },
+      "revId": "c0824b7abf1e967ae1ece482bb6a804b70a50f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
