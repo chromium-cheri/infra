@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85568d07_25c0f686",
+        "filename": "appengine/flake-predictor/common/cleanup_gcs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-25T17:34:39Z",
+      "side": 1,
+      "message": "Nit: I think you did a great job of making the code self-documenting, making this comment unnecessary.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 5
+      },
+      "revId": "6b36316a6806cee3e99b9f0dede616c4a87e7d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "270e6cce_35d00d39",
+        "filename": "appengine/flake-predictor/common/test/cleanup_gcs_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-25T17:34:39Z",
+      "side": 1,
+      "message": "I think your imports are out of order?",
+      "revId": "6b36316a6806cee3e99b9f0dede616c4a87e7d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d71a69da_29b8e5c1",
+        "filename": "appengine/flake-predictor/common/test/cleanup_gcs_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-25T17:34:39Z",
+      "side": 1,
+      "message": "You shouldn\u0027t need this.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "6b36316a6806cee3e99b9f0dede616c4a87e7d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18fa985d_4006857e",
+        "filename": "appengine/flake-predictor/common/test/cleanup_gcs_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-25T17:34:39Z",
+      "side": 1,
+      "message": "If you make add_files take a date, you won\u0027t need this.",
+      "revId": "6b36316a6806cee3e99b9f0dede616c4a87e7d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
