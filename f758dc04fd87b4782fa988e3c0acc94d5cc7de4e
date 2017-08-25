@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01a7b7d0_301076bb",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-25T19:43:32Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "range": {
+        "startLine": 56,
+        "startChar": 61,
+        "endLine": 56,
+        "endChar": 77
+      },
+      "revId": "f758dc04fd87b4782fa988e3c0acc94d5cc7de4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8edf3f25_2158ff2c",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-25T19:43:32Z",
+      "side": 1,
+      "message": "Have another function as an internal implementation for this, and keep this function with the original API for just posting a message.\n\nThe new function could be used by AddReviewers below.",
+      "range": {
+        "startLine": 118,
+        "startChar": 6,
+        "endLine": 118,
+        "endChar": 17
+      },
+      "revId": "f758dc04fd87b4782fa988e3c0acc94d5cc7de4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc43fa8a_c545d334",
+        "filename": "appengine/findit/infra_api_clients/codereview/rietveld.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-25T19:43:32Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "range": {
+        "startLine": 111,
+        "startChar": 61,
+        "endLine": 111,
+        "endChar": 77
+      },
+      "revId": "f758dc04fd87b4782fa988e3c0acc94d5cc7de4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

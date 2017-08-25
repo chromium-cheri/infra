@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2791d0c9_1cc5475e",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-25T19:43:32Z",
+      "side": 0,
+      "message": "We don\u0027t want this check anymore?",
+      "range": {
+        "startLine": 124,
+        "startChar": 31,
+        "endLine": 124,
+        "endChar": 77
+      },
+      "revId": "a503171603975cf3b43b2d83f5e19553f1f26b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
