@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63b2fcd1_6a15bb9c",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002931
+      },
+      "writtenOn": "2017-08-25T04:23:34Z",
+      "side": 1,
+      "message": "I think you need to sync, this has all been changed ... (no longer includes APAC and EMEA info)",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "3c3b997c7aa8cfabed737ae66a2ee520d750a0f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af8f105a_250c7d88",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002931
+      },
+      "writtenOn": "2017-08-25T04:23:34Z",
+      "side": 1,
+      "message": "Let\u0027s make this slightly less wordy.  How about something like:\n\n\"If the \"Current Status\" of the service shows red/yellow, that means there is a known disruption or outage, and the Trooper is already aware.  No need to contact us further!\"",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 65
+      },
+      "revId": "3c3b997c7aa8cfabed737ae66a2ee520d750a0f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
