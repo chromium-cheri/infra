@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e77ec142_4e8d72ac",
+        "filename": "appengine/findit/waterfall/build_failure.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-25T22:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb6e6379_05583777",
+      "revId": "fac9a73125381118b839c12d996986e76a655196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db7a88a5_934213a6",
         "filename": "appengine/findit/waterfall/build_failure.py",
         "patchSetId": 6
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "35b95ecc_489de55b",
+        "filename": "appengine/findit/waterfall/build_failure.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-25T22:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db7a88a5_934213a6",
+      "range": {
+        "startLine": 103,
+        "startChar": 61,
+        "endLine": 103,
+        "endChar": 66
+      },
+      "revId": "fac9a73125381118b839c12d996986e76a655196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98e66b49_35c57b01",
         "filename": "appengine/findit/waterfall/build_failure.py",
         "patchSetId": 6
@@ -62,6 +104,30 @@
       "revId": "fac9a73125381118b839c12d996986e76a655196",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd2705fa_b544fca4",
+        "filename": "appengine/findit/waterfall/build_failure.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-25T22:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e66b49_35c57b01",
+      "range": {
+        "startLine": 105,
+        "startChar": 3,
+        "endLine": 107,
+        "endChar": 12
+      },
+      "revId": "fac9a73125381118b839c12d996986e76a655196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
