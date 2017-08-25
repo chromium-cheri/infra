@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6b3cd4be_2604918e",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-25T01:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60823501_dd71f36d",
+      "range": {
+        "startLine": 130,
+        "startChar": 66,
+        "endLine": 130,
+        "endChar": 4
+      },
+      "revId": "d043904c57c28f00b3bca0953c95dccaa5b0eb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7f0d162_9e16df63",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 7
@@ -190,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "513c37d3_3627a68d",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-25T01:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89bbe56d_a2dbd5ed",
+      "range": {
+        "startLine": 190,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 72
+      },
+      "revId": "d043904c57c28f00b3bca0953c95dccaa5b0eb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d02feb33_b170cb40",
         "filename": "appengine/findit/waterfall/flake/flake_constants.py",
         "patchSetId": 7
@@ -210,6 +258,30 @@
       "revId": "d043904c57c28f00b3bca0953c95dccaa5b0eb16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94882308_0dd261c4",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-25T01:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d02feb33_b170cb40",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 37
+      },
+      "revId": "d043904c57c28f00b3bca0953c95dccaa5b0eb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
