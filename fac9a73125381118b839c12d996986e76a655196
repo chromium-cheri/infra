@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f64fdcfc_759e3635",
+        "filename": "appengine/findit/waterfall/build_failure_analysis_pipelines.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-25T17:38:34Z",
+      "side": 1,
+      "message": "has_real_failure ?",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 21
+      },
+      "revId": "fac9a73125381118b839c12d996986e76a655196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e7fe334_183cfce2",
+        "filename": "appengine/findit/waterfall/gtest.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-25T17:38:34Z",
+      "side": 1,
+      "message": "You may use services/gtest.py now.",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "fac9a73125381118b839c12d996986e76a655196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "916ddd63_36a63191",
+        "filename": "appengine/findit/waterfall/test/gtest_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-25T17:38:34Z",
+      "side": 1,
+      "message": "need updating",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "fac9a73125381118b839c12d996986e76a655196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
