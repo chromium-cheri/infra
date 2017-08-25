@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb22fb5c_6996d96c",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-25T19:18:05Z",
+      "side": 1,
+      "message": "Each modules within pipelines/ and services/ should have a header to describe what functionalities are provided.\n\nI\u0027m fine with moving this module here now. But we may want to improve it after this file movement in a follow-up CL.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 28
+      },
+      "revId": "d1267913ea1344e41ed3718cd20e2711243c2782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
