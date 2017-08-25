@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c61f652c_5bf7cdde",
+        "filename": "appengine/findit/waterfall/deps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-25T17:27:34Z",
+      "side": 1,
+      "message": "Since this one is pretty self-contained already, it might be better to directly put it into the sevices/ directory added my other CL which was landed yesterday.",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "e080c8c16f79e5a505051b89d3a9dcef4ca9c076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
