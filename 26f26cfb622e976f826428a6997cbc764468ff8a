@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "262b245f_af51cb90",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/test_results.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-25T04:26:07Z",
+      "side": 1,
+      "message": "Why is there no type for this field?",
+      "revId": "26f26cfb622e976f826428a6997cbc764468ff8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aff81b4e_1fba280d",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/test_results.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-08-25T04:26:07Z",
+      "side": 1,
+      "message": "This was simply \"actual\"... When was it renamed? Same for \"expected\" below.",
+      "revId": "26f26cfb622e976f826428a6997cbc764468ff8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
