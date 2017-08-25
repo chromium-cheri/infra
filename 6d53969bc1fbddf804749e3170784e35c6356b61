@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d487fb7e_a5eb1475",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-25T00:28:43Z",
+      "side": 1,
+      "message": "does this still make sense to continue if analysis.status is ERROR?",
+      "range": {
+        "startLine": 184,
+        "startChar": 6,
+        "endLine": 188,
+        "endChar": 66
+      },
+      "revId": "6d53969bc1fbddf804749e3170784e35c6356b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab8bb0e5_b996df49",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-25T00:28:43Z",
+      "side": 1,
+      "message": "This comment\u0027s not necessary",
+      "range": {
+        "startLine": 190,
+        "startChar": 6,
+        "endLine": 190,
+        "endChar": 24
+      },
+      "revId": "6d53969bc1fbddf804749e3170784e35c6356b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a29747_2e1c8a3c",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-25T00:28:43Z",
+      "side": 1,
+      "message": "you mean if pass_rate_after is not None? It\u0027s possible for pass_rate_after to be 0.0 which is a valid pass rate but wouldn\u0027t pass the if statement",
+      "range": {
+        "startLine": 191,
+        "startChar": 6,
+        "endLine": 191,
+        "endChar": 25
+      },
+      "revId": "6d53969bc1fbddf804749e3170784e35c6356b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82e9ec3e_753e71a0",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-25T00:28:43Z",
+      "side": 1,
+      "message": "optional: My CL introduces analysis.LogInfo which should save some ink if you want to rebase and adapt new logging to use that",
+      "range": {
+        "startLine": 192,
+        "startChar": 7,
+        "endLine": 209,
+        "endChar": 0
+      },
+      "revId": "6d53969bc1fbddf804749e3170784e35c6356b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
