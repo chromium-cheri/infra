@@ -16,6 +16,14 @@ are pager-driven. If you have created a P0 issue and don't see a response from
 EMEA/APAC trooper in the first 30 minutes, please ping them to make sure they
 are aware of the issue.
 
+If you are contacting a trooper to see if there is an issue with a service,
+visit the [ChOps Status Dashbaord] (https://chopsdash.appspot.com) first.
+Service statuses on the dashbaord are based on alerts that our troopers get.
+So if the "Current Status" of the service is red/yellow that means
+
+*    there is a real problem (you are not the only one experiencing it)
+*    our trooper is already aware and working on fixing the issue
+ 
 The primary way to contact a trooper is via [crbug.com](http://crbug.com) using
 the templates and priorities established below. If you need to find the current
 trooper, check [build.chromium.org](https://build.chromium.org), or
