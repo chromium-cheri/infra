@@ -19,6 +19,7 @@ import (
 	"go.chromium.org/luci/server/router"
 
 	"infra/appengine/luci-migration/analysis"
+	"infra/appengine/luci-migration/bugs"
 	"infra/appengine/luci-migration/config"
 	"infra/appengine/luci-migration/storage"
 )
@@ -47,6 +48,27 @@ func cronAnalyzeBuilders(c *router.Context) error {
 	return nil
 }
 
+// loaderBuilderInRequest loads the builder specified in the HTTP request.
+// If the request is bad or the builder is found, a response is sent
+// and (nil, nil) is returned.
+func loaderBuilderInRequest(c *router.Context) (*storage.Builder, error) {
+	builder := &storage.Builder{}
+	if idStr := c.Request.FormValue("builder"); builder.ID.Parse(idStr) != nil {
+		http.Error(c.Writer, fmt.Sprintf("invalid builder %q", idStr), http.StatusBadRequest)
+		return nil, nil
+	}
+
+	if err := datastore.Get(c.Context, builder); err != nil {
+		if err == datastore.ErrNoSuchEntity {
+			http.Error(c.Writer, fmt.Sprintf("builder %q not found", &builder.ID), http.StatusNotFound)
+			return nil, nil
+		}
+		return nil, err
+	}
+
+	return builder, nil
+}
+
 // handleAnalyzeBuilder runs analysis for one builder and persists results
 // to datastore.
 func handleAnalyzeBuilder(c *router.Context) error {
@@ -54,20 +76,13 @@ func handleAnalyzeBuilder(c *router.Context) error {
 	c.Context, _ = context.WithDeadline(c.Context, clock.Now(c.Context).Add(10*time.Minute))
 
 	// Load builder
-	builder := &storage.Builder{}
-	if idStr := c.Request.FormValue("builder"); builder.ID.Parse(idStr) != nil {
-		http.Error(c.Writer, fmt.Sprintf("invalid builder %q", idStr), http.StatusBadRequest)
+	builder, err := loaderBuilderInRequest(c)
+	if err != nil {
+		return err
+	} else if builder == nil {
 		return nil
 	}
-	if err := datastore.Get(c.Context, builder); err != nil {
-		if err == datastore.ErrNoSuchEntity {
-			http.Error(c.Writer, fmt.Sprintf("builder %q not found", &builder.ID), http.StatusNotFound)
-			return nil
-		}
-		return err
-	}
 
-	// Create buildbucket client.
 	cfg, err := config.Get(c.Context)
 	if err != nil {
 		return err
@@ -117,6 +132,7 @@ func handleAnalyzeBuilder(c *router.Context) error {
 	// If some historical information needs to be persisted, it should be saved
 	// in other places, e.g. Monorail or monitoring.
 	err = datastore.RunInTransaction(c.Context, func(c context.Context) error {
+		now := clock.Now(c)
 		if err := datastore.Get(c, builder); err != nil {
 			return err
 		}
@@ -125,14 +141,50 @@ func handleAnalyzeBuilder(c *router.Context) error {
 			Parent:      datastore.KeyForObj(c, builder),
 			TrustedHTML: detailsHTML,
 		}
+
+		// Post a comment if needed.
+		notif := builder.MostRecentNotification
+		if notif.Time.IsZero() || (now.Sub(notif.Time) >= 10*time.Minute && notif.Status != builder.Migration.Status) {
+			values := url.Values{}
+			values.Set("builder", builder.ID.String())
+			task := taskqueue.NewPOSTTask("/internal/task/notify/"+builder.ID.Builder, values)
+			task.RetryCount = 10
+			if err := taskqueue.Add(c, "default", task); err != nil {
+				return err
+			}
+			builder.MostRecentNotification = storage.Notification{
+				Time:   now,
+				Status: builder.Migration.Status,
+			}
+		}
+
 		return datastore.Put(c, builder, migrationDetails)
 	}, nil)
 	if err != nil {
 		return err
 	}
 
-	// TODO(nodir): post an update to the builder's bug if the new analysis
-	// results are sufficiently different from the previous ones.
 	// TODO(nodir): update tsmon speed/correctness metrics per builder
 	return nil
+}
+
+// handleNotifyOnBuilderChange posts a comment on a Monorail bug
+// about the current status of the builder.
+func handleNotifyOnBuilderChange(c *router.Context) error {
+	// Load builder
+	builder, err := loaderBuilderInRequest(c)
+	if err != nil {
+		return err
+	} else if builder == nil {
+		return nil
+	}
+
+	transport, err := auth.GetRPCTransport(c.Context, auth.AsSelf)
+	if err != nil {
+		return errors.Annotate(err, "could not get RPC transport").Err()
+	}
+	httpClient := &http.Client{Transport: transport}
+
+	// If this RPC fails, the push task will be retried.
+	return bugs.PostComment(c.Context, httpClient, builder)
 }
