@@ -16,6 +16,24 @@
       "revId": "e383f17866005c94da6152e329f8585dad416850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c154ba6_dc615c51",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-25T22:17:45Z",
+      "side": 1,
+      "message": "discussed offline, its alright",
+      "parentUuid": "ff2316f3_5c003425",
+      "revId": "e383f17866005c94da6152e329f8585dad416850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
