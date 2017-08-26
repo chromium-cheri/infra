@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c668c587_a0d1c6eb",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-26T01:48:08Z",
+      "side": 1,
+      "message": "be",
+      "range": {
+        "startLine": 161,
+        "startChar": 33,
+        "endLine": 161,
+        "endChar": 35
+      },
+      "revId": "4de9e3f897bde1eaf17b952305b61daeb4327597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0e1c5b2_18ad2ebd",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-26T01:48:08Z",
+      "side": 1,
+      "message": "Do we really need this checking?",
+      "range": {
+        "startLine": 195,
+        "startChar": 6,
+        "endLine": 202,
+        "endChar": 79
+      },
+      "revId": "4de9e3f897bde1eaf17b952305b61daeb4327597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d2e97c1_3b9902db",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-26T01:48:08Z",
+      "side": 1,
+      "message": "Could this be removed? This is kinda of a hack. Better to check in code if needed.",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 52
+      },
+      "revId": "4de9e3f897bde1eaf17b952305b61daeb4327597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
