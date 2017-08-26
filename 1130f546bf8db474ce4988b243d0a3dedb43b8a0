@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d1ea5a6_1eceea69",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-26T01:30:11Z",
+      "side": 1,
+      "message": "How about moving the implementation of this to a separate go file and referring to it here?\n\nIn that way, each repo/branch could have its own implementation of rules, and this file won\u0027t grow too big.",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 30
+      },
+      "revId": "1130f546bf8db474ce4988b243d0a3dedb43b8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c95af4b_310d3c7a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-26T01:30:11Z",
+      "side": 1,
+      "message": "I think this should be removed, as it is still included in the result.",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 62
+      },
+      "revId": "1130f546bf8db474ce4988b243d0a3dedb43b8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2ce3974_1a71805a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-26T01:30:11Z",
+      "side": 1,
+      "message": "I would just count them directly here to avoid another for loop.",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 32
+      },
+      "revId": "1130f546bf8db474ce4988b243d0a3dedb43b8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7495194a_88fcf126",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-26T01:30:11Z",
+      "side": 1,
+      "message": "Instead of query each time through Gitiles, we could save committer email and author email in the RelevantCommit ndb model during scanning. This could avoid the overhead to query the data again during auditing.\n\nIMHO, key info could be cached in RelevantCommit, while others could be left out.",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 3
+      },
+      "revId": "1130f546bf8db474ce4988b243d0a3dedb43b8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
