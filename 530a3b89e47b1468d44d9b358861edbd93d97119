@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56aece69_fc483784",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-26T02:01:51Z",
+      "side": 1,
+      "message": "update after abort below?",
+      "range": {
+        "startLine": 374,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 39
+      },
+      "revId": "530a3b89e47b1468d44d9b358861edbd93d97119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad948ae4_2b923bc0",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-26T02:01:51Z",
+      "side": 1,
+      "message": "no need to add this. Later we might expose this to everyone.",
+      "range": {
+        "startLine": 383,
+        "startChar": 48,
+        "endLine": 383,
+        "endChar": 67
+      },
+      "revId": "530a3b89e47b1468d44d9b358861edbd93d97119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
