@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "421aabbb_1e20344b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-26T00:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "273c5774_81b1c204",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 75
+      },
+      "revId": "92fd53719951b38c63cb579899f41ec91cc88a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b32c6c54_a2399287",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "339f1aec_dc36a9cc",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-26T00:07:20Z",
+      "side": 1,
+      "message": "We don\u0027t have to save the repo config every time, only once once all audits are  scheduled. This defer is guaranteed to run whether there is a failure or not.\n\nThe only reason for which this could fail to run is if the context gets canceled due to a timeout, I think. The TODO below would take care of that.",
+      "parentUuid": "b32c6c54_a2399287",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 4
+      },
+      "revId": "92fd53719951b38c63cb579899f41ec91cc88a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd2aaec6_557e097d",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2017-08-25T22:51:01Z",
       "side": 1,
       "message": "If we want to query the commits that violate some rules, is it possible to index this result? Or we have to use a separate field for this indexing purpose?",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 37
+      },
+      "revId": "92fd53719951b38c63cb579899f41ec91cc88a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5648d8a7_3a7e487a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-26T00:07:20Z",
+      "side": 1,
+      "message": "I had thought of adding another value to the AuditStatus enum: auditCompletedWithViolation.\n\nThat would make it easy to query.\n\nHow does that sound?",
+      "parentUuid": "fd2aaec6_557e097d",
       "range": {
         "startLine": 44,
         "startChar": 1,
@@ -91,6 +163,30 @@
       "revId": "92fd53719951b38c63cb579899f41ec91cc88a1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "701228fc_e3f335ae",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-26T00:07:20Z",
+      "side": 1,
+      "message": "That makes sense. I will refactor this in the latest CL: https://chromium-review.googlesource.com/c/infra/infra/+/636213",
+      "parentUuid": "dde62fb6_78ce9532",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "92fd53719951b38c63cb579899f41ec91cc88a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
