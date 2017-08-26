@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "c5e9a05d_140e60e2",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-08-26T19:28:55Z",
+      "side": 1,
+      "message": "why not revert_cl_description.rstrip() ? Do you really want to remove exactly one \\n?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 51
+      },
+      "revId": "edae76dd3ae16cb6fb90707523a9356a6b9cd951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7fc5505b_9fda8a2e",
         "filename": "appengine/findit/infra_api_clients/codereview/test/gerrit_test.py",
         "patchSetId": 1
