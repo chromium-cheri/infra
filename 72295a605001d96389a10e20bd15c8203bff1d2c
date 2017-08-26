@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cafff7e9_a519e485",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-08-26T00:49:22Z",
+      "side": 1,
+      "message": "Aren\u0027t all timestamps here handled in microseconds? Why milliseconds?",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 53
+      },
+      "revId": "72295a605001d96389a10e20bd15c8203bff1d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa003cbb_77a5cb3d",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-08-26T00:49:22Z",
+      "side": 1,
+      "message": "I didn\u0027t see this used anywhere except the test. Future-proofing?",
+      "range": {
+        "startLine": 256,
+        "startChar": 27,
+        "endLine": 256,
+        "endChar": 39
+      },
+      "revId": "72295a605001d96389a10e20bd15c8203bff1d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
