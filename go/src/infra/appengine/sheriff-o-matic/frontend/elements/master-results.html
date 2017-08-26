@@ -1,0 +1,46 @@
+<link rel="import" href="../../bower_components/polymer/polymer.html">
+<link rel="import" href="../../elements/builder-results.html">
+<dom-module id="master-results">
+  <template>
+    <style>
+      .row-item {
+        display: table-cell;
+      }
+      .results-sections {
+        display: table;
+      }
+    </style>
+    <div class="results-section">
+      <p class="row-item">[[masterResults.master_name]]</p>
+      <div class="row-item">
+        <template is="dom-repeat" items="{{masterResults.builder_results}}">
+          <builder-results builder-results="[[item]]"></builder-results>
+        </template>
+      </div>
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    class MasterResults extends Polymer.Element {
+      static get is() { return 'master-results'; }
+
+      ready() {
+        super.ready();
+      }
+
+      static get properties() {
+        return {
+          masterResults: {
+            type: Object,
+            value: () => {
+              return {master_name:'', builder_results:[]}
+            },
+          }
+        }
+      }
+
+    }
+    customElements.define(MasterResults.is, MasterResults)
+  </script>
+</dom-module>

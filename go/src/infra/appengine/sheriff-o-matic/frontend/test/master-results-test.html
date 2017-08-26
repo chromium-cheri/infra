@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<title>masterResultsTest</title>
+<meta charset="utf-8">
+<script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+<script src="/bower_components/web-component-tester/browser.js"></script>
+<link rel="import" href="/elements/master-results.html">
+<test-fixture id="master-results-test">
+  <template>
+    <master-results></master-results>
+  </template>
+</test-fixture>
+
+<script>
+  'use strict';
+
+  let builderOne = {
+    builder_name:'builder-1',
+    total_failures: 2,
+    results: [
+      {build_number: 1, actual: [2], expected: [2]},
+      {build_number: 2, actual: [1], expected: [2]},
+      {build_number: 3, actual: [1], expected: [2]},
+    ],
+  };
+
+  let builderTwo = {
+    builder_name:'builder-2',
+    total_failures: 3,
+    results: [
+      {build_number: 1, actual: [1], expected: [2]},
+      {build_number: 2, actual: [1], expected: [2]},
+      {build_number: 3, actual: [1], expected: [2]},
+    ],
+  };
+
+  let builderThree = {
+    builder_name:'builder-3',
+    total_failures: 1,
+    results: [
+      {build_number: 1, actual: [2], expected: [2]},
+      {build_number: 2, actual: [2], expected: [2]},
+      {build_number: 3, actual: [1], expected: [2]},
+    ],
+  };
+
+
+
+
+  suite('master-results', function() {
+    var element;
+    setup(function() {
+      element = fixture('master-results-test');
+      element.masterResults = {
+        master_name: 'some-master',
+        builder_results: [builderOne, builderTwo, builderThree],
+      }
+    });
+
+    test('test expanded', function(done) {
+
+      flush(function() {
+
+        assert.equal(2, 2);
+
+
+
+        done();
+      });
+    });
+
+  });
+
+</script>
