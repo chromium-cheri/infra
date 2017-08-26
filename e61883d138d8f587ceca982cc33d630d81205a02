@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b989b4f_8948dc17",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-26T01:06:03Z",
+      "side": 1,
+      "message": "Do we need a composite index for this query?",
+      "range": {
+        "startLine": 69,
+        "startChar": 37,
+        "endLine": 69,
+        "endChar": 79
+      },
+      "revId": "e61883d138d8f587ceca982cc33d630d81205a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e01b50b_afd3dd5a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-26T01:06:03Z",
+      "side": 1,
+      "message": "Instead of doing this, could we just let the workers directly update the Commit in ndb once they are done with auditing a Commit?\n\nSince we dispatch one Commit to one Worker, and this auditor handler has only one instance at a time, there will not be two auditing threads to handle the same commit. So transaction is not needed here I think.",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 8
+      },
+      "revId": "e61883d138d8f587ceca982cc33d630d81205a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec174a1e_d4bbad49",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-26T01:06:03Z",
+      "side": 1,
+      "message": "Could we directly update the RelevantCommit commit here?",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 15
+      },
+      "revId": "e61883d138d8f587ceca982cc33d630d81205a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
