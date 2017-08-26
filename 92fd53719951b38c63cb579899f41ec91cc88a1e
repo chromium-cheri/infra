@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "534bd289_af42c023",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-26T00:42:10Z",
+      "side": 1,
+      "message": "If we still need this, then the comment needs updating. It still refers to ScheduleAudit function which was removed.",
+      "parentUuid": "339f1aec_dc36a9cc",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 4
+      },
+      "revId": "92fd53719951b38c63cb579899f41ec91cc88a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd2aaec6_557e097d",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 4
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "ecc754fb_91873a05",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-26T00:42:10Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "5648d8a7_3a7e487a",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 37
+      },
+      "revId": "92fd53719951b38c63cb579899f41ec91cc88a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dde62fb6_78ce9532",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 4
@@ -178,6 +226,30 @@
       "side": 1,
       "message": "That makes sense. I will refactor this in the latest CL: https://chromium-review.googlesource.com/c/infra/infra/+/636213",
       "parentUuid": "dde62fb6_78ce9532",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "92fd53719951b38c63cb579899f41ec91cc88a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47c63f06_5728d3e2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-26T00:42:10Z",
+      "side": 1,
+      "message": "I\u0027d suggest making the change here. The latest CL is for a dedicated rule, while this CL is for the basic setup.",
+      "parentUuid": "701228fc_e3f335ae",
       "range": {
         "startLine": 25,
         "startChar": 1,
