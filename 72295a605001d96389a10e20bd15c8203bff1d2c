@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "346fecd1_7f0b273a",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-08-26T01:04:40Z",
+      "side": 1,
+      "message": "Ah, missed that. That makes a lot of sense now.",
+      "parentUuid": "861cb9bb_2acd06bd",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 53
+      },
+      "revId": "72295a605001d96389a10e20bd15c8203bff1d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa003cbb_77a5cb3d",
         "filename": "appengine/cr-buildbucket/model.py",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "this is specifically for the test. An alternative is to move the knowledge of suffix length (20) to the test",
       "parentUuid": "aa003cbb_77a5cb3d",
+      "range": {
+        "startLine": 256,
+        "startChar": 27,
+        "endLine": 256,
+        "endChar": 39
+      },
+      "revId": "72295a605001d96389a10e20bd15c8203bff1d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "464944df_6471c46c",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-08-26T01:04:40Z",
+      "side": 1,
+      "message": "No it makes sense to me to leave it here too. Leaking knowledge of the suffix length doesn\u0027t seem right.",
+      "parentUuid": "f4c3682e_115a582a",
       "range": {
         "startLine": 256,
         "startChar": 27,
