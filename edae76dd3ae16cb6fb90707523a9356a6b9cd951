@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "faf69335_cca9cc27",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-28T17:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c11c5754_3afd9caa",
+      "range": {
+        "startLine": 100,
+        "startChar": 52,
+        "endLine": 100,
+        "endChar": 62
+      },
+      "revId": "edae76dd3ae16cb6fb90707523a9356a6b9cd951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5e9a05d_140e60e2",
         "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5919b0f9_488ed762",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-28T17:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5e9a05d_140e60e2",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 51
+      },
+      "revId": "edae76dd3ae16cb6fb90707523a9356a6b9cd951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fc5505b_9fda8a2e",
         "filename": "appengine/findit/infra_api_clients/codereview/test/gerrit_test.py",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "edae76dd3ae16cb6fb90707523a9356a6b9cd951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d09f6a_57c02c14",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/gerrit_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-28T17:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fc5505b_9fda8a2e",
+      "range": {
+        "startLine": 547,
+        "startChar": 4,
+        "endLine": 558,
+        "endChar": 42
+      },
+      "revId": "edae76dd3ae16cb6fb90707523a9356a6b9cd951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
