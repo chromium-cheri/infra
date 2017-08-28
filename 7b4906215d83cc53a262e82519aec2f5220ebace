@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b07ffd61_30b8b092",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-08-28T19:50:10Z",
+      "side": 1,
+      "message": "isn\u0027t it already no-covered by the function-level no-cover?",
+      "range": {
+        "startLine": 153,
+        "startChar": 30,
+        "endLine": 153,
+        "endChar": 50
+      },
+      "revId": "7b4906215d83cc53a262e82519aec2f5220ebace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68465e78_93cf4dea",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-08-28T19:50:10Z",
+      "side": 1,
+      "message": "nit: ... or service_config_pb2.SwarmingSettings() ?",
+      "range": {
+        "startLine": 104,
+        "startChar": 19,
+        "endLine": 104,
+        "endChar": 43
+      },
+      "revId": "7b4906215d83cc53a262e82519aec2f5220ebace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ee18fb9_f370b0a6",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-08-28T19:50:10Z",
+      "side": 1,
+      "message": "at least check they do not start with \u0027https://\u0027",
+      "range": {
+        "startLine": 378,
+        "startChar": 18,
+        "endLine": 378,
+        "endChar": 34
+      },
+      "revId": "7b4906215d83cc53a262e82519aec2f5220ebace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
