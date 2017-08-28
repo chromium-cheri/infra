@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "160632f3_b5df423c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/buildstatus/milo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-28T22:33:33Z",
+      "side": 1,
+      "message": "to make the API minimum, how about removing it and instead calling the GetBuildbotClient below?",
+      "range": {
+        "startLine": 30,
+        "startChar": 39,
+        "endLine": 30,
+        "endChar": 61
+      },
+      "revId": "fdd70a91cbfd117a32d19cd46713e3ce852036bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "707ef723_f3187956",
         "filename": "go/src/infra/appengine/cr-audit-commits/buildstatus/milo.go",
         "patchSetId": 3
