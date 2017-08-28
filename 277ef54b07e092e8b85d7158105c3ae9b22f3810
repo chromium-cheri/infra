@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b5611660_2ef4d0fe",
+        "filename": "appengine/findit/waterfall/flake/delay_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-28T20:29:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1012450_ba8fbbf7",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "277ef54b07e092e8b85d7158105c3ae9b22f3810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d856da3_1749ed78",
         "filename": "appengine/findit/waterfall/flake/delay_pipeline.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "60a0ee8c_c9c95296",
+        "filename": "appengine/findit/waterfall/flake/delay_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-28T20:29:04Z",
+      "side": 1,
+      "message": "It\u0027s definitely possible if you use pipelines.InOrder().",
+      "parentUuid": "4d856da3_1749ed78",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "277ef54b07e092e8b85d7158105c3ae9b22f3810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1721e699_c2967a31",
         "filename": "appengine/findit/waterfall/flake/test/delay_pipeline_test.py",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "277ef54b07e092e8b85d7158105c3ae9b22f3810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77787642_5a1e248c",
+        "filename": "appengine/findit/waterfall/flake/test/delay_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-28T20:29:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1721e699_c2967a31",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 60
+      },
+      "revId": "277ef54b07e092e8b85d7158105c3ae9b22f3810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
