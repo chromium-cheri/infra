@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "35b6091e_dfd4e1e4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-28T18:37:06Z",
+      "side": 1,
+      "message": "Shouldn\u0027t need to, as far as I know this is still a single-filter query, the ancestor filter is special. I have asked the infra team as they are more familiar than me and they agree.",
+      "parentUuid": "1b989b4f_8948dc17",
+      "range": {
+        "startLine": 69,
+        "startChar": 37,
+        "endLine": 69,
+        "endChar": 79
+      },
+      "revId": "e61883d138d8f587ceca982cc33d630d81205a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e01b50b_afd3dd5a",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "25ff9dd0_3cb31a7b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-28T18:37:06Z",
+      "side": 1,
+      "message": "That was my initial design, but after consulting with infra folks they said that there was a high risk for workers failing to commit their changes if there were many. Batching all these changes together is more efficient. The transaction protects against two instances of auditor running at the same time, and updating the same record.",
+      "parentUuid": "0e01b50b_afd3dd5a",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 8
+      },
+      "revId": "e61883d138d8f587ceca982cc33d630d81205a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec174a1e_d4bbad49",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-08-26T01:06:03Z",
       "side": 1,
       "message": "Could we directly update the RelevantCommit commit here?",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 15
+      },
+      "revId": "e61883d138d8f587ceca982cc33d630d81205a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "509c788b_a6b071ff",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-28T18:37:06Z",
+      "side": 1,
+      "message": "See comment above.",
+      "parentUuid": "ec174a1e_d4bbad49",
       "range": {
         "startLine": 159,
         "startChar": 2,
