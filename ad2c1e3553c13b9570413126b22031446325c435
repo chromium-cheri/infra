@@ -1,0 +1,412 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74ff0ad2_5af050b7",
+        "filename": "doc/users/python.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "capital \u0027O\u0027 so it\u0027s a proper noun",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 1
+      },
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22b5b428_e639fcb7",
+        "filename": "doc/users/python.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "I would maybe leave this out",
+      "range": {
+        "startLine": 19,
+        "startChar": 63,
+        "endLine": 19,
+        "endChar": 68
+      },
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b84cfec_158297f4",
+        "filename": "doc/users/python.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "s//programs",
+      "range": {
+        "startLine": 22,
+        "startChar": 63,
+        "endLine": 23,
+        "endChar": 10
+      },
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a452ef67_310143a9",
+        "filename": "doc/users/python.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "For this reason,",
+      "range": {
+        "startLine": 27,
+        "startChar": 50,
+        "endLine": 27,
+        "endChar": 51
+      },
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08cf6e00_2cec057d",
+        "filename": "doc/users/python.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "s//has built a tool called \u0027vpython\u0027 which allows python programs to explicitly request their dependencies.",
+      "range": {
+        "startLine": 27,
+        "startChar": 69,
+        "endLine": 29,
+        "endChar": 78
+      },
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16c872b0_796450b4",
+        "filename": "doc/users/python.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "I would rephrase this in terms of vpython only; I don\u0027t think we want to support non-vpython deployments, do we?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca350a05_e3a67293",
+        "filename": "doc/users/python.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "Chrome Operations?",
+      "range": {
+        "startLine": 71,
+        "startChar": 13,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0abee4cd_501db5d7",
+        "filename": "doc/users/python.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "please avoid passive voice everywhere:\n\nSecurity, reproducibility and debuggability demand a higher standard of Python package management.\n\nOr even:\n\nFor security-, bug-, and reproducibility-related reasons, the Chrome team requires a higher standard...",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 22
+      },
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0398024c_9232e6da",
+        "filename": "doc/users/python.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "link?",
+      "range": {
+        "startLine": 94,
+        "startChar": 52,
+        "endLine": 94,
+        "endChar": 74
+      },
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04af0098_8aefcdae",
+        "filename": "doc/users/python.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "s/L/l",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 7
+      },
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5526702d_74bdadb3",
+        "filename": "doc/users/vpython.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "avoid passive voice everywhere",
+      "range": {
+        "startLine": 5,
+        "startChar": 70,
+        "endLine": 5,
+        "endChar": 79
+      },
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e423ce2f_45d32936",
+        "filename": "doc/users/vpython.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "link",
+      "range": {
+        "startLine": 42,
+        "startChar": 64,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e874a4b_8bb063fd",
+        "filename": "doc/users/vpython.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "users and scripts",
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9e345bf_694f120a",
+        "filename": "doc/users/vpython.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "links in this section to descriptions of where each one can live? or at least the \"name\" of each variant (e.g. \"Embedded\", \"Script-Specific\", etc.)\n\nAlso this renders kinda weird on gitiles: https://chromium.googlesource.com/infra/infra/+/ad2c1e3553c13b9570413126b22031446325c435/doc/users/vpython.md#Basics  Maybe it needs spaces in front of the numbers?",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 47
+      },
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c2f501d_837e68c4",
+        "filename": "doc/users/vpython.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "let\u0027s put a `python: \"2\"` or 2.7 in all of these",
+      "range": {
+        "startLine": 386,
+        "startChar": 2,
+        "endLine": 386,
+        "endChar": 7
+      },
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61cbe8ce_e899dbd9",
+        "filename": "doc/users/vpython.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "-vpython-tool\n-vpython-spec\n\nmebbeh?",
+      "range": {
+        "startLine": 491,
+        "startChar": 37,
+        "endLine": 491,
+        "endChar": 40
+      },
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25336624_8296bf2b",
+        "filename": "doc/users/vpython.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "passive",
+      "range": {
+        "startLine": 509,
+        "startChar": 53,
+        "endLine": 509,
+        "endChar": 69
+      },
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfa3cfff_e3ef4aa3",
+        "filename": "doc/users/vpython.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T21:22:41Z",
+      "side": 1,
+      "message": "link to file bug?",
+      "range": {
+        "startLine": 509,
+        "startChar": 37,
+        "endLine": 510,
+        "endChar": 51
+      },
+      "revId": "ad2c1e3553c13b9570413126b22031446325c435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
