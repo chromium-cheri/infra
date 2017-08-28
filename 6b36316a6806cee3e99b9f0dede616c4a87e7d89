@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "869f4cad_6bf9915f",
+        "filename": "appengine/flake-predictor/common/cleanup_gcs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-28T12:59:50Z",
+      "side": 1,
+      "message": "okay! Done.",
+      "parentUuid": "85568d07_25c0f686",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 5
+      },
+      "revId": "6b36316a6806cee3e99b9f0dede616c4a87e7d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "270e6cce_35d00d39",
         "filename": "appengine/flake-predictor/common/test/cleanup_gcs_test.py",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "47025835_f7c6239f",
+        "filename": "appengine/flake-predictor/common/test/cleanup_gcs_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-28T12:59:50Z",
+      "side": 1,
+      "message": "Yes this is on purpose. I need to import cloudstorage from flake-predictor/third_party but in order to do that I need to put that sys path manipulation to let python know where to find third_party. My options here were to import cleanup_gcs first, where I already have the path manipulation, or repeat it here. I chose the latter but if you think the other option would be better or have a suggestion on import order please let me know!",
+      "parentUuid": "270e6cce_35d00d39",
+      "revId": "6b36316a6806cee3e99b9f0dede616c4a87e7d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d71a69da_29b8e5c1",
         "filename": "appengine/flake-predictor/common/test/cleanup_gcs_test.py",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2017-08-25T17:34:39Z",
       "side": 1,
       "message": "You shouldn\u0027t need this.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "6b36316a6806cee3e99b9f0dede616c4a87e7d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1f1e66d_acec2cda",
+        "filename": "appengine/flake-predictor/common/test/cleanup_gcs_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-28T12:59:50Z",
+      "side": 1,
+      "message": "Really? AppengineTestCase sets up a testbed and I read I needed the tearDown to deactivate the testbed between tests and restore the original stubs so tests don\u0027t interfere with each other. wdyt?",
+      "parentUuid": "d71a69da_29b8e5c1",
       "range": {
         "startLine": 26,
         "startChar": 2,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "e7db9571_4fff48e3",
+        "filename": "appengine/flake-predictor/common/test/cleanup_gcs_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-28T12:59:50Z",
+      "side": 1,
+      "message": "I was only doing this to give each file a unique name. file_stat.st_ctime is just the last modified date on the file when cloustorage.stat is called and mocking the datetime is what eventually sets that field. I could mock file_stat.st_ctime and have it return different values instead of mocking the datetime but that would require me to convert datetimes to usec since epoch which seems a little more complicated than just mocking datettimes.",
+      "parentUuid": "31d52b71_d9a834b5",
+      "range": {
+        "startLine": 33,
+        "startChar": 44,
+        "endLine": 33,
+        "endChar": 66
+      },
+      "revId": "6b36316a6806cee3e99b9f0dede616c4a87e7d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18fa985d_4006857e",
         "filename": "appengine/flake-predictor/common/test/cleanup_gcs_test.py",
         "patchSetId": 1
@@ -99,6 +189,24 @@
       "writtenOn": "2017-08-25T17:34:39Z",
       "side": 1,
       "message": "If you make add_files take a date, you won\u0027t need this.",
+      "revId": "6b36316a6806cee3e99b9f0dede616c4a87e7d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecd09a45_c0f6fddd",
+        "filename": "appengine/flake-predictor/common/test/cleanup_gcs_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-28T12:59:50Z",
+      "side": 1,
+      "message": "I don\u0027t think I can get around this. When the file is opened for writing it uses the current time to set the last modified time in the file header which is indirectly what is used later when I check whether or not to delete something. After researching I don\u0027t think that there is an easy way to set the last modified time manually after passing it in as a parameter. If I don\u0027t mock the time, it will just take the current time which I don\u0027t want.  \n\nDo you know of a way that I can set when the file was last modified?",
+      "parentUuid": "18fa985d_4006857e",
       "revId": "6b36316a6806cee3e99b9f0dede616c4a87e7d89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
