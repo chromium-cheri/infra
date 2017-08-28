@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29f46273_24f01e62",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-28T23:42:25Z",
+      "side": 1,
+      "message": "Will we have negative values for iterations? If not, maybe we could simply by merging the two checkings and use (not self.iterations or not data_point.iterations) in above checking.",
+      "range": {
+        "startLine": 141,
+        "startChar": 7,
+        "endLine": 141,
+        "endChar": 52
+      },
+      "revId": "0d955473a9c1627111bf1d53bd2c1276c0c02ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
