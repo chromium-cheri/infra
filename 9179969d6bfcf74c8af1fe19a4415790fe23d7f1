@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "809df07d_a1a47fc7",
+        "filename": "appengine/findit/waterfall/test/waterfall_config_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-28T18:06:18Z",
+      "side": 1,
+      "message": "How about assertDictEqual?",
+      "range": {
+        "startLine": 254,
+        "startChar": 9,
+        "endLine": 254,
+        "endChar": 20
+      },
+      "revId": "9179969d6bfcf74c8af1fe19a4415790fe23d7f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
