@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "59316d99_7bc40cde",
+        "filename": "appengine/findit/waterfall/revert_and_notify_culprit_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-28T17:01:45Z",
+      "side": 1,
+      "message": "xrange will include the lowerbound and exclude upperbound. So  latest_build_numbers[0] + 1 is to include latest_build_numbers[0] in range.",
+      "parentUuid": "5566e7ab_90cee2a0",
+      "range": {
+        "startLine": 26,
+        "startChar": 58,
+        "endLine": 26,
+        "endChar": 62
+      },
+      "revId": "9e238697b37dcb8f0fcc3fbb3165f39000a12eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8655b80_86af7975",
         "filename": "appengine/findit/waterfall/revert_and_notify_culprit_pipeline.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "9e238697b37dcb8f0fcc3fbb3165f39000a12eb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71ed6b9a_75cd1ee8",
+        "filename": "appengine/findit/waterfall/revert_and_notify_culprit_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-28T17:01:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8655b80_86af7975",
+      "range": {
+        "startLine": 30,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "9e238697b37dcb8f0fcc3fbb3165f39000a12eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
