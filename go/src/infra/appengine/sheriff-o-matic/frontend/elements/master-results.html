@@ -1,0 +1,69 @@
+<link rel="import" href="../../bower_components/polymer/polymer.html">
+<link rel="import" href="../../bower_components/iron-collapse/iron-collapse.html">
+<link rel="import" href="../../bower_components/iron-icons/iron-icons.html">
+<link rel="import" href="../../elements/builder-results.html">
+<dom-module id="master-results">
+  <template>
+    <style>
+      .row-item {
+        display: table-cell;
+      }
+      .results-sections {
+        display: table;
+      }
+    </style>
+    <div class="results-section">
+      <p class="row-item">[[masterResults.master_name]]</p>
+      <iron-icon icon="expand-more" on-tap="_showAll"></iron-icon>
+      <div class="row-item">
+        <builder-results builder-results="[[firstResults]]"></builder-results>
+        <iron-collapse id="collapse">
+          <template is="dom-repeat" items="{{masterResults.builder_results}}">
+            <builder-results builder-results="[[item]]"></builder-results>
+          </template>
+        </iron-collapse>
+      </div>
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    class MasterResults extends Polymer.Element {
+      static get is() { return 'master-results'; }
+
+      ready() {
+        super.ready();
+      }
+
+      static get properties() {
+        return {
+          masterResults: {
+            type: Object,
+            value: () => {
+              return {
+                master_name: '',
+                builder_results: [{builder_name: '', total_failures: 0, results: []}],
+              };
+            },
+          },
+          firstResults: {
+            type: Array,
+            value: () => {
+              return [{builder_name: '', total_failures: 0, results: []}];
+            },
+            computed: '_getFirstResults(masterResults)'
+          }
+        }
+      }
+
+      _showAll() {
+        this.$.collapse.toggle();
+      }
+
+      _getFirstResults(masterResults) { console.log(masterResults);
+        return masterResults.builder_results[0];
+      }
+    }
+    customElements.define(MasterResults.is, MasterResults)
+  </script>
+</dom-module>
