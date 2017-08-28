@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "457b009b_ae389de9",
+        "filename": "doc/contributing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-28T23:48:35Z",
+      "side": 1,
+      "message": "more specifically: it allows the addition of comments, which JSON does not.",
+      "range": {
+        "startLine": 30,
+        "startChar": 42,
+        "endLine": 30,
+        "endChar": 46
+      },
+      "revId": "2a02383521a5732170a2e9d80c20b5b60461c160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
