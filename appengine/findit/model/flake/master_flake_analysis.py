@@ -130,9 +130,18 @@ class DataPoint(ndb.Model):
     Args:
       data_point (DataPoint): Data point that will be merged into this.
     """
+    # Defensive - If the arguments given are malformed log and do nothing.
+    if (data_point is None or self.iterations == None or
+        data_point.iterations == None or
+        self.iterations + data_point.iterations == 0):
+      logging.warning(
+          'Recieved malformed request to merge data point %s with %s', self,
+          data_point)
+      return
+
+    new_iterations = self.iterations + data_point.iterations
     old_passed_tests = self.pass_rate * self.iterations
     merge_passed_tests = data_point.pass_rate * data_point.iterations
-    new_iterations = self.iterations + data_point.iterations
     new_pass_rate = (old_passed_tests + merge_passed_tests) / new_iterations
     self.pass_rate = new_pass_rate
     self.iterations = new_iterations
