@@ -22,6 +22,30 @@
       "revId": "0d955473a9c1627111bf1d53bd2c1276c0c02ae0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff812fb6_e8f057e1",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-28T23:43:12Z",
+      "side": 1,
+      "message": "Maybe add a comment to explain why some iterations could be zero as well.",
+      "parentUuid": "29f46273_24f01e62",
+      "range": {
+        "startLine": 141,
+        "startChar": 7,
+        "endLine": 141,
+        "endChar": 52
+      },
+      "revId": "0d955473a9c1627111bf1d53bd2c1276c0c02ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
