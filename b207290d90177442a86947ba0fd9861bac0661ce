@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f32eaebc_76e77239",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-28T19:32:58Z",
+      "side": 1,
+      "message": "I would again insist on a comment to explain why we need this strip, as there is a particular but not obvious reason for this.",
+      "range": {
+        "startLine": 100,
+        "startChar": 50,
+        "endLine": 100,
+        "endChar": 56
+      },
+      "revId": "b207290d90177442a86947ba0fd9861bac0661ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
