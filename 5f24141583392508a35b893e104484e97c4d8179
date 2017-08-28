@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7a6cd55_bcb1ea84",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/builder-results.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-28T23:38:55Z",
+      "side": 1,
+      "message": "indentation",
+      "revId": "5f24141583392508a35b893e104484e97c4d8179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd1ace24_7331bebe",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/master-results.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-28T23:38:55Z",
+      "side": 1,
+      "message": "put this file and builder-results.html in a new dir under elements (maybe \"./som-test-results\"?). We don\u0027t want too many individual files accumulating at the top level /elements dir.\n\nAlso, is there a reason these element names don\u0027t have the som- prefix like all the others?",
+      "revId": "5f24141583392508a35b893e104484e97c4d8179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
