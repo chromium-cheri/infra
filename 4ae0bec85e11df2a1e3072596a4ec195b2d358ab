@@ -17,6 +17,24 @@
       "revId": "4ae0bec85e11df2a1e3072596a4ec195b2d358ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0abd2616_b5101f26",
+        "filename": "appengine/flake-predictor/common/test/cleanup_gcs_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1225419
+      },
+      "writtenOn": "2017-08-28T15:39:15Z",
+      "side": 1,
+      "message": "Done! ptal",
+      "parentUuid": "c97b1c7b_6428a923",
+      "revId": "4ae0bec85e11df2a1e3072596a4ec195b2d358ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
