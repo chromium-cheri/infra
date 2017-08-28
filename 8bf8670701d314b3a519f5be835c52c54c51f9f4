@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5201f8f_b8775955",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-28T19:29:49Z",
+      "side": 1,
+      "message": "If Gerrit will ignore already-added reviewers, we don\u0027t need this complexity. It\u0027s rare that all sheriffs are reviewers of a culprit.\n\nBut I\u0027d leave this to you.",
+      "range": {
+        "startLine": 150,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 17
+      },
+      "revId": "8bf8670701d314b3a519f5be835c52c54c51f9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcbb1c04_26f3d3e8",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/gerrit_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-28T19:29:49Z",
+      "side": 1,
+      "message": "It is needed?",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "8bf8670701d314b3a519f5be835c52c54c51f9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fa76a71_faa8c7b2",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/gerrit_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-28T19:29:49Z",
+      "side": 1,
+      "message": "It seems we don\u0027t need this test anymore? and maybe some other below I guess.",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 27
+      },
+      "revId": "8bf8670701d314b3a519f5be835c52c54c51f9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c201c4b8_68250021",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-28T19:29:49Z",
+      "side": 1,
+      "message": "This is a combination of auto-create and auto-commit. It is correct?",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "8bf8670701d314b3a519f5be835c52c54c51f9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

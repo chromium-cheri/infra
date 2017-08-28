@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43204548_fe34901e",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/gerrit_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-28T19:29:49Z",
+      "side": 0,
+      "message": "double check: we don\u0027t need support multiple requests for the same url now? If that is the case, this could be further simplified to just a map to a response instead of a list of responses.",
+      "range": {
+        "startLine": 104,
+        "startChar": 11,
+        "endLine": 104,
+        "endChar": 33
+      },
+      "revId": "7092a625e66f54445ea53d867b9cb436c3340acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
