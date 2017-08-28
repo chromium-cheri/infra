@@ -98,6 +98,8 @@ func CommitAuditor(rc *router.Context) {
 			if n, ok := modified[crc.CommitHash]; ok {
 				if crc.Status == auditScheduled {
 					crc.Status = auditCompleted
+					// TODO(robertocn): Increment a metric
+					// based on this result
 					crc.Result = n.Result
 					saveThese = append(saveThese, crc)
 				}
@@ -136,30 +138,39 @@ func startAuditWorkers(ctx context.Context) {
 func audit(ctx context.Context, n int) {
 	defer func() { workerFinished <- true }()
 	// Each thread gets its own client.
-	c, err := getGitilesClient(ctx)
+	g, err := getGitilesClient(ctx)
 	if err == nil {
 		for job, hasJobs := <-jobs; hasJobs; {
-			runRules(ctx, job, c)
+			runRules(ctx, job, g)
 		}
 		finishedCleanly <- true
 	}
 }
 
 // The worker threads call this for each commit.
+//
+// It will run each rule on the commit, aggregate the results save them to the
+// datastore entity and finally write it to the audited channel for a
+// transaction to persist it when all workers are done.
+//
+// It swallows any panic, only logging an error in order to move to the next
+// commit.
 func runRules(ctx context.Context, rc *RelevantCommit, g *gitiles.Client) {
-	commits, err := g.Log(ctx, baseRepoURL, rc.CommitHash, 1)
-	if err == nil && len(commits) == 1 {
-		commit := &commits[0]
-		for _, rs := range rules {
-			switch rs.Account {
-			case commit.Author.Email, commit.Committer.Email:
-				for _, f := range rs.Funcs {
-					rc.Result = append(rc.Result, f(commit))
-				}
+	defer func() {
+		r := recover()
+		if r != nil {
+			//TODO(robertocn): Increment a metric to keep track of
+			//these panics.
+			logging.Errorf(ctx, "Some rule panicked while auditing %s with message: %s", rc.CommitHash, r)
+		}
+	}()
+	for _, rs := range rules {
+		switch rs.Account {
+		case rc.CommitterAccount, rc.AuthorAccount:
+			for _, f := range rs.Funcs {
+				rc.Result = append(rc.Result, f(ctx, rc, rs.Account))
 			}
 		}
-		audited <- rc
-		return
 	}
-	logging.WithError(err).Errorf(ctx, "Error getting commit details for %s", rc.CommitHash)
+	audited <- rc
 }

@@ -6,7 +6,7 @@
 package crauditcommits
 
 import (
-	"go.chromium.org/luci/common/api/gitiles"
+	"golang.org/x/net/context"
 )
 
 // RuleMap maps each monitored repository to a list of account/rules structs.
@@ -14,7 +14,7 @@ var RuleMap = map[string][]AccountRules{
 	"https://chromium.googlesource.com/chrmium/src.git/+/master": {
 		AccountRules{
 			Account: "findit-for-me@appspot.gserviceaccount.com",
-			Funcs:   []RuleFunc{DummyRule},
+			Funcs:   []RuleFunc{AutoCommitsPerDay},
 		},
 	},
 }
@@ -26,20 +26,12 @@ type AccountRules struct {
 }
 
 // RuleFunc is the function type for audit rules.
-type RuleFunc func(*gitiles.Commit) *RuleResult
-
-// DummyRule is useless, only meant as a placeholder.
 //
-// Rules are expected to accept a Commit and return a
-// reference to a RuleResult
-func DummyRule(c *gitiles.Commit) *RuleResult {
-	result := &RuleResult{}
-	result.RuleName = "dummy_rule_name"
-	if c.Commit != "deadbeef" {
-		result.RuleResultStatus = rulePassed
-	} else {
-		result.RuleResultStatus = ruleFailed
-		result.Message = "DummyProperty or the commit hash was deadbeef"
-	}
-	return result
-}
+// They are expected to accept a context, its datastore entity and a triggering
+// account.
+//
+// Rules are expected to panic if they cannot determine whether a policy has
+// been broken or not.
+//
+// Rules should return a reference to a RuleResult
+type RuleFunc func(context.Context, *RelevantCommit, string) *RuleResult
