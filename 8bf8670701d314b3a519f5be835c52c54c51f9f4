@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8e68061d_0e46e88f",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-28T20:58:55Z",
+      "side": 1,
+      "message": "I kept the part to check email format.",
+      "parentUuid": "b5201f8f_b8775955",
+      "range": {
+        "startLine": 150,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 17
+      },
+      "revId": "8bf8670701d314b3a519f5be835c52c54c51f9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bcbb1c04_26f3d3e8",
         "filename": "appengine/findit/infra_api_clients/codereview/test/gerrit_test.py",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-28T19:29:49Z",
       "side": 1,
       "message": "It is needed?",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "8bf8670701d314b3a519f5be835c52c54c51f9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cabfaf2a_80414e82",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/gerrit_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-28T20:58:55Z",
+      "side": 1,
+      "message": "I kept the part to check email format, so this is still needed.",
+      "parentUuid": "bcbb1c04_26f3d3e8",
       "range": {
         "startLine": 7,
         "startChar": 7,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f5a0a18a_579c981c",
+        "filename": "appengine/findit/infra_api_clients/codereview/test/gerrit_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-28T20:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fa76a71_faa8c7b2",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 27
+      },
+      "revId": "8bf8670701d314b3a519f5be835c52c54c51f9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c201c4b8_68250021",
         "filename": "appengine/findit/services/revert.py",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "8bf8670701d314b3a519f5be835c52c54c51f9f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01bc13f4_5b22ab57",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-28T20:58:55Z",
+      "side": 1,
+      "message": "That\u0027s in point 3 since they are in different functions.",
+      "parentUuid": "c201c4b8_68250021",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "8bf8670701d314b3a519f5be835c52c54c51f9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
