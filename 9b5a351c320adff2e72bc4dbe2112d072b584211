@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b619a2ab_fe65f689",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-28T19:09:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ee40a32_84cfc75c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "9b5a351c320adff2e72bc4dbe2112d072b584211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d26e0f1_033215df",
         "filename": "appengine/findit/waterfall/flake/test/flake_analysis_util_test.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b82ec0cf_7a230759",
+        "filename": "appengine/findit/waterfall/flake/test/flake_analysis_util_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-28T19:09:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d26e0f1_033215df",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 71
+      },
+      "revId": "9b5a351c320adff2e72bc4dbe2112d072b584211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a86e1415_5a25b696",
         "filename": "appengine/findit/waterfall/test/waterfall_config_test.py",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "9b5a351c320adff2e72bc4dbe2112d072b584211",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c777254_80517270",
+        "filename": "appengine/findit/waterfall/test/waterfall_config_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-28T19:09:36Z",
+      "side": 1,
+      "message": "my guess is that because\nanalysis.algorithm_parameters \u003d DEFAULT_CONFIG_DATA[\u0027check_flake_settings\u0027]\nupdating the config properties actually was changing the DEFAULT_CONFIG DATA",
+      "parentUuid": "a86e1415_5a25b696",
+      "range": {
+        "startLine": 279,
+        "startChar": 7,
+        "endLine": 279,
+        "endChar": 47
+      },
+      "revId": "9b5a351c320adff2e72bc4dbe2112d072b584211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
