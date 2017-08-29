@@ -144,8 +144,10 @@ class DetermineTruePassRatePipeline(BasePipeline):
 
     # Get the number of iterations and the timeout for the main swarming task.
     # TODO(757920): Factor DEFAULT_ITERATIONS_PER_TASK out to config.
-    target_iterations = min(max_iterations_to_rerun - iterations_completed,
-                            flake_constants.DEFAULT_ITERATIONS_PER_TASK)
+    target_iterations = (min(max_iterations_to_rerun - iterations_completed,
+                             flake_constants.DEFAULT_ITERATIONS_PER_TASK)
+                         if iterations_completed else
+                         flake_constants.DEFAULT_ITERATIONS_PER_TASK)
     (iterations_for_task,
      time_for_task_seconds) = _CalculateRunParametersForSwarmingTask(
          analysis, target_iterations)
