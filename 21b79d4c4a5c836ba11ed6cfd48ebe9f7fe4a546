@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6bfe5fe_f48d36ec",
+        "filename": "infra/libs/decorators/test/decorators_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-08-29T03:46:17Z",
+      "side": 1,
+      "message": "this should right above, otherwise this line may raise exception and make test work.",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 43
+      },
+      "revId": "21b79d4c4a5c836ba11ed6cfd48ebe9f7fe4a546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
