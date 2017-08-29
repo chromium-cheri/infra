@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13c1bfc3_407a9417",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/RELNOTES.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-29T20:21:23Z",
+      "side": 1,
+      "message": "oooh I see. The release notes were committed on 8-22 but we didn\u0027t actually deploy then.\n\nCan you make sure to include both dates\u0027 notes in the PSA email? It\u0027s fine to just copy and paste. And maybe mention at the top that it includes last week\u0027s changes too.",
+      "range": {
+        "startLine": 22,
+        "startChar": 32,
+        "endLine": 22,
+        "endChar": 42
+      },
+      "revId": "80e03987ce99040a2cb8a049db971d808a711874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
