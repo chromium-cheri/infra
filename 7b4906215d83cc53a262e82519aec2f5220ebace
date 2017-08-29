@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "244bd13b_88fdba58",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-29T18:46:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b07ffd61_30b8b092",
+      "range": {
+        "startLine": 153,
+        "startChar": 30,
+        "endLine": 153,
+        "endChar": 50
+      },
+      "revId": "7b4906215d83cc53a262e82519aec2f5220ebace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68465e78_93cf4dea",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "672f410f_8996650f",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-29T18:46:41Z",
+      "side": 1,
+      "message": "it would be noop. proto properties in python are never null",
+      "parentUuid": "68465e78_93cf4dea",
+      "range": {
+        "startLine": 104,
+        "startChar": 19,
+        "endLine": 104,
+        "endChar": 43
+      },
+      "revId": "7b4906215d83cc53a262e82519aec2f5220ebace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ee18fb9_f370b0a6",
         "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "7b4906215d83cc53a262e82519aec2f5220ebace",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "056e22cc_59b97f65",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-29T18:46:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ee18fb9_f370b0a6",
+      "range": {
+        "startLine": 378,
+        "startChar": 18,
+        "endLine": 378,
+        "endChar": 34
+      },
+      "revId": "7b4906215d83cc53a262e82519aec2f5220ebace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

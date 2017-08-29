@@ -22,6 +22,30 @@
       "revId": "87023bd6fcc6dcc9e55df1d10cb9c8478eda9881",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd6c21a_cecbc2e8",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-29T18:46:41Z",
+      "side": 0,
+      "message": "it was a noop. In builds with \"builder\" parameter have \"builder\" tag, added automatically earlier in the stack, https://chromium.googlesource.com/infra/infra/+/refs/changes/66/528666/3/appengine/cr-buildbucket/service.py#231\n\nwithout adding the tag, there is no need to parse/format tags",
+      "parentUuid": "812fa08c_99104e2b",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 374,
+        "endChar": 74
+      },
+      "revId": "87023bd6fcc6dcc9e55df1d10cb9c8478eda9881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
