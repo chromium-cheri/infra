@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce5089c7_7176566c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-29T19:44:23Z",
+      "side": 1,
+      "message": "Could the shared AuditParams be mutated for this? Will the mutation return a new instance?",
+      "range": {
+        "startLine": 189,
+        "startChar": 3,
+        "endLine": 189,
+        "endChar": 36
+      },
+      "revId": "3ace13b313619bfec16748fa0dea38fbdf7df9f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36e1af57_61531671",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-29T19:44:23Z",
+      "side": 1,
+      "message": "Include `autoReverts` in the message as well.",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 16
+      },
+      "revId": "3ace13b313619bfec16748fa0dea38fbdf7df9f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c95e632_042d1e9b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-29T19:44:23Z",
+      "side": 1,
+      "message": "What if the CL was not a pure revert? Maybe better to raise an alert here.",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 85
+      },
+      "revId": "3ace13b313619bfec16748fa0dea38fbdf7df9f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cda1af57_1b4bd4ef",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-29T19:44:23Z",
+      "side": 1,
+      "message": "keep them in logical order? branch name is more close to repo than gerrit url.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 26
+      },
+      "revId": "3ace13b313619bfec16748fa0dea38fbdf7df9f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
