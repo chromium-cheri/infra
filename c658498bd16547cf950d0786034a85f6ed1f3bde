@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "540678b9_892656c5",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-29T01:52:16Z",
+      "side": 1,
+      "message": "move this to a separate function so it can be tested with the various cases",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 69
+      },
+      "revId": "c658498bd16547cf950d0786034a85f6ed1f3bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
