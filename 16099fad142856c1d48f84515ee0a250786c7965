@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "60d6109b_68bb03d2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-29T18:27:18Z",
+      "side": 1,
+      "message": "Does it automatically retry if there is txn conflict?\n\nSince the thoughtput should be pretty low (less than 25), it is not necessary to update in groups for now. But it is good to add a comment to explain this.",
+      "range": {
+        "startLine": 87,
+        "startChar": 7,
+        "endLine": 87,
+        "endChar": 26
+      },
+      "revId": "16099fad142856c1d48f84515ee0a250786c7965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50674161_b31c3f86",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
         "patchSetId": 2
