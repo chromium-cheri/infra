@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bbdd043_a7f13281",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/app.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-29T18:25:04Z",
+      "side": 1,
+      "message": "better to order by url for easier lookup later",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 87
+      },
+      "revId": "16099fad142856c1d48f84515ee0a250786c7965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50674161_b31c3f86",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-29T18:25:04Z",
+      "side": 1,
+      "message": "It seems not to guarantee all audited commits will be loaded again by 2X the size.\n\nThe alternative is to query by entity keys of the audited commits.",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 3
+      },
+      "revId": "16099fad142856c1d48f84515ee0a250786c7965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c4ca9955_56e93215",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-29T18:25:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "35b6091e_dfd4e1e4",
+      "range": {
+        "startLine": 69,
+        "startChar": 37,
+        "endLine": 69,
+        "endChar": 79
+      },
+      "revId": "e61883d138d8f587ceca982cc33d630d81205a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e01b50b_afd3dd5a",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "That was my initial design, but after consulting with infra folks they said that there was a high risk for workers failing to commit their changes if there were many. Batching all these changes together is more efficient. The transaction protects against two instances of auditor running at the same time, and updating the same record.",
       "parentUuid": "0e01b50b_afd3dd5a",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 8
+      },
+      "revId": "e61883d138d8f587ceca982cc33d630d81205a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "077a598e_3c3b3ba1",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-29T18:25:04Z",
+      "side": 1,
+      "message": "Ack.  It seems not a bad idea to explain this design decision a bit with a comment in the code.",
+      "parentUuid": "25ff9dd0_3cb31a7b",
       "range": {
         "startLine": 87,
         "startChar": 1,
