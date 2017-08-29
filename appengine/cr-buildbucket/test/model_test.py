@@ -33,3 +33,18 @@ class BuildTest(testing.AppengineTestCase):
       if last_id is not None:
         self.assertLess(new_id, last_id)
       last_id = new_id
+
+  def test_build_id_range(self):
+    time_low = datetime.datetime(2015, 1, 1)
+    time_high = time_low + datetime.timedelta(seconds=10)
+    id_low, id_high = model.build_id_range(time_low, time_high)
+    unit = model._TIME_RESOLUTION
+    ones = (1 << model._BUILD_ID_SUFFIX_LEN) - 1
+    to_id = lambda t: model._id_time_segment(t) | ones
+    self.assertGreater(to_id(time_low - unit), id_high)
+    self.assertLess(to_id(time_low), id_high)
+    self.assertLess(to_id(time_low + unit), id_high)
+    to_id = lambda t: model._id_time_segment(t)
+    self.assertGreaterEqual(to_id(time_high - unit), id_low)
+    self.assertGreaterEqual(to_id(time_high), id_low)
+    self.assertLessEqual(to_id(time_high + unit), id_low)
