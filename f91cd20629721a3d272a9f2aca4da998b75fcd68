@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "85f8d3cd_0300f293",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-29T17:51:10Z",
+      "side": 1,
+      "message": "I\u0027ll remember to include that in the following CLs.",
+      "parentUuid": "f0e29e2f_b2631f57",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "f91cd20629721a3d272a9f2aca4da998b75fcd68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24148a02_d3207cd2",
         "filename": "appengine/findit/services/failure_signal.py",
         "patchSetId": 3
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "4e93e210_ddb54464",
+        "filename": "appengine/findit/services/failure_signal.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-29T17:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80830362_b642abf2",
+      "range": {
+        "startLine": 23,
+        "startChar": 15,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "f91cd20629721a3d272a9f2aca4da998b75fcd68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "165733ab_cf387eba",
         "filename": "appengine/findit/services/failure_signal.py",
         "patchSetId": 3
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "9c8d266a_b75ac729",
+        "filename": "appengine/findit/services/failure_signal.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-29T17:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "165733ab_cf387eba",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 16
+      },
+      "revId": "f91cd20629721a3d272a9f2aca4da998b75fcd68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fda0194_9f9a63c1",
         "filename": "appengine/findit/services/failure_signal.py",
         "patchSetId": 3
@@ -115,6 +187,30 @@
       "revId": "f91cd20629721a3d272a9f2aca4da998b75fcd68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fa40cdb_6ff8a2d8",
+        "filename": "appengine/findit/services/failure_signal.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-29T17:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fda0194_9f9a63c1",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 24
+      },
+      "revId": "f91cd20629721a3d272a9f2aca4da998b75fcd68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
