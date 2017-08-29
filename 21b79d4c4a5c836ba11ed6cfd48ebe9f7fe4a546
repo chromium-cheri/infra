@@ -22,6 +22,30 @@
       "revId": "21b79d4c4a5c836ba11ed6cfd48ebe9f7fe4a546",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "162ec86a_20015ba6",
+        "filename": "infra/libs/decorators/test/decorators_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-29T14:42:32Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "a6bfe5fe_f48d36ec",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 43
+      },
+      "revId": "21b79d4c4a5c836ba11ed6cfd48ebe9f7fe4a546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
