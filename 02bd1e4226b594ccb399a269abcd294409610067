@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fb9862d_1ed9e543",
+        "filename": "infra/libs/decorators/test/decorators_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-08-29T00:55:25Z",
+      "side": 1,
+      "message": "instead of this, create a mock above \n\u003e\u003e\u003e flaky \u003d mock.Mock()\nand then here do:\n\u003e\u003e\u003e ...\n\u003e\u003e\u003e def test_function():\n\u003e\u003e\u003e   flaky()\n\nand then test two cases:\n\n\u003e\u003e\u003e flaky.side_effect \u003d iter([Exception()] * 4 + [\u0027ok\u0027])\n\u003e\u003e\u003e assert(test_function() \u003d\u003d \u0027ok\u0027)\n\u003e\u003e\u003e assert(mock_sleep.has_calls([mock.call(x) for x in [1.0, 2.0, ...])\n\nand then with side_effect which has only exceptions, and hence function raises (similar to what is now).",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "02bd1e4226b594ccb399a269abcd294409610067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
