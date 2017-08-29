@@ -1,3 +1,24 @@
+# Release Notes sheriff-o-matic 2017-08-29
+
+- 6 commits, 1 bugs affected since 7fa4298 (2017-08-14T20:42:11Z)
+- 3 Authors:
+  - seanmccullough@chromium.org
+  - dnj@chromium.org
+  - jojwang@google.com
+
+## Changes in this release
+
+- [Roll luci-go and luci/gae.](https://chromium-review.googlesource.com/636852) (dnj@chromium.org)
+- [Add builder-result polymer element](https://chromium-review.googlesource.com/633905) (jojwang@google.com)
+- [[som] Update release notes](https://chromium-review.googlesource.com/616066) (seanmccullough@chromium.org)
+- [Add new structs for test-results in SoM](https://chromium-review.googlesource.com/619693) (jojwang@google.com)
+
+
+## Bugs updated, by author
+- jojwang:
+  -  [https://crbug.com/757630](https://crbug.com/757630)
+
+
 # Release Notes sheriff-o-matic 2017-08-22
 
 - 5 commits, 3 bugs affected since 379e086 (2017-08-17T20:33:17Z)
