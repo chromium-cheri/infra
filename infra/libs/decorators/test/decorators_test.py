@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import mock
 import unittest
 
 from infra.libs import decorators
@@ -58,3 +59,17 @@ class TestCachedProperty(unittest.TestCase):
     del f.happy
     self.assertEqual(f.happy, 'days')
     self.assertEqual(sum(self.calls), 3)
+
+
+class ExponentialRetryTest(unittest.TestCase):
+  @mock.patch('time.sleep')
+  def testExponentialRetry(self, mock_sleep):
+
+    @decorators.exponential_retry(tries=5, delay=1.0)
+    def test_function():
+      raise Exception()
+
+    with self.assertRaises(Exception):
+      test_function()
+
+    mock_sleep.assert_called_with(8.0)
