@@ -16,6 +16,24 @@
       "revId": "6d844f328039cb633c5a103e7a61b10e2bf9fbde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9e36af9_6ca10b3c",
+        "filename": "appengine/monorail/sitewide/custom_404.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-08-29T22:10:32Z",
+      "side": 1,
+      "message": "Ha, I was thinking the same thing.  For this CL, I decided to be consistent with the current piecewise consistency that is already there in the code: all calls to abort() use numeric literals, and all values for http_response_code use constants.  I will probably change everything over to numeric literals in some future style CL but there are many more important things to do.",
+      "parentUuid": "20a2e8ec_94823b81",
+      "revId": "6d844f328039cb633c5a103e7a61b10e2bf9fbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
