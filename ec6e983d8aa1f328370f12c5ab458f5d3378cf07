@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cb907dd_38d9dec5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-29T16:15:33Z",
+      "side": 1,
+      "message": "this never returns a non-nil error. Change the signature, or add some error returns?",
+      "range": {
+        "startLine": 168,
+        "startChar": 71,
+        "endLine": 168,
+        "endChar": 76
+      },
+      "revId": "ec6e983d8aa1f328370f12c5ab458f5d3378cf07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0378217f_b0df268a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyze.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-29T16:15:33Z",
+      "side": 1,
+      "message": "can you just do \"defer wg.Done()\" on the first line of this goroutine and remove it here and on 230?",
+      "range": {
+        "startLine": 219,
+        "startChar": 5,
+        "endLine": 219,
+        "endChar": 14
+      },
+      "revId": "ec6e983d8aa1f328370f12c5ab458f5d3378cf07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e638093f_ac9e5300",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-29T16:15:33Z",
+      "side": 1,
+      "message": "is this still called anywhere? If not, please delete it.",
+      "revId": "ec6e983d8aa1f328370f12c5ab458f5d3378cf07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

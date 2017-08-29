@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c4f6498_59902522",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-29T16:15:33Z",
+      "side": 0,
+      "message": "Not sure how I feel about this moving out of analyzer package in to som. I can see how the annotations are more the domain of the appengine app. Actually, we might want to move the the infra/monitoring/{analyzer, client, messages etc} packages under the appengine app, since AFAIK SoM is the only user of them.",
+      "revId": "5bf26eaa091136370bb51a1c38f35da135f24da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
