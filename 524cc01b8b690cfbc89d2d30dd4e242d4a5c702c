@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ba69ca25_7de2a16c",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-08-29T19:26:55Z",
+      "side": 1,
+      "message": "Oops. I was looking at the diff between two patchsets, not the diff against baseline. *shamecube*",
+      "parentUuid": "db141602_60c5599a",
+      "range": {
+        "startLine": 130,
+        "startChar": 21,
+        "endLine": 130,
+        "endChar": 25
+      },
+      "revId": "524cc01b8b690cfbc89d2d30dd4e242d4a5c702c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4faf6ac_0669036d",
         "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
         "patchSetId": 4
