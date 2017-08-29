@@ -12,6 +12,7 @@ import (
 	"golang.org/x/net/context"
 
 	ds "go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
@@ -66,9 +67,26 @@ func CommitAuditor(rc *router.Context) {
 		http.Error(resp, err.Error(), 500)
 		return
 	}
+
+	gi, err := getGitilesClient(ctx)
+	if err != nil {
+		http.Error(resp, err.Error(), 500)
+		return
+	}
+	// Re-use the authenticated transport that getGitilesClient has.
+	ge, err := gerrit.NewClient(gi.Client, cfg.GerritURL)
+	if err != nil {
+		http.Error(resp, err.Error(), 500)
+		return
+	}
+	ap := AuditParams{
+		GitilesClient: gi,
+		GerritClient:  ge,
+		RepoCfg:       cfg,
+	}
 	cq := ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", auditScheduled).Limit(MaxCommits)
 	rules = RuleMap[repoURL]
-	startAuditWorkers(ctx)
+	startAuditWorkers(ctx, ap)
 	// Send audit jobs to workers.
 	ds.Run(ctx, cq, scheduleAudit)
 	// Signal that no more jobs will be sent.
@@ -124,24 +142,24 @@ func scheduleAudit(rc *RelevantCommit) {
 }
 
 // Initialize the channels and spawn the threads.
-func startAuditWorkers(ctx context.Context) {
+func startAuditWorkers(ctx context.Context, ap AuditParams) {
 	jobs = make(chan *RelevantCommit, MaxCommits)
 	audited = make(chan *RelevantCommit, MaxCommits)
 	workerFinished = make(chan bool, MaxWorkers)
 	finishedCleanly = make(chan bool, MaxWorkers)
 	for i := 0; i < MaxWorkers; i++ {
-		go audit(ctx, i)
+		go audit(ctx, i, ap)
 	}
 }
 
 // This is the main goroutine for each auditing thread.
-func audit(ctx context.Context, n int) {
+func audit(ctx context.Context, n int, ap AuditParams) {
 	defer func() { workerFinished <- true }()
 	// Each thread gets its own client.
 	g, err := getGitilesClient(ctx)
 	if err == nil {
 		for job, hasJobs := <-jobs; hasJobs; {
-			runRules(ctx, job, g)
+			runRules(ctx, job, g, ap)
 		}
 		finishedCleanly <- true
 	}
@@ -155,7 +173,7 @@ func audit(ctx context.Context, n int) {
 //
 // It swallows any panic, only logging an error in order to move to the next
 // commit.
-func runRules(ctx context.Context, rc *RelevantCommit, g *gitiles.Client) {
+func runRules(ctx context.Context, rc *RelevantCommit, g *gitiles.Client, ap AuditParams) {
 	defer func() {
 		r := recover()
 		if r != nil {
@@ -164,11 +182,13 @@ func runRules(ctx context.Context, rc *RelevantCommit, g *gitiles.Client) {
 			logging.Errorf(ctx, "Some rule panicked while auditing %s with message: %s", rc.CommitHash, r)
 		}
 	}()
+
 	for _, rs := range rules {
 		switch rs.Account {
 		case rc.CommitterAccount, rc.AuthorAccount:
+			ap.TriggeringAccount = rs.Account
 			for _, f := range rs.Funcs {
-				rc.Result = append(rc.Result, f(ctx, rc, rs.Account))
+				rc.Result = append(rc.Result, f(ctx, &ap, rc))
 			}
 		}
 	}

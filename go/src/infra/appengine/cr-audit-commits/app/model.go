@@ -38,10 +38,14 @@ const (
 
 // RepoConfig contains the configuration and state for each repository we audit.
 type RepoConfig struct {
-	RepoURL            string `gae:"$id"`
-	Name               string
+	RepoURL            string
+	BaseRepoURL        string
+	GerritURL          string
+	BranchName         string
+	Name               string `gae:"$id"`
 	LastKnownCommit    string
 	LastRelevantCommit string
+	StartingCommit     string
 }
 
 // BaseURL gives the url of the repository excluding the branch.
