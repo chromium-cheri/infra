@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db141602_60c5599a",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-29T19:24:43Z",
+      "side": 1,
+      "message": "this change was done in https://chromium-review.googlesource.com/c/infra/infra/+/552905",
+      "parentUuid": "871f46a3_933958ca",
+      "range": {
+        "startLine": 130,
+        "startChar": 21,
+        "endLine": 130,
+        "endChar": 25
+      },
+      "revId": "524cc01b8b690cfbc89d2d30dd4e242d4a5c702c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4faf6ac_0669036d",
         "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "524cc01b8b690cfbc89d2d30dd4e242d4a5c702c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15505338_72495575",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-29T19:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4faf6ac_0669036d",
+      "range": {
+        "startLine": 380,
+        "startChar": 2,
+        "endLine": 380,
+        "endChar": 39
+      },
+      "revId": "524cc01b8b690cfbc89d2d30dd4e242d4a5c702c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
