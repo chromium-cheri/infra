@@ -22,6 +22,30 @@
       "revId": "c658498bd16547cf950d0786034a85f6ed1f3bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35ea3742_aca06d46",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-29T05:58:55Z",
+      "side": 1,
+      "message": "+1 a small function will be easier to test for all corner cases with dedicated \u0026 smaller testcases instead of a full pipeline-based testcase.\n\nUsually I will have one or two \"end-to-end\"-like testcases for normal flows, and have many small testcases for corner cases for those smaller functions.",
+      "parentUuid": "540678b9_892656c5",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 69
+      },
+      "revId": "c658498bd16547cf950d0786034a85f6ed1f3bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
