@@ -1,0 +1,57 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+
+<dom-module id="tree-status">
+  <template>
+    <style>
+      .closed {
+        background-color: #E98080;
+      }
+      .maintenance {
+        background-color: #ff80ff;
+      }
+      .open {
+        background-color: #8FDF5F;
+      }
+      .throttled {
+        background-color: #fffc6c;
+      }
+      .tree-banner {
+        box-sizing: border-box;
+        color: #222;
+        margin: 0.5em auto;
+        padding: 0.5em 8px;
+        width: 100%;
+      }
+    </style>
+    <div class$="tree-banner [[status]]">
+      Tree status: [[reason]] (
+      <a href$="[[treeLink]]">More</a>
+      )
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    class TreeStatus extends Polymer.Element {
+      static get is() { return 'tree-status'; }
+
+      static get properties() {
+        return {
+          reason: {
+            type: String,
+            value: "",
+          },
+          status: {
+            type: String,
+            value: "",
+          },
+          treeLink: {
+            type: String,
+            value: "",
+          },
+        }
+      }
+    }
+    customElements.define(TreeStatus.is, TreeStatus);
+  </script>
+</dom-module>

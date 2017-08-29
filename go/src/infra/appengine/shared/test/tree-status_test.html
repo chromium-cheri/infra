@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<title>treeStatusTest</title>
+<meta charset="utf-8">
+<link rel="import" href="/elements/tree-status.html">
+<script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+<script src="/bower_components/web-component-tester/browser.js"></script>
+
+<test-fixture id="tree-status-test">
+  <template>
+    <tree-status></tree-status>
+  </template>
+</test-fixture>
+
+<script>
+  'use strict';
+
+  suite('tree-status', function() {
+    var element;
+    setup(function() {
+      element = fixture('tree-status-test');
+      element.reason = 'Some good reason';
+      element.treeLink = 'https://infra-status.appspot.com/';
+    });
+
+    test('tree is closed', function(done) {
+      element.status = 'closed';
+      let div = element.shadowRoot.querySelector('div');
+      assert.isTrue(div.classList.contains("closed"));
+      done();
+    });
+
+    test('tree is open', function(done) {
+      element.status = 'open';
+      let div = element.shadowRoot.querySelector('div');
+      assert.isTrue(div.classList.contains("open"));
+      done();
+    });
+
+    test('tree is throttled', function(done) {
+      element.status = 'throttled';
+      let div = element.shadowRoot.querySelector('div');
+      assert.isTrue(div.classList.contains("throttled"));
+      done();
+    });
+
+    test('tree is in maintenance', function(done) {
+      element.status = 'maintenance';
+      let div = element.shadowRoot.querySelector('div');
+      assert.isTrue(div.classList.contains("maintenance"));
+      done();
+    });
+
+  });
+</script>
