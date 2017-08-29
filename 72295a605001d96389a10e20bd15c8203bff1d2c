@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "d78afbbd_5a78104d",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-29T17:22:23Z",
+      "side": 1,
+      "message": "resolved",
+      "parentUuid": "346fecd1_7f0b273a",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 53
+      },
+      "revId": "72295a605001d96389a10e20bd15c8203bff1d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa003cbb_77a5cb3d",
         "filename": "appengine/cr-buildbucket/model.py",
         "patchSetId": 2
@@ -168,6 +192,30 @@
     },
     {
       "key": {
+        "uuid": "3c120740_d3b376ec",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-29T17:22:23Z",
+      "side": 1,
+      "message": "Done\n\nI forgot an assert for _suffix",
+      "parentUuid": "5bd9591f_5523ded9",
+      "range": {
+        "startLine": 256,
+        "startChar": 27,
+        "endLine": 256,
+        "endChar": 39
+      },
+      "revId": "72295a605001d96389a10e20bd15c8203bff1d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be54a053_6bc836b2",
         "filename": "appengine/cr-buildbucket/service.py",
         "patchSetId": 2
@@ -188,6 +236,30 @@
       "revId": "72295a605001d96389a10e20bd15c8203bff1d2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11983d7d_473d8c0a",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-08-29T17:22:23Z",
+      "side": 1,
+      "message": "yes\n\nbut I\u0027ve improved them\nhttps://chromium-review.googlesource.com/c/infra/infra/+/636690/2/appengine/cr-buildbucket/test/model_test.py#37\nand found a bug, see diff",
+      "parentUuid": "be54a053_6bc836b2",
+      "range": {
+        "startLine": 697,
+        "startChar": 33,
+        "endLine": 697,
+        "endChar": 35
+      },
+      "revId": "72295a605001d96389a10e20bd15c8203bff1d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
