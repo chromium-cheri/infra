@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d062a2ca_5f7af33e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/buildstatus/milo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-29T22:39:43Z",
+      "side": 1,
+      "message": "We would then have to pass the authority kind in every call to GetBuildInfo, defeating the purpose.\n\nI made a change to follow infra\u0027s patterns: Instead of passing the client to GetBuildInfo, make GetBuildInfo a method of the client.\n\nSee new patch.",
+      "parentUuid": "160632f3_b5df423c",
+      "range": {
+        "startLine": 30,
+        "startChar": 39,
+        "endLine": 30,
+        "endChar": 61
+      },
+      "revId": "fdd70a91cbfd117a32d19cd46713e3ce852036bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "707ef723_f3187956",
         "filename": "go/src/infra/appengine/cr-audit-commits/buildstatus/milo.go",
         "patchSetId": 3
