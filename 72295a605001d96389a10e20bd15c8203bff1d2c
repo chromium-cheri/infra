@@ -141,6 +141,53 @@
       "revId": "72295a605001d96389a10e20bd15c8203bff1d2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bd9591f_5523ded9",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-08-29T05:04:10Z",
+      "side": 1,
+      "message": "the suffix length can also be declared as _SUFFIX_LEN module-level constant and reused from tests... \n\n_suffix used as essentially an enum {None, 0, everything else} is odd.\n\n if _suffix is None:\n   _suffix \u003d random.getrandbits(16) \u003c\u003c 4\n\nwould look cleaner\n\nBut it\u0027s not a big deal.",
+      "parentUuid": "464944df_6471c46c",
+      "range": {
+        "startLine": 256,
+        "startChar": 27,
+        "endLine": 256,
+        "endChar": 39
+      },
+      "revId": "72295a605001d96389a10e20bd15c8203bff1d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be54a053_6bc836b2",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-08-29T05:04:10Z",
+      "side": 1,
+      "message": "are there high-level-ish test cases this hit this exact boundary conditions? The manipulations with converting exclusion to inclusion to \u003e\u003d filter look tricky.",
+      "range": {
+        "startLine": 697,
+        "startChar": 33,
+        "endLine": 697,
+        "endChar": 35
+      },
+      "revId": "72295a605001d96389a10e20bd15c8203bff1d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
