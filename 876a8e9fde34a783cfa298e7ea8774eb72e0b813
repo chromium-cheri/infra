@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "05bf3d9b_c8e1d886",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-30T18:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "659e9334_f5c5cb3a",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 11
+      },
+      "revId": "876a8e9fde34a783cfa298e7ea8774eb72e0b813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53466068_d90bf042",
         "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "876a8e9fde34a783cfa298e7ea8774eb72e0b813",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2cb41c9_abc589cc",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-30T18:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53466068_d90bf042",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 4
+      },
+      "revId": "876a8e9fde34a783cfa298e7ea8774eb72e0b813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7b2fbce7_0e676f16",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-30T18:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae8922e_66d3de2c",
+      "range": {
+        "startLine": 83,
+        "startChar": 77,
+        "endLine": 83,
+        "endChar": 78
+      },
+      "revId": "876a8e9fde34a783cfa298e7ea8774eb72e0b813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d02fbb5d_6fd5ee62",
         "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "876a8e9fde34a783cfa298e7ea8774eb72e0b813",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d028de4_7db03d0c",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-30T18:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d02fbb5d_6fd5ee62",
+      "range": {
+        "startLine": 88,
+        "startChar": 42,
+        "endLine": 88,
+        "endChar": 48
+      },
+      "revId": "876a8e9fde34a783cfa298e7ea8774eb72e0b813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
