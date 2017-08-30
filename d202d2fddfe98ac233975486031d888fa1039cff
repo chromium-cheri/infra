@@ -140,6 +140,30 @@
       "revId": "d202d2fddfe98ac233975486031d888fa1039cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fdcb141_195d33fb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-30T07:10:27Z",
+      "side": 1,
+      "message": "Where do we set info in the RepoSettings above?",
+      "parentUuid": "02be641f_919e5ee3",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 60
+      },
+      "revId": "d202d2fddfe98ac233975486031d888fa1039cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
