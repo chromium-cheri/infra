@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2722a5be_dd9682d4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/testresults.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-30T19:58:36Z",
+      "side": 1,
+      "message": "You can combine this line and the next like so:\nif bf, ok :\u003d alert.Extension.(messages.BuildFailure); ok {\n  ...\n}",
+      "revId": "58ab77c34321d75524983cb38c006b95bc384f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
