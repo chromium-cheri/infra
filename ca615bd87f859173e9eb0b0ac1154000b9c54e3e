@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e26a288d_4c2855dd",
+        "filename": "go/deps.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-30T14:32:47Z",
+      "side": 1,
+      "message": "Love the function name. :)",
+      "revId": "ca615bd87f859173e9eb0b0ac1154000b9c54e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92ab1ac6_8b5fba71",
+        "filename": "go/deps.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-30T14:32:47Z",
+      "side": 1,
+      "message": "not necessary",
+      "revId": "ca615bd87f859173e9eb0b0ac1154000b9c54e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec6ee05b_690c1a05",
+        "filename": "go/deps.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-30T14:32:47Z",
+      "side": 1,
+      "message": "continue",
+      "revId": "ca615bd87f859173e9eb0b0ac1154000b9c54e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "454aef66_904d7e95",
+        "filename": "go/deps.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-30T14:32:47Z",
+      "side": 1,
+      "message": "continue",
+      "revId": "ca615bd87f859173e9eb0b0ac1154000b9c54e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ae1998_1ec2aeca",
+        "filename": "go/deps.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-30T14:32:47Z",
+      "side": 1,
+      "message": "elif mode \u0026 stat.S_IXUSR:",
+      "revId": "ca615bd87f859173e9eb0b0ac1154000b9c54e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ca8e844_ba582fb7",
+        "filename": "go/deps.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-30T14:32:47Z",
+      "side": 1,
+      "message": "remaining +\u003d 1",
+      "revId": "ca615bd87f859173e9eb0b0ac1154000b9c54e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eded2fb_1d14b8d6",
+        "filename": "go/deps.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-30T14:32:47Z",
+      "side": 1,
+      "message": "return name.endswith((\u0027.c\u0027, \u0027.go\u0027, \u0027.s\u0027)) and not name.endswith(\u0027_test.go\u0027)",
+      "revId": "ca615bd87f859173e9eb0b0ac1154000b9c54e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
