@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "9cb24d40_29dc40fe",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/app.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-30T07:25:37Z",
+      "side": 1,
+      "message": "imo this sort of thing isn\u0027t really needed; any go IDE integration will let you go-to-definition for CommitScanner (and won\u0027t go out of date if you rename a file)",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 66
+      },
+      "revId": "a62be2138e13c9dcf4a5af8de6d82b785caf1fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fa6192b_37301812",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-30T07:25:37Z",
+      "side": 1,
+      "message": "I would strongly consider making the \u0027name\u0027 be the URL. Otherwise you\u0027ll end up with some arbitrary names.",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "a62be2138e13c9dcf4a5af8de6d82b785caf1fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7ceaa0d_9ad985ac",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
         "patchSetId": 7
@@ -25,6 +71,98 @@
     },
     {
       "key": {
+        "uuid": "c1d45706_2048d56b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-30T07:25:37Z",
+      "side": 1,
+      "message": "I still don\u0027t really like this; it means that if there\u0027s a panic (like out of memory or something), then this will try to do a network operation to the datastore... I would really just do this as part of the normal control flow.",
+      "range": {
+        "startLine": 81,
+        "startChar": 12,
+        "endLine": 81,
+        "endChar": 33
+      },
+      "revId": "a62be2138e13c9dcf4a5af8de6d82b785caf1fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ac50dc7_32a98e28",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-30T07:25:37Z",
+      "side": 1,
+      "message": "you might want to make a `type Rule interface{ Matches(commit) bool }`, and then move this implementation logic into a \u0027AccountRule\u0027 struct, implementing the Rule interface. Otherwise if you gain additional rules, all of the implementations will need to go into the middle of this loop.\n\nAs a bonus feature, doing this would also let you unit-test the rules as independent bits of logic.",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 13
+      },
+      "revId": "a62be2138e13c9dcf4a5af8de6d82b785caf1fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3479b13_ee6f1996",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-30T07:25:37Z",
+      "side": 1,
+      "message": "if there\u0027s some sort of race, and this datastore.Put works, but the Put for RepoConfig doesn\u0027t work, then you could end up double auditing this commit:\n  Proc1\n    * identify commit X\n    * save commit X with \"TO_AUDIT\" state\n    *  \u003d\u003d\u003d crash \u003d\u003d\u003d\n  Cron:\n    * Identify commit X in TO_AUDIT state, begin audit and change state to IN_AUDIT\n  Proc2:\n    * identify commit X (again, since LastKnownCommit wasn\u0027t saved)\n    * save commit X with \"TO_AUDIT\" state (this line). This overwrites the IN_AUDIT state the cron job just put there\n  \nJust something to keep in mind.",
+      "range": {
+        "startLine": 123,
+        "startChar": 10,
+        "endLine": 123,
+        "endChar": 32
+      },
+      "revId": "a62be2138e13c9dcf4a5af8de6d82b785caf1fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbf92432_fe7eff2b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-30T07:25:37Z",
+      "side": 1,
+      "message": "this part should probably be in the gitiles package as `gitiles.OAuthScopes`",
+      "range": {
+        "startLine": 133,
+        "startChar": 50,
+        "endLine": 133,
+        "endChar": 79
+      },
+      "revId": "a62be2138e13c9dcf4a5af8de6d82b785caf1fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "965a829a_b8eb599d",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 7
@@ -41,6 +179,63 @@
         "startChar": 1,
         "endLine": 36,
         "endChar": 26
+      },
+      "revId": "a62be2138e13c9dcf4a5af8de6d82b785caf1fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "262443f5_b953a6b6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-30T07:25:37Z",
+      "side": 1,
+      "message": "by convention we always put key-related fields at the top, with a newline separating them from the rest.",
+      "revId": "a62be2138e13c9dcf4a5af8de6d82b785caf1fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "388c3c4f_49e73fb1",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-30T07:25:37Z",
+      "side": 1,
+      "message": "newline above this",
+      "revId": "a62be2138e13c9dcf4a5af8de6d82b785caf1fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f358eb8f_e3846cde",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-30T07:25:37Z",
+      "side": 1,
+      "message": "So this would become `map[string][]Rule`, and `AccountRules` would implement the \u0027Rule\u0027 interface.",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 39
       },
       "revId": "a62be2138e13c9dcf4a5af8de6d82b785caf1fb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
