@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "1e9088d6_777c9d84",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-30T21:05:10Z",
+      "side": 1,
+      "message": "otherwise you don\u0027t get more entropy. A simpler option is to use os.urandom(4).encode(\u0027hex\u0027)",
+      "parentUuid": "08e11341_fcb66218",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c8828dc_72e40eef",
         "filename": "infra/libs/bigquery/helper.py",
         "patchSetId": 3
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "I found it useful in CQ, where event sending is far from CQ startup, where credentials for BQ client are provided and the BQ client is created.",
       "parentUuid": "8c8828dc_72e40eef",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57cf1073_d6aa437a",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-30T21:05:10Z",
+      "side": 1,
+      "message": "so that rows are sent before BQ is initialized? In this case the rows are silently dropped (?)",
+      "parentUuid": "8ca16dce_f214b48a",
       "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
