@@ -6,6 +6,9 @@
 package crauditcommits
 
 import (
+	"golang.org/x/net/context"
+
+	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/api/gitiles"
 )
 
@@ -25,17 +28,34 @@ type AccountRules struct {
 	Funcs   []RuleFunc
 }
 
+// AuditParams exposes object shared by all rules (and the worker threads they
+// are run on).
+type AuditParams struct {
+	TriggeringAccount string
+	GitilesClient     *gitiles.Client
+	GerritClient      *gerrit.Client
+	RepoCfg           *RepoConfig
+}
+
 // RuleFunc is the function type for audit rules.
-type RuleFunc func(*gitiles.Commit) *RuleResult
+//
+// They are expected to accept a context, an AuditParams and the datastore
+// entity to be audited.
+//
+// Rules are expected to panic if they cannot determine whether a policy has
+// been broken or not.
+//
+// Rules should return a reference to a RuleResult
+type RuleFunc func(context.Context, *AuditParams, *RelevantCommit) *RuleResult
 
 // DummyRule is useless, only meant as a placeholder.
 //
 // Rules are expected to accept a Commit and return a
 // reference to a RuleResult
-func DummyRule(c *gitiles.Commit) *RuleResult {
+func DummyRule(ctx context.Context, ap *AuditParams, rc *RelevantCommit) *RuleResult {
 	result := &RuleResult{}
 	result.RuleName = "dummy_rule_name"
-	if c.Commit != "deadbeef" {
+	if rc.CommitHash != "deadbeef" {
 		result.RuleResultStatus = rulePassed
 	} else {
 		result.RuleResultStatus = ruleFailed
