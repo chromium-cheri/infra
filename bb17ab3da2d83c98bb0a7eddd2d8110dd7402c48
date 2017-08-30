@@ -22,6 +22,30 @@
       "revId": "bb17ab3da2d83c98bb0a7eddd2d8110dd7402c48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e397735_a4220247",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/buildevent_completed_build_legacy.pb.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-30T16:19:27Z",
+      "side": 1,
+      "message": "Where would a description come from? This is a mirror of the recipes.cfg, which has no such description.",
+      "parentUuid": "e5b6fe97_531a0c1a",
+      "range": {
+        "startLine": 175,
+        "startChar": 7,
+        "endLine": 175,
+        "endChar": 18
+      },
+      "revId": "bb17ab3da2d83c98bb0a7eddd2d8110dd7402c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
