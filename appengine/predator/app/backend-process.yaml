@@ -13,6 +13,7 @@ handlers:
 - url: /process/.*
   script: backend.main.backend_app
   secure: always
+  login: admin
 
 # Pipeline handler.
 - url: /_ah/pipeline(/.*)?
