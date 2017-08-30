@@ -344,7 +344,6 @@ class CrashConfig(BaseHandler):
     _SortConfig(new_config_dict)
 
     crash_config = CrashConfigModel.Get()
-    crash_config.ClearCache()
     crash_config.Update(
         users.get_current_user(), users.IsCurrentUserAdmin(), **new_config_dict)
     return self.HandleGet()
