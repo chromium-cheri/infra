@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b7bbfd84_64ee8e06",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-30T21:00:01Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "d0669210_4276db47",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3775323_0b33ddca",
         "filename": "infra/libs/bigquery/helper.py",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-08-30T19:14:52Z",
       "side": 1,
       "message": "if it\u0027s not meant to be used by clients, it should be prefixed with _",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "768fc5d0_f14c5832",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-30T21:00:01Z",
+      "side": 1,
+      "message": "I was thinking it might be used by clients who want a custom prefix.",
+      "parentUuid": "d3775323_0b33ddca",
       "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "08e11341_fcb66218",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-30T21:00:01Z",
+      "side": 1,
+      "message": "It does? Well, I suppose that\u0027s ok.",
+      "parentUuid": "eb281783_3edf7092",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c8828dc_72e40eef",
         "filename": "infra/libs/bigquery/helper.py",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2017-08-30T19:14:52Z",
       "side": 1,
       "message": "why this check?",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ca16dce_f214b48a",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-30T21:00:01Z",
+      "side": 1,
+      "message": "I found it useful in CQ, where event sending is far from CQ startup, where credentials for BQ client are provided and the BQ client is created.",
+      "parentUuid": "8c8828dc_72e40eef",
       "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "5f75605e_692bc850",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-30T21:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1a18ed2_effdf697",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ef34775_789951a1",
         "filename": "infra/libs/bigquery/helper.py",
         "patchSetId": 3
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "3b032e68_22acca92",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-30T21:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ef34775_789951a1",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53cf9348_b5d2cd18",
         "filename": "infra/libs/bigquery/helper.py",
         "patchSetId": 3
@@ -118,6 +226,24 @@
       "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "333f6dcd_e59199e7",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-30T21:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53cf9348_b5d2cd18",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
