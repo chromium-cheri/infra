@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "87870c06_15dde1f0",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-08-30T17:54:37Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "3300cf3f_9989f286",
+      "range": {
+        "startLine": 182,
+        "startChar": 52,
+        "endLine": 182,
+        "endChar": 59
+      },
+      "revId": "1c5c340e42d826f8bc74b576f069f260784166f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ca484d9_4d981a60",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
         "patchSetId": 2
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "and If I still need to check \u0027severity\u0027 a lot at that point I agree, I need to design some Enum/map system for dealing with \u0027severity\u0027 in the FE.",
       "parentUuid": "9004e92f_8c3d1730",
+      "range": {
+        "startLine": 183,
+        "startChar": 11,
+        "endLine": 183,
+        "endChar": 28
+      },
+      "revId": "1c5c340e42d826f8bc74b576f069f260784166f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d076941_fb1ddd08",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-08-30T17:54:37Z",
+      "side": 1,
+      "message": "Alright, that sounds good to me then. :)",
+      "parentUuid": "b1cb42ac_ca0c54b1",
       "range": {
         "startLine": 183,
         "startChar": 11,
