@@ -16,6 +16,24 @@
       "revId": "6442d47ae7cf449e2788b3697b6274beb6a337e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b5a9098_a211e0f1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/testresults.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-08-30T22:20:38Z",
+      "side": 1,
+      "message": "yup\nthanks, I like shaving down code.",
+      "parentUuid": "da285dad_74cd9275",
+      "revId": "6442d47ae7cf449e2788b3697b6274beb6a337e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
