@@ -54,7 +54,8 @@ class ResultFeedback(BaseHandler):
     if analysis.stack_trace:
       # Old crash analysis stored raw stacktrace string instead of the parsed
       # stacktrace.
-      stack_trace = analysis.stack_trace
+      stack_trace = '\n\n'.join(analysis.stack_trace) if isinstance(
+          analysis.stack_trace, list) else analysis.stack_trace
     else:
       stack_strs = []
       for stack in analysis.stacktrace.stacks if analysis.stacktrace else []:
