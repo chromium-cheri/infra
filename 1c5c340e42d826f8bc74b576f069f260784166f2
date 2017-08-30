@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "628b19d6_b82c1226",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-08-30T17:31:59Z",
+      "side": 1,
+      "message": "severity? (missing a t)",
+      "range": {
+        "startLine": 182,
+        "startChar": 52,
+        "endLine": 182,
+        "endChar": 59
+      },
+      "revId": "1c5c340e42d826f8bc74b576f069f260784166f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ca484d9_4d981a60",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/status-table.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-08-30T17:31:59Z",
+      "side": 1,
+      "message": "In general, I think this logic is a bit confusing to follow. The general idea seems to be that it increments from green -\u003e yellow -\u003e red, but you want to make sure it doesn\u0027t go backwards. \n\nPerhaps it might be a good idea to switch severities to be stored in Enums? Then you could do something like if (currInc \u003c incident[\u0027severity\u0027]) currInc \u003d incident[\u0027severity\u0027]; (If this could require changing a lot of the app though, then probably best to not worry about for now).",
+      "range": {
+        "startLine": 183,
+        "startChar": 11,
+        "endLine": 183,
+        "endChar": 28
+      },
+      "revId": "1c5c340e42d826f8bc74b576f069f260784166f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
