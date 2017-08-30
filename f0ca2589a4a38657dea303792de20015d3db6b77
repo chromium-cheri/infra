@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef071ec4_e1cd78e5",
+        "filename": "appengine/predator/app/backend/handlers/update_component_config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-30T22:17:35Z",
+      "side": 1,
+      "message": "Why not add this to config as well?",
+      "range": {
+        "startLine": 24,
+        "startChar": 41,
+        "endLine": 24,
+        "endChar": 58
+      },
+      "revId": "f0ca2589a4a38657dea303792de20015d3db6b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c9e9595_08ec3082",
+        "filename": "appengine/predator/app/backend/handlers/update_component_config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-30T22:17:35Z",
+      "side": 1,
+      "message": "This docstring needs to be updated.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "f0ca2589a4a38657dea303792de20015d3db6b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
