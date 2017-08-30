@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "af642356_9a9cef83",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-30T07:37:52Z",
+      "side": 1,
+      "message": "goroutines :)\n\nThey may, or may not, actually occupy multiple threads",
+      "range": {
+        "startLine": 21,
+        "startChar": 34,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "5fa38e59c2d911ef53f6189de8c0f2399b7bd900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ce06beb_f67be86c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-30T07:37:52Z",
+      "side": 1,
+      "message": "I would actually factor this CommitsPerWorker",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 11
+      },
+      "revId": "5fa38e59c2d911ef53f6189de8c0f2399b7bd900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8c8c119_70ff327d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-30T07:37:52Z",
+      "side": 1,
+      "message": "no global variables (make a struct, or use nested functions)",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "5fa38e59c2d911ef53f6189de8c0f2399b7bd900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77d902cc_418b4520",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
         "patchSetId": 3
@@ -13,6 +82,30 @@
       "writtenOn": "2017-08-30T07:23:28Z",
       "side": 1,
       "message": "Do we have a limitation of number of entities to read here in the txn? If so, add a comment to explain why we don\u0027t hit the limit yet.",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 39
+      },
+      "revId": "5fa38e59c2d911ef53f6189de8c0f2399b7bd900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52bf6421_0532734d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-30T07:37:52Z",
+      "side": 1,
+      "message": "I don\u0027t believe that there\u0027s a maximum number of reads/txn (aside from other constraints like max RPC size, timeouts, etc.)",
+      "parentUuid": "77d902cc_418b4520",
       "range": {
         "startLine": 117,
         "startChar": 11,
