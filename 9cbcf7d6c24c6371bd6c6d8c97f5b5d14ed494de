@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fed8c8ec_6caa9d8e",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-08-30T02:33:44Z",
+      "side": 0,
+      "message": "this is automatically taken care of now since there\u0027s no go files there",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 1
+      },
+      "revId": "9cbcf7d6c24c6371bd6c6d8c97f5b5d14ed494de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
