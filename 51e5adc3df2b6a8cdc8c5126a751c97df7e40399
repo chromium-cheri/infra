@@ -16,6 +16,24 @@
       "revId": "51e5adc3df2b6a8cdc8c5126a751c97df7e40399",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e030632_523aeded",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-item/som-alert-item.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-08-30T01:09:21Z",
+      "side": 1,
+      "message": "Got this to work. Left the comment in though.",
+      "parentUuid": "23d699a8_5f8c568c",
+      "revId": "51e5adc3df2b6a8cdc8c5126a751c97df7e40399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
