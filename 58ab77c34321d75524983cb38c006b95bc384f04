@@ -16,6 +16,24 @@
       "revId": "58ab77c34321d75524983cb38c006b95bc384f04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "682047b1_8afe776a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/testresults.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-08-30T20:19:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2722a5be_dd9682d4",
+      "revId": "58ab77c34321d75524983cb38c006b95bc384f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
