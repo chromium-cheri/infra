@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "273746c8_552ee457",
+        "filename": "go/src/infra/appengine/cr-audit-commits/buildstatus/milo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-30T07:10:20Z",
+      "side": 1,
+      "message": "for better or worse, basically every client needs to do this dance; I\u0027m not sure that there\u0027s a way to factor this that\u0027s sensible, but maybe vadim would have some ideas.",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 70
+      },
+      "revId": "6392005d9dca4c61241a6dd04af8398d1c58b2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6266f00c_5756b019",
+        "filename": "go/src/infra/appengine/cr-audit-commits/buildstatus/milo_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-30T07:10:20Z",
+      "side": 1,
+      "message": "THIS should probably go to Milo; it would make sense for the milo go libraries to provide mocks/fakes for themselves.",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "6392005d9dca4c61241a6dd04af8398d1c58b2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
