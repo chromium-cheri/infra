@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "4ca70382_b89e1565",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-30T22:24:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e9088d6_777c9d84",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c8828dc_72e40eef",
         "filename": "infra/libs/bigquery/helper.py",
         "patchSetId": 3
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "so that rows are sent before BQ is initialized? In this case the rows are silently dropped (?)",
       "parentUuid": "8ca16dce_f214b48a",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c4ea82a_f323c42d",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-30T22:24:11Z",
+      "side": 1,
+      "message": "So that the code doesn\u0027t throw an exception if there is no client. The goal is that the event sending code should not take down the client and that if rows are getting dropped, you would notice by the uptick in error logs.",
+      "parentUuid": "57cf1073_d6aa437a",
       "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
