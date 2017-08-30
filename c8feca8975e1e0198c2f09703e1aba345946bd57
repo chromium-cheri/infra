@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b19910f_8ba7356b",
+        "filename": "appengine/predator/app/backend/handlers/test/update_component_config_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2017-08-30T20:27:27Z",
+      "side": 1,
+      "message": "How about also adding the test for scenario we discussed yesterday.",
+      "revId": "c8feca8975e1e0198c2f09703e1aba345946bd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a905f76_f35344e1",
+        "filename": "appengine/predator/app/backend/handlers/update_component_config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2017-08-30T20:27:27Z",
+      "side": 1,
+      "message": "Why do you need to count(\u0027/\u0027) twice ?",
+      "revId": "c8feca8975e1e0198c2f09703e1aba345946bd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
