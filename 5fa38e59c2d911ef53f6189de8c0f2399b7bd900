@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77d902cc_418b4520",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-30T07:23:28Z",
+      "side": 1,
+      "message": "Do we have a limitation of number of entities to read here in the txn? If so, add a comment to explain why we don\u0027t hit the limit yet.",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 39
+      },
+      "revId": "5fa38e59c2d911ef53f6189de8c0f2399b7bd900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82b7898f_e3a4cb37",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-30T07:23:28Z",
+      "side": 1,
+      "message": "Since `ap` is shared among workers, will this value assignment be visible to other workers?",
+      "range": {
+        "startLine": 196,
+        "startChar": 3,
+        "endLine": 196,
+        "endChar": 36
+      },
+      "revId": "5fa38e59c2d911ef53f6189de8c0f2399b7bd900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
