@@ -52,6 +52,24 @@
       "revId": "5bf26eaa091136370bb51a1c38f35da135f24da7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "355f30c9_bf6453cc",
+        "filename": "go/src/infra/monitoring/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-30T16:26:05Z",
+      "side": 0,
+      "message": "sorry I was just thinking out loud. No need to shuffle packages in this CL.",
+      "parentUuid": "708123bd_f35e1fa3",
+      "revId": "5bf26eaa091136370bb51a1c38f35da135f24da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
