@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0669210_4276db47",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-30T19:14:52Z",
+      "side": 1,
+      "message": "I feel it\u0027s the wrong place to \"fix\" that. In particular we already \"fixed\" it in luci-py.",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3775323_0b33ddca",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-30T19:14:52Z",
+      "side": 1,
+      "message": "if it\u0027s not meant to be used by clients, it should be prefixed with _",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb281783_3edf7092",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-30T19:14:52Z",
+      "side": 1,
+      "message": "os.getpid() gives something random on AppEngine?",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c8828dc_72e40eef",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-30T19:14:52Z",
+      "side": 1,
+      "message": "why this check?",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1a18ed2_effdf697",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-30T19:14:52Z",
+      "side": 1,
+      "message": "An error class doesn\u0027t really \"handle\" anything.\n\n\"\"\"Error from insert_data() call on BigQuery tables.",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ef34775_789951a1",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-30T19:14:52Z",
+      "side": 1,
+      "message": "We generally only use single quotes.",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53cf9348_b5d2cd18",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-30T19:14:52Z",
+      "side": 1,
+      "message": "for err in (row_mapping.get(\u0027errors\u0027) or []):",
+      "revId": "f4645dd1c1e604652e4589a8a3bd9a85ea33b2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
