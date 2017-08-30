@@ -19,14 +19,9 @@ from gae_libs.http.http_client_appengine import HttpClientAppengine
 # (Automatically updated by cron job).
 OWNERS_MAPPING_URL = (
     'https://storage.googleapis.com/chromium-owners/component_map.json')
-# List of mappings not covered by OWNERS files (e.g. file path -> component).
-# These mappings are manually collected and upload to cloud storage.
-PREDATOR_MAPPING_URL = (
-    'https://storage.googleapis.com/chromium-owners/predator_config_v0.json')
 
 
-def GetComponentClassifierConfig(owner_mapping_url=OWNERS_MAPPING_URL,
-                                 predator_mapping_url=PREDATOR_MAPPING_URL,
+def GetComponentClassifierConfig(config, owner_mapping_url=OWNERS_MAPPING_URL,
                                  http_client=HttpClientAppengine()):
   """Get component mapping information from owners files and convert in
   Predator input format.
@@ -42,7 +37,6 @@ def GetComponentClassifierConfig(owner_mapping_url=OWNERS_MAPPING_URL,
   Returns:
     A dict of {'component_info': data}, where data is a list of dict in the
     form {'component': component name.
-          'function': the function pattern.
           'dirs': a list of directories maps to this component.
           'team': the team owns this component.}.
     """
@@ -68,49 +62,28 @@ def GetComponentClassifierConfig(owner_mapping_url=OWNERS_MAPPING_URL,
 
     component_dict[component]['dirs'].append('src/' + dir_name)
 
-  # Mappings manually collected for Predator in the Past.
-  status_code, predator_mappings = http_client.Get(predator_mapping_url)
-  if status_code != 200:
-    return None
-
-  try:
-    predator_mappings = json.loads(predator_mappings)
-  except Exception:  # pragma: no cover
-    logging.error(traceback.format_exc())
-    return None
-
-  for path_function_component in predator_mappings['path_function_component']:
-    for file_component in path_function_component[2].split('\n'):
-      if component_dict.get(file_component) == None:
-        component_dict[file_component]['component'] = file_component
-        component_dict[file_component]['dirs'] = []
-        if owner_mappings['component-to-team'].get(file_component):
-          component_dict[file_component]['team'] = (
-              owner_mappings['component-to-team'].get(file_component))
-
-      component_dict[file_component]['dirs'].append(
-          path_function_component[0])
-      if path_function_component[1]:
-        component_dict[file_component]['function'] = (
-            path_function_component[1])
-
-  component_classifier_config = {'component_info':
-                                 component_dict.values(),
-                                 'top_n': predator_mappings['top_n']}
+  components = component_dict.values()
+  # Sorted by directory path with the most '/' of a component.
+  components.sort(
+      key=lambda component:
+          (-max(component['dirs'], key=lambda directory: directory.count('/'))
+           .count('/'), component['component']))
+  component_classifier_config = {'component_info': components,
+                                 'top_n': config['top_n']}
   return component_classifier_config
 
 
 class UpdateComponentConfig(BaseHandler):
-  PERMISSION_LEVEL = Permission.ADMIN
+  PERMISSION_LEVEL = Permission.APP_SELF
 
   def HandleGet(self):
     # Update component_classifier with latest component/team information.
-    new_config_dict = {'component_classifier': GetComponentClassifierConfig(
-        OWNERS_MAPPING_URL, PREDATOR_MAPPING_URL, HttpClientAppengine())}
-    if not new_config_dict.get('component_classifier'):  # pragma: no cover.
-      return BaseHandler.CreateError(
-          'Component Classifier Config Update Fail', 400)
-
     crash_config = CrashConfig.Get()
-    crash_config.Update(
-        users.User('cron_admin@chromium.org'), True, **new_config_dict)
+    new_component_config = GetComponentClassifierConfig(
+        crash_config.component_classifier)
+
+    if not new_component_config:  # pragma: no cover.
+      return self.CreateError('Component Classifier Config Update Fail', 400)
+
+    crash_config.Update(users.User('cron_admin@chromium.org'), True,
+                        component_classifier=new_component_config)

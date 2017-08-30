@@ -35,45 +35,24 @@ _MOCK_OWNERS_MAPPINGS = json.dumps({
     }
 })
 
-_MOCK_PREDATOR_MAPPINGS = json.dumps({
-  'path_function_component': [
-    [
-      "file1",
-      "fn_a",
-      "compoA"
-    ],
-    [
-      "dirD",
-      "",
-      "compoD\ncompoA"
-    ],
-    [
-      "file2",
-      "",
-      "compoF"
-    ]
-  ],
-  'top_n': 4
-})
 
 _MOCK_CONFIG = {
     'component_info': [
-        {'dirs': ['file2'],
-         'component': 'compoF'},
-        {'dirs': ['dirD'],
-         'component': 'compoD',
-         'team': 'team4@chromium.org'},
-        {'dirs': ['src/dirE'],
-         'component': 'compoE'},
-        {'dirs': ['src/dirC', 'src/dirB'],
-         'component': 'compoB',
+        {'dirs': ['src/dirA'], 'component': 'compoA',
+         'team': 'team1@chromium.org'},
+        {'dirs': ['src/dirC', 'src/dirB'], 'component': 'compoB',
          'team': 'team2@chromium.org'},
-        {'dirs': ['src/dirA', 'file1', 'dirD'],
-         'function': 'fn_a',
-         'component': 'compoA',
-         'team': 'team1@chromium.org'}
+        {'dirs': ['src/dirE'], 'component': 'compoE'},
     ],
-    'top_n': 4
+    'top_n': 4,
+}
+
+_MOCK_CURRENT_CONFIG = {
+    'component_info': [
+        {'dirs': ['src/dirA'], 'component': 'compoA',
+         'team': 'team1@chromium.org'},
+    ],
+    'top_n': 4,
 }
 
 
@@ -87,8 +66,6 @@ class DummyHttpClient(HttpClientAppengine):
           max_retries=5, retry_backoff=1.5, headers=None):  # pylint: disable=W
     if url == 'mock_owners_mapping.json':
       return 200, _MOCK_OWNERS_MAPPINGS
-    elif url == 'mock_predator_mapping.json':
-      return 200, _MOCK_PREDATOR_MAPPINGS
     else:
       return 500, {}
 
@@ -105,18 +82,12 @@ class UpdateComponentConfigTest(TestCase):
 
   def testGetComponentClassifierConfig(self):
     component_classifier_config = GetComponentClassifierConfig(
-        'mock_owners_mapping.json', 'mock_predator_mapping.json',
-        DummyHttpClient())
+        _MOCK_CURRENT_CONFIG, 'mock_owners_mapping.json', DummyHttpClient())
     self.assertDictEqual(_MOCK_CONFIG, component_classifier_config)
 
   def testGetComponentClassifierConfigNoOWNERS(self):
     component_classifier_config = GetComponentClassifierConfig(
-        'mock_no_owner', 'mock_predator', DummyHttpClient())
-    self.assertIsNone(component_classifier_config)
-
-  def testGetComponentClassifierConfigNoPredator(self):
-    component_classifier_config = GetComponentClassifierConfig(
-        'mock_owners_mapping.json', 'mock_predator', DummyHttpClient())
+        _MOCK_CURRENT_CONFIG, 'mock_no_owner', DummyHttpClient())
     self.assertIsNone(component_classifier_config)
 
   @mock.patch(
@@ -124,6 +95,7 @@ class UpdateComponentConfigTest(TestCase):
   def testHandleGet(self, mocked_get_component_classifier_config):
     mocked_get_component_classifier_config.return_value = _MOCK_CONFIG
     self.mock_current_user(user_email='test@chromium.org', is_admin=True)
-    response = self.test_app.get('/process/update-component-config')
+    response = self.test_app.get('/process/update-component-config',
+                                 headers={'X-AppEngine-Cron': 'true'})
     self.assertEqual(response.status_int, 200)
     self.assertDictEqual(_MOCK_CONFIG, CrashConfig.Get().component_classifier)
