@@ -22,6 +22,30 @@
       "revId": "49e3fa40a42bfe8555c4637e5388de5c82dcb108",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7559cb51_55ee0e48",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/testresults.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-08-30T19:54:52Z",
+      "side": 1,
+      "message": "I\u0027ve definitely used this pattern for testing before. There might be a better way for exported methods, but this is fine for use within this package at least.",
+      "parentUuid": "d7c63ebf_27477ef3",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "49e3fa40a42bfe8555c4637e5388de5c82dcb108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
