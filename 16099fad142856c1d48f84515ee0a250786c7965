@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "f43267d0_38db7cfa",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-30T00:47:30Z",
+      "side": 1,
+      "message": "The transaction will retry 3 times per default.",
+      "parentUuid": "60d6109b_68bb03d2",
+      "range": {
+        "startLine": 87,
+        "startChar": 7,
+        "endLine": 87,
+        "endChar": 26
+      },
+      "revId": "16099fad142856c1d48f84515ee0a250786c7965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50674161_b31c3f86",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
         "patchSetId": 2
@@ -68,6 +92,30 @@
       "revId": "16099fad142856c1d48f84515ee0a250786c7965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44208ce7_94eb126f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-30T00:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50674161_b31c3f86",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 3
+      },
+      "revId": "16099fad142856c1d48f84515ee0a250786c7965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
