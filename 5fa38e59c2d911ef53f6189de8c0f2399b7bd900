@@ -118,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "13af494e_77fb7a33",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-30T16:41:29Z",
+      "side": 1,
+      "message": "Sorry for the confusion.\n\nHere we reads, but we also have writes below in this txn. IIUC, a txn could have up to 25 entity groups. Just wondering whether reading by keys here are treated as different entity groups.",
+      "parentUuid": "52bf6421_0532734d",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 39
+      },
+      "revId": "5fa38e59c2d911ef53f6189de8c0f2399b7bd900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82b7898f_e3a4cb37",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
         "patchSetId": 3
