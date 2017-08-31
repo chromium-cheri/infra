@@ -12,15 +12,10 @@ import (
 
 	"golang.org/x/net/context"
 
-	"go.chromium.org/gae/service/datastore"
+	ds "go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
-)
-
-const (
-	gitilesScope = "https://www.googleapis.com/auth/gerritcodereview"
 )
 
 // CommitScanner is a handler function that gets the list of new commits and
@@ -46,8 +41,8 @@ func CommitScanner(rc *router.Context) {
 		return
 	}
 	c := &RepoConfig{Name: repo}
-	switch err := datastore.Get(ctx, c); err {
-	case datastore.ErrNoSuchEntity:
+	switch err := ds.Get(ctx, c); err {
+	case ds.ErrNoSuchEntity:
 		http.Error(resp, fmt.Sprintf("The specified repository %s is not configured", repo), 400)
 		return
 	case nil:
@@ -94,46 +89,35 @@ func CommitScanner(rc *router.Context) {
 		}
 		c.LastKnownCommit = commit.Commit
 	}
-	if err := datastore.Put(ctx, c); err != nil {
+	if err := ds.Put(ctx, c); err != nil {
 		logging.WithError(err).Errorf(ctx, "Could not save last known/interesting commits")
 	}
 }
 
 func saveNewRelevantCommit(ctx context.Context, cfg *RepoConfig, commit gitiles.Commit) (*RelevantCommit, error) {
-	rk, err := datastore.KeyForObjErr(ctx, cfg)
+	rk, err := ds.KeyForObjErr(ctx, cfg)
 
 	if err != nil {
 		return nil, err
 	}
 
+	commitTime, err := commit.Committer.GetTime()
+	if err != nil {
+		return nil, err
+	}
 	rc := &RelevantCommit{
 		RepoConfigKey:          rk,
 		CommitHash:             commit.Commit,
 		PreviousRelevantCommit: cfg.LastRelevantCommit,
 		Status:                 auditScheduled,
+		CommitTime:             commitTime,
+		CommitterAccount:       commit.Committer.Email,
+		AuthorAccount:          commit.Author.Email,
 	}
 
-	if err = datastore.Put(ctx, rc, cfg); err != nil {
+	if err = ds.Put(ctx, rc); err != nil {
 		return nil, err
 	}
 
 	return rc, nil
-}
-
-// getGitilesClient creates a new gitiles client bound to a new http client
-// that is bound to an authenticated transport.
-func getGitilesClient(ctx context.Context) (*gitiles.Client, error) {
-	httpClient, err := getAuthenticatedHTTPClient(ctx)
-	if err != nil {
-		return nil, err
-	}
-	return &gitiles.Client{Client: httpClient}, nil
-}
-
-func getAuthenticatedHTTPClient(ctx context.Context) (*http.Client, error) {
-	t, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(gitilesScope))
-	if err != nil {
-		return nil, err
-	}
-	return &http.Client{Transport: t}, nil
 }
