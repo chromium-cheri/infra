@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import copy
+
 from model.flake.flake_swarming_task import FlakeSwarmingTask
 
 from waterfall.flake import flake_constants
@@ -112,14 +114,18 @@ def EstimateSwarmingIterationTimeout(analysis):
   Uses the amount of time previous data points at this build number took to
   estimate a timeout for an iteration.
   """
-  if not analysis.data_points:
+  sample_size = analysis.algorithm_parameters.get('swarming_rerun', {}).get(
+      'data_point_sample_size', flake_constants.DEFAULT_DATA_POINT_SAMPLE_SIZE)
+  points = copy.deepcopy(analysis.data_points)
+
+  # Trim off the points that have None for iterations.
+  points = [point for point in points if point.iterations is not None]
+  last_n_points = points[-sample_size:]
+
+  if not last_n_points:
     return analysis.algorithm_parameters.get('swarming_rerun', {}).get(
         'timeout_per_test_seconds',
         flake_constants.DEFAULT_TIMEOUT_PER_TEST_SECONDS)
-
-  sample_size = analysis.algorithm_parameters.get('swarming_rerun', {}).get(
-      'data_point_sample_size', flake_constants.DEFAULT_DATA_POINT_SAMPLE_SIZE)
-  last_n_points = analysis.data_points[-sample_size:]
 
   tasks = [
       FlakeSwarmingTask.Get(analysis.master_name, analysis.builder_name,
