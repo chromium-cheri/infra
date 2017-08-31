@@ -45,6 +45,69 @@
       "revId": "ca5095108e2751b9b66a3b2a74a48a428254234d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b59ffca_6d6cb076",
+        "filename": "appengine/findit/waterfall/flake/delay_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-31T00:14:50Z",
+      "side": 1,
+      "message": "nit: add .",
+      "range": {
+        "startLine": 12,
+        "startChar": 36,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "ca5095108e2751b9b66a3b2a74a48a428254234d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de0fdaf2_6fc8da4a",
+        "filename": "appengine/findit/waterfall/flake/delay_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-31T00:14:50Z",
+      "side": 1,
+      "message": "nit: maybe remove the empty line before delay?",
+      "revId": "ca5095108e2751b9b66a3b2a74a48a428254234d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac37172a_278293c0",
+        "filename": "appengine/findit/waterfall/flake/delay_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-31T00:14:50Z",
+      "side": 1,
+      "message": "optional nit: how about \u0027delay-%s\u0027 % self.pipeline_id? This way in case pipeline_id is None an exception isn\u0027t raised here (though that\u0027s probably an error too that we\u0027d want to document)",
+      "range": {
+        "startLine": 24,
+        "startChar": 32,
+        "endLine": 24,
+        "endChar": 59
+      },
+      "revId": "ca5095108e2751b9b66a3b2a74a48a428254234d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
