@@ -93,6 +93,30 @@
       "revId": "5165ddc2cf406de8b183a17c985c701fa0b1944d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d4e2ffb_39c43c0d",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T03:10:47Z",
+      "side": 1,
+      "message": "https://apis-explorer.appspot.com/apis-explorer/?base\u003dhttps://chromium-swarm.appspot.com/_ah/api#p/swarming/v1/swarming.task.result?task_id\u003d3849c86d6e64ff10\u0026_h\u003d1\u0026\n\nSwarming result endpoint provides the \"created_ts\", \"started_ts\", and \"completed_ts\".",
+      "parentUuid": "51cb4054_7aa2b8c8",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 39
+      },
+      "revId": "5165ddc2cf406de8b183a17c985c701fa0b1944d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
