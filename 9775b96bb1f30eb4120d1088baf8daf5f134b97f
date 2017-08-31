@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "690f7c08_45c2b4aa",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-31T17:41:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "523cc5c9_1cf00b3c",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 65
+      },
+      "revId": "9775b96bb1f30eb4120d1088baf8daf5f134b97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a37ae92_908cf89e",
         "filename": "infra/libs/bigquery/helper.py",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "9775b96bb1f30eb4120d1088baf8daf5f134b97f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ed0e3d6_aa814931",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-08-31T17:41:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a37ae92_908cf89e",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "9775b96bb1f30eb4120d1088baf8daf5f134b97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
