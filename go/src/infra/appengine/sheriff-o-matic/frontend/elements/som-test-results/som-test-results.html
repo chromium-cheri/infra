@@ -1,0 +1,42 @@
+<link rel="import" href="../../bower_components/polymer/polymer.html">
+<link rel="import" href="../../elements/som-test-results/som-master-results.html">
+<dom-module id="som-test-results">
+  <template>
+    <style>
+    </style>
+    <p>[[testResults.test_name]]</p>
+    <template is="dom-repeat" items="[[testResults.masters]]">
+      <som-master-results master-results="[[item]]"></som-master-results>
+    </template>
+  </template>
+  <script>
+    'use strict';
+
+    class SomTestResults extends Polymer.Element {
+      static get is() return { return 'som-test-results'; }
+
+      ready() {
+        super.ready();
+      }
+
+      static get properties() {
+        return {
+          testResults: {
+            type: Object,
+            value: () => { return {test_name: '', master_results: []}; }
+          },
+
+        }
+
+
+
+
+      }
+
+
+
+
+    }
+    customElements.define(SomTestResults.is, SomTestResults);
+  </script>
+</dom-module>
