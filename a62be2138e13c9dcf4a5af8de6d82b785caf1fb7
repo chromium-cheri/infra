@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "4e9344b2_d78f30f0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-31T23:55:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa3a94af_bab61099",
+      "range": {
+        "startLine": 51,
+        "startChar": 32,
+        "endLine": 51,
+        "endChar": 77
+      },
+      "revId": "a62be2138e13c9dcf4a5af8de6d82b785caf1fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1d45706_2048d56b",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
         "patchSetId": 7
