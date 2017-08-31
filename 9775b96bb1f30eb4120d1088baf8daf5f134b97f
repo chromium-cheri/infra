@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "523cc5c9_1cf00b3c",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-08-31T15:49:00Z",
+      "side": 1,
+      "message": "hm, unusual place since this doc is for BQHelper class, but bq_client is arg of __init__.",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 65
+      },
+      "revId": "9775b96bb1f30eb4120d1088baf8daf5f134b97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a37ae92_908cf89e",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-08-31T15:49:00Z",
+      "side": 1,
+      "message": "does it need to be public?\nvery ideally, we\u0027d want it private s.t. BQHelper can guarantee exclusive access.",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "9775b96bb1f30eb4120d1088baf8daf5f134b97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
