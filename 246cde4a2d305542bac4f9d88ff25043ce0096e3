@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "15d8e27e_bee42c9a",
+        "filename": "appengine/findit/services/build_failure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-31T23:48:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58190e09_3e986ab3",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "246cde4a2d305542bac4f9d88ff25043ce0096e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "283d5471_0d9451f0",
         "filename": "appengine/findit/services/build_failure.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "246cde4a2d305542bac4f9d88ff25043ce0096e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f439060e_d502c55d",
+        "filename": "appengine/findit/services/build_failure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-31T23:48:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "283d5471_0d9451f0",
+      "range": {
+        "startLine": 97,
+        "startChar": 34,
+        "endLine": 97,
+        "endChar": 38
+      },
+      "revId": "246cde4a2d305542bac4f9d88ff25043ce0096e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -91,6 +139,30 @@
       "revId": "246cde4a2d305542bac4f9d88ff25043ce0096e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "836eb52e_6fa95c06",
+        "filename": "appengine/findit/services/test_failure/test_build_failure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-31T23:48:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feada58d_c00a6b05",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "246cde4a2d305542bac4f9d88ff25043ce0096e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
