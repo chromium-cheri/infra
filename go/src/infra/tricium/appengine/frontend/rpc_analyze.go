@@ -133,7 +133,7 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 			func() error {
 				requestRes.Parent = ds.KeyForObj(c, request)
 				if err := ds.Put(c, requestRes); err != nil {
-					return fmt.Errorf("failed to store AnalyzeRequestResult entry: %v", err)
+					return fmt.Errorf("failed to store AnalyzeRequestResult entity: %v", err)
 				}
 				return nil
 			},
@@ -147,6 +147,21 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 				}
 				t.Payload = b
 				return tq.Add(c, common.LauncherQueue, t)
+			},
+			// Map Gerrit change ID to run ID.
+			func() error {
+				// Nothing to do if there isn't a Gerrit consumer.
+				if req.Consumer != tricium.Consumer_GERRIT {
+					return nil
+				}
+				g := &GerritChangeToRunID{
+					ID:    gerritMappingID(request.Project, request.GerritChange),
+					RunID: request.ID,
+				}
+				if err := ds.Put(c, g); err != nil {
+					return fmt.Errorf("failed to store GerritChangeIDtoRunID entity: %v", err)
+				}
+				return nil
 			},
 		}
 		return common.RunInParallel(ops)
