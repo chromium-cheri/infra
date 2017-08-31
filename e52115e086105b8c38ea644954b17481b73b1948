@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40324354_1c3b4990",
+        "filename": "appengine/predator/analysis/uma_sampling_profiler_parser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2017-08-31T17:03:23Z",
+      "side": 1,
+      "message": "I think it should be sufficient (and more forward compatible) to use only the log_change_factor check.",
+      "revId": "e52115e086105b8c38ea644954b17481b73b1948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
