@@ -112,7 +112,8 @@ def GetDepPathAndNormalizedFilePath(path, deps, is_java=False):
     # path.
     if current_dep_path:
       normalized_path = normalized_path.split(current_dep_path, 1)[1]
-
+      normalized_path = (normalized_path[1:] if normalized_path.startswith('/')
+                         else normalized_path)
       return dep_path, normalized_path, deps[dep_path].repo_url
 
   # If path is a java stack path, don't default dep_path to src/.
@@ -122,4 +123,4 @@ def GetDepPathAndNormalizedFilePath(path, deps, is_java=False):
   # For some crashes, the file path looks like this:
   # third_party/WebKit/Source/a.cc, the src/ in the beginning is trimmed, so
   # default the dep path to 'src/' if no match found.
-  return 'src/', normalized_path, CHROMIUM_REPO_URL
+  return 'src', normalized_path, CHROMIUM_REPO_URL
