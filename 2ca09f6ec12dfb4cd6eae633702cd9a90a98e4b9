@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2081c5ee_7fa497f8",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-31T19:35:42Z",
+      "side": 1,
+      "message": "Should gerrit specific data in an embedded gerrit specific message?",
+      "revId": "2ca09f6ec12dfb4cd6eae633702cd9a90a98e4b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2f1073b_819d3c61",
+        "filename": "go/src/infra/tricium/appengine/frontend/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-08-31T19:35:42Z",
+      "side": 1,
+      "message": "can a project name contain \":\" ?",
+      "revId": "2ca09f6ec12dfb4cd6eae633702cd9a90a98e4b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
