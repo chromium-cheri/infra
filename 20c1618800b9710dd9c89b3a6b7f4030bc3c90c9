@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3177199c_3cdc7e99",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T17:27:44Z",
+      "side": 1,
+      "message": "unused now.",
+      "range": {
+        "startLine": 5,
+        "startChar": 7,
+        "endLine": 5,
+        "endChar": 11
+      },
+      "revId": "20c1618800b9710dd9c89b3a6b7f4030bc3c90c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07695091_4cb7f66a",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T17:27:44Z",
+      "side": 1,
+      "message": "https://crbug.com/#",
+      "range": {
+        "startLine": 121,
+        "startChar": 9,
+        "endLine": 121,
+        "endChar": 15
+      },
+      "revId": "20c1618800b9710dd9c89b3a6b7f4030bc3c90c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7591bbb3_0adb737c",
+        "filename": "appengine/findit/waterfall/flake/test/flake_analysis_util_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T17:27:44Z",
+      "side": 1,
+      "message": "it seems we don\u0027t need this.",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "revId": "20c1618800b9710dd9c89b3a6b7f4030bc3c90c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "372ab6ac_bdbf00a5",
+        "filename": "appengine/findit/waterfall/flake/test/flake_analysis_util_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T17:27:44Z",
+      "side": 1,
+      "message": "Do we need these?",
+      "range": {
+        "startLine": 167,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 20
+      },
+      "revId": "20c1618800b9710dd9c89b3a6b7f4030bc3c90c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
