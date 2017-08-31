@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "782f971c_4d0ea63e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-31T21:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af642356_9a9cef83",
+      "range": {
+        "startLine": 21,
+        "startChar": 34,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "5fa38e59c2d911ef53f6189de8c0f2399b7bd900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ce06beb_f67be86c",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "09d7c4aa_1538af03",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-31T21:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ce06beb_f67be86c",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 11
+      },
+      "revId": "5fa38e59c2d911ef53f6189de8c0f2399b7bd900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8c8c119_70ff327d",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "5fa38e59c2d911ef53f6189de8c0f2399b7bd900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85d80a39_19c4739a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-31T21:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8c8c119_70ff327d",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "5fa38e59c2d911ef53f6189de8c0f2399b7bd900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -142,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "92f0b90d_5ef9f33f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-31T21:46:21Z",
+      "side": 1,
+      "message": "All of the entities read are from the same entity group (all relevant commits have the repo config as a parent)",
+      "parentUuid": "13af494e_77fb7a33",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 39
+      },
+      "revId": "5fa38e59c2d911ef53f6189de8c0f2399b7bd900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82b7898f_e3a4cb37",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
         "patchSetId": 3
@@ -162,6 +258,30 @@
       "revId": "5fa38e59c2d911ef53f6189de8c0f2399b7bd900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38ff8568_b1f7b1d6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-31T21:46:21Z",
+      "side": 1,
+      "message": "I made ap received by value in runRules signature so that any changes are local to the function and thus local to the worker.",
+      "parentUuid": "82b7898f_e3a4cb37",
+      "range": {
+        "startLine": 196,
+        "startChar": 3,
+        "endLine": 196,
+        "endChar": 36
+      },
+      "revId": "5fa38e59c2d911ef53f6189de8c0f2399b7bd900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
