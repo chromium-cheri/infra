@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58190e09_3e986ab3",
+        "filename": "appengine/findit/services/build_failure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T22:30:47Z",
+      "side": 1,
+      "message": "Could it be ci_failure? Continuous Integration.\n\nci_failure \u003d test_failure + compile_failure + flaky_failure",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "246cde4a2d305542bac4f9d88ff25043ce0096e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "283d5471_0d9451f0",
+        "filename": "appengine/findit/services/build_failure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T22:30:47Z",
+      "side": 1,
+      "message": "duplicate",
+      "range": {
+        "startLine": 97,
+        "startChar": 34,
+        "endLine": 97,
+        "endChar": 38
+      },
+      "revId": "246cde4a2d305542bac4f9d88ff25043ce0096e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34b3bb5d_8c3a67d2",
+        "filename": "appengine/findit/services/test/data/m_b_223_abc_test_flaky.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T22:30:47Z",
+      "side": 1,
+      "message": "It is fine for now as of just code separation. Later we might want to remove such data files and fold them into test code instead.",
+      "range": {
+        "startLine": 2,
+        "startChar": 5,
+        "endLine": 2,
+        "endChar": 19
+      },
+      "revId": "246cde4a2d305542bac4f9d88ff25043ce0096e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feada58d_c00a6b05",
+        "filename": "appengine/findit/services/test_failure/test_build_failure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T22:30:47Z",
+      "side": 1,
+      "message": "The new file name seems confusing. Could you figure out a better one?",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "246cde4a2d305542bac4f9d88ff25043ce0096e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
