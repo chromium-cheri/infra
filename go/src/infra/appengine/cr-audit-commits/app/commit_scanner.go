@@ -80,7 +80,7 @@ func CommitScanner(rc *router.Context) {
 	// deadline). Use the context for this.
 	for _, commit := range fl {
 		for _, ruleSet := range repoRuleSets {
-			if ruleSet.Matches(commit) {
+			if ruleSet.MatchesCommit(commit) {
 				n, err := saveNewRelevantCommit(ctx, c, commit)
 				if err != nil {
 					http.Error(resp, err.Error(), 500)
