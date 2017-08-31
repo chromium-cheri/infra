@@ -1,11 +1,13 @@
 package som
 
 import (
+	"crypto/sha1"
 	"fmt"
 	"net/http"
 	"net/url"
 	"sort"
 	"strconv"
+	"sync"
 	"time"
 
 	"golang.org/x/net/context"
@@ -127,10 +129,17 @@ func GetAnalyzeHandler(ctx *router.Context) {
 				anyErr = r.err
 			}
 		}
+
 		if anyErr != nil {
 			// TODO: Deal with partial failures so some errors are tolerated so long
 			// as some analysis succeeded.
 			errStatus(c, w, http.StatusInternalServerError, anyErr.Error())
+			return
+		}
+
+		err := mergeAlertsByReason(c, alerts)
+		if err != nil {
+			errStatus(c, w, http.StatusInternalServerError, err.Error())
 			return
 		}
 	}
@@ -151,6 +160,80 @@ func GetAnalyzeHandler(ctx *router.Context) {
 		}
 	}
 	w.Write([]byte("ok"))
+}
+
+// mergeAlertsByReason merges alerts for step failures occurring across multiple builders into
+// one alert with multiple builders indicated.
+// FIXME: Move the regression range logic into package regrange
+func mergeAlertsByReason(ctx context.Context, alerts []messages.Alert) error {
+	byReason := map[string][]messages.Alert{}
+	for _, alert := range alerts {
+		bf, ok := alert.Extension.(messages.BuildFailure)
+		if !ok {
+			logging.Infof(ctx, "%s failed, but isn't a builder-failure: %s", alert.Key, alert.Type)
+			continue
+		}
+		r := bf.Reason
+		k := r.Kind() + "|" + r.Signature()
+		byReason[k] = append(byReason[k], alert)
+	}
+
+	sortedReasons := []string{}
+	for reason := range byReason {
+		sortedReasons = append(sortedReasons, reason)
+	}
+
+	sort.Strings(sortedReasons)
+
+	wg := sync.WaitGroup{}
+	for _, reason := range sortedReasons {
+		stepAlerts := byReason[reason]
+		if len(stepAlerts) == 1 {
+			continue
+		}
+
+		sort.Sort(messages.Alerts(stepAlerts))
+		mergedBF := stepAlerts[0].Extension.(messages.BuildFailure)
+
+		stepsAtFault := make([]*messages.BuildStep, len(stepAlerts))
+		for i := range stepAlerts {
+			bf, ok := stepAlerts[i].Extension.(messages.BuildFailure)
+			if !ok {
+				continue
+			}
+
+			stepsAtFault[i] = bf.StepAtFault
+		}
+		groupTitle := mergedBF.Reason.Title(stepsAtFault)
+		for _, step := range stepAlerts {
+			wg.Add(1)
+			step := step
+			go func() {
+				ann := &Annotation{
+					KeyDigest: fmt.Sprintf("%x", sha1.Sum([]byte(step.Key))),
+					Key:       step.Key,
+				}
+				err := datastore.Get(ctx, ann)
+				if err != nil && err != datastore.ErrNoSuchEntity {
+					logging.Warningf(ctx, "got err while get key %s: %s", step.Key, err)
+					wg.Done()
+					return
+				}
+				if ann.GroupID != "" {
+					logging.Warningf(ctx, "Found groupID %s, wanted to set %s", ann.GroupID, groupTitle)
+				}
+
+				ann.GroupID = groupTitle
+				if err := datastore.Put(ctx, ann); err != nil {
+					logging.Warningf(ctx, "got err while put: %s", err)
+				}
+				wg.Done()
+			}()
+		}
+	}
+
+	wg.Wait()
+	return nil
 }
 
 func enqueueLogDiffTask(ctx context.Context, alerts []messages.Alert) error {
