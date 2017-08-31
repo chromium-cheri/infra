@@ -13,7 +13,7 @@ from libs import analysis_status
 from libs import time_util
 from model import result_status
 from model.wf_analysis import WfAnalysis
-from waterfall import build_failure
+from services import build_failure
 from waterfall.analyze_build_failure_pipeline import AnalyzeBuildFailurePipeline
 
 
