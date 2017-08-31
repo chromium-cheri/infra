@@ -41,9 +41,9 @@ go build
 
 ## Go struct export
 
-The [bqexport](../../go/src/infra/cmd/bqexport) tool is a Go generator utility
+The [bqexport](../../go/src/infra/tools/bqexport) tool is a Go generator utility
 that can generate `bqschemaupdater`-compatible table definitions from BigQuery
-Go structs. See [bqexport documentation](../../go/src/infra/cmd/bqexport) for
+Go structs. See [bqexport documentation](../../go/src/infra/tools/bqexport) for
 more information.
 
 # Sending events

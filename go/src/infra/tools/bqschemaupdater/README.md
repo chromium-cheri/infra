@@ -19,7 +19,7 @@ The operations supported by this tool include:
 
 ## Schema Generation
 
-The [bqexport](../../cmd/bqexport) tool is a Go generator utility
+The [bqexport](../bqexport) tool is a Go generator utility
 that can generate `bqschemaupdater`-compatible table definitions from BigQuery
-Go structs. See [bqexport documentation](../../cmd/bqexport) for
+Go structs. See [bqexport documentation](../bqexport) for
 more information.
