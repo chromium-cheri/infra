@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e5fbb2a_b5ec0901",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-31T17:14:50Z",
+      "side": 1,
+      "message": "Newlines here.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 265
+      },
+      "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "491374ec_bf34a2fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-31T17:14:50Z",
+      "side": 1,
+      "message": "Newlines here.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 128
+      },
+      "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79dd0348_d9077441",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-31T17:14:50Z",
+      "side": 1,
+      "message": "Is it possible for a flake swarming task to end in error without any tries? \n\nIf so is this the best indication that the test does not exist?",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cb6217d_0dfe96d5",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-31T17:14:50Z",
+      "side": 1,
+      "message": "This should be\nif error and not output_json:\n  \u003cerror case\u003e\nif not output_json.per_iterations_data:\n  \u003canother error case\u003e\n\n\u003cGood case\u003e\nstatus \u003d COMPLETED\n... whatever else.",
+      "range": {
+        "startLine": 241,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 36
+      },
+      "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f71a3d08_ddbceaa7",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-31T17:14:50Z",
+      "side": 1,
+      "message": "Why is this still here if we\u0027re ignoring exit codes?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91da74d2_7915337e",
+        "filename": "appengine/findit/waterfall/test/process_base_swarming_task_result_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-08-31T17:14:50Z",
+      "side": 1,
+      "message": "Can you think of a case that validates this feature? Return code is 0 but the swarming task actually timed out. Return code 2 with all tests passing? Feel free to ignore if it\u0027s not applicable.",
+      "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
