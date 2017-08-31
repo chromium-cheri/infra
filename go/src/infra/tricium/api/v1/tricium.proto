@@ -52,7 +52,7 @@ message AnalyzeRequest {
   // API regardless of whether a consumer has been included in the request.
   Consumer consumer = 4;
 
-  // Gerrit details for a Gerrit consumer; change and revision.
+  // Gerrit details for a Gerrit consumer; change ID and revision.
   //
   // These fields are required if Gerrit is selected as consumer.
   string gerrit_change = 5;
@@ -69,8 +69,8 @@ message AnalyzeResponse {
 message ProgressRequest {
   // Run ID returned by an analyze request.
   //
-  // This field must be provided. If nothing else is provided, then
-  // all known progress for the run is returned.
+  // This field must be provided, unless a consumer is provided below.
+  // If nothing else is provided, then all known progress for the run is returned.
   string run_id = 1;
 
   // An optional analyzer name.
@@ -88,11 +88,28 @@ message ProgressRequest {
   //
   // NB! Currently not supported.
   Platform platform = 3;
+
+  // Consumer of the progress information.
+  //
+  // This field is optional. If included, consumer-specific fields will be considered
+  // when looking up progress information and the run ID can be excluded.
+  //
+  // Note that if a run ID is listed and a consumer. Then the run ID will be used.
+  Consumer consumer = 4;
+
+  // Gerrit details for the Gerrit consumer; project and change ID.
+  //
+  // These fields are required if Gerrit is selected as a consumer.
+  string gerrit_project = 5;
+  string gerrit_change = 6;
 }
 
 message ProgressResponse {
+  // ID of the run progress is reported for.
+  string run_id = 1;
+
   // Overall state for the run provided in the progress request.
-  State state = 1;
+  State state = 2;
 
   // Analyzer progress matching the requested progress report.
   //
@@ -100,7 +117,7 @@ message ProgressResponse {
   // for any selection of these, a subset is returned.
   //
   // NB! Selection of a subset is currently not supported.
-  repeated AnalyzerProgress analyzer_progress = 2;
+  repeated AnalyzerProgress analyzer_progress = 3;
 }
 
 message AnalyzerProgress {

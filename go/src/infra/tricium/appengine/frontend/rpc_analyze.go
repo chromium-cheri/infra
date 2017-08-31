@@ -148,6 +148,13 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 				t.Payload = b
 				return tq.Add(c, common.LauncherQueue, t)
 			},
+			// Map Gerrit change to run ID.
+			func() error {
+				if req.Consumer != tricium.Consumer_GERRIT {
+					return nil
+				}
+				// TODO(emso): store (gerrit change details: host, project~changeID, patch set ) -> run ID
+			},
 		}
 		return common.RunInParallel(ops)
 	}, &ds.TransactionOptions{XG: true})
