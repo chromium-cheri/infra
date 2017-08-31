@@ -94,6 +94,46 @@
     },
     {
       "key": {
+        "uuid": "ab3da155_0b6251e6",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-31T20:58:16Z",
+      "side": 1,
+      "message": "what if error but output_json is there if that\u0027 possible?",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 11
+      },
+      "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fc689c7_a02d3146",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-31T20:58:16Z",
+      "side": 1,
+      "message": "what if output_json is None?",
+      "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f71a3d08_ddbceaa7",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 2
