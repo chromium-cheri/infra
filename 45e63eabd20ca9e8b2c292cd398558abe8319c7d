@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5b95514d_9fa73cb0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-31T22:10:26Z",
+      "side": 1,
+      "message": "This would make the comment go over 80 chars. (Treating tabs as 8 spaces, make sure your gerrit preferences for go show tabs 8-char wide), hence the wrapping.",
+      "parentUuid": "b077826e_8233e0ee",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "45e63eabd20ca9e8b2c292cd398558abe8319c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dc98812_b166b429",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "45e63eabd20ca9e8b2c292cd398558abe8319c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc2bedd3_c9e4df8b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-31T22:10:26Z",
+      "side": 1,
+      "message": "same as above.",
+      "parentUuid": "3dc98812_b166b429",
+      "range": {
+        "startLine": 162,
+        "startChar": 3,
+        "endLine": 163,
+        "endChar": 18
+      },
+      "revId": "45e63eabd20ca9e8b2c292cd398558abe8319c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b36287cd_25253e32",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-31T22:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89eb37c0_6473c588",
+      "range": {
+        "startLine": 49,
+        "startChar": 17,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "45e63eabd20ca9e8b2c292cd398558abe8319c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "317c8a35_7b7aa255",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "7771f2b8_1cae42e0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-31T22:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "317c8a35_7b7aa255",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 16
+      },
+      "revId": "45e63eabd20ca9e8b2c292cd398558abe8319c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48b719cb_b3f6fb96",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "45e63eabd20ca9e8b2c292cd398558abe8319c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa45f5b9_b3fbc177",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-08-31T22:10:26Z",
+      "side": 1,
+      "message": "Moved to utils.go along with the const and functions at the bottom of this file.",
+      "parentUuid": "48b719cb_b3f6fb96",
+      "range": {
+        "startLine": 71,
+        "startChar": 26,
+        "endLine": 71,
+        "endChar": 37
+      },
+      "revId": "45e63eabd20ca9e8b2c292cd398558abe8319c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
