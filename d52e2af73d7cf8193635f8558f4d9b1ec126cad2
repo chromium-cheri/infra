@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "4a8ec1e4_359f504d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T23:18:53Z",
+      "side": 1,
+      "message": "This is for long-term, at least to begin with. The number 4 is from our experience -- there are usually 4 or less unique \u0026 reliable compile failures within a day that are caused by some culprit commits.",
+      "parentUuid": "fea3feee_78566cf6",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 40
+      },
+      "revId": "d52e2af73d7cf8193635f8558f4d9b1ec126cad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98343975_6bcb72cd",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T23:18:53Z",
+      "side": 1,
+      "message": "Do we always need this many? In most case, there should be only at most 1 commits to aduit at a time, if we run the cron job frequently enough.",
+      "range": {
+        "startLine": 153,
+        "startChar": 38,
+        "endLine": 153,
+        "endChar": 65
+      },
+      "revId": "d52e2af73d7cf8193635f8558f4d9b1ec126cad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5aecb7c_b5a4e6ed",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
         "patchSetId": 3

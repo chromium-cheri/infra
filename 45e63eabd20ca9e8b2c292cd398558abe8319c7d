@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "dd37dfb4_097eb680",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T23:18:53Z",
+      "side": 1,
+      "message": "Thanks, I made it 2 spaces...",
+      "parentUuid": "5b95514d_9fa73cb0",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "45e63eabd20ca9e8b2c292cd398558abe8319c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dc98812_b166b429",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
         "patchSetId": 2
