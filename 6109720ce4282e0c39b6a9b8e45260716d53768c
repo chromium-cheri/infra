@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "ded3835f_66554f0d",
+        "filename": "appengine/findit/services/compile_failure/extract_compile_signal.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T00:18:43Z",
+      "side": 1,
+      "message": "If it is set correctly for ninja json output, I don\u0027t know corner cases that the flag could not be trusted.",
+      "parentUuid": "dbe38ce2_b80f04c1",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 39
+      },
+      "revId": "6109720ce4282e0c39b6a9b8e45260716d53768c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5e28135_34f62ce5",
         "filename": "appengine/findit/services/compile_failure/extract_compile_signal.py",
         "patchSetId": 1
@@ -319,6 +343,30 @@
       "side": 1,
       "message": "COMPILE_FAILURE_LOG is a ninja json output. Or do you mean rename it?",
       "parentUuid": "8ea0c81b_9b7ba575",
+      "range": {
+        "startLine": 47,
+        "startChar": 58,
+        "endLine": 47,
+        "endChar": 77
+      },
+      "revId": "6109720ce4282e0c39b6a9b8e45260716d53768c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e7f2546_a8ab9ead",
+        "filename": "appengine/findit/services/compile_failure/test/extract_compile_signal_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T00:18:43Z",
+      "side": 1,
+      "message": "Yes, rename it for readability.",
+      "parentUuid": "4dd190e1_d49c93a6",
       "range": {
         "startLine": 47,
         "startChar": 58,
