@@ -10,7 +10,7 @@ from analysis.stacktrace import StacktraceBuffer
 
 class UMASamplingProfilerParser(object):
 
-  def Parse(self, stacks, subtree_root_depth, deps):
+  def Parse(self, stacks, subtree_root_depth, deps, subtree_id, root_id):
     """Parse the list of stacks provided by UMA into a ``Stacktrace`` object.
 
     Args:
@@ -41,8 +41,16 @@ class UMASamplingProfilerParser(object):
     Returns:
       ``Stacktrace`` object or ``None`` if the stacktrace is empty.
     """
-    filters = [callstack_filters.RemoveTopNFrames(subtree_root_depth)]
+    # TODO(wittman): Change the filtering logic to use the ``responsible`` field
+    # after old data has been re-generated
+    if _IncludeFrameAboveRoot(stacks, subtree_root_depth, subtree_id, root_id):
+      filter_depth = subtree_root_depth - 1
+    else:
+      filter_depth = subtree_root_depth
+
+    filters = [callstack_filters.RemoveTopNFrames(filter_depth)]
     stacktrace_buffer = StacktraceBuffer(filters=filters)
+
     for stack in stacks:
       # TODO(cweakliam) determine how best to calculate priority for a callstack
       # (or if I even need to)
@@ -56,3 +64,19 @@ class UMASamplingProfilerParser(object):
         stacktrace_buffer.AddFilteredStack(callstack_buffer)
 
     return stacktrace_buffer.ToStacktrace()
+
+
+def _IncludeFrameAboveRoot(stacks, subtree_root_depth, subtree_id, root_id):
+  """Should the frame above the root of the subtree be included?
+
+  Include the frame if the performance change is a total shift of execution
+  at the root (due for example to the root function being added, deleted, or
+  renamed). Uses a simple heuristic rule to determine if this is the case.
+  """
+  if subtree_root_depth == 0:
+    return False
+
+  root = stacks[0]['frames'][subtree_root_depth]
+  log_change_factor = root['log_change_factor']
+  return (subtree_id != root_id or
+          log_change_factor in (float('inf'), float('-inf')))

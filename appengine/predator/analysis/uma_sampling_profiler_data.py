@@ -99,7 +99,8 @@ class UMASamplingProfilerData(CrashData):
     """Parses ``subtree_stacks`` dict and returns ``Stacktrace`` object."""
     stacktrace = UMASamplingProfilerParser().Parse(
         self.subtree_stacks, self.subtree_root_depth,
-        self._dependency_analyzer.regression_version_deps)
+        self._dependency_analyzer.regression_version_deps,
+        self.subtree_id, self.subtree_root_id)
     if not stacktrace:
       logging.warning('Failed to parse the stacktrace %s',
                       self.subtree_stacks)

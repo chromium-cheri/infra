@@ -17,7 +17,8 @@ class UMASamplingProfilerParserTest(AnalysisTestCase):
     parser = UMASamplingProfilerParser()
     stacks = [{"frames": []}]
     deps = {'chrome/': Dependency('chrome/', 'https://repo', '1')}
-    self.assertIsNone(parser.Parse(stacks, 0, deps))
+    subtree_id = root_id = '6445CDB202274847'
+    self.assertIsNone(parser.Parse(stacks, 0, deps, subtree_id, root_id))
 
   def testParseStacktrace(self):
     """Tests successfully parsing a stacktrace with two stacks."""
@@ -48,7 +49,8 @@ class UMASamplingProfilerParserTest(AnalysisTestCase):
         },
     ]
     deps = {'chrome/': Dependency('chrome/', 'https://repo', '1')}
-    stacktrace = parser.Parse(stacks, 0, deps)
+    subtree_id = root_id = '6445CDB202274847'
+    stacktrace = parser.Parse(stacks, 0, deps, subtree_id, root_id)
 
     self.assertEqual(len(stacktrace), 2)
     self.assertEqual(len(stacktrace.stacks[0]), 2)
@@ -71,7 +73,8 @@ class UMASamplingProfilerParserTest(AnalysisTestCase):
         "filename": "chrome/app/chrome_exe_main_win.java",
     }]}]
     deps = {'chrome/': Dependency('chrome/', 'https://repo', '1')}
-    stacktrace = parser.Parse(stacks, 0, deps)
+    subtree_id = root_id = '6445CDB202274847'
+    stacktrace = parser.Parse(stacks, 0, deps, subtree_id, root_id)
     self.assertEqual(stacktrace.stacks[0].language_type, LanguageType.JAVA)
 
   def testFilterFramesBeforeSubtree(self):
@@ -91,7 +94,11 @@ class UMASamplingProfilerParserTest(AnalysisTestCase):
     ]
     deps = {'chrome/': Dependency('chrome/', 'https://repo', '1')}
 
-    stacktrace = parser.Parse(subtree_stacks, subtree_root_depth, deps)
+    # Testing a normal case, where just the subtree is included
+    subtree_id = root_id = '6445CDB202274847'
+
+    stacktrace = parser.Parse(subtree_stacks, subtree_root_depth, deps,
+                              subtree_id, root_id)
 
     filtered_stacks = (
         CallStack(0, [
@@ -103,5 +110,29 @@ class UMASamplingProfilerParserTest(AnalysisTestCase):
             ProfilerStackFrame(3, 0.1, 0.1, True),
             ProfilerStackFrame(4, 0.1, 0.1, True),
         ]),
+    )
+    self.assertEqual(stacktrace.stacks, filtered_stacks)
+
+    # Testing a 'shift' case (i.e. where execution time has shifted from one
+    # child function to another), in which case the subtree and one extra node
+    # above it should be included
+    subtree_id = 'DA1946EFCDE27CDE'
+    root_id = '6445CDB202274847'
+
+    stacktrace = parser.Parse(subtree_stacks, subtree_root_depth, deps,
+                              subtree_id, root_id)
+
+    filtered_stacks = (
+      CallStack(0, [
+        ProfilerStackFrame(1, 0.0, 0.0, False), # extra node
+        ProfilerStackFrame(2, 0.1, 0.1, True),
+        ProfilerStackFrame(3, 0.1, 0.1, True),
+      ]),
+      CallStack(0, [
+        ProfilerStackFrame(1, 0.0, 0.0, False), # extra node
+        ProfilerStackFrame(2, 0.1, 0.1, True),
+        ProfilerStackFrame(3, 0.1, 0.1, True),
+        ProfilerStackFrame(4, 0.1, 0.1, True),
+      ]),
     )
     self.assertEqual(stacktrace.stacks, filtered_stacks)
