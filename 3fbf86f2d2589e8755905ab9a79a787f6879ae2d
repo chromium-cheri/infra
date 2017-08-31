@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba8ab2b3_5ceec1c6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T23:46:41Z",
+      "side": 1,
+      "message": "We also have auditCompletedWithViolatoin?",
+      "range": {
+        "startLine": 130,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 42
+      },
+      "revId": "3fbf86f2d2589e8755905ab9a79a787f6879ae2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cee2a06_d2499cba",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T23:46:41Z",
+      "side": 1,
+      "message": "(also commented in the other CL) We don\u0027t always need this many jobs or workers. In most cases (assuming that the cron jobs is running frequently enough), we just need 1 for Findit, and maybe 3 or 4 if more robot accounts are added. It depends on how many commits we retrieve from the datastore.",
+      "range": {
+        "startLine": 157,
+        "startChar": 17,
+        "endLine": 157,
+        "endChar": 27
+      },
+      "revId": "3fbf86f2d2589e8755905ab9a79a787f6879ae2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
