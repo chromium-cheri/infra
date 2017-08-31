@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "074c31db_357a71b6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T03:33:10Z",
+      "side": 1,
+      "message": "In the config, we already have baserepourl and branch. This has to be fixed.",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 35
+      },
+      "revId": "121dcd09e926876e8b3e9f04ffd2b766b391b5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "811fc442_7ad84031",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T03:33:10Z",
+      "side": 1,
+      "message": "You may want the commit message as well to extract the build url.",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 33
+      },
+      "revId": "121dcd09e926876e8b3e9f04ffd2b766b391b5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4a9a479_047fc467",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T03:33:10Z",
+      "side": 1,
+      "message": "You may check my previous comment on what info should be in this map.",
+      "range": {
+        "startLine": 14,
+        "startChar": 24,
+        "endLine": 19,
+        "endChar": 3
+      },
+      "revId": "121dcd09e926876e8b3e9f04ffd2b766b391b5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "998fb684_a39494b4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T03:33:10Z",
+      "side": 1,
+      "message": "Is it possible to return in place here?",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 67
+      },
+      "revId": "121dcd09e926876e8b3e9f04ffd2b766b391b5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
