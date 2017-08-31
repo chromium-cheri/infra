@@ -49,6 +49,52 @@
     },
     {
       "key": {
+        "uuid": "366847b8_ccb6349b",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-31T04:48:55Z",
+      "side": 1,
+      "message": "+1, also it doesn\u0027t look like the code here is changing the data points so copying is unnecessary",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "5165ddc2cf406de8b183a17c985c701fa0b1944d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ecfd451e_4535e735",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-08-31T04:48:55Z",
+      "side": 1,
+      "message": "shouldn\u0027t all data points have iterations set by the time they get appended?",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 39
+      },
+      "revId": "5165ddc2cf406de8b183a17c985c701fa0b1944d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0195a6ac_5a815496",
         "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
         "patchSetId": 1
