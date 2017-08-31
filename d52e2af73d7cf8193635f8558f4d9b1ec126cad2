@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fea3feee_78566cf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-31T22:26:53Z",
+      "side": 1,
+      "message": "where does this number come from? Is this just a demo rule to show that it\u0027s working, or do you intend to keep this long-term?",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 40
+      },
+      "revId": "d52e2af73d7cf8193635f8558f4d9b1ec126cad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5aecb7c_b5a4e6ed",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-31T22:26:53Z",
+      "side": 1,
+      "message": "use KeyForObj; KeyForObjErr should be used when the thing you\u0027re passing in isn\u0027t statically known to be a valid argument. In this case *RepoConfig is always valid to pass, so KeyForObj is fine.",
+      "range": {
+        "startLine": 98,
+        "startChar": 15,
+        "endLine": 98,
+        "endChar": 27
+      },
+      "revId": "d52e2af73d7cf8193635f8558f4d9b1ec126cad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7cd4508_92f62cea",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-31T22:26:53Z",
+      "side": 1,
+      "message": "I would even consider making `cr-audit-commits/rules` a package which only exports RuleFunc\u0027s. Then you\u0027d see rule.AutoCommitsPerDay in the code above, and it would would look schniiceee 😋 .",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "d52e2af73d7cf8193635f8558f4d9b1ec126cad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "145597b4_25bc93f7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-31T22:26:53Z",
+      "side": 1,
+      "message": "Recommend using a different const block for enums. e.g.\n\nconst Max..PerDay \u003d 4\n\nconst (\n  ... Role \u003d iota\n  ...\n)",
+      "revId": "d52e2af73d7cf8193635f8558f4d9b1ec126cad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb77fcf_fbbb3f23",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-31T22:26:53Z",
+      "side": 1,
+      "message": "typically we put the type before the enum values.",
+      "revId": "d52e2af73d7cf8193635f8558f4d9b1ec126cad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bd7d814_c34ce88c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-31T22:26:53Z",
+      "side": 1,
+      "message": "avoid labels",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 4
+      },
+      "revId": "d52e2af73d7cf8193635f8558f4d9b1ec126cad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c7ed2da_994e32b0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-31T22:26:53Z",
+      "side": 1,
+      "message": "return counter",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 13
+      },
+      "revId": "d52e2af73d7cf8193635f8558f4d9b1ec126cad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7238e522_53c55a15",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-08-31T22:26:53Z",
+      "side": 1,
+      "message": "AutoCommitsPerDay is a RuleFunc which....",
+      "range": {
+        "startLine": 79,
+        "startChar": 3,
+        "endLine": 79,
+        "endChar": 20
+      },
+      "revId": "d52e2af73d7cf8193635f8558f4d9b1ec126cad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
