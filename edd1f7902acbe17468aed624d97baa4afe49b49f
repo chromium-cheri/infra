@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "3c731f27_3a71ac1a",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-08-31T00:38:48Z",
+      "side": 1,
+      "message": "wdyt s/helps/is thread safe helper/g",
+      "range": {
+        "startLine": 12,
+        "startChar": 20,
+        "endLine": 12,
+        "endChar": 25
+      },
+      "revId": "edd1f7902acbe17468aed624d97baa4afe49b49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e2f4aa3_220bc3f0",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-08-31T00:38:48Z",
+      "side": 1,
+      "message": "if Client isn\u0027t thread safe, but you want to protect it with lock of this helper instance, then the client itself should be embedded into the helper -\u003e then lock really does protect from multi-threaded access in a neat encapsulation.",
+      "range": {
+        "startLine": 14,
+        "startChar": 53,
+        "endLine": 14,
+        "endChar": 78
+      },
+      "revId": "edd1f7902acbe17468aed624d97baa4afe49b49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "505368a4_5e6100f0",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-08-31T00:38:48Z",
+      "side": 1,
+      "message": "imo, comment not necessary. you are locking for id_counter increments as well and the reasons for doing so are obvious :)",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 78
+      },
+      "revId": "edd1f7902acbe17468aed624d97baa4afe49b49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dc7b68b_b4d5a5b7",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-08-31T00:38:48Z",
+      "side": 1,
+      "message": "I think this shouldn\u0027t be here.\n\nIn CQ code (async_push.py) the code is meant to ignore failures and let CQ proceed its work. However, the interface or documentation of this class says nothing about ignoring bq_client which is None.\n\nInstead, users of this helper class that want to have \"ignore error\" should have these 3 lines themselves explicitly.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "edd1f7902acbe17468aed624d97baa4afe49b49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ce74195_c701ee76",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-08-31T00:38:48Z",
+      "side": 1,
+      "message": "for efficiency, these 2 lines can be moved into `with self._lock` to avoid needless acquire/release for each row.",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 57
+      },
+      "revId": "edd1f7902acbe17468aed624d97baa4afe49b49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0306dcec_1bd880f9",
         "filename": "infra/libs/bigquery/helper.py",
         "patchSetId": 5
