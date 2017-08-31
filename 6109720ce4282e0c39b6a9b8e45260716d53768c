@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "3265c9c8_e17a4dd6",
+        "filename": "appengine/findit/services/compile_failure/extract_compile_signal.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-31T00:26:23Z",
+      "side": 1,
+      "message": "Added a TODO.",
+      "parentUuid": "ded3835f_66554f0d",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 39
+      },
+      "revId": "6109720ce4282e0c39b6a9b8e45260716d53768c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5e28135_34f62ce5",
         "filename": "appengine/findit/services/compile_failure/extract_compile_signal.py",
         "patchSetId": 1
@@ -376,6 +400,30 @@
       "revId": "6109720ce4282e0c39b6a9b8e45260716d53768c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85d068d6_bb6459a7",
+        "filename": "appengine/findit/services/compile_failure/test/extract_compile_signal_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-08-31T00:26:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e7f2546_a8ab9ead",
+      "range": {
+        "startLine": 47,
+        "startChar": 58,
+        "endLine": 47,
+        "endChar": 77
+      },
+      "revId": "6109720ce4282e0c39b6a9b8e45260716d53768c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
