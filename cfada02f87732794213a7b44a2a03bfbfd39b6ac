@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82be3ba5_7d067c67",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-08-31T23:55:40Z",
+      "side": 1,
+      "message": "Wondering if this could just be test_failure?",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "cfada02f87732794213a7b44a2a03bfbfd39b6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
