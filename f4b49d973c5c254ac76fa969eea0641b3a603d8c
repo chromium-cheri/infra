@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a22363b_79a14fd7",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-01T00:45:44Z",
+      "side": 1,
+      "message": "suggestion:\n  True if `path` still has direct children and False otherwise.",
+      "range": {
+        "startLine": 469,
+        "startChar": 9,
+        "endLine": 469,
+        "endChar": 58
+      },
+      "revId": "f4b49d973c5c254ac76fa969eea0641b3a603d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86cdd68d_7ff266d2",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-01T00:45:44Z",
+      "side": 1,
+      "message": "if any(p\u003d\u003dpath for p in PACKAGES_TO_VENDOR_COMPLETELY):\n  return len(os.listdir(os.path.root.join(root, path))\n\nisn\u0027t this just as correct and yet easier to read?",
+      "revId": "f4b49d973c5c254ac76fa969eea0641b3a603d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
