@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f177619b_6c9222c2",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-01T22:43:09Z",
+      "side": 1,
+      "message": "nit: newline for dot packages so it has its own import section at the bottom of the import list.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 45
+      },
+      "revId": "cbd441e9653d1cb49c46eba78d463fc33e970b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a17bee36_3714a299",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-01T22:43:09Z",
+      "side": 1,
+      "message": "nooooo - Convey defines test structure, and should be located in the test itself. What you want here is an assertion, which takes the form:\n\nfunc shouldHavePut(actual interface{}, expected ...interface{}) string\n\nAn assertion returns empty string if everything went well, and error text otherwise.\n\nThen, elsewhere, you can go:\n\nSo(u, shouldHavePut, []fakeEvent{{}})\n\nYour body would open w/ type assertions and then operate:\n\nfunc shouldHavePut(actual interface{}, expected ...interface{}) string {\n u :\u003d actual.(mockUploader)\n\n  select {\n  case got :\u003d \u003c-u:\n    return ShouldResemble(got, expected)\n  case \u003c-time.After(...):\n    return \"timed out waiting for upload\"\n  }\n}",
+      "revId": "cbd441e9653d1cb49c46eba78d463fc33e970b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c0fb871_cac3a80b",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-01T22:43:09Z",
+      "side": 1,
+      "message": "Use:\n\nSo(bu.pending, ShouldHaveLength, 1)\n\n(here and elsewhere)",
+      "range": {
+        "startLine": 63,
+        "startChar": 5,
+        "endLine": 63,
+        "endChar": 36
+      },
+      "revId": "cbd441e9653d1cb49c46eba78d463fc33e970b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66bf94af_c26192d1",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-01T22:43:09Z",
+      "side": 1,
+      "message": "Use ShouldHaveSameTypeAs\n\nSo(bu.pending[0], ShouldHaveSameTypeAs, fakeEvent{})",
+      "range": {
+        "startLine": 185,
+        "startChar": 5,
+        "endLine": 185,
+        "endChar": 36
+      },
+      "revId": "cbd441e9653d1cb49c46eba78d463fc33e970b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f47356fe_8f41abea",
+        "filename": "go/src/infra/libs/eventupload/insertid_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-01T22:43:09Z",
+      "side": 1,
+      "message": "nit: I would just combine these Convey statements:\n\n\"When Generate is called %d time(s), the value of the counter should be %d\"",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 75
+      },
+      "revId": "cbd441e9653d1cb49c46eba78d463fc33e970b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
