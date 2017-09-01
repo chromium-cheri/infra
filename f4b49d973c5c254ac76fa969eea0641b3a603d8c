@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0231dbde_d3fa4655",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-09-01T00:58:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a22363b_79a14fd7",
+      "range": {
+        "startLine": 469,
+        "startChar": 9,
+        "endLine": 469,
+        "endChar": 58
+      },
+      "revId": "f4b49d973c5c254ac76fa969eea0641b3a603d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86cdd68d_7ff266d2",
         "filename": "go/deps.py",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "f4b49d973c5c254ac76fa969eea0641b3a603d8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d0a007a_41005355",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-09-01T00:58:10Z",
+      "side": 1,
+      "message": "Discussed offline. We still need to traverse the subtree to drop +x from files.",
+      "parentUuid": "86cdd68d_7ff266d2",
+      "revId": "f4b49d973c5c254ac76fa969eea0641b3a603d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
