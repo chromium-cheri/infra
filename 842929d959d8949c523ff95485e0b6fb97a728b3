@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8d2c093_4326d9f4",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-01T20:42:00Z",
+      "side": 1,
+      "message": "Just do \"logging.Errorf\" (here and elsewhere)",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 12
+      },
+      "revId": "842929d959d8949c523ff95485e0b6fb97a728b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71bab1a8_51d5a11c",
+        "filename": "go/src/infra/libs/eventupload/insertid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-01T20:42:00Z",
+      "side": 1,
+      "message": "You can still use \"log\" here, since it\u0027s startup code.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "842929d959d8949c523ff95485e0b6fb97a728b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
