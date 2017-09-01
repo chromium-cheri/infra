@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fa809a45_69fad192",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-01T19:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e5fbb2a_b5ec0901",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 265
+      },
+      "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "491374ec_bf34a2fb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f562f589_0203181f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-01T19:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "491374ec_bf34a2fb",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 128
+      },
+      "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c589472d_5434e8a1",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-01T19:49:19Z",
+      "side": 1,
+      "message": "\"Tries\" \u003d\u003d iterations that were run. If no iterations run and no error, then the test does not exist. The problem before was the \"no error\" part was not accurately being determined.",
+      "parentUuid": "79dd0348_d9077441",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cb6217d_0dfe96d5",
         "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2017-08-31T17:14:50Z",
       "side": 1,
       "message": "This should be\nif error and not output_json:\n  \u003cerror case\u003e\nif not output_json.per_iterations_data:\n  \u003canother error case\u003e\n\n\u003cGood case\u003e\nstatus \u003d COMPLETED\n... whatever else.",
+      "range": {
+        "startLine": 241,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 36
+      },
+      "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fcb69fb_af612d83",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-01T19:49:19Z",
+      "side": 1,
+      "message": "It should indeed be error or not output_json to account for in case error was not detected in GetSwarmingTaskFailureLog, it should still have output_json. If no output_json, then something is definitely wrong and we can\u0027t proceed reliably.\n\nMoved the task.status \u003d analysis_status.COMPLETED to a more clear location",
+      "parentUuid": "4cb6217d_0dfe96d5",
       "range": {
         "startLine": 241,
         "startChar": 8,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "4cf669b2_672d5ded",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-01T19:49:19Z",
+      "side": 1,
+      "message": "Looking at swarming_util.GetSwarmingTaskFailureLog it doesn\u0027t look like we can get a value for both, either (None, None), (None, error), or (value, None)",
+      "parentUuid": "ab3da155_0b6251e6",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 11
+      },
+      "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5fc689c7_a02d3146",
         "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
         "patchSetId": 2
@@ -131,6 +251,24 @@
       "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10eb2008_732e0efb",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-01T19:49:19Z",
+      "side": 1,
+      "message": "The above \"if error or not output_json\" should handle that case and bail out already",
+      "parentUuid": "5fc689c7_a02d3146",
+      "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "4753515c_00ea9fb4",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-01T19:49:19Z",
+      "side": 1,
+      "message": "good catch",
+      "parentUuid": "f71a3d08_ddbceaa7",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91da74d2_7915337e",
         "filename": "appengine/findit/waterfall/test/process_base_swarming_task_result_pipeline_test.py",
         "patchSetId": 2
@@ -171,6 +333,24 @@
       "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d962d49e_bf726308",
+        "filename": "appengine/findit/waterfall/test/process_base_swarming_task_result_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-01T19:49:19Z",
+      "side": 1,
+      "message": "Return code 2 with all tests passing sounds like an invalid case, but technically possible. Since it\u0027s up to the underlying process that runs the tests to return exit code 2, something else could have gone wrong at the last step such that the test results are still good but it failed to do some arbitrary other thing at the end and thus complaining with exit code 2. In that case we should still treat it as ok since we got what we wanted and ignore exit codes now.\n\nI will leave this test as is for now",
+      "parentUuid": "91da74d2_7915337e",
+      "revId": "152b13dc0019e5ec738bd149cd1362a29b098a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
