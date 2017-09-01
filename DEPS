@@ -2,7 +2,7 @@ vars = {
   # npm_modules.git is special: we can't check it out on Windows because paths
   # there are too long for Windows. Instead we use 'deps_os' gclient feature to
   # checkout it out only on Linux and Mac.
-  "npm_modules_revision": "b10e41826d58b2b00c1f37e34fc42049c2ac0dd5",
+  "npm_modules_revision": "60819d836f634c692047e75bffec12ccfb915e32",
 }
 
 deps = {
