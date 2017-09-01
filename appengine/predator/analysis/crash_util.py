@@ -88,6 +88,9 @@ def IndexFramesWithCrashedGroup(stacktrace, crashed_group_factory,
 
   for stack in stacktrace.stacks:
     for frame in stack.frames:
+      if frame.dep_path is None:
+        continue
+
       dep_path = (frame.dep_path[:-1] if frame.dep_path.endswith('/') else
                   frame.dep_path)
       if dep_path not in dependencies:
