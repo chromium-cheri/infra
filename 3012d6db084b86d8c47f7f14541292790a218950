@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddbd1abc_1f154cfe",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-09-01T13:46:50Z",
+      "side": 1,
+      "message": "insert_id \u003d \u0027%s:%s:%d\u0027 % (\n    prefix or os.urandom(4).encode(\u0027hex\u0027), self._now(), self._id_counter)",
+      "revId": "3012d6db084b86d8c47f7f14541292790a218950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
