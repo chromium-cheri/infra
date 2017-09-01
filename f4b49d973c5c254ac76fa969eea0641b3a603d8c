@@ -81,6 +81,24 @@
       "revId": "f4b49d973c5c254ac76fa969eea0641b3a603d8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e91f7497_b3334b44",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-01T01:07:28Z",
+      "side": 1,
+      "message": "ah, it\u0027s not as correct as Vadim pointed out, chmod won\u0027t be applied any more.",
+      "parentUuid": "86cdd68d_7ff266d2",
+      "revId": "f4b49d973c5c254ac76fa969eea0641b3a603d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
