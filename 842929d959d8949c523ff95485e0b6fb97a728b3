@@ -25,6 +25,74 @@
     },
     {
       "key": {
+        "uuid": "a7d820a0_da425954",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-01T20:48:15Z",
+      "side": 1,
+      "message": "typical usage of the logging library in this case is\n\n  logging.WithError(err).Errorf(ctx, \"eventupload: metric.Counter.Add failed\")\n\nif it is not an error, but, say, just info, then logging.Infof(ctx, \"something happened\")",
+      "revId": "842929d959d8949c523ff95485e0b6fb97a728b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "595c37a4_88370f62",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-01T20:48:15Z",
+      "side": 1,
+      "message": "logging.Errorf(ctx, ...)",
+      "revId": "842929d959d8949c523ff95485e0b6fb97a728b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76a35228_bacc3d63",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-01T20:48:15Z",
+      "side": 1,
+      "message": "typically in Go, if a function returns an error, then the other return values are ignored, and that\u0027s what prepareSrc and its callers used to do, i.e. the caller of prepareSrc ignores the prepared if there is an error. Yet we continue the iteration here.\n\nI recommend to just return the error if Generate returns one. And then you can use :\u003d @L194",
+      "revId": "842929d959d8949c523ff95485e0b6fb97a728b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "384163d5_0a78ae28",
+        "filename": "go/src/infra/libs/eventupload/insertid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-01T20:48:15Z",
+      "side": 1,
+      "message": "defaultPrefix\u0027s level of abstraction encapsulates the fact that it is derived from the hostname. I think the error should keep the same level of abstraction, i.e. not expose this fact. Also for a reader that does not know that defaultPrefix is derived from the hostname, the connection between defaultPrefix and hostnameError is not obvious.\n\nplease rename to defaultPrefixError",
+      "revId": "842929d959d8949c523ff95485e0b6fb97a728b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71bab1a8_51d5a11c",
         "filename": "go/src/infra/libs/eventupload/insertid.go",
         "patchSetId": 1
@@ -42,6 +110,47 @@
         "endLine": 26,
         "endChar": 21
       },
+      "revId": "842929d959d8949c523ff95485e0b6fb97a728b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26057150_fb814a00",
+        "filename": "go/src/infra/libs/eventupload/insertid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-01T20:48:15Z",
+      "side": 1,
+      "message": "since this library strives to be general purpose, I\u0027ve recommended against it because a library user may not want the lib to log anything if it didn\u0027t ask. E.g. imagine that whenever an appengine VM instance starts, it logs an error to STDERR, which results in an error in the cloud logging. Or some other weird case. I think saving the error is the right approach, it is least invasive",
+      "parentUuid": "71bab1a8_51d5a11c",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "842929d959d8949c523ff95485e0b6fb97a728b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4822554e_eb3eb9c7",
+        "filename": "go/src/infra/libs/eventupload/insertid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-01T20:48:15Z",
+      "side": 1,
+      "message": "please return the error right away if there is one, so we don\u0027t increment the counter for no reason",
       "revId": "842929d959d8949c523ff95485e0b6fb97a728b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
