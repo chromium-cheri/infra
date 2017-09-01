@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4de7f002_1b1ae960",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-01T22:59:30Z",
+      "side": 1,
+      "message": "You could still have 10 workers, but use a min(MAXWorkders, (len(commitsToBeAudited) + 1) / 2) to scale up as needed.\n\nThe handler function could estimate the number and pass it over to this function.",
+      "range": {
+        "startLine": 169,
+        "startChar": 17,
+        "endLine": 169,
+        "endChar": 27
+      },
+      "revId": "e1848943a2316b7eece3dbe5c0feb4c2a7ef9fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
