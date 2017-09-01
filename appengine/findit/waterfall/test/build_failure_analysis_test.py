@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 from datetime import datetime
+import logging
 import mock
 
 from common.waterfall import failure_type
@@ -19,6 +20,7 @@ from model import result_status
 from model.wf_analysis import WfAnalysis
 from model.wf_suspected_cl import WfSuspectedCL
 from waterfall import build_failure_analysis
+from waterfall import waterfall_config
 from waterfall.failure_signal import FailureSignal
 from waterfall.test import wf_testcase
 
@@ -624,37 +626,7 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     # +1 rolled third_party/dep1/ and src/third_party/dep1/f.cc was in log.
     self.assertEqual(1, justification['score'])
 
-  def testAnalyzeSuccessfulBuild(self):
-    failure_info = {
-        'failed': False,
-    }
-    result, suspected_cls = build_failure_analysis.AnalyzeBuildFailure(
-        failure_info, change_logs=None, deps_info=None, failure_signals=None)
-    self.assertEqual(0, len(result['failures']))
-    self.assertEqual([], suspected_cls)
-
-  def testAnalyzeBuildWithoutValidChromiumRevision(self):
-    failure_info = {
-        'failed': True,
-        'chromium_revision': None,
-    }
-    result, suspected_cls = build_failure_analysis.AnalyzeBuildFailure(
-        failure_info, change_logs=None, deps_info=None, failure_signals=None)
-    self.assertEqual(0, len(result['failures']))
-    self.assertEqual([], suspected_cls)
-
-  def testAnalyzeBuildWithInfraFailure(self):
-    failure_info = {
-        'failed': True,
-        'failure_type': failure_type.INFRA,
-        'chromium_revision': '00baf00ba',
-    }
-    result, suspected_cls = build_failure_analysis.AnalyzeBuildFailure(
-        failure_info, change_logs=None, deps_info=None, failure_signals=None)
-    self.assertEqual(0, len(result['failures']))
-    self.assertEqual([], suspected_cls)
-
-  def testAnalyzeBuildFailure(self):
+  def testAnalyzeTestBuildFailure(self):
     failure_info = {
         'master_name': 'm',
         'builder_name': 'b',
@@ -827,13 +799,14 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
         'top_score': 5
     }]
 
-    analysis_result, suspected_cls = build_failure_analysis.AnalyzeBuildFailure(
-        failure_info, change_logs, deps_info, failure_signals_json)
+    analysis_result, suspected_cls = (
+        build_failure_analysis.AnalyzeTestBuildFailure(
+            failure_info, change_logs, deps_info, failure_signals_json))
 
     self.assertEqual(expected_analysis_result, analysis_result)
     self.assertEqual(sorted(expected_suspected_cl), sorted(suspected_cls))
 
-  def testAnalyzeBuildFailurebyDependencies(self):
+  def testAnalyzeCompileFailureByDependencies(self):
     failure_info = {
         'master_name': 'm',
         'builder_name': 'b',
@@ -846,11 +819,6 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
                 'current_failure': 99,
                 'first_failure': 98,
             },
-            'b': {
-                'current_failure': 99,
-                'first_failure': 98,
-                'last_pass': 96,
-            },
         },
         'builds': {
             '99': {
@@ -858,12 +826,6 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
             },
             '98': {
                 'blame_list': ['r98_1'],
-            },
-            '97': {
-                'blame_list': ['r97_1'],
-            },
-            '96': {
-                'blame_list': ['r96_1', 'r96_2'],
             },
         }
     }
@@ -901,33 +863,6 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
                 },
             ],
         },
-        'r97_1': {
-            'revision':
-                'r97_1',
-            'touched_files': [
-                {
-                    'change_type': ChangeType.ADD,
-                    'old_path': '/dev/null',
-                    'new_path': 'x/y/f99_1.cc'
-                },
-                {
-                    'change_type': ChangeType.MODIFY,
-                    'old_path': 'a/b/f99_1.cc',
-                    'new_path': 'a/b/f99_1.cc'
-                },
-            ],
-        },
-        'r96_1': {
-            'revision':
-                'r96_1',
-            'touched_files': [
-                {
-                    'change_type': ChangeType.MODIFY,
-                    'old_path': 'a/b/f96_1.cc',
-                    'new_path': 'a/b/f96_1.cc'
-                },
-            ],
-        },
     }
     deps_info = {}
     failure_signals_json = {
@@ -936,11 +871,6 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
             'failed_edges': [{
                 'dependencies': ['src/a/b/f99_2.cc']
             }]
-        },
-        'b': {
-            'files': {
-                'x/y/f99_1.cc': []
-            },
         },
     }
     expected_analysis_result = {
@@ -981,26 +911,6 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
             }],
             'use_ninja_dependencies':
                 True,
-        }, {
-            'step_name':
-                'b',
-            'supported':
-                True,
-            'first_failure':
-                98,
-            'last_pass':
-                96,
-            'suspected_cls': [{
-                'build_number': 97,
-                'repo_name': 'chromium',
-                'revision': 'r97_1',
-                'commit_position': None,
-                'url': None,
-                'score': 5,
-                'hints': {
-                    'added x/y/f99_1.cc (and it was in log)': 5,
-                },
-            }],
         }]
     }
 
@@ -1013,24 +923,16 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
             'compile': []
         },
         'top_score': 2
-    }, {
-        'repo_name': 'chromium',
-        'revision': 'r97_1',
-        'commit_position': None,
-        'url': None,
-        'failures': {
-            'b': []
-        },
-        'top_score': 5
     }]
 
-    analysis_result, suspected_cls = build_failure_analysis.AnalyzeBuildFailure(
-        failure_info, change_logs, deps_info, failure_signals_json)
+    analysis_result, suspected_cls = (
+        build_failure_analysis.AnalyzeCompileFailure(
+            failure_info, change_logs, deps_info, failure_signals_json))
 
     self.assertEqual(expected_analysis_result, analysis_result)
     self.assertEqual(sorted(expected_suspected_cl), sorted(suspected_cls))
 
-  def testAnalyzeBuildFailureRecordNewSuspectedCls(self):
+  def testAnalyzeTestBuildFailureRecordNewSuspectedCls(self):
     failure_info = {
         'master_name': 'm',
         'builder_name': 'b',
@@ -1042,12 +944,7 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
             'compile': {
                 'current_failure': 99,
                 'first_failure': 98,
-            },
-            'b': {
-                'current_failure': 99,
-                'first_failure': 98,
-                'last_pass': 96,
-            },
+            }
         },
         'builds': {
             '99': {
@@ -1055,13 +952,7 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
             },
             '98': {
                 'blame_list': ['r98_1'],
-            },
-            '97': {
-                'blame_list': ['r97_1'],
-            },
-            '96': {
-                'blame_list': ['r96_1', 'r96_2'],
-            },
+            }
         }
     }
     change_logs = {
@@ -1098,33 +989,6 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
                 },
             ],
         },
-        'r97_1': {
-            'revision':
-                'r97_1',
-            'touched_files': [
-                {
-                    'change_type': ChangeType.ADD,
-                    'old_path': '/dev/null',
-                    'new_path': 'x/y/f99_1.cc'
-                },
-                {
-                    'change_type': ChangeType.MODIFY,
-                    'old_path': 'a/b/f99_1.cc',
-                    'new_path': 'a/b/f99_1.cc'
-                },
-            ],
-        },
-        'r96_1': {
-            'revision':
-                'r96_1',
-            'touched_files': [
-                {
-                    'change_type': ChangeType.MODIFY,
-                    'old_path': 'a/b/f96_1.cc',
-                    'new_path': 'a/b/f96_1.cc'
-                },
-            ],
-        },
     }
     deps_info = {}
     failure_signals_json = {
@@ -1135,11 +999,6 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
             'failed_edges': [{
                 'dependencies': ['src/a/b/f99_2.cc']
             }]
-        },
-        'b': {
-            'files': {
-                'x/y/f99_1.cc': []
-            },
         },
     }
     expected_analysis_result = {
@@ -1176,24 +1035,144 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
                          2,
                 },
             }],
-        }, {
+        }]
+    }
+
+    expected_suspected_cl = [{
+        'repo_name': 'chromium',
+        'revision': 'r99_2',
+        'commit_position': None,
+        'url': None,
+        'failures': {
+            'compile': []
+        },
+        'top_score': 2
+    }]
+
+    analysis_result, suspected_cls = (
+        build_failure_analysis.AnalyzeCompileFailure(
+            failure_info, change_logs, deps_info, failure_signals_json))
+
+    self.assertEqual(expected_analysis_result, analysis_result)
+    self.assertEqual(sorted(expected_suspected_cl), sorted(suspected_cls))
+
+  @mock.patch.object(logging, 'debug')
+  def testAnalyzeCompileFailureNoCompileFailure(self, mock_logging):
+    failure_info = {'failed_steps': {'a': {}}}
+    analysis_result, _ = (build_failure_analysis.AnalyzeCompileFailure(
+        failure_info, None, None, None))
+    self.assertEqual({'failures': []}, analysis_result)
+    mock_logging.assert_has_called_with(
+        'No failed compile step when analyzing a compile failure.')
+
+  @mock.patch.object(
+      build_failure_analysis,
+      '_InitializeStepLevelResult',
+      return_value={'supported': False})
+  def testAnalyzeCompileFailureNotSupported(self, _):
+    failure_info = {
+        'master_name': 'm',
+        'failed_steps': {
+            'compile': {
+                'current_failure': 123,
+                'first_failure': 121
+            }
+        },
+        'builds': {}
+    }
+    analysis_result, _ = (build_failure_analysis.AnalyzeCompileFailure(
+        failure_info, None, None, None))
+    self.assertEqual({'failures': []}, analysis_result)
+
+  @mock.patch.object(
+      waterfall_config,
+      'GetDownloadBuildDataSettings',
+      return_value={'use_ninja_output_log': False})
+  def testAnalyzeCompileFailureNotUsingNinjaOutput(self, _):
+    failure_info = {
+        'master_name': 'm',
+        'builder_name': 'b',
+        'build_number': 99,
+        'failure_type': failure_type.COMPILE,
+        'failed': True,
+        'chromium_revision': 'r99_2',
+        'failed_steps': {
+            'compile': {
+                'current_failure': 99,
+                'first_failure': 98,
+            }
+        },
+        'builds': {
+            '99': {
+                'blame_list': ['r99_1', 'r99_2'],
+            },
+            '98': {
+                'blame_list': ['r98_1'],
+            }
+        }
+    }
+    change_logs = {
+        'r99_1': {
+            'revision':
+                'r99_1',
+            'touched_files': [
+                {
+                    'change_type': ChangeType.MODIFY,
+                    'old_path': 'a/b/f99_1.cc',
+                    'new_path': 'a/b/f99_1.cc'
+                },
+            ],
+        },
+        'r99_2': {
+            'revision':
+                'r99_2',
+            'touched_files': [
+                {
+                    'change_type': ChangeType.MODIFY,
+                    'old_path': 'a/b/f99_2.cc',
+                    'new_path': 'a/b/f99_2.cc'
+                },
+            ],
+        },
+        'r98_1': {
+            'revision':
+                'r98_1',
+            'touched_files': [
+                {
+                    'change_type': ChangeType.MODIFY,
+                    'old_path': 'y/z/f98.cc',
+                    'new_path': 'y/z/f98.cc'
+                },
+            ],
+        },
+    }
+    deps_info = {}
+    failure_signals_json = {
+        'compile': {
+            'files': {
+                'src/a/b/f99_2.cc': [],
+            },
+        },
+    }
+    expected_analysis_result = {
+        'failures': [{
             'step_name':
-                'b',
+                'compile',
             'supported':
                 True,
             'first_failure':
                 98,
             'last_pass':
-                96,
+                None,
             'suspected_cls': [{
-                'build_number': 97,
+                'build_number': 99,
                 'repo_name': 'chromium',
-                'revision': 'r97_1',
+                'revision': 'r99_2',
                 'commit_position': None,
                 'url': None,
-                'score': 5,
+                'score': 2,
                 'hints': {
-                    'added x/y/f99_1.cc (and it was in log)': 5,
+                    ('modified f99_2.cc (and it was in log)'): 2,
                 },
             }],
         }]
@@ -1208,24 +1187,16 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
             'compile': []
         },
         'top_score': 2
-    }, {
-        'repo_name': 'chromium',
-        'revision': 'r97_1',
-        'commit_position': None,
-        'url': None,
-        'failures': {
-            'b': []
-        },
-        'top_score': 5
     }]
 
-    analysis_result, suspected_cls = build_failure_analysis.AnalyzeBuildFailure(
-        failure_info, change_logs, deps_info, failure_signals_json)
+    analysis_result, suspected_cls = (
+        build_failure_analysis.AnalyzeCompileFailure(
+            failure_info, change_logs, deps_info, failure_signals_json))
 
     self.assertEqual(expected_analysis_result, analysis_result)
     self.assertEqual(sorted(expected_suspected_cl), sorted(suspected_cls))
 
-  def testAnalyzeBuildFailureTestLevel(self):
+  def testAnalyzeTestBuildFailureTestLevel(self):
     failure_info = {
         'failed': True,
         'chromium_revision': 'r99_2',
@@ -1537,13 +1508,14 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
         'top_score': 4
     }]
 
-    analysis_result, suspected_cls = build_failure_analysis.AnalyzeBuildFailure(
-        failure_info, change_logs, deps_info, failure_signals_json)
+    analysis_result, suspected_cls = (
+        build_failure_analysis.AnalyzeTestBuildFailure(
+            failure_info, change_logs, deps_info, failure_signals_json))
 
     self.assertEqual(expected_analysis_result, analysis_result)
     self.assertEqual(sorted(expected_suspected_cl), sorted(suspected_cls))
 
-  def testAnalyzeBuildFailureForUnsupportedStep(self):
+  def testAnalyzeTestBuildFailureForUnsupportedStep(self):
     failure_info = {
         'master_name': 'master1',
         'builder_name': 'b',
@@ -1587,8 +1559,9 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
         ]
     }
 
-    analysis_result, suspected_cls = build_failure_analysis.AnalyzeBuildFailure(
-        failure_info, change_logs, deps_info, failure_signals_json)
+    analysis_result, suspected_cls = (
+        build_failure_analysis.AnalyzeTestBuildFailure(
+            failure_info, change_logs, deps_info, failure_signals_json))
     self.assertEqual(expected_analysis_result, analysis_result)
     self.assertEqual([], suspected_cls)
 
