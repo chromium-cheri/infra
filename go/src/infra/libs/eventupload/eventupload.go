@@ -6,7 +6,6 @@
 package eventupload
 
 import (
-	"log"
 	"reflect"
 	"sync"
 	"time"
@@ -15,6 +14,7 @@ import (
 
 	"cloud.google.com/go/bigquery"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"golang.org/x/net/context"
@@ -88,7 +88,8 @@ func (u *Uploader) updateUploads(ctx context.Context, count int64, status string
 	}
 	err := u.uploads.Add(ctx, count, status)
 	if err != nil {
-		log.Printf("eventupload: metric.Counter.Add: %v", err)
+		log := logging.Get(ctx)
+		log.Errorf("eventupload: metric.Counter.Add: %v", err)
 	}
 }
 
@@ -120,9 +121,10 @@ func (u Uploader) Put(ctx context.Context, src interface{}) error {
 	if err != nil {
 		return err
 	}
+	log := logging.Get(ctx)
 	err = u.u.Put(ctx, sss)
 	if err != nil {
-		log.Printf("eventupload: Uploader.Put: %v", err)
+		log.Errorf("eventupload: Uploader.Put: %v", err)
 		if merr, ok := err.(bigquery.PutMultiError); ok {
 			failed = int64(len(merr))
 		} else {
@@ -132,7 +134,7 @@ func (u Uploader) Put(ctx context.Context, src interface{}) error {
 	}
 	succeeded := int64(len(sss)) - failed
 	if succeeded < 0 {
-		log.Printf("eventupload: Uploader.Put succeeded < 0: %v", succeeded)
+		log.Errorf("eventupload: Uploader.Put succeeded < 0: %v", succeeded)
 	} else {
 		u.updateUploads(ctx, succeeded, "success")
 	}
@@ -176,6 +178,7 @@ func prepareSrc(s bigquery.Schema, src interface{}) ([]*bigquery.StructSaver, er
 	}
 
 	var prepared []*bigquery.StructSaver
+	var err error
 	for i, src := range srcs {
 		// If no schema is supplied explicitly via TableDef, infer it from each
 		// individual element. This inference is cached based on the type.
@@ -187,15 +190,17 @@ func prepareSrc(s bigquery.Schema, src interface{}) ([]*bigquery.StructSaver, er
 			}
 		}
 
+		var insertID string
+		insertID, err = id.Generate()
 		ss := &bigquery.StructSaver{
 			Schema:   schema,
-			InsertID: id.Generate(),
+			InsertID: insertID,
 			Struct:   src,
 		}
 
 		prepared = append(prepared, ss)
 	}
-	return prepared, nil
+	return prepared, err
 }
 
 // BatchUploader contains the necessary data for asynchronously sending batches
