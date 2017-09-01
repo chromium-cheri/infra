@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0a5972c_12ede41f",
+        "filename": "appengine/findit/templates/flake/flake-culprit.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-01T18:26:02Z",
+      "side": 1,
+      "message": "The correct url is: https://findit-for-me.appspot.com/waterfall/flake/flake-culprit?key\u003d{{key}}",
+      "range": {
+        "startLine": 49,
+        "startChar": 216,
+        "endLine": 49,
+        "endChar": 277
+      },
+      "revId": "aad48f787ade995afad01e412da36732f80748a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bb60156_0f586126",
+        "filename": "appengine/findit/templates/flake/flake-culprit.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-01T18:26:02Z",
+      "side": 1,
+      "message": "Need to add cc to Brandon as well.",
+      "revId": "aad48f787ade995afad01e412da36732f80748a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
