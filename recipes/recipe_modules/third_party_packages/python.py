@@ -12,7 +12,7 @@ PACKAGE_PREFIX = 'infra/python/cpython/'
 
 # This version suffix serves to distinguish different revisions of Python built
 # with this recipe.
-PACKAGE_VERSION_SUFFIX = '.chromium8'
+PACKAGE_VERSION_SUFFIX = '.chromium9'
 
 class PythonApi(util.ModuleShim):
 
@@ -41,11 +41,12 @@ class PythonApi(util.ModuleShim):
       # explicitly install and use controlled versions of these libraries for a
       # more controlled, consistent, and (in case of OpenSSL) secure Python
       # build.
+      bzip2 = support.ensure_bzip2()
       readline = support.ensure_readline()
       termcap = support.ensure_termcap()
       zlib = support.ensure_zlib()
       sqlite = support.ensure_sqlite()
-      libs = (readline, termcap, zlib, sqlite)
+      libs = (bzip2, readline, termcap, zlib, sqlite)
 
       cppflags = []
       ldflags = []
@@ -84,6 +85,52 @@ class PythonApi(util.ModuleShim):
         'readline readline.c %s %s' % (
             ' '.join(readline.cppflags + termcap.cppflags),
             ' '.join(readline.full_static + termcap.full_static)),
+        'bz2 bz2module.c %s %s' % (
+            ' '.join(bzip2.cppflags), ' '.join(bzip2.full_static)),
+
+        '_multiprocessing -I$(srcdir)/Modules/_multiprocessing '
+            '_multiprocessing/multiprocessing.c '
+            '_multiprocessing/socket_connection.c '
+            '_multiprocessing/semaphore.c',
+        '_hotshot _hotshot.c',
+        '_lsprof _lsprof.c rotatingtree.c',
+        '_json _json.c',
+        'bz2 bz2module.c -Wl,-search_paths_first -lbz2',
+        'itertools itertools_module.c',
+        'future_builtins future_builtins.c',
+      ]
+      setup_local_skip = [
+          # We're including these entries manually.
+          'binascii',
+          'zlib',
+          'readline',
+          '_hashlib',
+          '_ssl',
+
+          # We don't want/need/support these modules.
+          '_testcapi',
+          # Doesn't actually exist.
+          '_pickle',
+          # Don't support libraries for these.
+          'audioop', 'imageop',
+          # Our SSL library supplies these.
+          'crypt', '_md5', '_sha', '_sha256', '_sha512',
+          # Platform-specific auxiliary libraries that we don't pull in
+          # libraries for.
+          'fm', 'sgi', 'imgfile',
+          # Device libraries that we don't pull in libraries for.
+          'al', 'cd', 'cl', 'sv', 'fl',
+          'sunaudiodev', 'linuxaudiodev',
+          '_tkinter',
+          'syslog',
+          '_curses',
+          '_curses_panel',
+          # We don' t support dynamic loading because we're a static binary.
+          'dl',
+          # We don't support old databases.
+          'dbm', 'gdbm', '_bsddb', 'bsddb185',
+          # Not relevant to Linux or Mac.
+          'fpectl', 'fpetest',
       ]
 
       # If True, we will augment "ssl.py" to install default system CA certs.
@@ -135,6 +182,82 @@ class PythonApi(util.ModuleShim):
             ssl_cppflags, ssl_shared),
           '_ssl _ssl.c -DUSE_SSL %s -L$(SYSTEM_USR_LIB) %s' % (
             ssl_cppflags, ssl_shared),
+
+          # Mac OSX Python Modules
+          '_scproxy $(srcdir)/Mac/Modules/_scproxy.c '
+              '-framework SystemConfiguration -framework CoreFoundation',
+          '_CF $(srcdir)/Mac/Modules/cf/_CFmodule.c '
+              '$(srcdir)/Mac/Modules/cf/pycfbridge.c -framework CoreFoundation',
+          'autoGIL $(srcdir)/Mac/Modules/autoGIL.c -framework CoreFoundation',
+
+          'ColorPicker $(srcdir)/Mac/Modules/ColorPickermodule.c '
+              '-framework Carbon',
+          'gestalt $(srcdir)/Mac/Modules/gestaltmodule.c -framework Carbon',
+          'MacOS $(srcdir)/Mac/Modules/MacOS.c -framework Carbon',
+          'Nav $(srcdir)/Mac/Modules/Nav.c -framework Carbon',
+          'OSATerminology $(srcdir)/Mac/Modules/OSATerminology.c '
+              '-framework Carbon',
+          'icglue $(srcdir)/Mac/Modules/icgluemodule.c -framework Carbon',
+
+          '_AE $(srcdir)/Mac/Modules/ae/_AEmodule.c -framework Carbon',
+          '_AH $(srcdir)/Mac/Modules/ah/_AHmodule.c -framework Carbon',
+          '_App $(srcdir)/Mac/Modules/app/_Appmodule.c -framework Carbon',
+          '_CarbonEvt $(srcdir)/Mac/Modules/carbonevt/_CarbonEvtmodule.c '
+              '-framework Carbon',
+          '_Cm $(srcdir)/Mac/Modules/cm/_Cmmodule.c -framework Carbon',
+          '_Ctl $(srcdir)/Mac/Modules/ctl/_Ctlmodule.c -framework Carbon',
+          '_Dlg $(srcdir)/Mac/Modules/dlg/_Dlgmodule.c -framework Carbon',
+          '_Drag $(srcdir)/Mac/Modules/drag/_Dragmodule.c -framework Carbon',
+          '_Evt $(srcdir)/Mac/Modules/evt/_Evtmodule.c -framework Carbon',
+          '_File $(srcdir)/Mac/Modules/file/_Filemodule.c -framework Carbon',
+          '_Folder $(srcdir)/Mac/Modules/folder/_Foldermodule.c '
+              '-framework Carbon',
+          '_Fm $(srcdir)/Mac/Modules/fm/_Fmmodule.c -framework Carbon',
+          '_Help $(srcdir)/Mac/Modules/help/_Helpmodule.c -framework Carbon',
+          '_Icn $(srcdir)/Mac/Modules/icn/_Icnmodule.c -framework Carbon',
+          '_IBCarbon $(srcdir)/Mac/Modules/ibcarbon/_IBCarbon.c '
+              '-framework Carbon',
+          '_List $(srcdir)/Mac/Modules/list/_Listmodule.c -framework Carbon',
+          '_Menu $(srcdir)/Mac/Modules/menu/_Menumodule.c -framework Carbon',
+          '_Mlte $(srcdir)/Mac/Modules/mlte/_Mltemodule.c -framework Carbon',
+          '_OSA $(srcdir)/Mac/Modules/osa/_OSAmodule.c -framework Carbon',
+          '_Res $(srcdir)/Mac/Modules/res/_Resmodule.c -framework Carbon',
+          '_Qd $(srcdir)/Mac/Modules/qd/_Qdmodule.c -framework Carbon',
+          '_Qdoffs $(srcdir)/Mac/Modules/qdoffs/_Qdoffsmodule.c '
+              '-framework Carbon',
+          '_Scrap $(srcdir)/Mac/Modules/scrap/_Scrapmodule.c -framework Carbon',
+          '_Snd $(srcdir)/Mac/Modules/snd/_Sndmodule.c -framework Carbon',
+          '_TE $(srcdir)/Mac/Modules/te/_TEmodule.c -framework Carbon',
+          '_Win $(srcdir)/Mac/Modules/win/_Winmodule.c -framework Carbon',
+
+          '_Launch $(srcdir)/Mac/Modules/launch/_Launchmodule.c '
+              '-framework ApplicationServices',
+          '_CG $(srcdir)/Mac/Modules/cg/_CGmodule.c '
+              '-framework ApplicationServices',
+          '_Qt $(srcdir)/Mac/Modules/qt/_Qtmodule.c '
+            '-framework ApplicationServices -framework Carbon '
+            '-framework QuickTime',
+
+          # Mac OSX "ctypes".
+          'CTD=$(srcdir)/Modules/_ctypes',
+          '_ctypes $(CTD)/_ctypes.c '
+            '$(CTD)/callbacks.c '
+            '$(CTD)/callproc.c '
+            '$(CTD)/stgdict.c '
+            '$(CTD)/cfield.c '
+            '$(CTD)/malloc_closure.c '
+            '$(CTD)/darwin/dlfcn_simple.c '
+            '$(CTD)/libffi_osx/ffi.c '
+            '$(CTD)/libffi_osx/x86/darwin64.S '
+            '$(CTD)/libffi_osx/x86/x86-darwin.S '
+            '$(CTD)/libffi_osx/x86/x86-ffi_darwin.c '
+            '$(CTD)/libffi_osx/x86/x86-ffi64.c '
+            '$(CTD)/libffi_osx/powerpc/ppc-darwin.S '
+            '$(CTD)/libffi_osx/powerpc/ppc-darwin_closure.S '
+            '$(CTD)/libffi_osx/powerpc/ppc-ffi_darwin.c '
+            '$(CTD)/libffi_osx/powerpc/ppc64-darwin_closure.S '
+            '-DMACOSX -I$(CTD)/darwin -I$(CTD)/libffi_osx/include '
+            '-I$(CTD)/libffi_osx/powerpc',
         ]
       elif self.m.platform.is_linux:
         configure_flags += [
@@ -167,12 +290,26 @@ class PythonApi(util.ModuleShim):
 
       setup_local = self.m.context.cwd.join('Modules', 'Setup.local')
       self.m.file.write_text(
-          'Configure static modules',
+          'Custom static modules',
           setup_local,
           '\n'.join(setup_local_content + ['']),
       )
       self.m.step.active_result.presentation.logs['Setup.local'] = (
           setup_local_content)
+
+      setup_local_skip_args = []
+      for e in setup_local_skip:
+        setup_local_skip_args.append('--skip')
+        setup_local_skip_args.append(e)
+
+      self.m.python(
+          'Remaining static modules',
+          self.resource('python', 'python_mod_setup.py'),
+          [
+            '--local-path', setup_local,
+            '--dist-path', self.m.context.cwd.join('Modules', 'Setup.dist'),
+          ] + setup_local_skip_args,
+      )
 
       # cwd is source checkout
       with self.m.context(env=configure_env):
