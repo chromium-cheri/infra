@@ -70,6 +70,30 @@
       "revId": "41cc1c970a6e37eb210aed1d884e2fae325bee72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16ece22f_c5ef50f4",
+        "filename": "build/packages/git-credential-luci.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-09-02T02:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5e687d9_ee9ce3ae",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 52
+      },
+      "revId": "41cc1c970a6e37eb210aed1d884e2fae325bee72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
