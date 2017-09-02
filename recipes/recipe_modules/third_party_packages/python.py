@@ -12,7 +12,7 @@ PACKAGE_PREFIX = 'infra/python/cpython/'
 
 # This version suffix serves to distinguish different revisions of Python built
 # with this recipe.
-PACKAGE_VERSION_SUFFIX = '.chromium8'
+PACKAGE_VERSION_SUFFIX = '.chromium9'
 
 class PythonApi(util.ModuleShim):
 
@@ -84,6 +84,40 @@ class PythonApi(util.ModuleShim):
         'readline readline.c %s %s' % (
             ' '.join(readline.cppflags + termcap.cppflags),
             ' '.join(readline.full_static + termcap.full_static)),
+      ]
+      setup_local_skip = [
+          # We're including these entries manually.
+          'binascii',
+          'zlib',
+          'readline',
+          '_hashlib',
+          '_ssl',
+
+          # We don't want/need/support these modules.
+          '_testcapi',
+          # Doesn't actually exist.
+          '_pickle',
+          # Don't support libraries for these.
+          'audioop', 'imageop',
+          # Our SSL library supplies these.
+          'crypt', '_md5', '_sha', '_sha256', '_sha512',
+          # Platform-specific auxiliary libraries that we don't pull in
+          # libraries for.
+          'fm', 'sgi', 'imgfile',
+          # Device libraries that we don't pull in libraries for.
+          'al', 'cd', 'cl', 'sv', 'fl',
+          'sunaudiodev', 'linuxaudiodev',
+          '_tkinter',
+          'syslog',
+          '_curses',
+          '_curses_panel',
+          # We don' t support dynamic loading because we're a static binary.
+          'dl',
+          # We don't support old databases.
+          'dbm', 'gdbm', '_bsddb', 'bsddb185',
+          # Not relevant to Linux or Mac.
+          'fpectl',
+          'fpectltest',
       ]
 
       # If True, we will augment "ssl.py" to install default system CA certs.
@@ -167,12 +201,26 @@ class PythonApi(util.ModuleShim):
 
       setup_local = self.m.context.cwd.join('Modules', 'Setup.local')
       self.m.file.write_text(
-          'Configure static modules',
+          'Custom static modules',
           setup_local,
           '\n'.join(setup_local_content + ['']),
       )
       self.m.step.active_result.presentation.logs['Setup.local'] = (
           setup_local_content)
+
+      setup_local_skip_args = []
+      for e in setup_local_skip:
+        setup_local_skip_args.append('--skip')
+        setup_local_skip_args.append(e)
+
+      self.m.python(
+          'Remaining static modules',
+          self.resource('python', 'python_mod_setup.py'),
+          [
+            '--local-path', setup_local,
+            '--dist-path', self.m.context.cwd.join('Modules', 'Setup.dist'),
+          ] + setup_local_skip_args,
+      )
 
       # cwd is source checkout
       with self.m.context(env=configure_env):
