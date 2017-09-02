@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9364032_1dc59aa5",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-02T06:30:01Z",
+      "side": 1,
+      "message": "nit: It\u0027s good form to open with a single outer Convey statement that represents the test, e.g.:\n\nConvey(\"Testing Close function\", t, func() {\n  ...\n  Convey(\"Expect Stage to add event to pending queue\", func() {\n    ...\n  })\n  ...\n})\n\nNote that inner Convey statements do not accept a \"t\" argument; only the outer one does.\n\nConvey operates oddly - basically a path is traced from each innermost Convey statement to its outer Convey statement. Each such path is explicitly and independently executed. Having two outer (root) paths in a single test is odd.\n\n(Here and elsewhere).",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "d7273d54fcf12fbd4040866839286bca636c8737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a5490a6_883a4ffb",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-02T06:30:01Z",
+      "side": 1,
+      "message": "Use \"So\" to evaluate assertions:\n\nSo(u, shouldHavePut, []fakeEvent{{}})\n\nAll \"So\" statements should be inside of a Convey statement. Since you\u0027ll have an outer Convey, this is trivial.",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "d7273d54fcf12fbd4040866839286bca636c8737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be1c416d_636a9bdb",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-02T06:30:01Z",
+      "side": 1,
+      "message": "nit: since you don\u0027t use the \"testCase\" type anywhere, you can inline it:\n\ntcs :\u003d []struct{\n  desc string\n  src interface{}\n  wantLen int\n}{\n  {\n    desc: \"...\",\n    ...\n  },\n  {...},\n}\n\n(And below)\n\nThis makes it clear to the reader that it is a one-time-use struct.",
+      "range": {
+        "startLine": 104,
+        "startChar": 10,
+        "endLine": 104,
+        "endChar": 19
+      },
+      "revId": "d7273d54fcf12fbd4040866839286bca636c8737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60eee84a_2cc4531a",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-02T06:30:01Z",
+      "side": 1,
+      "message": "Have a single outer Convey (\"Stage can accept...\"). Within it, perform this common setup, then have an inner Convey for each unique test case:\n\nConvey(\"Stage can accept single events and slices of events\", t, func() {\n  u :\u003d make(mockUploader, 1)\n  bu, err :\u003d NewBatchUploader(\u0026u)\n  if err !\u003d nil {\n    t.Fatal(err)\n  }\n  defer bu.Close(context.Background())\n\n  for i, tc :\u003d range tcs {\n    Convey(fmt.Sprintf(\"test case #%d\", i), func() {\n      bu.Stage(context.Background(), tc.src)\n      So(bu.pending, ShouldHaveLength, tc.wantLen)\n      So(bu.pending[0], ShouldHaveSameTypeAs, fakeEvent{})\n    })\n  }\n})\n\nNote that this:\n1) Makes \"defer\" execute per Convey chain, rather than all at once at the end of the \"for\" loop (since \"defer\" is scoped to the function, not the loop).\n2) Separates common initialization code from per-test code.\n3) Creates a new Convey story element for each test case.\n\n(and above, with previous test)",
+      "range": {
+        "startLine": 175,
+        "startChar": 3,
+        "endLine": 179,
+        "endChar": 4
+      },
+      "revId": "d7273d54fcf12fbd4040866839286bca636c8737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0425c8ba_507466ac",
+        "filename": "go/src/infra/libs/eventupload/insertid_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-02T06:30:01Z",
+      "side": 1,
+      "message": "nit: repeating \"i\" twice in a description isn\u0027t useful. Recommend either:\n- \"... the value of the counter is correct\")\n- \"... the value of the counter is %q\", want)",
+      "range": {
+        "startLine": 24,
+        "startChar": 84,
+        "endLine": 24,
+        "endChar": 96
+      },
+      "revId": "d7273d54fcf12fbd4040866839286bca636c8737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
