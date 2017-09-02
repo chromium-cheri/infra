@@ -5,12 +5,13 @@
 package eventupload
 
 import (
-	"reflect"
 	"testing"
 	"time"
 
 	"cloud.google.com/go/bigquery"
 	"golang.org/x/net/context"
+
+	. "github.com/smartystreets/goconvey/convey"
 )
 
 type mockUploader chan []fakeEvent
@@ -27,14 +28,14 @@ func (u mockUploader) Put(ctx context.Context, src interface{}) error {
 
 type fakeEvent struct{}
 
-func expectPutCalled(t *testing.T, u mockUploader, want []fakeEvent) {
+func shouldHavePut(actual interface{}, expected ...interface{}) string {
+	u := actual.(mockUploader)
+
 	select {
 	case got := <-u:
-		if !reflect.DeepEqual(got, want) {
-			t.Errorf("got: %v; want: %v", got, want)
-		}
+		return ShouldResemble(got, expected)
 	case <-time.After(50 * time.Millisecond):
-		t.Errorf("timed out waiting for upload")
+		return "timed out waiting for upload"
 	}
 }
 
@@ -57,17 +58,17 @@ func TestClose(t *testing.T) {
 	bu.TickC = make(chan time.Time)
 
 	bu.Stage(context.Background(), fakeEvent{})
-	if got, want := len(bu.pending), 1; got != want {
-		t.Errorf("got: %d; want: %d", got, want)
-	}
+	Convey("Expect Stage to add event to pending queue", t, func() {
+		So(bu.pending, ShouldHaveLength, 1)
+	})
 
 	bu.Close(context.Background())
 	closed = true
 
-	if got, want := len(bu.pending), 0; got != want {
-		t.Errorf("got: %d; want: %d", got, want)
-	}
-	expectPutCalled(t, u, []fakeEvent{{}})
+	Convey("Expect Close to flush pending queue", t, func() {
+		So(bu.pending, ShouldHaveLength, 0)
+	})
+	shouldHavePut(u, []fakeEvent{{}})
 }
 
 func TestUpload(t *testing.T) {
@@ -84,35 +85,40 @@ func TestUpload(t *testing.T) {
 	bu.TickC = tickc
 
 	bu.Stage(context.Background(), fakeEvent{})
-	if got, want := len(u), 0; got != want {
-		t.Errorf("got: %d; want: %d", got, want)
-	}
+	Convey("Expect Put to wait for tick to call upload", t, func() {
+		So(u, ShouldHaveLength, 0)
+	})
 	tickc <- time.Time{}
-	expectPutCalled(t, u, []fakeEvent{{}})
+	shouldHavePut(u, []fakeEvent{{}})
 }
 
 func TestPrepareSrc(t *testing.T) {
 	t.Parallel()
 
 	type testCase struct {
+		desc    string
 		src     interface{}
 		wantLen int
 	}
 	notStruct := 0
 	tcs := []testCase{
 		{
+			desc:    "prepareSrc accepts structs",
 			src:     fakeEvent{},
 			wantLen: 1,
 		},
 		{
+			desc:    "prepareSrc accepts pointers to structs",
 			src:     &fakeEvent{},
 			wantLen: 1,
 		},
 		{
+			desc:    "prepareSrc accepts slices of structs",
 			src:     []fakeEvent{{}, {}},
 			wantLen: 2,
 		},
 		{
+			desc: "prepareSrc accepts slices of pointers to structs",
 			src: []*fakeEvent{
 				{},
 				{},
@@ -120,14 +126,17 @@ func TestPrepareSrc(t *testing.T) {
 			wantLen: 2,
 		},
 		{
+			desc:    "prepareSrc does not accept pointers to non-struct types",
 			src:     &notStruct,
 			wantLen: 0,
 		},
 		{
+			desc:    "prepareSrc does not accept slices of non-struct or non-pointer types",
 			src:     []string{"not a struct or pointer"},
 			wantLen: 0,
 		},
 		{
+			desc:    "prepareSrc does not accept slices of non-struct or non-pointer types",
 			src:     []*int{&notStruct},
 			wantLen: 0,
 		},
@@ -137,10 +146,10 @@ func TestPrepareSrc(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		sss, _ := prepareSrc(s, tc.src)
-		if got, want := len(sss), tc.wantLen; got != want {
-			t.Errorf("got: %d; want: %d", got, want)
-		}
+		Convey(tc.desc, t, func() {
+			sss, _ := prepareSrc(s, tc.src)
+			So(sss, ShouldHaveLength, tc.wantLen)
+		})
 	}
 }
 
@@ -161,22 +170,18 @@ func TestStage(t *testing.T) {
 			wantLen: 2,
 		},
 	}
-	for _, tc := range tcs {
-		u := make(mockUploader, 1)
-		bu, err := NewBatchUploader(&u)
-		if err != nil {
-			t.Fatal(err)
-		}
-		defer bu.Close(context.Background())
+	Convey("Stage can accept single events and slices of events", t, func() {
+		for _, tc := range tcs {
+			u := make(mockUploader, 1)
+			bu, err := NewBatchUploader(&u)
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer bu.Close(context.Background())
 
-		bu.Stage(context.Background(), tc.src)
-		if got, want := len(bu.pending), tc.wantLen; got != want {
-			t.Errorf("got: %d; want: %d", got, want)
+			bu.Stage(context.Background(), tc.src)
+			So(bu.pending, ShouldHaveLength, tc.wantLen)
+			So(bu.pending[0], ShouldHaveSameTypeAs, fakeEvent{})
 		}
-		got := reflect.ValueOf(bu.pending[0]).Kind()
-		want := reflect.Struct
-		if got != want {
-			t.Errorf("got: %d; want: %d", got, want)
-		}
-	}
+	})
 }
