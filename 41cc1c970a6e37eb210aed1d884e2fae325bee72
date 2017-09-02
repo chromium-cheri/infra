@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea9d3c4b_90ec82b6",
+        "filename": "build/packages/git-credential-luci.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-09-02T01:57:21Z",
+      "side": 1,
+      "message": "I propose infra/tools/luci/git-credential-helper/${platform}\n\ninfra/tools/luci is where other strictly LUCI things are, and \u0027git-credential-helper\u0027 because luci/git-credential-luci is redundant.",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 52
+      },
+      "revId": "41cc1c970a6e37eb210aed1d884e2fae325bee72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
