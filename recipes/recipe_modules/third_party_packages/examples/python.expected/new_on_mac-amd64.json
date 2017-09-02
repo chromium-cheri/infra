@@ -52,7 +52,7 @@
       "search",
       "infra/python/cpython/mac-amd64",
       "-tag",
-      "version:2.1.2.chromium8",
+      "version:2.1.2.chromium9",
       "-json-output",
       "/path/to/tmp/json",
       "-service-account-json",
@@ -61,7 +61,7 @@
     "env": {
       "MACOSX_DEPLOYMENT_TARGET": "10.6"
     },
-    "name": "cipd search infra/python/cpython/mac-amd64 version:2.1.2.chromium8",
+    "name": "cipd search infra/python/cpython/mac-amd64 version:2.1.2.chromium9",
     "~followup_annotations": [
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": []@@@",
@@ -171,7 +171,7 @@
       "-root",
       "[START_DIR]/python/_support/sources",
       "-ensure-file",
-      "infra/third_party/pip-packages version:9.0.1\ninfra/third_party/source/autoconf version:2.69\ninfra/third_party/source/curl version:7.54.0\ninfra/third_party/source/mac_openssl_headers version:0.9.8zh\ninfra/third_party/source/openssl version:1.1.0e\ninfra/third_party/source/pcre2 version:10.23\ninfra/third_party/source/readline version:7.0\ninfra/third_party/source/sqlite-autoconf version:3.19.3\ninfra/third_party/source/termcap version:1.3.1\ninfra/third_party/source/zlib version:1.2.11",
+      "infra/third_party/pip-packages version:9.0.1\ninfra/third_party/source/autoconf version:2.69\ninfra/third_party/source/bzip2 version:1.0.6\ninfra/third_party/source/curl version:7.54.0\ninfra/third_party/source/mac_openssl_headers version:0.9.8zh\ninfra/third_party/source/openssl version:1.1.0e\ninfra/third_party/source/pcre2 version:10.23\ninfra/third_party/source/readline version:7.0\ninfra/third_party/source/sqlite-autoconf version:3.19.3\ninfra/third_party/source/termcap version:1.3.1\ninfra/third_party/source/zlib version:1.2.11",
       "-json-output",
       "/path/to/tmp/json",
       "-service-account-json",
@@ -192,6 +192,10 @@
       "@@@STEP_LOG_LINE@json.output@    {@@@",
       "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:2.69----\", @@@",
       "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/third_party/source/autoconf\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    }, @@@",
+      "@@@STEP_LOG_LINE@json.output@    {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:1.0.6---\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/third_party/source/bzip2\"@@@",
       "@@@STEP_LOG_LINE@json.output@    }, @@@",
       "@@@STEP_LOG_LINE@json.output@    {@@@",
       "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-version:7.54.0--\", @@@",
@@ -228,6 +232,68 @@
       "@@@STEP_LOG_LINE@json.output@  ]@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "cwd": "[START_DIR]/python/checkout",
+    "env": {
+      "MACOSX_DEPLOYMENT_TARGET": "10.6"
+    },
+    "name": "bzip2-1.0.6"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[START_DIR]/python/_support/bzip2-1.0.6"
+    ],
+    "cwd": "[START_DIR]/python/checkout",
+    "env": {
+      "MACOSX_DEPLOYMENT_TARGET": "10.6"
+    },
+    "infra_step": true,
+    "name": "bzip2-1.0.6.makedirs workdir",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::third_party_packages]/resources/archive_util.py",
+      "[START_DIR]/python/_support/sources/bzip2-1.0.6.tar.gz",
+      "[START_DIR]/python/_support/bzip2-1.0.6"
+    ],
+    "cwd": "[START_DIR]/python/_support/bzip2-1.0.6",
+    "env": {
+      "MACOSX_DEPLOYMENT_TARGET": "10.6"
+    },
+    "name": "bzip2-1.0.6.extract",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "make",
+      "install",
+      "PREFIX=[START_DIR]/python/_support/bzip2-1.0.6/prefix"
+    ],
+    "cwd": "[START_DIR]/python/_support/bzip2-1.0.6/bzip2-1.0.6",
+    "env": {
+      "MACOSX_DEPLOYMENT_TARGET": "10.6"
+    },
+    "name": "bzip2-1.0.6.make",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
     ]
   },
   {
@@ -649,7 +715,7 @@
       "--json-output",
       "/path/to/tmp/json",
       "copy",
-      "*static*\nLIBTERMCAP_PREFIX=[START_DIR]/python/_support/termcap-1.3.1/prefix\nbinascii binascii.c -I[START_DIR]/python/_support/zlib-1.2.11/prefix/include [START_DIR]/python/_support/zlib-1.2.11/prefix/lib/libz.a\nzlib zlibmodule.c -I[START_DIR]/python/_support/zlib-1.2.11/prefix/include [START_DIR]/python/_support/zlib-1.2.11/prefix/lib/libz.a\nreadline readline.c -I[START_DIR]/python/_support/readline-7.0/prefix/include -I[START_DIR]/python/_support/termcap-1.3.1/prefix/include [START_DIR]/python/_support/readline-7.0/prefix/lib/libreadline.a [START_DIR]/python/_support/termcap-1.3.1/prefix/lib/libtermcap.a\nSYSTEM_USR_LIB=[START_DIR]/python/systemusr/lib\n_hashlib _hashopenssl.c -I[START_DIR]/python/_support/openssl-0.9.8zh/prefix/include -L$(SYSTEM_USR_LIB) -lssl -lcrypto\n_ssl _ssl.c -DUSE_SSL -I[START_DIR]/python/_support/openssl-0.9.8zh/prefix/include -L$(SYSTEM_USR_LIB) -lssl -lcrypto\n",
+      "*static*\nLIBTERMCAP_PREFIX=[START_DIR]/python/_support/termcap-1.3.1/prefix\nbinascii binascii.c -I[START_DIR]/python/_support/zlib-1.2.11/prefix/include [START_DIR]/python/_support/zlib-1.2.11/prefix/lib/libz.a\nzlib zlibmodule.c -I[START_DIR]/python/_support/zlib-1.2.11/prefix/include [START_DIR]/python/_support/zlib-1.2.11/prefix/lib/libz.a\nreadline readline.c -I[START_DIR]/python/_support/readline-7.0/prefix/include -I[START_DIR]/python/_support/termcap-1.3.1/prefix/include [START_DIR]/python/_support/readline-7.0/prefix/lib/libreadline.a [START_DIR]/python/_support/termcap-1.3.1/prefix/lib/libtermcap.a\nbz2 bz2module.c -I[START_DIR]/python/_support/bzip2-1.0.6/prefix/include [START_DIR]/python/_support/bzip2-1.0.6/prefix/lib/libbz2.a\n_multiprocessing -I$(srcdir)/Modules/_multiprocessing _multiprocessing/multiprocessing.c _multiprocessing/socket_connection.c _multiprocessing/semaphore.c\n_hotshot _hotshot.c\n_lsprof _lsprof.c rotatingtree.c\n_json _json.c\nitertools itertoolsmodule.c\nfuture_builtins future_builtins.c\nSYSTEM_USR_LIB=[START_DIR]/python/systemusr/lib\n_hashlib _hashopenssl.c -I[START_DIR]/python/_support/openssl-0.9.8zh/prefix/include -L$(SYSTEM_USR_LIB) -lssl -lcrypto\n_ssl _ssl.c -DUSE_SSL -I[START_DIR]/python/_support/openssl-0.9.8zh/prefix/include -L$(SYSTEM_USR_LIB) -lssl -lcrypto\n_scproxy $(srcdir)/Mac/Modules/_scproxy.c -framework SystemConfiguration -framework CoreFoundation\n_CF $(srcdir)/Mac/Modules/cf/_CFmodule.c $(srcdir)/Mac/Modules/cf/pycfbridge.c -framework CoreFoundation\nautoGIL $(srcdir)/Mac/Modules/autoGIL.c -framework CoreFoundation\nColorPicker $(srcdir)/Mac/Modules/ColorPickermodule.c -framework Carbon\ngestalt $(srcdir)/Mac/Modules/gestaltmodule.c -framework Carbon\nMacOS $(srcdir)/Mac/Modules/MacOS.c -framework Carbon\nNav $(srcdir)/Mac/Modules/Nav.c -framework Carbon\nOSATerminology $(srcdir)/Mac/Modules/OSATerminology.c -framework Carbon\nicglue $(srcdir)/Mac/Modules/icgluemodule.c -framework Carbon\n_AE $(srcdir)/Mac/Modules/ae/_AEmodule.c -framework Carbon\n_AH $(srcdir)/Mac/Modules/ah/_AHmodule.c -framework Carbon\n_App $(srcdir)/Mac/Modules/app/_Appmodule.c -framework Carbon\n_CarbonEvt $(srcdir)/Mac/Modules/carbonevt/_CarbonEvtmodule.c -framework Carbon\n_Cm $(srcdir)/Mac/Modules/cm/_Cmmodule.c -framework Carbon\n_Ctl $(srcdir)/Mac/Modules/ctl/_Ctlmodule.c -framework Carbon\n_Dlg $(srcdir)/Mac/Modules/dlg/_Dlgmodule.c -framework Carbon\n_Drag $(srcdir)/Mac/Modules/drag/_Dragmodule.c -framework Carbon\n_Evt $(srcdir)/Mac/Modules/evt/_Evtmodule.c -framework Carbon\n_File $(srcdir)/Mac/Modules/file/_Filemodule.c -framework Carbon\n_Folder $(srcdir)/Mac/Modules/folder/_Foldermodule.c -framework Carbon\n_Fm $(srcdir)/Mac/Modules/fm/_Fmmodule.c -framework Carbon\n_Help $(srcdir)/Mac/Modules/help/_Helpmodule.c -framework Carbon\n_Icn $(srcdir)/Mac/Modules/icn/_Icnmodule.c -framework Carbon\n_IBCarbon $(srcdir)/Mac/Modules/ibcarbon/_IBCarbon.c -framework Carbon\n_List $(srcdir)/Mac/Modules/list/_Listmodule.c -framework Carbon\n_Menu $(srcdir)/Mac/Modules/menu/_Menumodule.c -framework Carbon\n_Mlte $(srcdir)/Mac/Modules/mlte/_Mltemodule.c -framework Carbon\n_OSA $(srcdir)/Mac/Modules/osa/_OSAmodule.c -framework Carbon\n_Res $(srcdir)/Mac/Modules/res/_Resmodule.c -framework Carbon\n_Qd $(srcdir)/Mac/Modules/qd/_Qdmodule.c -framework Carbon\n_Qdoffs $(srcdir)/Mac/Modules/qdoffs/_Qdoffsmodule.c -framework Carbon\n_Scrap $(srcdir)/Mac/Modules/scrap/_Scrapmodule.c -framework Carbon\n_Snd $(srcdir)/Mac/Modules/snd/_Sndmodule.c -framework Carbon\n_TE $(srcdir)/Mac/Modules/te/_TEmodule.c -framework Carbon\n_Win $(srcdir)/Mac/Modules/win/_Winmodule.c -framework Carbon\n_Launch $(srcdir)/Mac/Modules/launch/_Launchmodule.c -framework ApplicationServices\n_CG $(srcdir)/Mac/Modules/cg/_CGmodule.c -framework ApplicationServices\n_Qt $(srcdir)/Mac/Modules/qt/_Qtmodule.c -framework ApplicationServices -framework Carbon -framework QuickTime\nCTD=$(srcdir)/Modules/_ctypes\n_ctypes $(CTD)/_ctypes.c $(CTD)/callbacks.c $(CTD)/callproc.c $(CTD)/stgdict.c $(CTD)/cfield.c $(CTD)/malloc_closure.c $(CTD)/darwin/dlfcn_simple.c $(CTD)/libffi_osx/ffi.c $(CTD)/libffi_osx/x86/darwin64.S $(CTD)/libffi_osx/x86/x86-darwin.S $(CTD)/libffi_osx/x86/x86-ffi_darwin.c $(CTD)/libffi_osx/x86/x86-ffi64.c $(CTD)/libffi_osx/powerpc/ppc-darwin.S $(CTD)/libffi_osx/powerpc/ppc-darwin_closure.S $(CTD)/libffi_osx/powerpc/ppc-ffi_darwin.c $(CTD)/libffi_osx/powerpc/ppc64-darwin_closure.S -DMACOSX -I$(CTD)/darwin -I$(CTD)/libffi_osx/include -I$(CTD)/libffi_osx/powerpc\n",
       "[START_DIR]/python/checkout/Modules/Setup.local"
     ],
     "cwd": "[START_DIR]/python/checkout",
@@ -657,18 +723,151 @@
       "MACOSX_DEPLOYMENT_TARGET": "10.6"
     },
     "infra_step": true,
-    "name": "Configure static modules",
+    "name": "Custom static modules",
     "~followup_annotations": [
       "@@@STEP_LOG_LINE@Setup.local@*static*@@@",
       "@@@STEP_LOG_LINE@Setup.local@LIBTERMCAP_PREFIX=[START_DIR]/python/_support/termcap-1.3.1/prefix@@@",
       "@@@STEP_LOG_LINE@Setup.local@binascii binascii.c -I[START_DIR]/python/_support/zlib-1.2.11/prefix/include [START_DIR]/python/_support/zlib-1.2.11/prefix/lib/libz.a@@@",
       "@@@STEP_LOG_LINE@Setup.local@zlib zlibmodule.c -I[START_DIR]/python/_support/zlib-1.2.11/prefix/include [START_DIR]/python/_support/zlib-1.2.11/prefix/lib/libz.a@@@",
       "@@@STEP_LOG_LINE@Setup.local@readline readline.c -I[START_DIR]/python/_support/readline-7.0/prefix/include -I[START_DIR]/python/_support/termcap-1.3.1/prefix/include [START_DIR]/python/_support/readline-7.0/prefix/lib/libreadline.a [START_DIR]/python/_support/termcap-1.3.1/prefix/lib/libtermcap.a@@@",
+      "@@@STEP_LOG_LINE@Setup.local@bz2 bz2module.c -I[START_DIR]/python/_support/bzip2-1.0.6/prefix/include [START_DIR]/python/_support/bzip2-1.0.6/prefix/lib/libbz2.a@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_multiprocessing -I$(srcdir)/Modules/_multiprocessing _multiprocessing/multiprocessing.c _multiprocessing/socket_connection.c _multiprocessing/semaphore.c@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_hotshot _hotshot.c@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_lsprof _lsprof.c rotatingtree.c@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_json _json.c@@@",
+      "@@@STEP_LOG_LINE@Setup.local@itertools itertoolsmodule.c@@@",
+      "@@@STEP_LOG_LINE@Setup.local@future_builtins future_builtins.c@@@",
       "@@@STEP_LOG_LINE@Setup.local@SYSTEM_USR_LIB=[START_DIR]/python/systemusr/lib@@@",
       "@@@STEP_LOG_LINE@Setup.local@_hashlib _hashopenssl.c -I[START_DIR]/python/_support/openssl-0.9.8zh/prefix/include -L$(SYSTEM_USR_LIB) -lssl -lcrypto@@@",
       "@@@STEP_LOG_LINE@Setup.local@_ssl _ssl.c -DUSE_SSL -I[START_DIR]/python/_support/openssl-0.9.8zh/prefix/include -L$(SYSTEM_USR_LIB) -lssl -lcrypto@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_scproxy $(srcdir)/Mac/Modules/_scproxy.c -framework SystemConfiguration -framework CoreFoundation@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_CF $(srcdir)/Mac/Modules/cf/_CFmodule.c $(srcdir)/Mac/Modules/cf/pycfbridge.c -framework CoreFoundation@@@",
+      "@@@STEP_LOG_LINE@Setup.local@autoGIL $(srcdir)/Mac/Modules/autoGIL.c -framework CoreFoundation@@@",
+      "@@@STEP_LOG_LINE@Setup.local@ColorPicker $(srcdir)/Mac/Modules/ColorPickermodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@gestalt $(srcdir)/Mac/Modules/gestaltmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@MacOS $(srcdir)/Mac/Modules/MacOS.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@Nav $(srcdir)/Mac/Modules/Nav.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@OSATerminology $(srcdir)/Mac/Modules/OSATerminology.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@icglue $(srcdir)/Mac/Modules/icgluemodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_AE $(srcdir)/Mac/Modules/ae/_AEmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_AH $(srcdir)/Mac/Modules/ah/_AHmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_App $(srcdir)/Mac/Modules/app/_Appmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_CarbonEvt $(srcdir)/Mac/Modules/carbonevt/_CarbonEvtmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Cm $(srcdir)/Mac/Modules/cm/_Cmmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Ctl $(srcdir)/Mac/Modules/ctl/_Ctlmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Dlg $(srcdir)/Mac/Modules/dlg/_Dlgmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Drag $(srcdir)/Mac/Modules/drag/_Dragmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Evt $(srcdir)/Mac/Modules/evt/_Evtmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_File $(srcdir)/Mac/Modules/file/_Filemodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Folder $(srcdir)/Mac/Modules/folder/_Foldermodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Fm $(srcdir)/Mac/Modules/fm/_Fmmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Help $(srcdir)/Mac/Modules/help/_Helpmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Icn $(srcdir)/Mac/Modules/icn/_Icnmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_IBCarbon $(srcdir)/Mac/Modules/ibcarbon/_IBCarbon.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_List $(srcdir)/Mac/Modules/list/_Listmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Menu $(srcdir)/Mac/Modules/menu/_Menumodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Mlte $(srcdir)/Mac/Modules/mlte/_Mltemodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_OSA $(srcdir)/Mac/Modules/osa/_OSAmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Res $(srcdir)/Mac/Modules/res/_Resmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Qd $(srcdir)/Mac/Modules/qd/_Qdmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Qdoffs $(srcdir)/Mac/Modules/qdoffs/_Qdoffsmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Scrap $(srcdir)/Mac/Modules/scrap/_Scrapmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Snd $(srcdir)/Mac/Modules/snd/_Sndmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_TE $(srcdir)/Mac/Modules/te/_TEmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Win $(srcdir)/Mac/Modules/win/_Winmodule.c -framework Carbon@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Launch $(srcdir)/Mac/Modules/launch/_Launchmodule.c -framework ApplicationServices@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_CG $(srcdir)/Mac/Modules/cg/_CGmodule.c -framework ApplicationServices@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_Qt $(srcdir)/Mac/Modules/qt/_Qtmodule.c -framework ApplicationServices -framework Carbon -framework QuickTime@@@",
+      "@@@STEP_LOG_LINE@Setup.local@CTD=$(srcdir)/Modules/_ctypes@@@",
+      "@@@STEP_LOG_LINE@Setup.local@_ctypes $(CTD)/_ctypes.c $(CTD)/callbacks.c $(CTD)/callproc.c $(CTD)/stgdict.c $(CTD)/cfield.c $(CTD)/malloc_closure.c $(CTD)/darwin/dlfcn_simple.c $(CTD)/libffi_osx/ffi.c $(CTD)/libffi_osx/x86/darwin64.S $(CTD)/libffi_osx/x86/x86-darwin.S $(CTD)/libffi_osx/x86/x86-ffi_darwin.c $(CTD)/libffi_osx/x86/x86-ffi64.c $(CTD)/libffi_osx/powerpc/ppc-darwin.S $(CTD)/libffi_osx/powerpc/ppc-darwin_closure.S $(CTD)/libffi_osx/powerpc/ppc-ffi_darwin.c $(CTD)/libffi_osx/powerpc/ppc64-darwin_closure.S -DMACOSX -I$(CTD)/darwin -I$(CTD)/libffi_osx/include -I$(CTD)/libffi_osx/powerpc@@@",
       "@@@STEP_LOG_END@Setup.local@@@"
     ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::third_party_packages]/resources/python/python_mod_setup.py",
+      "--local-path",
+      "[START_DIR]/python/checkout/Modules/Setup.local",
+      "--dist-path",
+      "[START_DIR]/python/checkout/Modules/Setup.dist",
+      "--skip",
+      "binascii",
+      "--skip",
+      "zlib",
+      "--skip",
+      "readline",
+      "--skip",
+      "_hashlib",
+      "--skip",
+      "_ssl",
+      "--skip",
+      "_testcapi",
+      "--skip",
+      "_pickle",
+      "--skip",
+      "audioop",
+      "--skip",
+      "imageop",
+      "--skip",
+      "crypt",
+      "--skip",
+      "_md5",
+      "--skip",
+      "_sha",
+      "--skip",
+      "_sha256",
+      "--skip",
+      "_sha512",
+      "--skip",
+      "fm",
+      "--skip",
+      "sgi",
+      "--skip",
+      "imgfile",
+      "--skip",
+      "al",
+      "--skip",
+      "cd",
+      "--skip",
+      "cl",
+      "--skip",
+      "sv",
+      "--skip",
+      "fl",
+      "--skip",
+      "sunaudiodev",
+      "--skip",
+      "linuxaudiodev",
+      "--skip",
+      "_tkinter",
+      "--skip",
+      "syslog",
+      "--skip",
+      "_curses",
+      "--skip",
+      "_curses_panel",
+      "--skip",
+      "dl",
+      "--skip",
+      "dbm",
+      "--skip",
+      "gdbm",
+      "--skip",
+      "_bsddb",
+      "--skip",
+      "bsddb185",
+      "--skip",
+      "fpectl",
+      "--skip",
+      "fpetest"
+    ],
+    "cwd": "[START_DIR]/python/checkout",
+    "env": {
+      "MACOSX_DEPLOYMENT_TARGET": "10.6"
+    },
+    "name": "Remaining static modules"
   },
   {
     "cmd": [
@@ -683,8 +882,8 @@
     ],
     "cwd": "[START_DIR]/python/checkout",
     "env": {
-      "CPPFLAGS": "-I[START_DIR]/python/_support/readline-7.0/prefix/include -I[START_DIR]/python/_support/termcap-1.3.1/prefix/include -I[START_DIR]/python/_support/zlib-1.2.11/prefix/include -I[START_DIR]/python/_support/sqlite-autoconf-3190300/prefix/include",
-      "LDFLAGS": "-Wl,-search_paths_first -L[START_DIR]/python/_support/readline-7.0/prefix/lib -L[START_DIR]/python/_support/termcap-1.3.1/prefix/lib -L[START_DIR]/python/_support/zlib-1.2.11/prefix/lib -L[START_DIR]/python/_support/sqlite-autoconf-3190300/prefix/lib",
+      "CPPFLAGS": "-I[START_DIR]/python/_support/bzip2-1.0.6/prefix/include -I[START_DIR]/python/_support/readline-7.0/prefix/include -I[START_DIR]/python/_support/termcap-1.3.1/prefix/include -I[START_DIR]/python/_support/zlib-1.2.11/prefix/include -I[START_DIR]/python/_support/sqlite-autoconf-3190300/prefix/include",
+      "LDFLAGS": "-Wl,-search_paths_first -L[START_DIR]/python/_support/bzip2-1.0.6/prefix/lib -L[START_DIR]/python/_support/readline-7.0/prefix/lib -L[START_DIR]/python/_support/termcap-1.3.1/prefix/lib -L[START_DIR]/python/_support/zlib-1.2.11/prefix/lib -L[START_DIR]/python/_support/sqlite-autoconf-3190300/prefix/lib",
       "MACOSX_DEPLOYMENT_TARGET": "10.6",
       "ac_cv_func_clock_gettime": "n",
       "ac_cv_func_getentropy": "n"
@@ -862,7 +1061,7 @@
       "-ref",
       "latest",
       "-tag",
-      "version:2.1.2.chromium8"
+      "version:2.1.2.chromium9"
     ],
     "env": {
       "MACOSX_DEPLOYMENT_TARGET": "10.6"

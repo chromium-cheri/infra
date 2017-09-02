@@ -71,6 +71,7 @@ class SupportPrefix(util.ModuleShim):
 
   _SOURCES = {
     'infra/third_party/source/autoconf': 'version:2.69',
+    'infra/third_party/source/bzip2': 'version:1.0.6',
     'infra/third_party/source/openssl': 'version:1.1.0e',
     'infra/third_party/source/mac_openssl_headers': 'version:0.9.8zh',
     'infra/third_party/source/pcre2': 'version:10.23',
@@ -272,6 +273,20 @@ class SupportPrefix(util.ModuleShim):
           '--enable-session',
         ],
         archive_name='sqlite-autoconf-3190300.tar.gz')
+
+  def ensure_bzip2(self):
+    def build_fn(prefix):
+      self.m.step('make', [
+        'make',
+        'install',
+        'PREFIX=%s' % (prefix,),
+      ])
+    return Source(
+        prefix=self._ensure_and_build_archive(
+          'bzip2', 'version:1.0.6', build_fn),
+        deps=[],
+        libs=['bz2'],
+        shared_deps=[])
 
   def ensure_termcap(self):
     return self._generic_build('termcap', 'version:1.3.1')
