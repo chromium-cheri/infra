@@ -22,6 +22,30 @@
       "revId": "e1848943a2316b7eece3dbe5c0feb4c2a7ef9fb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "709ba7f4_587265df",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-03T03:35:08Z",
+      "side": 1,
+      "message": "Great idea! I wish I had thought of that.\nDone.",
+      "parentUuid": "4de7f002_1b1ae960",
+      "range": {
+        "startLine": 169,
+        "startChar": 17,
+        "endLine": 169,
+        "endChar": 27
+      },
+      "revId": "e1848943a2316b7eece3dbe5c0feb4c2a7ef9fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
