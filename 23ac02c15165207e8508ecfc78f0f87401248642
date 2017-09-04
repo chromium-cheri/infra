@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4fb0243_b1c5122b",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/python/python_mod_gen.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-09-04T17:22:05Z",
+      "side": 1,
+      "message": "I was tired, this is a dumb name. Should at least be PopEx... it\u0027s not an extension so Ext makes no sense.",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 16
+      },
+      "revId": "23ac02c15165207e8508ecfc78f0f87401248642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce5e993f_fd839535",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/python/python_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-09-04T17:22:05Z",
+      "side": 1,
+      "message": "probably should run a test to make sure that _testcapi is importable, since you skip it above, and presumably that\u0027s what that module is for :). Also we should nuke it as part of cleanup.",
+      "revId": "23ac02c15165207e8508ecfc78f0f87401248642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
