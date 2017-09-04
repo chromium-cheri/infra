@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import itertools
+
 from . import util
 
 from recipe_engine import recipe_api
@@ -12,7 +14,7 @@ PACKAGE_PREFIX = 'infra/python/cpython/'
 
 # This version suffix serves to distinguish different revisions of Python built
 # with this recipe.
-PACKAGE_VERSION_SUFFIX = '.chromium8'
+PACKAGE_VERSION_SUFFIX = '.chromium9'
 
 class PythonApi(util.ModuleShim):
 
@@ -36,16 +38,28 @@ class PythonApi(util.ModuleShim):
     self.m.file.rmtree('rmtree workdir', workdir)
 
     def install(target_dir, _tag):
+      # Apply any applicable patches.
+      patches = [self.resource('python', 'patches').join(x) for x in (
+          '0001-infra-Update-Python-to-build-static-modules.patch',
+      )]
+      self.m.git(*[
+          '-c', 'user.name=third_party_packages',
+          '-c', 'user.email=third_party_packages@example.com',
+          'am'] + patches,
+          name='git apply patches')
+
       # Some systems (e.g., Mac OSX) don't actually offer these libraries by
       # default, or have incorrect or inconsistent library versions. We
       # explicitly install and use controlled versions of these libraries for a
       # more controlled, consistent, and (in case of OpenSSL) secure Python
       # build.
+      bzip2 = support.ensure_bzip2()
       readline = support.ensure_readline()
-      termcap = support.ensure_termcap()
+      ncurses = support.ensure_ncurses()
+      nsl = support.ensure_nsl()
       zlib = support.ensure_zlib()
       sqlite = support.ensure_sqlite()
-      libs = (readline, termcap, zlib, sqlite)
+      libs = (bzip2, readline, ncurses, zlib, nsl)
 
       cppflags = []
       ldflags = []
@@ -66,6 +80,7 @@ class PythonApi(util.ModuleShim):
       }
       configure_flags = [
         '--disable-shared',
+        '--without-system-ffi',
         '--prefix', target_dir,
         '--enable-ipv6',
       ]
@@ -74,17 +89,19 @@ class PythonApi(util.ModuleShim):
       #
       # We do this by identifying the line '#*shared*' in "/Modules/Setup.dist"
       # and replacing it with '*static*'.
-      setup_local_content = [
-        '*static*',
-        'LIBTERMCAP_PREFIX=%s' % (termcap.prefix,),
-        'binascii binascii.c %s %s' % (
-            ' '.join(zlib.cppflags), ' '.join(zlib.full_static)),
-        'zlib zlibmodule.c %s %s' % (
-            ' '.join(zlib.cppflags), ' '.join(zlib.full_static)),
-        'readline readline.c %s %s' % (
-            ' '.join(readline.cppflags + termcap.cppflags),
-            ' '.join(readline.full_static + termcap.full_static)),
+      _combine = lambda v: list(itertools.chain(*v))
+      setup_local_include = _combine(l.include_dirs for l in libs)
+      setup_local_lib = _combine(l.lib_dirs for l in libs)
+      setup_local_attach = _combine(l.full_static for l in libs)
+      setup_local_skip = [
+          '_testcapi',
       ]
+
+      # The "crypt" module needs to link against glibc's "crypt" function.
+      #
+      # TODO: Maybe consider implementing a static version using OpenSSL and
+      # linking that in instead?
+      setup_local_attach.append('crypt::-lcrypt')
 
       # If True, we will augment "ssl.py" to install default system CA certs.
       probe_default_ssl_ca_certs = False
@@ -127,14 +144,11 @@ class PythonApi(util.ModuleShim):
         # Note that we link against our support OpenSSL prefix headers, since
         # the system may not have them installed.
         ssl = support.ensure_mac_native_openssl()
-        ssl_cppflags = ' '.join(ssl.cppflags)
+        setup_local_include += ssl.include_dirs
         ssl_shared = ' '.join(ssl.shared)
-        setup_local_content += [
-          'SYSTEM_USR_LIB=%s/lib' % (str(system_usr),),
-          '_hashlib _hashopenssl.c %s -L$(SYSTEM_USR_LIB) %s' % (
-            ssl_cppflags, ssl_shared),
-          '_ssl _ssl.c -DUSE_SSL %s -L$(SYSTEM_USR_LIB) %s' % (
-            ssl_cppflags, ssl_shared),
+        setup_local_attach += [
+            '_hashlib::-L%s/lib %s' % (str(system_usr), ssl_shared),
+            '_ssl::-L%s/lib %s' % (str(system_usr), ssl_shared),
         ]
       elif self.m.platform.is_linux:
         configure_flags += [
@@ -158,25 +172,54 @@ class PythonApi(util.ModuleShim):
         # want to be generally system/library agnostic.
         ssl = support.ensure_openssl()
         probe_default_ssl_ca_certs = True
-        ssl_cppflags = ' '.join(ssl.cppflags)
-        ssl_static = ' '.join(ssl.full_static)
-        setup_local_content += [
-          '_hashlib _hashopenssl.c %s %s' % (ssl_cppflags, ssl_static),
-          '_ssl _ssl.c -DUSE_SSL %s %s' % (ssl_cppflags, ssl_static),
-        ]
+        setup_local_include += ssl.include_dirs
+        setup_local_attach += ssl.full_static
+
+        # On Linux, we need to manually configure the embedded 'libffi' package
+        # so the '_ctypes' module can link against it.
+        #
+        # This mirrors the non-Darwin 'libffi' path in the '_ctypes' code in
+        # '//setup.py'.
+        with self.m.step.nest('libffi'):
+          libffi_dir = workdir.join('tpp_libffi')
+          self.m.file.ensure_directory('makedirs libffi', libffi_dir)
+
+          python_dir = self.m.context.cwd
+          with self.m.context(cwd=libffi_dir):
+            self.m.step(
+                'configure',
+                [python_dir.join('Modules', '_ctypes', 'libffi', 'configure')],
+            )
+            setup_local_include.append(libffi_dir)
 
       setup_local = self.m.context.cwd.join('Modules', 'Setup.local')
-      self.m.file.write_text(
-          'Configure static modules',
-          setup_local,
-          '\n'.join(setup_local_content + ['']),
-      )
-      self.m.step.active_result.presentation.logs['Setup.local'] = (
-          setup_local_content)
+      setup_local_flags = [['--root', self.m.context.cwd]]
+      setup_local_flags += [['--skip', v] for v in setup_local_skip]
+      setup_local_flags += [['--include', v] for v in setup_local_include]
+      setup_local_flags += [['--libdir', v] for v in setup_local_lib]
+      setup_local_flags += [['--attach', v] for v in setup_local_attach]
 
       # cwd is source checkout
       with self.m.context(env=configure_env):
         self.m.step('configure', ['./configure'] + configure_flags)
+
+      # Generate our basic platform, which we will use when generating static
+      # modules instructions.
+      #
+      # This also creates "//python", a first-pass bootstrap Python interpreter
+      # that is used for the remainder of the build process.
+      self.m.step('make platform', ['make', 'platform'])
+
+      # Generate our static module list. We need to use the bootstrap Python
+      # for this, since the generation process uses its runtime state as a
+      # baseline for builtin modules.
+      self.m.step(
+          'Static modules',
+          [
+            self.m.context.cwd.join('python'),
+            self.resource('python', 'python_mod_gen.py'),
+          ] + _combine(setup_local_flags),
+      )
 
       # Build Python.
       self.m.step('make', ['make', 'install'])
