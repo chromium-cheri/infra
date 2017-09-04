@@ -6,6 +6,7 @@ package gerrit
 
 import (
 	"fmt"
+	"regexp"
 	"sort"
 	"time"
 
@@ -299,6 +300,11 @@ func enqueueAnalyzeRequests(ctx context.Context, project string, changes []gr.Ch
 	}
 	var tasks []*tq.Task
 	for _, c := range changes {
+
+		if match, _ := regexp.MatchString(".+~.+~I[0-9a-fA-F]{40}.*", c.ID); !match {
+			return fmt.Errorf("ChangeInfo ID %s doesn't appear to be a fully-qualified change ID", c.ID)
+		}
+
 		var paths []string
 		for k, v := range c.Revisions[c.CurrentRevision].Files {
 			if v.Status != "Delete" {
@@ -314,9 +320,10 @@ func enqueueAnalyzeRequests(ctx context.Context, project string, changes []gr.Ch
 			GitRef:         c.Revisions[c.CurrentRevision].Ref,
 			Paths:          paths,
 			Consumer:       tricium.Consumer_GERRIT,
-			GerritChange:   c.ChangeID,
+			GerritChange:   c.ID,
 			GerritRevision: c.CurrentRevision,
 		}
+
 		b, err := proto.Marshal(req)
 		if err != nil {
 			return fmt.Errorf("failed to marshal Analyze request: %v", err)

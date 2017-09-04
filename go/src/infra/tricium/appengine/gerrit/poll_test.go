@@ -169,9 +169,13 @@ func TestPoll(t *testing.T) {
 			api := &mockPollRestAPI{}
 			lastChangeTs := clock.Now(ctx)
 			// Fill up with a change per project
+			changeIDFooter := "I8473b95934b5732ac55d26311a706c9c2bde9940"
+			branchName := "master"
 			for _, gd := range gerritProjects {
+				id := fmt.Sprintf("%s~%s~%s", gd.Project, branchName, changeIDFooter)
 				api.addChanges(gd.Host, gd.Project, []gr.ChangeInfo{
 					{
+						ID:      id,
 						Project: gd.Project,
 						Updated: gr.TimeStamp(lastChangeTs),
 					},
@@ -188,15 +192,19 @@ func TestPoll(t *testing.T) {
 			lastChangeTs := tc.Now().UTC()
 			// Fill up with a change per project
 			rev := "abcdefg"
+			changeIDFooter := "I8473b95934b5732ac55d26311a706c9c2bde9940"
 			changeID := "1"
+			branchName := "master"
 			file := "README.md"
 			for _, gd := range gerritProjects {
 				files := make(map[string]*gr.FileInfo)
 				files[file] = &gr.FileInfo{Status: "A"}
 				revisions := make(map[string]gr.RevisionInfo)
 				revisions[rev] = gr.RevisionInfo{Files: files}
+				id := fmt.Sprintf("%s~%s~%s", gd.Project, branchName, changeIDFooter)
 				api.addChanges(gd.Host, gd.Project, []gr.ChangeInfo{
 					{
+						ID:              id,
 						Project:         gd.Project,
 						ChangeID:        changeID,
 						CurrentRevision: rev,
@@ -235,19 +243,23 @@ func TestPoll(t *testing.T) {
 			// Fill up projects with changes
 			numChanges := 6
 			revBase := "abcdefg"
+			changeIDFooter := "I8473b95934b5732ac55d26311a706c9c2bde9940"
 			changeIDBase := "1"
+			branchName := "master"
 			file := "README.md"
 			for _, gd := range gerritProjects {
 				var changes []gr.ChangeInfo
 				for i := 0; i < numChanges; i++ {
 					tc.Add(time.Second)
 					changeID := fmt.Sprintf("%s%s%d", changeIDBase, gd.Project, i)
+					id := fmt.Sprintf("%s~%s~%s", gd.Project, branchName, changeIDFooter)
 					rev := fmt.Sprintf("%s%d", revBase, i)
 					files := make(map[string]*gr.FileInfo)
 					files[file] = &gr.FileInfo{Status: "M"}
 					revisions := make(map[string]gr.RevisionInfo)
 					revisions[rev] = gr.RevisionInfo{Files: files}
 					changes = append(changes, gr.ChangeInfo{
+						ID:              id,
 						Project:         gd.Project,
 						ChangeID:        changeID,
 						CurrentRevision: rev,
