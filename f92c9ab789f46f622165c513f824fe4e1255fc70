@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f03bfaa_c077a99e",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-09-04T23:53:27Z",
+      "side": 1,
+      "message": "I think the ChangeID field from the Gerrit ChangeInfo is used as string ID for the the \"Change\" datastore entity type, right? Do you think we might want to use the fully qualified change ID here too?",
+      "revId": "f92c9ab789f46f622165c513f824fe4e1255fc70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dda98b70_c72d3c7c",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-09-04T23:53:27Z",
+      "side": 1,
+      "message": "This Change-Id sha1 was just an arbitrary constant one. Would it make sense to add a helper function or something to make \"fully-qualified change IDs\" in the test?",
+      "revId": "f92c9ab789f46f622165c513f824fe4e1255fc70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
