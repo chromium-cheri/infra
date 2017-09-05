@@ -8,6 +8,7 @@ package crauditcommits
 import (
 	"fmt"
 	"strconv"
+	"strings"
 	"time"
 
 	"golang.org/x/net/context"
@@ -137,7 +138,11 @@ func CulpritAge(ctx context.Context, ap *AuditParams, rc *RelevantCommit) *RuleR
 	result.RuleName = "CulpritAge"
 	result.RuleResultStatus = rulePassed
 
-	culprit := getCulpritChange(ctx, ap, rc)
+	culprit, ok := getCulpritChange(ctx, ap, rc)
+	if !ok {
+		panic(fmt.Errorf("Commit %q does not appear to be a revert according to gerrit",
+			rc.CommitHash))
+	}
 
 	c, err := ap.RepoCfg.gitilesClient.Log(ctx, ap.RepoCfg.BaseRepoURL, culprit.CurrentRevision, 1)
 	if err != nil {
@@ -171,7 +176,11 @@ func CulpritInBuild(ctx context.Context, ap *AuditParams, rc *RelevantCommit) *R
 		panic(err)
 	}
 
-	culprit := getCulpritChange(ctx, ap, rc)
+	culprit, ok := getCulpritChange(ctx, ap, rc)
+	if !ok {
+		panic(fmt.Errorf("Commit %q does not appear to be a revert according to gerrit",
+			rc.CommitHash))
+	}
 
 	badBuild, err := ap.RepoCfg.miloClient.GetBuildInfo(ctx, failedBuild)
 	if err != nil {
@@ -193,7 +202,8 @@ func CulpritInBuild(ctx context.Context, ap *AuditParams, rc *RelevantCommit) *R
 }
 
 // getCulpritChange finds (through Gerrit) the CL being reverted by another.
-func getCulpritChange(ctx context.Context, ap *AuditParams, rc *RelevantCommit) *gerrit.Change {
+// returns false as a second return value if the CL given is not a revert.
+func getCulpritChange(ctx context.Context, ap *AuditParams, rc *RelevantCommit) (*gerrit.Change, bool) {
 	cls, _, err := ap.RepoCfg.gerritClient.ChangeQuery(ctx, gerrit.ChangeQueryRequest{Query: rc.CommitHash})
 	if err != nil {
 		panic(err)
@@ -207,7 +217,7 @@ func getCulpritChange(ctx context.Context, ap *AuditParams, rc *RelevantCommit) 
 		panic(err)
 	}
 	if d.RevertOf == 0 {
-		panic(fmt.Sprintf("Could not get revert_of property for revert %q", rc.CommitHash))
+		return nil, false
 	}
 	culprit, err := ap.RepoCfg.gerritClient.GetChangeDetails(ctx, strconv.Itoa(d.RevertOf), []string{"CURRENT_REVISION"})
 	if err != nil {
@@ -216,7 +226,7 @@ func getCulpritChange(ctx context.Context, ap *AuditParams, rc *RelevantCommit) 
 	if culprit.CurrentRevision == "" {
 		panic(fmt.Sprintf("Could not get current_revision property for cl %q", culprit.ChangeNumber))
 	}
-	return culprit
+	return culprit, true
 }
 
 // FailedBuildIsCompileFailure is a RuleFunc that verifies that the referred
@@ -250,5 +260,28 @@ func FailedBuildIsCompileFailure(ctx context.Context, ap *AuditParams, rc *Relev
 	result.RuleResultStatus = ruleFailed
 	result.Message = fmt.Sprintf("Referred build %q does not have an expected failure in either of the following steps: %s",
 		failedBuild, failableStepNames)
+	return result
+}
+
+// CleanRevert is a RuleFunc that verifies that the reverting commit is a
+// revert of the named culprit.
+func CleanRevert(ctx context.Context, ap *AuditParams, rc *RelevantCommit) *RuleResult {
+	result := &RuleResult{}
+	result.RuleName = "CleanRevert"
+	result.RuleResultStatus = rulePassed
+
+	culprit, ok := getCulpritChange(ctx, ap, rc)
+	if !ok || culprit.CurrentRevision == "" {
+		result.RuleResultStatus = ruleFailed
+		result.Message = fmt.Sprintf("Commit %q does not appear to be a revert according to gerrit",
+			rc.CommitHash)
+		return result
+	}
+	// The CommitMessage of the revert must contain the culprit' hash.
+	if !strings.Contains(rc.CommitMessage, culprit.CurrentRevision) {
+		result.RuleResultStatus = ruleFailed
+		result.Message = fmt.Sprintf("Commit %q does not include the revision it reverts in its commit message",
+			rc.CommitHash)
+	}
 	return result
 }
