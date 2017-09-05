@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e84b239c_167f25de",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-05T22:19:39Z",
+      "side": 1,
+      "message": "The retry logic is just try again in this case. It should just continue down to run another set of iterations and recurse. Do you see any red flags?",
+      "parentUuid": "9804a3bb_1ae52ff3",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 20
+      },
+      "revId": "42bb3988112b2529998be51843f0f47c71c843d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fea1426c_82b5dbd6",
         "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "42bb3988112b2529998be51843f0f47c71c843d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "555b0fc4_2c625c5c",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-05T22:19:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fea1426c_82b5dbd6",
+      "range": {
+        "startLine": 219,
+        "startChar": 29,
+        "endLine": 219,
+        "endChar": 60
+      },
+      "revId": "42bb3988112b2529998be51843f0f47c71c843d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2e7c86cf_d3d9803f",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-05T22:19:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e674cff_7e25eb91",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 31
+      },
+      "revId": "42bb3988112b2529998be51843f0f47c71c843d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d464edc0_0c4f5d51",
         "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ae1f2e8c_9ac893aa",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-05T22:19:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d464edc0_0c4f5d51",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 44
+      },
+      "revId": "42bb3988112b2529998be51843f0f47c71c843d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a380472c_0b4549e7",
         "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "42bb3988112b2529998be51843f0f47c71c843d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e27aea_305b13a5",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-05T22:19:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a380472c_0b4549e7",
+      "range": {
+        "startLine": 270,
+        "startChar": 6,
+        "endLine": 270,
+        "endChar": 61
+      },
+      "revId": "42bb3988112b2529998be51843f0f47c71c843d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
