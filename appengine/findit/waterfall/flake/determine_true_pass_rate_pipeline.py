@@ -44,6 +44,26 @@ def _HasPassRateConverged(pass_rate_a, pass_rate_b):
           abs(pass_rate_a - pass_rate_b) < flake_constants.CONVERGENCE_PERCENT)
 
 
+def _MinimumIterationsReached(iterations_completed_a, iterations_completed_b):
+  """Determines if the minimum iterations have been reached for this build.
+
+  iterations_completed_a should have happened before iterations_completed_b.
+
+  Args:
+    iterations_completed_a (int): number of iterations completed for
+        point a.
+    iterations_completed_b (int): number of iterations completed for
+        point b.
+  Returns:
+    True if the minimum iterations have been reached and
+    iterations_completed_a < iterations_completed_b.
+  """
+  return (iterations_completed_a is not None and
+          iterations_completed_b is not None and iterations_completed_a >
+          flake_constants.MIN_ITERATIONS_BEFORE_CONVERGENCE and
+          iterations_completed_b > iterations_completed_a)
+
+
 def _UpdateAnalysisWithSwarmingTaskError(flake_swarming_task, analysis):
   # Report the last flake swarming task's error that it encountered.
   logging.error('Error in Swarming task %s', flake_swarming_task)
@@ -128,14 +148,18 @@ class DetermineTruePassRatePipeline(BasePipeline):
     max_iterations_to_rerun = (analysis.algorithm_parameters.get(
         'max_iterations_to_rerun',
         flake_constants.DEFAULT_MAX_ITERATIONS_TO_RERUN))
+
+    # Extract pass rate and iterations information before running the task.
     data_point_for_build_number = (
         analysis.FindMatchingDataPointWithBuildNumber(build_number))
-    iterations_completed = (data_point_for_build_number.iterations
-                            if data_point_for_build_number else 0)
+    pass_rate_before = (data_point_for_build_number.pass_rate
+                        if data_point_for_build_number else None)
+    iterations_completed_before = (data_point_for_build_number.iterations
+                                   if data_point_for_build_number else 0)
 
     # If max iterations have been performed, and the pass rate hasn't converged
     # just move on to the next build number.
-    if iterations_completed >= max_iterations_to_rerun:
+    if iterations_completed_before >= max_iterations_to_rerun:
       logging.info('%s/%s/%s/%s/%s Max iterations reached for build number %d',
                    analysis.master_name, analysis.builder_name,
                    analysis.build_number, analysis.step_name,
@@ -170,14 +194,8 @@ class DetermineTruePassRatePipeline(BasePipeline):
           analysis.swarming_task_attempts_for_build)
       raise pipeline.Abort()
 
-    # Before we run the swarming task, get the pass rate.
-    data_point_for_build_number = (
-        analysis.FindMatchingDataPointWithBuildNumber(build_number))
-    pass_rate_before = (data_point_for_build_number.pass_rate
-                        if data_point_for_build_number else None)
-
     # How many iterations, and the timeout for the task.
-    target_iterations = _GetTargetIterations(iterations_completed,
+    target_iterations = _GetTargetIterations(iterations_completed_before,
                                              max_iterations_to_rerun)
     (iterations_for_task,
      time_for_task_seconds) = _CalculateRunParametersForSwarmingTask(
@@ -207,11 +225,13 @@ class DetermineTruePassRatePipeline(BasePipeline):
         analysis.swarming_task_attempts_for_build += 1
         analysis.put()
 
-      # After we run the swarming task, get the pass rate.
+      # Extract pass rate and iterations information after running the task.
       data_point_for_build_number = (
           analysis.FindMatchingDataPointWithBuildNumber(build_number))
       pass_rate_after = (data_point_for_build_number.pass_rate
                          if data_point_for_build_number else None)
+      iterations_completed_after = (data_point_for_build_number.iterations
+                                    if data_point_for_build_number else 0)
 
       if pass_rate_after is not None:
         logging.info('%s/%s/%s/%s/%s Completed run of %d iterations at '
@@ -232,7 +252,10 @@ class DetermineTruePassRatePipeline(BasePipeline):
                      analysis.build_number, analysis.step_name,
                      analysis.test_name, build_number)
         return
-      elif _HasPassRateConverged(pass_rate_before, pass_rate_after):
+      elif _MinimumIterationsReached(
+          iterations_completed_before,
+          iterations_completed_after) and _HasPassRateConverged(
+              pass_rate_before, pass_rate_after):
         logging.info('%s/%s/%s/%s/%s pass rate has converged for build number'
                      ' %d.', analysis.master_name, analysis.builder_name,
                      analysis.build_number, analysis.step_name,
