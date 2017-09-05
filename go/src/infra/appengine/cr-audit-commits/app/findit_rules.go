@@ -43,6 +43,11 @@ const (
 	MaxCulpritAge = 24 * time.Hour
 )
 
+// These are the numeric result codes for FAILURE and EXCEPTION respectively.
+var failedResultCodes = []int{2, 4}
+
+var failableStepNames = []string{"compile"}
+
 // countRelevantCommits follows the relevant commits previous pointer until a
 // commit older than the cutoff time is found, and counts those that match the
 // account and action given as parameters.
@@ -212,4 +217,38 @@ func getCulpritChange(ctx context.Context, ap *AuditParams, rc *RelevantCommit) 
 		panic(fmt.Sprintf("Could not get current_revision property for cl %q", culprit.ChangeNumber))
 	}
 	return culprit
+}
+
+// FailedBuildIsCompileFailure is a RuleFunc that verifies that the referred
+// build contains a failed compile step.
+func FailedBuildIsCompileFailure(ctx context.Context, ap *AuditParams, rc *RelevantCommit) *RuleResult {
+	result := &RuleResult{}
+	result.RuleName = "FailedBuildIsCompileFailure"
+	result.RuleResultStatus = rulePassed
+
+	failedBuild, err := failedBuildFromCommitMessage(rc.CommitMessage)
+	if err != nil {
+		panic(err)
+	}
+
+	badBuild, err := ap.RepoCfg.miloClient.GetBuildInfo(ctx, failedBuild)
+	if err != nil {
+		panic(err)
+	}
+	for _, s := range badBuild.Steps {
+		for _, fs := range failableStepNames {
+			if s.Name == fs {
+				for _, frc := range failedResultCodes {
+					r, _ := s.Result()
+					if int(r) == frc {
+						return result
+					}
+				}
+			}
+		}
+	}
+	result.RuleResultStatus = ruleFailed
+	result.Message = fmt.Sprintf("Referred build %q does not have an expected failure in either of the following steps: %s",
+		failedBuild, failableStepNames)
+	return result
 }
