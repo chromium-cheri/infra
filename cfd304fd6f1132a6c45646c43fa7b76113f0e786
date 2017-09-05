@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a3a39e3_2a5bf126",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-05T18:30:30Z",
+      "side": 1,
+      "message": "WDYT about making this a member of the outer struct, then having it initialize the first time it is used. This would be consistent with how Uploader fields work, too.\n\ndef (u *Uploader) getCounter(ctx context.Context) metric.Counter {\n  u.initMetricOnce.Do(func() {\n    if u.MetricName !\u003d \"\" {\n      name :\u003d metricName\n      desc :\u003d \"Upload attempts; status is \u0027success\u0027 or \u0027failure\u0027\"\n      field :\u003d field.String(\"status\")\n      u.uploads \u003d metric.NewCounterIn(ctx, name, desc, nil, field)\n    }\n  })\n  return u.uploads\n}\n\nThen elsewhere in your code, you can call \"getCounter(ctx)\", which will initialize it the first time it\u0027s run in a concurrency-safe way and return either the counter or nil.",
+      "range": {
+        "startLine": 57,
+        "startChar": 103,
+        "endLine": 57,
+        "endChar": 120
+      },
+      "revId": "cfd304fd6f1132a6c45646c43fa7b76113f0e786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd2b6ce9_311f8ba8",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-05T18:30:30Z",
+      "side": 1,
+      "message": "Uploader is a derivative of \"c\" and \"td\", so I don\u0027t see any advantage to passing it explicitly here.\n\nI\u0027d embed the Uploader directly a member of your \"Uploader\", and have NewUploader generate it from \"c\" and \"td\":\n\ntype Uploader struct {\n  Uploader *bigquery.Uploader\n}\n\nreturn \u0026Uploader{\n  Uploader: c.Dataset(td.GetDataset().ID()).Table(td.TableId).Uploader(),\n  ...\n}\n\nThat way, its members are immediately accessible when using your outer struct.",
+      "range": {
+        "startLine": 57,
+        "startChar": 81,
+        "endLine": 57,
+        "endChar": 101
+      },
+      "revId": "cfd304fd6f1132a6c45646c43fa7b76113f0e786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
