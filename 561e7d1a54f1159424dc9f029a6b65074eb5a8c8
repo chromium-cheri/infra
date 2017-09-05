@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "59e92b4b_4a88d243",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-05T19:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad3418f4_80d2fb09",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 1
+      },
+      "revId": "561e7d1a54f1159424dc9f029a6b65074eb5a8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1e948b7_dbcf5dd5",
         "filename": "go/src/infra/appengine/luci-migration/discovery/discovery_test.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "561e7d1a54f1159424dc9f029a6b65074eb5a8c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68c0c8e3_b2a32640",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-05T19:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1e948b7_dbcf5dd5",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 6
+      },
+      "revId": "561e7d1a54f1159424dc9f029a6b65074eb5a8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
