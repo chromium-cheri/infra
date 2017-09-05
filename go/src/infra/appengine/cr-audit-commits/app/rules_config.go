@@ -29,6 +29,7 @@ type RepoConfig struct {
 	// can inject mock clients as needed.
 	gerritClient  gerritClientInterface
 	gitilesClient gitilesClientInterface
+	miloClient    miloClientInterface
 }
 
 // RepoURL composes the url of the repository by appending the branch.
