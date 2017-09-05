@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b87efec1_353cca48",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/python/python_mod_gen.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-05T19:09:12Z",
+      "side": 1,
+      "message": "Renamed \"StopBeforeBuilding\".",
+      "parentUuid": "a4fb0243_b1c5122b",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 16
+      },
+      "revId": "23ac02c15165207e8508ecfc78f0f87401248642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce5e993f_fd839535",
         "filename": "recipes/recipe_modules/third_party_packages/resources/python/python_test.py",
         "patchSetId": 6
@@ -36,6 +60,24 @@
       "writtenOn": "2017-09-04T17:22:05Z",
       "side": 1,
       "message": "probably should run a test to make sure that _testcapi is importable, since you skip it above, and presumably that\u0027s what that module is for :). Also we should nuke it as part of cleanup.",
+      "revId": "23ac02c15165207e8508ecfc78f0f87401248642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26c9027d_1fc95753",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/python/python_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-05T19:09:12Z",
+      "side": 1,
+      "message": "\"_testcapi\" is junk. I think that, at least on my Linux builder, it doesn\u0027t actually build, which is why I exclude it.",
+      "parentUuid": "ce5e993f_fd839535",
       "revId": "23ac02c15165207e8508ecfc78f0f87401248642",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
