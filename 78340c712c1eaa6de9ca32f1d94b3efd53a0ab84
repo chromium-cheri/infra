@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65d26046_0f0a0fcd",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T20:56:39Z",
+      "side": 1,
+      "message": "how about make this comment more generic, like \"True if there are sufficient iterations to determine convergence\"?",
+      "range": {
+        "startLine": 58,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 51
+      },
+      "revId": "78340c712c1eaa6de9ca32f1d94b3efd53a0ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30b0da55_8ed49f88",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T20:56:39Z",
+      "side": 1,
+      "message": "nit: how about\n\nelif (\n    _Minimum...() and\n    _HasPassRateConverged()):\n\nfor readability?\n\nalternatively wrap these two into a function and call that for testability?",
+      "range": {
+        "startLine": 255,
+        "startChar": 11,
+        "endLine": 258,
+        "endChar": 49
+      },
+      "revId": "78340c712c1eaa6de9ca32f1d94b3efd53a0ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4971b4d3_60549c80",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T20:56:39Z",
+      "side": 1,
+      "message": "optional nit: how about MINIMUM_ITERATIONS_REQUIRED_FOR_CONVERGENCE to be a bit more clear?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "78340c712c1eaa6de9ca32f1d94b3efd53a0ab84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
