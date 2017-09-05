@@ -87,6 +87,24 @@
       "revId": "2ca09f6ec12dfb4cd6eae633702cd9a90a98e4b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8420978a_f966629f",
+        "filename": "go/src/infra/tricium/appengine/frontend/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-05T09:46:03Z",
+      "side": 1,
+      "message": "Hm, I can\u0027t find any restrictions in the Gerrit implementation for CreateProject: https://gerrit.googlesource.com/gerrit/+/master/gerrit-server/src/main/java/com/google/gerrit/server/project/CreateProject.java\n\nI\u0027ll go with some combo of characters as a separator to try to make it more unique and add a comment.",
+      "parentUuid": "a850c2df_240f96b6",
+      "revId": "2ca09f6ec12dfb4cd6eae633702cd9a90a98e4b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
