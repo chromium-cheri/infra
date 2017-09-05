@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9804a3bb_1ae52ff3",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T21:44:40Z",
+      "side": 1,
+      "message": "should this indeed continue execution after updating swarming_task_attempts_for_build? Shouldn\u0027t this go to the retry logic after logging?",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 20
+      },
+      "revId": "42bb3988112b2529998be51843f0f47c71c843d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fea1426c_82b5dbd6",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T21:44:40Z",
+      "side": 1,
+      "message": "this looks funny, why not just pass it in as %s to the logging statement?",
+      "range": {
+        "startLine": 219,
+        "startChar": 29,
+        "endLine": 219,
+        "endChar": 60
+      },
+      "revId": "42bb3988112b2529998be51843f0f47c71c843d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e674cff_7e25eb91",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T21:44:40Z",
+      "side": 1,
+      "message": "I added a analysis.LogInfo/warning/error methods to MasterFlakeAnalysis, use those to make this slightly shorter",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 31
+      },
+      "revId": "42bb3988112b2529998be51843f0f47c71c843d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d464edc0_0c4f5d51",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T21:44:40Z",
+      "side": 1,
+      "message": "it seems this now turns into\n\nwith pipeline.InOrder():\n  yield AnalyzeFlakeForBuildNumberPipeline\n  yield DetermineTruePassRatePipeline",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 44
+      },
+      "revId": "42bb3988112b2529998be51843f0f47c71c843d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a380472c_0b4549e7",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T21:44:40Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 270,
+        "startChar": 6,
+        "endLine": 270,
+        "endChar": 61
+      },
+      "revId": "42bb3988112b2529998be51843f0f47c71c843d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
