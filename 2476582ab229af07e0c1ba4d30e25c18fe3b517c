@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "680c7965_3ac40b81",
+        "filename": "appengine/monorail/doc/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-05T20:15:02Z",
+      "side": 1,
+      "message": "nit: trailing whitespace, both on line endings and a few blank lines at the bottom.",
+      "revId": "2476582ab229af07e0c1ba4d30e25c18fe3b517c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b65ab3_08292d35",
+        "filename": "appengine/monorail/doc/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-05T20:15:02Z",
+      "side": 1,
+      "message": "This list renders kinda funny -- the generated html is alternating ordered and unordered lists, as opposed to unordered lists being nested inside ordered list items. I think a leading blank line before the start of each list might fix it? (Preview: https://chromium.googlesource.com/infra/infra/+/2476582ab229af07e0c1ba4d30e25c18fe3b517c/appengine/monorail/doc/README.md)",
+      "revId": "2476582ab229af07e0c1ba4d30e25c18fe3b517c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58612a19_6b9790d2",
+        "filename": "appengine/monorail/doc/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-05T20:15:02Z",
+      "side": 1,
+      "message": "Is this supposed to lead into another level of list nesting?",
+      "range": {
+        "startLine": 11,
+        "startChar": 41,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "2476582ab229af07e0c1ba4d30e25c18fe3b517c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68001a3e_dab5fab6",
+        "filename": "appengine/monorail/doc/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-05T20:15:02Z",
+      "side": 1,
+      "message": "This seems less than strictly true at the moment :(",
+      "range": {
+        "startLine": 24,
+        "startChar": 26,
+        "endLine": 24,
+        "endChar": 39
+      },
+      "revId": "2476582ab229af07e0c1ba4d30e25c18fe3b517c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14bb668d_64d83cf1",
+        "filename": "appengine/monorail/doc/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-05T20:15:02Z",
+      "side": 1,
+      "message": "nit: no colon in header",
+      "range": {
+        "startLine": 58,
+        "startChar": 35,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "2476582ab229af07e0c1ba4d30e25c18fe3b517c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
