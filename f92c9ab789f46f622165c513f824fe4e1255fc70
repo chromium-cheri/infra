@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b3aaa35d_3793c608",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-05T12:02:07Z",
+      "side": 1,
+      "message": "Yes (https://cs.chromium.org/chromium/infra/go/src/infra/tricium/appengine/gerrit/poll.go?rcl\u003dc4dbd757f49a115671a1961627cac98611e746f8\u0026l\u003d235), but based on https://godoc.org/golang.org/x/build/gerrit#ChangeInfo it should probably be the ID field rather than the ChangeID field.",
+      "parentUuid": "9f03bfaa_c077a99e",
+      "revId": "f92c9ab789f46f622165c513f824fe4e1255fc70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dda98b70_c72d3c7c",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-09-04T23:53:27Z",
       "side": 1,
       "message": "This Change-Id sha1 was just an arbitrary constant one. Would it make sense to add a helper function or something to make \"fully-qualified change IDs\" in the test?",
+      "revId": "f92c9ab789f46f622165c513f824fe4e1255fc70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a51ed866_b8509302",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-05T12:02:07Z",
+      "side": 1,
+      "message": "Yes, but that should probably live in the frontend module (see my other comment) or in common if it ends up being shared between the gerrit and the frontend module.",
+      "parentUuid": "dda98b70_c72d3c7c",
       "revId": "f92c9ab789f46f622165c513f824fe4e1255fc70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
