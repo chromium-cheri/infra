@@ -42,32 +42,22 @@ type Uploader struct {
 	uploads metric.Counter
 }
 
-// UploaderConfig holds the configuration for an uploader.
-type UploaderConfig struct {
-	// SkipInvalid is an option for bigquery.Uploader.
-	SkipInvalid bool
-	// IgnoreUnknown is an option for bigquery.Uploader.
-	IgnoreUnknown bool
-	// UploadsMetricName is a string used to create a tsmon Counter metric
-	// for event upload attempts via Put, e.g.
-	// "/chrome/infra/commit_queue/events/count". Set UploadMetricName
-	// before the first call to Stage. If left unset, no metric will be
-	// created.
-	UploadMetricName string
-}
-
 // NewUploader constructs a new Uploader struct.
 //
 // DatasetID and TableID are provided to the BigQuery client (via TableDef) to
 // gain access to a particular table.
-func NewUploader(ctx context.Context, c *bigquery.Client, td *tabledef.TableDef, cfg UploaderConfig) *Uploader {
-	u := c.Dataset(td.GetDataset().ID()).Table(td.TableId).Uploader()
-	u.SkipInvalidRows = cfg.SkipInvalid
-	u.IgnoreUnknownValues = cfg.IgnoreUnknown
-
+//
+// metricName is a string used to create a tsmon Counter metric
+// for event upload attempts via Put, e.g.
+// "/chrome/infra/commit_queue/events/count". If empty, no metric will be
+// created.
+//
+// You may want to change the default configuration of the Uploader. Check the
+// documentation for more details.
+func NewUploader(ctx context.Context, c *bigquery.Client, td *tabledef.TableDef, u *bigquery.Uploader, metricName string) *Uploader {
 	var uploadCounter metric.Counter
-	if cfg.UploadMetricName != "" {
-		name := cfg.UploadMetricName
+	if metricName != "" {
+		name := metricName
 		desc := "Upload attempts; status is 'success' or 'failure'"
 		field := field.String("status")
 		uploadCounter = metric.NewCounterIn(ctx, name, desc, nil, field)

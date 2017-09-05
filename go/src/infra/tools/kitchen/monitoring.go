@@ -47,10 +47,10 @@ type bigQueryMonitoringEventSender struct {
 }
 
 func (es *bigQueryMonitoringEventSender) Put(ctx context.Context, td *tabledef.TableDef, event interface{}) error {
-	up := eventupload.NewUploader(ctx, es.client, td, eventupload.UploaderConfig{
-		SkipInvalid:   true,
-		IgnoreUnknown: true,
-	})
+	u := es.client.Dataset(td.GetDataset().ID()).Table(td.TableId).Uploader()
+	u.SkipInvalidRows = true
+	u.IgnoreUnknownValues = true
+	up := eventupload.NewUploader(ctx, es.client, td, u, "")
 	if err := up.Put(ctx, event); err != nil {
 		if pme, ok := err.(bigquery.PutMultiError); ok {
 			for _, e := range pme {
