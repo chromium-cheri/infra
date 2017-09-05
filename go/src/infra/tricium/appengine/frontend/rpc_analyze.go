@@ -47,10 +47,17 @@ func (r *TriciumServer) Analyze(c context.Context, req *tricium.AnalyzeRequest) 
 		return nil, grpc.Errorf(codes.InvalidArgument, "missing paths to analyze")
 	}
 	if req.Consumer == tricium.Consumer_GERRIT {
-		if req.GerritChange == "" {
-			return nil, grpc.Errorf(codes.InvalidArgument, "missing Gerrit change")
+		gd := req.GetGerritDetails()
+		if gd == nil {
+			return nil, grpc.Errorf(codes.InvalidArgument, "missing Gerrit details")
 		}
-		if req.GerritRevision == "" {
+		if gd.Project == "" {
+			return nil, grpc.Errorf(codes.InvalidArgument, "missing Gerrit project")
+		}
+		if gd.Change == "" {
+			return nil, grpc.Errorf(codes.InvalidArgument, "missing Gerrit change ID")
+		}
+		if gd.Revision == "" {
 			return nil, grpc.Errorf(codes.InvalidArgument, "missing Gerrit revision")
 		}
 	}
@@ -101,8 +108,8 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 		return "", codes.Internal, fmt.Errorf("unsupported repository kind in project details: %s", pd.RepoDetails.Kind)
 	}
 	if req.Consumer == tricium.Consumer_GERRIT {
-		request.GerritChange = req.GerritChange
-		request.GerritRevision = req.GerritRevision
+		request.GerritChange = req.GerritDetails.Change
+		request.GerritRevision = req.GerritDetails.Revision
 		gd := pd.GetGerritDetails()
 		if gd == nil {
 			return "", codes.Internal, fmt.Errorf("missing Gerrit details for project, project: %s", req.Project)
@@ -133,7 +140,7 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 			func() error {
 				requestRes.Parent = ds.KeyForObj(c, request)
 				if err := ds.Put(c, requestRes); err != nil {
-					return fmt.Errorf("failed to store AnalyzeRequestResult entry: %v", err)
+					return fmt.Errorf("failed to store AnalyzeRequestResult entity: %v", err)
 				}
 				return nil
 			},
@@ -147,6 +154,21 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 				}
 				t.Payload = b
 				return tq.Add(c, common.LauncherQueue, t)
+			},
+			// Map Gerrit change ID to run ID.
+			func() error {
+				// Nothing to do if there isn't a Gerrit consumer.
+				if req.Consumer != tricium.Consumer_GERRIT {
+					return nil
+				}
+				g := &GerritChangeToRunID{
+					ID:    gerritMappingID(request.Project, request.GerritChange),
+					RunID: request.ID,
+				}
+				if err := ds.Put(c, g); err != nil {
+					return fmt.Errorf("failed to store GerritChangeIDtoRunID entity: %v", err)
+				}
+				return nil
 			},
 		}
 		return common.RunInParallel(ops)
