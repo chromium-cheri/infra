@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d83b3736_80b6ac38",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-05T18:19:30Z",
+      "side": 1,
+      "message": "nit: I\u0027d put one of these in each Convey statement, since they\u0027re part of the actual test. But it\u0027s OK if you\u0027d rather not, just a style preference here.",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 45
+      },
+      "revId": "a440070fd8c558cb080f5378aa204d4b6d580d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8836a08c_e6543df6",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-05T18:19:30Z",
+      "side": 1,
+      "message": "nit: I\u0027d just put this in the second Convey statement, since it\u0027s part of the test.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "a440070fd8c558cb080f5378aa204d4b6d580d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "186eb82b_0b4414cd",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-05T18:19:30Z",
+      "side": 1,
+      "message": "nit: put this in the Convey statement too.\n\nThe way I think about this is:\n- The non-leaf Convey statements are for common setup.\n- Each leaf Convey statement is where the actual test happens and assertions are made.\n\nThere are reasons not to 100% follow this, but it\u0027s generally good and I think it fits here.",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 39
+      },
+      "revId": "a440070fd8c558cb080f5378aa204d4b6d580d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
