@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3158c714_cb962417",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T07:22:00Z",
+      "side": 1,
+      "message": "nit: rename this to \"For example\"",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 21
+      },
+      "revId": "e9125e2bf9ce354a6cdb4ae9c30ad8eabc80be6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f20c8222_bcd4fd0e",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T07:22:00Z",
+      "side": 1,
+      "message": "nit: Provide",
+      "revId": "e9125e2bf9ce354a6cdb4ae9c30ad8eabc80be6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03679ce3_fc001b7e",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T07:22:00Z",
+      "side": 1,
+      "message": "This looks like it takes the above and turns it into a dict. How about rename accordingly, e.g. ConvertStepLevelResultToDict or something? Also do you plan to use the object model instead of dict model as discussed in the meeting last week?",
+      "range": {
+        "startLine": 742,
+        "startChar": 4,
+        "endLine": 742,
+        "endChar": 29
+      },
+      "revId": "e9125e2bf9ce354a6cdb4ae9c30ad8eabc80be6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "741a8ae0_9b7505fc",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T07:22:00Z",
+      "side": 1,
+      "message": "don\u0027t we have this saved as a constant or somewhere? if not feel free to ignore.",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 23
+      },
+      "revId": "e9125e2bf9ce354a6cdb4ae9c30ad8eabc80be6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aae651c_059ead57",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T07:22:00Z",
+      "side": 1,
+      "message": "this looks like it should be it\u0027s own function",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 58
+      },
+      "revId": "e9125e2bf9ce354a6cdb4ae9c30ad8eabc80be6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0acafd98_d573f33e",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T07:22:00Z",
+      "side": 1,
+      "message": "this looks like it should be it\u0027s own function",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 34
+      },
+      "revId": "e9125e2bf9ce354a6cdb4ae9c30ad8eabc80be6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a9d9031_9bbaf970",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T07:22:00Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 122,
+        "endChar": 70
+      },
+      "revId": "e9125e2bf9ce354a6cdb4ae9c30ad8eabc80be6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67e83af7_d59e95af",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T07:22:00Z",
+      "side": 1,
+      "message": "how about is_test_level \u003d step_failure_info.get(\u0027tests\u0027, False)? not sure if this works in 100% of cases though depending on what goes in \u0027tests\u0027",
+      "range": {
+        "startLine": 75,
+        "startChar": 20,
+        "endLine": 75,
+        "endChar": 62
+      },
+      "revId": "e9125e2bf9ce354a6cdb4ae9c30ad8eabc80be6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df123040_721c1ebe",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T07:22:00Z",
+      "side": 1,
+      "message": "move this to a separate function",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 92,
+        "endChar": 65
+      },
+      "revId": "e9125e2bf9ce354a6cdb4ae9c30ad8eabc80be6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7070fe8b_0e752929",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T07:22:00Z",
+      "side": 1,
+      "message": "same here, this looks like it can be a separate function.",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 124,
+        "endChar": 77
+      },
+      "revId": "e9125e2bf9ce354a6cdb4ae9c30ad8eabc80be6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
