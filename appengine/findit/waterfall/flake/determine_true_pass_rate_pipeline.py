@@ -44,6 +44,26 @@ def _HasPassRateConverged(pass_rate_a, pass_rate_b):
           abs(pass_rate_a - pass_rate_b) < flake_constants.CONVERGENCE_PERCENT)
 
 
+def _MinimumIterationsReached(iterations_completed_a, iterations_completed_b):
+  """Determines if the minimum iterations have been reached for this build.
+
+  iterations_completed_a should have happened before iterations_completed_b.
+
+  Args:
+    iterations_completed_a (int): number of iterations completed for
+        point a.
+    iterations_completed_b (int): number of iterations completed for
+        point b.
+  Returns:
+    True if the minimum iterations have been reached and
+    iterations_completed_a < iterations_completed_b.
+  """
+  return (iterations_completed_a is not None and
+          iterations_completed_b is not None and iterations_completed_a >
+          flake_constants.MIN_ITERATIONS_BEFORE_CONVERGENCE and
+          iterations_completed_b > iterations_completed_a)
+
+
 def _UpdateAnalysisWithSwarmingTaskError(flake_swarming_task, analysis):
   # Report the last flake swarming task's error that it encountered.
   logging.error('Error in Swarming task %s', flake_swarming_task)
@@ -112,13 +132,22 @@ class DetermineTruePassRatePipeline(BasePipeline):
   """Determines the true pass rate at a build_number."""
 
   # Arguments number differs from overridden method - pylint: disable=W0221
-  def run(self, analysis_urlsafe_key, build_number, rerun=False):
+  def run(self,
+          analysis_urlsafe_key,
+          build_number,
+          previous_pass_rate=None,
+          previous_iterations_completed=None,
+          rerun=False):
     """Pipeline to find the true pass rate of a test at a given build number.
 
     Args:
       analysis_urlsafe_key (str): A url-safe key corresponding to a
           MasterFlakeAnalysis for which this analysis represents.
       build_number (int): The build number to run.
+      previous_pass_rate (float): The pass rate from a previous run of this
+          pipeline.
+      previous_iterations_completed (int): Number of iterations completed up
+          to before the last swarming task.
       rerun (bool): Force this build to run from scratch,
           a rerun by an admin will trigger this.
     """
@@ -128,8 +157,12 @@ class DetermineTruePassRatePipeline(BasePipeline):
     max_iterations_to_rerun = (analysis.algorithm_parameters.get(
         'max_iterations_to_rerun',
         flake_constants.DEFAULT_MAX_ITERATIONS_TO_RERUN))
+
+    # Extract pass rate and iterations information before running the task.
     data_point_for_build_number = (
         analysis.FindMatchingDataPointWithBuildNumber(build_number))
+    pass_rate = (data_point_for_build_number.pass_rate
+                 if data_point_for_build_number else None)
     iterations_completed = (data_point_for_build_number.iterations
                             if data_point_for_build_number else 0)
 
@@ -170,11 +203,47 @@ class DetermineTruePassRatePipeline(BasePipeline):
           analysis.swarming_task_attempts_for_build)
       raise pipeline.Abort()
 
-    # Before we run the swarming task, get the pass rate.
-    data_point_for_build_number = (
-        analysis.FindMatchingDataPointWithBuildNumber(build_number))
-    pass_rate_before = (data_point_for_build_number.pass_rate
-                        if data_point_for_build_number else None)
+    flake_swarming_task = FlakeSwarmingTask.Get(
+        analysis.master_name, analysis.builder_name, build_number,
+        analysis.step_name, analysis.test_name)
+    if (flake_swarming_task and
+        flake_swarming_task.status == analysis_status.ERROR):
+      logging.info('%s/%s/%s/%s/%s Swarming task attempt in error. Analysis'
+                   ' already had %d errors', analysis.master_name,
+                   analysis.builder_name, analysis.build_number,
+                   analysis.step_name, analysis.test_name,
+                   analysis.swarming_task_attempts_for_build)
+      analysis.swarming_task_attempts_for_build += 1
+      analysis.put()
+
+    previous_pass_rate_str = "{}".format(previous_pass_rate)
+    pass_rate_str = "{}".format(pass_rate)
+    logging.info('%s/%s/%s/%s/%s Completed total %d iterations at '
+                 'build number %d. previous pass rate is %s, pass rate is %s',
+                 analysis.master_name, analysis.builder_name,
+                 analysis.build_number, analysis.step_name, analysis.test_name,
+                 iterations_completed, build_number, previous_pass_rate_str,
+                 pass_rate_str)
+
+    if _TestDoesNotExist(previous_pass_rate, pass_rate):
+      logging.info('%s/%s/%s/%s/%s No test found at build number %d',
+                   analysis.master_name, analysis.builder_name,
+                   analysis.build_number, analysis.step_name,
+                   analysis.test_name, build_number)
+      return
+    elif _MinimumIterationsReached(
+        previous_iterations_completed,
+        iterations_completed) and _HasPassRateConverged(previous_pass_rate,
+                                                        pass_rate):
+      logging.info('%s/%s/%s/%s/%s pass rate has converged for build number'
+                   ' %d.', analysis.master_name, analysis.builder_name,
+                   analysis.build_number, analysis.step_name,
+                   analysis.test_name, build_number)
+
+      # Reset analysis after the build number has been run.
+      analysis.swarming_task_attempts_for_build = 0
+      analysis.put()
+      return
 
     # How many iterations, and the timeout for the task.
     target_iterations = _GetTargetIterations(iterations_completed,
@@ -198,56 +267,10 @@ class DetermineTruePassRatePipeline(BasePipeline):
         rerun=rerun)
 
     with pipeline.After(flake_run_pipeline):
-      flake_swarming_task = FlakeSwarmingTask.Get(
-          analysis.master_name, analysis.builder_name, build_number,
-          analysis.step_name, analysis.test_name)
-      assert flake_swarming_task
-
-      if flake_swarming_task.status == analysis_status.ERROR:
-        analysis.swarming_task_attempts_for_build += 1
-        analysis.put()
-
-      # After we run the swarming task, get the pass rate.
-      data_point_for_build_number = (
-          analysis.FindMatchingDataPointWithBuildNumber(build_number))
-      pass_rate_after = (data_point_for_build_number.pass_rate
-                         if data_point_for_build_number else None)
-
-      if pass_rate_after is not None:
-        logging.info('%s/%s/%s/%s/%s Completed run of %d iterations at '
-                     'build number %d. Pass rate is %.2f', analysis.master_name,
-                     analysis.builder_name, analysis.build_number,
-                     analysis.step_name, analysis.test_name,
-                     iterations_for_task, build_number, pass_rate_after)
-      else:
-        logging.info('%s/%s/%s/%s/%s Failed run of %d iterations at '
-                     'build number %d.', analysis.master_name,
-                     analysis.builder_name, analysis.build_number,
-                     analysis.step_name, analysis.test_name,
-                     iterations_for_task, build_number)
-
-      if _TestDoesNotExist(pass_rate_before, pass_rate_after):
-        logging.info('%s/%s/%s/%s/%s No test found at build number %d',
-                     analysis.master_name, analysis.builder_name,
-                     analysis.build_number, analysis.step_name,
-                     analysis.test_name, build_number)
-        return
-      elif _HasPassRateConverged(pass_rate_before, pass_rate_after):
-        logging.info('%s/%s/%s/%s/%s pass rate has converged for build number'
-                     ' %d.', analysis.master_name, analysis.builder_name,
-                     analysis.build_number, analysis.step_name,
-                     analysis.test_name, build_number)
-
-        # Reset analysis after the build number has been run.
-        analysis.swarming_task_attempts_for_build = 0
-        analysis.put()
-
-        return
-      else:
-        logging.info('%s/%s/%s/%s/%s pass rate has not converged for'
-                     'build number %d, rerunning pipeline.',
-                     analysis.master_name, analysis.builder_name,
-                     analysis.build_number, analysis.step_name,
-                     analysis.test_name, build_number)
-        yield DetermineTruePassRatePipeline(
-            analysis_urlsafe_key, build_number, rerun=rerun)
+      print 'recursing with', pass_rate, iterations_completed
+      yield DetermineTruePassRatePipeline(
+          analysis_urlsafe_key,
+          build_number,
+          previous_pass_rate=pass_rate,
+          previous_iterations_completed=iterations_completed,
+          rerun=rerun)
