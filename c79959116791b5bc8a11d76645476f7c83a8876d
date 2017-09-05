@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d4fd5a8a_3217b7e7",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-09-05T23:27:46Z",
+      "side": 1,
+      "message": "It\u0027s ok, I think you mentioned we should embed it. I just didn\u0027t know what that meant.",
+      "parentUuid": "2b57033c_881b46b0",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 29
+      },
+      "revId": "c79959116791b5bc8a11d76645476f7c83a8876d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed5dddd7_5abb9de5",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "c79959116791b5bc8a11d76645476f7c83a8876d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6d34707_7f27df47",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-09-05T23:27:46Z",
+      "side": 1,
+      "message": "Sorry, I should have caught that. I\u0027m a bit out of it today. :(",
+      "parentUuid": "ed5dddd7_5abb9de5",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "c79959116791b5bc8a11d76645476f7c83a8876d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
