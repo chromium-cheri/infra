@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b57033c_881b46b0",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-05T21:30:18Z",
+      "side": 1,
+      "message": "Oh hey I totally got this wrong in my comment. Sorry :x\n\nWe should embed it:\n\ntype Uploader struct {\n  *bigquery.Uploader\n  ...\n}",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 29
+      },
+      "revId": "c79959116791b5bc8a11d76645476f7c83a8876d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed5dddd7_5abb9de5",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-05T21:30:18Z",
+      "side": 1,
+      "message": "This needs to use \"getCounter()\":\n\nuploader :\u003d u.getCounter(ctx)\nif uploader \u003d\u003d nil || count \u003d\u003d 0 { ... }\nuploader.Add(...)\netc.",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "c79959116791b5bc8a11d76645476f7c83a8876d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
