@@ -8,7 +8,7 @@ import (
 )
 
 // NewTestClient creates as client based on a server implementation.
-func NewTestClient(serverImpl monorail.MonorailServer) monorail.MonorailClient {
+func NewClient(serverImpl monorail.MonorailServer) monorail.MonorailClient {
 	return &testClient{serverImpl}
 }
 
