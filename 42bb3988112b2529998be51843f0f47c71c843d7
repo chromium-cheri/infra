@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fe07ec46_5412e979",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T22:40:42Z",
+      "side": 1,
+      "message": "In that case how about put this into a function since it doesn\u0027t appear flake_swarming_task is being used anywhere else. Also add a comment or a logging statement that a retry is expected to occur.",
+      "parentUuid": "e84b239c_167f25de",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 20
+      },
+      "revId": "42bb3988112b2529998be51843f0f47c71c843d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fea1426c_82b5dbd6",
         "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
         "patchSetId": 2

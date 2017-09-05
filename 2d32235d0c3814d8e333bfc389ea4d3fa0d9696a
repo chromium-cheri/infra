@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c42832b_cdd4caa6",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T22:40:42Z",
+      "side": 1,
+      "message": "how about making these explicit parameters to prevent accidentally calling into this pipeline with these missing from the caller?",
+      "range": {
+        "startLine": 137,
+        "startChar": 10,
+        "endLine": 138,
+        "endChar": 45
+      },
+      "revId": "2d32235d0c3814d8e333bfc389ea4d3fa0d9696a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea4ab618_a9c3af66",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T22:40:42Z",
+      "side": 1,
+      "message": "since this will cause an abort, how about use LogError?",
+      "range": {
+        "startLine": 196,
+        "startChar": 15,
+        "endLine": 196,
+        "endChar": 25
+      },
+      "revId": "2d32235d0c3814d8e333bfc389ea4d3fa0d9696a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9ac5f71_632ba230",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-05T22:40:42Z",
+      "side": 1,
+      "message": "will this eventually be configurable? If not, add a comment indicating why",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 49
+      },
+      "revId": "2d32235d0c3814d8e333bfc389ea4d3fa0d9696a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
