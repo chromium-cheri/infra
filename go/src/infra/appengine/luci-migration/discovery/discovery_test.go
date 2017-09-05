@@ -92,6 +92,8 @@ LUCI: https://ci.chromium.org/buildbucket/luci.chromium.try/linux_chromium_asan_
 I will be posting updates on changes of the migration status.
 For the latest status, see
 https://app.example.com/masters/tryserver.chromium.linux/builders/linux_chromium_asan_rel_ng
+
+I will close this bug when the builder is entirely migrated from Buildbot to LUCI.
 `)
 		So(actualInsertIssueReq, ShouldResemble, &monorail.InsertIssueRequest{
 			ProjectId: "chromium",
