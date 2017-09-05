@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acda092b_5f5b15e3",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-05T23:53:20Z",
+      "side": 1,
+      "message": "nit: we usually put embeds at the top of the struct definition for clarity.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "a7782979e1989ded907882e5bd8c4f1a6b13feb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0904a4fb_2e116493",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-05T23:53:20Z",
+      "side": 1,
+      "message": "Since \"Uploader\" is embedded, you can just go: \"up.SkipInvalidRows \u003d true\"!",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 39
+      },
+      "revId": "a7782979e1989ded907882e5bd8c4f1a6b13feb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
