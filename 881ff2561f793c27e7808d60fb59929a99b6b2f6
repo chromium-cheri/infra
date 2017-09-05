@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53abe2ae_b0211446",
+        "filename": "recipes/recipe_modules/third_party_packages/python.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-09-05T16:38:35Z",
+      "side": 1,
+      "message": "does this still happen?",
+      "range": {
+        "startLine": 164,
+        "startChar": 18,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "881ff2561f793c27e7808d60fb59929a99b6b2f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c883a069_1d528bfc",
+        "filename": "recipes/recipe_modules/third_party_packages/python.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-09-05T16:38:35Z",
+      "side": 1,
+      "message": "why do we need sed for this anyway? Can\u0027t we just dump lists of strings? Or is `makesetup` using sed?",
+      "range": {
+        "startLine": 210,
+        "startChar": 52,
+        "endLine": 211,
+        "endChar": 28
+      },
+      "revId": "881ff2561f793c27e7808d60fb59929a99b6b2f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77246624_ece1bb25",
+        "filename": "recipes/recipe_modules/third_party_packages/python.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-09-05T16:38:35Z",
+      "side": 1,
+      "message": "hm.. why?",
+      "range": {
+        "startLine": 315,
+        "startChar": 45,
+        "endLine": 315,
+        "endChar": 51
+      },
+      "revId": "881ff2561f793c27e7808d60fb59929a99b6b2f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4cb3d85_535d76b0",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/python/python_mod_gen.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-09-05T16:38:35Z",
+      "side": 1,
+      "message": "nit; I would move this to a separate function so that main stays short.",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 12
+      },
+      "revId": "881ff2561f793c27e7808d60fb59929a99b6b2f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
