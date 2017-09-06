@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "543c736f_21cb0209",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/tree-status/som-tree-status-view/som-tree-status-view.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-06T19:41:01Z",
+      "side": 1,
+      "message": "I\u0027ve been roughly separating out imports by where they come from/what they do, but this is definitely far from consistent. I went ahead and removed the lines.",
+      "parentUuid": "a8d5831b_f34ea267",
+      "revId": "99b96f6b3e674b07dc8720442d13e9ece3ac9d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f68fd061_69dee05a",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/tree-status/som-tree-status-view/som-tree-status-view.js",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "8e6f3b3b_63a82351",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/tree-status/som-tree-status-view/som-tree-status-view.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-06T19:41:01Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "f68fd061_69dee05a",
+      "range": {
+        "startLine": 59,
+        "startChar": 16,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "99b96f6b3e674b07dc8720442d13e9ece3ac9d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aed65cb0_7a1a1ed3",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/tree-status/som-tree-status-view/som-tree-status-view.js",
         "patchSetId": 2
@@ -62,6 +104,30 @@
       "revId": "99b96f6b3e674b07dc8720442d13e9ece3ac9d87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "340ee01e_2a3cff27",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/tree-status/som-tree-status-view/som-tree-status-view.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-06T19:41:01Z",
+      "side": 1,
+      "message": "Thanks for the catch! I forgot to convert the timezone to Pacific time.",
+      "parentUuid": "aed65cb0_7a1a1ed3",
+      "range": {
+        "startLine": 84,
+        "startChar": 33,
+        "endLine": 84,
+        "endChar": 51
+      },
+      "revId": "99b96f6b3e674b07dc8720442d13e9ece3ac9d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
