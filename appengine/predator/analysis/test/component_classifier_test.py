@@ -5,8 +5,9 @@
 from analysis.analysis_testcase import AnalysisTestCase
 from analysis.stacktrace import StackFrame
 from analysis.stacktrace import CallStack
-from analysis.component_classifier import Component
+from analysis.component import Component
 from analysis.component_classifier import ComponentClassifier
+from analysis.component_classifier import MergeComponents
 from analysis.suspect import Suspect
 from gae_libs.pipeline_wrapper import pipeline_handlers
 from libs.gitiles.change_log import ChangeLog
@@ -96,3 +97,10 @@ class ComponentClassifierTest(AnalysisTestCase):
 
     self.assertEqual(self.classifier.ClassifySuspects([suspect1, suspect2]),
                      ['Comp1>Dummy', 'Comp2>Dummy'])
+
+  def testMergeComponents(self):
+    """Tests ``MergeComponents`` merge components with the same hierarchy."""
+    components = ['A', 'A>B>C', 'A>B', 'E>F', 'G>H>I', 'G>H']
+    merged_components = MergeComponents(components)
+    expected_components = ['A>B>C', 'E>F', 'G>H>I']
+    self.assertListEqual(merged_components, expected_components)
