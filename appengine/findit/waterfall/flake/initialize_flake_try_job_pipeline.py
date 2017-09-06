@@ -23,6 +23,29 @@ from waterfall.flake.send_notification_for_flake_culprit_pipeline import (
 _DEFAULT_MINIMUM_CONFIDENCE_SCORE = 0.6
 
 
+def _SuspectedBuildDivedOut(analysis):
+  suspected_build_point = analysis.GetDataPointOfSuspectedBuild()
+  if not suspected_build_point:
+    return False
+
+  previous_build_point = analysis.FindMatchingDataPointWithBuildNumber(
+      suspected_build_point.build_number - 1)
+
+  if not previous_build_point:
+    return False
+
+  lower_flake_threshold = analysis.algorithm_parameters.get(
+      'lower_flake_threshold')
+  upper_flake_threshold = analysis.algorithm_parameters.get(
+      'upper_flake_threshold')
+
+  return (not lookback_algorithm.IsStable(
+      previous_build_point.pass_rate, lower_flake_threshold,
+      upper_flake_threshold) and not lookback_algorithm.IsStable(
+          suspected_build_point.pass_rate, lower_flake_threshold,
+          upper_flake_threshold))
+
+
 def _HasSufficientConfidenceToRunTryJobs(analysis):
   """Determines whether there is sufficient confidence to run try jobs.
 
@@ -106,8 +129,13 @@ class InitializeFlakeTryJobPipeline(BasePipeline):
     triggering_build_number = analysis.build_number
 
     if analysis.confidence_in_suspected_build is None:
-      logging.info(('Skipping try jobs due to no suspected flake build being '
-                    'identified'))
+      analysis.LogInfo(
+          'Skipping try jobs due to no suspected flake build being identified')
+      analysis.Update(
+          end_time=time_util.GetUTCNow(),
+          try_job_status=analysis_status.SKIPPED)
+    elif _SuspectedBuildDivedOut(analysis) and not user_specified_range:
+      analysis.LogInfo('Skipping try jobs for dives')
       analysis.Update(
           end_time=time_util.GetUTCNow(),
           try_job_status=analysis_status.SKIPPED)
