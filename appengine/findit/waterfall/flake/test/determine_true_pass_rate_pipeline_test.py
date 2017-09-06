@@ -69,11 +69,6 @@ class DetermineTruePassRatePipelineTest(wf_testcase.WaterfallTestCase):
     ]
     analysis.put()
 
-    flake_swarming_task = FlakeSwarmingTask.Create(
-        master_name, builder_name, build_number, step_name, test_name)
-    flake_swarming_task.status = analysis_status.COMPLETED
-    flake_swarming_task.put()
-
     self.MockPipeline(
         AnalyzeFlakeForBuildNumberPipeline,
         '',
@@ -86,6 +81,7 @@ class DetermineTruePassRatePipelineTest(wf_testcase.WaterfallTestCase):
                                                  build_number)
     pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
+    # self.assertTrue(False)
 
   @mock.patch.object(
       determine_true_pass_rate_pipeline,
