@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df18bd86_9964a74b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-06T00:43:18Z",
+      "side": 1,
+      "message": "Provide a little more detail here.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "79865110b7436870dedfc823dc9c49f3ff7ae8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93086e27_d8204876",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-06T00:43:18Z",
+      "side": 1,
+      "message": "Be much more specific here as I\u0027m not quite sure what _SuspectedBuildDivedOut means. Adding to the description of the scenario you want to catch here.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 73
+      },
+      "revId": "79865110b7436870dedfc823dc9c49f3ff7ae8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af60dcd2_0daf2dd2",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-06T00:43:18Z",
+      "side": 1,
+      "message": "Provide a default to get.",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "79865110b7436870dedfc823dc9c49f3ff7ae8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a6d5ff0_95343a11",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-06T00:43:18Z",
+      "side": 1,
+      "message": "return not (condition_1 and condition_2)",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "79865110b7436870dedfc823dc9c49f3ff7ae8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "032ad9b4_7125623d",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-06T00:43:18Z",
+      "side": 1,
+      "message": "Add comments describing this case.",
+      "range": {
+        "startLine": 138,
+        "startChar": 3,
+        "endLine": 138,
+        "endChar": 72
+      },
+      "revId": "79865110b7436870dedfc823dc9c49f3ff7ae8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "647e235b_d948749c",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-06T00:43:18Z",
+      "side": 1,
+      "message": "More descriptive message here.",
+      "range": {
+        "startLine": 139,
+        "startChar": 6,
+        "endLine": 139,
+        "endChar": 53
+      },
+      "revId": "79865110b7436870dedfc823dc9c49f3ff7ae8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
