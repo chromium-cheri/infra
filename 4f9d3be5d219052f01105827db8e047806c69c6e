@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0187ddee_90fe2fff",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-06T00:52:52Z",
+      "side": 1,
+      "message": "IIUC, the limit of the queried commits is MaxWorkers(16) * CommitsPerWorker(10). If so wouldn\u0027t nWorkers easily be greater than MaxWorkers?",
+      "range": {
+        "startLine": 111,
+        "startChar": 21,
+        "endLine": 111,
+        "endChar": 29
+      },
+      "revId": "4f9d3be5d219052f01105827db8e047806c69c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "126c770e_5a305a2f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-06T00:52:52Z",
+      "side": 1,
+      "message": "Nit: as we just discussed offline, maybe change this comment a little to explain these are checks to determine if the commit need to be audit or not, but not audit rules to clear confusion.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 30
+      },
+      "revId": "4f9d3be5d219052f01105827db8e047806c69c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
