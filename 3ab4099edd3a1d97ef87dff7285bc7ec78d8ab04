@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2a65419_da6889d8",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-09-06T23:24:58Z",
+      "side": 1,
+      "message": "Would it make sense to post a one-line comment that says \"The alert fired again.\"?  Up to you.\n\nEither way, it would be good to log something here so that we know which code path was executed.",
+      "revId": "3ab4099edd3a1d97ef87dff7285bc7ec78d8ab04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
