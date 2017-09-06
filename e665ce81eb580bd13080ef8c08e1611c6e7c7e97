@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3907468d_16d7e553",
+        "filename": "appengine/predator/analysis/component_classifier.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-06T22:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eda50a26_0f27cd0e",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "e665ce81eb580bd13080ef8c08e1611c6e7c7e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dd250a6_5d3cc411",
         "filename": "appengine/predator/analysis/component_classifier.py",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2017-09-06T22:05:15Z",
       "side": 1,
       "message": "Assuming the hypothetical components A and AB\u003eC, we wouldn\u0027t want to merge these, so we should explicitly check that the overlap is on that character. Also, wouldn\u0027t have issues with a case like A, A\u003eB, A\u003eC where we may want to include both? There should be tests for these cases.",
+      "revId": "e665ce81eb580bd13080ef8c08e1611c6e7c7e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ade4e2b_d9a9b255",
+        "filename": "appengine/predator/analysis/component_classifier.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-06T22:52:02Z",
+      "side": 1,
+      "message": "This will only happen in the last word, which can be solved by adding ``\u003e`` in the end.\nDone.",
+      "parentUuid": "8dd250a6_5d3cc411",
       "revId": "e665ce81eb580bd13080ef8c08e1611c6e7c7e97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
