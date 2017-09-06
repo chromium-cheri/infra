@@ -22,6 +22,30 @@
       "revId": "232a73f830155d3a5549015952a9ecb799edb67c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bf022fe_5b6d3dff",
+        "filename": "appengine/predator/analysis/component_classifier.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-06T23:36:08Z",
+      "side": 1,
+      "message": "the component list can be enforced by ``RankByOccurrence``.\n\nAdding ``\u003e`` in the end is for cases like A, AB\u003eC, after adding \u0027\u003e\u0027, A\u003e and AB\u003eC\u003e won\u0027t match.",
+      "parentUuid": "eed66659_d4924658",
+      "range": {
+        "startLine": 30,
+        "startChar": 29,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "232a73f830155d3a5549015952a9ecb799edb67c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
