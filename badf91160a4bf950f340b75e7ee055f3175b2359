@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f2b460a_e18bac18",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-09-06T20:23:46Z",
+      "side": 1,
+      "message": "I\u0027ll change this as well.",
+      "parentUuid": "e40bad11_3d2e8e68",
+      "range": {
+        "startLine": 465,
+        "startChar": 25,
+        "endLine": 465,
+        "endChar": 40
+      },
+      "revId": "badf91160a4bf950f340b75e7ee055f3175b2359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "030724e3_d0d043eb",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2017-09-06T17:45:01Z",
       "side": 1,
       "message": "Should this logic live in the analyzer? I\u0027d rather not do much more complicated stuff in JS since it\u0027s not covered by presubmit tests yet.",
+      "revId": "badf91160a4bf950f340b75e7ee055f3175b2359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21c7c586_c2b43b65",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-09-06T20:23:46Z",
+      "side": 1,
+      "message": "I\u0027m not sure how I\u0027d put the logic into the analyzer, unfortunately. I agree that makes sense but I don\u0027t know how that would work, since the grouping logic is all implemented on the frontend.",
+      "parentUuid": "030724e3_d0d043eb",
       "revId": "badf91160a4bf950f340b75e7ee055f3175b2359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
