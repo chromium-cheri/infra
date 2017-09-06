@@ -81,6 +81,24 @@
       "revId": "badf91160a4bf950f340b75e7ee055f3175b2359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3defca69_3aefe717",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-09-06T20:35:19Z",
+      "side": 1,
+      "message": "I see, that\u0027s a bigger problem we might want address outside of this CL.",
+      "parentUuid": "21c7c586_c2b43b65",
+      "revId": "badf91160a4bf950f340b75e7ee055f3175b2359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
