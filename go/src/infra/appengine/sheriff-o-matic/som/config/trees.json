@@ -1,0 +1,55 @@
+{
+    "android": {
+        "display_name": "Android",
+        "alert_streams": ["android", "official_android"],
+        "bug_queue_label": "Sheriff-Android",
+        "status_url": "https://c-status.appspot.com"
+    },
+    "chromeos": {
+        "display_name": "ChromeOS",
+        "status_url": "https://chromiumos-status.appspot.com/"
+    },
+    "chromeos.gardener": {
+        "display_name": "ChromeOS Gardener"
+    },
+    "chromium": {
+        "display_name": "Chromium",
+        "bug_queue_label": "Sheriff-Chromium",
+        "status_url": "https://chromium-status.appspot.com"
+    },
+    "dart": {
+        "display_name": "Dart",
+        "status_url": "https://dart-status.appspot.com"
+    },
+    "ios": {
+        "display_name": "iOS"
+    },
+    "nacl": {
+        "display_name": "Native Client",
+        "status_url": "https://nativeclient-status.appspot.com"
+    },
+    "pdfium": {
+        "display_name": "PDFium",
+        "status_url": "https://pdfium-status.appspot.com"
+    },
+    "trooper": {
+        "display_name": "Trooper",
+        "status_url": "https://infra-status.appspot.com"
+    },
+    "v8-tree-closers": {
+        "display_name": "V8",
+        "status_url": "https://v8-status.appspot.com"
+    },
+    "v8-roll": {
+        "display_name": "V8 Roll",
+        "status_url": "https://v8-roll.appspot.com"
+    },
+    "webrtc": {
+        "display_name": "WebRTC",
+        "status_url": "https://webrtc-status.appspot.com"
+    },
+    "chromium.perf": {
+        "display_name": "Chromium Perf",
+        "bug_queue_label": "Performance-Sheriff-BotHealth"
+    }
+}

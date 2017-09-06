@@ -27,6 +27,7 @@ type Tree struct {
 	DisplayName    string   `json:"display_name"`
 	AlertStreams   []string `json:"alert_streams,omitempty"`
 	BugQueueLabel  string   `json:"bug_queue_label,omitempty"`
+	StatusURL      string   `json:"status_url,omitempty"`
 	HelpLink       string   `json:"help_link,omitempty"`
 	GerritProject  string   `json:"gerrit_project,omitempty"`
 	GerritInstance string   `json:"gerrit_instance,omitempty"`

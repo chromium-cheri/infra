@@ -25,12 +25,10 @@ import (
 	"go.chromium.org/luci/server/auth/identity"
 	"go.chromium.org/luci/server/auth/xsrf"
 	"go.chromium.org/luci/server/router"
-	"go.chromium.org/luci/server/settings"
 )
 
 const (
 	authGroup             = "sheriff-o-matic-access"
-	settingsKey           = "tree"
 	productionAnalyticsID = "UA-55762617-1"
 	stagingAnalyticsID    = "UA-55762617-22"
 )
@@ -185,8 +183,6 @@ func getXSRFToken(ctx *router.Context) {
 //// Routes.
 func init() {
 
-	settings.RegisterUIPage(settingsKey, som.SettingsUIPage{})
-
 	r := router.New()
 	basemw := base(true)
 
@@ -230,7 +226,6 @@ func init() {
 
 	http.DefaultServeMux.Handle("/_cron/", r)
 	http.DefaultServeMux.Handle("/api/", r)
-	http.DefaultServeMux.Handle("/admin/", r)
 	http.DefaultServeMux.Handle("/auth/", r)
 	http.DefaultServeMux.Handle("/_ah/", r)
 	http.DefaultServeMux.Handle("/internal/", r)
