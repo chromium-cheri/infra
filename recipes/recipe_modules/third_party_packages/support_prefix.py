@@ -275,8 +275,61 @@ class SupportPrefix(util.ModuleShim):
         configure_args=['--disable-shared'])
 
   def ensure_ncurses(self):
-    return self._generic_build('ncurses', 'version:6.0',
-        libs=['panel', 'ncurses'])
+    # The "ncurses" package, by default, uses a fixed-path location for terminal
+    # information. This is not portable, so we need to disable it. Instead, we
+    # will compile ncurses with a set of hand-picked custom terminal information
+    # data baked in, as well as the ability to probe terminal via termcap if
+    # needed.
+    #
+    # To do this, we need to bulid in multiple stages:
+    # 1) Generic configure / make so thast the "tic" (terminfo compiler) tool
+    #    is built.
+    # 2) Move the tool elsewhere and retain it.
+    # 3) Full clean for the real build.
+    # 4) Reconfigure with static database support using "tic" from (1).
+    # 5) Install (4).
+    fallbacks = [
+        # Common profiles, cover most use cases.
+        'ansi', 'cygwin', 'linux', 'vt100', 'vt220', 'xterm',
+
+        # Some other profiles mentioned in "ncurses" documentation.
+        'ansi-m', 'color_xterm', 'ecma+color',
+        'klone+acs', 'klone+color', 'klone+sgr', 'klone+sgr-dumb',
+        'pcansi-m', 'rxvt', 'vt52',
+    ]
+
+    def build_fn(prefix):
+      self.m.step('configure tic', [
+        './configure',
+        '--prefix=%s' % (prefix,),
+      ])
+      self.m.step('make tic', ['make'])
+
+      retained_tic_path = self.m.context.cwd.join('tic')
+      self.m.file.move(
+          'retain tic',
+          self.m.context.cwd.join('progs', 'tic'), 
+          retained_tic_path)
+
+      self.m.step('cleanup tic', ['make', 'distclean'])
+
+      self.m.step('configure', [
+        './configure',
+        '--prefix=%s' % (prefix,),
+        '--with-tic=%s' % (retained_tic_path,),
+        '--disable-database',
+        '--enable-termcap',
+        '--enable-getcap',
+        '--with-fallbacks=%s' % (','.join(fallbacks),),
+      ])
+      self.m.step('make', ['make', 'install'])
+
+    return Source(
+        prefix=self._ensure_and_build_archive(
+          'ncurses', 'version:6.0', build_fn),
+        deps=[],
+        libs=['panel', 'ncurses'],
+        shared_deps=[])
 
   def ensure_zlib(self):
     return self._generic_build('zlib', 'version:1.2.11', libs=['z'],

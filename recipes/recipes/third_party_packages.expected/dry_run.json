@@ -347,6 +347,61 @@
       "--prefix=[START_DIR]/python/_support/ncurses-6.0/prefix"
     ],
     "cwd": "[START_DIR]/python/_support/ncurses-6.0/ncurses-6.0",
+    "name": "python.ncurses-6.0.configure tic",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "make"
+    ],
+    "cwd": "[START_DIR]/python/_support/ncurses-6.0/ncurses-6.0",
+    "name": "python.ncurses-6.0.make tic",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "move",
+      "[START_DIR]/python/_support/ncurses-6.0/ncurses-6.0/progs/tic",
+      "[START_DIR]/python/_support/ncurses-6.0/ncurses-6.0/tic"
+    ],
+    "cwd": "[START_DIR]/python/_support/ncurses-6.0/ncurses-6.0",
+    "infra_step": true,
+    "name": "python.ncurses-6.0.retain tic",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "make",
+      "distclean"
+    ],
+    "cwd": "[START_DIR]/python/_support/ncurses-6.0/ncurses-6.0",
+    "name": "python.ncurses-6.0.cleanup tic",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "./configure",
+      "--prefix=[START_DIR]/python/_support/ncurses-6.0/prefix",
+      "--with-tic=[START_DIR]/python/_support/ncurses-6.0/ncurses-6.0/tic",
+      "--disable-database",
+      "--enable-termcap",
+      "--enable-getcap",
+      "--with-fallbacks=ansi,cygwin,linux,vt100,vt220,xterm,ansi-m,color_xterm,ecma+color,klone+acs,klone+color,klone+sgr,klone+sgr-dumb,pcansi-m,rxvt,vt52"
+    ],
+    "cwd": "[START_DIR]/python/_support/ncurses-6.0/ncurses-6.0",
     "name": "python.ncurses-6.0.configure",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
