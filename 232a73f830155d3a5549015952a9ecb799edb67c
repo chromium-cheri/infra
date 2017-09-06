@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eed66659_d4924658",
+        "filename": "appengine/predator/analysis/component_classifier.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-09-06T23:07:23Z",
+      "side": 1,
+      "message": "Is this necessary? It seems reasonable to expect the component list to be unique, but that could be explicitly enforced above if needed.",
+      "range": {
+        "startLine": 30,
+        "startChar": 29,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "232a73f830155d3a5549015952a9ecb799edb67c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
