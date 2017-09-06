@@ -16,6 +16,24 @@
       "revId": "3ab4099edd3a1d97ef87dff7285bc7ec78d8ab04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6148f395_bf855ab3",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-06T23:30:40Z",
+      "side": 1,
+      "message": "That\u0027s a good idea. Added. Thanks!",
+      "parentUuid": "e2a65419_da6889d8",
+      "revId": "3ab4099edd3a1d97ef87dff7285bc7ec78d8ab04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
