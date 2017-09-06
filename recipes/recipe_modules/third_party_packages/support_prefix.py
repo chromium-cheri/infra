@@ -158,7 +158,8 @@ class SupportPrefix(util.ModuleShim):
 
     def build_archive():
       archive = sources.join(archive_name)
-      prefix = self.m.context.cwd.join('prefix')
+      build_root = self.m.context.cwd
+      prefix = build_root.join('prefix')
 
       self.m.python(
           'extract',
@@ -167,11 +168,11 @@ class SupportPrefix(util.ModuleShim):
             archive,
             self.m.context.cwd,
           ])
-      build = self.m.context.cwd.join(base) # Archive is extracted here.
+      build = build_root.join(base) # Archive is extracted here.
 
       try:
         with self.m.context(cwd=build):
-          build_fn(prefix)
+          build_fn(prefix, build_root)
       finally:
         pass
       return prefix
@@ -180,7 +181,7 @@ class SupportPrefix(util.ModuleShim):
     return self._build_once(key, build_archive)
 
   def _build_openssl(self, tag, shell=False):
-    def build_fn(prefix):
+    def build_fn(prefix, _build_root):
       target = {
         ('mac', 'intel', 64): 'darwin64-x86_64-cc',
         ('linux', 'intel', 32): 'linux-x86',
@@ -220,7 +221,7 @@ class SupportPrefix(util.ModuleShim):
 
   def _generic_build(self, name, tag, archive_name=None, configure_args=None,
                      libs=None, deps=None, shared_deps=None):
-    def build_fn(prefix):
+    def build_fn(prefix, _build_root):
       self.m.step('configure', [
         './configure',
         '--prefix=%s' % (prefix,),
@@ -275,8 +276,71 @@ class SupportPrefix(util.ModuleShim):
         configure_args=['--disable-shared'])
 
   def ensure_ncurses(self):
-    return self._generic_build('ncurses', 'version:6.0',
-        libs=['panel', 'ncurses'])
+    # The "ncurses" package, by default, uses a fixed-path location for terminal
+    # information. This is not portable, so we need to disable it. Instead, we
+    # will compile ncurses with a set of hand-picked custom terminal information
+    # data baked in, as well as the ability to probe terminal via termcap if
+    # needed.
+    #
+    # To do this, we need to bulid in multiple stages:
+    # 1) Generic configure / make so thast the "tic" (terminfo compiler) tool
+    #    is built.
+    # 2) Move the tool elsewhere and retain it.
+    # 3) Full clean for the real build.
+    # 4) Reconfigure with static database support using "tic" from (1).
+    # 5) Install (4).
+    fallbacks = [
+        # Common profiles, cover most use cases.
+        'ansi', 'cygwin', 'linux', 'vt100', 'vt220', 'xterm',
+        'xterm-new', 'xterm+256color', 'xterm-256color', 'xterm+tmux',
+        'xterm+256setaf',
+        'screen', 'screen-256color', 'screen.xterm-256color',
+
+        # Some other profiles mentioned in "ncurses" documentation.
+        'ansi-m', 'color_xterm', 'ecma+color',
+        'klone+acs', 'klone+color', 'klone+sgr', 'klone+sgr-dumb',
+        'pcansi-m', 'rxvt', 'vt52',
+    ]
+
+    def build_fn(prefix, build_root):
+      src = self.m.context.cwd
+
+      tic_build = build_root.join('tic_build')
+      tic_prefix = build_root.join('tic_prefix')
+      tic_bin = tic_prefix.join('bin')
+
+      self.m.file.ensure_directory('makedirs tic build', tic_build)
+      with self.m.context(cwd=tic_build):
+        self.m.step('configure tic', [
+          src.join('configure'),
+          '--prefix=%s' % (tic_prefix,),
+        ])
+        self.m.step('make tic', ['make', 'install'])
+
+      retained_tic_path = tic_prefix.join('bin', 'tic')
+
+      # Run the remainder of our build with our generated "tic" on PATH.
+      #
+      # Note that we only run "install.libs". Standard "install" expects the
+      # full database to exist, and this will not be the case since we are
+      # explicitly disabling it.
+      with self.m.context(env_prefixes={'PATH': [tic_bin]}):
+        self.m.step('configure', [
+          './configure',
+          '--prefix=%s' % (prefix,),
+          '--disable-database',
+          '--enable-termcap',
+          '--enable-getcap',
+          #'--with-fallbacks=%s' % (','.join(fallbacks),),
+        ])
+        self.m.step('make', ['make', 'install.libs'])
+
+    return Source(
+        prefix=self._ensure_and_build_archive(
+          'ncurses', 'version:6.0', build_fn),
+        deps=[],
+        libs=['panel', 'ncurses'],
+        shared_deps=[])
 
   def ensure_zlib(self):
     return self._generic_build('zlib', 'version:1.2.11', libs=['z'],
@@ -295,7 +359,7 @@ class SupportPrefix(util.ModuleShim):
         archive_name='sqlite-autoconf-3190300.tar.gz')
 
   def ensure_bzip2(self):
-    def build_fn(prefix):
+    def build_fn(prefix, _build_root):
       self.m.step('make', [
         'make',
         'install',
