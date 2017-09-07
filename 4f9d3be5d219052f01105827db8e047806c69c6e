@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3522eee0_2c8f899e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-07T22:52:00Z",
+      "side": 1,
+      "message": "It can, but we expect very few commits per run, note that at this point these are auditable commits and not just any commit. 160 is just a worst-case scenario limit, in reality one or two commits will be the most we\u0027ll see here.",
+      "parentUuid": "0187ddee_90fe2fff",
+      "range": {
+        "startLine": 111,
+        "startChar": 21,
+        "endLine": 111,
+        "endChar": 29
+      },
+      "revId": "4f9d3be5d219052f01105827db8e047806c69c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "126c770e_5a305a2f",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "4f9d3be5d219052f01105827db8e047806c69c6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41490347_4b5f7515",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-07T22:52:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "126c770e_5a305a2f",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 30
+      },
+      "revId": "4f9d3be5d219052f01105827db8e047806c69c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
