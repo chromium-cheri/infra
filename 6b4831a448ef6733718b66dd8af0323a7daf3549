@@ -69,6 +69,24 @@
       "revId": "6b4831a448ef6733718b66dd8af0323a7daf3549",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6584990_69753831",
+        "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-09-07T16:04:02Z",
+      "side": 1,
+      "message": "Nah, that\u0027s fine then. I just wanted to be sure I understood what was going on here.",
+      "parentUuid": "61ab3e30_b1884466",
+      "revId": "6b4831a448ef6733718b66dd8af0323a7daf3549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
