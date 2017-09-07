@@ -22,6 +22,30 @@
       "revId": "de210ef1f818719b267cd0bcb489e37c158efc72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e47758fd_0da8d21a",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-07T22:19:32Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "91360f43_e6b8abe0",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 63
+      },
+      "revId": "de210ef1f818719b267cd0bcb489e37c158efc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
