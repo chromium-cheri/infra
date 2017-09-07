@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5ed84519_5ac64c65",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-07T23:00:41Z",
+      "side": 1,
+      "message": "Applies is correct, but a comma was missing to make this clear.\n\nIt now reads ``\u003cmethod\u003e determines whether the \u003ctype\u003e it\u0027s bound to, applies to the given commit.``",
+      "parentUuid": "015e8bcd_670d39d3",
+      "range": {
+        "startLine": 64,
+        "startChar": 71,
+        "endLine": 64,
+        "endChar": 78
+      },
+      "revId": "4e9fea6edd96777ceb19e63876a3b591a59b075f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d35dac08_ae70582c",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "4e9fea6edd96777ceb19e63876a3b591a59b075f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1044fd8f_f4f7e744",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-07T23:00:41Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "d35dac08_ae70582c",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 10
+      },
+      "revId": "4e9fea6edd96777ceb19e63876a3b591a59b075f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bfafd1a1_7914fb4a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-07T23:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc757822_3bc79fec",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "4e9fea6edd96777ceb19e63876a3b591a59b075f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18d435e5_85cb743a",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "4e9fea6edd96777ceb19e63876a3b591a59b075f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b54d9e80_662ce67d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-07T23:00:41Z",
+      "side": 1,
+      "message": "Sounds good, adding as part of the TODO.",
+      "parentUuid": "18d435e5_85cb743a",
+      "range": {
+        "startLine": 33,
+        "startChar": 66,
+        "endLine": 33,
+        "endChar": 78
+      },
+      "revId": "4e9fea6edd96777ceb19e63876a3b591a59b075f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
