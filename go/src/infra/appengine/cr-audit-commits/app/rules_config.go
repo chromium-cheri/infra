@@ -9,6 +9,8 @@ import (
 	"golang.org/x/net/context"
 
 	"go.chromium.org/luci/common/api/gitiles"
+
+	"infra/monorail"
 )
 
 // RepoConfig represents the hard-coded config for a monitored repo and a
@@ -19,16 +21,22 @@ type RepoConfig struct {
 	State *RepoState
 
 	// These are expected to be hard-coded.
-	BaseRepoURL    string
-	GerritURL      string
-	BranchName     string
-	StartingCommit string
-	Rules          []RuleSet
+	BaseRepoURL       string
+	GerritURL         string
+	BranchName        string
+	StartingCommit    string
+	MonorailAPIURL    string
+	MonorailProject   string
+	MonorailComponent string
+	MonorailLabels    []string
+	Rules             []RuleSet
 
 	// Instead of actual clients, use interfaces so that tests
 	// can inject mock clients as needed.
 	gerritClient  gerritClientInterface
 	gitilesClient gitilesClientInterface
+	// This is already an interface so we use it as exported.
+	monorailClient monorail.MonorailClient
 }
 
 // RepoURL composes the url of the repository by appending the branch.
@@ -43,7 +51,13 @@ var RuleMap = map[string]*RepoConfig{
 		GerritURL:   "https://chromium-review.googlesource.com",
 		BranchName:  "master",
 		// No special meaning, ToT as of the time this line was added.
-		StartingCommit: "5677b32274aec4890c7dd991a6a84924e65d4853",
+		StartingCommit:  "5677b32274aec4890c7dd991a6a84924e65d4853",
+		MonorailAPIURL:  "https://monorail-prod.appspot.com/_ah/api/monorail/v1",
+		MonorailProject: "chromium",
+		// TODO(robertocn): Change component and label to the correct
+		// ones. TBD.
+		MonorailComponent: "Tools>Test>Findit",
+		MonorailLabels:    []string{"CommitLog-Audit-Violation", "Restrict-View-Google"},
 		Rules: []RuleSet{AccountRules{
 			Account: "findit-for-me@appspot.gserviceaccount.com",
 			Funcs: []RuleFunc{
