@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "36342011_c5c51350",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-07T05:25:58Z",
+      "side": 1,
+      "message": "I think the change in this CL is enough to fix that. That is, should be enough to grab the ChangeInfo.ID field instead of the ChangeInfo.ChangeID field.",
+      "parentUuid": "fda72c8c_4a6c2b66",
+      "revId": "f92c9ab789f46f622165c513f824fe4e1255fc70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dda98b70_c72d3c7c",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
         "patchSetId": 1
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "For now I reverted changes to this test and changed frontend/rpc_analyze_test.go",
       "parentUuid": "a51ed866_b8509302",
+      "revId": "f92c9ab789f46f622165c513f824fe4e1255fc70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36988eb4_48078052",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-07T05:25:58Z",
+      "side": 1,
+      "message": "Thanks, looks good.",
+      "parentUuid": "4fd448b6_d7cbec73",
       "revId": "f92c9ab789f46f622165c513f824fe4e1255fc70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
