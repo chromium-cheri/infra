@@ -484,14 +484,22 @@ class DetermineTruePassRatePipelineTest(wf_testcase.WaterfallTestCase):
     task.status = analysis_status.ERROR
     task.put()
 
-    determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(analysis, task)
+    self.assertTrue(
+        determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(
+            analysis, task))
 
     task = FlakeSwarmingTask.Create(master_name, builder_name, build_number,
                                     step_name, test_name)
     task.status = analysis_status.COMPLETED
     task.put()
 
-    determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(analysis, task)
-    determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(analysis, task)
-    determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(analysis, None)
+    self.assertFalse(
+        determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(
+            analysis, task))
+    self.assertFalse(
+        determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(
+            analysis, task))
+    self.assertFalse(
+        determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(
+            analysis, None))
     self.assertEqual(1, analysis.swarming_task_attempts_for_build)
