@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b3b549f_e25ce145",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-07T00:55:44Z",
+      "side": 1,
+      "message": "I assume rules like this should only apply to culprits for compile failure. If later Findit starts to revert culprits for test failures, even flake failures, will that be easy to have different thresholds for different type of failures?",
+      "range": {
+        "startLine": 130,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 15
+      },
+      "revId": "058507ae881c51567c661f4ed09e34899b450551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e178d7cf_5f2d08c6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/test_utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-07T00:55:44Z",
+      "side": 1,
+      "message": "Do we need opposite orders for these 2 methods?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "058507ae881c51567c661f4ed09e34899b450551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
