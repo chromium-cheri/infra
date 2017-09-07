@@ -242,6 +242,62 @@ class DetermineTruePassRatePipelineTest(wf_testcase.WaterfallTestCase):
                      analysis.swarming_task_attempts_for_build)
 
   @mock.patch.object(
+      determine_true_pass_rate_pipeline,
+      '_HasPassRateConverged',
+      side_effect=[False, True])
+  @mock.patch.object(
+      determine_true_pass_rate_pipeline,
+      '_MinimumIterationsReached',
+      return_value=True)
+  @mock.patch.object(
+      flake_analysis_util, 'EstimateSwarmingIterationTimeout', return_value=60)
+  @mock.patch.object(
+      flake_analysis_util,
+      'CalculateNumberOfIterationsToRunWithinTimeout',
+      return_value=60)
+  def testDetermineTruePassRatePipelineRemovesDataPointIfSwarmingFailed(
+      self, *_):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 100
+    step_name = 's'
+    test_name = 't'
+
+    rerun = False
+    iterations = 60
+    timeout = 3600
+
+    analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
+                                          build_number, step_name, test_name)
+    analysis.status = analysis_status.PENDING
+    analysis.algorithm_parameters = copy.deepcopy(
+        DEFAULT_CONFIG_DATA['check_flake_settings'])
+    analysis.data_points = [
+        DataPoint.Create(
+            build_number=build_number, pass_rate=-1.0, iterations=0)
+    ]
+    analysis.put()
+
+    flake_swarming_task = FlakeSwarmingTask.Create(
+        master_name, builder_name, build_number, step_name, test_name)
+    flake_swarming_task.status = analysis_status.ERROR
+    flake_swarming_task.put()
+
+    self.MockPipeline(
+        AnalyzeFlakeForBuildNumberPipeline,
+        '',
+        expected_args=[
+            analysis.key.urlsafe(), build_number, iterations, timeout
+        ],
+        expected_kwargs={'rerun': rerun})
+
+    pipeline_job = DetermineTruePassRatePipeline(analysis.key.urlsafe(),
+                                                 build_number)
+    pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
+    self.execute_queued_tasks()
+    self.assertEqual([], analysis.data_points)
+
+  @mock.patch.object(
       flake_analysis_util, 'EstimateSwarmingIterationTimeout', return_value=60)
   @mock.patch.object(
       flake_analysis_util,
@@ -484,14 +540,22 @@ class DetermineTruePassRatePipelineTest(wf_testcase.WaterfallTestCase):
     task.status = analysis_status.ERROR
     task.put()
 
-    determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(analysis, task)
+    self.assertTrue(
+        determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(
+            analysis, task))
 
     task = FlakeSwarmingTask.Create(master_name, builder_name, build_number,
                                     step_name, test_name)
     task.status = analysis_status.COMPLETED
     task.put()
 
-    determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(analysis, task)
-    determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(analysis, task)
-    determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(analysis, None)
+    self.assertFalse(
+        determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(
+            analysis, task))
+    self.assertFalse(
+        determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(
+            analysis, task))
+    self.assertFalse(
+        determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(
+            analysis, None))
     self.assertEqual(1, analysis.swarming_task_attempts_for_build)

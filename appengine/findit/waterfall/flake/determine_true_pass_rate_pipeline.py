@@ -77,6 +77,8 @@ def _CheckSwarmingTaskForError(analysis, flake_swarming_task):
         analysis.swarming_task_attempts_for_build)
     analysis.swarming_task_attempts_for_build += 1
     analysis.put()
+    return True
+  return False
 
 
 def _UpdateAnalysisWithSwarmingTaskError(flake_swarming_task, analysis):
@@ -197,7 +199,8 @@ class DetermineTruePassRatePipeline(BasePipeline):
         analysis.master_name, analysis.builder_name, build_number,
         analysis.step_name, analysis.test_name)
 
-    _CheckSwarmingTaskForError(analysis, flake_swarming_task)
+    was_swarming_error = _CheckSwarmingTaskForError(analysis,
+                                                    flake_swarming_task)
 
     # If there are too many swarming tasks that fail for a certain build_number
     # bail out completely.
@@ -222,7 +225,10 @@ class DetermineTruePassRatePipeline(BasePipeline):
         'is %s, pass rate is %s' % (iterations_completed, build_number,
                                     previous_pass_rate, pass_rate))
 
-    if _TestDoesNotExist(previous_pass_rate, pass_rate):
+    if was_swarming_error and _TestDoesNotExist(previous_pass_rate, pass_rate):
+      analysis.RemoveDataPointWithBuildNumber(build_number)
+    elif not was_swarming_error and _TestDoesNotExist(previous_pass_rate,
+                                                      pass_rate):
       analysis.LogInfo('No test found at build number %d' % build_number)
       return
     elif (_MinimumIterationsReached(previous_iterations_completed,
