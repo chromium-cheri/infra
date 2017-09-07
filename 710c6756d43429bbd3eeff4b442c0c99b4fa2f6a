@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b13f725_a0edfc34",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-09-07T00:12:08Z",
+      "side": 1,
+      "message": "I couldn\u0027t get the test to work with something like:\n\n    server :\u003d \u0026TriciumServer{}\n    _, err :\u003d server.Analyze(...)\n\nSo I extracted the validation block. Does this seem like the right thing to do? Would tricium/api/v1/tricium_helper.go be another possible place to put this?",
+      "revId": "710c6756d43429bbd3eeff4b442c0c99b4fa2f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

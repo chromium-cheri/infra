@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "fda72c8c_4a6c2b66",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-09-07T00:12:08Z",
+      "side": 1,
+      "message": "To make this change slightly simpler, I\u0027ll plan to do that in a separate CL.",
+      "parentUuid": "b3aaa35d_3793c608",
+      "revId": "f92c9ab789f46f622165c513f824fe4e1255fc70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dda98b70_c72d3c7c",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "revId": "f92c9ab789f46f622165c513f824fe4e1255fc70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fd448b6_d7cbec73",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-09-07T00:12:08Z",
+      "side": 1,
+      "message": "For now I reverted changes to this test and changed frontend/rpc_analyze_test.go",
+      "parentUuid": "a51ed866_b8509302",
+      "revId": "f92c9ab789f46f622165c513f824fe4e1255fc70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
