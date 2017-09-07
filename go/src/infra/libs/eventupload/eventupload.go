@@ -213,31 +213,33 @@ type BatchUploader struct {
 	stopc chan struct{}
 	wg    sync.WaitGroup
 
-	mu      sync.Mutex
-	pending []interface{}
-	started bool
+	mu        sync.Mutex
+	pending   []interface{}
+	startOnce sync.Once
 }
 
-func (bu *BatchUploader) start(ctx context.Context) {
-	if bu.TickC == nil {
-		bu.tick = time.NewTicker(time.Minute)
-		bu.TickC = bu.tick.C
-	}
-
-	bu.wg.Add(1)
-	go func() {
-		defer bu.wg.Done()
-		for {
-			select {
-			case <-ctx.Done():
-				return
-			case <-bu.TickC:
-				bu.upload(ctx)
-			case <-bu.stopc:
-				return
-			}
+func (bu *BatchUploader) ensureStarted(ctx context.Context) {
+	bu.startOnce.Do(func() {
+		if bu.TickC == nil {
+			bu.tick = time.NewTicker(time.Minute)
+			bu.TickC = bu.tick.C
 		}
-	}()
+
+		bu.wg.Add(1)
+		go func() {
+			defer bu.wg.Done()
+			for {
+				select {
+				case <-ctx.Done():
+					return
+				case <-bu.TickC:
+					bu.upload(ctx)
+				case <-bu.stopc:
+					return
+				}
+			}
+		}()
+	})
 }
 
 // NewBatchUploader constructs a new BatchUploader, which may optionally be
@@ -262,13 +264,10 @@ func NewBatchUploader(u eventUploader) (*BatchUploader, error) {
 // started already. That routine depends on ctx, so be aware that if ctx is
 // cancelled immediately after calling Stage, those events will not be uploaded.
 func (bu *BatchUploader) Stage(ctx context.Context, src interface{}) {
+	bu.ensureStarted(ctx)
+
 	bu.mu.Lock()
 	defer bu.mu.Unlock()
-
-	if !bu.started {
-		bu.start(ctx)
-		bu.started = true
-	}
 
 	switch reflect.ValueOf(src).Kind() {
 	case reflect.Slice:
