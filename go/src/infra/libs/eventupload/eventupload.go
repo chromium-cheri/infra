@@ -213,31 +213,33 @@ type BatchUploader struct {
 	stopc chan struct{}
 	wg    sync.WaitGroup
 
-	mu      sync.Mutex
-	pending []interface{}
-	started bool
+	mu        sync.Mutex
+	pending   []interface{}
+	startOnce sync.Once
 }
 
 func (bu *BatchUploader) start(ctx context.Context) {
-	if bu.TickC == nil {
-		bu.tick = time.NewTicker(time.Minute)
-		bu.TickC = bu.tick.C
-	}
-
-	bu.wg.Add(1)
-	go func() {
-		defer bu.wg.Done()
-		for {
-			select {
-			case <-ctx.Done():
-				return
-			case <-bu.TickC:
-				bu.upload(ctx)
-			case <-bu.stopc:
-				return
-			}
+	bu.startOnce.Do(func() {
+		if bu.TickC == nil {
+			bu.tick = time.NewTicker(time.Minute)
+			bu.TickC = bu.tick.C
 		}
-	}()
+
+		bu.wg.Add(1)
+		go func() {
+			defer bu.wg.Done()
+			for {
+				select {
+				case <-ctx.Done():
+					return
+				case <-bu.TickC:
+					bu.upload(ctx)
+				case <-bu.stopc:
+					return
+				}
+			}
+		}()
+	})
 }
 
 // NewBatchUploader constructs a new BatchUploader, which may optionally be
@@ -265,10 +267,7 @@ func (bu *BatchUploader) Stage(ctx context.Context, src interface{}) {
 	bu.mu.Lock()
 	defer bu.mu.Unlock()
 
-	if !bu.started {
-		bu.start(ctx)
-		bu.started = true
-	}
+	bu.start(ctx)
 
 	switch reflect.ValueOf(src).Kind() {
 	case reflect.Slice:
