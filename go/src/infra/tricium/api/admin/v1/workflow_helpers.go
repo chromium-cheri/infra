@@ -10,7 +10,7 @@ import (
 	"infra/tricium/api/v1"
 )
 
-// GetNext returns the names of successing workers of the given worker.
+// GetNext returns the names of successive workers after the given worker.
 func (wf *Workflow) GetNext(cw string) []string {
 	for _, w := range wf.Workers {
 		if w.Name == cw {

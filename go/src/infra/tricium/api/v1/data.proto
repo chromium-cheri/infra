@@ -11,7 +11,7 @@ package tricium;
 // Any data type provided or needed by a Tricium analyzer.
 message Data {
   // Available data types should be listed in this enum and have a
-  // corresponding nested message with a mandatory platforms fields,
+  // corresponding nested message with a mandatory platforms field;
   // see GitFileDetails for field details.
   enum Type {
     NONE = 0;

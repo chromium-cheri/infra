@@ -50,7 +50,7 @@ message Platform {
   message Details {
     Name name = 1;
 
-    // Swarming dimensions of the form “key:value”, with keys and values mapping
+    // Swarming dimensions of the form "key:value", with keys and values mapping
     // to valid swarming keys/values.
     repeated string dimensions = 2;
 

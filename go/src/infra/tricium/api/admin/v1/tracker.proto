@@ -9,7 +9,7 @@ package admin;
 // Tracker implements the internal tracker API of the Tricium service.
 service Tracker {
 
-  // WorkflowLaunched marks the workflow as launched for a specificed run.
+  // WorkflowLaunched marks the workflow as launched for a specified run.
   rpc WorkflowLaunched(WorkflowLaunchedRequest) returns (WorkflowLaunchedResponse);
 
   // WorkerLaunched marks the specified worker as launched.
@@ -21,8 +21,7 @@ service Tracker {
   // TODO(emso): Add RPC for collection of results.
 }
 
-// WorkflowLaunchedRequest specified details need to mark a workflow as
-// launched.
+// WorkflowLaunchedRequest specified details need to mark a workflow as launched.
 //
 // This message should be sent by the Launcher after a workflow has been launched.
 message WorkflowLaunchedRequest {

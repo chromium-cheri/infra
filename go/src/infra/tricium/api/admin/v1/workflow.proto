@@ -41,11 +41,11 @@ message Worker {
   // Name of the runtime platform configuration.
   tricium.Platform.Name runtime_platform = 7;
 
-  // Swarming dimensions for execution of the worker. These should be on the
+  // Swarming dimensions for execution of the worker. These should be of the
   // form "key:value", using keys and values known to the swarming service.
   repeated string dimensions = 8;
 
-  // List of cipd packages needed on the swarming task use to execute the
+  // List of CIPD packages needed on the swarming task used to execute the
   // worker.
   repeated tricium.CipdPackage cipd_packages = 9;
 
