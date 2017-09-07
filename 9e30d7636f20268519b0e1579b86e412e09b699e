@@ -281,6 +281,30 @@
       "revId": "9e30d7636f20268519b0e1579b86e412e09b699e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2072c0b3_b16316ad",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-07T16:03:07Z",
+      "side": 1,
+      "message": "Shoot, I was afraid of this. I\u0027ll hold off on reviewing this CL until this has been done. If you\u0027re looking for inspiration, the \"git am\" patching method that I used for Git (and now Python) seems to work pretty well.",
+      "parentUuid": "740348f3_185d2cff",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "9e30d7636f20268519b0e1579b86e412e09b699e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
