@@ -114,6 +114,29 @@
       "revId": "9e30d7636f20268519b0e1579b86e412e09b699e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "337f6719_5d937f48",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-07T02:03:55Z",
+      "side": 1,
+      "message": "Also: \"swig\" uses templates, right? Are those templates baked into the binary? Automatically located relative to the binary? Or hard-coded at a fixed location? Worth trying to run this build and seeing what\u0027s in the bundle, then installing the bundle somewhere else, deleting the build dir, and seeing if it actually works:\n\nI use something like:\n\n./recipes/recipes.py run --workdir $HOME/temp/recipes/workdir --properties \u0027{\"dry_run\": true}\u0027 third_party_packages:examples/swig",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "9e30d7636f20268519b0e1579b86e412e09b699e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
