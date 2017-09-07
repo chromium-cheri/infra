@@ -100,7 +100,7 @@ func CommitAuditor(rc *router.Context) {
 	ap := AuditParams{
 		RepoCfg: repoConfig,
 	}
-	cq := ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("State", auditScheduled).Limit(MaxWorkers * CommitsPerWorker)
+	cq := ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", auditScheduled).Limit(MaxWorkers * CommitsPerWorker)
 
 	wp := &workerParams{rules: repoConfig.Rules}
 
@@ -181,6 +181,8 @@ func CommitAuditor(rc *router.Context) {
 	} else if len(wp.finishedCleanly) != nWorkers {
 		http.Error(resp, "At least one of the audit workers did not finish cleanly", 500)
 	}
+
+	ViolationNotifier(rc)
 }
 
 // Initialize the channels and spawn the goroutines.

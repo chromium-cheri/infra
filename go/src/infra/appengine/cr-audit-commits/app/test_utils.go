@@ -12,9 +12,13 @@ import (
 
 	"golang.org/x/net/context"
 
+	"google.golang.org/grpc"
+
 	ds "go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/api/gitiles"
+
+	mr "infra/monorail"
 )
 
 type mockGitilesClient struct {
@@ -65,4 +69,21 @@ func fakeRelevantCommits(n int, k *ds.Key, bh string, s AuditStatus, t time.Time
 		t = t.Add(d)
 	}
 	return result
+}
+
+type mockMonorailClient struct {
+	il *mr.IssuesListResponse
+	ic *mr.InsertCommentResponse
+	ii *mr.InsertIssueResponse
+	e  error
+}
+
+func (c mockMonorailClient) InsertIssue(ctx context.Context, in *mr.InsertIssueRequest, opts ...grpc.CallOption) (*mr.InsertIssueResponse, error) {
+	return c.ii, c.e
+}
+func (c mockMonorailClient) InsertComment(ctx context.Context, in *mr.InsertCommentRequest, opts ...grpc.CallOption) (*mr.InsertCommentResponse, error) {
+	return c.ic, c.e
+}
+func (c mockMonorailClient) IssuesList(ctx context.Context, in *mr.IssuesListRequest, opts ...grpc.CallOption) (*mr.IssuesListResponse, error) {
+	return c.il, c.e
 }
