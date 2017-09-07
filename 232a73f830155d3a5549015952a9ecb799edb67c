@@ -46,6 +46,30 @@
       "revId": "232a73f830155d3a5549015952a9ecb799edb67c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af9f3276_f857dd40",
+        "filename": "appengine/predator/analysis/component_classifier.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-07T02:19:34Z",
+      "side": 1,
+      "message": "Oops, get what you mean... it\u0027s not necessary, deleted.",
+      "parentUuid": "8bf022fe_5b6d3dff",
+      "range": {
+        "startLine": 30,
+        "startChar": 29,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "232a73f830155d3a5549015952a9ecb799edb67c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
