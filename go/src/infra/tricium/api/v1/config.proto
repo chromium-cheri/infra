@@ -42,7 +42,7 @@ message ServiceConfig {
   //
   // This should be a full URL with no trailing slash.
   string swarming_server = 7;
-  
+
   // Isolate server to use for this service instance.
   //
   // This should be a full URL with no trailing slash.
@@ -54,7 +54,7 @@ message ProjectDetails {
   string name = 1;
 
   // General service account for this project.
-  // Used for any service interaction, with the exception of swarming.
+  // Used for all service interactions with the exception of swarming.
   string service_account = 2;
 
   // Project-specific swarming service account.
@@ -141,8 +141,8 @@ message Acl {
   string group = 2;
 
   // Identity, as defined by the auth service. Can be either an email address
-  // or an indentity string, for instance, "anonymous:anonymous" for anonymous
-  // users. Specify either group or identity, not both.
+  // or an identity string, for instance "anonymous:anonymous" for anonymous
+  // users. Specify either group or identity, but not both.
   string identity = 3;
 }
 
@@ -214,10 +214,10 @@ message Impl {
   // Data-dependency details specific to this implementation.
   // For instance, if the needed data needs to be tied to a specific platform
   // then the 'needs_for_platform' field should be set to that platform.
-  // Likewise for any provided data type tied to a specific platform, this
+  // Likewise, for any provided data type tied to a specific platform, this
   // should be indicated with the 'provides_for_platform' field.
-  // Either if these fields can be left out for implementations of analyzers
-  // not needing or providing platform-specific data.
+  // Either of these fields can be left out for implementations of analyzers
+  // that don't need or provide platform-specific data.
   Platform.Name needs_for_platform = 1;
   Platform.Name provides_for_platform = 2;
 
@@ -226,7 +226,7 @@ message Impl {
   // data consumed/produced follows the specification.
   Platform.Name runtime_platform = 3;
 
-  // Cipd packages needed by this implementation.
+  // CIPD packages needed by this implementation.
   repeated CipdPackage cipd_packages = 4;
 
   oneof impl {
@@ -237,7 +237,7 @@ message Impl {
     Cmd cmd = 6;
   }
 
-  // Deadline for execution of corresponding worker (in minutes). Note that
+  // Deadline for execution of corresponding worker in minutes. Note that
   // this deadline includes the launch of a swarming task for the corresponding
   // worker, and collection of results from that worker.
   int32 deadline = 7;
