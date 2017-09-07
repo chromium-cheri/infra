@@ -1,11 +1,14 @@
 package som
 
 import (
+	"crypto/sha1"
 	"fmt"
 	"net/http"
 	"net/url"
 	"sort"
 	"strconv"
+	"strings"
+	"sync"
 	"time"
 
 	"golang.org/x/net/context"
@@ -18,7 +21,9 @@ import (
 	"go.chromium.org/gae/service/info"
 	tq "go.chromium.org/gae/service/taskqueue"
 	"go.chromium.org/gae/service/urlfetch"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/server/auth"
@@ -27,6 +32,10 @@ import (
 
 const (
 	logdiffQueue = "logdiff"
+
+	// groupingPoolSize controls the number of goroutines used to creating
+	// groupings when post processing the generated alerts. Has not been tuned.
+	groupingPoolSize = 2
 )
 
 var (
@@ -127,11 +136,22 @@ func GetAnalyzeHandler(ctx *router.Context) {
 				anyErr = r.err
 			}
 		}
+
 		if anyErr != nil {
 			// TODO: Deal with partial failures so some errors are tolerated so long
 			// as some analysis succeeded.
 			errStatus(c, w, http.StatusInternalServerError, anyErr.Error())
 			return
+		}
+
+		// For now, only enable on staging
+		if strings.HasSuffix(info.AppID(c), "-staging") {
+			logging.Debugf(c, "Using production GA ID for app %s", info.AppID(c))
+			err := mergeAlertsByReason(c, alerts)
+			if err != nil {
+				errStatus(c, w, http.StatusInternalServerError, err.Error())
+				return
+			}
 		}
 	}
 
@@ -151,6 +171,90 @@ func GetAnalyzeHandler(ctx *router.Context) {
 		}
 	}
 	w.Write([]byte("ok"))
+}
+
+// mergeAlertsByReason merges alerts for step failures occurring across multiple builders into
+// one alert with multiple builders indicated.
+// FIXME: Move the regression range logic into package regrange
+func mergeAlertsByReason(ctx context.Context, alerts []messages.Alert) error {
+	byReason := map[string][]messages.Alert{}
+	for _, alert := range alerts {
+		bf, ok := alert.Extension.(messages.BuildFailure)
+		if !ok {
+			logging.Infof(ctx, "%s failed, but isn't a builder-failure: %s", alert.Key, alert.Type)
+			continue
+		}
+		r := bf.Reason
+		k := r.Kind() + "|" + r.Signature()
+		byReason[k] = append(byReason[k], alert)
+	}
+
+	sortedReasons := []string{}
+	for reason := range byReason {
+		sortedReasons = append(sortedReasons, reason)
+	}
+
+	sort.Strings(sortedReasons)
+
+	wg := sync.WaitGroup{}
+	var allErrs []error
+	for _, reason := range sortedReasons {
+		stepAlerts := byReason[reason]
+		if len(stepAlerts) == 1 {
+			continue
+		}
+
+		sort.Sort(messages.Alerts(stepAlerts))
+		mergedBF := stepAlerts[0].Extension.(messages.BuildFailure)
+
+		stepsAtFault := make([]*messages.BuildStep, len(stepAlerts))
+		for i := range stepAlerts {
+			bf, ok := stepAlerts[i].Extension.(messages.BuildFailure)
+			if !ok {
+				continue
+			}
+
+			stepsAtFault[i] = bf.StepAtFault
+		}
+		groupTitle := mergedBF.Reason.Title(stepsAtFault)
+		err := parallel.WorkPool(groupingPoolSize, func(workC chan<- func() error) {
+			for _, alr := range stepAlerts {
+				wg.Add(1)
+				alr := alr
+				workC <- func() error {
+					defer wg.Done()
+					ann := &Annotation{
+						KeyDigest: fmt.Sprintf("%x", sha1.Sum([]byte(alr.Key))),
+						Key:       alr.Key,
+					}
+					err := datastore.Get(ctx, ann)
+					if err != nil && err != datastore.ErrNoSuchEntity {
+						return fmt.Errorf("got err while getting annotation from key %s: %s", alr.Key, err)
+					}
+					if ann.GroupID != "" {
+						logging.Warningf(ctx, "Found groupID %s, wanted to set %s", ann.GroupID, groupTitle)
+					}
+
+					ann.GroupID = groupTitle
+					if err := datastore.Put(ctx, ann); err != nil {
+						return fmt.Errorf("got err while put: %s", err)
+					}
+					return nil
+				}
+			}
+		})
+		if err != nil {
+			allErrs = append(allErrs, err)
+		}
+	}
+
+	wg.Wait()
+
+	if len(allErrs) > 0 {
+		return errors.NewMultiError(allErrs...)
+	}
+
+	return nil
 }
 
 func enqueueLogDiffTask(ctx context.Context, alerts []messages.Alert) error {
