@@ -8,10 +8,12 @@ DEPS = [
     'build/service_account',
     'depot_tools/bot_update',
     'depot_tools/gclient',
+    'depot_tools/git',
     'recipe_engine/context',
     'recipe_engine/path',
     'recipe_engine/properties',
     'recipe_engine/python',
+    'recipe_engine/raw_io',
     'recipe_engine/step',
 ]
 
@@ -32,6 +34,10 @@ def RunSteps(api, workflow, job_name):
   workflow_path = workflow_path.join(*workflow.split('/'))
   setup_path = api.path['checkout'].join('packages', 'dataflow', 'setup.py')
   python_path = api.path['checkout'].join('ENV', 'bin', 'python')
+  with api.context(cwd=api.path['checkout']):
+    rev = api.git('rev-parse', 'HEAD',
+                  stdout=api.raw_io.output_text()).stdout.strip()
+  job_name = '%s:%s' % (job_name, rev)
   # Clear PYTHONPATH since we want to use infra/ENV and not whatever the recipe
   # sets
   env = {'PYTHONPATH': '', 'GOOGLE_APPLICATION_CREDENTIALS':

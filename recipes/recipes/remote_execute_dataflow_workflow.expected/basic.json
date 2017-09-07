@@ -68,10 +68,21 @@
   },
   {
     "cmd": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "[START_DIR]/infra",
+    "infra_step": true,
+    "name": "git rev-parse",
+    "stdout": "/path/to/tmp/"
+  },
+  {
+    "cmd": [
       "[START_DIR]/infra/ENV/bin/python",
       "[START_DIR]/infra/packages/dataflow/cq_attempts.py",
       "--job_name",
-      "cq-attempts",
+      "cq-attempts:",
       "--project",
       "chrome-infra-events",
       "--runner",
