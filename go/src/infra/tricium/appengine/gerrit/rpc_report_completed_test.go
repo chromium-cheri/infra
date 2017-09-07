@@ -60,7 +60,7 @@ func TestReportCompletedRequest(t *testing.T) {
 				RunId: run.ID,
 			}, mock)
 			So(err, ShouldBeNil)
-			So(mock.LastMsg, ShouldContainSubstring, "3 results")
+			So(mock.LastMsg, ShouldContainSubstring, "3 result(s)")
 		})
 	})
 }
