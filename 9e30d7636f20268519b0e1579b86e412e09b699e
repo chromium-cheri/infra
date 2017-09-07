@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "95e0d947_690a57fa",
+        "filename": "recipes/recipe_modules/third_party_packages/swig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-09-07T07:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19dbb902_befd3804",
+      "range": {
+        "startLine": 32,
+        "startChar": 20,
+        "endLine": 32,
+        "endChar": 47
+      },
+      "revId": "9e30d7636f20268519b0e1579b86e412e09b699e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39eb97a6_6b10930b",
         "filename": "recipes/recipe_modules/third_party_packages/swig.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "01f55473_5b851802",
+        "filename": "recipes/recipe_modules/third_party_packages/swig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-09-07T07:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39eb97a6_6b10930b",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "9e30d7636f20268519b0e1579b86e412e09b699e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0943b58_c0fa800a",
         "filename": "recipes/recipe_modules/third_party_packages/swig.py",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-09-07T01:59:58Z",
       "side": 1,
       "message": "No prefix? How does \"swig\" treat DESTDIR differently from prefix?",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "9e30d7636f20268519b0e1579b86e412e09b699e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2938030_03254b21",
+        "filename": "recipes/recipe_modules/third_party_packages/swig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-09-07T07:37:07Z",
+      "side": 1,
+      "message": "Both DESTDIR and prefix could be used to change the install directory, but using DESTDIR is IMHO better than prefix for redistributable packages. The difference is that prefix is sometimes hardcoded in various configuration files and sources (sometimes even as RPATH), so if you use prefix to change install path, they\u0027ll be still referring to the original install path even after you move the installation around.",
+      "parentUuid": "a0943b58_c0fa800a",
       "range": {
         "startLine": 45,
         "startChar": 11,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "887c78d8_355c6bf9",
+        "filename": "recipes/recipe_modules/third_party_packages/swig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-09-07T07:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72aad9c1_85066234",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 37
+      },
+      "revId": "9e30d7636f20268519b0e1579b86e412e09b699e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f69ae1cf_0b23623b",
         "filename": "recipes/recipe_modules/third_party_packages/swig.py",
         "patchSetId": 1
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "7f5ec643_ba5c0d4a",
+        "filename": "recipes/recipe_modules/third_party_packages/swig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-09-07T07:37:07Z",
+      "side": 1,
+      "message": "There doesn\u0027t seem to be anything we could prune, there are only two binaries in bin/ directory and templates in share/ directory.",
+      "parentUuid": "f69ae1cf_0b23623b",
+      "range": {
+        "startLine": 49,
+        "startChar": 10,
+        "endLine": 49,
+        "endChar": 43
+      },
+      "revId": "9e30d7636f20268519b0e1579b86e412e09b699e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "337f6719_5d937f48",
         "filename": "recipes/recipes/third_party_packages.py",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2017-09-07T02:03:55Z",
       "side": 1,
       "message": "Also: \"swig\" uses templates, right? Are those templates baked into the binary? Automatically located relative to the binary? Or hard-coded at a fixed location? Worth trying to run this build and seeing what\u0027s in the bundle, then installing the bundle somewhere else, deleting the build dir, and seeing if it actually works:\n\nI use something like:\n\n./recipes/recipes.py run --workdir $HOME/temp/recipes/workdir --properties \u0027{\"dry_run\": true}\u0027 third_party_packages:examples/swig",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "9e30d7636f20268519b0e1579b86e412e09b699e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "740348f3_185d2cff",
+        "filename": "recipes/recipes/third_party_packages.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-09-07T07:37:07Z",
+      "side": 1,
+      "message": "Yes, there are two directories in the install directory:\n\nbin/\nshare/swig/3.0.12\n\nThe first one contains the binary, the second one contains all the templates. However, the path to the template directory is hardcoded (with --prefix\u003d, it\u0027ll /share/swig/3.0.12). So in order to make it work, we\u0027ll probably have to patch Swig to use executable-relative directory similarly to what you did with Git.",
+      "parentUuid": "337f6719_5d937f48",
       "range": {
         "startLine": 41,
         "startChar": 4,
