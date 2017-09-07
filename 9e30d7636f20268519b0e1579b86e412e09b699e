@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19dbb902_befd3804",
+        "filename": "recipes/recipe_modules/third_party_packages/swig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-07T01:59:58Z",
+      "side": 1,
+      "message": "nit: use \"autoconf.bin_dir\"",
+      "range": {
+        "startLine": 32,
+        "startChar": 20,
+        "endLine": 32,
+        "endChar": 47
+      },
+      "revId": "9e30d7636f20268519b0e1579b86e412e09b699e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39eb97a6_6b10930b",
+        "filename": "recipes/recipe_modules/third_party_packages/swig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-07T01:59:58Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "9e30d7636f20268519b0e1579b86e412e09b699e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0943b58_c0fa800a",
+        "filename": "recipes/recipe_modules/third_party_packages/swig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-07T01:59:58Z",
+      "side": 1,
+      "message": "No prefix? How does \"swig\" treat DESTDIR differently from prefix?",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "9e30d7636f20268519b0e1579b86e412e09b699e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72aad9c1_85066234",
+        "filename": "recipes/recipe_modules/third_party_packages/swig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-07T01:59:58Z",
+      "side": 1,
+      "message": "In other builds, \"make install\" performs a standard \"make\" then an \"install\". Can you combine these into one step?",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 37
+      },
+      "revId": "9e30d7636f20268519b0e1579b86e412e09b699e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f69ae1cf_0b23623b",
+        "filename": "recipes/recipe_modules/third_party_packages/swig.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-07T01:59:58Z",
+      "side": 1,
+      "message": "What are you packaging here? Do you want to prune anything from the final package (e.g., man pages)?",
+      "range": {
+        "startLine": 49,
+        "startChar": 10,
+        "endLine": 49,
+        "endChar": 43
+      },
+      "revId": "9e30d7636f20268519b0e1579b86e412e09b699e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
