@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3cd3ce9e_8ffbd0bb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-07T23:18:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f69cb3da_dd9a54c3",
+      "range": {
+        "startLine": 130,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 15
+      },
+      "revId": "058507ae881c51567c661f4ed09e34899b450551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e178d7cf_5f2d08c6",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/test_utils.go",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Do you mean the order of the functions in the file?\n\nIf so, I can fix it, but I\u0027d rather do it at the most recent patch to avoid messy rebasing.",
       "parentUuid": "e178d7cf_5f2d08c6",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "058507ae881c51567c661f4ed09e34899b450551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c525174_9b097716",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/test_utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-07T23:18:47Z",
+      "side": 1,
+      "message": "What I meant is both LogForward and Log return the same commits and error. But shouldn\u0027t they return commits in opposite orders? \n\nWell maybe it doesn\u0027t really matter since they are just mocks.",
+      "parentUuid": "c2dbdffb_f6e9c3c4",
       "range": {
         "startLine": 25,
         "startChar": 0,
