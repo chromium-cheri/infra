@@ -2,17 +2,17 @@ host: go.chromium.org
 
 paths:
   /luci:
-    repo: https://chromium.googlesource.com/infra/luci/luci-go
+    repo: https://chromium.googlesource.com/infra/luci/luci-go.git
     vcs: git
     display: >
-      https://chromium.googlesource.com/infra/luci/luci-go
-      https://chromium.googlesource.com/infra/luci/luci-go/+/master{/dir}
-      https://chromium.googlesource.com/infra/luci/luci-go/+/master{/dir}/{file}#{line}
+      https://chromium.googlesource.com/infra/luci/luci-go.git
+      https://chromium.googlesource.com/infra/luci/luci-go.git/+/master{/dir}
+      https://chromium.googlesource.com/infra/luci/luci-go.git/+/master{/dir}/{file}#{line}
 
   /gae:
-    repo: https://chromium.googlesource.com/infra/luci/gae
+    repo: https://chromium.googlesource.com/infra/luci/gae.git
     vcs: git
     display: >
-      https://chromium.googlesource.com/infra/luci/gae
-      https://chromium.googlesource.com/infra/luci/gae/+/master{/dir}
-      https://chromium.googlesource.com/infra/luci/gae/+/master{/dir}/{file}#{line}
+      https://chromium.googlesource.com/infra/luci/gae.git
+      https://chromium.googlesource.com/infra/luci/gae.git/+/master{/dir}
+      https://chromium.googlesource.com/infra/luci/gae.git/+/master{/dir}/{file}#{line}

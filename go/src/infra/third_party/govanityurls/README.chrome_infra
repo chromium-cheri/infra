@@ -10,4 +10,4 @@ Local Modifications:
 Modified vanity.yaml to contain URL mappings for go.chromium.org.
 
 To upload a new instance:
-gae.py upload -A chromium-go-url-redirector
+./gae upload -A chromium-go-url-redirector
