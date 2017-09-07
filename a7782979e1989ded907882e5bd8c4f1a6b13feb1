@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c1d6c849_81dc2434",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-09-07T16:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acda092b_5f5b15e3",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "a7782979e1989ded907882e5bd8c4f1a6b13feb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0904a4fb_2e116493",
         "filename": "go/src/infra/tools/kitchen/monitoring.go",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "a7782979e1989ded907882e5bd8c4f1a6b13feb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2b62a3e_b202019e",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-09-07T16:02:01Z",
+      "side": 1,
+      "message": "oo nice, thanks",
+      "parentUuid": "0904a4fb_2e116493",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 39
+      },
+      "revId": "a7782979e1989ded907882e5bd8c4f1a6b13feb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
