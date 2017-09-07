@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "368e6036_39511421",
+        "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-07T18:06:34Z",
+      "side": 1,
+      "message": "This is not the right name of the arg, (or the type)",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 23
+      },
+      "revId": "06bb74504009842937572f664db190228a6497c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
