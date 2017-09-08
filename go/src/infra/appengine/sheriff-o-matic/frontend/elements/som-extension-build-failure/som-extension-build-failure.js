@@ -195,7 +195,7 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
   }
 
   _showRegressionRange(range) {
-    return range.positions && range.positions.length > 0 &&
+    return range && range.positions && range.positions.length > 0 &&
            range.repo != 'v8';
   }
 
