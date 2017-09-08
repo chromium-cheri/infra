@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2532005a_01ff20ac",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-08T00:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fd58855_85aa89fe",
+      "range": {
+        "startLine": 164,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 12
+      },
+      "revId": "4369e6135fc5e804c6371a97dc86e8583c6253ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "720a9956_16b156be",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "4369e6135fc5e804c6371a97dc86e8583c6253ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbf438df_c6c9fa8a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-08T00:50:59Z",
+      "side": 1,
+      "message": "Added TODO.",
+      "parentUuid": "720a9956_16b156be",
+      "range": {
+        "startLine": 191,
+        "startChar": 5,
+        "endLine": 191,
+        "endChar": 21
+      },
+      "revId": "4369e6135fc5e804c6371a97dc86e8583c6253ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "89109789_023c60ee",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-08T00:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "196dd6f6_89fb05f6",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 26,
+        "endChar": 36
+      },
+      "revId": "4369e6135fc5e804c6371a97dc86e8583c6253ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1d97d99_eb1a89e0",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
         "patchSetId": 1
@@ -115,6 +187,30 @@
       "revId": "4369e6135fc5e804c6371a97dc86e8583c6253ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1d98154_4d4a0c3d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-08T00:50:59Z",
+      "side": 1,
+      "message": "Yeah, there is a TODO to move these to their own files.",
+      "parentUuid": "c1d97d99_eb1a89e0",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "4369e6135fc5e804c6371a97dc86e8583c6253ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
