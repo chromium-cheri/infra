@@ -46,6 +46,30 @@
       "revId": "9c4679613d160861602eb4cb4365b74f3a496785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0063ce5_d5d3ce0b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-08T22:46:54Z",
+      "side": 1,
+      "message": "Adding a ruleError value to the result enum would be non-idiomatic; idiomatic would be for each rule to return *RuleResult, error. Which isn\u0027t a bad idea, honestly.\n\nI\u0027m always in the \"explicit is better than implicit\" camp. My personal ideal would be fore \"ruleFailed\" to be the nil value, so that if it doesn\u0027t get set at all, it looks like it failed, and then for every branch to set it to either ruleFailed or rulePassed as appropriate.",
+      "parentUuid": "1928bf63_cb490ca6",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 38
+      },
+      "revId": "9c4679613d160861602eb4cb4365b74f3a496785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
