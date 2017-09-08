@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "144fbf2a_d6ea9e11",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/swig/patches/0001-Use-relative-path-to-swiglib-on-Darwin-and-Linux.patch",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-08T20:34:53Z",
+      "side": 1,
+      "message": "This is a bit of a complex expression. Maybe:\n\nif (!_NSGetExecutablePath(...) \u0026\u0026 (p \u003d strrchr(...))) {\n\n}\n\n?",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 83
+      },
+      "revId": "3ae2c68acc5e41d689cb066de3157c6018bc35bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f25d8732_15c809ba",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/swig/patches/0001-Use-relative-path-to-swiglib-on-Darwin-and-Linux.patch",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-08T20:34:53Z",
+      "side": 1,
+      "message": "Same here, maybe:\n\nif ((path \u003d ...) \u0026\u0026 (p \u003d strrchr)) {\n\n}\n\n?",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 87
+      },
+      "revId": "3ae2c68acc5e41d689cb066de3157c6018bc35bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc548fc8_a16ef048",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/swig/patches/0001-Use-relative-path-to-swiglib-on-Darwin-and-Linux.patch",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-08T20:34:53Z",
+      "side": 1,
+      "message": "Note that \"path\" could be NULL if realpath failed. Check \"if (path) { free(path); }\".",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "3ae2c68acc5e41d689cb066de3157c6018bc35bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f65c405_054bc5a2",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/swig/patches/0001-Use-relative-path-to-swiglib-on-Darwin-and-Linux.patch",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-08T20:34:53Z",
+      "side": 1,
+      "message": "IMO since this patch is completely preempting standard library search instead of integrating it via config parameters etc., I\u0027d do an actual #error here.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 35
+      },
+      "revId": "3ae2c68acc5e41d689cb066de3157c6018bc35bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edcb35ae_7d1caff0",
+        "filename": "recipes/recipe_modules/third_party_packages/swig.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-08T20:34:53Z",
+      "side": 1,
+      "message": "You\u0027re sure this is correct?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "3ae2c68acc5e41d689cb066de3157c6018bc35bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
