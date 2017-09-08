@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf9f414e_41e41edb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-08T00:53:05Z",
+      "side": 1,
+      "message": "Currently this should only confirm if one change is revert of another change, but we cannot confirm the revert is clean.",
+      "range": {
+        "startLine": 268,
+        "startChar": 5,
+        "endLine": 268,
+        "endChar": 16
+      },
+      "revId": "b0a05c1b5ecc6c36009061efd80a21206aa072d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f516977_6673e49a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-08T00:53:05Z",
+      "side": 1,
+      "message": "This has been covered by line 226, right?",
+      "range": {
+        "startLine": 274,
+        "startChar": 11,
+        "endLine": 274,
+        "endChar": 41
+      },
+      "revId": "b0a05c1b5ecc6c36009061efd80a21206aa072d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f39cdc4_79f6c8dd",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-08T00:53:05Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with GO\u0027s coding style, but is the indentation correct here?",
+      "range": {
+        "startLine": 276,
+        "startChar": 58,
+        "endLine": 277,
+        "endChar": 17
+      },
+      "revId": "b0a05c1b5ecc6c36009061efd80a21206aa072d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d29fdb1_75ab8850",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-08T00:53:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we need this part... I think revert_of should be more reliable than commit message.",
+      "range": {
+        "startLine": 281,
+        "startChar": 1,
+        "endLine": 281,
+        "endChar": 65
+      },
+      "revId": "b0a05c1b5ecc6c36009061efd80a21206aa072d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fd3457f_842c2294",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-08T00:53:05Z",
+      "side": 1,
+      "message": "Should we add each rule when add them?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "b0a05c1b5ecc6c36009061efd80a21206aa072d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
