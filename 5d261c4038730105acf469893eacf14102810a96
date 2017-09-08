@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c36b5683_654fd2c9",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-08T00:06:41Z",
+      "side": 1,
+      "message": "I think the proper fix should be to have UpdateFlakeAnalysisDataPoints bail out immediately upon error so a swarming task that ended in error never makes it in there in the first place\n\nThe root cause of this bug is:\nAnalyzeFlakeForBuildNumberPipeline:\n  1. TriggerFlakeSwarmingTask\n  2. SaveLastAttemptedSwarmingTask\n  3. ProcessFlakeSwarmingTask  \u003c-- here, the error was detected\n  4. UpdateFlakeSwarmingTask  \u003c-- here, the error was ignored and a faulty datapoint generated\n\nOnce UpdateFlakeSwarmingTask bails out, ensure the error is preserved so on the next cycle when _CheckSwarmingTaskForError is called it\u0027s still there and he retry can happen.\n\nThe code here should not rely on was_swarming_error and _TestDoesNotExist so no removing of datapoints should be necessary",
+      "range": {
+        "startLine": 228,
+        "startChar": 30,
+        "endLine": 228,
+        "endChar": 78
+      },
+      "revId": "5d261c4038730105acf469893eacf14102810a96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f84ab8b5_94279873",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-08T00:06:41Z",
+      "side": 1,
+      "message": "just make sure the eventual timeout doesn\u0027t go over 3 hours",
+      "range": {
+        "startLine": 62,
+        "startChar": 35,
+        "endLine": 62,
+        "endChar": 36
+      },
+      "revId": "5d261c4038730105acf469893eacf14102810a96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
