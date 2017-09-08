@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2f960bd3_eec437ad",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-08T16:48:37Z",
+      "side": 1,
+      "message": "I certainly don\u0027t know what FindIt does, but it seems like it *shouldn\u0027t* analyze EXCEPTION -- those are \"infra failures\", which means something in the build itself messed up, so bisecting src.git won\u0027t turn anything up.",
+      "parentUuid": "a7579528_2065a6c3",
+      "range": {
+        "startLine": 46,
+        "startChar": 54,
+        "endLine": 46,
+        "endChar": 63
+      },
+      "revId": "e7eda5343182eacd96194b7f0682b4deb4e008de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "149f1245_3bf49036",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
         "patchSetId": 1
