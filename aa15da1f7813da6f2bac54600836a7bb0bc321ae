@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90f22b09_3f36ca9a",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-08T18:08:46Z",
+      "side": 0,
+      "message": "this will cause patch conflict :)",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 11
+      },
+      "revId": "aa15da1f7813da6f2bac54600836a7bb0bc321ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
