@@ -22,6 +22,30 @@
       "revId": "9c4679613d160861602eb4cb4365b74f3a496785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1928bf63_cb490ca6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-08T22:04:30Z",
+      "side": 1,
+      "message": "agable@ wdyt?\n\nI was thinking of adding a new value to the RuleResultStatus Enum called ruleError and initializing the result with that on each rule so that the short open remains.\n\nSo in case of an unexpected return, the rule will not be mistakenly seem as passed.",
+      "parentUuid": "128dc0c1_e7c10576",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 38
+      },
+      "revId": "9c4679613d160861602eb4cb4365b74f3a496785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
