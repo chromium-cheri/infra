@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "abe94ab6_f3204fd7",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/swig/patches/0001-Use-relative-path-to-swiglib-on-Darwin-and-Linux.patch",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-09-08T22:15:37Z",
+      "side": 1,
+      "message": "I was following the style they used in Windows variant, but I\u0027m fine using a simpler version if that\u0027s fine with you (their Windows version could be simplified as well).",
+      "parentUuid": "144fbf2a_d6ea9e11",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 83
+      },
+      "revId": "3ae2c68acc5e41d689cb066de3157c6018bc35bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f25d8732_15c809ba",
         "filename": "recipes/recipe_modules/third_party_packages/resources/swig/patches/0001-Use-relative-path-to-swiglib-on-Darwin-and-Linux.patch",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "76346ff6_04cf3a20",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/swig/patches/0001-Use-relative-path-to-swiglib-on-Darwin-and-Linux.patch",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-09-08T22:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f25d8732_15c809ba",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 87
+      },
+      "revId": "3ae2c68acc5e41d689cb066de3157c6018bc35bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc548fc8_a16ef048",
         "filename": "recipes/recipe_modules/third_party_packages/resources/swig/patches/0001-Use-relative-path-to-swiglib-on-Darwin-and-Linux.patch",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2017-09-08T20:34:53Z",
       "side": 1,
       "message": "Note that \"path\" could be NULL if realpath failed. Check \"if (path) { free(path); }\".",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "3ae2c68acc5e41d689cb066de3157c6018bc35bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "121111f0_ac86e900",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/swig/patches/0001-Use-relative-path-to-swiglib-on-Darwin-and-Linux.patch",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-09-08T22:15:37Z",
+      "side": 1,
+      "message": "C standard says that for free \"If ptr is a null pointer, no action occurs.\" so the check shouldn\u0027t be necessary (assuming compliant free implementation).",
+      "parentUuid": "cc548fc8_a16ef048",
       "range": {
         "startLine": 43,
         "startChar": 5,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b5a5dbbe_02f5a442",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/swig/patches/0001-Use-relative-path-to-swiglib-on-Darwin-and-Linux.patch",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-09-08T22:15:37Z",
+      "side": 1,
+      "message": "I didn\u0027t want to break the other platforms completely, but it\u0027s up to you.",
+      "parentUuid": "5f65c405_054bc5a2",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 35
+      },
+      "revId": "3ae2c68acc5e41d689cb066de3157c6018bc35bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edcb35ae_7d1caff0",
         "filename": "recipes/recipe_modules/third_party_packages/swig.py",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2017-09-08T20:34:53Z",
       "side": 1,
       "message": "You\u0027re sure this is correct?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "3ae2c68acc5e41d689cb066de3157c6018bc35bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "013bfba6_8d7cff5a",
+        "filename": "recipes/recipe_modules/third_party_packages/swig.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-09-08T22:15:37Z",
+      "side": 1,
+      "message": "I think so, this way the SWIG_LIB macro is going to be \"/share/swig/3.0.12\" which is IMO better than \"/b/s/ir/w/.../share/swig/3.0.12\".",
+      "parentUuid": "edcb35ae_7d1caff0",
       "range": {
         "startLine": 49,
         "startChar": 0,
