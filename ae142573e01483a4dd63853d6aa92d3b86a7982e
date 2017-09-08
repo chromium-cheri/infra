@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fc21360_96cc395a",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-08T16:02:42Z",
+      "side": 1,
+      "message": "suggestion: loadBuilderInRequest or even loaderBuilderOfRequest",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 25
+      },
+      "revId": "ae142573e01483a4dd63853d6aa92d3b86a7982e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a88b45d8_229919e2",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-08T16:02:42Z",
+      "side": 1,
+      "message": "not",
+      "range": {
+        "startLine": 52,
+        "startChar": 42,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "ae142573e01483a4dd63853d6aa92d3b86a7982e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea6c111a_69be7492",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-08T16:02:42Z",
+      "side": 1,
+      "message": "what if this was 10th try? Or this app doesn\u0027t care if notification was lost?\n\nalso, given 10 minute spam precaution \u0026\u0026 out of order execution of task queue, I think there could be races.\nfor example, comment1 failed to be posted several times, which took \u003e10 minutes, at which point a new TQ item was added to put another comment2, which may succeed before comment1.",
+      "range": {
+        "startLine": 209,
+        "startChar": 1,
+        "endLine": 209,
+        "endChar": 53
+      },
+      "revId": "ae142573e01483a4dd63853d6aa92d3b86a7982e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1b26e35_2fa09da2",
+        "filename": "go/src/infra/appengine/luci-migration/bugs/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-08T16:02:42Z",
+      "side": 1,
+      "message": "missing license header",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "ae142573e01483a4dd63853d6aa92d3b86a7982e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "516a6035_d30bd922",
+        "filename": "go/src/infra/appengine/luci-migration/bugs/comments_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-08T16:02:42Z",
+      "side": 1,
+      "message": "7",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "ae142573e01483a4dd63853d6aa92d3b86a7982e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01bf3ff2_42327f3b",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-08T16:02:42Z",
+      "side": 1,
+      "message": "what\u0027s the best way to use/not use this in tests?\nI found it useful while debugging a test in {go test, GoConvey}, but when running lots of tests each with logging output it gets hard to ready quickly.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "ae142573e01483a4dd63853d6aa92d3b86a7982e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4639d062_b0855e40",
+        "filename": "go/src/infra/monorail/monorailtest/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-08T16:02:42Z",
+      "side": 1,
+      "message": "NewClient",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "ae142573e01483a4dd63853d6aa92d3b86a7982e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
