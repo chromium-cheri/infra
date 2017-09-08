@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76ba059d_882a5a21",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-08T17:07:22Z",
+      "side": 1,
+      "message": "This is dangerous -- don\u0027t initialize this to \"good\" until you\u0027re sure it is. If a bug later causes this rule to short-circuit, we want it to \"short open\" so that it fails by default, rather than shorting closed and approving changes which shouldn\u0027t be approved. The same applies to the rules above this one.",
+      "revId": "f18eceb0e52e2ded6e2279bf3fd1fef313a1450e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "157235f9_11a176e7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-08T17:07:22Z",
+      "side": 1,
+      "message": "This is a great idea, and goes well with the idea to move all the rules into a subdirectory and put each rule in its own file as well.",
+      "revId": "f18eceb0e52e2ded6e2279bf3fd1fef313a1450e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb114a7d_198dfc31",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-08T17:07:22Z",
+      "side": 1,
+      "message": "It seems unintuitive that this method gains access to the gerrit api via the AuditParams and their RepoCfg. \"Params\" and \"Config\" suggest that they should be static and just contain data, not access to external services. Maybe the RelevantCommit should contain a handle to the repo (and therefore gerrit instance) it came from?",
+      "range": {
+        "startLine": 195,
+        "startChar": 16,
+        "endLine": 195,
+        "endChar": 39
+      },
+      "revId": "f18eceb0e52e2ded6e2279bf3fd1fef313a1450e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
