@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1fd58855_85aa89fe",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-08T00:33:12Z",
+      "side": 1,
+      "message": "Ignore the second part. I saw your following change.",
+      "parentUuid": "10ff21d1_f31f1da3",
+      "range": {
+        "startLine": 164,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 12
+      },
+      "revId": "4369e6135fc5e804c6371a97dc86e8583c6253ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "720a9956_16b156be",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
         "patchSetId": 1
