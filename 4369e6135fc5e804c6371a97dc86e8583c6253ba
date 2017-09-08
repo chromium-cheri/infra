@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10ff21d1_f31f1da3",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-08T00:27:48Z",
+      "side": 1,
+      "message": "rename this to something like build_url? So that badBuild can be renamed to failedBuild as well.\n\nAnd not related to this change: should we check this build actually failed?",
+      "range": {
+        "startLine": 164,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 12
+      },
+      "revId": "4369e6135fc5e804c6371a97dc86e8583c6253ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "720a9956_16b156be",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-08T00:27:48Z",
+      "side": 1,
+      "message": "How about move this function and gerritClientInterface to a new file for gerrit specific logic?",
+      "range": {
+        "startLine": 191,
+        "startChar": 5,
+        "endLine": 191,
+        "endChar": 21
+      },
+      "revId": "4369e6135fc5e804c6371a97dc86e8583c6253ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "196dd6f6_89fb05f6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-08T00:27:48Z",
+      "side": 1,
+      "message": "In my recent change, the prefix has been changed to \u0027Sample Failed Build\u0027. \n\nSee: https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/findit/services/revert.py#232",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 26,
+        "endChar": 36
+      },
+      "revId": "4369e6135fc5e804c6371a97dc86e8583c6253ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d97d99_eb1a89e0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-08T00:27:48Z",
+      "side": 1,
+      "message": "I would suggest using separated files for each client.",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "4369e6135fc5e804c6371a97dc86e8583c6253ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
