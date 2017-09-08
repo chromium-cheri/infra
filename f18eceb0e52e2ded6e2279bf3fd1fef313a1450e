@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "99e2219f_c63d65ba",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-08T20:04:25Z",
+      "side": 1,
+      "message": "Good point. DOne.",
+      "parentUuid": "76ba059d_882a5a21",
+      "revId": "f18eceb0e52e2ded6e2279bf3fd1fef313a1450e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "157235f9_11a176e7",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "f18eceb0e52e2ded6e2279bf3fd1fef313a1450e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce4d0969_777a6d66",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-08T20:04:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "157235f9_11a176e7",
+      "revId": "f18eceb0e52e2ded6e2279bf3fd1fef313a1450e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "f18eceb0e52e2ded6e2279bf3fd1fef313a1450e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86cfaaf5_2bc81f4c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-08T20:04:25Z",
+      "side": 1,
+      "message": "Yeah, makes sense. I added a TODO and filed a bug.\n\nI want to do this in a separate patch because it also affects commit scanner and its goroutines.",
+      "parentUuid": "bb114a7d_198dfc31",
+      "range": {
+        "startLine": 195,
+        "startChar": 16,
+        "endLine": 195,
+        "endChar": 39
+      },
+      "revId": "f18eceb0e52e2ded6e2279bf3fd1fef313a1450e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
