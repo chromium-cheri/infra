@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "80cdded8_3b7c4760",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-08T18:06:23Z",
+      "side": 1,
+      "message": "i was doing the same thing. Thanks for response!",
+      "parentUuid": "40d7468f_4e4ced01",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "ae142573e01483a4dd63853d6aa92d3b86a7982e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4639d062_b0855e40",
         "filename": "go/src/infra/monorail/monorailtest/client.go",
         "patchSetId": 7
