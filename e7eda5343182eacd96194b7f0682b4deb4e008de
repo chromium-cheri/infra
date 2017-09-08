@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "41b96767_dc05320a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-08T20:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f960bd3_eec437ad",
+      "range": {
+        "startLine": 46,
+        "startChar": 54,
+        "endLine": 46,
+        "endChar": 63
+      },
+      "revId": "e7eda5343182eacd96194b7f0682b4deb4e008de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "149f1245_3bf49036",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
         "patchSetId": 1
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "0fa3b154_ec09afa3",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-08T20:28:31Z",
+      "side": 1,
+      "message": "Done. Put the function in utils.go for now, and will move to milo-specific file later.",
+      "parentUuid": "149f1245_3bf49036",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 2
+      },
+      "revId": "e7eda5343182eacd96194b7f0682b4deb4e008de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7da2192_9dcd475e",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
         "patchSetId": 1
@@ -92,6 +140,30 @@
       "revId": "e7eda5343182eacd96194b7f0682b4deb4e008de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfbe00f2_23f25959",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-08T20:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7da2192_9dcd475e",
+      "range": {
+        "startLine": 242,
+        "startChar": 5,
+        "endLine": 242,
+        "endChar": 23
+      },
+      "revId": "e7eda5343182eacd96194b7f0682b4deb4e008de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
