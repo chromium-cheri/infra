@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2fca405e_dab7220f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-08T21:56:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed2f30f4_730e9161",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 8
+      },
+      "revId": "44e9f8246336e0e0d92e300db081a6f640ba4390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff50d430_051b7671",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5522e20d_440afb8e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-08T21:56:38Z",
+      "side": 1,
+      "message": "We don\u0027t need it, but this is to address Aaron\u0027s comment about `short open` the rules.\n\nIf something changed the result variable but failed to return it, then we should make it a failure.",
+      "parentUuid": "ff50d430_051b7671",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 37
+      },
+      "revId": "44e9f8246336e0e0d92e300db081a6f640ba4390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "424737ab_8fc9a841",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "44e9f8246336e0e0d92e300db081a6f640ba4390",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84545edb_979d2513",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-08T21:56:38Z",
+      "side": 1,
+      "message": "Technically this naked-return should be okay as the return values are named.\n\nHowever, tandrii@ suggested we avoid named return values because we could inadvertently shadow them by declaring variables with the same name inside the function.\n\nSo, I have made the return values non-named and changed this return statement to an explicit one.",
+      "parentUuid": "424737ab_8fc9a841",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 7
+      },
+      "revId": "44e9f8246336e0e0d92e300db081a6f640ba4390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
