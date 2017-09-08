@@ -1,0 +1,5 @@
+#/bin/bash
+sleep 30
+exec 2>&1
+# `-o` increases the open-file limit. See #261.
+exec chpst -u predator -o 1000000 -e /python-daemon-data/env /python-daemon/daemon.pex

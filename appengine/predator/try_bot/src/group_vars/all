@@ -1,0 +1,17 @@
+---
+
+# Increment the number when modifying the image.
+image_name: chromium-image-1
+
+project_id: predator-for-me
+zone: us-central1-a
+
+# Ansible GCE requires a service account email with JSON credentials. So, we
+# make one.
+service_account_email: 334904870007-compute@developer.gserviceaccount.com
+credentials_file: ~/.predator_secret/predator-for-me-b6705cd79b80.json
+
+size_gb: 100
+
+home: /home/predator
+goma_dir: "{{lookup('env', 'GOMA_DIR')|default('~/goma', true)}}"
