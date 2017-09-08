@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6f2b667_91ff6af3",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-08T23:26:37Z",
+      "side": 1,
+      "message": "Question: this rc is different from the rc above, right? Should you use another name for the variable?",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 140,
+        "endChar": 7
+      },
+      "revId": "68e91ada6a5608ebf14dd3e91f667fdc9e898a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e60b96ad_8a69638a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-08T23:26:37Z",
+      "side": 1,
+      "message": "Looks like this piece of code is shareable.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "68e91ada6a5608ebf14dd3e91f667fdc9e898a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02670a68_5cc29f60",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-08T23:26:37Z",
+      "side": 1,
+      "message": "If the issue was created by this handler before but failed to put the IssueID, wouldn\u0027t the issue already have all information about the violation?",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 20
+      },
+      "revId": "68e91ada6a5608ebf14dd3e91f667fdc9e898a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
