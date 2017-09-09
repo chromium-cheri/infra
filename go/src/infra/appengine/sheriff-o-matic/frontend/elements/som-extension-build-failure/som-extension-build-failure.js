@@ -50,8 +50,8 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
     });
   }
 
-  _isChromium(tree) {
-    return tree == 'chromium';
+  _hasLogdiff(tree) {
+    return tree == 'chromium' || tree == 'android' || tree == 'chromium.perf';
   }
 
   _haveBuilders(extension) {
@@ -233,8 +233,8 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
     return test && test.suspected_cls;
   }
 
-  _makeLogDiffUrl(master, name, buildNum1, buildNum2) {
-    return '/chromium/logdiff/' + master + '/' + name + '/' + buildNum1 + '/' + buildNum2;
+  _makeLogDiffUrl(master, name, step, buildNum1, buildNum2) {
+    return '/chromium/logdiff/' + master + '/' + name + '/' + step + '/' + buildNum1 + '/' + buildNum2;
   }
 }
 

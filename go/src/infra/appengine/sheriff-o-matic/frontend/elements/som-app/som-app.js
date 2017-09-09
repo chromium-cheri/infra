@@ -145,7 +145,7 @@ class SomApp extends Polymer.mixinBehaviors([TimeBehavior], Polymer.Element) {
   }
 
   _computeLogDiffKey(pathParts) {
-    if(pathParts.length != 7) {
+    if(pathParts.length != 8) {
       return '';
     }
     if(pathParts[2] == 'logdiff') {

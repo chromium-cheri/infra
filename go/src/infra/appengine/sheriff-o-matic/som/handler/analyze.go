@@ -34,6 +34,7 @@ var (
 		"Number of alerts generated.",
 		nil,
 		field.String("tree"))
+	logdiffWhitelist = map[string]bool{"chromium": true, "chromium.perf": true, "android": true}
 )
 
 var errStatus = func(c context.Context, w http.ResponseWriter, status int, msg string) {
@@ -82,6 +83,8 @@ func GetAnalyzeHandler(ctx *router.Context) {
 	a.Gatekeeper = gkRules
 
 	if client.GetReader(c) == nil {
+		//luciReader := client.NewLUCIReader(c, "", "")
+		//c = client.WithReader(c, luciReader)
 		transport, err := auth.GetRPCTransport(c, auth.AsSelf, auth.WithScopes("https://www.googleapis.com/auth/gerritcodereview", "https://www.googleapis.com/auth/userinfo.email"))
 		if err != nil {
 			errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error getting transport: %v", err))
@@ -145,7 +148,7 @@ func GetAnalyzeHandler(ctx *router.Context) {
 		logging.Errorf(c, "error storing alerts: %v", err)
 		errStatus(c, w, http.StatusInternalServerError, err.Error())
 	}
-	if tree == "chromium" {
+	if logdiffWhitelist[tree] {
 		if err := enqueueLogDiffTask(c, alerts); err != nil {
 			errStatus(c, w, http.StatusInternalServerError, err.Error())
 		}
@@ -160,10 +163,11 @@ func enqueueLogDiffTask(ctx context.Context, alerts []messages.Alert) error {
 				buildNum2 := builder.LatestPassing
 				buildNum1 := builder.LatestFailure
 				master := builder.Master
+				step := bf.StepAtFault.Step.Name
 				// This is checking if there's redundant data in datastore already
 				var diffs []*LogDiff
 				q := datastore.NewQuery("LogDiff")
-				q = q.Eq("Master", master).Eq("Builder", builder.Name).Eq("BuildNum1", buildNum1).Eq("BuildNum2", buildNum2)
+				q = q.Eq("Master", master).Eq("Builder", builder.Name).Eq("Step", step).Eq("BuildNum1", buildNum1).Eq("BuildNum2", buildNum2)
 				err := datastore.GetAll(ctx, q, &diffs)
 				if err != nil {
 					logging.Errorf(ctx, "err with getting data from datastore: %v", err)
@@ -171,7 +175,7 @@ func enqueueLogDiffTask(ctx context.Context, alerts []messages.Alert) error {
 				if len(diffs) != 0 {
 					continue
 				}
-				data := &LogDiff{nil, master, builder.Name, buildNum1, buildNum2, 0, false}
+				data := &LogDiff{nil, master, builder.Name, step, buildNum1, buildNum2, 0, false}
 				err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 					if err := datastore.Put(ctx, data); err != nil {
 						logging.Errorf(ctx, "storing data: %v", err)
@@ -187,6 +191,7 @@ func enqueueLogDiffTask(ctx context.Context, alerts []messages.Alert) error {
 				values.Set("lastPass", strconv.Itoa(int(buildNum2)))
 				values.Set("master", master)
 				values.Set("builder", builder.Name)
+				values.Set("step", step)
 				values.Set("ID", strconv.Itoa(int(data.ID)))
 				t := tq.NewPOSTTask("/_ah/queue/logdiff", values)
 
