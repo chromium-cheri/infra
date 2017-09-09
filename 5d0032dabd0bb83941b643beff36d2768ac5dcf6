@@ -47,6 +47,30 @@
       "revId": "5d0032dabd0bb83941b643beff36d2768ac5dcf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df46792a_0d4f43c3",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/swig/patches/0001-Use-relative-path-to-swiglib-on-Darwin-and-Linux.patch",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-09-09T00:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4b9632d_112e33cf",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 35
+      },
+      "revId": "5d0032dabd0bb83941b643beff36d2768ac5dcf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
