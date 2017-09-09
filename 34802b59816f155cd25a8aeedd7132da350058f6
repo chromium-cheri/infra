@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdd9df3c_b22a5552",
+        "filename": "appengine/predator/try_bot/pants",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1160021
+      },
+      "writtenOn": "2017-09-09T15:52:45Z",
+      "side": 1,
+      "message": "Oh wow, I\u0027m glad you\u0027ve decided to use Pants as the build system in infra/infra.",
+      "revId": "34802b59816f155cd25a8aeedd7132da350058f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "280690d6_838c8df7",
+        "filename": "appengine/predator/try_bot/src/bot/daemon/error.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1160021
+      },
+      "writtenOn": "2017-09-09T15:52:45Z",
+      "side": 1,
+      "message": "You can add desc and remove pass. It\u0027ll be more descriptive because `pass` doesn\u0027t convey meaning.",
+      "revId": "34802b59816f155cd25a8aeedd7132da350058f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f27e0bf_cf1b4c82",
+        "filename": "appengine/predator/try_bot/src/bot/daemon/main.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1160021
+      },
+      "writtenOn": "2017-09-09T15:52:45Z",
+      "side": 1,
+      "message": "I think we should use the absolute import.\n\n`from daemon import culprit_finder` should work.",
+      "revId": "34802b59816f155cd25a8aeedd7132da350058f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a79abab5_c7ad40b1",
+        "filename": "appengine/predator/try_bot/src/image.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1160021
+      },
+      "writtenOn": "2017-09-09T15:52:45Z",
+      "side": 1,
+      "message": "We need to specifically allow user to sudo (https://github.com/google/clusterfuzz-tools/pull/507/files#diff-e3ee0d5d58665dd940349b929cc56be2R59), so that we can call sudo within the reproduce tool. \n\nThis is a recent change.",
+      "revId": "34802b59816f155cd25a8aeedd7132da350058f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
