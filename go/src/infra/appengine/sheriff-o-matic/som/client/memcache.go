@@ -74,8 +74,8 @@ func (m *memcacheReader) BuildExtract(ctx context.Context, master *messages.Mast
 	return m.r.BuildExtract(ctx, master)
 }
 
-func (m *memcacheReader) StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64) ([]string, error) {
-	return m.r.StdioForStep(ctx, master, builder, step, buildNum)
+func (m *memcacheReader) StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64, a, b string) ([]string, error) {
+	return m.r.StdioForStep(ctx, master, builder, step, buildNum, a, b)
 }
 
 func (m *memcacheReader) CrbugItems(ctx context.Context, label string) ([]messages.CrbugItem, error) {
