@@ -1,0 +1,301 @@
+# This is a vpython "spec" file.
+#
+# It describes patterns for python wheel dependencies of the python scripts in
+# the chromium repo, particularly for dependencies that have compiled components
+# (since pure-python dependencies can be easily vendored into third_party).
+#
+# When vpython is invoked, it finds this file and builds a python VirtualEnv,
+# containing all of the dependencies described in this file, fetching them from
+# CIPD (the "Chrome Infrastructure Package Deployer" service). Unlike `pip`,
+# this never requires the end-user machine to have a working python extension
+# compilation environment. All of these packages are built using:
+#   https://chromium.googlesource.com/infra/infra/+/master/infra/tools/dockerbuild/
+#
+# All python scripts in the repo share this same spec, to avoid dependency
+# fragmentation.
+#
+# If you have depot_tools installed in your $PATH, you can invoke python scripts
+# in this repo by running them as you normally would run them, except
+# substituting `vpython` instead of `python` on the command line, e.g.:
+#   vpython path/to/script.py some --arguments
+#
+# Read more about `vpython` and how to modify this file here:
+#   https://chromium.googlesource.com/infra/infra/+/master/doc/users/vpython.md
+
+python_version: "2.7"
+
+
+wheel: <
+  name: "infra/python/wheels/aenum"
+  version: "version:1.4.5"
+>
+
+wheel: <
+  name: "infra/python/wheels/apache-beam-py2_py3"
+  version: "version:2.0.0"
+  match_tag: "linux-386_cp27_cp27mu"
+  match_tag: "linux-amd64_cp27_cp27m"
+  match_tag: "mac-amd64_cp27_cp27m"
+>
+
+wheel: <
+  name: "infra/python/wheels/argcomplete"
+  version: "version:1.9.2"
+>
+
+wheel: <
+  name: "infra/python/wheels/avro"
+  version: "version:1.8.2"
+>
+
+wheel: <
+  name: "infra/python/wheels/beautifulsoup4"
+  version: "version:4.6.0"
+>
+
+wheel: <
+  name: "infra/python/wheels/cachetools"
+  version: "version:2.0.1"
+>
+
+# todo: add cryptography stuff and dependencies
+
+wheel: <
+  name: "infra/python/wheels/coverage/${platform}_${py_python}_${py_abi}"
+  version: "version:4.3.4"
+>
+
+wheel: <
+  name: "infra/python/wheels/crcmod"
+  version: "version:1.7"
+>
+
+wheel: <
+  name: "infra/python/wheels/dill"
+  version: "version:0.2.7.1"
+>
+
+wheel: <
+  name: "infra/python/wheels/docker"
+  version: "version:2.5.1"
+>
+
+wheel: <
+  name: "infra/python/wheels/docker-pycreds"
+  version: "version:0.2.1"
+>
+
+wheel: <
+  name: "infra/python/wheels/futures"
+  version: "version:3.1.1"
+>
+
+wheel: <
+  name: "infra/python/wheels/google_api_python_client"
+  version: "version:1.6.3"
+>
+
+wheel: <
+  name: "infra/python/wheels/google_apitools"
+  version: "version:0.5.10"
+>
+
+wheel: <
+  name: "infra/python/wheels/google_auth"
+  version: "version:1.0.2"
+>
+
+wheel: <
+  name: "infra/python/wheels/googleapis_common_protos"
+  version: "version:1.5.2"
+>
+
+wheel: <
+  name: "infra/python/wheels/google_auth_httplib2"
+  version: "version:0.0.2"
+>
+
+wheel: <
+  name: "infra/python/wheels/google_cloud_bigquery"
+  version: "version:0.27.0"
+>
+
+wheel: <
+  name: "infra/python/wheels/google_cloud_core"
+  version: "version:0.27.1"
+>
+
+wheel: <
+  name: "infra/python/wheels/grpcio/${platform}_${py_python}_${py_abi}"
+  version: "version:1.6.0"
+>
+
+wheel: <
+  name: "infra/python/wheels/httplib2"
+  version: "version:0.10.3"
+>
+
+wheel: <
+  name: "infra/python/wheels/Jinja2"
+  version: "version:2.9.6"
+>
+
+wheel: <
+  name: "infra/python/wheels/libusb1"
+  version: "version:1.6.4"
+>
+
+wheel: <
+  name: "infra/python/wheels/MarkupSafe"
+  version: "version:1.0"
+>
+
+wheel: <
+  name: "infra/python/wheels/mock"
+  version: "version:2.0.0"
+>
+
+wheel: <
+  name: "infra/python/wheels/nose"
+  version: "version:1.3.7"
+>
+
+wheel: <
+  name: "infra/python/wheels/numpy/${platform}_${py_python}_${py_abi}"
+  version: "version:1.12.1"
+>
+
+wheel: <
+  name: "infra/python/wheels/oauth2client"
+  version: "version:4.1.2"
+>
+
+wheel: <
+  name: "infra/python/wheels/pyopenssl"
+  version: "version:17.2.0"
+>
+
+wheel: <
+  name: "infra/python/wheels/protobuf"
+  version: "version:3.4.0"
+>
+
+wheel: <
+  name: "infra/python/wheels/pyasn1"
+  version: "version:0.3.4"
+>
+
+wheel: <
+  name: "infra/python/wheels/pyasn1_modules"
+  version: "version:0.1.4"
+>
+
+wheel: <
+  name: "infra/python/wheels/python_dateutil"
+  version: "version:2.6.1"
+>
+
+wheel: <
+  name: "infra/python/wheels/psutil/${platform}_${py_python}_${py_abi}"
+  version: "version:5.2.2"
+>
+
+wheel: <
+  name: "infra/python/wheels/pycparser"
+  version: "version:2.18"
+>
+
+wheel: <
+  name: "infra/python/wheels/pytz"
+  version: "version:2017.2"
+>
+
+# TODO PyYAML
+
+wheel: <
+  name: "infra/python/wheels/requests"
+  version: "version:2.18.4"
+>
+
+wheel: <
+  name: "infra/python/wheels/requests_cache"
+  version: "version:0.4.13"
+>
+
+wheel: <
+  name: "infra/python/wheels/rsa"
+  version: "version:3.4.2"
+>
+
+# TODO simplejson
+
+wheel: <
+  name: "infra/python/wheels/six"
+  version: "version:1.10.0"
+>
+
+wheel: <
+  name: "infra/python/wheels/scipy/${platform}_${py_python}_${py_abi}"
+  version: "version:0.19.0"
+  match_tag: "linux-386_cp27_cp27mu"
+  match_tag: "linux-amd64_cp27_cp27m"
+  match_tag: "mac-amd64_cp27_cp27m"
+>
+
+wheel: <
+  name: "infra/python/wheels/tzlocal"
+  version: "version:1.4"
+>
+
+wheel: <
+  name: "infra/python/wheels/uritemplate"
+  version: "version:3.0.0"
+>
+
+wheel: <
+  name: "infra/python/wheels/waitress"
+  version: "version:1.0.2"
+>
+
+wheel: <
+  name: "infra/python/wheels/websocket_client"
+  version: "version:0.44.0"
+>
+
+wheel: <
+  name: "infra/python/wheels/WebTest"
+  version: "version:2.0.28"
+>
+
+wheel: <
+  name: "infra/python/wheels/WebOb"
+  version: "version:1.7.3"
+>
+
+  # expect_tests is maintained by Chrome Infra
+  'expect_tests': {
+    'version': '0.3.24',
+    'build': '0',
+    'repo': 'infra/testing/expect_tests',
+    'rev': 'a3d5a2bcda6876ad4b6dfcbaef3fa6cff77f350b',
+  },
+
+  'dataflow': {
+    'version': '0.0.2',
+    'build': '0',
+    'repo': 'infra/infra/packages/dataflow',
+    'rev': 'ba8ccb2ab5c151c091d1bb05d7787267ee408278',
+  },
+
+  'infra_libs': {
+    'version': '1.2.0',
+    'build': '0',
+    'repo': 'infra/infra/packages/infra_libs',
+    'rev': '3bcf4df1745d7943a24732c30ad33c9ddc0cd0a1',
+  },
+  'testing_support': {
+    'version': '0.3.0',
+    'build': '0',
+    'repo': 'infra/testing/testing_support',
+    'rev': '11e0d2b530cc7ea119c318b795e121511c3867f4',
+  },
