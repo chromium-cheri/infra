@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 from datetime import datetime
+import mock
 import os
 import shutil
 import subprocess
@@ -239,3 +240,12 @@ class LocalGitRepositoryTest(testing.AppengineTestCase):
 
     self.assertRaisesRegexp(Exception, 'Error running command dummy: error',
                             script_util.GetCommandOutput, 'dummy')
+
+  @mock.patch('local_libs.git_checkout.local_git_repository.LocalGitRepository.'
+              'GetChangeLogs')
+  def testGetCommitsBetweenRevisions(self, mock_get_changelogs):
+    """Tests ``GetCommitsBetweenRevisions`` return number of commits."""
+    mock_get_changelogs.return_value = [None, None, None]
+    repo = local_git_repository.LocalGitRepository(None)
+    self.assertListEqual(repo.GetCommitsBetweenRevisions('old_rev', 'new_rev'),
+                         [None, None, None])
