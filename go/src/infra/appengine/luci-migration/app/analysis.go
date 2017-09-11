@@ -130,8 +130,9 @@ func handleAnalyzeBuilder(c *router.Context) error {
 	}
 	migration, detailsHTML, err := tryjobs.Analyze(
 		c.Context,
-		analysis.BucketBuilder{Bucket: "master." + builder.ID.Master, Builder: builder.ID.Builder},
-		analysis.BucketBuilder{Bucket: builder.LUCIBuildbucketBucket, Builder: builder.LUCIBuildbucketBuilder},
+		builder.ID.Builder,
+		"master."+builder.ID.Master,
+		builder.LUCIBuildbucketBucket,
 		builder.Migration.Status,
 	)
 	if err != nil {
