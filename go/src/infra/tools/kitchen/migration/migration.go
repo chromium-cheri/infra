@@ -27,6 +27,7 @@ func TransformProperties(props map[string]interface{}) error {
 }
 
 func transformChromiumTryserverMasterBuilder(master, builder string) (string, string) {
+	// TODO(nodir): remove prefix trimming and do not return builder
 	const prefix = "LUCI "
 	if !strings.HasPrefix(builder, prefix) {
 		return master, builder
