@@ -49,7 +49,19 @@ if __name__ == '__main__':
             'the app_id of googleplex app will have access issues '
             'due to internal proxy. ') % setup.DEFAULT_APP_ID)
 
+  argparser.add_argument(
+    '--strict',
+    '-s',
+    default=True,
+    help=('Whether to use strict grade model or not, if strict is true, an '
+          'example is considered to be a true positive iff: the correct CL is'
+          ' among the suspects identified by Predator, and Predator assigned '
+          'it a confidence value greater than or equal to that of any other '
+          'suspect. Else if strict is false, an example is considered to be '
+          'true when the suspects is identified by Predator, even it\'s not '
+          'with the highest confidence score.'))
+
   args = argparser.parse_args()
   remote_api.EnableRemoteApi(args.app)
   examples = grade_model.RunModelOnTestSet(args.client, args.app, args.testset)
-  grade_model.PrintMetrics(examples)
+  grade_model.PrintMetrics(examples, strict=args.strict)

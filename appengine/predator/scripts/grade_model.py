@@ -64,34 +64,47 @@ def CommitUrlEquals(url1, url2):
   return url1_standardized == url2_standardized
 
 
-def IsTruePositive(correct_cl_url, suspects):
-  """Determine if this Predator result is a true positive.
+def IsTruePositive(correct_cl_url, suspects, strict=True):
+  """Determines if this Predator result is a true positive.
 
   Args:
     correct_cl_url (str): The URL of the correct CL for this example.
     suspects (list of Suspect): The suspects produced by Predator. Must be
       non-empty.
-
-  An example is considered to be a true positive iff: the correct CL is among
-  the suspects identified by Predator, and Predator assigned it a confidence
-  value greater than or equal to that of any other suspect.
+    strict (bool): If strict is true, an example is considered to be a true
+      positive iff: the correct CL is among the suspects identified by Predator,
+      and Predator assigned it a confidence value greater than or equal to that
+      of any other suspect. Else if strict is false, an example is considered to
+      be true when the suspects is identified by Predator, even it's not with
+      the highest confidence score.
   """
   max_confidence = max(suspect.confidence for suspect in suspects)
-  top_suspect_urls = [suspect.changelog.commit_url
-                      for suspect in suspects
-                      if suspect.confidence == max_confidence]
+  if strict:
+    suspect_urls = [suspect.changelog.commit_url
+                    for suspect in suspects
+                    if suspect.confidence == max_confidence]
+  else:
+    suspect_urls = [suspect.changelog.commit_url for suspect in suspects]
+
   return any(
       CommitUrlEquals(correct_cl_url, suspect_url)
-      for suspect_url in top_suspect_urls)
+      for suspect_url in suspect_urls)
 
 
-def GradeModel(input_output_pairs):
+def GradeModel(input_output_pairs, strict=True):
   """Grade the model's performance on a set of examples.
 
   Args:
     input_output_pairs (iterable of (CrashAnalysis, list<Suspect>) pairs): A set
      of labelled examples, along with the result produced by Predator for each
      example.
+    strict (bool): If strict is true, an example is considered to be a true
+      positive iff: the correct CL is among the suspects identified by Predator,
+      and Predator assigned it a confidence value greater than or equal to that
+      of any other suspect. Else if strict is false, an example is considered to
+      be true when the suspects is identified by Predator, even it's not with
+      the highest confidence score.
+
   Returns:
     A SummaryStats object, detailing the result of grading the model (e.g.
       number of True Positives, False Positives etc.).
@@ -132,7 +145,7 @@ def GradeModel(input_output_pairs):
     assert len(correct_cls) == 1
     correct_cl_url = correct_cls[0]
 
-    if IsTruePositive(correct_cl_url, suspects):
+    if IsTruePositive(correct_cl_url, suspects, strict=strict):
       true_positives += 1
     else:
       false_positives += 1
@@ -194,9 +207,9 @@ def FbetaScore(summary_stats, beta=0.5):
     / float((1 + beta**2) * tp + beta**2 * fn + fp))
 
 
-def PrintMetrics(input_output_pairs):  # pragma: no cover
+def PrintMetrics(input_output_pairs, strict=True):  # pragma: no cover
   """Print a series of metrics to the user about the given examples."""
-  result = GradeModel(input_output_pairs)
+  result = GradeModel(input_output_pairs, strict=strict)
 
   print 'Total examples:', result.total_examples
   print 'True positives:', result.true_positives

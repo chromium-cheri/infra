@@ -157,6 +157,20 @@ class GradeModelTest(unittest.TestCase):
     ]
     self.assertFalse(grade_model.IsTruePositive(self.correct_cl, suspects))
 
+  def testIsTruePositiveNotStrictWhenCorrectClWithoutHighestConfidence(self):
+    """``IsTruePositive`` is True with strict False and cl is among suspects."""
+    suspects = [
+      suspect.Suspect(
+          self._DummyChanglog(self.correct_cl), 'dep_path/', confidence=2),
+      suspect.Suspect(
+          self._DummyChanglog(self.incorrect_cl_1), 'dep_path/', confidence=3),
+      suspect.Suspect(
+          self._DummyChanglog(self.incorrect_cl_2), 'dep_path/', confidence=1),
+    ]
+
+    self.assertTrue(grade_model.IsTruePositive(self.correct_cl, suspects,
+                                               strict=False))
+
   def testGradeModel(self):
     """Tests running ``GradeModel`` on a set of examples."""
     expected_result = grade_model.SummaryStats(
