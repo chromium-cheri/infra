@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92c4d044_5d4d8ae3",
+        "filename": "doc/users/services/about_luci.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-11T17:02:27Z",
+      "side": 1,
+      "message": "nit: the line-break here makes it seem like this sentence wants to be a standalone paragraph, but in the rendered markdown it will of course just be the first sentence of this larger paragraph. Either add another newline, or wrap the whole thing uniformly.",
+      "revId": "8cce7e0d0320d73188faa7571a7dbdaab40a83f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e4197af_9889d30b",
+        "filename": "doc/users/services/about_luci.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-11T17:02:27Z",
+      "side": 1,
+      "message": "This autolinks \"nodir}@chromium.org\", so you should probably just separate this into two separate addresses.",
+      "range": {
+        "startLine": 18,
+        "startChar": 28,
+        "endLine": 18,
+        "endChar": 55
+      },
+      "revId": "8cce7e0d0320d73188faa7571a7dbdaab40a83f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
