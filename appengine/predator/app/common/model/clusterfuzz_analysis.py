@@ -16,11 +16,6 @@ _CLUSTERFUZZ_TESTCASE_URL_TEMPLATE = (
     'https://clusterfuzz.com/v2/testcase-detail/%s')
 
 
-def GetCommitsNumberInRegressionRange(repo_url, old_revision, new_revision):
-  repository = GitilesRepository(HttpClientAppengine(), repo_url)
-  return len(repository.GetCommitsBetweenRevisions(old_revision, new_revision))
-
-
 class ClusterfuzzAnalysis(CrashAnalysis):
   """Represents an analysis of a Clusterfuzz crash."""
   # Customized properties for Fracas crash.
@@ -55,11 +50,7 @@ class ClusterfuzzAnalysis(CrashAnalysis):
     self.security_flag = crash_data.security_flag
     self.regression_repository = crash_data.regression_repository
     self.commits_number_in_regression_range = (
-        GetCommitsNumberInRegressionRange(
-            self.regression_repository['repo_url'],
-            self.regression_repository['old_revision'],
-            self.regression_repository['new_revision'])
-        if self.regression_repository else 0)
+        crash_data.commits_number_in_regression_range)
 
   @property
   def client_id(self):  # pragma: no cover
