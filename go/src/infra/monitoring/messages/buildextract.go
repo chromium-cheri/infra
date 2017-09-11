@@ -60,6 +60,32 @@ type Build struct {
 	Finished         bool            `json:"finished"`
 }
 
+// LogdogParams returns the project and prefix for the build.
+func (b *Build) LogdogParams() (string, string) {
+	ldProject, ldPrefix := "", ""
+	if b == nil {
+		return ldProject, ldPrefix
+	}
+
+	// I hate schemaless json.
+	for _, prop := range b.Properties {
+		for i, field := range prop {
+			name, ok := field.(string)
+			if !ok {
+				continue
+			}
+			if name == "logdog_project" {
+				ldProject, ok = prop[i+1].(string)
+			}
+			if name == "logdog_prefix" {
+				ldPrefix = prop[i+1].(string)
+			}
+		}
+	}
+
+	return ldProject, ldPrefix
+}
+
 // Slave is an automatically generated type.
 type Slave struct {
 	//	AccessUri	map[string]interface{}	`json:"access_uri"`

@@ -34,7 +34,11 @@ class SomLogDiff extends Polymer.mixinBehaviors([LinkifyBehavior],
         type: String,
         computed: '_computeBuilder(key)',
       },
-      buildNum1: {
+      step: {
+        type: String,
+        computed: '_computeStep(key)',
+      },
+       buildNum1: {
         type: String,
         computed: '_computeBuildNum1(key)',
       },
@@ -72,14 +76,20 @@ class SomLogDiff extends Polymer.mixinBehaviors([LinkifyBehavior],
     return params[1];
   }
 
-  _computeBuildNum1(key) {
+  _computeStep(key) {
     let params = key.split('/');
     return params[2];
   }
 
-  _computeBuildNum2(key) {
+
+  _computeBuildNum1(key) {
     let params = key.split('/');
     return params[3];
+  }
+
+  _computeBuildNum2(key) {
+    let params = key.split('/');
+    return params[4];
   }
 
   _isDel(delta) {

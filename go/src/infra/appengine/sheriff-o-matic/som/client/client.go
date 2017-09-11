@@ -5,15 +5,18 @@
 package client
 
 import (
+	"bufio"
 	"bytes"
 	"encoding/json"
 	"expvar"
 	"fmt"
+	"io"
 	"io/ioutil"
 	"math"
 	"net/http"
 	"net/url"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -24,7 +27,18 @@ import (
 	"infra/monorail"
 
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/proto/google"
+	"go.chromium.org/luci/common/proto/milo"
+	"go.chromium.org/luci/grpc/prpc"
+	"go.chromium.org/luci/logdog/api/logpb"
+	"go.chromium.org/luci/logdog/client/coordinator"
+	"go.chromium.org/luci/logdog/common/fetcher"
+	"go.chromium.org/luci/logdog/common/renderer"
+	"go.chromium.org/luci/logdog/common/types"
+	"go.chromium.org/luci/luci_config/common/cfgtypes"
 	"go.chromium.org/luci/server/auth"
+
+	"github.com/golang/protobuf/proto"
 )
 
 type contextKey string
@@ -96,7 +110,7 @@ type readerType interface {
 
 	BuildExtract(ctx context.Context, master *messages.MasterLocation) (*messages.BuildExtract, error)
 
-	StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64) ([]string, error)
+	StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64, ldProject, ldPrefix string) ([]string, error)
 
 	CrbugItems(ctx context.Context, label string) ([]messages.CrbugItem, error)
 
@@ -128,8 +142,8 @@ func BuildExtract(ctx context.Context, master *messages.MasterLocation) (*messag
 
 // StdioForStep fetches the standard output for a given build step, and an error if any
 // occurred.
-func StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64) ([]string, error) {
-	return GetReader(ctx).StdioForStep(ctx, master, builder, step, buildNum)
+func StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64, ldProject, ldPrefix string) ([]string, error) {
+	return GetReader(ctx).StdioForStep(ctx, master, builder, step, buildNum, ldProject, ldPrefix)
 }
 
 // CrbugItems fetches a list of open issues from crbug matching the given label.
@@ -237,13 +251,98 @@ func (r *reader) BuildExtract(ctx context.Context, masterURL *messages.MasterLoc
 	panic("Use miloReader for BuildExtract. CBE is no longer used.")
 }
 
-func (r *reader) StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64) ([]string, error) {
-	URL := fmt.Sprintf("https://build.chromium.org/p/%s/builders/%s/builds/%d/steps/%s/logs/stdio/text", master, builder, buildNum, step)
+func (r *reader) StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64, ldProject, ldPrefix string) ([]string, error) {
 
-	expvars.Add("StdioForStep", 1)
-	defer expvars.Add("StdioForStep", -1)
-	res, _, err := r.hc.getText(ctx, URL)
-	return strings.Split(res, "\n"), err
+	prpcClient := prpc.Client{
+		C:       r.hc.c,
+		Host:    "luci-logdog.appspot.com",
+		Options: prpc.DefaultOptions(),
+	}
+
+	coord := coordinator.NewClient(&prpcClient)
+	project := cfgtypes.ProjectName(ldProject)
+	path := types.StreamPath(ldPrefix + "/+/recipes/steps/" + step + "/0/stdout")
+
+	logging.Debugf(ctx, "fetching logdog stream, path: %s", path)
+
+	f := coord.Stream(project, path).Fetcher(ctx, &fetcher.Options{
+		Index:       types.MessageIndex(0),
+		Count:       0,
+		BufferCount: 0,
+		BufferBytes: int64(0),
+	})
+	rend := renderer.Renderer{
+		Source: f,
+		Raw:    true, //cmd.raw,
+		TextPrefix: func(le *logpb.LogEntry, line *logpb.Text_Line) string {
+			desc := f.Descriptor()
+			if desc == nil {
+				logging.Errorf(ctx, "Failed to get text prefix descriptor.")
+				return ""
+			}
+			return getTextPrefix(desc, le)
+		},
+		DatagramWriter: func(w io.Writer, dg []byte) bool {
+			desc := f.Descriptor()
+			if desc == nil {
+				logging.Errorf(ctx, "Failed to get stream descriptor.")
+				return false
+			}
+			return getDatagramWriter(ctx, desc)(w, dg)
+		},
+	}
+
+	var buf bytes.Buffer
+	writer := bufio.NewWriter(&buf)
+	if _, err := io.CopyBuffer(writer, &rend, make([]byte, 64)); err != nil {
+		logging.Errorf(ctx, "error copying logdog stream buffer: %v", err)
+		return nil, err
+	}
+
+	b := buf.Bytes()
+	ret := strings.Split(string(b), "\n")
+	logging.Infof(ctx, "read %d bytes, %d lines total for %s", len(b), len(ret), path)
+
+	return ret, nil
+}
+
+func getTextPrefix(desc *logpb.LogStreamDescriptor, le *logpb.LogEntry) string {
+	var parts []string
+	ts := google.TimeFromProto(desc.Timestamp)
+	ts = ts.Add(google.DurationFromProto(le.TimeOffset))
+	parts = append(parts, ts.UTC().Format(time.StampMilli))
+	parts = append(parts, strconv.FormatUint(le.StreamIndex, 10))
+	if len(parts) == 0 {
+		return ""
+	}
+	if false {
+		return strings.Join(parts, " ") + "| "
+	}
+	return ""
+}
+
+// getDatagramWriter returns a datagram writer function that can be used as a
+// Renderer's DatagramWriter. The writer is bound to desc.
+func getDatagramWriter(c context.Context, desc *logpb.LogStreamDescriptor) renderer.DatagramWriter {
+	return func(w io.Writer, dg []byte) bool {
+		var pb proto.Message
+		switch desc.ContentType {
+		case milo.ContentTypeAnnotations:
+			mp := milo.Step{}
+			if err := proto.Unmarshal(dg, &mp); err != nil {
+				logging.WithError(err).Errorf(c, "Failed to unmarshal datagram data.")
+				return false
+			}
+			pb = &mp
+		default:
+			return false
+		}
+		if err := proto.MarshalText(w, pb); err != nil {
+			logging.WithError(err).Errorf(c, "Failed to marshal datagram as text.")
+			return false
+		}
+		return true
+	}
 }
 
 func (r *reader) CrbugItems(ctx context.Context, label string) ([]messages.CrbugItem, error) {
