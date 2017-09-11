@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0731e0d6_c94bd347",
+        "filename": "doc/users/services/about_luci.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-11T17:06:41Z",
+      "side": 1,
+      "message": "I am using http://rhodesmill.org/brandon/2012/one-sentence-per-line/",
+      "parentUuid": "92c4d044_5d4d8ae3",
+      "revId": "8cce7e0d0320d73188faa7571a7dbdaab40a83f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e4197af_9889d30b",
         "filename": "doc/users/services/about_luci.md",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "8cce7e0d0320d73188faa7571a7dbdaab40a83f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c65b08d_0620f322",
+        "filename": "doc/users/services/about_luci.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-11T17:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e4197af_9889d30b",
+      "range": {
+        "startLine": 18,
+        "startChar": 28,
+        "endLine": 18,
+        "endChar": 55
+      },
+      "revId": "8cce7e0d0320d73188faa7571a7dbdaab40a83f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
