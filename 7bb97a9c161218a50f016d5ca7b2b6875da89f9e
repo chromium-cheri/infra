@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5c624f5_26d1e299",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-11T17:49:31Z",
+      "side": 1,
+      "message": "A simpler change might be in https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/findit/waterfall/flake/recursive_flake_pipeline.py#221,\n\nchange it to \nyield DetermineTruePassRatePipeline(analysis_urlsafe_key,\n                                    preferred_run_build_number, \n                                    rerun\u003dforce)\n\nThen you won\u0027t need to change DetermineTruePassRatePipeline and AnalyzeFlakeForBuildNumberPipeline.\n\nAnd you may want to rename the argument to force to be consistent with other pipelines.",
+      "range": {
+        "startLine": 153,
+        "startChar": 10,
+        "endLine": 153,
+        "endChar": 15
+      },
+      "revId": "7bb97a9c161218a50f016d5ca7b2b6875da89f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
