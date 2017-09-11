@@ -22,6 +22,30 @@
       "revId": "7bb97a9c161218a50f016d5ca7b2b6875da89f9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ebb9759_7ca2d502",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-11T18:01:49Z",
+      "side": 1,
+      "message": "So rerun makes it to the first iteration of DetermineTruePassRatePipeline, just not to any of its children pipelines.\n\nRecursiveFlakePipeline -\u003e DetermineTruePassRatePipeline (good)\nDetermineTruePassRatePipeline -\u003e AnalyzeFlakeForBuildNumberPipeline (bad)\nDetermineTruePassRatePipeline -\u003e DetermineTruePassRatePipeline recursive (bad)\n\nNot exactly sure what\u0027s going on, but I suspect that it\u0027s something to do with rerun\u003drerun pattern of the kwarg. Not sure, though.",
+      "parentUuid": "c5c624f5_26d1e299",
+      "range": {
+        "startLine": 153,
+        "startChar": 10,
+        "endLine": 153,
+        "endChar": 15
+      },
+      "revId": "7bb97a9c161218a50f016d5ca7b2b6875da89f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
