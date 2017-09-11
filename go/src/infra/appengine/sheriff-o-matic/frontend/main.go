@@ -213,7 +213,7 @@ func init() {
 	r.POST("/api/v1/testexpectation", protected, handler.PostLayoutTestExpectationChangeHandler)
 	r.GET("/api/v1/testexpectation/:id", protected, handler.GetTestExpectationCLStatusHandler)
 	r.GET("/logos/:tree", protected, handler.GetTreeLogoHandler)
-	r.GET("/api/v1/logdiff/:master/:builder/:buildNum1/:buildNum2", protected, handler.LogDiffJSONHandler)
+	r.GET("/api/v1/logdiff/:master/:builder/:step/:buildNum1/:buildNum2", protected, handler.LogDiffJSONHandler)
 
 	// Non-public endpoints.
 	r.GET("/_cron/refresh/bugqueue/:label", basemw, handler.RefreshBugQueueHandler)

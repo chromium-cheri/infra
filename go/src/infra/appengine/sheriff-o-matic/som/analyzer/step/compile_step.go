@@ -12,6 +12,8 @@ import (
 
 	"golang.org/x/net/context"
 
+	"go.chromium.org/luci/common/logging"
+
 	"infra/appengine/sheriff-o-matic/som/client"
 	"infra/monitoring/messages"
 )
@@ -69,7 +71,11 @@ func compileAnalyzeFailure(ctx context.Context, f *messages.BuildStep) (messages
 		return nil, nil
 	}
 
-	stdio, err := client.StdioForStep(ctx, f.Master, f.Build.BuilderName, f.Step.Name, f.Build.Number)
+	ldProject, ldPrefix := f.Build.LogdogParams()
+
+	logging.Debugf(ctx, "logdog project, prefix: %q, %q", ldProject, ldPrefix)
+
+	stdio, err := client.StdioForStep(ctx, f.Master, f.Build.BuilderName, f.Step.Name, f.Build.Number, ldProject, ldPrefix)
 	if err != nil {
 		return nil, fmt.Errorf("Couldn't get stdio for %s.%s.%s: %v", f.Master.Name(), f.Build.BuilderName, f.Step.Name, err)
 	}

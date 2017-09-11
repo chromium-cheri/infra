@@ -72,8 +72,8 @@
                   [[builder.name]]
                   [[_failureCountText(builder)]]
               </a>
-              <template is="dom-if" if="[[_isChromium(tree)]]">
-                <a class="logdiff" href$="[[_makeLogDiffUrl(builder.master, builder.name, builder.latest_failure, builder.latest_passing)]]" title="Log Diff">
+              <template is="dom-if" if="[[_hasLogdiff(tree)]]">
+                <a class="logdiff" href$="[[_makeLogDiffUrl(builder.master, builder.name, extension.reason.step, builder.latest_failure, builder.latest_passing)]]" title="Log Diff">
                   Δ
                 </a>
               </template>

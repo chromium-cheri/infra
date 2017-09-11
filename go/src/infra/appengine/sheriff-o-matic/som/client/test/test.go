@@ -63,7 +63,7 @@ func (m MockReader) BuildExtract(ctx context.Context, url *messages.MasterLocati
 }
 
 // StdioForStep implements the Reader interface.
-func (m MockReader) StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64) ([]string, error) {
+func (m MockReader) StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64, ldProject, ldPrefix string) ([]string, error) {
 	return m.StdioForStepValue, m.StdioForStepError
 }
 
