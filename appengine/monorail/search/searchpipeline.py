@@ -20,6 +20,7 @@ from tracker import tracker_helpers
 IS_STARRED_RE = re.compile(r'\b(?![-@.:])is:starred\b(?![-@.:])', re.I)
 
 # Users can use "me" in other fields to refer to the logged in user name.
+KEYWORD_ME_RE = re.compile(r'\b[-_a-z0-9]+[=:]me\b(?![-@.:=])', re.I)
 ME_RE = re.compile(r'(?<=[=:])me\b(?![-@.:=])', re.I)
 
 
@@ -49,7 +50,7 @@ def _AccumulateIssueProjectsAndConfigs(
   config_dict.update(new_configs_dict)
 
 
-def ReplaceKeywordsWithUserID(me_user_id, query):
+def ReplaceKeywordsWithUserID(me_user_id, query, warnings):
   """Substitutes User ID in terms such as is:starred and me.
 
   This is done on the query string before it is parsed because the query string
@@ -62,6 +63,7 @@ def ReplaceKeywordsWithUserID(me_user_id, query):
         viewing someone else's dashboard, or the subscribing user's ID when
         evaluating subscriptions.
     query: The query string.
+    warnings: list to accumulate warning message strings.
 
   Returns:
     A string with "me" and "is:starred" removed or replaced by new terms that
@@ -70,10 +72,15 @@ def ReplaceKeywordsWithUserID(me_user_id, query):
   if me_user_id:
     star_term = 'starredby:%d' % me_user_id
     query = IS_STARRED_RE.sub(star_term, query)
-    query = ME_RE.sub(str(me_user_id), query)
+    if KEYWORD_ME_RE.search(query):
+      query = ME_RE.sub(str(me_user_id), query)
   else:
-    query = IS_STARRED_RE.sub('', query)
-    query = ME_RE.sub('', query)
+    if IS_STARRED_RE.search(query):
+      warnings.append('"is:starred" ignored because you are not signed in.')
+      query = IS_STARRED_RE.sub('', query)
+    if KEYWORD_ME_RE.search(query):
+      warnings.append('"me" keyword ignored because you are not signed in.')
+      query = KEYWORD_ME_RE.sub('', query)
 
   return query
 

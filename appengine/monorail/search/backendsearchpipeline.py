@@ -89,9 +89,9 @@ class BackendSearchPipeline(object):
         self.mr.cnxn, self.services.features, self.mr.can)
 
     self.canned_query = searchpipeline.ReplaceKeywordsWithUserID(
-        self.me_user_id, self.canned_query)
+        self.me_user_id, self.canned_query, self.mr.warnings)
     self.user_query = searchpipeline.ReplaceKeywordsWithUserID(
-        self.me_user_id, self.mr.query)
+        self.me_user_id, self.mr.query, self.mr.warnings)
     logging.debug('Searching query: %s %s', self.canned_query, self.user_query)
 
     slice_term = ('Issue.shard = %s', [self.mr.shard_id])

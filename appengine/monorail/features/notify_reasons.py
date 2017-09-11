@@ -214,6 +214,7 @@ def EvaluateSubscriptions(
   # Note: unlike filter rule, subscriptions see explicit & derived values.
   lower_labels = [lab.lower() for lab in tracker_bizobj.GetLabels(issue)]
   label_set = set(lower_labels)
+  ignored_warnings = []
 
   subscribers_to_notify = []
   for uid, saved_queries in users_to_queries.iteritems():
@@ -224,7 +225,8 @@ def EvaluateSubscriptions(
         continue
       cond = savedqueries_helpers.SavedQueryToCond(sq)
       logging.info('evaluating query %s: %r', sq.name, cond)
-      cond = searchpipeline.ReplaceKeywordsWithUserID(uid, cond)
+      cond = searchpipeline.ReplaceKeywordsWithUserID(
+          uid, cond, ignored_warnings)
       cond_ast = query2ast.ParseUserQuery(
         cond, '', query2ast.BUILTIN_ISSUE_FIELDS, config)
 
