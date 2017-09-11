@@ -191,13 +191,6 @@ func (f *fetcher) fetchLUCIBuilds(c context.Context, builds buildChan) error {
 	go func() {
 		defer close(foundBuilds)
 		searchErr = bbutil.Search(c, req, f.MinCreationDate, foundBuilds)
-		if searchErr != nil {
-			return
-		}
-
-		// TODO(nodir): remove a week after no build has "LUCI " builder name prefix.
-		req.Tag(bbutil.FormatTag("builder", "LUCI "+f.Builder))
-		searchErr = bbutil.Search(c, req, f.MinCreationDate, foundBuilds)
 	}()
 
 	// check that Rietveld patchsets still exist.

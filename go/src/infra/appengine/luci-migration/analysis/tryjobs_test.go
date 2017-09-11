@@ -63,33 +63,19 @@ func TestAnalyze(t *testing.T) {
 		}
 		bbServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			res := &buildbucket.ApiSearchResponseMessage{}
-
-			// TODO(nodir): remove a week after no build has "LUCI " builder name prefix.
-			isLUCIPrefixSearch := false
-			for _, t := range r.URL.Query()["tag"] {
-				k, v := bbutil.ParseTag(t)
-				if k == "builder" {
-					isLUCIPrefixSearch = strings.HasPrefix(v, "LUCI ")
-					break
-				}
-			}
-
-			if !isLUCIPrefixSearch {
-				switch r.FormValue("bucket") {
-				case "luci.chromium.try":
-					res.Builds = luciSearchResults
-				case "master.tryserver.chromium.linux":
-					buildSet := ""
-					for _, t := range r.Form["tag"] {
-						if k, v := bbutil.ParseTag(t); k == bbutil.TagBuildSet {
-							buildSet = v
-							break
-						}
+			switch r.FormValue("bucket") {
+			case "luci.chromium.try":
+				res.Builds = luciSearchResults
+			case "master.tryserver.chromium.linux":
+				buildSet := ""
+				for _, t := range r.Form["tag"] {
+					if k, v := bbutil.ParseTag(t); k == bbutil.TagBuildSet {
+						buildSet = v
+						break
 					}
-					res.Builds = buildbotSearchResults[buildSet]
 				}
+				res.Builds = buildbotSearchResults[buildSet]
 			}
-
 			err := json.NewEncoder(w).Encode(res)
 			testCtx.So(err, ShouldBeNil)
 		}))
