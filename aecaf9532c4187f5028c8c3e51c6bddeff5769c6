@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9c3563f_ca3779a9",
+        "filename": "appengine/predator/analysis/changelist_classifier.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-09-11T18:32:01Z",
+      "side": 1,
+      "message": "Are there other cases where we\u0027re essentially saying we can\u0027t be more confident than this (assuming that\u0027s what we\u0027re saying here)? 50 seems a bit odd as a choice of number, so it might be better to define a constant to make this a bit more readable even if this is the only use.",
+      "revId": "aecaf9532c4187f5028c8c3e51c6bddeff5769c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
