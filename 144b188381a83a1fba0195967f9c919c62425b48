@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9906bba6_7bd00905",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-11T22:52:03Z",
+      "side": 1,
+      "message": "really no bug?",
+      "revId": "144b188381a83a1fba0195967f9c919c62425b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81ee4248_4958a077",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-11T22:52:03Z",
+      "side": 1,
+      "message": "does this override existing tag or appends another value for existing one?",
+      "range": {
+        "startLine": 199,
+        "startChar": 6,
+        "endLine": 199,
+        "endChar": 9
+      },
+      "revId": "144b188381a83a1fba0195967f9c919c62425b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "071b27ab_0d11a303",
+        "filename": "go/src/infra/appengine/luci-migration/storage/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-11T22:52:03Z",
+      "side": 1,
+      "message": "fun name :)",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 8
+      },
+      "revId": "144b188381a83a1fba0195967f9c919c62425b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
