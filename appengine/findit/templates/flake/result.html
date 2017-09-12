@@ -7,6 +7,11 @@
   <script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
   <link rel="import" href="/ui/elements/findit-app.html">
   <style type="text/css">
+    .completed {
+      color: #ffffff;
+      background-color: #8fdf5f;
+      border-color: #4f8530;
+    }
     .container {
       box-sizing: border-box;
       width: 600px;
@@ -25,12 +30,6 @@
       -moz-box-shadow: 0 3px 10px rgba(0,0,0,0.1);
       -webkit-box-shadow: 0 3px 10px rgba(0,0,0,0.1);
     }
-    .flake-trend {
-      width: 100%;
-      height: 100%;
-      font-size: 16px;
-      line-height: 1.2em;
-    }
     .data-point-detail {
       position: absolute;
       display: none;
@@ -38,6 +37,22 @@
       padding: 2px;
       background-color: #fee;
       opacity: 0.80;
+    }
+    .error {
+      color: #ffffff;
+      background-color: #e98080;
+      border-color: #a77272;
+    }
+    .flake-trend {
+      width: 100%;
+      height: 100%;
+      font-size: 16px;
+      line-height: 1.2em;
+    }
+    .running {
+      color: #666666;
+      background-color: #fffc6c;
+      border-color: #c5c56d;
     }
     .triage-table, .triage-header, .triage-cell {
       border: 1px solid;
@@ -61,6 +76,8 @@
   <script src="/js/flot/jquery.flot.symbol.min.js"></script>
   <script type="text/javascript">
     var findit = {};
+    findit.buildLevelAnalysisStatus = '{{ analysis_status }}';
+    findit.culpritAnalysisStatus = '{{ try_job_status }}';
     findit.analysisKey = '{{ key }}';
     findit.masterName = '{{ master_name }}';
     findit.builderName = '{{ builder_name }}';
@@ -324,6 +341,29 @@
     $(function() {
       document.getElementById('app').userInfo = {{ (user_info or {}) | tojson | safe }};
 
+      if (findit.buildLevelAnalysisStatus == 'Running') {
+        $('#build_level_analysis_status').attr('class', 'running');
+      }
+      else if (findit.buildLevelAnalysisStatus == 'Error') {
+        $('#build_level_analysis_status').attr('class', 'error');
+      }
+      else {
+        $('#build_level_analysis_status').attr('class', 'completed');
+      }
+
+      if (!findit.culpritAnalysisStatus) {
+         $('#culprit_analysis_status').removeAttr('class');
+      }
+      else if (findit.culpritAnalysisStatus == 'Running') {
+        $('#culprit_analysis_status').attr('class', 'running');
+      }
+      else if (findit.culpritAnalysisStatus == 'Error') {
+        $('#culprit_analysis_status').attr('class', 'error');
+      }
+      else {
+        $('#culprit_analysis_status').attr('class', 'completed');
+      }
+
       DrawFlakeTrend();
       $('input[name=triage-radio-button]').on('change', function() {
         triageSuspectedFlake($(this).val());
@@ -347,7 +387,7 @@
     <br>
     <div>
       <b>Analysis Result:</b><br>
-      Regression range analysis:  {{ analysis_status }}<br>
+      Regression range analysis: <span id="build_level_analysis_status">{{ analysis_status }}</span><br>
       <br>
       {% if last_attempted_swarming_task.task_id %}
         Last-attempted swarming task: <a href="https://chromium-swarm.appspot.com/task?id={{ last_attempted_swarming_task.task_id }}" target="_blank">{{ last_attempted_swarming_task.task_id }}</a>
@@ -371,7 +411,7 @@
       {% endif %}
       {% if try_job_status %}
         <br>
-        Culprit analysis:  {{ try_job_status }}<br>
+        Culprit analysis: <span id="culprit_analysis_status">{{ try_job_status }}</span><br>
       {% endif %}
       {% if last_attempted_try_job %}
         <br>
