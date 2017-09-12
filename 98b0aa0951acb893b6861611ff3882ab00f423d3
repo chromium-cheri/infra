@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8dc75ab_a47c3c86",
+        "filename": "appengine/predator/app/frontend/templates/clusterfuzz_result_feedback.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-12T17:05:28Z",
+      "side": 1,
+      "message": "nit: remove 1 extra line between functions",
+      "revId": "98b0aa0951acb893b6861611ff3882ab00f423d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c06ef14_2b225a68",
+        "filename": "appengine/predator/app/frontend/templates/clusterfuzz_result_feedback.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-12T17:05:28Z",
+      "side": 1,
+      "message": "nit: separate each of these on its own line for readability",
+      "revId": "98b0aa0951acb893b6861611ff3882ab00f423d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d191e280_e8b40f0a",
+        "filename": "appengine/predator/app/frontend/templates/clusterfuzz_result_feedback.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-12T17:05:28Z",
+      "side": 1,
+      "message": "put newlines on previous line",
+      "range": {
+        "startLine": 91,
+        "startChar": 10,
+        "endLine": 91,
+        "endChar": 15
+      },
+      "revId": "98b0aa0951acb893b6861611ff3882ab00f423d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
