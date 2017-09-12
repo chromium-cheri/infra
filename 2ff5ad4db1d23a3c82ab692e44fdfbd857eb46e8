@@ -22,6 +22,30 @@
       "revId": "2ff5ad4db1d23a3c82ab692e44fdfbd857eb46e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97bcedd1_b1c07b4a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-12T00:54:23Z",
+      "side": 1,
+      "message": "Thanks for being vigilant and catching this! Submitted a separate CL",
+      "parentUuid": "d900b21e_d66a2d21",
+      "range": {
+        "startLine": 433,
+        "startChar": 70,
+        "endLine": 433,
+        "endChar": 75
+      },
+      "revId": "2ff5ad4db1d23a3c82ab692e44fdfbd857eb46e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
