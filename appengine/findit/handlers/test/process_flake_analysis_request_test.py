@@ -23,13 +23,12 @@ class ProcessFlakeAnalysisRequestsTest(testing.AppengineTestCase):
       ],
       debug=True)
 
-  @mock.patch.object(process_flake_analysis_request.flake_analysis_service,
+  @mock.patch.object(process_flake_analysis_request.flake_failure_service,
                      'ScheduleAnalysisForFlake')
   def testTaskQueueCanRequestAnalysis(self, mocked_func):
     response = self.test_app.post(
         '/process-flake-analysis-request',
         params=pickle.dumps(('request', 'email', False)),
-        headers={'X-AppEngine-QueueName': 'task_queue'},
-    )
+        headers={'X-AppEngine-QueueName': 'task_queue'},)
     self.assertEquals(200, response.status_int)
     mocked_func.assert_call_with(mock.call('request', 'email', False))

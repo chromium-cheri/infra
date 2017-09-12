@@ -9,7 +9,7 @@ from libs import time_util
 from model.flake.flake_analysis_request import FlakeAnalysisRequest
 from model.wf_analysis import WfAnalysis
 from model.wf_swarming_task import WfSwarmingTask
-from waterfall.flake import flake_analysis_service
+from services.flake_failure import flake_failure_service
 from waterfall.flake import triggering_sources
 
 
@@ -54,7 +54,7 @@ class TriggerFlakeAnalysesPipeline(BasePipeline):
       request = FlakeAnalysisRequest.Create(test_name, False, None)
       request.AddBuildStep(master_name, builder_name, build_number, step,
                            time_util.GetUTCNow())
-      scheduled = flake_analysis_service.ScheduleAnalysisForFlake(
+      scheduled = flake_failure_service.ScheduleAnalysisForFlake(
           request, 'findit-for-me@appspot.gserviceaccount.com', False,
           triggering_sources.FINDIT_PIPELINE)
 

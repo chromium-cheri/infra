@@ -1,4 +1,4 @@
-# Copyright 2016 The Chromium Authors. All rights reserved.
+# Copyright 2017 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
@@ -8,13 +8,13 @@ import mock
 from common import constants
 from model.flake.flake_analysis_request import BuildStep
 from model.flake.flake_analysis_request import FlakeAnalysisRequest
-from waterfall.flake import flake_analysis_service
+from services.flake_failure import flake_failure_service
 from waterfall.flake import triggering_sources
 from waterfall.test import wf_testcase
 from waterfall.test_info import TestInfo
 
 
-class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
+class FlakeFailureServiceTest(wf_testcase.WaterfallTestCase):
 
   def testCheckFlakeSwarmedAndSupportedWhenNotSupported(self):
     request = FlakeAnalysisRequest.Create('flake', False, 123)
@@ -28,7 +28,7 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
 
     self.assertEqual(
         (False, False, None),
-        flake_analysis_service._CheckFlakeSwarmedAndSupported(request))
+        flake_failure_service._CheckFlakeSwarmedAndSupported(request))
 
   def testNeedNewAnalysisWhenNoPreviousOneAndNotStepLevelFlake(self):
     request = FlakeAnalysisRequest.Create('flake', False, 123)
@@ -44,7 +44,7 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
     mocked_now = datetime(2017, 05, 01, 10, 10, 10)
     self.MockUTCNow(mocked_now)
 
-    version, step = flake_analysis_service._CheckForNewAnalysis(request)
+    version, step = flake_failure_service._CheckForNewAnalysis(request)
 
     self.assertEqual(1, version)
     new_request = FlakeAnalysisRequest.GetVersion(key='flake', version=version)
@@ -73,7 +73,7 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
     mocked_now = datetime(2017, 05, 01, 10, 10, 10)
     self.MockUTCNow(mocked_now)
 
-    version, step = flake_analysis_service._CheckForNewAnalysis(request)
+    version, step = flake_failure_service._CheckForNewAnalysis(request)
 
     self.assertEqual(2, version)
     new_request = FlakeAnalysisRequest.GetVersion(key='flake', version=version)
@@ -94,7 +94,7 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
     step1.supported = True
     request.build_steps = [step1]
 
-    version, step = flake_analysis_service._CheckForNewAnalysis(request)
+    version, step = flake_failure_service._CheckForNewAnalysis(request)
 
     self.assertEqual(0, version)
     self.assertIsNone(step)
@@ -125,7 +125,7 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
     mocked_now = datetime(2017, 05, 01, 10, 10, 10)
     self.MockUTCNow(mocked_now)
 
-    version, step = flake_analysis_service._CheckForNewAnalysis(request)
+    version, step = flake_failure_service._CheckForNewAnalysis(request)
 
     self.assertEqual(1, version)
     new_request = FlakeAnalysisRequest.GetVersion(key='flake', version=version)
@@ -159,7 +159,7 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
     step3.supported = False
     request.build_steps = [step3]
 
-    version, step = flake_analysis_service._CheckForNewAnalysis(request)
+    version, step = flake_failure_service._CheckForNewAnalysis(request)
 
     self.assertEqual(1, version)
     self.assertIsNotNone(step)
@@ -187,7 +187,7 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
     step3.supported = True
     request.build_steps = [step3]
 
-    version, step = flake_analysis_service._CheckForNewAnalysis(request)
+    version, step = flake_failure_service._CheckForNewAnalysis(request)
 
     self.assertEqual(0, version)
     self.assertIsNone(step)
@@ -217,7 +217,7 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
     mocked_now = datetime(2016, 10, 01)
     self.MockUTCNow(mocked_now)
 
-    version, step = flake_analysis_service._CheckForNewAnalysis(request, True)
+    version, step = flake_failure_service._CheckForNewAnalysis(request, True)
 
     self.assertEqual(1, version)
     new_request = FlakeAnalysisRequest.GetVersion(key='flake', version=version)
@@ -251,7 +251,7 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
     request.build_steps = [step3]
     request.user_emails = ['test@google.com']
 
-    version, step = flake_analysis_service._CheckForNewAnalysis(request)
+    version, step = flake_failure_service._CheckForNewAnalysis(request)
 
     self.assertEqual(1, version)
     self.assertIsNotNone(step)
@@ -267,12 +267,12 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
     request.build_steps = [step]
 
     self.assertIsNone(
-        flake_analysis_service.ScheduleAnalysisForFlake(
+        flake_failure_service.ScheduleAnalysisForFlake(
             request, 'test@chromium.org', False, triggering_sources.FINDIT_UI))
 
   @mock.patch.object(
-      flake_analysis_service, '_CheckForNewAnalysis', return_value=(0, None))
-  @mock.patch.object(flake_analysis_service.step_mapper,
+      flake_failure_service, '_CheckForNewAnalysis', return_value=(0, None))
+  @mock.patch.object(flake_failure_service.step_mapper,
                      'FindMatchingWaterfallStep')
   def testAuthorizedAccessButNoNewAnalysisNeeded(self, _mock1, _mock2):
     request = FlakeAnalysisRequest.Create('flake', False, 123)
@@ -280,10 +280,10 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
     request.build_steps = [step]
 
     self.assertFalse(
-        flake_analysis_service.ScheduleAnalysisForFlake(
+        flake_failure_service.ScheduleAnalysisForFlake(
             request, 'test@chromium.org', True, triggering_sources.FINDIT_UI))
 
-  @mock.patch.object(flake_analysis_service.step_mapper,
+  @mock.patch.object(flake_failure_service.step_mapper,
                      'FindMatchingWaterfallStep')
   def testAuthorizedAccessAndNewAnalysisNeededAndTriggered(self, _mock):
     step = BuildStep.Create('m', 'b', 80, 's', datetime(2016, 10, 20))
@@ -306,19 +306,19 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
     original_test = TestInfo('m', 'b', 80, 's', 'flake')
 
     with mock.patch.object(
-        flake_analysis_service,
+        flake_failure_service,
         '_CheckForNewAnalysis',
         side_effect=CheckForNewAnalysis) as (
             mocked_CheckForNewAnalysis), mock.patch.object(
-                flake_analysis_service.initialize_flake_pipeline,
+                flake_failure_service.initialize_flake_pipeline,
                 'ScheduleAnalysisIfNeeded',
                 return_value=mocked_analysis) as (
                     mocked_ScheduleAnalysisIfNeeded), mock.patch.object(
-                        flake_analysis_service.FlakeAnalysisRequest,
+                        flake_failure_service.FlakeAnalysisRequest,
                         'GetVersion',
                         return_value=mocked_request) as (mocked_GetVersion):
       self.assertTrue(
-          flake_analysis_service.ScheduleAnalysisForFlake(
+          flake_failure_service.ScheduleAnalysisForFlake(
               request, user_email, True, triggering_source))
       mocked_CheckForNewAnalysis.assert_called_once_with(request, False)
       mocked_ScheduleAnalysisIfNeeded.assert_called_once_with(
@@ -337,7 +337,7 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
           mock.call.put(),
       ])
 
-  @mock.patch.object(flake_analysis_service.step_mapper,
+  @mock.patch.object(flake_failure_service.step_mapper,
                      'FindMatchingWaterfallStep')
   def testAuthorizedAccessAndNewAnalysisNeededButNotTriggered(self, _mock):
     step = BuildStep.Create('m', 'b', 80, 's', datetime(2016, 10, 20))
@@ -356,19 +356,19 @@ class FlakeAnalysisServiceTest(wf_testcase.WaterfallTestCase):
     normalized_test = TestInfo('wf_m', 'wf_b', 100, 'wf_s', 'flake')
     original_test = TestInfo('m', 'b', 80, 's', 'flake')
     with mock.patch.object(
-        flake_analysis_service,
+        flake_failure_service,
         '_CheckForNewAnalysis',
         side_effect=CheckForNewAnalysis) as (
             mocked_CheckForNewAnalysis), mock.patch.object(
-                flake_analysis_service.initialize_flake_pipeline,
+                flake_failure_service.initialize_flake_pipeline,
                 'ScheduleAnalysisIfNeeded',
                 return_value=None) as (
                     mocked_ScheduleAnalysisIfNeeded), mock.patch.object(
-                        flake_analysis_service.FlakeAnalysisRequest,
+                        flake_failure_service.FlakeAnalysisRequest,
                         'GetVersion',
                         return_value=None) as mocked_GetVersion:
       self.assertFalse(
-          flake_analysis_service.ScheduleAnalysisForFlake(
+          flake_failure_service.ScheduleAnalysisForFlake(
               request, user_email, True, triggering_sources.FINDIT_UI))
       mocked_CheckForNewAnalysis.assert_called_once_with(request, False)
       mocked_ScheduleAnalysisIfNeeded.assert_called_once_with(

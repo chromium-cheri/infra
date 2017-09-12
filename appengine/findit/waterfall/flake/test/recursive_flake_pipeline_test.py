@@ -12,11 +12,9 @@ from libs import analysis_status
 from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from model.wf_swarming_task import WfSwarmingTask
-
+from services.flake_failure import flake_failure_constants
 from waterfall import swarming_util
-from waterfall.flake import flake_constants
 from waterfall.flake import recursive_flake_pipeline
-
 from waterfall.flake.determine_true_pass_rate_pipeline import (
     DetermineTruePassRatePipeline)
 from waterfall.flake.finish_build_analysis_pipeline import (
@@ -248,7 +246,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     pipeline_job.start(queue_name=queue_name)
     self.execute_queued_tasks()
 
-  @mock.patch.object(flake_constants, 'BASE_COUNT_DOWN_SECONDS', 0)
+  @mock.patch.object(flake_failure_constants, 'BASE_COUNT_DOWN_SECONDS', 0)
   @mock.patch.object(swarming_util, 'BotsAvailableForTask')
   def testTryLaterIfNoAvailableBots(self, mock_fn, *_):
     mock_fn.side_effect = [False, True]

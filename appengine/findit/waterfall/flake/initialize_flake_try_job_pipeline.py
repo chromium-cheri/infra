@@ -9,11 +9,11 @@ from google.appengine.ext import ndb
 from gae_libs.pipeline_wrapper import BasePipeline
 from libs import analysis_status
 from libs import time_util
+from services.flake_failure import flake_failure_constants
 from waterfall import build_util
 from waterfall import swarming_util
 from waterfall import waterfall_config
 from waterfall.flake import confidence
-from waterfall.flake import flake_constants
 from waterfall.flake import lookback_algorithm
 from waterfall.flake import recursive_flake_try_job_pipeline
 from waterfall.flake.recursive_flake_try_job_pipeline import (
@@ -54,9 +54,11 @@ def _SuspectedBuildResultOfDive(analysis):
     return False
 
   lower_flake_threshold = analysis.algorithm_parameters.get(
-      'lower_flake_threshold', flake_constants.DEFAULT_LOWER_FLAKE_THRESHOLD)
+      'lower_flake_threshold',
+      flake_failure_constants.DEFAULT_LOWER_FLAKE_THRESHOLD)
   upper_flake_threshold = analysis.algorithm_parameters.get(
-      'upper_flake_threshold', flake_constants.DEFAULT_UPPER_FLAKE_THRESHOLD)
+      'upper_flake_threshold',
+      flake_failure_constants.DEFAULT_UPPER_FLAKE_THRESHOLD)
 
   return not lookback_algorithm.IsStable(previous_build_point.pass_rate,
                                          lower_flake_threshold,

@@ -17,8 +17,8 @@ from model.flake.flake_analysis_request import FlakeAnalysisRequest
 from model.flake.flake_try_job import FlakeTryJob
 from model.flake.flake_try_job_data import FlakeTryJobData
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
+from services.flake_failure import flake_failure_service
 from waterfall import buildbot
-from waterfall.flake import flake_analysis_service
 from waterfall.flake import triggering_sources
 from waterfall.flake.recursive_flake_pipeline import RecursiveFlakePipeline
 from waterfall.trigger_base_swarming_task_pipeline import NO_TASK
@@ -293,7 +293,7 @@ class CheckFlake(BaseHandler):
     request = FlakeAnalysisRequest.Create(test_name, False, bug_id)
     request.AddBuildStep(master_name, builder_name, build_number, step_name,
                          time_util.GetUTCNow())
-    scheduled = flake_analysis_service.ScheduleAnalysisForFlake(
+    scheduled = flake_failure_service.ScheduleAnalysisForFlake(
         request,
         user_email,
         is_admin,

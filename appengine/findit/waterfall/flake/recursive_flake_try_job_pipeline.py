@@ -18,13 +18,13 @@ from libs import time_util
 from model.flake.flake_culprit import FlakeCulprit
 from model.flake.flake_try_job import FlakeTryJob
 from model.flake.flake_try_job_data import FlakeTryJobData
+from services.flake_failure import flake_failure_analysis
+from services.flake_failure import flake_failure_constants
+from services.flake_failure.normalized_data_point import NormalizedDataPoint
 from waterfall import swarming_util
 from waterfall import waterfall_config
 from waterfall.flake import confidence
-from waterfall.flake import flake_analysis_util
-from waterfall.flake import flake_constants
 from waterfall.flake import lookback_algorithm
-from waterfall.flake.flake_analysis_util import NormalizedDataPoint
 from waterfall.flake.process_flake_try_job_result_pipeline import (
     ProcessFlakeTryJobResultPipeline)
 from waterfall.flake.schedule_flake_try_job_pipeline import (
@@ -293,7 +293,7 @@ class RecursiveFlakeTryJobPipeline(BasePipeline):
         analysis.last_attempted_revision = revision
         analysis.put()
 
-        iterations = flake_analysis_util.GetIterationsToRerun(
+        iterations = flake_failure_analysis.GetIterationsToRerun(
             user_specified_iterations, analysis, 'try_job_rerun')
 
         with pipeline.InOrder():
@@ -428,8 +428,8 @@ def _GetSuspectedCommitConfidenceScore(analysis, suspected_commit_position,
   # If this build introduced a new flaky test, confidence should be 100%.
   previous_point = analysis.FindMatchingDataPointWithCommitPosition(
       suspected_commit_position - 1)
-  if (previous_point and
-      previous_point.pass_rate == flake_constants.PASS_RATE_TEST_NOT_FOUND):
+  if (previous_point and previous_point.pass_rate ==
+      flake_failure_constants.PASS_RATE_TEST_NOT_FOUND):
     return 1.0
 
   return confidence.SteppinessForCommitPosition(data_points_within_range,

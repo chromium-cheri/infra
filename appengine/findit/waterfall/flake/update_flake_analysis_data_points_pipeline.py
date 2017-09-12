@@ -12,8 +12,8 @@ from gae_libs.pipeline_wrapper import pipeline
 from libs import analysis_status
 from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.flake.master_flake_analysis import DataPoint
+from services.flake_failure import flake_failure_constants
 from waterfall import build_util
-from waterfall.flake import flake_constants
 
 _CHROMIUM_REPO_URL = 'https://chromium.googlesource.com/chromium/src.git'
 
@@ -38,7 +38,7 @@ def _GetCommitsBetweenRevisions(start_revision, end_revision):
 def _GetPassRate(flake_swarming_task):
   if flake_swarming_task.tries > 0:
     return float(flake_swarming_task.successes) / flake_swarming_task.tries
-  return flake_constants.PASS_RATE_TEST_NOT_FOUND
+  return flake_failure_constants.PASS_RATE_TEST_NOT_FOUND
 
 
 def _CreateDataPoint(flake_swarming_task):

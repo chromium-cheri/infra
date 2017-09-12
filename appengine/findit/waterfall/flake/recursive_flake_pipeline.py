@@ -14,10 +14,10 @@ from libs import analysis_status
 from libs import time_util
 from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.wf_swarming_task import WfSwarmingTask
+from services.flake_failure import flake_failure_constants
+from services.flake_failure import flake_failure_analysis
 from waterfall import swarming_util
 from waterfall import waterfall_config
-from waterfall.flake import flake_analysis_util
-from waterfall.flake import flake_constants
 from waterfall.flake.next_build_number_pipeline import NextBuildNumberPipeline
 from waterfall.flake.determine_true_pass_rate_pipeline import (
     DetermineTruePassRatePipeline)
@@ -112,7 +112,7 @@ class RecursiveFlakePipeline(BasePipeline):
   def _RetryWithDelay(self, *args, **kwargs):
     """Trys to start the pipeline later."""
     kwargs['countdown'] = kwargs.get(
-        'retries', 1) * flake_constants.BASE_COUNT_DOWN_SECONDS
+        'retries', 1) * flake_failure_constants.BASE_COUNT_DOWN_SECONDS
     self.start(*args, **kwargs)
 
   def _LogUnexpectedAbort(self):
@@ -207,8 +207,9 @@ class RecursiveFlakePipeline(BasePipeline):
 
     # If retries has not exceeded max count and there are available bots,
     # we can start the analysis.
-    can_start_analysis = (swarming_util.BotsAvailableForTask(step_metadata) if
-                          retries <= flake_constants.MAX_RETRY_TIMES else True)
+    can_start_analysis = (swarming_util.BotsAvailableForTask(step_metadata)
+                          if retries <= flake_failure_constants.MAX_RETRY_TIMES
+                          else True)
     if can_start_analysis:
       # Bots are available or pipeline starts off peak hours,
       # trigger the task.
@@ -258,7 +259,7 @@ class RecursiveFlakePipeline(BasePipeline):
       pipeline_job.target = (  # pylint: disable=W0201
           appengine_util.GetTargetNameForModule(constants.WATERFALL_BACKEND))
 
-      if retries > flake_constants.MAX_RETRY_TIMES:
+      if retries > flake_failure_constants.MAX_RETRY_TIMES:
         pipeline_job._StartOffPSTPeakHours(queue_name=self.queue_name or
                                            constants.DEFAULT_QUEUE)
         logging.info('Retrys exceed max count, RecursiveFlakePipeline on '
@@ -269,7 +270,7 @@ class RecursiveFlakePipeline(BasePipeline):
       else:
         pipeline_job._RetryWithDelay(queue_name=self.queue_name or
                                      constants.DEFAULT_QUEUE)
-        countdown = retries * flake_constants.BASE_COUNT_DOWN_SECONDS
+        countdown = retries * flake_failure_constants.BASE_COUNT_DOWN_SECONDS
         logging.info('No available swarming bots, RecursiveFlakePipeline on '
                      'MasterFlakeAnalysis %s/%s/%s/%s/%s will be tried after'
                      '%d seconds', self.master_name, self.builder_name,

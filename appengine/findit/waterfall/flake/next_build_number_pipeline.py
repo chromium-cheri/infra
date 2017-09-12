@@ -12,9 +12,10 @@ from gae_libs.pipeline_wrapper import BasePipeline
 from gae_libs.pipeline_wrapper import pipeline
 from google.appengine.ext import ndb
 from model.flake.flake_swarming_task import FlakeSwarmingTask
+from services.flake_failure.normalized_data_point import NormalizedDataPoint
+from services.flake_failure import flake_failure_constants
+from services.flake_failure import flake_failure_analysis
 from waterfall import waterfall_config
-from waterfall.flake import flake_analysis_util
-from waterfall.flake import flake_constants
 from waterfall.flake import lookback_algorithm
 from waterfall.flake.update_flake_bug_pipeline import UpdateFlakeBugPipeline
 
@@ -54,7 +55,7 @@ def _GetEarliestBuildNumber(lower_bound_build_number, triggering_build_number,
 
   max_build_numbers_to_look_back = algorithm_settings.get(
       'max_build_numbers_to_look_back',
-      flake_constants.DEFAULT_MAX_BUILD_NUMBERS)
+      flake_failure_constants.DEFAULT_MAX_BUILD_NUMBERS)
 
   return max(0, triggering_build_number - max_build_numbers_to_look_back)
 
@@ -111,7 +112,7 @@ class NextBuildNumberPipeline(BasePipeline):
     logging.info(('%s/%s/%s/%s/%s Determining next data point to analyze based '
                   'on %s'), master_name, builder_name, triggering_build_number,
                  step_name, test_name, data_points_within_range)
-    data_points = flake_analysis_util.NormalizeDataPointsByBuildNumber(
+    data_points = NormalizedDataPoint.NormalizeDataPointsByBuildNumber(
         data_points_within_range)
 
     # Next build number will be None, and updated_iterations_to_rerun will
@@ -143,8 +144,8 @@ class NextBuildNumberPipeline(BasePipeline):
     if updated_iterations_to_rerun and user_specified_iterations is None:
       # The lookback algorithm determined the build needs to be rerun with more
       # iterations.
-      flake_analysis_util.UpdateIterationsToRerun(analysis,
-                                                  updated_iterations_to_rerun)
+      flake_failure_analysis.UpdateIterationsToRerun(
+          analysis, updated_iterations_to_rerun)
       analysis.RemoveDataPointWithBuildNumber(next_build_number)
       analysis.put()
       logging.info('%s/%s/%s/%s/%s Updating iterations to rerun because'

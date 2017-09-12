@@ -15,10 +15,10 @@ from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.flake.master_flake_analysis import DataPoint
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from model.wf_swarming_task import WfSwarmingTask
-from waterfall.flake import confidence
+from services.flake_failure import flake_failure_analysis
+from services.flake_failure import flake_failure_constants
 from waterfall import swarming_util
-from waterfall.flake import flake_constants
-from waterfall.flake import flake_analysis_util
+from waterfall.flake import confidence
 from waterfall.flake import lookback_algorithm
 from waterfall.flake import determine_true_pass_rate_pipeline
 from waterfall.flake.analyze_flake_for_build_number_pipeline import (
@@ -34,17 +34,15 @@ class DetermineTruePassRatePipelineTest(wf_testcase.WaterfallTestCase):
   app_module = pipeline_handlers._APP
 
   @mock.patch.object(
-      determine_true_pass_rate_pipeline,
-      '_HasPassRateConverged',
-      side_effect=[False, True])
+      flake_failure_analysis, 'HasPassRateConverged', side_effect=[False, True])
   @mock.patch.object(
-      determine_true_pass_rate_pipeline,
-      '_MinimumIterationsReached',
-      return_value=True)
+      flake_failure_analysis, 'MinimumIterationsReached', return_value=True)
   @mock.patch.object(
-      flake_analysis_util, 'EstimateSwarmingIterationTimeout', return_value=60)
+      flake_failure_analysis,
+      'EstimateSwarmingIterationTimeout',
+      return_value=60)
   @mock.patch.object(
-      flake_analysis_util,
+      flake_failure_analysis,
       'CalculateNumberOfIterationsToRunWithinTimeout',
       return_value=60)
   def testDetermineTruePassRatePipeline(self, *_):
@@ -82,17 +80,15 @@ class DetermineTruePassRatePipelineTest(wf_testcase.WaterfallTestCase):
     self.execute_queued_tasks()
 
   @mock.patch.object(
-      determine_true_pass_rate_pipeline,
-      '_HasPassRateConverged',
-      side_effect=[False, True])
+      flake_failure_analysis, 'HasPassRateConverged', side_effect=[False, True])
   @mock.patch.object(
-      determine_true_pass_rate_pipeline,
-      '_MinimumIterationsReached',
-      return_value=True)
+      flake_failure_analysis, 'MinimumIterationsReached', return_value=True)
   @mock.patch.object(
-      flake_analysis_util, 'EstimateSwarmingIterationTimeout', return_value=60)
+      flake_failure_analysis,
+      'EstimateSwarmingIterationTimeout',
+      return_value=60)
   @mock.patch.object(
-      flake_analysis_util,
+      flake_failure_analysis,
       'CalculateNumberOfIterationsToRunWithinTimeout',
       return_value=60)
   def testDetermineTruePassRatePipelineWithRerun(self, *_):
@@ -130,17 +126,11 @@ class DetermineTruePassRatePipelineTest(wf_testcase.WaterfallTestCase):
     self.execute_queued_tasks()
 
   @mock.patch.object(
-      determine_true_pass_rate_pipeline,
-      '_HasPassRateConverged',
-      return_value=True)
+      flake_failure_analysis, 'HasPassRateConverged', return_value=True)
   @mock.patch.object(
-      determine_true_pass_rate_pipeline,
-      '_MinimumIterationsReached',
-      return_value=True)
+      flake_failure_analysis, 'MinimumIterationsReached', return_value=True)
   @mock.patch.object(
-      flake_analysis_util, 'EstimateSwarmingIterationTimeout', return_value=60)
-  @mock.patch.object(
-      flake_analysis_util,
+      flake_failure_analysis,
       'CalculateNumberOfIterationsToRunWithinTimeout',
       return_value=60)
   def testDetermineTruePassRatePipelineWithoutIterationsCompleted(self, *_):
@@ -182,19 +172,9 @@ class DetermineTruePassRatePipelineTest(wf_testcase.WaterfallTestCase):
     self.execute_queued_tasks()
 
   @mock.patch.object(
-      determine_true_pass_rate_pipeline,
-      '_HasPassRateConverged',
-      side_effect=[False, True])
+      flake_failure_analysis, 'HasPassRateConverged', side_effect=[False, True])
   @mock.patch.object(
-      determine_true_pass_rate_pipeline,
-      '_MinimumIterationsReached',
-      return_value=True)
-  @mock.patch.object(
-      flake_analysis_util, 'EstimateSwarmingIterationTimeout', return_value=60)
-  @mock.patch.object(
-      flake_analysis_util,
-      'CalculateNumberOfIterationsToRunWithinTimeout',
-      return_value=60)
+      flake_failure_analysis, 'MinimumIterationsReached', return_value=True)
   def testDetermineTruePassRatePipelineWithRepeat(self, *_):
     master_name = 'm'
     builder_name = 'b'
@@ -203,7 +183,7 @@ class DetermineTruePassRatePipelineTest(wf_testcase.WaterfallTestCase):
     test_name = 't'
 
     rerun = False
-    iterations = 60
+    iterations = 30
     timeout = 3600
 
     analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
@@ -231,17 +211,15 @@ class DetermineTruePassRatePipelineTest(wf_testcase.WaterfallTestCase):
     self.execute_queued_tasks()
 
   @mock.patch.object(
-      determine_true_pass_rate_pipeline,
-      '_HasPassRateConverged',
-      side_effect=[False, True])
+      flake_failure_analysis, 'HasPassRateConverged', side_effect=[False, True])
   @mock.patch.object(
-      determine_true_pass_rate_pipeline,
-      '_MinimumIterationsReached',
-      return_value=True)
+      flake_failure_analysis, 'MinimumIterationsReached', return_value=True)
   @mock.patch.object(
-      flake_analysis_util, 'EstimateSwarmingIterationTimeout', return_value=60)
+      flake_failure_analysis,
+      'EstimateSwarmingIterationTimeout',
+      return_value=60)
   @mock.patch.object(
-      flake_analysis_util,
+      flake_failure_analysis,
       'CalculateNumberOfIterationsToRunWithinTimeout',
       return_value=60)
   def testDetermineTruePassRatePipelineWithSwarmingTaskError(self, *_):
@@ -261,7 +239,7 @@ class DetermineTruePassRatePipelineTest(wf_testcase.WaterfallTestCase):
     analysis.algorithm_parameters = copy.deepcopy(
         DEFAULT_CONFIG_DATA['check_flake_settings'])
     analysis.swarming_task_attempts_for_build = (
-        flake_constants.MAX_SWARMING_TASK_RETRIES_PER_BUILD - 1)
+        flake_failure_constants.MAX_SWARMING_TASK_RETRIES_PER_BUILD - 1)
     analysis.put()
 
     flake_swarming_task = FlakeSwarmingTask.Create(
@@ -282,13 +260,16 @@ class DetermineTruePassRatePipelineTest(wf_testcase.WaterfallTestCase):
     pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
-    self.assertEqual(flake_constants.MAX_SWARMING_TASK_RETRIES_PER_BUILD,
-                     analysis.swarming_task_attempts_for_build)
+    self.assertEqual(
+        flake_failure_constants.MAX_SWARMING_TASK_RETRIES_PER_BUILD,
+        analysis.swarming_task_attempts_for_build)
 
   @mock.patch.object(
-      flake_analysis_util, 'EstimateSwarmingIterationTimeout', return_value=60)
+      flake_failure_analysis,
+      'EstimateSwarmingIterationTimeout',
+      return_value=60)
   @mock.patch.object(
-      flake_analysis_util,
+      flake_failure_analysis,
       'CalculateNumberOfIterationsToRunWithinTimeout',
       return_value=60)
   def testDetermineTruePassRatePipelineWithTestDoesNotExist(self, *_):
@@ -382,160 +363,3 @@ class DetermineTruePassRatePipelineTest(wf_testcase.WaterfallTestCase):
     pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
     self.assertEqual(analysis_status.ERROR, analysis.status)
-
-  def testUpdateAnalysisWithSwarmingTaskError(self):
-    master_name = 'm'
-    builder_name = 'b'
-    master_build_number = 100
-    build_number = 100
-    step_name = 's'
-    test_name = 't'
-
-    task = FlakeSwarmingTask.Create(master_name, builder_name, build_number,
-                                    step_name, test_name)
-    task.status = analysis_status.ERROR
-
-    analysis = MasterFlakeAnalysis.Create(
-        master_name, builder_name, master_build_number, step_name, test_name)
-    analysis.status = analysis_status.PENDING
-    analysis.algorithm_parameters = copy.deepcopy(
-        DEFAULT_CONFIG_DATA['check_flake_settings'])
-    analysis.put()
-
-    expected_error_json = {
-        'error': 'Swarming task failed',
-        'message': 'The last swarming task did not complete as expected'
-    }
-    determine_true_pass_rate_pipeline._UpdateAnalysisWithSwarmingTaskError(
-        task, analysis)
-    self.assertEqual(expected_error_json, analysis.error)
-    self.assertEqual(analysis_status.ERROR, analysis.status)
-
-  def testHasPassRateConverged(self):
-    self.assertFalse(
-        determine_true_pass_rate_pipeline._HasPassRateConverged(None, None))
-    self.assertFalse(
-        determine_true_pass_rate_pipeline._HasPassRateConverged(None, 1))
-    self.assertFalse(
-        determine_true_pass_rate_pipeline._HasPassRateConverged(1, None))
-    self.assertFalse(
-        determine_true_pass_rate_pipeline._HasPassRateConverged(1, 0))
-    self.assertFalse(
-        determine_true_pass_rate_pipeline._HasPassRateConverged(0, 1))
-    self.assertFalse(
-        determine_true_pass_rate_pipeline._HasPassRateConverged(.2, .15))
-    self.assertFalse(
-        determine_true_pass_rate_pipeline._HasPassRateConverged(.15, .2))
-    self.assertTrue(
-        determine_true_pass_rate_pipeline._HasPassRateConverged(.2, .151))
-    self.assertTrue(
-        determine_true_pass_rate_pipeline._HasPassRateConverged(.151, .2))
-
-  def testMinimumIterationsReached(self):
-    self.assertFalse(
-        determine_true_pass_rate_pipeline._MinimumIterationsReached(None, None))
-    self.assertFalse(
-        determine_true_pass_rate_pipeline._MinimumIterationsReached(1, None))
-    self.assertFalse(
-        determine_true_pass_rate_pipeline._MinimumIterationsReached(None, 1))
-    self.assertFalse(
-        determine_true_pass_rate_pipeline._MinimumIterationsReached(100, 99))
-    self.assertFalse(
-        determine_true_pass_rate_pipeline._MinimumIterationsReached(50, 51))
-    self.assertFalse(
-        determine_true_pass_rate_pipeline._MinimumIterationsReached(-1, 1))
-    self.assertTrue(
-        determine_true_pass_rate_pipeline._MinimumIterationsReached(101, 102))
-    self.assertTrue(
-        determine_true_pass_rate_pipeline._MinimumIterationsReached(500, 600))
-
-  def testCalculateRunParametersForSwarmingTask(self):
-    master_name = 'm'
-    builder_name = 'b'
-    build_number = 100
-    step_name = 's'
-    test_name = 't'
-
-    analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
-                                          build_number, step_name, test_name)
-    analysis.status = analysis_status.PENDING
-    analysis.algorithm_parameters = copy.deepcopy(
-        DEFAULT_CONFIG_DATA['check_flake_settings'])
-    analysis.put()
-
-    self.assertEqual(
-        (10, 1200),  # 10 iterations, 1200 seconds (120 seconds per iteration)
-        determine_true_pass_rate_pipeline.
-        _CalculateRunParametersForSwarmingTask(analysis, 10))
-    self.assertEqual((30, 3600),
-                     determine_true_pass_rate_pipeline.
-                     _CalculateRunParametersForSwarmingTask(analysis, 30))
-    self.assertEqual((30, 3600),
-                     determine_true_pass_rate_pipeline.
-                     _CalculateRunParametersForSwarmingTask(analysis, 100))
-
-  def testGetTargetIterations(self):
-    self.assertEqual(0,
-                     determine_true_pass_rate_pipeline._GetTargetIterations(
-                         100, 100))
-    self.assertEqual(10,
-                     determine_true_pass_rate_pipeline._GetTargetIterations(
-                         10, 20))
-    self.assertEqual(35,
-                     determine_true_pass_rate_pipeline._GetTargetIterations(
-                         0, 100))
-    self.assertEqual(35,
-                     determine_true_pass_rate_pipeline._GetTargetIterations(
-                         None, None))
-    self.assertEqual(35,
-                     determine_true_pass_rate_pipeline._GetTargetIterations(
-                         1, None))
-    self.assertEqual(35,
-                     determine_true_pass_rate_pipeline._GetTargetIterations(
-                         None, 1))
-
-  def testTestDoesNotExist(self):
-    self.assertFalse(determine_true_pass_rate_pipeline._TestDoesNotExist(1, 1))
-    self.assertFalse(determine_true_pass_rate_pipeline._TestDoesNotExist(0, 1))
-    self.assertFalse(
-        determine_true_pass_rate_pipeline._TestDoesNotExist(None, 1))
-    self.assertFalse(
-        determine_true_pass_rate_pipeline._TestDoesNotExist(0, None))
-    self.assertTrue(determine_true_pass_rate_pipeline._TestDoesNotExist(-1, 1))
-    self.assertTrue(determine_true_pass_rate_pipeline._TestDoesNotExist(1, -1))
-    self.assertTrue(
-        determine_true_pass_rate_pipeline._TestDoesNotExist(None, -1))
-    self.assertTrue(
-        determine_true_pass_rate_pipeline._TestDoesNotExist(-1, None))
-
-  def testCheckSwarmingTaskForError(self):
-    master_name = 'm'
-    builder_name = 'b'
-    build_number = 100
-    step_name = 's'
-    test_name = 't'
-
-    analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
-                                          build_number, step_name, test_name)
-    analysis.status = analysis_status.PENDING
-    analysis.swarming_task_attempts_for_build = 0
-    analysis.algorithm_parameters = copy.deepcopy(
-        DEFAULT_CONFIG_DATA['check_flake_settings'])
-    analysis.put()
-
-    task = FlakeSwarmingTask.Create(master_name, builder_name, build_number,
-                                    step_name, test_name)
-    task.status = analysis_status.ERROR
-    task.put()
-
-    determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(analysis, task)
-
-    task = FlakeSwarmingTask.Create(master_name, builder_name, build_number,
-                                    step_name, test_name)
-    task.status = analysis_status.COMPLETED
-    task.put()
-
-    determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(analysis, task)
-    determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(analysis, task)
-    determine_true_pass_rate_pipeline._CheckSwarmingTaskForError(analysis, None)
-    self.assertEqual(1, analysis.swarming_task_attempts_for_build)

@@ -11,9 +11,10 @@ from gae_libs.pipeline_wrapper import pipeline
 from libs import analysis_status
 from libs import time_util
 from model import result_status
+from services.flake_failure.normalized_data_point import NormalizedDataPoint
+from services.flake_failure import flake_failure_analysis
+from services.flake_failure import flake_failure_constants
 from waterfall.flake import confidence
-from waterfall.flake import flake_analysis_util
-from waterfall.flake import flake_constants
 from waterfall.flake import lookback_algorithm
 from waterfall.flake.get_test_location_pipeline import GetTestLocationPipeline
 from waterfall.flake.identify_suspected_revisions_pipeline import (
@@ -89,8 +90,8 @@ def _GetBuildConfidenceScore(analysis, suspected_build, data_points):
   # If this build introduced a new flaky test, confidence should be 100%.
   previous_point = analysis.FindMatchingDataPointWithBuildNumber(
       suspected_build - 1)
-  if (previous_point and
-      previous_point.pass_rate == flake_constants.PASS_RATE_TEST_NOT_FOUND):
+  if (previous_point and previous_point.pass_rate ==
+      flake_failure_constants.PASS_RATE_TEST_NOT_FOUND):
     return 1.0
 
   return confidence.SteppinessForBuild(data_points, suspected_build)
@@ -148,7 +149,7 @@ class FinishBuildAnalysisPipeline(BasePipeline):
                  analysis.build_number, analysis.step_name, analysis.test_name)
     data_points_within_range = analysis.GetDataPointsWithinBuildNumberRange(
         lower_bound_build_number, upper_bound_build_number)
-    data_points = flake_analysis_util.NormalizeDataPointsByBuildNumber(
+    data_points = NormalizedDataPoint.NormalizeDataPointsByBuildNumber(
         data_points_within_range)
 
     _, suspected_build, _ = lookback_algorithm.GetNextRunPointNumber(
