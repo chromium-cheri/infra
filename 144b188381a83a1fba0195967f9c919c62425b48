@@ -128,6 +128,30 @@
       "revId": "144b188381a83a1fba0195967f9c919c62425b48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "201267d9_deaefb3e",
+        "filename": "go/src/infra/appengine/luci-migration/storage/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-12T02:30:28Z",
+      "side": 1,
+      "message": "TIL. Thanks",
+      "parentUuid": "9d10e6f4_0bfd0f13",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 8
+      },
+      "revId": "144b188381a83a1fba0195967f9c919c62425b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
