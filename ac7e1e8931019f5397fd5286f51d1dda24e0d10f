@@ -22,6 +22,30 @@
       "revId": "ac7e1e8931019f5397fd5286f51d1dda24e0d10f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23f979c6_2b8a3a6a",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-12T22:42:28Z",
+      "side": 1,
+      "message": "would that break in case buildLevelAnalysisStatus is None? On the handler side this shouldn\u0027t happen for buildLevelAnalysis but it can be None for {{ try_job_status }}",
+      "parentUuid": "62b88b28_5783462a",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 109
+      },
+      "revId": "ac7e1e8931019f5397fd5286f51d1dda24e0d10f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
