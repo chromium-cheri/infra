@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c912b85_23cbea95",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-12T18:46:24Z",
+      "side": 1,
+      "message": "nit: It might be a good idea to add comments with color names, as most of these are pretty opaque. (Probably not needed for white, black and shades of gray)",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "6d9ed37587985bd7b343df7c1611c6db61f37065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
