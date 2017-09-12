@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62b88b28_5783462a",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-12T22:40:20Z",
+      "side": 1,
+      "message": "How about \n$(\u0027#build_level_analysis_status\u0027).attr(\u0027class\u0027, findit.buildLevelAnalysisStatus.toLowerCase() || \u0027\u0027);",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 109
+      },
+      "revId": "ac7e1e8931019f5397fd5286f51d1dda24e0d10f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
