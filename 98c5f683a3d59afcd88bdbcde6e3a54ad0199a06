@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dead35a1_c3df6fed",
+        "filename": "appengine/monorail/search/searchpipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-12T18:00:29Z",
+      "side": 1,
+      "message": "I\u0027d like it better if this function simply returned a (query, warnings) tuple, instead of mutating one of its arguments.",
+      "revId": "98c5f683a3d59afcd88bdbcde6e3a54ad0199a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
