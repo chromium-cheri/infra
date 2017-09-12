@@ -8,10 +8,12 @@ DEPS = [
     'build/service_account',
     'depot_tools/bot_update',
     'depot_tools/gclient',
+    'depot_tools/git',
     'recipe_engine/context',
     'recipe_engine/path',
     'recipe_engine/properties',
     'recipe_engine/python',
+    'recipe_engine/raw_io',
     'recipe_engine/step',
 ]
 
@@ -26,8 +28,10 @@ PROPERTIES = {
 
 def RunSteps(api, workflow, job_name):
   api.gclient.set_config('infra')
-  api.bot_update.ensure_checkout()
+  bot_update_step = api.bot_update.ensure_checkout()
   api.gclient.runhooks()
+  rev = bot_update_step.presentation.properties['got_revision']
+  job_name = '%s:%s' % (job_name, rev)
   workflow_path = api.path['checkout']
   workflow_path = workflow_path.join(*workflow.split('/'))
   setup_path = api.path['checkout'].join('packages', 'dataflow', 'setup.py')
