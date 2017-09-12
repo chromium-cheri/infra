@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d900b21e_d66a2d21",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1115963
+      },
+      "writtenOn": "2017-09-12T00:15:10Z",
+      "side": 1,
+      "message": "Minor problem: this now shows 12-hour time without an am/pm. For example, I just tested it and it shows \"Mon, 11 Sep 2017 05:10 PDT (2 minutes ago)\" --- it is currently 17:10 PDT or 05:10 pm. All the other timestamps on the site show am/pm in PDT, so I think you\u0027re just missing \"%p\".",
+      "range": {
+        "startLine": 433,
+        "startChar": 70,
+        "endLine": 433,
+        "endChar": 75
+      },
+      "revId": "2ff5ad4db1d23a3c82ab692e44fdfbd857eb46e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
