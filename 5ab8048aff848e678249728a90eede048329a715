@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9341223c_e88975a7",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-12T18:38:26Z",
+      "side": 1,
+      "message": "Originally I alphabetized them but I like your suggestion that categorization is probably the better way to go. I will create categories and alphabetize within each one.",
+      "parentUuid": "153a4710_8fc52703",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 5
+      },
+      "revId": "5ab8048aff848e678249728a90eede048329a715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06c4e2b4_b7ccdae4",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "90168032_b92278be",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-12T18:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06c4e2b4_b7ccdae4",
+      "range": {
+        "startLine": 348,
+        "startChar": 8,
+        "endLine": 348,
+        "endChar": 65
+      },
+      "revId": "5ab8048aff848e678249728a90eede048329a715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d04517b8_dae0147f",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 1
@@ -62,6 +110,24 @@
       "revId": "5ab8048aff848e678249728a90eede048329a715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a70a1891_06569082",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-12T18:38:26Z",
+      "side": 1,
+      "message": "Done. I think the existing logic should work as well since the value will be None so no text will show, but Shuotao\u0027s suggestion should work as well.",
+      "parentUuid": "d04517b8_dae0147f",
+      "revId": "5ab8048aff848e678249728a90eede048329a715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
