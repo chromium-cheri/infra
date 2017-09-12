@@ -137,7 +137,7 @@ class WfAnalysis(BaseBuildModel):
   # The status of the analysis.
   status = ndb.IntegerProperty(default=analysis_status.PENDING, indexed=False)
   # When the analysis was requested.
-  request_time = ndb.DateTimeProperty(indexed=False)
+  request_time = ndb.DateTimeProperty(indexed=True)
   # When the analysis actually started.
   start_time = ndb.DateTimeProperty(indexed=False)
   # When the analysis actually ended.
