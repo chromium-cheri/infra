@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6afb2ce_1e5cfc1c",
+        "filename": "appengine/findit/local_libs/git_checkout/local_git_repository.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-12T16:55:57Z",
+      "side": 1,
+      "message": "is this different from the one in findit/libs/gitiles/gitiles_repository?",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 59
+      },
+      "revId": "f4dc71d00de65a8b6cb609733fee59db6b59c766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
