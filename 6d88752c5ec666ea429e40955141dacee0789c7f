@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fecefe0_e8537f45",
+        "filename": "appengine/predator/analysis/changelist_classifier.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-12T18:42:42Z",
+      "side": 1,
+      "message": "should this be private, e.g. _ABSOLUTE_CONFIDENCE_SCORE?",
+      "revId": "6d88752c5ec666ea429e40955141dacee0789c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
