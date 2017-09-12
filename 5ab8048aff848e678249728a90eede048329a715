@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "153a4710_8fc52703",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-12T17:14:20Z",
+      "side": 1,
+      "message": "Can we categorize the css styles?\nI guess .completed fit here better than .flake-trend.",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 5
+      },
+      "revId": "5ab8048aff848e678249728a90eede048329a715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06c4e2b4_b7ccdae4",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-12T17:14:20Z",
+      "side": 1,
+      "message": "Can we do $(\u0027#id\u0027).attr(\u0027class\u0027, (findit.buildLevelAnalysisStatus || \u0027\u0027).toLowerCase())",
+      "range": {
+        "startLine": 348,
+        "startChar": 8,
+        "endLine": 348,
+        "endChar": 65
+      },
+      "revId": "5ab8048aff848e678249728a90eede048329a715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d04517b8_dae0147f",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 1
