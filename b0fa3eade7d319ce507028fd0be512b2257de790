@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba9a1bc7_c84e31b4",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/distribution.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-09-13T00:46:57Z",
+      "side": 1,
+      "message": "nit: this should have 4-space indentation, or put the first condition on the same line as the \"return (\" like you\u0027ve done in metrics.py below, and align everything with the (",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 6
+      },
+      "revId": "b0fa3eade7d319ce507028fd0be512b2257de790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf37579e_ebfc86d4",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131920
+      },
+      "writtenOn": "2017-09-13T00:46:57Z",
+      "side": 1,
+      "message": "nit: move the \"and\" onto the line above to match distribution.py",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 37,
+        "endChar": 15
+      },
+      "revId": "b0fa3eade7d319ce507028fd0be512b2257de790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
