@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "433a06c2_f5aff51d",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-09-13T21:12:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc8b5100_65e635d5",
+      "range": {
+        "startLine": 204,
+        "startChar": 28,
+        "endLine": 204,
+        "endChar": 45
+      },
+      "revId": "29e262923530b24691c25f652c4ccde6ef3a13a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ae33fe6_da3e938f",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2017-09-13T19:05:50Z",
       "side": 1,
       "message": "a user may close the context passed in NewBatchUploader. I think the user would treat such action as cancellation/stopping of the uploading.\n\nPlease move the code from Close() to after the loop, so that we do the final actions when this loop is over. That would make Close() unnecessary which is good, because it reduces the API surface.\n\nIt also makes stopc unnecessary because this loop is stopped when context is cancelled.",
+      "revId": "29e262923530b24691c25f652c4ccde6ef3a13a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9355c652_0603db2b",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-09-13T21:12:04Z",
+      "side": 1,
+      "message": "Does that make sense for long running processes that might want to stop uploading, but not cancel context?",
+      "parentUuid": "4ae33fe6_da3e938f",
       "revId": "29e262923530b24691c25f652c4ccde6ef3a13a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -56,6 +98,24 @@
       "revId": "29e262923530b24691c25f652c4ccde6ef3a13a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e82f8b41_e606419f",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-09-13T21:12:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fae5cd84_22475740",
+      "revId": "29e262923530b24691c25f652c4ccde6ef3a13a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
