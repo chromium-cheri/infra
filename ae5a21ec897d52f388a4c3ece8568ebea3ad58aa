@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cb2a54f_b7fb2fd5",
+        "filename": "go/src/infra/tricium/analyzers/hello/hello.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-09-13T17:26:05Z",
+      "side": 1,
+      "message": "it might make sense to have a `func MustWrite(*Data_Results)` method in the tricium package that does all of this, since we don\u0027t expect any of these steps to fail, and there\u0027s no reasonable error handling strategy for analyzers anyway. Then the whole program would be:\n\n  tricium.MustWrite(\u0026tricium.Data_Results{...})",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 2
+      },
+      "revId": "ae5a21ec897d52f388a4c3ece8568ebea3ad58aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
