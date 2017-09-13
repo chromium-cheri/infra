@@ -17,11 +17,9 @@ import (
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/gae/service/info"
 	tq "go.chromium.org/gae/service/taskqueue"
-	"go.chromium.org/gae/service/urlfetch"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
-	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 )
 
@@ -34,6 +32,7 @@ var (
 		"Number of alerts generated.",
 		nil,
 		field.String("tree"))
+	logdiffWhitelist = map[string]bool{"chromium": true, "chromium.perf": true, "android": true}
 )
 
 var errStatus = func(c context.Context, w http.ResponseWriter, status int, msg string) {
@@ -59,20 +58,25 @@ func GetAnalyzeHandler(ctx *router.Context) {
 
 	gkRules, err := getGatekeeperRules(c)
 	if err != nil {
-		logging.Errorf(c, "error getting gatekeeper rules: %v", err)
-		errStatus(c, w, http.StatusInternalServerError, err.Error())
+		errf := fmt.Sprintf("error getting gatekeeper rules: %v", err)
+		logging.Errorf(c, errf)
+		errStatus(c, w, http.StatusInternalServerError, errf)
 		return
 	}
 
 	trees, err := getGatekeeperTrees(c)
 	if err != nil {
-		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("getting gatekeeper trees: %v", err))
+		errf := fmt.Sprintf("getting gatekeeper trees: %v", err)
+		logging.Errorf(c, errf)
+		errStatus(c, w, http.StatusInternalServerError, errf)
 		return
 	}
 
 	treeCfgs, ok := trees[tree]
 	if !ok {
-		errStatus(c, w, http.StatusNotFound, fmt.Sprintf("unrecoginzed tree: %s", tree))
+		errf := fmt.Sprintf("unrecoginzed tree: %s", tree)
+		logging.Errorf(c, errf)
+		errStatus(c, w, http.StatusNotFound, errf)
 		return
 	}
 
@@ -80,23 +84,8 @@ func GetAnalyzeHandler(ctx *router.Context) {
 
 	a := analyzer.New(5, 100)
 	a.Gatekeeper = gkRules
-
-	if client.GetReader(c) == nil {
-		transport, err := auth.GetRPCTransport(c, auth.AsSelf, auth.WithScopes("https://www.googleapis.com/auth/gerritcodereview", "https://www.googleapis.com/auth/userinfo.email"))
-		if err != nil {
-			errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error getting transport: %v", err))
-			return
-		}
-
-		c = urlfetch.Set(c, transport)
-
-		miloReader := client.GetMilo(c)
-
-		memcachingReader := client.NewMemcacheReader(miloReader)
-		c = client.WithReader(c, memcachingReader)
-	}
-
 	alerts := []messages.Alert{}
+
 	for _, treeCfg := range treeCfgs {
 		logging.Debugf(c, "Getting compressed master json for %d masters", len(treeCfg.Masters))
 
@@ -142,11 +131,13 @@ func GetAnalyzeHandler(ctx *router.Context) {
 		RevisionSummaries: map[string]messages.RevisionSummary{},
 		Alerts:            alerts,
 	}); err != nil {
-		logging.Errorf(c, "error storing alerts: %v", err)
-		errStatus(c, w, http.StatusInternalServerError, err.Error())
+		errf := fmt.Sprintf("error storing alerts: %v", err)
+		logging.Errorf(c, errf)
+		errStatus(c, w, http.StatusInternalServerError, errf)
 	}
-	if tree == "chromium" {
+	if logdiffWhitelist[tree] {
 		if err := enqueueLogDiffTask(c, alerts); err != nil {
+			logging.Errorf(c, err.Error())
 			errStatus(c, w, http.StatusInternalServerError, err.Error())
 		}
 	}
