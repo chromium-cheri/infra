@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5be98c63_1055dc43",
+        "filename": "go/src/infra/libs/eventupload/eventupload_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-13T19:09:25Z",
+      "side": 1,
+      "message": "nit: please move go.chromium.org import to a separate import block, b/c it is 1st party",
+      "revId": "26bff4b19f72933cefa5a5ee8783fd8f8cfb7e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
