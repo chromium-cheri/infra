@@ -10,8 +10,8 @@ from gae_libs.pipeline_wrapper import BasePipeline
 from gae_libs.pipeline_wrapper import pipeline
 from libs import analysis_status
 from model.flake.flake_swarming_task import FlakeSwarmingTask
-from waterfall.flake import flake_analysis_util
-from waterfall.flake import flake_constants
+from services.flake_failure import flake_failure_analysis
+from services.flake_failure import flake_failure_constants
 from waterfall.flake.save_last_attempted_swarming_task_id_pipeline import (
     SaveLastAttemptedSwarmingTaskIdPipeline)
 from waterfall.flake.update_flake_analysis_data_points_pipeline import (

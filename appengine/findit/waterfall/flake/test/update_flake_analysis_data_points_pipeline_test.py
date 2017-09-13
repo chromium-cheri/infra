@@ -11,9 +11,9 @@ from libs import analysis_status
 from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.flake.master_flake_analysis import DataPoint
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
+from services.flake_failure import flake_failure_constants
 from waterfall import build_util
 from waterfall.build_info import BuildInfo
-from waterfall.flake import flake_constants
 from waterfall.flake import update_flake_analysis_data_points_pipeline
 from waterfall.flake.update_flake_analysis_data_points_pipeline import (
     UpdateFlakeAnalysisDataPointsPipeline)
@@ -37,7 +37,7 @@ class UpdateFlakeAnalysisDataPointsPipelineTest(wf_testcase.WaterfallTestCase):
     task = FlakeSwarmingTask.Create('m', 'b', 123, 's', 't')
     task.tries = 0
     self.assertEqual(
-        flake_constants.PASS_RATE_TEST_NOT_FOUND,
+        flake_failure_constants.PASS_RATE_TEST_NOT_FOUND,
         update_flake_analysis_data_points_pipeline._GetPassRate(task))
 
   def testGetPassRate(self):

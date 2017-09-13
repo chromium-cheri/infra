@@ -7,8 +7,8 @@ import mock
 
 from gae_libs.testcase import TestCase
 
+from services.flake_failure.normalized_data_point import NormalizedDataPoint
 from waterfall.flake import lookback_algorithm
-from waterfall.flake.flake_analysis_util import NormalizedDataPoint
 from waterfall.test.wf_testcase import DEFAULT_CONFIG_DATA
 
 

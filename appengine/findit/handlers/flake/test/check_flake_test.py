@@ -19,8 +19,8 @@ from model.flake.flake_try_job import FlakeTryJob
 from model.flake.flake_try_job_data import FlakeTryJobData
 from model.flake.master_flake_analysis import DataPoint
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
+from services.flake_failure import flake_failure_service
 from waterfall import buildbot
-from waterfall.flake import flake_analysis_service
 from waterfall.flake.recursive_flake_pipeline import RecursiveFlakePipeline
 from waterfall.test import wf_testcase
 
@@ -69,7 +69,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(
       check_flake.auth_util, 'GetUserEmail', return_value='email')
   @mock.patch.object(
-      flake_analysis_service, 'ScheduleAnalysisForFlake', return_value=False)
+      flake_failure_service, 'ScheduleAnalysisForFlake', return_value=False)
   @mock.patch.object(
       check_flake.token, 'ValidateAuthToken', return_value=(True, False))
   def testNotScheduleAnalysisButExistingAnalysisWasDeleted(self, *_):
@@ -121,7 +121,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(
       check_flake.auth_util, 'GetUserEmail', return_value='test@google.com')
   @mock.patch.object(
-      flake_analysis_service, 'ScheduleAnalysisForFlake', return_value=True)
+      flake_failure_service, 'ScheduleAnalysisForFlake', return_value=True)
   @mock.patch.object(
       check_flake.token, 'ValidateAuthToken', return_value=(True, False))
   def testCorpUserCanScheduleANewAnalysis(self, *_):
@@ -391,7 +391,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(
       check_flake.token, 'ValidateAuthToken', return_value=(True, False))
   @mock.patch.object(
-      flake_analysis_service, 'ScheduleAnalysisForFlake', return_value=False)
+      flake_failure_service, 'ScheduleAnalysisForFlake', return_value=False)
   def testRequestAnalysisWhenThereIsExistingAnalysis(self, *_):
     master_name = 'm'
     builder_name = 'b'
@@ -539,7 +539,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(
       check_flake.auth_util, 'GetUserEmail', return_value='test@google.com')
   @mock.patch.object(
-      flake_analysis_service, 'ScheduleAnalysisForFlake', return_value=False)
+      flake_failure_service, 'ScheduleAnalysisForFlake', return_value=False)
   @mock.patch.object(
       check_flake.token, 'ValidateAuthToken', return_value=(True, False))
   def testRequestUnsupportedAnalysis(self, *_):
@@ -591,7 +591,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
       return_value=[[12345, 0.9, '1', 100, 'git_hash_2', 12344, 'git_hash_1']])
   @mock.patch.object(users, 'is_current_user_admin', return_value=True)
   @mock.patch.object(
-      flake_analysis_service, 'ScheduleAnalysisForFlake', return_value=True)
+      flake_failure_service, 'ScheduleAnalysisForFlake', return_value=True)
   def testGetTriageHistory(self, *_):
     master_name = 'm'
     builder_name = 'b'

@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 """Constants used for flake analysis."""
+
 # Used to calculate the time between retries when we try the analysis
 # during off-peak hours.
 BASE_COUNT_DOWN_SECONDS = 2 * 60

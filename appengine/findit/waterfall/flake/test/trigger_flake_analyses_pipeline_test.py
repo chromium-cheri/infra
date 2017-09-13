@@ -7,7 +7,7 @@ import mock
 from gae_libs.pipeline_wrapper import pipeline_handlers
 from model.wf_analysis import WfAnalysis
 from model.wf_swarming_task import WfSwarmingTask
-from waterfall.flake import flake_analysis_service
+from services.flake_failure import flake_failure_service
 from waterfall.flake.trigger_flake_analyses_pipeline import (
     TriggerFlakeAnalysesPipeline)
 from waterfall.test import wf_testcase
@@ -37,7 +37,7 @@ class TriggerFlakeAnalysesPipelineTest(wf_testcase.WaterfallTestCase):
     swarming_task.put()
 
     with mock.patch.object(
-        flake_analysis_service,
+        flake_failure_service,
         'ScheduleAnalysisForFlake') as (mocked_ScheduleAnalysisForFlake):
       pipeline = TriggerFlakeAnalysesPipeline()
       pipeline.run(master_name, builder_name, build_number)

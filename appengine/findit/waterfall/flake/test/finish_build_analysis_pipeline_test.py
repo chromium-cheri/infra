@@ -13,8 +13,8 @@ from libs import time_util
 from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.flake.master_flake_analysis import DataPoint
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
+from services.flake_failure import flake_failure_constants
 from waterfall.flake import confidence
-from waterfall.flake import flake_constants
 from waterfall.flake import finish_build_analysis_pipeline
 from waterfall.flake.finish_build_analysis_pipeline import (
     FinishBuildAnalysisPipeline)
@@ -99,7 +99,7 @@ class FinishBuildAnalysisPipelineTest(wf_testcase.WaterfallTestCase):
     analysis.data_points = [
         DataPoint.Create(pass_rate=0.7, build_number=123),
         DataPoint.Create(
-            pass_rate=flake_constants.PASS_RATE_TEST_NOT_FOUND,
+            pass_rate=flake_failure_constants.PASS_RATE_TEST_NOT_FOUND,
             build_number=122)
     ]
     self.assertEqual(1.0,

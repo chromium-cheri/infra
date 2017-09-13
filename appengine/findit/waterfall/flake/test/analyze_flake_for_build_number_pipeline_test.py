@@ -14,14 +14,12 @@ from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.flake.master_flake_analysis import DataPoint
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from model.wf_swarming_task import WfSwarmingTask
-
+from services.flake_failure import flake_failure_analysis
+from services.flake_failure import flake_failure_constants
 from waterfall.flake import confidence
 from waterfall import swarming_util
-from waterfall.flake import flake_constants
-from waterfall.flake import flake_analysis_util
 from waterfall.flake import lookback_algorithm
 from waterfall.flake import analyze_flake_for_build_number_pipeline
-
 from waterfall.flake.analyze_flake_for_build_number_pipeline import (
     AnalyzeFlakeForBuildNumberPipeline)
 from waterfall.flake.save_last_attempted_swarming_task_id_pipeline import (
@@ -41,7 +39,7 @@ class AnalyzeFlakeForBuildNumberPipelineTest(wf_testcase.WaterfallTestCase):
   app_module = pipeline_handlers._APP
 
   @mock.patch.object(
-      flake_analysis_util, 'GetIterationsToRerun', return_value=30)
+      flake_failure_analysis, 'GetIterationsToRerun', return_value=30)
   def testAnalyzeFlakeForBuildNumberPipeline(self, _):
     master_name = 'm'
     builder_name = 'b'
@@ -106,7 +104,7 @@ class AnalyzeFlakeForBuildNumberPipelineTest(wf_testcase.WaterfallTestCase):
     self.execute_queued_tasks()
 
   @mock.patch.object(
-      flake_analysis_util, 'GetIterationsToRerun', return_value=30)
+      flake_failure_analysis, 'GetIterationsToRerun', return_value=30)
   def testAnalyzeFlakeForBuildNumberPipelineWithRerun(self, _):
     master_name = 'm'
     builder_name = 'b'
