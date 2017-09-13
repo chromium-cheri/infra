@@ -45,7 +45,7 @@ func TestClose(t *testing.T) {
 
 	Convey("Test Close", t, func() {
 		u := make(mockUploader, 1)
-		bu, err := NewBatchUploader(u)
+		bu, err := NewBatchUploader(context.Background(), u, make(chan time.Time))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -57,21 +57,19 @@ func TestClose(t *testing.T) {
 			}
 		}()
 
-		bu.TickC = make(chan time.Time)
-
 		Convey("Expect Stage to add event to pending queue", func() {
-			bu.Stage(context.Background(), fakeEvent{})
+			bu.Stage(fakeEvent{})
 			So(bu.pending, ShouldHaveLength, 1)
 		})
 
 		Convey("Expect Close to flush pending queue", func() {
-			bu.Stage(context.Background(), fakeEvent{})
+			bu.Stage(fakeEvent{})
 			bu.Close(context.Background())
 			closed = true
 			So(bu.pending, ShouldHaveLength, 0)
 			So(u, shouldHavePut, []fakeEvent{{}})
 			So(bu.closed, ShouldBeTrue)
-			So(func() { bu.Stage(context.Background(), fakeEvent{}) }, ShouldPanic)
+			So(func() { bu.Stage(fakeEvent{}) }, ShouldPanic)
 		})
 	})
 }
@@ -81,16 +79,14 @@ func TestUpload(t *testing.T) {
 
 	Convey("Test Upload", t, func() {
 		u := make(mockUploader, 1)
-		bu, err := NewBatchUploader(&u)
+		tickc := make(chan time.Time)
+		bu, err := NewBatchUploader(context.Background(), &u, tickc)
 		if err != nil {
 			t.Fatal(err)
 		}
 		defer bu.Close(context.Background())
 
-		tickc := make(chan time.Time)
-		bu.TickC = tickc
-
-		bu.Stage(context.Background(), fakeEvent{})
+		bu.Stage(fakeEvent{})
 		Convey("Expect Put to wait for tick to call upload", func() {
 			So(u, ShouldHaveLength, 0)
 			tickc <- time.Time{}
@@ -184,7 +180,7 @@ func TestStage(t *testing.T) {
 
 	Convey("Stage can accept single events and slices of events", t, func() {
 		u := make(mockUploader, 1)
-		bu, err := NewBatchUploader(&u)
+		bu, err := NewBatchUploader(context.Background(), &u, make(chan time.Time))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -192,7 +188,7 @@ func TestStage(t *testing.T) {
 
 		for _, tc := range tcs {
 			Convey(fmt.Sprintf("Test %s", tc.desc), func() {
-				bu.Stage(context.Background(), tc.src)
+				bu.Stage(tc.src)
 				So(bu.pending, ShouldHaveLength, tc.wantLen)
 				So(bu.pending[len(bu.pending)-1], ShouldHaveSameTypeAs, fakeEvent{})
 			})
