@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5d39ad9b_95e8ba80",
+        "filename": "appengine/findit/services/flake_failure/flake_failure_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-13T00:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51db52e5_610d35df",
+      "range": {
+        "startLine": 78,
+        "startChar": 33,
+        "endLine": 78,
+        "endChar": 38
+      },
+      "revId": "86ac52fd2e9f4f878b30e92471319e2e7ec102f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6e200f8_82e1841b",
         "filename": "appengine/findit/services/flake_failure/flake_failure_analysis.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "86ac52fd2e9f4f878b30e92471319e2e7ec102f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00973e3e_293a1c23",
+        "filename": "appengine/findit/services/flake_failure/flake_failure_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-13T00:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6e200f8_82e1841b",
+      "range": {
+        "startLine": 166,
+        "startChar": 5,
+        "endLine": 166,
+        "endChar": 10
+      },
+      "revId": "86ac52fd2e9f4f878b30e92471319e2e7ec102f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "be17b5b0_bbcc8c53",
+        "filename": "appengine/findit/services/flake_failure/flake_failure_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-13T00:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a93d9673_42b90170",
+      "range": {
+        "startLine": 194,
+        "startChar": 68,
+        "endLine": 194,
+        "endChar": 73
+      },
+      "revId": "86ac52fd2e9f4f878b30e92471319e2e7ec102f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0880d8b1_83a03178",
         "filename": "appengine/findit/services/flake_failure/flake_failure_analysis.py",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "5362390d_857b2ba6",
+        "filename": "appengine/findit/services/flake_failure/flake_failure_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-13T00:21:03Z",
+      "side": 1,
+      "message": "Interesting thought. I\u0027ll need to rework this a bit to see what works best. Either way I don\u0027t think it belongs in this CL which is simply moving it from one place to another. \n\nAs for the solution. I think a good idea is to set the base running time for a swarming task to 30mins, and see how many iterations we can fit inside that. wdyt?",
+      "parentUuid": "0880d8b1_83a03178",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 23
+      },
+      "revId": "86ac52fd2e9f4f878b30e92471319e2e7ec102f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4a7356d_c74cc2c0",
         "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "86ac52fd2e9f4f878b30e92471319e2e7ec102f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97ba179a_59efbb3e",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-13T00:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4a7356d_c74cc2c0",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 57
+      },
+      "revId": "86ac52fd2e9f4f878b30e92471319e2e7ec102f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
