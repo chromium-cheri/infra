@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc8b5100_65e635d5",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-13T19:05:50Z",
+      "side": 1,
+      "message": "supernit: i think this part is somewhat obvious from the context (type BatchUploader)",
+      "range": {
+        "startLine": 204,
+        "startChar": 28,
+        "endLine": 204,
+        "endChar": 45
+      },
+      "revId": "29e262923530b24691c25f652c4ccde6ef3a13a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ae33fe6_da3e938f",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-13T19:05:50Z",
+      "side": 1,
+      "message": "a user may close the context passed in NewBatchUploader. I think the user would treat such action as cancellation/stopping of the uploading.\n\nPlease move the code from Close() to after the loop, so that we do the final actions when this loop is over. That would make Close() unnecessary which is good, because it reduces the API surface.\n\nIt also makes stopc unnecessary because this loop is stopped when context is cancelled.",
+      "revId": "29e262923530b24691c25f652c4ccde6ef3a13a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fae5cd84_22475740",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-13T19:05:50Z",
+      "side": 1,
+      "message": "please document what ctx is used for.\nif you agree with my suggestions above, please document what happens when context is cancelled, and why a user want to cancel it.",
+      "revId": "29e262923530b24691c25f652c4ccde6ef3a13a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59a4211b_cc945b69",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-13T19:05:50Z",
+      "side": 1,
+      "message": "i think this method is unnecessary now.",
+      "revId": "29e262923530b24691c25f652c4ccde6ef3a13a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
