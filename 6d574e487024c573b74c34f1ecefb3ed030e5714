@@ -1,0 +1,233 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f44d0b32_1f3d3272",
+        "filename": "appengine/findit/services/flake_failure/flake_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-13T17:21:47Z",
+      "side": 1,
+      "message": "optional: it looks like this can live in master_flake_analysis itself, so the calling code can call analaysis.UpdateIterationsToRerun(200) or something",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "6d574e487024c573b74c34f1ecefb3ed030e5714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20c8d25b_8ad2ede6",
+        "filename": "appengine/findit/services/flake_failure/flake_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-13T17:21:47Z",
+      "side": 1,
+      "message": "nit: move this to a private constant",
+      "revId": "6d574e487024c573b74c34f1ecefb3ed030e5714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f06f8cb0_b5f20c29",
+        "filename": "appengine/findit/services/flake_failure/flake_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-13T17:21:47Z",
+      "side": 1,
+      "message": "nit: source.lower() to be safe",
+      "revId": "6d574e487024c573b74c34f1ecefb3ed030e5714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22f1fd51_4cb80a23",
+        "filename": "appengine/findit/services/flake_failure/flake_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-13T17:21:47Z",
+      "side": 1,
+      "message": "rename remaining_iterations",
+      "revId": "6d574e487024c573b74c34f1ecefb3ed030e5714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c4d6583_f614f5b7",
+        "filename": "appengine/findit/services/flake_failure/flake_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-13T17:21:47Z",
+      "side": 1,
+      "message": "thinking more on this, we can get 0 from the above by passing 0 in for iterations. Why would we ever pass 0 though, shouldn\u0027t the analysis be done by that stage and never call into here? What I\u0027m concerned with is we hit a case where somehow we\u0027re always returning 1 iteration to run at a time.\n\nSince this is a refactor CL we can address the fix (if needed) for another CL",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 44
+      },
+      "revId": "6d574e487024c573b74c34f1ecefb3ed030e5714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94452657_e322fbad",
+        "filename": "appengine/findit/services/flake_failure/flake_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-13T17:21:47Z",
+      "side": 1,
+      "message": "optional: How do you feel about making this a member function of master_flake_analysis?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 32
+      },
+      "revId": "6d574e487024c573b74c34f1ecefb3ed030e5714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc8d3bab_d0e1dbc6",
+        "filename": "appengine/findit/services/flake_failure/flake_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-13T17:21:47Z",
+      "side": 1,
+      "message": "\u003c or \u003c\u003d?",
+      "revId": "6d574e487024c573b74c34f1ecefb3ed030e5714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbfd8446_e5cd993b",
+        "filename": "appengine/findit/services/flake_failure/flake_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-13T17:21:47Z",
+      "side": 1,
+      "message": "\u003e or \u003e\u003d?",
+      "range": {
+        "startLine": 158,
+        "startChar": 72,
+        "endLine": 158,
+        "endChar": 73
+      },
+      "revId": "6d574e487024c573b74c34f1ecefb3ed030e5714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdd47dce_eb10fef9",
+        "filename": "appengine/findit/services/flake_failure/flake_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-13T17:21:47Z",
+      "side": 1,
+      "message": "Originally this function was designed around \"if any error in swarming tasks is encountered, abort the whole analysis\". Since there\u0027s now retry logic for swarming tasks, how about include a comment that this function should only be called when giving up?",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 68
+      },
+      "revId": "6d574e487024c573b74c34f1ecefb3ed030e5714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "263487a8_269b8418",
+        "filename": "appengine/findit/services/flake_failure/normalized_data_point.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-13T17:21:47Z",
+      "side": 1,
+      "message": "nit: is this - needed?",
+      "range": {
+        "startLine": 7,
+        "startChar": 44,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "6d574e487024c573b74c34f1ecefb3ed030e5714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7759fe73_635f5f6b",
+        "filename": "appengine/findit/services/flake_failure/normalized_data_point.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-13T17:21:47Z",
+      "side": 1,
+      "message": "From discussion in another CL a while back I think the sorting should be handled by the calling function in case it doesn\u0027t want the data points sorted just yet",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 79
+      },
+      "revId": "6d574e487024c573b74c34f1ecefb3ed030e5714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
