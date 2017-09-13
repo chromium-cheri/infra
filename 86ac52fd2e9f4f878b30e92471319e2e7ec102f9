@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "4231af2c_39dc5cae",
+        "filename": "appengine/findit/services/flake_failure/flake_failure_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-13T07:28:02Z",
+      "side": 1,
+      "message": "That\u0027s a good idea.\n\nBut I would do 60 minutes and run as many iterations as possible within that, unless it is obviously no need to run that many iterations. This could avoid too many separate Swarming tasks with overhead in downloading test binary/data in each task, while we could still avoid the timeout for too many iterations like 400. For unittests like base_unittests, IMO we could run 400 iterations in a single Swarming task, but for end-to-end tests like browser_tests/interactive_ui, we would need multiple Swarming tasks in most cases.\n\nI agree that it is better to be in a separate CL. You may create a bug for this.",
+      "parentUuid": "5362390d_857b2ba6",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 23
+      },
+      "revId": "86ac52fd2e9f4f878b30e92471319e2e7ec102f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4a7356d_c74cc2c0",
         "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
         "patchSetId": 1
