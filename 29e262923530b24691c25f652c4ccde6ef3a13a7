@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "5a4f8ede_e63db83c",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-13T23:17:48Z",
+      "side": 1,
+      "message": "I cannot imagine such a user case. A typical way to cancel a specific process is to derive a new context and pass it to the process you are canceling.\n\n  ctxUploder, cancelUploading :\u003d context.WithCancel(c)\n  uploader :\u003d eventupload.NewBatchUploader(ctxUploader, ....)",
+      "parentUuid": "9355c652_0603db2b",
+      "revId": "29e262923530b24691c25f652c4ccde6ef3a13a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fae5cd84_22475740",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 1

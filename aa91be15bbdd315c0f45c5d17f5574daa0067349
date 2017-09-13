@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7af83d06_a214950f",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-13T23:17:48Z",
+      "side": 1,
+      "message": "nit: goroutine",
+      "range": {
+        "startLine": 252,
+        "startChar": 66,
+        "endLine": 252,
+        "endChar": 76
+      },
+      "revId": "aa91be15bbdd315c0f45c5d17f5574daa0067349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db1fe0de_28738999",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-13T23:17:48Z",
+      "side": 1,
+      "message": "users don\u0027t know what is upload(). It is not a part of the API, we should not be mentioning it. But we can mention u, which is a part of the API.",
+      "range": {
+        "startLine": 252,
+        "startChar": 22,
+        "endLine": 252,
+        "endChar": 30
+      },
+      "revId": "aa91be15bbdd315c0f45c5d17f5574daa0067349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d3ec564_2e2cbda0",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-13T23:17:48Z",
+      "side": 1,
+      "message": "please put this paragraph before the previous one, so the their order matches the order of parameters",
+      "revId": "aa91be15bbdd315c0f45c5d17f5574daa0067349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
