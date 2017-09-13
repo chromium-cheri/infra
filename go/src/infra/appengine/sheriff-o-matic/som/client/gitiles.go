@@ -50,11 +50,13 @@ func GetGitilesCached(c context.Context, URL string) ([]byte, error) {
 // GetGitiles fetches gitiles raw text content with requried authentication headers.
 // Note that this currently only works from AppEngine due to gaeauth dependencies.
 func GetGitiles(c context.Context, URL string) ([]byte, error) {
-	token, err := client.GetAccessToken(c, []string{gitilesScope})
+	token, err := client.GetAccessToken(c, []string{"https://www.googleapis.com/auth/userinfo.email", gitilesScope})
 	if err != nil {
 		logging.Errorf(c, "getting access token: %v", err)
 		return nil, err
 	}
+
+	logging.Errorf(c, "gitiles token: %v", token)
 
 	trans := auth.NewModifyingTransport(urlfetch.Get(c), func(req *http.Request) error {
 		req.Header.Add("Authorization", fmt.Sprintf("Bearer %s", token.AccessToken))
