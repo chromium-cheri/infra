@@ -19,7 +19,6 @@ import (
 	"bytes"
 	"net/http"
 	"sync"
-	"sync/atomic"
 	"time"
 
 	"golang.org/x/net/context"
@@ -118,6 +117,8 @@ type fetchGroup struct {
 	sync.Mutex
 	group
 	accepted bool // true if this group is counted as trustworthy
+	done     chan struct{}
+	err      error
 }
 
 // locked calls f under lock.
@@ -145,7 +146,7 @@ func (f *fetcher) Fetch(c context.Context) ([]*group, error) {
 	// - stop fetching LUCI builds when maxGroups groups are collected
 
 	const luciBatchSize = 100
-	// luciBuilds channel controls the lifetime of joinBuilds call (below).
+	// luciBuilds channel controls the lifetime of fetchGroups call (below).
 	luciBuilds := make(buildChan, luciBatchSize)
 	// calling cancelLUCIFetcher will cause luciBuilds to close.
 	luciFetchCtx, cancelLUCIFetcher := context.WithCancel(c)
@@ -159,9 +160,9 @@ func (f *fetcher) Fetch(c context.Context) ([]*group, error) {
 		}
 	}()
 
-	// joinBuilds will return when luciBuilds channel is closed.
+	// fetchGroups will return when luciBuilds channel is closed.
 	// cancelLUCIFetcher causes luciBuilds channel to close.
-	result, err := f.joinBuilds(c, luciBuilds, cancelLUCIFetcher)
+	result, err := f.fetchGroups(c, luciBuilds, cancelLUCIFetcher)
 	// All goroutine defined above must exit by this time.
 	switch {
 	case err != nil:
@@ -233,80 +234,126 @@ func (f *fetcher) fetchLUCIBuilds(c context.Context, builds buildChan) error {
 	return searchErr
 }
 
-// joinBuilds listens to luciBuilds channel and for each buildset fetches
-// Buildbot builds. It returns all build groups it finds as soon as minimum
+// fetchGroups listens to luciBuilds channel and for each new buildset fetches
+// all LUCI and Buildbot builds. It returns all build groups it finds as soon as minimum
 // number of trustworthy groups is reached.
-func (f *fetcher) joinBuilds(c context.Context, luciBuilds buildChan, stop func()) ([]*group, error) {
-	var trustworthyGroups int32
-	considerStopping := func(i *fetchGroup) {
-		if !i.accepted && i.trustworthy() {
-			i.accepted = true
-			if atomic.AddInt32(&trustworthyGroups, 1) >= int32(f.MaxGroups) {
-				stop()
-			}
-		}
+// The order of groups corresponds to the order of luciBuilds.
+// This function is deterministic.
+//
+// cancel must cancel the goroutine sending to luciBuilds.
+func (f *fetcher) fetchGroups(c context.Context, luciBuilds buildChan, cancel context.CancelFunc) ([]*group, error) {
+	// make `cancel` cancel c too
+	origCancel := cancel
+	c, cancelC := context.WithCancel(c)
+	cancel = func() {
+		origCancel()
+		cancelC()
 	}
 
-	var result []*group
-	groups := map[string]*fetchGroup{} // both map and group key is buildset
+	groupC := make(chan *fetchGroup, 1)
+	go func() {
+		// this goroutine is referred to as "fetcher goroutine"
 
-	// this loop stops when luciBuilds is closed, which is caused by calling
-	// stop().
-	err := parallel.WorkPool(10, func(work chan<- func() error) {
-		for b := range luciBuilds {
-			buildSet := bbutil.BuildSet(b)
-			if buildSet == "" {
-				logging.Debugf(c, "skipped build %d: no buildset tag", b.Id)
-				continue
-			}
+		defer close(groupC)
+		// this loop stops when luciBuilds is closed, which is caused by calling
+		// cancel().
+		parallel.WorkPool(10, func(work chan<- func() error) {
+			seen := map[string]*fetchGroup{} // both map and group key is buildset
+			for b := range luciBuilds {
+				if c.Err() != nil {
+					return
+				}
+				buildSet := bbutil.BuildSet(b)
+				if buildSet == "" {
+					logging.Debugf(c, "skipped build %d: no buildset tag", b.Id)
+					continue
+				}
 
-			g := groups[buildSet]
-			if g == nil {
+				g := seen[buildSet]
+				if g != nil {
+					continue // we've already started processing this group
+				}
+
 				g = &fetchGroup{}
+				g.done = make(chan struct{})
 				g.Key = buildSet
 				g.KeyURL = buildset.Parse(buildSet).URL()
-				groups[buildSet] = g
-				result = append(result, &g.group)
+				seen[buildSet] = g
+				groupC <- g
 
-				// start fetching Buildbot builds for the same buildset.
+				// start fetching builds for this group.
 				work <- func() error {
-					if c.Err() != nil {
-						return c.Err() // exit early
+					defer close(g.done)
+					if c.Err() == nil {
+						f.fetchGroup(c, g) // writes error to g.err
 					}
-
-					req := f.Buildbucket.Search()
-					req.Bucket(f.BuildbotBucket)
-					req.Status(bbutil.StatusCompleted)
-					req.Tag(
-						bbutil.FormatTag("builder", f.Builder),
-						bbutil.FormatTag(bbutil.TagBuildSet, buildSet))
-					builds, err := bbutil.SearchAll(c, req, f.MinCreationDate)
-					if err != nil {
-						// cancel LUCI build fetcher, which will close
-						// luciBuilds channel, which will stop the work
-						// generator.
-						stop()
-						return err
-					}
-
-					g.locked(func() {
-						g.Buildbot = builds
-						g.Buildbot.reverse()
-						considerStopping(g)
-					})
 					return nil
 				}
 			}
+		})
+	}()
 
-			g.locked(func() {
-				// temporarily add in the reverse order
-				g.LUCI = append(g.LUCI, b)
-				considerStopping(g)
-			})
+	var result []*group
+	var err error
+
+loop:
+	for g := range groupC {
+		select {
+		case <-c.Done():
+			// the fetcher goroutine will stop on its own, since it checks c.Err
+			return result, c.Err()
+
+		case <-g.done:
+			if g.err != nil {
+				err = g.err
+				cancel()
+				break loop
+			}
+			if g.trustworthy() {
+				result = append(result, &g.group)
+				if len(result) > f.MaxGroups {
+					cancel()
+					break loop
+				}
+			}
 		}
-	})
-	for _, g := range result {
-		g.LUCI.reverse()
+	}
+	for range groupC {
+		// drain/wait for the fetcher goroutine
 	}
 	return result, err
+}
+
+func (f *fetcher) fetchGroup(c context.Context, g *fetchGroup) {
+	var wg sync.WaitGroup
+	var muErr sync.Mutex
+
+	initSide := func(bucket string, side *groupSide) {
+		defer wg.Done()
+		req := f.Buildbucket.Search()
+		req.Bucket(bucket)
+		req.Status(bbutil.StatusCompleted)
+		req.Tag(
+			bbutil.FormatTag("builder", f.Builder),
+			bbutil.FormatTag(bbutil.TagBuildSet, g.Key))
+		builds, err := bbutil.SearchAll(c, req, f.MinCreationDate)
+		if err != nil {
+			muErr.Lock()
+			if g.err == nil {
+				g.err = err
+			}
+			muErr.Unlock()
+			return
+		}
+
+		for i := 0; i < len(builds)/2; i++ {
+			builds[i], builds[len(builds)-1-i] = builds[len(builds)-1-i], builds[i]
+		}
+		*side = groupSide(builds)
+	}
+
+	wg.Add(2)
+	go initSide(f.BuildbotBucket, &g.Buildbot)
+	go initSide(f.LUCIBucket, &g.LUCI)
+	wg.Wait()
 }
