@@ -261,6 +261,14 @@ class SupportPrefix(util.ModuleShim):
                                  configure_args=configure_args, deps=deps,
                                  shared_deps=shared_deps)
 
+  def ensure_pcre(self):
+    return self._generic_build(
+        'pcre', 'version:8.41',
+        configure_args=[
+          '--enable-static',
+          '--disable-shared',
+        ])
+
   def ensure_pcre2(self):
     return self._generic_build(
         'pcre2',
