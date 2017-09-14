@@ -21,6 +21,22 @@ indexes:
   - name: status
   - name: create_time
 
+# luci-migration app needs to find all status=COMPLETED builds in
+# in a given bucket+builder for last N days/builds.
+# Without a custom index, datastore uses merge-join when filtering by these
+# three properties.
+# We use same builder names on LUCI and Buildbot, and vast majority of builds
+# with builder=x have bucket=master.something while merge-join
+# is joining them with bucket=luci.something.
+# If merge-join reaches the point back in time when we started scheduling
+# builder=x, bucket=luci.something builds, it continues joining until it
+# times out. To prevent that, we need a custom index.
+- kind: Build
+  properties:
+  - name: bucket
+  - name: tags  # builder filtering
+  - name: status
+
 # Build lease/start latency monitoring.
 - kind: Build
   properties:
