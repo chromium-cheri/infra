@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "b573535c_44cbd91c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T23:39:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d7cb7789_a1b47d17",
+      "revId": "566b7f539a28c1a008f5892486339a7461798b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c110b855_4676430a",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier_test.go",
         "patchSetId": 3
@@ -107,6 +125,30 @@
       "side": 1,
       "message": "The state is loaded by each request, so anything left there by the previous request would be ignored. Only one request at a time is served by each instance, so no race condition applies. Right?",
       "parentUuid": "c110b855_4676430a",
+      "range": {
+        "startLine": 92,
+        "startChar": 35,
+        "endLine": 92,
+        "endChar": 40
+      },
+      "revId": "566b7f539a28c1a008f5892486339a7461798b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efb690c3_6acf2db2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T23:39:46Z",
+      "side": 1,
+      "message": "According to https://cloud.google.com/appengine/docs/standard/go/config/appref#scaling_elements, an instance could handle 8 requests concurrently.\nAs this endpoint it is only hit by cron job or manually by admin, it might be fine as is for most cases. But if two requests run at the same time, there is a race.",
+      "parentUuid": "0c604244_ae992490",
       "range": {
         "startLine": 92,
         "startChar": 35,
