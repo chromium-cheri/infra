@@ -72,6 +72,53 @@
     },
     {
       "key": {
+        "uuid": "bc397ac6_75945038",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T21:17:27Z",
+      "side": 1,
+      "message": "As discussed offline, 15 sgtm.",
+      "parentUuid": "d9ac6730_1340550d",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 29
+      },
+      "revId": "e289145cb5f64667882454de81c2c762f66e7ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71407834_7c1db9d1",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T21:17:27Z",
+      "side": 1,
+      "message": "Let\u0027s cap this to 3 hours, but still need to avoid too many iteration under that cap.",
+      "range": {
+        "startLine": 234,
+        "startChar": 5,
+        "endLine": 235,
+        "endChar": 79
+      },
+      "revId": "e289145cb5f64667882454de81c2c762f66e7ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a67f9c2a_523b7478",
         "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
         "patchSetId": 2
@@ -153,6 +200,30 @@
       "side": 1,
       "message": "Can you clarify a bit on this please?",
       "parentUuid": "d2016faa_666a402a",
+      "range": {
+        "startLine": 65,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 39
+      },
+      "revId": "e289145cb5f64667882454de81c2c762f66e7ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa61185d_0e3e94ec",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T21:17:27Z",
+      "side": 1,
+      "message": "Sorry for the confusion.\n\nBut nvm, it turned out Findit already use all the timestamps like creation, started, completed and duration from the Swarming task. But just wondering whether duration is more accurate for test execution time. You may chat with maruel@ on this.\n\nhttps://apis-explorer.appspot.com/apis-explorer/?base\u003dhttps://chromium-swarm.appspot.com/_ah/api#p/swarming/v1/swarming.task.result?task_id\u003d3898a2abf28d2f10\u0026_h\u003d1\u0026\n\nhttps://cs.chromium.org/chromium/infra/appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py?l\u003d153",
+      "parentUuid": "90c5a355_4f49314f",
       "range": {
         "startLine": 65,
         "startChar": 27,
