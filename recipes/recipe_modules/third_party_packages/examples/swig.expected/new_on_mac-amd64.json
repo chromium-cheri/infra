@@ -336,6 +336,11 @@
       "--prefix=[START_DIR]/swig/_support/automake-1.15/prefix"
     ],
     "cwd": "[START_DIR]/swig/_support/automake-1.15/automake-1.15",
+    "env_prefixes": {
+      "PATH": [
+        "[START_DIR]/swig/_support/autoconf-2.69/prefix/bin"
+      ]
+    },
     "name": "automake-1.15.configure",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
@@ -347,6 +352,11 @@
       "install"
     ],
     "cwd": "[START_DIR]/swig/_support/automake-1.15/automake-1.15",
+    "env_prefixes": {
+      "PATH": [
+        "[START_DIR]/swig/_support/autoconf-2.69/prefix/bin"
+      ]
+    },
     "name": "automake-1.15.make",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"

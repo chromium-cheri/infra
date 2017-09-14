@@ -221,13 +221,14 @@ class SupportPrefix(util.ModuleShim):
     return self._build_openssl('version:0.9.8zh', shell=True)
 
   def _generic_build(self, name, tag, archive_name=None, configure_args=None,
-                     libs=None, deps=None, shared_deps=None):
+                     libs=None, deps=None, shared_deps=None, env_prefixes=None):
     def build_fn(prefix, _build_root):
-      self.m.step('configure', [
-        './configure',
-        '--prefix=%s' % (prefix,),
-      ] + (configure_args or []))
-      self.m.step('make', ['make', 'install'])
+      with self.m.context(env_prefixes=env_prefixes):
+        self.m.step('configure', [
+          './configure',
+          '--prefix=%s' % (prefix,),
+        ] + (configure_args or []))
+        self.m.step('make', ['make', 'install'])
     return Source(
         prefix=self._ensure_and_build_archive(
           name, tag, build_fn, archive_name=archive_name),
@@ -407,7 +408,9 @@ class SupportPrefix(util.ModuleShim):
     return self._generic_build('autoconf', 'version:2.69')
 
   def ensure_automake(self):
-    return self._generic_build('automake', 'version:1.15')
+    autoconf = self.ensure_autoconf()
+    return self._generic_build('automake', 'version:1.15',
+        env_prefixes={'PATH': [autoconf.bin_dir]})
 
   def ensure_gnu_sed(self):
     return self._generic_build('gnu_sed', 'version:4.2.2',
