@@ -22,6 +22,30 @@
       "revId": "f4dc71d00de65a8b6cb609733fee59db6b59c766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd82637b_4ac93f0e",
+        "filename": "appengine/findit/local_libs/git_checkout/local_git_repository.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-14T18:42:44Z",
+      "side": 1,
+      "message": "No, this is the local repo version of gitiles_repository.",
+      "parentUuid": "f6afb2ce_1e5cfc1c",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 59
+      },
+      "revId": "f4dc71d00de65a8b6cb609733fee59db6b59c766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
