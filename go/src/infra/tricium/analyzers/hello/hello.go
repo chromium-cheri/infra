@@ -17,7 +17,9 @@ func main() {
 			},
 		},
 	}
-	if err := tricium.WriteDataType(msg); err != nil {
+	path, err := tricium.WriteDataType(msg)
+	if err != nil {
 		panic(fmt.Sprintf("failed to run hello analyzer: %v", err))
 	}
+	fmt.Printf("Wrote Hello comment, path: %q\n", path)
 }
