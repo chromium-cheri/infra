@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b244db0_617a1bbe",
+        "filename": "go/src/infra/tricium/appengine/common/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-09-14T17:56:18Z",
+      "side": 1,
+      "message": "Don\u0027t forget to plan to de-hardcode these",
+      "revId": "8341a70c1377bac4ff6459a53610fbe48cf93fc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
