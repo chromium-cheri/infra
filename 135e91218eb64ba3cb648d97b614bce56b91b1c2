@@ -16,6 +16,52 @@
       "revId": "135e91218eb64ba3cb648d97b614bce56b91b1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e75b898_d697d56d",
+        "filename": "appengine/findit/waterfall/delay_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T20:41:25Z",
+      "side": 1,
+      "message": "You may start to use the new base async pipeline.",
+      "range": {
+        "startLine": 9,
+        "startChar": 20,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "135e91218eb64ba3cb648d97b614bce56b91b1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b22aa09_269620a9",
+        "filename": "appengine/findit/waterfall/delay_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T20:41:25Z",
+      "side": 1,
+      "message": "I would not make this default value.",
+      "range": {
+        "startLine": 19,
+        "startChar": 23,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "135e91218eb64ba3cb648d97b614bce56b91b1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
