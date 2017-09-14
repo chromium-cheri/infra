@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "adda4792_e716ac6f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T22:32:09Z",
+      "side": 1,
+      "message": "OK. If it helps on testing, it is fine as is. I don\u0027t think we would like to make it another cron job though.\n\nMaybe add a comment in notifier.go regarding not adding it as an endpoint yet.",
+      "parentUuid": "0123f985_35bdee4b",
+      "range": {
+        "startLine": 185,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 18
+      },
+      "revId": "68e91ada6a5608ebf14dd3e91f667fdc9e898a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e60b96ad_8a69638a",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
         "patchSetId": 2
@@ -187,6 +211,30 @@
       "revId": "68e91ada6a5608ebf14dd3e91f667fdc9e898a08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f3e4d20_7a2a41a1",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T22:32:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9890898_500cadd2",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "68e91ada6a5608ebf14dd3e91f667fdc9e898a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -445,6 +493,30 @@
       "revId": "68e91ada6a5608ebf14dd3e91f667fdc9e898a08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ee1e2b9_f1654302",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T22:32:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1464e85d_20066da2",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "68e91ada6a5608ebf14dd3e91f667fdc9e898a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

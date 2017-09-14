@@ -34,6 +34,69 @@
       "revId": "566b7f539a28c1a008f5892486339a7461798b57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b407338e_cd2ff68b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T22:32:09Z",
+      "side": 1,
+      "message": "After manual checking, it could have more components than those specified in the config. the check seems better to be `cfg.component in c` in python (don\u0027t know how to do it in Go :(",
+      "revId": "566b7f539a28c1a008f5892486339a7461798b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c110b855_4676430a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T22:32:09Z",
+      "side": 1,
+      "message": "Unrelated to this CL: will the state be shared between different requests if set in the rule map config? Is that expected?",
+      "range": {
+        "startLine": 92,
+        "startChar": 35,
+        "endLine": 92,
+        "endChar": 40
+      },
+      "revId": "566b7f539a28c1a008f5892486339a7461798b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2d31c4e_91c786cc",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T22:32:09Z",
+      "side": 1,
+      "message": "what\u0027s this for?",
+      "range": {
+        "startLine": 155,
+        "startChar": 41,
+        "endLine": 155,
+        "endChar": 44
+      },
+      "revId": "566b7f539a28c1a008f5892486339a7461798b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
