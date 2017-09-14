@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "829ce09b_0dd263be",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-09-14T23:46:31Z",
+      "side": 1,
+      "message": "I would recommend doing all http-oriented input and output in a single place close to the router. In particular, for input, I would recommend parsing all the http stuff in the handler, then passing the parsed/validated data in the form of (Context, param) instead of passing the raw router.Context around. Makes it easier to unit-test stuff.\n\nFor errors/output, I would recommend all methods return `error`, and then the handler turn that into http stuff. Again, easier to test and refactor the code. If there\u0027s need to distinguish different http error codes (500 vs. 404), there\u0027s a feature in luci/common/errors for this (called \"tags\").",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 36
+      },
+      "revId": "566b7f539a28c1a008f5892486339a7461798b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "009c63e7_cf50129f",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
         "patchSetId": 3
@@ -34,6 +57,98 @@
       "revId": "566b7f539a28c1a008f5892486339a7461798b57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85c533d4_3236700a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-09-14T23:46:31Z",
+      "side": 1,
+      "message": "isn\u0027t this still mutating a global object?",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "566b7f539a28c1a008f5892486339a7461798b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcf5c72b_1d6a655f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/index.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-09-14T23:46:31Z",
+      "side": 1,
+      "message": "Put an example of the query that you need this for, e.g.\n\n  Status \u003d\u003d \"yes\" \u0026\u0026 IssueID \u003e 100",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 79
+      },
+      "revId": "566b7f539a28c1a008f5892486339a7461798b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a692b4e_a6fdb053",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-09-14T23:46:31Z",
+      "side": 1,
+      "message": "I don\u0027t believe you need an index for this? See (https://cloud.google.com/datastore/docs/concepts/indexes#index_configuration), particularly the bit for built-in indexes for \"Queries using only ancestor and equality filters\".",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 110
+      },
+      "revId": "566b7f539a28c1a008f5892486339a7461798b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f941afbe_f3833e3e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-09-14T23:46:31Z",
+      "side": 1,
+      "message": "It\u0027s a bit weird to use the summary as a piece of important data; It would be very natural for someone to change the summary of a bug. It would be much better to put some sort of immutable label on the bug, or look at the account which filed the issue (this appengine app\u0027s account).",
+      "range": {
+        "startLine": 103,
+        "startChar": 36,
+        "endLine": 103,
+        "endChar": 63
+      },
+      "revId": "566b7f539a28c1a008f5892486339a7461798b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -148,6 +263,30 @@
       "writtenOn": "2017-09-14T23:39:46Z",
       "side": 1,
       "message": "According to https://cloud.google.com/appengine/docs/standard/go/config/appref#scaling_elements, an instance could handle 8 requests concurrently.\nAs this endpoint it is only hit by cron job or manually by admin, it might be fine as is for most cases. But if two requests run at the same time, there is a race.",
+      "parentUuid": "0c604244_ae992490",
+      "range": {
+        "startLine": 92,
+        "startChar": 35,
+        "endLine": 92,
+        "endChar": 40
+      },
+      "revId": "566b7f539a28c1a008f5892486339a7461798b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8a5aefa_46db0739",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-09-14T23:46:31Z",
+      "side": 1,
+      "message": "Instances can definitely serve multiple requests simultaneously. This happens all the time. You should always assume that the instance has many requests in flight at the same time.",
       "parentUuid": "0c604244_ae992490",
       "range": {
         "startLine": 92,
