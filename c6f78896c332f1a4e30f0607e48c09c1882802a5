@@ -22,6 +22,30 @@
       "revId": "c6f78896c332f1a4e30f0607e48c09c1882802a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e0ba2cb_5a404ebe",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/status_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-14T18:46:22Z",
+      "side": 1,
+      "message": "I agree. If a handler has the option to provide structured data that would be more testable. I will file a bug to make this handler into a static page and a json handler that exposes the same data and is more testable.\n\nIf you don\u0027t object, I will land this one as-is for now.",
+      "parentUuid": "6df9f47a_5f1a35c9",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 51
+      },
+      "revId": "c6f78896c332f1a4e30f0607e48c09c1882802a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
