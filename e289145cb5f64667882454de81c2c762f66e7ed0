@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "46fc3c8f_af74b68a",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-14T21:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc397ac6_75945038",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 29
+      },
+      "revId": "e289145cb5f64667882454de81c2c762f66e7ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71407834_7c1db9d1",
         "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
         "patchSetId": 2
@@ -131,6 +155,30 @@
       "writtenOn": "2017-09-14T21:17:27Z",
       "side": 1,
       "message": "Let\u0027s cap this to 3 hours, but still need to avoid too many iteration under that cap.",
+      "range": {
+        "startLine": 234,
+        "startChar": 5,
+        "endLine": 235,
+        "endChar": 79
+      },
+      "revId": "e289145cb5f64667882454de81c2c762f66e7ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "badedfb3_e2049814",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-14T21:57:58Z",
+      "side": 1,
+      "message": "I just left it at 1 hour. If a test can\u0027t run 15 iterations in 1 hour, the pipeline will timeout. Does that sound good?",
+      "parentUuid": "71407834_7c1db9d1",
       "range": {
         "startLine": 234,
         "startChar": 5,
