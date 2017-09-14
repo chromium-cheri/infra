@@ -55,40 +55,24 @@ func TestMetric(t *testing.T) {
 	})
 }
 
-func TestClose(t *testing.T) {
+func TestCancel(t *testing.T) {
 	t.Parallel()
 
-	Convey("Test Close", t, func() {
+	Convey("Expect cancel to flush pending queue", t, func() {
 		u := make(mockUploader, 1)
-		bu, err := NewBatchUploader(u)
+		ctx, cancel := context.WithCancel(context.Background())
+		defer cancel()
+		bu, err := NewBatchUploader(ctx, u, make(chan time.Time))
 		if err != nil {
 			t.Fatal(err)
 		}
-
-		closed := false
-		ctx := context.Background()
-		defer func() {
-			if !closed {
-				bu.Close(ctx)
-			}
-		}()
-
-		bu.TickC = make(chan time.Time)
-
-		Convey("Expect Stage to add event to pending queue", func() {
-			bu.Stage(ctx, fakeEvent{})
-			So(bu.pending, ShouldHaveLength, 1)
-		})
-
-		Convey("Expect Close to flush pending queue", func() {
-			bu.Stage(ctx, fakeEvent{})
-			bu.Close(ctx)
-			closed = true
-			So(bu.pending, ShouldHaveLength, 0)
-			So(u, shouldHavePut, []fakeEvent{{}})
-			So(bu.closed, ShouldBeTrue)
-			So(func() { bu.Stage(ctx, fakeEvent{}) }, ShouldPanic)
-		})
+		bu.Stage(fakeEvent{})
+		cancel()
+		bu.wg.Wait()
+		So(bu.closed, ShouldBeTrue)
+		So(bu.pending, ShouldHaveLength, 0)
+		So(u, shouldHavePut, []fakeEvent{{}})
+		So(func() { bu.Stage(fakeEvent{}) }, ShouldPanic)
 	})
 }
 
@@ -97,17 +81,14 @@ func TestUpload(t *testing.T) {
 
 	Convey("Test Upload", t, func() {
 		u := make(mockUploader, 1)
-		bu, err := NewBatchUploader(&u)
+		tickc := make(chan time.Time)
+		bu, err := NewBatchUploader(context.Background(), &u, tickc)
 		if err != nil {
 			t.Fatal(err)
 		}
-		ctx := context.Background()
-		defer bu.Close(ctx)
-
-		tickc := make(chan time.Time)
-		bu.TickC = tickc
-
-		bu.Stage(ctx, fakeEvent{})
+		_, cancel := context.WithCancel(context.Background())
+		defer cancel()
+		bu.Stage(fakeEvent{})
 		Convey("Expect Put to wait for tick to call upload", func() {
 			So(u, ShouldHaveLength, 0)
 			tickc <- time.Time{}
@@ -201,16 +182,16 @@ func TestStage(t *testing.T) {
 
 	Convey("Stage can accept single events and slices of events", t, func() {
 		u := make(mockUploader, 1)
-		bu, err := NewBatchUploader(&u)
+		bu, err := NewBatchUploader(context.Background(), &u, make(chan time.Time))
 		if err != nil {
 			t.Fatal(err)
 		}
-		ctx := context.Background()
-		defer bu.Close(ctx)
+		_, cancel := context.WithCancel(context.Background())
+		defer cancel()
 
 		for _, tc := range tcs {
 			Convey(fmt.Sprintf("Test %s", tc.desc), func() {
-				bu.Stage(ctx, tc.src)
+				bu.Stage(tc.src)
 				So(bu.pending, ShouldHaveLength, tc.wantLen)
 				So(bu.pending[len(bu.pending)-1], ShouldHaveSameTypeAs, fakeEvent{})
 			})
