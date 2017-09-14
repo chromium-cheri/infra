@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "8db3fde5_7264f54d",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-14T23:00:46Z",
+      "side": 1,
+      "message": "oh, derp.",
+      "parentUuid": "397b3410_4672d6b6",
+      "range": {
+        "startLine": 311,
+        "startChar": 9,
+        "endLine": 311,
+        "endChar": 14
+      },
+      "revId": "f7fc088f2d855341907c45fcc20748ec4f1cee1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f064afe_c8a054fb",
         "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
         "patchSetId": 4
@@ -248,6 +272,30 @@
       "side": 1,
       "message": "ditto",
       "parentUuid": "8f064afe_c8a054fb",
+      "range": {
+        "startLine": 317,
+        "startChar": 11,
+        "endLine": 317,
+        "endChar": 15
+      },
+      "revId": "f7fc088f2d855341907c45fcc20748ec4f1cee1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd6c9dc_d46426c4",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-14T23:00:46Z",
+      "side": 1,
+      "message": "ditto :)",
+      "parentUuid": "367bea7a_cace7cae",
       "range": {
         "startLine": 317,
         "startChar": 11,
