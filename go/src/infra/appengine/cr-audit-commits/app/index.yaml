@@ -1,0 +1,9 @@
+indexes:
+
+# Find all relevant commits that have a violation and do not have an issue yet.
+- kind: RelevantCommit
+  ancestor: yes
+  properties:
+  - name: Status
+  - name: IssueID
+
