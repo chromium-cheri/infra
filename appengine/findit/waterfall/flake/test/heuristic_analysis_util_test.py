@@ -64,6 +64,35 @@ class HeuristicAnalysisUtilTest(wf_testcase.WaterfallTestCase):
                      heuristic_analysis_util.GetSuspectedRevisions(
                          blame, ['r4']))
 
+  def testListCommitPositionsFromSuspectedRanges(self):
+    self.assertEqual(
+        [],
+        heuristic_analysis_util.ListCommitPositionsFromSuspectedRanges({}, []))
+    self.assertEqual(
+        [],
+        heuristic_analysis_util.ListCommitPositionsFromSuspectedRanges(
+            {}, [('r1', 'r2')]))
+    self.assertEqual(
+        [1, 2],
+        heuristic_analysis_util.ListCommitPositionsFromSuspectedRanges({
+            1: 'r1',
+            2: 'r2'
+        }, [('r1', 'r2')]))
+    self.assertEqual(
+        [1],
+        heuristic_analysis_util.ListCommitPositionsFromSuspectedRanges({
+            1: 'r1',
+            2: 'r2'
+        }, [(None, 'r1')]))
+    self.assertEqual(
+        [1, 2, 3, 4],
+        heuristic_analysis_util.ListCommitPositionsFromSuspectedRanges({
+            1: 'r1',
+            2: 'r2',
+            3: 'r3',
+            4: 'r4'
+        }, [(None, 'r1'), ('r2', 'r3'), ('r3', 'r4')]))
+
   @mock.patch.object(CachedGitilesRepository, 'GetChangeLog')
   def testSaveFlakeCulpritsForSuspectedRevisions(self, mocked_fn):
     master_name = 'm'
