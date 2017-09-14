@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "838eaef9_640ea502",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_try_job_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-14T18:14:43Z",
+      "side": 1,
+      "message": "\"testRecursiveFlakeTryJobPipelineRerunFromScratch\" covers that, moved the \"True\" part to a variable to make it somewhat more clear",
+      "parentUuid": "74dd1d9c_6efd4b1a",
+      "revId": "ea09033bcdca92ceca22f37bbc704ffb9b914bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94897eac_40acee47",
         "filename": "appengine/findit/waterfall/flake/test/recursive_flake_try_job_pipeline_test.py",
         "patchSetId": 1
@@ -56,6 +74,30 @@
       "revId": "ea09033bcdca92ceca22f37bbc704ffb9b914bb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7a3ddfd_86f542b6",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_try_job_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-14T18:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94897eac_40acee47",
+      "range": {
+        "startLine": 250,
+        "startChar": 38,
+        "endLine": 250,
+        "endChar": 40
+      },
+      "revId": "ea09033bcdca92ceca22f37bbc704ffb9b914bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
