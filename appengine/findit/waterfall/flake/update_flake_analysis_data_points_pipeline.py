@@ -61,6 +61,9 @@ def _CreateDataPoint(flake_swarming_task):
   data_point.task_id = flake_swarming_task.task_id
   data_point.has_valid_artifact = flake_swarming_task.has_valid_artifact
   data_point.iterations = flake_swarming_task.tries
+  data_point.elapsed_seconds = int(
+      (flake_swarming_task.completed_time -
+       flake_swarming_task.started_time).total_seconds())
 
   # Include git information about each build that was run.
   build_info = build_util.GetBuildInfo(master_name, builder_name, build_number)
