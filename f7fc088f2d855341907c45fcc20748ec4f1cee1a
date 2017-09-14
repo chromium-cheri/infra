@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "7146e80a_41cb41c5",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-14T22:53:21Z",
+      "side": 1,
+      "message": "rephrased",
+      "parentUuid": "c97f84a3_ff283099",
+      "range": {
+        "startLine": 236,
+        "startChar": 64,
+        "endLine": 236,
+        "endChar": 69
+      },
+      "revId": "f7fc088f2d855341907c45fcc20748ec4f1cee1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34d9657a_5d356ab2",
         "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
         "patchSetId": 4
@@ -68,6 +92,30 @@
       "revId": "f7fc088f2d855341907c45fcc20748ec4f1cee1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd5e6312_e659e9a8",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-14T22:53:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34d9657a_5d356ab2",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 271,
+        "endChar": 17
+      },
+      "revId": "f7fc088f2d855341907c45fcc20748ec4f1cee1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "86fa54cb_b3349bcf",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-14T22:53:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c74aab75_53261f39",
+      "range": {
+        "startLine": 294,
+        "startChar": 20,
+        "endLine": 294,
+        "endChar": 36
+      },
+      "revId": "f7fc088f2d855341907c45fcc20748ec4f1cee1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d401a5a4_86b8ee90",
         "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
         "patchSetId": 4
@@ -105,6 +177,30 @@
       "writtenOn": "2017-09-14T22:39:21Z",
       "side": 1,
       "message": "why is this necessary? There is only 1 loop here.",
+      "range": {
+        "startLine": 311,
+        "startChar": 9,
+        "endLine": 311,
+        "endChar": 14
+      },
+      "revId": "f7fc088f2d855341907c45fcc20748ec4f1cee1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "397b3410_4672d6b6",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-14T22:53:21Z",
+      "side": 1,
+      "message": "there is select",
+      "parentUuid": "d401a5a4_86b8ee90",
       "range": {
         "startLine": 311,
         "startChar": 9,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "367bea7a_cace7cae",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-14T22:53:21Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "8f064afe_c8a054fb",
+      "range": {
+        "startLine": 317,
+        "startChar": 11,
+        "endLine": 317,
+        "endChar": 15
+      },
+      "revId": "f7fc088f2d855341907c45fcc20748ec4f1cee1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f2f3df1_90a2e92a",
         "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
         "patchSetId": 4
@@ -151,6 +271,24 @@
       "writtenOn": "2017-09-14T22:39:21Z",
       "side": 1,
       "message": "IIUC, this will query twice even though buildbot builds aren\u0027t prefixed, but in light of TODO above, I guess it\u0027s fine.",
+      "revId": "f7fc088f2d855341907c45fcc20748ec4f1cee1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bf6976f_8a298f33",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-14T22:53:21Z",
+      "side": 1,
+      "message": "that\u0027s correct.",
+      "parentUuid": "4f2f3df1_90a2e92a",
       "revId": "f7fc088f2d855341907c45fcc20748ec4f1cee1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
