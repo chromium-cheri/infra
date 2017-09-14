@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1abd2a6_bf1549af",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-14T03:31:34Z",
+      "side": 1,
+      "message": "it\u0027s -\u003e if?\n\nSame with duplicate comment below",
+      "range": {
+        "startLine": 78,
+        "startChar": 64,
+        "endLine": 78,
+        "endChar": 68
+      },
+      "revId": "9fda7ab08c218b758e0c7844f88b72f0809a8470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ce0f728_aea0b90d",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-14T03:31:34Z",
+      "side": 1,
+      "message": "single suspect or multiple? if single, use \"suspect is\", if multiple, use \"suspects are\"",
+      "range": {
+        "startLine": 78,
+        "startChar": 30,
+        "endLine": 78,
+        "endChar": 31
+      },
+      "revId": "9fda7ab08c218b758e0c7844f88b72f0809a8470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
