@@ -19,6 +19,47 @@
     },
     {
       "key": {
+        "uuid": "75dd00d4_c88385e6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T00:09:40Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "495d1486_1b3a111b",
+      "revId": "52850c8644ea1a46c3928b1af4f3dc04417601d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8f44278_1536b571",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/templates/pages/status.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T00:09:40Z",
+      "side": 1,
+      "message": "Is it possible to just test if LastRelevant is not an empty string so that we could avoid this flag?",
+      "range": {
+        "startLine": 6,
+        "startChar": 5,
+        "endLine": 6,
+        "endChar": 22
+      },
+      "revId": "52850c8644ea1a46c3928b1af4f3dc04417601d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20642519_50014218",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/templates/pages/status.html",
         "patchSetId": 1
@@ -42,6 +83,52 @@
     },
     {
       "key": {
+        "uuid": "d6ccfb52_4cc29478",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/templates/pages/status.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T00:09:40Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "52850c8644ea1a46c3928b1af4f3dc04417601d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c58b6d1_e1e077b8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/templates/pages/status.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T00:09:40Z",
+      "side": 1,
+      "message": "Add a label like \"Most recent relevant commits:\" for this as well?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "52850c8644ea1a46c3928b1af4f3dc04417601d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "873e9e94_5d4b13b9",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/templates/pages/status.html",
         "patchSetId": 1
@@ -53,6 +140,30 @@
       "writtenOn": "2017-09-13T22:17:20Z",
       "side": 1,
       "message": "add link?",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "52850c8644ea1a46c3928b1af4f3dc04417601d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c46d2925_8cfe5a1f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/templates/pages/status.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T00:09:40Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "873e9e94_5d4b13b9",
       "range": {
         "startLine": 26,
         "startChar": 10,
