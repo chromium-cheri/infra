@@ -51,6 +51,7 @@ type swarmingServer struct {
 // Trigger implements the SwarmingAPI.
 func (s swarmingServer) Trigger(c context.Context, serverURL, isolateServerURL string, worker *admin.Worker, workerIsolate, pubsubUserdata string) (string, error) {
 	pubsubTopic := topic(c)
+	// Prepare swarming task dimensions.
 	dims := []*swarming.SwarmingRpcsStringPair{}
 	for _, d := range worker.Dimensions {
 		// Extracting dimension key and value. Note that ':' may appear in the value but not the key.
@@ -59,6 +60,15 @@ func (s swarmingServer) Trigger(c context.Context, serverURL, isolateServerURL s
 			return "", fmt.Errorf("failed to split dimension: %q", d)
 		}
 		dims = append(dims, &swarming.SwarmingRpcsStringPair{Key: dim[0], Value: dim[1]})
+	}
+	// Prepare CIPD input packages.
+	cipd := &swarming.SwarmingRpcsCipdInput{}
+	for _, p := range worker.CipdPackages {
+		cipd.Packages = append(cipd.Packages, &swarming.SwarmingRpcsCipdPackage{
+			PackageName: p.PackageName,
+			Path:        p.Path,
+			Version:     p.Version,
+		})
 	}
 	// Need to increase the timeout to get a response from the Swarming service.
 	c, _ = context.WithTimeout(c, 60*time.Second)
@@ -79,13 +89,14 @@ func (s swarmingServer) Trigger(c context.Context, serverURL, isolateServerURL s
 		ExpirationSecs: 21600,
 		Properties: &swarming.SwarmingRpcsTaskProperties{
 			Dimensions:           dims,
+			CipdInput:            cipd,
 			ExecutionTimeoutSecs: 600,
+			IoTimeoutSecs:        600,
 			InputsRef: &swarming.SwarmingRpcsFilesRef{
 				Isolated:       workerIsolate,
 				Isolatedserver: isolateServerURL,
 				Namespace:      isolatedclient.DefaultNamespace,
 			},
-			IoTimeoutSecs: 600,
 		},
 		PubsubTopic:    pubsubTopic,
 		PubsubUserdata: pubsubUserdata,
