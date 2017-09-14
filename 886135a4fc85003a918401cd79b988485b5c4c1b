@@ -34,6 +34,24 @@
       "revId": "886135a4fc85003a918401cd79b988485b5c4c1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2257838a_6ab1ce27",
+        "filename": "go/src/infra/third_party/govanityurls/vanity.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2017-09-14T22:22:02Z",
+      "side": 1,
+      "message": "When we stopped using github we needed a canonical path for our packages that gave us flexibility to move repos later if needed without the need to update thousands of lines of code again.",
+      "parentUuid": "68747335_55f8579e",
+      "revId": "886135a4fc85003a918401cd79b988485b5c4c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
