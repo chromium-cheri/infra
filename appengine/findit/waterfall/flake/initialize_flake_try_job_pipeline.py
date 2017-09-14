@@ -14,6 +14,7 @@ from waterfall import swarming_util
 from waterfall import waterfall_config
 from waterfall.flake import confidence
 from waterfall.flake import flake_constants
+from waterfall.flake import heuristic_analysis_util
 from waterfall.flake import lookback_algorithm
 from waterfall.flake import recursive_flake_try_job_pipeline
 from waterfall.flake.recursive_flake_try_job_pipeline import (
@@ -123,8 +124,8 @@ class InitializeFlakeTryJobPipeline(BasePipeline):
   """Determines whether try jobs need to be run and where to start."""
 
   # Arguments number differs from overridden method - pylint: disable=W0221
-  def run(self, analysis_urlsafe_key, user_specified_iterations,
-          user_specified_range, force):
+  def run(self, analysis_urlsafe_key, suspected_ranges,
+          user_specified_iterations, user_specified_range, force):
     """Pipeline to trigger try jobs on a suspected build range.
 
     Args:
@@ -160,10 +161,11 @@ class InitializeFlakeTryJobPipeline(BasePipeline):
       analysis.Update(
           end_time=time_util.GetUTCNow(),
           try_job_status=analysis_status.SKIPPED)
-    elif not (_HasSufficientConfidenceToRunTryJobs(analysis) or
-              user_specified_range):
+    elif not ((_HasSufficientConfidenceToRunTryJobs(analysis) and
+               not analysis.suspect_urlsafe_keys) or user_specified_range):
       logging.info('Bailing out from automatic try job analysis due to '
-                   'insufficiene confidence in suspected build')
+                   'insufficient confidence the suspected build contains the '
+                   'culprit')
       analysis.Update(
           end_time=time_util.GetUTCNow(),
           try_job_status=analysis_status.SKIPPED)
@@ -177,9 +179,22 @@ class InitializeFlakeTryJobPipeline(BasePipeline):
         upper_bound_commit_position = suspected_build_point.commit_position
 
         if len(blamed_cls) > 1:
-          start_commit_position = lookback_algorithm.BisectPoint(
-              lower_bound_commit_position, upper_bound_commit_position)
+          suspected_commit_positions = (
+              heuristic_analysis_util.ListCommitPositionsFromSuspectedRanges(
+                  blamed_cls, suspected_ranges))
+
+          if suspected_commit_positions:
+            # Run heuristic analysis first.
+            start_commit_position = suspected_commit_positions[0]
+            assert start_commit_position >= lower_bound_commit_position
+            assert start_commit_position <= upper_bound_commit_position
+          else:
+            # Fallback to bisect if no heuristic results.
+            start_commit_position = lookback_algorithm.BisectPoint(
+                lower_bound_commit_position, upper_bound_commit_position)
+
           start_revision = blamed_cls[start_commit_position]
+          remaining_suspected_commit_positions = suspected_commit_positions[1:]
           build_info = build_util.GetBuildInfo(master_name, builder_name,
                                                triggering_build_number)
           parent_mastername = build_info.parent_mastername or master_name
@@ -194,15 +209,10 @@ class InitializeFlakeTryJobPipeline(BasePipeline):
           analysis.Update(try_job_status=analysis_status.RUNNING)
 
           yield RecursiveFlakeTryJobPipeline(
-              analysis.key.urlsafe(),
-              start_commit_position,
-              start_revision,
-              lower_bound_commit_position,
-              upper_bound_commit_position,
-              user_specified_iterations,
-              cache_name,
-              dimensions,
-              rerun=force)
+              analysis.key.urlsafe(), remaining_suspected_commit_positions,
+              start_commit_position, start_revision,
+              lower_bound_commit_position, upper_bound_commit_position,
+              user_specified_iterations, cache_name, dimensions, force)
         else:
           logging.info('Single commit in the blame list of suspected build')
           culprit_confidence_score = confidence.SteppinessForCommitPosition(
