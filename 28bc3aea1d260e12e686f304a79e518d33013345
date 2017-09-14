@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2a98edd_352587c9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-09-14T21:42:30Z",
+      "side": 1,
+      "message": "fwiw, we\u0027ve found that setting context keys as simple strings like:\n  clientReaderKey \u003d \"holds a *ClientReader\"\n\nAnd then using them by address:\n  clientReader :\u003d ctx.Value(\u0026clientReaderKey)\n\nIs a pretty good pattern (and is still private to the package)",
+      "range": {
+        "startLine": 41,
+        "startChar": 31,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "28bc3aea1d260e12e686f304a79e518d33013345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcc3bbed_cee06fc3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/mock/milo_mock.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-09-14T21:42:30Z",
+      "side": 1,
+      "message": "my only comment re: gomock here is that this mock should be checked in WITH MILO, so that way we can extend it with convenience methods, and maintain API parity. Otherwise we\u0027ll have a whole bunch of out-of-date mocks all over the place.\n\nIt would also allow milo to eventually grow this mock into something more like a fake, with compile-time assurance that everything gets updated to use the fake.",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "28bc3aea1d260e12e686f304a79e518d33013345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
