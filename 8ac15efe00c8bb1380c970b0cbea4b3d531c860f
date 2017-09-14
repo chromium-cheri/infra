@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ddd491d7_378a9173",
+        "filename": "appengine/predator/app/frontend/main.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-14T22:35:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e60701e4_58fd3232",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 69
+      },
+      "revId": "8ac15efe00c8bb1380c970b0cbea4b3d531c860f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88f7e460_ece57540",
         "filename": "appengine/predator/app/frontend/templates/result_feedback.html",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-12T17:08:24Z",
       "side": 1,
       "message": "so the user has to keep refreshing manually until a result is available?",
+      "range": {
+        "startLine": 68,
+        "startChar": 16,
+        "endLine": 68,
+        "endChar": 78
+      },
+      "revId": "8ac15efe00c8bb1380c970b0cbea4b3d531c860f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fd0167c_be70fe06",
+        "filename": "appengine/predator/app/frontend/templates/result_feedback.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-14T22:35:45Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "88f7e460_ece57540",
       "range": {
         "startLine": 68,
         "startChar": 16,
