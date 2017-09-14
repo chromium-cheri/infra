@@ -46,6 +46,30 @@
       "revId": "c6f78896c332f1a4e30f0607e48c09c1882802a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b27f556d_dd08f7e3",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/status_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T20:46:18Z",
+      "side": 1,
+      "message": "I\u0027m fine with as is. But probably we don\u0027t want to add one more handler for just json result. If we want to make it more testable, maybe just add a new parameter like format\u003d\"json\" to serve json data while keep the default behavior to serve a html page.",
+      "parentUuid": "5e0ba2cb_5a404ebe",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 51
+      },
+      "revId": "c6f78896c332f1a4e30f0607e48c09c1882802a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
