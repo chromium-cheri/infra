@@ -22,6 +22,30 @@
       "revId": "f5ad352f8eee975e131d88f101b4ff6fb3ce2e50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5362f39_65d8cd6f",
+        "filename": "recipes/recipe_modules/third_party_packages/support_prefix.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-09-14T05:27:35Z",
+      "side": 1,
+      "message": "The only downside to that is the env_prefixes are then set for all the steps, e.g. extracting the archive and creating the directories, not just the build itself.",
+      "parentUuid": "49f31892_9963cece",
+      "range": {
+        "startLine": 412,
+        "startChar": 4,
+        "endLine": 412,
+        "endChar": 58
+      },
+      "revId": "f5ad352f8eee975e131d88f101b4ff6fb3ce2e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
