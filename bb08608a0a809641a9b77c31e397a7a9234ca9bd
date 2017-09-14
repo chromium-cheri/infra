@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7ff8f7a_56499336",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T20:33:48Z",
+      "side": 1,
+      "message": "use \",\" instead.",
+      "range": {
+        "startLine": 41,
+        "startChar": 64,
+        "endLine": 41,
+        "endChar": 65
+      },
+      "revId": "bb08608a0a809641a9b77c31e397a7a9234ca9bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38062dde_252be4fa",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T20:33:48Z",
+      "side": 1,
+      "message": "add docstring for the returned values, same for other functions. It is better to have at least a short description for the function.",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 25
+      },
+      "revId": "bb08608a0a809641a9b77c31e397a7a9234ca9bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b2395b3_52c4d5af",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T20:33:48Z",
+      "side": 1,
+      "message": "the function name says step, but parameter is tests.",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 27
+      },
+      "revId": "bb08608a0a809641a9b77c31e397a7a9234ca9bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e34e7268_898d0dfa",
+        "filename": "appengine/findit/services/test_failure/test_try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T20:33:48Z",
+      "side": 1,
+      "message": "Add docstrings for these functions. This one return a boolean, but the function name indicates a key instead.\n\nSame for other functions on docstrings.",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 46
+      },
+      "revId": "bb08608a0a809641a9b77c31e397a7a9234ca9bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6df03fe5_d9d57d97",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T20:33:48Z",
+      "side": 1,
+      "message": "add docstrings for these functions as well.",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 30
+      },
+      "revId": "bb08608a0a809641a9b77c31e397a7a9234ca9bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b14f835b_f6f4add5",
+        "filename": "appengine/findit/waterfall/start_try_job_on_demand_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-14T20:33:48Z",
+      "side": 1,
+      "message": "This is much cleaner!",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 61
+      },
+      "revId": "bb08608a0a809641a9b77c31e397a7a9234ca9bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
