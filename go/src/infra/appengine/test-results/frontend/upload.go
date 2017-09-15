@@ -17,6 +17,8 @@ import (
 
 	"golang.org/x/net/context"
 
+	"google.golang.org/appengine"
+
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/gae/service/taskqueue"
 	"go.chromium.org/luci/common/errors"
@@ -145,7 +147,8 @@ func withParsedUploadForm(ctx *router.Context, next router.Handler) {
 // requests.
 func uploadHandler(ctx *router.Context) {
 	// Only bots should upload test results. Check IP address against a whitelist.
-	c, w, r := ctx.Context, ctx.Writer, ctx.Request
+	w, r := ctx.Writer, ctx.Request
+	c := appengine.NewContext(r)
 	whitelisted, err := auth.GetState(c).DB().IsInWhitelist(
 		c, auth.GetState(c).PeerIP(), "bots")
 	if err != nil {
