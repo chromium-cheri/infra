@@ -7,6 +7,7 @@ package tricium
 import (
 	"encoding/json"
 	"fmt"
+	"io/ioutil"
 	"os"
 	"path/filepath"
 )
@@ -61,6 +62,22 @@ func WriteDataType(t interface{}) error {
 	defer f.Close()
 	if _, err := f.Write(json); err != nil {
 		return fmt.Errorf("failed to write to file: %v", err)
+	}
+	return nil
+}
+
+// ReadDataType reads a Tricium data type to the provided type.
+func ReadDataType(t interface{}) error {
+	path, err := GetPathForDataType(t)
+	if err != nil {
+		return fmt.Errorf("failed to get path for type: %v", err)
+	}
+	msg, err := ioutil.ReadFile(path)
+	if err != nil {
+		return fmt.Errorf("failed to read file: %v", err)
+	}
+	if err := json.Unmarshal(msg, &t); err != nil {
+		return fmt.Errorf("failed to unmarshal: %v", err)
 	}
 	return nil
 }
