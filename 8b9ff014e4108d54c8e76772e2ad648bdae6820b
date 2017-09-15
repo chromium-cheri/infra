@@ -2,6 +2,144 @@
   "comments": [
     {
       "key": {
+        "uuid": "88757066_5383b9de",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-15T18:49:46Z",
+      "side": 1,
+      "message": "nit: add .",
+      "range": {
+        "startLine": 60,
+        "startChar": 59,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "8b9ff014e4108d54c8e76772e2ad648bdae6820b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "425f56be_cdaba49f",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-15T18:49:46Z",
+      "side": 1,
+      "message": "any plans to make configurable? If not add a comment why we shouldn\u0027t",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "8b9ff014e4108d54c8e76772e2ad648bdae6820b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59b83a50_254cabb1",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-15T18:49:46Z",
+      "side": 1,
+      "message": "nit: add \"ended\" before in?",
+      "range": {
+        "startLine": 78,
+        "startChar": 31,
+        "endLine": 78,
+        "endChar": 33
+      },
+      "revId": "8b9ff014e4108d54c8e76772e2ad648bdae6820b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "090232e0_cfc1cea4",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-15T18:49:46Z",
+      "side": 1,
+      "message": "this looks like it should be a function with it\u0027s own tests since there are actually a lot of implicit if/else branches depending on what\u0027s available, also consistent with iterations_for_task",
+      "range": {
+        "startLine": 114,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 69
+      },
+      "revId": "8b9ff014e4108d54c8e76772e2ad648bdae6820b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b7e4064_01eda79f",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-15T18:49:46Z",
+      "side": 1,
+      "message": "nit: unnecessary parenthesis?",
+      "range": {
+        "startLine": 119,
+        "startChar": 9,
+        "endLine": 119,
+        "endChar": 53
+      },
+      "revId": "8b9ff014e4108d54c8e76772e2ad648bdae6820b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2818e19a_395b89da",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-15T18:49:46Z",
+      "side": 1,
+      "message": "how do we know this error was in fact a timeout and not something else?",
+      "range": {
+        "startLine": 233,
+        "startChar": 7,
+        "endLine": 233,
+        "endChar": 30
+      },
+      "revId": "8b9ff014e4108d54c8e76772e2ad648bdae6820b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f20027b_a67292df",
         "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
         "patchSetId": 3
@@ -42,6 +180,76 @@
         "startChar": 28,
         "endLine": 234,
         "endChar": 60
+      },
+      "revId": "8b9ff014e4108d54c8e76772e2ad648bdae6820b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6ee67af_da8811c8",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-15T18:49:46Z",
+      "side": 1,
+      "message": "Yeah that should be fine, so what you\u0027re saying is we have no data at all due to timeouts, so just ask for 15 which we have high confidence can get results back in time? If that\u0027s the case add a comment mentioning that, the ocmment above \"If the previous run timed out, run fewer iterations\" sounds like it wants to do exponential backoff or something",
+      "parentUuid": "95b2eb7b_3498d25d",
+      "range": {
+        "startLine": 234,
+        "startChar": 28,
+        "endLine": 234,
+        "endChar": 60
+      },
+      "revId": "8b9ff014e4108d54c8e76772e2ad648bdae6820b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "680c2623_f807b5dc",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-15T18:49:46Z",
+      "side": 1,
+      "message": "This has a lot of possible cases, move it to a function and add tests",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 3
+      },
+      "revId": "8b9ff014e4108d54c8e76772e2ad648bdae6820b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c252f5e3_d138afeb",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-15T18:49:46Z",
+      "side": 1,
+      "message": "for precision since both total_seconds and total_iterations will be ints (as far as I can tell) how about turn this into a float since it\u0027ll get turned back into an int at the end anyway?",
+      "range": {
+        "startLine": 131,
+        "startChar": 23,
+        "endLine": 131,
+        "endChar": 55
       },
       "revId": "8b9ff014e4108d54c8e76772e2ad648bdae6820b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
