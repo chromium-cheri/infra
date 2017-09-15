@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b552512_71e88d75",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/chopsdash-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2017-09-15T10:18:54Z",
+      "side": 1,
+      "message": "Please see new shared element: https://cs.chromium.org/chromium/infra/go/src/infra/appengine/shared/elements/user-login.html\n\nLogin/logout links aren\u0027t necessary yet. When i want to make this feature visible I\u0027ll either copy paste user-login.html into dashboard/frontend/elements/ or I\u0027ll have figured out a way to actually make the shared elements sharable.",
+      "revId": "5186f66844dca7fb7f59de9a9fe2fce673f7a543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
