@@ -22,6 +22,29 @@
       "revId": "1c3714a02d4ea11a9d4b6d74aa6c0c6ab147b1ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c65005b3_82f5a815",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-09-15T19:08:43Z",
+      "side": 1,
+      "message": "if number of repos you are scanning is low, you may want to add \u0027repo\u0027 field here too",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "1c3714a02d4ea11a9d4b6d74aa6c0c6ab147b1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
