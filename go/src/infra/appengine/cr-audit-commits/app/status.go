@@ -15,6 +15,8 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
+
+	"infra/appengine/cr-audit-commits/model"
 )
 
 // Status displays recent information regarding the audit app's activity on
@@ -32,7 +34,7 @@ func Status(rctx *router.Context) {
 		http.Error(resp, "Getting status failed. See log for details.", 500)
 		return
 	}
-	cfg.State = &RepoState{RepoURL: cfg.RepoURL()}
+	cfg.State = &model.RepoState{RepoURL: cfg.RepoURL()}
 	err := ds.Get(ctx, cfg.State)
 	if err != nil {
 		handleError(ctx, err, repoName, cfg, resp)
@@ -49,9 +51,9 @@ func Status(rctx *router.Context) {
 			nCommits = 10
 		}
 	}
-	commits := []*RelevantCommit{}
+	commits := []*model.RelevantCommit{}
 	if cfg.State.LastRelevantCommit != "" {
-		rc := &RelevantCommit{
+		rc := &model.RelevantCommit{
 			CommitHash:   cfg.State.LastRelevantCommit,
 			RepoStateKey: ds.KeyForObj(ctx, cfg.State),
 		}
@@ -83,15 +85,15 @@ func handleError(ctx context.Context, err error, repoName string, cfg *RepoConfi
 	http.Error(resp, "Getting status failed. See log for details.", 500)
 }
 
-func lastXRelevantCommits(ctx context.Context, rc *RelevantCommit, x int) ([]*RelevantCommit, error) {
+func lastXRelevantCommits(ctx context.Context, rc *model.RelevantCommit, x int) ([]*model.RelevantCommit, error) {
 	current := rc
-	result := []*RelevantCommit{rc}
+	result := []*model.RelevantCommit{rc}
 	for counter := 1; counter < x; counter++ {
 		if current.PreviousRelevantCommit == "" {
 			break
 		}
 
-		current = &RelevantCommit{
+		current = &model.RelevantCommit{
 			CommitHash:   current.PreviousRelevantCommit,
 			RepoStateKey: rc.RepoStateKey,
 		}

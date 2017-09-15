@@ -18,6 +18,7 @@ import (
 	"go.chromium.org/luci/server/auth"
 
 	"infra/appengine/cr-audit-commits/buildstatus"
+	"infra/appengine/cr-audit-commits/model"
 	buildbot "infra/monitoring/messages"
 )
 
@@ -87,7 +88,7 @@ func failedBuildFromCommitMessage(m string) (string, error) {
 		failedBuildPrefix)
 }
 
-func getFailedBuild(ctx context.Context, miloClient miloClientInterface, rc *RelevantCommit) (string, *buildbot.Build) {
+func getFailedBuild(ctx context.Context, miloClient miloClientInterface, rc *model.RelevantCommit) (string, *buildbot.Build) {
 	buildURL, err := failedBuildFromCommitMessage(rc.CommitMessage)
 	if err != nil {
 		panic(err)

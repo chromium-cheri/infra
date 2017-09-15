@@ -15,6 +15,8 @@ import (
 	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
+
+	"infra/appengine/cr-audit-commits/model"
 )
 
 // CommitScanner is a handler function that gets the list of new commits and
@@ -39,13 +41,13 @@ func CommitScanner(rc *router.Context) {
 		http.Error(resp, fmt.Sprintf("No audit rules defined for %s", repo), 400)
 		return
 	}
-	repoConfig.State = &RepoState{RepoURL: repoConfig.RepoURL()}
+	repoConfig.State = &model.RepoState{RepoURL: repoConfig.RepoURL()}
 	switch err := ds.Get(ctx, repoConfig.State); err {
 	case ds.ErrNoSuchEntity:
 		// This is the first time the scanner runs, use the hard-coded
 		// starting commit.
 		rev = repoConfig.StartingCommit
-		repoConfig.State = &RepoState{
+		repoConfig.State = &model.RepoState{
 			RepoURL:         repoConfig.RepoURL(),
 			LastKnownCommit: rev,
 		}
@@ -109,7 +111,7 @@ func CommitScanner(rc *router.Context) {
 	}
 }
 
-func saveNewRelevantCommit(ctx context.Context, state *RepoState, commit gitiles.Commit) (*RelevantCommit, error) {
+func saveNewRelevantCommit(ctx context.Context, state *model.RepoState, commit gitiles.Commit) (*model.RelevantCommit, error) {
 	rk := ds.KeyForObj(ctx, state)
 
 	commitTime, err := commit.Committer.GetTime()
@@ -117,11 +119,11 @@ func saveNewRelevantCommit(ctx context.Context, state *RepoState, commit gitiles
 		logging.WithError(err).Errorf(ctx, "Could not get commit time from commit")
 		return nil, err
 	}
-	rc := &RelevantCommit{
+	rc := &model.RelevantCommit{
 		RepoStateKey:           rk,
 		CommitHash:             commit.Commit,
 		PreviousRelevantCommit: state.LastRelevantCommit,
-		Status:                 auditScheduled,
+		Status:                 model.AuditScheduled,
 		CommitTime:             commitTime,
 		CommitterAccount:       commit.Committer.Email,
 		AuthorAccount:          commit.Author.Email,
