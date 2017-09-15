@@ -1,4 +1,4 @@
-In infra/go run the following to activate the go environment:
+In infra/go run the following to activate the go environments
 eval `./env.py`
 
 The following commands should be done while in the /dashboard/frontend directory
