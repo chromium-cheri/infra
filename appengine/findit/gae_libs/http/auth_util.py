@@ -65,7 +65,7 @@ def GetOauthUserEmail(scope=_EMAIL_SCOPE):
   """Returns the email of the oauth client user."""
   try:
     user = oauth.get_current_user(scope)  # Oauth-based authentication.
-  except oauth.OAuthRequestError:
+  except (oauth.OAuthRequestError, oauth.OAuthServiceFailureError):
     user = None  # Invalid oauth token.
   return user.email() if user else None
 
