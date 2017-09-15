@@ -33,6 +33,24 @@
       "revId": "a1905177e08904db53b5bc9faca04d42f9ec6b28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39b788c6_e81f4b33",
+        "filename": "doc/users/services/about_luci.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-15T17:57:20Z",
+      "side": 1,
+      "message": "not used because some users are not googlers?",
+      "parentUuid": "7fa46ec0_b0b08c7d",
+      "revId": "a1905177e08904db53b5bc9faca04d42f9ec6b28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
