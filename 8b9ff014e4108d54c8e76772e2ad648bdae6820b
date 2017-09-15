@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "95b2eb7b_3498d25d",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-15T16:46:22Z",
+      "side": 1,
+      "message": "The assumption here is that we weren\u0027t able to run any iterations successfully, so cut the runs down to a fraction so we can actually get some data points to base our next run on top of.\n\nMy initial thoughts were to just bump this down to something trivially small (ie \u003c 5) so it\u0027s sure to finish. Shuotao pointed out that tests had a max execution time of ~1 minute so we should bump up the number to be as efficient as possible. \n\nWdyt?",
+      "parentUuid": "6f20027b_a67292df",
+      "range": {
+        "startLine": 234,
+        "startChar": 28,
+        "endLine": 234,
+        "endChar": 60
+      },
+      "revId": "8b9ff014e4108d54c8e76772e2ad648bdae6820b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35dab313_a4ca7139",
         "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "8b9ff014e4108d54c8e76772e2ad648bdae6820b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dea6040_a11aa1a2",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-15T16:46:22Z",
+      "side": 1,
+      "message": "Good idea -- The idea of completed/started time is a bit more flimsy then static fields. I added 2 asserts here.",
+      "parentUuid": "35dab313_a4ca7139",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 56
+      },
+      "revId": "8b9ff014e4108d54c8e76772e2ad648bdae6820b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
