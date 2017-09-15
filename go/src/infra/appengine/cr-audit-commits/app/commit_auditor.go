@@ -144,7 +144,7 @@ func CommitAuditor(rc *router.Context) {
 	// in a single entity group. (All relevant commits for a single repo
 	// are contained in a single entity group)
 	err = ds.RunInTransaction(ctx, func(ctx context.Context) error {
-		commitsToPut := make([]*RelevantCommit, len(auditedCommits))
+		commitsToPut := make([]*RelevantCommit, 0, len(auditedCommits))
 		if err := ds.Get(ctx, originalCommits); err != nil {
 			return err
 		}
