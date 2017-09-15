@@ -16,6 +16,24 @@
       "revId": "8341a70c1377bac4ff6459a53610fbe48cf93fc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2689a47f_476b744f",
+        "filename": "go/src/infra/tricium/appengine/common/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-15T10:11:09Z",
+      "side": 1,
+      "message": "Yes, good point. Adding a TODO.",
+      "parentUuid": "5b244db0_617a1bbe",
+      "revId": "8341a70c1377bac4ff6459a53610fbe48cf93fc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
