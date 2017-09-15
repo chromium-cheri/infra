@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0155dad6_d7e39891",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-15T20:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "644f3387_c05287cf",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 64
+      },
+      "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ee6b7a4_a8895912",
         "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-15T00:45:07Z",
       "side": 1,
       "message": "set is deprecated (proof https://docs.python.org/2/library/sets.html)\n\nuse frozenset\nhttps://docs.python.org/2/library/stdtypes.html#frozenset",
+      "range": {
+        "startLine": 90,
+        "startChar": 21,
+        "endLine": 90,
+        "endChar": 26
+      },
+      "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca659d83_0f11b669",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-15T20:45:14Z",
+      "side": 1,
+      "message": "This is the built-in set, not the module set. AFAIK it\u0027s the module set that\u0027s being deprecated",
+      "parentUuid": "3ee6b7a4_a8895912",
       "range": {
         "startLine": 90,
         "startChar": 21,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d40696e3_6564d12c",
+        "filename": "appengine/findit/waterfall/flake/identify_suspected_revisions_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-15T20:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3de3aed7_202077b1",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 59
+      },
+      "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8021f531_cd298a72",
         "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "391ed004_3865af02",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-15T20:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8021f531_cd298a72",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 29
+      },
+      "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3ad40455_d8cd072d",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-15T20:45:14Z",
+      "side": 1,
+      "message": "I think this is better left as-is IMO and tested with end-to-end tests as already done. The run method should be in charge of determining whether or not heuristic results can be used (hence end-to-end tests) so I\u0027d rather not abstract that away from here to another function which will actually make it less obvious that bisect vs heuristic guidance is being used when reading through the code if that makes any sense.",
+      "parentUuid": "17c4dc73_e9e271ec",
+      "range": {
+        "startLine": 182,
+        "startChar": 10,
+        "endLine": 197,
+        "endChar": 79
+      },
+      "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42daa95a_756a3c39",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
         "patchSetId": 4
@@ -128,6 +248,30 @@
       "writtenOn": "2017-09-15T00:45:07Z",
       "side": 1,
       "message": "Put this in a function so you can unit test it.",
+      "range": {
+        "startLine": 523,
+        "startChar": 4,
+        "endLine": 531,
+        "endChar": 0
+      },
+      "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82dacd82_af425803",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-15T20:45:14Z",
+      "side": 1,
+      "message": "This can actually be simplified to just a 1 line if statement, which I also think is better not abstracted away to a separate function so it\u0027s absolutely clear here what the logic is.",
+      "parentUuid": "42daa95a_756a3c39",
       "range": {
         "startLine": 523,
         "startChar": 4,
