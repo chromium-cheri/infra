@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5090ad15_3cb34ea9",
+        "filename": "appengine/predator/app/common/model/crash_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-15T18:27:20Z",
+      "side": 1,
+      "message": "nit: you don\u0027t want a space between these?",
+      "range": {
+        "startLine": 180,
+        "startChar": 27,
+        "endLine": 180,
+        "endChar": 31
+      },
+      "revId": "49ed4ecd27d5ce25df5def53148d4b15bebe8b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0384c81a_153df2f2",
+        "filename": "appengine/predator/app/common/model/crash_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-15T18:27:20Z",
+      "side": 1,
+      "message": "move this to a constant",
+      "range": {
+        "startLine": 183,
+        "startChar": 62,
+        "endLine": 183,
+        "endChar": 66
+      },
+      "revId": "49ed4ecd27d5ce25df5def53148d4b15bebe8b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
