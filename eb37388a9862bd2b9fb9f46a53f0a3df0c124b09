@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "644f3387_c05287cf",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-15T00:45:07Z",
+      "side": 1,
+      "message": "You don\u0027t need \u0027_\u0027 if you function in this context because it is locally scoped.",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 64
+      },
+      "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ee6b7a4_a8895912",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-15T00:45:07Z",
+      "side": 1,
+      "message": "set is deprecated (proof https://docs.python.org/2/library/sets.html)\n\nuse frozenset\nhttps://docs.python.org/2/library/stdtypes.html#frozenset",
+      "range": {
+        "startLine": 90,
+        "startChar": 21,
+        "endLine": 90,
+        "endChar": 26
+      },
+      "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3de3aed7_202077b1",
+        "filename": "appengine/findit/waterfall/flake/identify_suspected_revisions_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-15T00:45:07Z",
+      "side": 1,
+      "message": "Specify type and format here so the reader doesn\u0027t have to go chasing references.",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 59
+      },
+      "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8021f531_cd298a72",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-15T00:45:07Z",
+      "side": 1,
+      "message": "analysis.LogInfo",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 29
+      },
+      "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17c4dc73_e9e271ec",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-15T00:45:07Z",
+      "side": 1,
+      "message": "Put this in a function so it can be unit tested.",
+      "range": {
+        "startLine": 182,
+        "startChar": 10,
+        "endLine": 197,
+        "endChar": 79
+      },
+      "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42daa95a_756a3c39",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-15T00:45:07Z",
+      "side": 1,
+      "message": "Put this in a function so you can unit test it.",
+      "range": {
+        "startLine": 523,
+        "startChar": 4,
+        "endLine": 531,
+        "endChar": 0
+      },
+      "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
