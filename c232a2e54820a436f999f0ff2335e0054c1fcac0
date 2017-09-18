@@ -36,6 +36,75 @@
     },
     {
       "key": {
+        "uuid": "5d2e16ec_fe8ee44a",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-18T17:31:47Z",
+      "side": 1,
+      "message": "nit: sort flags. Also, if you ever refactor this script to have helper functions, you may want to move the flags into a const block at the top of the file, so you may consider doing that now.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 70
+      },
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af10719c_2d408bb3",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-18T17:31:47Z",
+      "side": 1,
+      "message": "read",
+      "range": {
+        "startLine": 23,
+        "startChar": 24,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66b9468d_a0ac8f61",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-18T17:31:47Z",
+      "side": 1,
+      "message": "nit: consistent capitalization of output messages",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d333aca_6159bd62",
         "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
         "patchSetId": 3
@@ -47,6 +116,40 @@
       "writtenOn": "2017-09-18T14:32:36Z",
       "side": 1,
       "message": "I recommend returning an error if this function returns an error. This will happen on Windows. :)\n\nAn option is to create a subfunction, so you don\u0027t need complicated conditions.",
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f48f79a_71f177e7",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-18T17:31:47Z",
+      "side": 1,
+      "message": "What purpose does this cherry-pick serve? This \"init/fetch/cherry-pick\" sequence seems doomed to fail (as your comment says) since it will be trying to cherrypick a commit which modifies files which don\u0027t exist in the freshly-init\u0027d checkout. Shouldn\u0027t this just be a \u0027git checkout FETCH_HEAD\u0027?",
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e095ff8b_8189cca4",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-09-18T17:31:47Z",
+      "side": 1,
+      "message": "If the init or fetch fails, there\u0027s no point in trying the subsequent commands. Why not make this fatal?",
       "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
