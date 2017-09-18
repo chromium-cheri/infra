@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80041ede_72cc055f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-18T21:35:00Z",
+      "side": 1,
+      "message": "This is removed now.",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 27
+      },
+      "revId": "a47a55ab8bcbc5f936e81075fbf42ff2bda36c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "687c5bb0_dc42e6e7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-18T21:35:00Z",
+      "side": 1,
+      "message": "Here we change the global config, it might cause trouble if testcase is executed in parallel. You may confirm with infra folks on this, and maybe look for a workaround.",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 32
+      },
+      "revId": "a47a55ab8bcbc5f936e81075fbf42ff2bda36c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11ba60a1_997dbf92",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-18T21:35:00Z",
+      "side": 1,
+      "message": "What if it is always a panic for some commit?",
+      "range": {
+        "startLine": 127,
+        "startChar": 32,
+        "endLine": 127,
+        "endChar": 46
+      },
+      "revId": "a47a55ab8bcbc5f936e81075fbf42ff2bda36c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
