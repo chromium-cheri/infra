@@ -94,6 +94,30 @@
       "revId": "224c871e40d7e5a2a7a31b01ba82acbfcf06860c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c07f7c3e_4188d80b",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-18T19:00:39Z",
+      "side": 1,
+      "message": "I\u0027m fine with the change as is. But the comments at line #208 and #174 doesn\u0027t match the code here, and maybe we should fix in a separate CL.\n\nChan added this in https://chromium-review.googlesource.com/c/infra/infra/+/435453/6/appengine/findit/waterfall/flake/recursive_flake_pipeline.py#277\n\n+chanli, any comment?",
+      "parentUuid": "19f68e0a_bef4eff5",
+      "range": {
+        "startLine": 210,
+        "startChar": 25,
+        "endLine": 210,
+        "endChar": 30
+      },
+      "revId": "224c871e40d7e5a2a7a31b01ba82acbfcf06860c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
