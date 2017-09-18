@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "386d1e53_e049c53d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-18T22:45:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fdb11cc_354b544e",
+      "range": {
+        "startLine": 200,
+        "startChar": 59,
+        "endLine": 200,
+        "endChar": 64
+      },
+      "revId": "f667d07918502689747981fba23cc80311be5852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c7a543a_0a3aa490",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "f667d07918502689747981fba23cc80311be5852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aece136b_025764b2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-18T22:45:00Z",
+      "side": 1,
+      "message": "https://bugs.chromium.org/p/chromium/issues/detail?id\u003d766359",
+      "parentUuid": "8c7a543a_0a3aa490",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 12
+      },
+      "revId": "f667d07918502689747981fba23cc80311be5852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
