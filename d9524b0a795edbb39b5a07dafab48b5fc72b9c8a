@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d1dc3ca_1cb32f3a",
+        "filename": "appengine/predator/analysis/clusterfuzz_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-09-18T20:01:14Z",
+      "side": 1,
+      "message": "Still a nit, but I meant CommitCount in the previous comment. This should be updated in the other cases as well.",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 14
+      },
+      "revId": "d9524b0a795edbb39b5a07dafab48b5fc72b9c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
