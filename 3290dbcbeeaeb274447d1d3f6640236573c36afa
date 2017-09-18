@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b59f8db_4c5a5b48",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-09-18T20:12:16Z",
+      "side": 1,
+      "message": "unfortunately, this will cause chaos on chrome bots, since HOME/.gitconfig is managed by Puppet and must not be overridden.\n\nWe\u0027ll have to setup a new fake $HOME for kitchen and its subprocesses. This is actually helpful elsewhere (many tasks like to put stuff into $HOME, thus we should try to isolate it). I\u0027m not sure where is a best place to do this (kitchen or directly in Swarming.): doing it in Swarming is probably \"more correct\", but also more dangerous (this can break non-recipe chrome tests, thousands of them).\n\nAlso, this config will need user.name and user.email configured properly, otherwise pushes won\u0027t work (important for e.g autorollers).",
+      "range": {
+        "startLine": 448,
+        "startChar": 42,
+        "endLine": 448,
+        "endChar": 50
+      },
+      "revId": "3290dbcbeeaeb274447d1d3f6640236573c36afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
