@@ -90,7 +90,7 @@ func failedBuildFromCommitMessage(m string) (string, error) {
 func getFailedBuild(ctx context.Context, miloClient miloClientInterface, rc *RelevantCommit) (string, *buildbot.Build) {
 	buildURL, err := failedBuildFromCommitMessage(rc.CommitMessage)
 	if err != nil {
-		panic(err)
+		return "", nil
 	}
 
 	failedBuildInfo, err := miloClient.GetBuildInfo(ctx, buildURL)
