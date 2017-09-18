@@ -46,6 +46,30 @@
       "revId": "224c871e40d7e5a2a7a31b01ba82acbfcf06860c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd4f6383_e87380d9",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-18T06:16:25Z",
+      "side": 1,
+      "message": "Sorry for the confusion.\n\nAfter checking the code more closely, it seems the original code doesn\u0027t work as the comment above described.\n\nThe original code should be:\ncan_start_analysis \u003d (retries \u003c\u003d flake_constants.MAX_RETRY_TIMES and swarming_util.BotsAvailableForTask(step_metadata))\n\nWith the force, I think it is should be:\ncan_start_analysis \u003d (retries \u003c\u003d flake_constants.MAX_RETRY_TIMES and (force or swarming_util.BotsAvailableForTask(step_metadata)))",
+      "parentUuid": "d3b64f66_d84f736b",
+      "range": {
+        "startLine": 210,
+        "startChar": 25,
+        "endLine": 210,
+        "endChar": 30
+      },
+      "revId": "224c871e40d7e5a2a7a31b01ba82acbfcf06860c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
