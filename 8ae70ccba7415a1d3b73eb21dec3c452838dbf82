@@ -22,6 +22,30 @@
       "revId": "8ae70ccba7415a1d3b73eb21dec3c452838dbf82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc648169_e88e0208",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-18T22:26:42Z",
+      "side": 1,
+      "message": "I moved this check to isValid on the handler, so in case the issue is closed, we\u0027ll open a new one.",
+      "parentUuid": "bda7e6f3_716abe42",
+      "range": {
+        "startLine": 120,
+        "startChar": 3,
+        "endLine": 120,
+        "endChar": 75
+      },
+      "revId": "8ae70ccba7415a1d3b73eb21dec3c452838dbf82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
