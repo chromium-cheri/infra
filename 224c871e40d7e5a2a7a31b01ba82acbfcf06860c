@@ -190,6 +190,30 @@
       "revId": "224c871e40d7e5a2a7a31b01ba82acbfcf06860c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87059efa_ca38baf7",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-18T20:34:24Z",
+      "side": 1,
+      "message": "retries \u003e max means we have tried max times and each time there is not available bot. So at line https://chromium-review.googlesource.com/c/infra/infra/+/669924/1/appengine/findit/waterfall/flake/recursive_flake_pipeline.py#263, we have scheduled the task off peak hours. Then when this check is reached again, the time should be off peak hours and we can start the task regardless.\n\nOn second thought, maybe instead of changing can_start_analysis here, we can change swarming_util.GetETAToStartAnalysis.",
+      "parentUuid": "06e498e8_ae23503f",
+      "range": {
+        "startLine": 210,
+        "startChar": 25,
+        "endLine": 210,
+        "endChar": 30
+      },
+      "revId": "224c871e40d7e5a2a7a31b01ba82acbfcf06860c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
