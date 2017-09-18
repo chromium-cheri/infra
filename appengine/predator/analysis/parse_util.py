@@ -71,8 +71,12 @@ def GetDepPathAndNormalizedFilePath(path, deps, is_java=False):
     logging.info('Generated code path %s', normalized_path)
     return '', normalized_path, None
 
+  def PriorityOfDepPath(path):
+    path = path if not path.endswith('/') else path[:-1]
+    return -path.count('/')
+
   # Iterate through all dep paths in the parsed DEPS in an order.
-  for dep_path in sorted(deps.keys(), key=lambda path: -path.count('/')):
+  for dep_path in sorted(deps.keys(), key=PriorityOfDepPath):
     # trim the 'src/' in the beginning of the dep_path to match, because there
     # are many cases, especially in linux platform, the file paths are like,
     # 'third_party/WebKit/Source/...', or 'v8/...'.
@@ -111,6 +115,11 @@ def GetDepPathAndNormalizedFilePath(path, deps, is_java=False):
     # Normalize the path by stripping everything off the dep's relative
     # path.
     if current_dep_path:
+      # Note, this is because, for all dependencies in DEPS file, they all don't
+      # end with '/', but the chromium path 'src/' ends with '/' (For historical
+      # reason in Findit), so add '/' in the end of current_dep_path.
+      if not current_dep_path.endswith('/'):
+        current_dep_path = current_dep_path + '/'
       normalized_path = normalized_path.split(current_dep_path, 1)[1]
 
       return dep_path, normalized_path, deps[dep_path].repo_url
