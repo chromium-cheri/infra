@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "f404c6c6_8ce6e75c",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-18T18:35:43Z",
+      "side": 1,
+      "message": "Add an end to end test then? All I see is pretty trivial flow tests.",
+      "parentUuid": "3ad40455_d8cd072d",
+      "range": {
+        "startLine": 182,
+        "startChar": 10,
+        "endLine": 197,
+        "endChar": 79
+      },
+      "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42daa95a_756a3c39",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
         "patchSetId": 4
@@ -296,6 +320,30 @@
       "side": 1,
       "message": "This can actually be simplified to just a 1 line if statement, which I also think is better not abstracted away to a separate function so it\u0027s absolutely clear here what the logic is.",
       "parentUuid": "42daa95a_756a3c39",
+      "range": {
+        "startLine": 523,
+        "startChar": 4,
+        "endLine": 531,
+        "endChar": 0
+      },
+      "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32bd9a84_2a535cb5",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-18T18:35:43Z",
+      "side": 1,
+      "message": "I\u0027d say still put it in a function for unit testing. That\u0027s sort of the plan for non-flow stuff like this afaik.",
+      "parentUuid": "82dacd82_af425803",
       "range": {
         "startLine": 523,
         "startChar": 4,
