@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ceadefee_b9535e54",
+        "filename": "appengine/findit/waterfall/flake/next_build_number_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-18T23:27:16Z",
+      "side": 0,
+      "message": "Do we need similar comment for the new code?",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 31
+      },
+      "revId": "5fd0573a2b6fcae96fe10b76d97b18fa3adf604a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
