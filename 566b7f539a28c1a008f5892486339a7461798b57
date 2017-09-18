@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8a1aec8a_082eb76e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-18T20:33:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "829ce09b_0dd263be",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 36
+      },
+      "revId": "566b7f539a28c1a008f5892486339a7461798b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "009c63e7_cf50129f",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
         "patchSetId": 3
@@ -106,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "72a60bf3_601b9a88",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/index.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-18T20:33:07Z",
+      "side": 1,
+      "message": "Since this is not needed, removed.",
+      "parentUuid": "bcf5c72b_1d6a655f",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 79
+      },
+      "revId": "566b7f539a28c1a008f5892486339a7461798b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a692b4e_a6fdb053",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
         "patchSetId": 3
@@ -129,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "26651919_47b4b8a4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-18T20:33:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2a692b4e_a6fdb053",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 110
+      },
+      "revId": "566b7f539a28c1a008f5892486339a7461798b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f941afbe_f3833e3e",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
         "patchSetId": 3
@@ -149,6 +221,30 @@
       "revId": "566b7f539a28c1a008f5892486339a7461798b57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ca813e3_a4e81a3a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-18T20:33:07Z",
+      "side": 1,
+      "message": "This is mostly to avoid filing multiple identical bugs when for whatever reason the auditor fails between creating the bug and saving the id to the datastore. If the summary is change after this happens, it has no effect. In the unlikely event that the summary is changed between a failure and a rerun, the worst we\u0027ll do is file a duplicate bug (which shouldn\u0027t be a big deal because violations detected by the audit tool are serious)\n\nAlso, we are checking for the author being this app\u0027s service account.",
+      "parentUuid": "f941afbe_f3833e3e",
+      "range": {
+        "startLine": 103,
+        "startChar": 36,
+        "endLine": 103,
+        "endChar": 63
+      },
+      "revId": "566b7f539a28c1a008f5892486339a7461798b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -297,6 +393,30 @@
       "revId": "566b7f539a28c1a008f5892486339a7461798b57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "655c1bb1_c3ea10c6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-18T20:33:07Z",
+      "side": 1,
+      "message": "Filed crbug.com/765484",
+      "parentUuid": "efb690c3_6acf2db2",
+      "range": {
+        "startLine": 92,
+        "startChar": 35,
+        "endLine": 92,
+        "endChar": 40
+      },
+      "revId": "566b7f539a28c1a008f5892486339a7461798b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
