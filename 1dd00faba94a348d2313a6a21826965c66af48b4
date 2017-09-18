@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96819fda_7e88f87b",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-18T22:51:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we instead have an explicit whitelist?\n\nBetter yet, read from a group in https://chrome-infra-auth.appspot.com/auth/groups (there isn\u0027t one yet for autoroller accounts, but maybe there should) \n\nThe idea is to have a single source of truth about which are valid autorollers.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "1dd00faba94a348d2313a6a21826965c66af48b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
