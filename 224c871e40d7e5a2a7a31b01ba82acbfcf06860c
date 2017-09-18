@@ -118,6 +118,30 @@
       "revId": "224c871e40d7e5a2a7a31b01ba82acbfcf06860c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b32a4f93_03cc4e50",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-18T19:21:09Z",
+      "side": 1,
+      "message": "So what\u0027s missing in the comment is that: If we have retried max times, this task should start off peak hours so no need to check bot availability. Of course now we should also add another condition that if force, no need to check bot availability as well.",
+      "parentUuid": "c07f7c3e_4188d80b",
+      "range": {
+        "startLine": 210,
+        "startChar": 25,
+        "endLine": 210,
+        "endChar": 30
+      },
+      "revId": "224c871e40d7e5a2a7a31b01ba82acbfcf06860c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
