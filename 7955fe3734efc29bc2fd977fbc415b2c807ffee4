@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "344e6cd8_eb5745d0",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-18T23:52:35Z",
+      "side": 1,
+      "message": "dep_path + \u0027/\u0027",
+      "range": {
+        "startLine": 579,
+        "startChar": 39,
+        "endLine": 579,
+        "endChar": 47
+      },
+      "revId": "7955fe3734efc29bc2fd977fbc415b2c807ffee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc6d2cec_f81286ae",
+        "filename": "appengine/predator/analysis/parse_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-18T23:52:35Z",
+      "side": 1,
+      "message": "why it is not \u0027src/\u0027 as the code in #81 below uses \u0027src/\u0027 instead of \u0027src\u0027.",
+      "range": {
+        "startLine": 80,
+        "startChar": 36,
+        "endLine": 80,
+        "endChar": 39
+      },
+      "revId": "7955fe3734efc29bc2fd977fbc415b2c807ffee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
