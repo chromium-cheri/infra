@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd8c9462_6b778c20",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-09-18T14:32:36Z",
+      "side": 1,
+      "message": "prepend with /, otherwise anything named this in a subdirectory will also be ignored.",
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ae7e2f9_ac86169b",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-09-18T14:32:36Z",
+      "side": 1,
+      "message": "No copyright header?",
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d333aca_6159bd62",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-09-18T14:32:36Z",
+      "side": 1,
+      "message": "I recommend returning an error if this function returns an error. This will happen on Windows. :)\n\nAn option is to create a subfunction, so you don\u0027t need complicated conditions.",
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d698dc8_5c714fd9",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-09-18T14:32:36Z",
+      "side": 1,
+      "message": "why drop the error and not surface?",
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8d7e74c_8f5a7eee",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-09-18T14:32:36Z",
+      "side": 1,
+      "message": "that\u0027s the default, not required.",
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
