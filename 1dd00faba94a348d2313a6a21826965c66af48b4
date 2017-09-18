@@ -22,6 +22,30 @@
       "revId": "1dd00faba94a348d2313a6a21826965c66af48b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b587740c_df9cc665",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-18T23:11:38Z",
+      "side": 1,
+      "message": "Since there is no group for auto-rollers yet. I added an explicit list.",
+      "parentUuid": "96819fda_7e88f87b",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "1dd00faba94a348d2313a6a21826965c66af48b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
