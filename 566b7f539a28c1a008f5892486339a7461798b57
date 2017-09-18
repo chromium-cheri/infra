@@ -107,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "6c63ff4a_431e6158",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-18T21:02:21Z",
+      "side": 1,
+      "message": "Yeah, has been fixed in separate cl.",
+      "parentUuid": "85c533d4_3236700a",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "566b7f539a28c1a008f5892486339a7461798b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcf5c72b_1d6a655f",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/index.yaml",
         "patchSetId": 3
