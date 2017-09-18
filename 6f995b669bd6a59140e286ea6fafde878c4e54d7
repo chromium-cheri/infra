@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dba3834_74507261",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-18T23:22:18Z",
+      "side": 1,
+      "message": "This seems the same as delay_seconds below.",
+      "range": {
+        "startLine": 243,
+        "startChar": 8,
+        "endLine": 243,
+        "endChar": 17
+      },
+      "revId": "6f995b669bd6a59140e286ea6fafde878c4e54d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67fa9f27_7a022a97",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_pipeline_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-18T23:22:18Z",
+      "side": 1,
+      "message": "Sorry for the overhead, I forgot to add mocking functions for those new pipelines.\nYou may have to rebase on top of this CL and use MockAsynchronousPipeline instead: https://chromium-review.googlesource.com/c/infra/infra/+/671538",
+      "range": {
+        "startLine": 463,
+        "startChar": 9,
+        "endLine": 463,
+        "endChar": 21
+      },
+      "revId": "6f995b669bd6a59140e286ea6fafde878c4e54d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
