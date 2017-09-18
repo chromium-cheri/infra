@@ -442,6 +442,14 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *buil
 		return fail(errors.Annotate(err, "failed to update process PATH").Err())
 	}
 
+	// Setup Git credential helper if requested.
+	gitAuth, ok := c.rr.properties["$kitchen/enable_git_auth"].(bool)
+	if ok && gitAuth {
+		if _, err := runGit(ctx, "", "config", "--global", "credential.helper", "luci"); err != nil {
+			return fail(errors.Annotate(err, "could not set credentuial helper").Err())
+		}
+	}
+
 	// Run the recipe.
 	result := c.ensureAndRunRecipe(ctx, env)
 
