@@ -72,7 +72,8 @@ def GetDepPathAndNormalizedFilePath(path, deps, is_java=False):
     return '', normalized_path, None
 
   # Iterate through all dep paths in the parsed DEPS in an order.
-  for dep_path in sorted(deps.keys(), key=lambda path: -path.count('/')):
+  for dep_path in sorted(deps.keys(),
+                         key=lambda path: (-path.count('/'), -len(path))):
     # trim the 'src/' in the beginning of the dep_path to match, because there
     # are many cases, especially in linux platform, the file paths are like,
     # 'third_party/WebKit/Source/...', or 'v8/...'.
@@ -103,6 +104,8 @@ def GetDepPathAndNormalizedFilePath(path, deps, is_java=False):
     # in the beginning.
     if (not normalized_path.startswith(THIRD_PARTY_FILE_PATH_MARKER) and
         (dep_path in normalized_path or dep_path_lower in normalized_path)):
+      print dep_path
+      print normalized_path
       if dep_path in normalized_path:
         current_dep_path = dep_path
       else:
@@ -111,6 +114,8 @@ def GetDepPathAndNormalizedFilePath(path, deps, is_java=False):
     # Normalize the path by stripping everything off the dep's relative
     # path.
     if current_dep_path:
+      if not current_dep_path.endswith('/'):
+        current_dep_path = current_dep_path + '/'
       normalized_path = normalized_path.split(current_dep_path, 1)[1]
 
       return dep_path, normalized_path, deps[dep_path].repo_url
