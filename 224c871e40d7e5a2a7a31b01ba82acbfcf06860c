@@ -166,6 +166,30 @@
       "revId": "224c871e40d7e5a2a7a31b01ba82acbfcf06860c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acf09bbd_ca795d2e",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-18T20:32:46Z",
+      "side": 1,
+      "message": "It makes sense to me. We don\u0027t want to abandon an analysis if there\u0027s no bots available so if we\u0027ve retried n times, forcing it on the n+1 makes sense.",
+      "parentUuid": "06e498e8_ae23503f",
+      "range": {
+        "startLine": 210,
+        "startChar": 25,
+        "endLine": 210,
+        "endChar": 30
+      },
+      "revId": "224c871e40d7e5a2a7a31b01ba82acbfcf06860c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
