@@ -383,6 +383,9 @@ def GetIsolatedDataForStep(master_name,
     return step_isolated_data
 
   for item in data:
+    if not item.get('outputs_ref'):
+      continue
+
     if only_failure:
       if item['failure'] and not item['internal_failure']:
         # Only retrieves test results from tasks which have failures and
