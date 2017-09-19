@@ -45,6 +45,54 @@
       "revId": "9fda7ab08c218b758e0c7844f88b72f0809a8470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b6f05b5_9ae059ef",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-19T18:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1abd2a6_bf1549af",
+      "range": {
+        "startLine": 78,
+        "startChar": 64,
+        "endLine": 78,
+        "endChar": 68
+      },
+      "revId": "9fda7ab08c218b758e0c7844f88b72f0809a8470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f541e39f_798f5d84",
+        "filename": "appengine/predator/scripts/grade_model.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-19T18:41:24Z",
+      "side": 1,
+      "message": "single. Done.",
+      "parentUuid": "8ce0f728_aea0b90d",
+      "range": {
+        "startLine": 78,
+        "startChar": 30,
+        "endLine": 78,
+        "endChar": 31
+      },
+      "revId": "9fda7ab08c218b758e0c7844f88b72f0809a8470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
