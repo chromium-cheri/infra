@@ -33,6 +33,8 @@ class Suspect(object):
     self.changed_files = changed_files
 
   def ToDict(self):
+    message_lines = (self.changelog.message.splitlines() if
+                     self.changelog.message else [])
     return {
         'url': self.changelog.commit_url,
         'review_url': self.changelog.code_review_url,
@@ -43,6 +45,7 @@ class Suspect(object):
         'reasons': self.reasons,
         'changed_files': self.changed_files,
         'confidence': self.confidence,
+        'description': message_lines[0] if message_lines else '',
     }
 
   def ToString(self):
