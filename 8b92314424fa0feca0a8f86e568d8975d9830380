@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ca7e6e5_fbd65825",
+        "filename": "appengine/findit/pipelines/compile_failure/detect_first_compile_failure_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-19T22:29:25Z",
+      "side": 1,
+      "message": "I tried to use new base pipeline now and I realized that to use objects as input/output of pipelines, I need to update almost all services functions as well. So I\u0027ll do this later in the refactoring.",
+      "revId": "8b92314424fa0feca0a8f86e568d8975d9830380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
