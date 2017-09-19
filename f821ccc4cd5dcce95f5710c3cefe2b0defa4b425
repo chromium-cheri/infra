@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8babd12e_5f9c8655",
+        "filename": "appengine/predator/analysis/suspect.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-09-19T17:11:39Z",
+      "side": 1,
+      "message": "It would be a bit simpler to just define this as ...splitlines()[0] if ... else \u0027\u0027 here rather than process it in both places.",
+      "revId": "f821ccc4cd5dcce95f5710c3cefe2b0defa4b425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
