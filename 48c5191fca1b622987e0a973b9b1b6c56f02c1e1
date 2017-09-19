@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7c4db9b3_8dab20ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-19T19:02:37Z",
+      "side": 1,
+      "message": "I\u0027m a little confused, so it seems each time a rule failed, we will set the commit\u0027s status to auditCompletedWithViolation and ViolationNotifier will query for such commits and notify, right?\n\nAre you starting a new type of notification?",
+      "range": {
+        "startLine": 10,
+        "startChar": 26,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "48c5191fca1b622987e0a973b9b1b6c56f02c1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "274523cf_d865046c",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
         "patchSetId": 1
