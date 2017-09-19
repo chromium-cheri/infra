@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1b97147_65863ce6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-19T23:57:02Z",
+      "side": 1,
+      "message": "double check: this recover will make the worker continue processing other commit?",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 16
+      },
+      "revId": "169ff9c16f8059c3c3160851af8e981be693ab77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e801228_c7a43f01",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-19T23:57:02Z",
+      "side": 1,
+      "message": "It is not completed until all matching rules pass, right?\nThis could cause trouble if one rule panics below at line #244: status is set to completed, while retries doesn\u0027t hit the limit yet in line #229 above.",
+      "range": {
+        "startLine": 242,
+        "startChar": 3,
+        "endLine": 242,
+        "endChar": 29
+      },
+      "revId": "169ff9c16f8059c3c3160851af8e981be693ab77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0181e370_66526220",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-19T23:57:02Z",
+      "side": 1,
+      "message": "Should we have a ts_mon metric here in case it keeps failing?",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 104
+      },
+      "revId": "169ff9c16f8059c3c3160851af8e981be693ab77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ecb0177_1838e1bb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-19T23:57:02Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "169ff9c16f8059c3c3160851af8e981be693ab77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2851a1e_a7f383a9",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-19T23:57:02Z",
+      "side": 1,
+      "message": "Doc for this function is still not added.",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 23
+      },
+      "revId": "169ff9c16f8059c3c3160851af8e981be693ab77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
