@@ -57,6 +57,24 @@
       "revId": "41a51465dd2ba882ac5d4413a428c3f0d87b3de5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1040417b_6d8dbf39",
+        "filename": "doc/status_dash_def.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-19T21:53:57Z",
+      "side": 1,
+      "message": "Huh, yeah, it looks like there\u0027s not really a good way to do this with markdwon tables. You can replace the Markdown table with a pure HTML table, I think though ( https://stackoverflow.com/questions/19950648/how-to-write-lists-inside-a-markdown-table ).",
+      "parentUuid": "bff1d1d2_13f87a9b",
+      "revId": "41a51465dd2ba882ac5d4413a428c3f0d87b3de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
