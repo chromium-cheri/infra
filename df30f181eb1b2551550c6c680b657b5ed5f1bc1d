@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "056e8270_6fe22628",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-19T23:52:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cf6c51a_41b87f96",
+      "range": {
+        "startLine": 46,
+        "startChar": 40,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "df30f181eb1b2551550c6c680b657b5ed5f1bc1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a67e885e_f7c4fa12",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "df30f181eb1b2551550c6c680b657b5ed5f1bc1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d981e58b_d3f7c3c0",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-19T23:52:42Z",
+      "side": 1,
+      "message": "Right, this is the start offpeak hours case. retries \u003e max retries, thus has gotten here through the reschedule offpeakpst.",
+      "parentUuid": "a67e885e_f7c4fa12",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 55
+      },
+      "revId": "df30f181eb1b2551550c6c680b657b5ed5f1bc1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
