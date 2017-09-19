@@ -16,6 +16,24 @@
       "revId": "a541449b2a4fff2f0d9b1ee3c6434416fb77ef3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78a24733_5b74d6a3",
+        "filename": "appengine/predator/app/common/crash_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-19T20:49:54Z",
+      "side": 1,
+      "message": "Sure. Added the doc string.\n\nThe analysis pipeline is very different from the publish pipeline, we should keep the distinction. And after a second thought, I think we should provide an option for users whether to publish the result to client or not. Something the rerun is for experiment, in this case, we shouldn\u0027t publish the result to client.",
+      "parentUuid": "a59978e9_4113f65e",
+      "revId": "a541449b2a4fff2f0d9b1ee3c6434416fb77ef3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
