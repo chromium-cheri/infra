@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edf8e170_1617e052",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-19T19:26:05Z",
+      "side": 1,
+      "message": "Add a comment to explain why bail out here? What scenario it is?",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 386,
+        "endChar": 34
+      },
+      "revId": "832b693f68ac010c26e43a7aaa5ad020ad3adaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
