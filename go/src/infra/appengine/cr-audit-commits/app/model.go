@@ -82,6 +82,7 @@ type RelevantCommit struct {
 	AuthorAccount          string
 	CommitMessage          string
 	IssueID                int32
+	Retries                int32
 }
 
 // RuleResult represents the result of applying a single rule to a commit.

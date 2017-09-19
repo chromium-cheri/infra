@@ -229,9 +229,13 @@ func runRules(ctx context.Context, rc *RelevantCommit, ap AuditParams, wp *worke
 	defer func() {
 		r := recover()
 		if r != nil {
-			//TODO(robertocn): Increment a metric to keep track of
-			//these panics.
+			rc.Retries++
+			ds.Put(ctx, rc)
 			logging.Errorf(ctx, "Some rule panicked while auditing %s with message: %s", rc.CommitHash, r)
+			//TODO(robertocn): Increment a tsmon metric.
+			if rc.Retries > MaxRetriesPerCommit {
+				reportAuditFailure(ctx, ap.RepoCfg, rc, wp.clients)
+			}
 		}
 	}()
 

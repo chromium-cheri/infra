@@ -103,6 +103,26 @@ func reportViolation(ctx context.Context, cfg *RepoConfig, rc *RelevantCommit, c
 	return nil
 }
 
+func reportAuditFailure(ctx context.Context, cfg *RepoConfig, rc *RelevantCommit, cs *Clients) error {
+	summary := fmt.Sprintf("Audit on %q failed over %d times", rc.CommitHash, rc.Retries)
+	description := fmt.Sprintf("The following commit has caused the audit process to fail repeatedly, "+
+		"please audit by hand and don't close this bug until the root cause of the failure has been "+
+		"identified and resolved. %s", rc.CommitHash)
+
+	var err error
+	rc.IssueID, err = postIssue(ctx, cfg, summary, description, cs)
+	if err != nil {
+		return err
+	}
+	rc.Status = auditCompletedWithViolation
+
+	err = ds.Put(ctx, rc)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
 // isValidIssue checks that the monorail issue was created by the app and
 // has the correct component and summary. This is to avoid someone suppressing
 // an audit alert by creating a spurious bug.
