@@ -31,7 +31,9 @@ class IdentifySuspectedRevisionsPipeline(BasePipeline):
       }
 
     Returns:
-      A list of revision tuples as output by _GenerateSuspectedRanges().
+      A list of revision tuples as output by
+          heuristc_analysis_util.GenerateSuspectedRanges(), e.g.
+          [('r1', 'r2'), ('r4', 'r5')].
     """
     analysis = ndb.Key(urlsafe=analysis_urlsafe_key).get()
     assert analysis
