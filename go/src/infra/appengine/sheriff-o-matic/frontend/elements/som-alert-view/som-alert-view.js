@@ -324,7 +324,7 @@ class SomAlertView extends Polymer.mixinBehaviors(
       this._fetchedAlerts = false;
 
       alertStreams.forEach((stream) => {
-        let apis = ['unresolved'];
+        let apis = ['alerts'];
         if (this._hasResolved(stream)) {
           apis.push('resolved');
         }

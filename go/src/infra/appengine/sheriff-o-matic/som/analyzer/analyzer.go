@@ -299,6 +299,7 @@ func (a *Analyzer) builderAlerts(ctx context.Context, tree string, master *messa
 
 	recentBuildIDs := b.CachedBuilds
 	// Should be a *reverse* sort.
+	a.MaxRecentBuilds = 1
 	sort.Sort(buildNums(recentBuildIDs))
 	if len(recentBuildIDs) > a.MaxRecentBuilds {
 		recentBuildIDs = recentBuildIDs[:a.MaxRecentBuilds]
@@ -518,6 +519,7 @@ func (a *Analyzer) builderStepAlerts(ctx context.Context, tree string, master *m
 				if err != nil {
 					return err
 				}
+				logging.Debugf(ctx, "found %d for %d", len(as), buildNum)
 				alertsPerBuild[i] = as
 				return nil
 			}
@@ -553,6 +555,10 @@ func (a *Analyzer) builderStepAlerts(ctx context.Context, tree string, master *m
 
 	// Now coalesce alerts with the same key into single alerts with merged properties.
 	for key, keyedAlerts := range stepAlertsByKey {
+		for _, alr := range keyedAlerts {
+			alerts = append(alerts, *alr)
+		}
+		continue
 		mergedAlert := keyedAlerts[0] // Merge everything into the first one
 		mergedBF, ok := mergedAlert.Extension.(messages.BuildFailure)
 		if !ok {
@@ -892,29 +898,63 @@ func (a *Analyzer) stepFailureAlerts(ctx context.Context, tree string, failures 
 				alr.Severity = messages.TreeCloser
 			}
 			bf.Reason = &messages.Reason{Raw: reasons[i]}
+			tr, ok := reasons[i].(*step.TestFailure)
+			if ok && len(tr.Tests) > 0 {
+				for i, test := range tr.Tests {
+					alr := alr
+					alr.Title = test.TestName
+					reasonSeverity := reasons[i].Severity()
+					if reasonSeverity != messages.NoSeverity {
+						alr.Severity = reasonSeverity
+					}
 
-			alr.Title = reasons[i].Title([]*messages.BuildStep{f})
-			reasonSeverity := reasons[i].Severity()
-			if reasonSeverity != messages.NoSeverity {
-				alr.Severity = reasonSeverity
-			}
+					alr.Type = messages.AlertBuildFailure
+					alr.Key = alertKey(f.Master.Name(), f.Build.BuilderName, step.GetTestSuite(f), test.TestName)
+					bf.Reason = &messages.Reason{
+						Raw: &step.TestFailure{
+							TestNames: []string{test.TestName},
+							StepName:  tr.StepName,
+							Tests:     []step.TestWithResult{test},
+						},
+					}
+					alr.Extension = bf
+					rs <- res{
+						f:   f,
+						a:   &alr,
+						err: nil,
+					}
 
-			alr.Type = messages.AlertBuildFailure
-			alr.Key = alertKey(f.Master.Name(), f.Build.BuilderName, step.GetTestSuite(f), "")
-			alr.Extension = bf
+				}
+			} else {
 
-			rs <- res{
-				f:   f,
-				a:   &alr,
-				err: nil,
+				alr.Title = reasons[i].Title([]*messages.BuildStep{f})
+				reasonSeverity := reasons[i].Severity()
+				if reasonSeverity != messages.NoSeverity {
+					alr.Severity = reasonSeverity
+				}
+
+				alr.Type = messages.AlertBuildFailure
+				alr.Key = alertKey(f.Master.Name(), f.Build.BuilderName, step.GetTestSuite(f), "")
+				alr.Extension = bf
+
+				rs <- res{
+					f:   f,
+					a:   &alr,
+					err: nil,
+				}
 			}
 		}()
 	}
 
-	for range filteredFailures {
-		r := <-rs
-		if r.a != nil {
-			ret = append(ret, *r.a)
+Loop:
+	for {
+		select {
+		case r := <-rs:
+			if r.a != nil {
+				ret = append(ret, *r.a)
+			}
+		case <-time.After(5 * time.Second):
+			break Loop
 		}
 	}
 
