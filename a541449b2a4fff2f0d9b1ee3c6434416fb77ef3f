@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a59978e9_4113f65e",
+        "filename": "appengine/predator/app/common/crash_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-09-19T17:22:48Z",
+      "side": 1,
+      "message": "Looking at the classes above, it seems CrashAnalysisPipeline is missing a docstring. Would you mind adding one there?\n\nThat aside, do we still need both? It looks like the only use of CrashAnalysisPipeline is within CrashWrapperPipeline. If it makes sense to keep the distinction I don\u0027t think it\u0027s very important, but wanted to raise this.",
+      "revId": "a541449b2a4fff2f0d9b1ee3c6434416fb77ef3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
