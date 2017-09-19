@@ -285,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "daa33998_4370b6ab",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-19T19:08:43Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/668136/4/appengine/findit/waterfall/flake/test/initialize_flake_try_job_pipeline_test.py#377\n\nis the end to end test, the best we can do is make sure it gets passed along to nextbuildnumberpipeline and for nextbuildnumberpipeline to consume and return it",
+      "parentUuid": "f404c6c6_8ce6e75c",
+      "range": {
+        "startLine": 182,
+        "startChar": 10,
+        "endLine": 197,
+        "endChar": 79
+      },
+      "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42daa95a_756a3c39",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
         "patchSetId": 4
@@ -353,6 +377,30 @@
       "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5217780f_444e006c",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-19T19:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32bd9a84_2a535cb5",
+      "range": {
+        "startLine": 523,
+        "startChar": 4,
+        "endLine": 531,
+        "endChar": 0
+      },
+      "revId": "eb37388a9862bd2b9fb9f46a53f0a3df0c124b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
