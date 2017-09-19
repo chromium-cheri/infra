@@ -87,6 +87,7 @@ func TestWorkerDoneRequest(t *testing.T) {
 			RunId:    request.ID,
 			Worker:   fileIsolator,
 			ExitCode: 0,
+			Provides: tricium.Data_RESULTS,
 		}, &mockIsolator{})
 		So(err, ShouldBeNil)
 
@@ -120,14 +121,14 @@ func TestWorkerDoneRequest(t *testing.T) {
 		}, &mockIsolator{})
 		So(err, ShouldBeNil)
 
-		Convey("Marks workflow as done and adds number of comments", func() {
+		Convey("Marks workflow as done and adds no more comments", func() {
 			wr := &track.WorkflowRunResult{ID: 1, Parent: runKey}
 			So(ds.Get(ctx, wr), ShouldBeNil)
 			So(wr.State, ShouldEqual, tricium.State_SUCCESS)
-			So(wr.NumComments, ShouldEqual, 3)
+			So(wr.NumComments, ShouldEqual, 1)
 		})
 
-		Convey("Marks request as done and adds number of comments", func() {
+		Convey("Marks request as done", func() {
 			ar := &track.AnalyzeRequestResult{ID: 1, Parent: requestKey}
 			So(ds.Get(ctx, ar), ShouldBeNil)
 			So(ar.State, ShouldEqual, tricium.State_SUCCESS)
