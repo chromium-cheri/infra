@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c7ef94c4_1e35a2cc",
+        "filename": "go/src/infra/tricium/api/admin/v1/tracker.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-19T15:45:29Z",
+      "side": 1,
+      "message": "Using the same terminology as for workers in the workflow. Together with the type I think it makes sense.",
+      "parentUuid": "f2b436ba_5aca2363",
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b15457d2_1f6822aa",
         "filename": "go/src/infra/tricium/appengine/devcfg/services/tricium-dev/service.cfg",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2017-09-19T13:42:21Z",
       "side": 1,
       "message": "style nit: I wouldn\u0027t say the file is long enough to need such decorators, generally a \"###\" header is enough and unique enough that it is easy to use the Find feature in the text editor to jump through separator.",
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b0129cb_c64f6297",
+        "filename": "go/src/infra/tricium/appengine/devcfg/services/tricium-dev/service.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-19T15:45:29Z",
+      "side": 1,
+      "message": "Fixed :)",
+      "parentUuid": "b15457d2_1f6822aa",
       "revId": "e17df208786f8dff387714495ab7e2744c146f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ba140489_3025f374",
+        "filename": "go/src/infra/tricium/appengine/devcfg/services/tricium-dev/service.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-19T15:45:29Z",
+      "side": 1,
+      "message": "You could add more platform entries using another platform name. There are a couple of Linux slots reserved in the platform proto (https://cs.chromium.org/chromium/infra/go/src/infra/tricium/api/v1/platform.proto). You could give each one a different version of Ubuntu etc., and if you wanted each could be in its own pool. \n\nI may be misunderstanding the question :)",
+      "parentUuid": "25205cfa_0c09ce0b",
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "080143ce_456505e5",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2017-09-19T13:42:21Z",
       "side": 1,
       "message": "What happens if: this function is run, workerRes.State is done, but line 89 returns an error.\n\nWould it be retried? Would a retry early exit, causing line 160 to never run?",
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87d87b80_542a9289",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-19T15:45:29Z",
+      "side": 1,
+      "message": "If there is an error before the writes in the bottom transaction, there should be a retry with the same state. Is that what you are referring to?",
+      "parentUuid": "080143ce_456505e5",
       "revId": "e17df208786f8dff387714495ab7e2744c146f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
