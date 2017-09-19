@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "47ee1ccc_e1bfa861",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-19T20:51:38Z",
+      "side": 1,
+      "message": "Yes, if a rule panics means it cannot decide if there is a violation or not. If a rule panics, the audit will be retried every 5 minutes until there is no panic, or the limit of retries is reached, then it will be an auditFailure instead of an auditCompletedWithViolation. \n\nViolation notifier will notify of either case:\n - If a violation is detected,\n - If an audit panicked too many times.\n\nBut will use different templates for each type.",
+      "parentUuid": "7c4db9b3_8dab20ed",
+      "range": {
+        "startLine": 10,
+        "startChar": 26,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "48c5191fca1b622987e0a973b9b1b6c56f02c1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "274523cf_d865046c",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "48c5191fca1b622987e0a973b9b1b6c56f02c1e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62bc3926_6fdd0ea6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-19T20:51:38Z",
+      "side": 1,
+      "message": "Good point! Done.",
+      "parentUuid": "274523cf_d865046c",
+      "range": {
+        "startLine": 233,
+        "startChar": 3,
+        "endLine": 233,
+        "endChar": 18
+      },
+      "revId": "48c5191fca1b622987e0a973b9b1b6c56f02c1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9dd8baa1_d3607182",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-19T20:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cc020bc_d481a1b4",
+      "range": {
+        "startLine": 235,
+        "startChar": 3,
+        "endLine": 238,
+        "endChar": 4
+      },
+      "revId": "48c5191fca1b622987e0a973b9b1b6c56f02c1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edba8f87_5d885709",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "48c5191fca1b622987e0a973b9b1b6c56f02c1e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfbf0eed_5df8ff9b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-19T20:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edba8f87_5d885709",
+      "range": {
+        "startLine": 49,
+        "startChar": 29,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "48c5191fca1b622987e0a973b9b1b6c56f02c1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "b9c939ca_d320782e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-19T20:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77e028f5_259cff3c",
+      "range": {
+        "startLine": 108,
+        "startChar": 33,
+        "endLine": 108,
+        "endChar": 49
+      },
+      "revId": "48c5191fca1b622987e0a973b9b1b6c56f02c1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "807f4a0a_7de1f931",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
         "patchSetId": 1
@@ -160,6 +280,30 @@
       "revId": "48c5191fca1b622987e0a973b9b1b6c56f02c1e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f03f5df1_98202037",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-19T20:51:38Z",
+      "side": 1,
+      "message": "Inlined instead",
+      "parentUuid": "807f4a0a_7de1f931",
+      "range": {
+        "startLine": 110,
+        "startChar": 28,
+        "endLine": 110,
+        "endChar": 30
+      },
+      "revId": "48c5191fca1b622987e0a973b9b1b6c56f02c1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
