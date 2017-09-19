@@ -1,0 +1,52 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+<link rel="import" href="/bower_components/paper-item/paper-item.html">
+
+<dom-module id="users-dropdown">
+  <template>
+    <style>
+      .resize {
+      display: block;
+      overflow: auto;
+      }
+      .hidden {
+      display: none !important;
+      }
+    </style>
+    <div id="dropdown" class="resize">
+      <template is="dom-repeat" items="[[suggestions]]">
+        <paper-item>[[item]]</paper-item>
+      </template>
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    class UsersDropdown extends Polymer.Element {
+      static get is() { return 'users-dropdown'; }
+
+      static get properties() {
+        return {
+          suggestions: {
+            type: Array,
+            value: () => {return []; },
+          },
+        }
+      }
+
+      ready() {
+        super.ready();
+        this.$.dropdown.classList.add('hidden');
+      }
+
+      close() {
+        this.$.dropdown.classList.add('hidden');
+      }
+
+      open() {
+        this.$.dropdown.classList.remove('hidden');
+      }
+
+    }
+    customElements.define(UsersDropdown.is, UsersDropdown);
+  </script>
+</dom-module>
