@@ -173,8 +173,8 @@ class RecursiveFlakePipeline(BasePipeline):
           analyzed. This is used to determine the step size.
       retries (int): Number of retries of this pipeline. If reties exceeds the
           MAX_RETRY_TIMES, start this pipeline off peak hours.
-      force (bool): Force this build to run from scratch,
-          a rerun by an admin will trigger this.
+      force (bool): Force this build to run from scratch, this will ignore bot
+          availability.
 
     Returns:
       A dict of lists for reliable/flaky tests.
@@ -207,7 +207,8 @@ class RecursiveFlakePipeline(BasePipeline):
 
     # If retries has not exceeded max count and there are available bots,
     # we can start the analysis.
-    can_start_analysis = (swarming_util.BotsAvailableForTask(step_metadata) if
+    can_start_analysis = ((force or
+                           swarming_util.BotsAvailableForTask(step_metadata)) if
                           retries <= flake_constants.MAX_RETRY_TIMES else True)
     if can_start_analysis:
       # Bots are available or pipeline starts off peak hours,

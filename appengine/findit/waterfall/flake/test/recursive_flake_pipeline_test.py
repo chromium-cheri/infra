@@ -417,9 +417,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     self.execute_queued_tasks()
 
   @mock.patch.object(swarming_util, 'GetETAToStartAnalysis', return_value=None)
-  @mock.patch.object(swarming_util, 'BotsAvailableForTask', return_value=False)
-  @mock.patch.object(FlakeSwarmingTask, 'Get')
-  def testRetriesExceedMax(self, mock_flake_swarming_task, *_):
+  @mock.patch.object(
+      swarming_util, 'BotsAvailableForTask', side_effect=[False, True])
+  def testRetriesExceedMax(self, *_):
     master_name = 'm'
     builder_name = 'b'
     build_number = 100
@@ -433,12 +433,6 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     analysis.algorithm_parameters = copy.deepcopy(
         DEFAULT_CONFIG_DATA['check_flake_settings'])
     analysis.put()
-
-    task = FlakeSwarmingTask.Create(master_name, builder_name, build_number,
-                                    step_name, test_name)
-    task.status = analysis_status.ERROR
-    task.put()
-    mock_flake_swarming_task.return_value = task
 
     self.MockPipeline(
         DetermineTruePassRatePipeline,
