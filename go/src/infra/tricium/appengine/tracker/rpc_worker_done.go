@@ -42,7 +42,8 @@ func (*trackerServer) WorkerDone(c context.Context, req *admin.WorkerDoneRequest
 }
 
 func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common.IsolateAPI) error {
-	logging.Debugf(c, "[tracker] Worker done (run ID: %d, worker: %s)", req.RunId, req.Worker)
+	logging.Debugf(c, "[tracker] Worker done (run ID: %d, worker: %q, isolated output: %q)",
+		req.RunId, req.Worker, req.IsolatedOutputHash)
 	requestKey := ds.NewKey(c, "AnalyzeRequest", "", req.RunId, nil)
 	runKey := ds.NewKey(c, "WorkflowRun", "", 1, requestKey)
 	analyzerName, err := track.ExtractAnalyzerName(req.Worker)
@@ -52,40 +53,23 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 	analyzerKey := ds.NewKey(c, "AnalyzerRun", analyzerName, 0, runKey)
 	workerKey := ds.NewKey(c, "WorkerRun", req.Worker, 0, analyzerKey)
 	// If this worker is already marked as done, abort.
-	wr := &track.WorkerRunResult{ID: 1, Parent: workerKey}
-	if err := ds.Get(c, wr); err != nil {
+	workerRes := &track.WorkerRunResult{ID: 1, Parent: workerKey}
+	if err := ds.Get(c, workerRes); err != nil {
 		return fmt.Errorf("failed to read state of WorkerRunResult: %v", err)
 	}
-	if tricium.IsDone(wr.State) {
-		logging.Infof(c, "Worker (%s) already tracked as done", wr.Name)
+	if tricium.IsDone(workerRes.State) {
+		logging.Infof(c, "Worker (%s) already tracked as done", workerRes.Name)
 		return nil
 	}
-	// Collect and process isolated output.
 	run := &track.WorkflowRun{ID: 1, Parent: requestKey}
 	if err := ds.Get(c, run); err != nil {
 		return fmt.Errorf("failed to get WorkflowRun: %v", err)
 	}
-	resultsStr, err := isolator.FetchIsolatedResults(c, run.IsolateServerURL, req.IsolatedOutputHash)
+	// Process isolated output and collect comments.
+	// NB! This only applies to analyzers outputting comments.
+	comments, err := collectComments(c, req.Provides, isolator, run.IsolateServerURL, req.IsolatedOutputHash, workerKey)
 	if err != nil {
-		return fmt.Errorf("failed to fetch isolated worker result: %v", err)
-	}
-	logging.Infof(c, "Fetched isolated result: %q", resultsStr)
-	results := tricium.Data_Results{}
-	if err := json.Unmarshal([]byte(resultsStr), &results); err != nil {
-		return fmt.Errorf("failed to unmarshal results data: %v", err)
-	}
-	comments := []*track.Comment{}
-	for _, comment := range results.Comments {
-		json, err := json.Marshal(comment)
-		if err != nil {
-			return fmt.Errorf("failed to marshal comment data: %v", err)
-		}
-		comments = append(comments, &track.Comment{
-			Parent:    workerKey,
-			Comment:   json,
-			Category:  comment.Category,
-			Platforms: results.Platforms,
-		})
+		return fmt.Errorf("failed to get worker results: %v", err)
 	}
 	// Compute state of this worker that is done.
 	workerState := tricium.State_SUCCESS
@@ -106,7 +90,7 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 		return fmt.Errorf("failed to get WorkerRunResult entities: %v", err)
 	}
 	analyzerState := tricium.State_SUCCESS
-	analyzerNumComments := len(results.Comments)
+	analyzerNumComments := len(comments)
 	for _, wr := range workerResults {
 		if wr.Name == req.Worker {
 			wr.State = workerState // Setting state to what we will store in the below transaction.
@@ -169,6 +153,10 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 	ops := []func() error{
 		// Add comments.
 		func() error {
+			// Stop if there are no comments.
+			if len(comments) == 0 {
+				return nil
+			}
 			if err := ds.Put(c, comments); err != nil {
 				return fmt.Errorf("failed to add Comment entries: %v", err)
 			}
@@ -191,14 +179,10 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 		},
 		// Update worker state, isolated output, and number of result comments.
 		func() error {
-			wr := &track.WorkerRunResult{
-				ID:             1,
-				Parent:         workerKey,
-				State:          workerState,
-				IsolatedOutput: req.IsolatedOutputHash,
-				NumComments:    len(results.Comments),
-			}
-			if err := ds.Put(c, wr); err != nil {
+			workerRes.State = workerState
+			workerRes.IsolatedOutput = req.IsolatedOutputHash
+			workerRes.NumComments = len(comments)
+			if err := ds.Put(c, workerRes); err != nil {
 				return fmt.Errorf("failed to update WorkerRunResult: %v", err)
 			}
 			return nil
@@ -293,4 +277,34 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 		// Do nothing.
 	}
 	return nil
+}
+
+func collectComments(c context.Context, t tricium.Data_Type, isolator common.IsolateAPI,
+	isolateServerURL, isolatedOutputHash string, workerKey *ds.Key) ([]*track.Comment, error) {
+	comments := []*track.Comment{}
+	switch t {
+	case tricium.Data_RESULTS:
+		resultsStr, err := isolator.FetchIsolatedResults(c, isolateServerURL, isolatedOutputHash)
+		if err != nil {
+			return comments, fmt.Errorf("failed to fetch isolated worker result: %v", err)
+		}
+		logging.Infof(c, "Fetched isolated result (%q): %q", isolatedOutputHash, resultsStr)
+		results := tricium.Data_Results{}
+		if err := json.Unmarshal([]byte(resultsStr), &results); err != nil {
+			return comments, fmt.Errorf("failed to unmarshal results data: %v", err)
+		}
+		for _, comment := range results.Comments {
+			json, err := json.Marshal(comment)
+			if err != nil {
+				return comments, fmt.Errorf("failed to marshal comment data: %v", err)
+			}
+			comments = append(comments, &track.Comment{
+				Parent:    workerKey,
+				Comment:   json,
+				Category:  comment.Category,
+				Platforms: results.Platforms,
+			})
+		}
+	}
+	return comments, nil
 }
