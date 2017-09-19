@@ -62,6 +62,29 @@
       "revId": "d0baf73c4e3aa52614b91f77144f760572b616f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1735b37_599eb122",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-19T21:24:52Z",
+      "side": 1,
+      "message": "how about an assert here that task.tries is not None? (May want to be careful in the cases the test indeed doesn\u0027t exist that this is correct that tries \u003d\u003d 0 and not tries \u003d\u003d None). with this check we can ditch the removing data points with None for iterations",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 51
+      },
+      "revId": "d0baf73c4e3aa52614b91f77144f760572b616f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
