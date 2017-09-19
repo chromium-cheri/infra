@@ -46,6 +46,30 @@
       "revId": "e35b395615c2c7653d2c4b1b3d55ba33ff21b525",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5d5ac69_f4106597",
+        "filename": "appengine/findit/gae_libs/http/auth_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-19T00:16:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f336b5d5_b2f49527",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 39
+      },
+      "revId": "e35b395615c2c7653d2c4b1b3d55ba33ff21b525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
