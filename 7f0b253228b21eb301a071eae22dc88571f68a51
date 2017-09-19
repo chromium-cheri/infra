@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acbd88c4_7eae6ebd",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-19T05:09:37Z",
+      "side": 1,
+      "message": "nit: is this cumulative? If so indicate as such",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 13
+      },
+      "revId": "7f0b253228b21eb301a071eae22dc88571f68a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ccb020b_02545dc1",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-19T05:09:37Z",
+      "side": 1,
+      "message": "so is this to be configurable eventually? If so, leave a TODO, if not, add a comment specifying why not",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "revId": "7f0b253228b21eb301a071eae22dc88571f68a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bce0b43e_3fac0c11",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-19T05:09:37Z",
+      "side": 1,
+      "message": "shouldn\u0027t this assert if we do get 0 somehow?",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 44
+      },
+      "revId": "7f0b253228b21eb301a071eae22dc88571f68a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "237cd5f6_3904ef59",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-19T05:09:37Z",
+      "side": 1,
+      "message": "What would cause data points have none for iterations to begin with? Sounds like a bug if they got in there in the first place, instead (like the fix for UpdateDataPointsPipeline) check for None before ever creating the data point and bail out",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 3
+      },
+      "revId": "7f0b253228b21eb301a071eae22dc88571f68a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

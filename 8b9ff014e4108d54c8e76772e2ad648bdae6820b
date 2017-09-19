@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "b8948ff1_e2cfff36",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-19T05:09:37Z",
+      "side": 1,
+      "message": "Swarming should be able to detect at least 1 type of timeout, e.g. the one that swarming killed us where the actual task status is \"TIMED_OUT\". (The other type I\u0027ve observed was timeout getting a swarming task ID whose root cause I haven\u0027t investigated yet, but this doesn\u0027t get a TIMED_OUT for swarming task completion afaik) It\u0027s possible that other errors occur, such as there being a network issue trying to contact swarming leaving the run inconclusive in which case the code here wouldn\u0027t be correct. I think it\u0027s better to add an explicit check for the timeout error and other errors to assume something else went wrong and bail out or do the regular retry.",
+      "parentUuid": "420e5c06_97aea600",
+      "range": {
+        "startLine": 233,
+        "startChar": 7,
+        "endLine": 233,
+        "endChar": 30
+      },
+      "revId": "8b9ff014e4108d54c8e76772e2ad648bdae6820b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f20027b_a67292df",
         "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
         "patchSetId": 3
