@@ -22,6 +22,29 @@
       "revId": "df30f181eb1b2551550c6c680b657b5ed5f1bc1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a67e885e_f7c4fa12",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-19T23:37:04Z",
+      "side": 1,
+      "message": "shouldn\u0027t in this case start off peak hours, and False should be returned? That way the logic at the bottom that checks if retries \u003e max retries will just start off peak hours",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 55
+      },
+      "revId": "df30f181eb1b2551550c6c680b657b5ed5f1bc1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
