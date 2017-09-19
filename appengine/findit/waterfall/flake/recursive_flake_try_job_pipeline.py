@@ -35,7 +35,6 @@ from waterfall.monitor_try_job_pipeline import MonitorTryJobPipeline
 
 _GIT_REPO = CachedGitilesRepository(
     HttpClientAppengine(), 'https://chromium.googlesource.com/chromium/src.git')
-_DEFAULT_ITERATIONS_TO_RERUN = 100
 
 _MAX_RETRY_TIMES = 5
 _BASE_COUNT_DOWN_SECONDS = 2 * 60
@@ -175,6 +174,7 @@ class RecursiveFlakeTryJobPipeline(BasePipeline):
 
   def __init__(self,
                urlsafe_flake_analysis_key,
+               remaining_suspected_commit_positions,
                commit_position,
                revision,
                lower_bound_commit_position,
@@ -186,6 +186,7 @@ class RecursiveFlakeTryJobPipeline(BasePipeline):
                retries=0):
     super(RecursiveFlakeTryJobPipeline, self).__init__(
         urlsafe_flake_analysis_key,
+        remaining_suspected_commit_positions,
         commit_position,
         revision,
         lower_bound_commit_position,
@@ -245,6 +246,7 @@ class RecursiveFlakeTryJobPipeline(BasePipeline):
   # Arguments number differs from overridden method - pylint: disable=W0221
   def run(self,
           urlsafe_flake_analysis_key,
+          remaining_suspected_commit_positions,
           commit_position,
           revision,
           lower_bound_commit_position,
@@ -259,6 +261,9 @@ class RecursiveFlakeTryJobPipeline(BasePipeline):
     Args:
       urlsafe_flake_analysis_key (str): The urlsafe-key of the flake analysis
           for which the try jobs are to analyze.
+      remaining_suspected_commit_positions (list): A list of commit positions
+          not yet analyzed but may aid in finding the culprit faster than
+          bisecting.
       commit_position (int): The commit position corresponding to |revision| to
           analyze.
       revision (str): The revision to run the try job against corresponding to
@@ -311,14 +316,15 @@ class RecursiveFlakeTryJobPipeline(BasePipeline):
 
           yield NextCommitPositionPipeline(
               urlsafe_flake_analysis_key,
-              try_job.key.urlsafe(), lower_bound_commit_position,
-              upper_bound_commit_position, user_specified_iterations,
-              cache_name, dimensions, rerun)
+              try_job.key.urlsafe(), remaining_suspected_commit_positions,
+              lower_bound_commit_position, upper_bound_commit_position,
+              user_specified_iterations, cache_name, dimensions, rerun)
       else:
         retries += 1
 
         pipeline_job = RecursiveFlakeTryJobPipeline(
             urlsafe_flake_analysis_key,
+            remaining_suspected_commit_positions,
             commit_position,
             revision,
             lower_bound_commit_position,
@@ -357,9 +363,9 @@ class RecursiveFlakeTryJobPipeline(BasePipeline):
     else:
       yield NextCommitPositionPipeline(
           urlsafe_flake_analysis_key,
-          try_job.key.urlsafe(), lower_bound_commit_position,
-          upper_bound_commit_position, user_specified_iterations, cache_name,
-          dimensions, rerun)
+          try_job.key.urlsafe(), remaining_suspected_commit_positions,
+          lower_bound_commit_position, upper_bound_commit_position,
+          user_specified_iterations, cache_name, dimensions, rerun)
 
   def _StartOffPSTPeakHours(self, *args, **kwargs):
     """Starts the pipeline off PST peak hours if not triggered manually."""
@@ -436,13 +442,35 @@ def _GetSuspectedCommitConfidenceScore(analysis, suspected_commit_position,
                                                 suspected_commit_position)
 
 
+def _GetNextCommitPositionWithHeuristicResults(
+    remaining_suspected_commit_positions, default_next_commit_position):
+  """Gets the next commit to run given heuristic results and a bisect point.
+
+  Args:
+    remaining_suspected_commit_positions (list): An ordered list of commit
+        positions representing heuristic results to analyze first.
+    default_next_commit_position (int): A commit position already computed by
+        either bisect or exponential search  to fallback to should there be no
+        heuristic results.
+
+  Returns:
+    The next commit position (int) to run.
+  """
+  if remaining_suspected_commit_positions:  # Try heuristic results first.
+    return remaining_suspected_commit_positions[0]
+
+  # Fallback to the bisect/exponential lookback point.
+  return default_next_commit_position
+
+
 class NextCommitPositionPipeline(BasePipeline):
   """Returns the next index in the blame list to run a try job on."""
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   def run(self, urlsafe_flake_analysis_key, urlsafe_try_job_key,
-          lower_bound_commit_position, upper_bound_commit_position,
-          user_specified_iterations, cache_name, dimensions, rerun):
+          remaining_suspected_commit_positions, lower_bound_commit_position,
+          upper_bound_commit_position, user_specified_iterations, cache_name,
+          dimensions, rerun):
     """Determines the next commit position to run a try job on.
 
     Args:
@@ -450,6 +478,9 @@ class NextCommitPositionPipeline(BasePipeline):
           flake analysis that triggered this pipeline.
       urlsafe_try_job_key (str): The url-safe key to the try job that was just
           run.
+      remaining_suspected_commit_positions (list): A list of commit positions
+          not yet analyzed but may aid in finding the culprit faster than
+          bisecting.
       lower_bound_commit_position (int): The lower bound commit position to
           consider when deciding the next run point number.
       upper_bound_commit_position (int): The upper bound commit position to
@@ -508,13 +539,21 @@ class NextCommitPositionPipeline(BasePipeline):
       yield SendNotificationForFlakeCulpritPipeline(urlsafe_flake_analysis_key)
       return
 
+    flake_analysis.LogInfo('Remaining suspected commit positions: %s' %
+                           remaining_suspected_commit_positions)
+    next_commit_position = _GetNextCommitPositionWithHeuristicResults(
+        remaining_suspected_commit_positions, next_commit_position)
+
     next_revision = suspected_build_data_point.GetRevisionAtCommitPosition(
         next_commit_position)
 
+    assert next_revision is not None
+
     pipeline_job = RecursiveFlakeTryJobPipeline(
-        urlsafe_flake_analysis_key, next_commit_position, next_revision,
-        lower_bound_commit_position, upper_bound_commit_position,
-        user_specified_iterations, cache_name, dimensions, rerun)
+        urlsafe_flake_analysis_key, remaining_suspected_commit_positions[1:],
+        next_commit_position, next_revision, lower_bound_commit_position,
+        upper_bound_commit_position, user_specified_iterations, cache_name,
+        dimensions, rerun)
     # Disable attribute 'target' defined outside __init__ pylint warning,
     # because pipeline generates its own __init__ based on run function.
     pipeline_job.target = (  # pylint: disable=W0201
