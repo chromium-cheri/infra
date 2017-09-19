@@ -284,4 +284,4 @@ class RerunPipeline(BasePipeline):
 
     for crash in updated:
       logging.info('Initialize analysis for crash %s', crash.identifiers)
-      yield CrashAnalysisPipeline(client_id, crash.identifiers)
+      yield CrashWrapperPipeline(client_id, crash.identifiers)
