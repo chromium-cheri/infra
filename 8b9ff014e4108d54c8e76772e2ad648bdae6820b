@@ -332,6 +332,30 @@
     },
     {
       "key": {
+        "uuid": "93e7f58a_187f4049",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-19T20:18:39Z",
+      "side": 1,
+      "message": "Bug to track this https://bugs.chromium.org/p/chromium/issues/detail?id\u003d766733.\n\nMy bad -- we already have an enum for this in swarming_util.py.",
+      "parentUuid": "9cdf9a39_85b773bf",
+      "range": {
+        "startLine": 233,
+        "startChar": 7,
+        "endLine": 233,
+        "endChar": 30
+      },
+      "revId": "8b9ff014e4108d54c8e76772e2ad648bdae6820b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f20027b_a67292df",
         "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
         "patchSetId": 3
