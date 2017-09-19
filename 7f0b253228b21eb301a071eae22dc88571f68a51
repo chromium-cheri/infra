@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f14aad2a_a4a24114",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-19T17:28:54Z",
+      "side": 1,
+      "message": "# The total seconds that these iterations took to compute.\n\nIs pretty straight forward.",
+      "parentUuid": "acbd88c4_7eae6ebd",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 13
+      },
+      "revId": "7f0b253228b21eb301a071eae22dc88571f68a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ccb020b_02545dc1",
         "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "7f0b253228b21eb301a071eae22dc88571f68a51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b190276_b41c45bb",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-19T17:28:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ccb020b_02545dc1",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "revId": "7f0b253228b21eb301a071eae22dc88571f68a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fc8745a2_2f748ec9",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-19T17:28:54Z",
+      "side": 1,
+      "message": "0 will be the case where timeout per test \u003e timeout per swarming task. In that case, we want to run 1 iteration.",
+      "parentUuid": "bce0b43e_3fac0c11",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 44
+      },
+      "revId": "7f0b253228b21eb301a071eae22dc88571f68a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "237cd5f6_3904ef59",
         "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "7f0b253228b21eb301a071eae22dc88571f68a51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "550d694d_ae1585f4",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-19T17:28:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "237cd5f6_3904ef59",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 3
+      },
+      "revId": "7f0b253228b21eb301a071eae22dc88571f68a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

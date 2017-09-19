@@ -308,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "9cdf9a39_85b773bf",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-19T17:28:54Z",
+      "side": 1,
+      "message": "Can\u0027t find this error check anywhere in the codebase. It\u0027d be better to avoid direct string comparison for this. Enum type comparison should be used in this case.",
+      "parentUuid": "b8948ff1_e2cfff36",
+      "range": {
+        "startLine": 233,
+        "startChar": 7,
+        "endLine": 233,
+        "endChar": 30
+      },
+      "revId": "8b9ff014e4108d54c8e76772e2ad648bdae6820b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f20027b_a67292df",
         "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
         "patchSetId": 3
