@@ -33,6 +33,25 @@ from waterfall.flake.finish_build_analysis_pipeline import (
     FinishBuildAnalysisPipeline)
 
 
+def _CanStartAnalysis(step_metadata, retries, force):
+  """Determines if an analysis should be started
+
+  Args:
+    step_metadata (dict): Step metadata for the test, used to find bots.
+    retries (int): Number of times this recursive flake pipeline has been
+        rescheduled
+    force (boolean): A forced rerun triggered through the UI.
+
+  Returns:
+    True if there are bots available or:
+        (1) This rerun was triggered through the ui.
+        (2) This analysis has been rescheduled past the max amount.
+  """
+  if force or retries > flake_constants.MAX_RETRY_TIMES:
+    return True
+  return swarming_util.BotsAvailableForTask(step_metadata)
+
+
 class RecursiveFlakePipeline(BasePipeline):
 
   def __init__(self,
@@ -205,10 +224,10 @@ class RecursiveFlakePipeline(BasePipeline):
                  analysis.build_number, analysis.step_name, analysis.test_name,
                  algorithm_settings)
 
-    # If retries has not exceeded max count and there are available bots,
-    # we can start the analysis.
-    can_start_analysis = (swarming_util.BotsAvailableForTask(step_metadata) if
-                          retries <= flake_constants.MAX_RETRY_TIMES else True)
+    # Check for bot availability. If force is specified or we've already retried
+    # past the max amount, continue regardless of bot availability.
+    can_start_analysis = _CanStartAnalysis(step_metadata, retries, force)
+
     if can_start_analysis:
       # Bots are available or pipeline starts off peak hours,
       # trigger the task.
