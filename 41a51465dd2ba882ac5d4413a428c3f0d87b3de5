@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db59a466_005b2ef1",
+        "filename": "doc/status_dash_def.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-19T19:06:35Z",
+      "side": 1,
+      "message": "Nit: trailing whitespace.",
+      "range": {
+        "startLine": 7,
+        "startChar": 76,
+        "endLine": 7,
+        "endChar": 78
+      },
+      "revId": "41a51465dd2ba882ac5d4413a428c3f0d87b3de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62904663_833dbdab",
+        "filename": "doc/status_dash_def.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-19T19:06:35Z",
+      "side": 1,
+      "message": "These lists are a bit hard to read. Would it be possible to format them with multiple lines/indentation?",
+      "revId": "41a51465dd2ba882ac5d4413a428c3f0d87b3de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
