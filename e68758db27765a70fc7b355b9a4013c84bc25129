@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2efadcad_a2c030a3",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-19T05:41:14Z",
+      "side": 1,
+      "message": "nit: This looks like it should be a function given there are now a few if/else branches\n\ndef _CanStartAnalysis(step_metada, retries, force):\n  if force:\n    return True\n\n  if retries \u003e flake_constants.MAX_RETRY_TIMES:\n    return False\n\n  return swarming_util.BotsAvaiableForTask(step_metadata)",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 212,
+        "endChar": 79
+      },
+      "revId": "e68758db27765a70fc7b355b9a4013c84bc25129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
