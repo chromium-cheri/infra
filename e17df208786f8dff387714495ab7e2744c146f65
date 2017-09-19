@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "54ff34e5_fdc98c44",
+        "filename": "go/src/infra/tricium/appengine/devcfg/services/tricium-dev/service.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-09-19T16:17:43Z",
+      "side": 1,
+      "message": "Let\u0027s say you want to run analyzer X in pool A and analyzer in pool B, both running the same OS but still with a different pool dimension.",
+      "parentUuid": "ba140489_3025f374",
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "080143ce_456505e5",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 5
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "If there is an error before the writes in the bottom transaction, there should be a retry with the same state. Is that what you are referring to?",
       "parentUuid": "080143ce_456505e5",
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c79e66d2_45010084",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-09-19T16:17:43Z",
+      "side": 1,
+      "message": "Is this code running as a transaction? It\u0027s unclear to me.",
+      "parentUuid": "87d87b80_542a9289",
       "revId": "e17df208786f8dff387714495ab7e2744c146f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
