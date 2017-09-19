@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "07ae5a24_3a0fc2f4",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-19T21:15:41Z",
+      "side": 1,
+      "message": "Is \"these\" this batch or all iterations ever for generating this data point?",
+      "parentUuid": "f14aad2a_a4a24114",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 13
+      },
+      "revId": "7f0b253228b21eb301a071eae22dc88571f68a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ccb020b_02545dc1",
         "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
         "patchSetId": 5
@@ -187,6 +211,30 @@
       "revId": "7f0b253228b21eb301a071eae22dc88571f68a51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3d66a72_bc52e1a6",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-19T21:15:41Z",
+      "side": 1,
+      "message": "This seems like a band-aid. We shouldn\u0027t have this check here, if there\u0027s a data point with iterations that\u0027s None something\u0027s definitely wrong the code should detect that first and prevent this scenario from happening, rather than checking for it later and trying to clean up and recover. It\u0027s likely if there\u0027s None for iterations some other field/property/value may be screwed up too. Do you have an example of an analysis that ran into a malformed data point that this code here is trying to remedy?",
+      "parentUuid": "550d694d_ae1585f4",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 3
+      },
+      "revId": "7f0b253228b21eb301a071eae22dc88571f68a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

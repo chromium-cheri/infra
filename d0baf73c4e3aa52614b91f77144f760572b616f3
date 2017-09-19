@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e23b734_928e3723",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-19T21:15:41Z",
+      "side": 1,
+      "message": "nit: add an empty line before Return and an s for Returns",
+      "revId": "d0baf73c4e3aa52614b91f77144f760572b616f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2be0c450_db285607",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-19T21:15:41Z",
+      "side": 1,
+      "message": "\u0027code\u0027 should actually be an int as in swarming_util.py where our error values are, are you sure you want an int and not a string according to your docstring? or update the docstring to say int and rename this function _GetSwarmingTaskErrorCode(analysis, flake_swarming_task)\n\nAlso I think this can be simplified just to\n\nif flake_swarming_task.error:\n  return flake.swarming_task.error.get(\u0027code\u0027)\n\nand let the return None at the bottom handle the None cases",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 60
+      },
+      "revId": "d0baf73c4e3aa52614b91f77144f760572b616f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e759b685_0296386a",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-19T21:15:41Z",
+      "side": 1,
+      "message": "nit: move this comment inside the if statement",
+      "range": {
+        "startLine": 256,
+        "startChar": 4,
+        "endLine": 257,
+        "endChar": 31
+      },
+      "revId": "d0baf73c4e3aa52614b91f77144f760572b616f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
