@@ -205,10 +205,12 @@ class RecursiveFlakePipeline(BasePipeline):
                  analysis.build_number, analysis.step_name, analysis.test_name,
                  algorithm_settings)
 
-    # If retries has not exceeded max count and there are available bots,
-    # we can start the analysis.
-    can_start_analysis = (swarming_util.BotsAvailableForTask(step_metadata) if
+    # Check for bot availability. If force is specified or we've already retried
+    # past the max amount, continue regardless of bot availability.
+    can_start_analysis = ((force or
+                           swarming_util.BotsAvailableForTask(step_metadata)) if
                           retries <= flake_constants.MAX_RETRY_TIMES else True)
+
     if can_start_analysis:
       # Bots are available or pipeline starts off peak hours,
       # trigger the task.
