@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5350c30e_cc6097f8",
+        "filename": "appengine/findit/gae_libs/http/auth_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-19T05:07:03Z",
+      "side": 1,
+      "message": "Add a TODO and a bug for retries?",
+      "range": {
+        "startLine": 68,
+        "startChar": 41,
+        "endLine": 68,
+        "endChar": 65
+      },
+      "revId": "ff1d4aa93bfe758d7f317bfd69fc2803a4bf02d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
