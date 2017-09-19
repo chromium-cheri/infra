@@ -52,6 +52,14 @@ func ViolationNotifier(rc *router.Context) {
 	ds.Run(ctx, cq, func(rc *RelevantCommit) {
 		err := reportViolation(ctx, cfg, rc, cs)
 		if err != nil {
+			logging.WithError(err).Errorf(ctx, "Failed to file bug for detected violation on %s.", rc.CommitHash)
+		}
+	})
+
+	cq = ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", auditFailure).Eq("IssueID", 0)
+	ds.Run(ctx, cq, func(rc *RelevantCommit) {
+		err := reportAuditFailure(ctx, cfg, rc, cs)
+		if err != nil {
 			logging.WithError(err).Errorf(ctx, "Failed to file bug for audit failure on %s.", rc.CommitHash)
 		}
 	})
@@ -100,6 +108,26 @@ func reportViolation(ctx context.Context, cfg *RepoConfig, rc *RelevantCommit, c
 
 		}
 	}
+	return nil
+}
+
+func reportAuditFailure(ctx context.Context, cfg *RepoConfig, rc *RelevantCommit, cs *Clients) error {
+	summary := fmt.Sprintf("Audit on %q failed over %d times", rc.CommitHash, rc.Retries)
+	description := fmt.Sprintf("commit %s has caused the audit process to fail repeatedly, "+
+		"please audit by hand and don't close this bug until the root cause of the failure has been "+
+		"identified and resolved.", rc.CommitHash)
+
+	var err error
+	rc.IssueID, err = postIssue(ctx, cfg, summary, description, cs)
+	if err != nil {
+		return err
+	}
+
+	err = ds.Put(ctx, rc)
+	if err != nil {
+		return err
+	}
+
 	return nil
 }
 

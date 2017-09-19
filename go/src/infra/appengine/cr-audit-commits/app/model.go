@@ -19,6 +19,7 @@ const (
 	auditScheduled AuditStatus = iota
 	auditCompleted
 	auditCompletedWithViolation
+	auditFailure
 )
 
 // ToString returns a human-readable version of this status.
@@ -30,6 +31,8 @@ func (as AuditStatus) ToString() string {
 		return "Audited OK"
 	case auditCompletedWithViolation:
 		return "Violation Found"
+	case auditFailure:
+		return "Audit Failed"
 	default:
 		return fmt.Sprintf("Unknown status: %d", int(as))
 	}
@@ -82,6 +85,7 @@ type RelevantCommit struct {
 	AuthorAccount          string
 	CommitMessage          string
 	IssueID                int32
+	Retries                int32
 }
 
 // RuleResult represents the result of applying a single rule to a commit.
