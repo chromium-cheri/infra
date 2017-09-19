@@ -75,6 +75,24 @@
       "revId": "41a51465dd2ba882ac5d4413a428c3f0d87b3de5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c09e6f9_26ebe380",
+        "filename": "doc/status_dash_def.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2017-09-19T23:04:24Z",
+      "side": 1,
+      "message": "https://gerrit.googlesource.com/gitiles/+/HEAD/Documentation/markdown.md#HTML\n\nI don\u0027t think this is going to work. \nJust for the sake of trying I\u0027m going to commit now with the simple html \u003cul\u003e\u003cli\u003e tags and see if it works. I doubt it will. But if it does, then I\u0027ll try replacing the entire table with HTML.",
+      "parentUuid": "1040417b_6d8dbf39",
+      "revId": "41a51465dd2ba882ac5d4413a428c3f0d87b3de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
