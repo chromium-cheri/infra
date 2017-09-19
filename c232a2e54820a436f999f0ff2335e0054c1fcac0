@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a6480f9d_7a067656",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-19T06:05:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd8c9462_6b778c20",
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ae7e2f9_ac86169b",
         "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "112d9134_8d3f3de4",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-19T06:05:18Z",
+      "side": 1,
+      "message": "Woops, added (also in hello).",
+      "parentUuid": "1ae7e2f9_ac86169b",
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d2e16ec_fe8ee44a",
         "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
         "patchSetId": 3
@@ -47,6 +83,30 @@
       "writtenOn": "2017-09-18T17:31:47Z",
       "side": 1,
       "message": "nit: sort flags. Also, if you ever refactor this script to have helper functions, you may want to move the flags into a const block at the top of the file, so you may consider doing that now.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 70
+      },
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "281448bf_b02dd92e",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-19T06:05:18Z",
+      "side": 1,
+      "message": "Sorted. Flags can\u0027t be put in a const block due to how they are initialized. The alternative is to add variables and pass references, but I\u0027d prefer to do that along with a future refactoring.",
+      "parentUuid": "5d2e16ec_fe8ee44a",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -105,6 +165,54 @@
     },
     {
       "key": {
+        "uuid": "1c6aa853_b4783e4a",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-19T06:05:18Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "66b9468d_a0ac8f61",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37bfbdf4_1c687113",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-19T06:05:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af10719c_2d408bb3",
+      "range": {
+        "startLine": 23,
+        "startChar": 24,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d333aca_6159bd62",
         "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
         "patchSetId": 3
@@ -116,6 +224,24 @@
       "writtenOn": "2017-09-18T14:32:36Z",
       "side": 1,
       "message": "I recommend returning an error if this function returns an error. This will happen on Windows. :)\n\nAn option is to create a subfunction, so you don\u0027t need complicated conditions.",
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "314dd11e_6187be86",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-19T06:05:18Z",
+      "side": 1,
+      "message": "How about a warning? Added a function checking the error and outputting a warning if there is an issue.",
+      "parentUuid": "7d333aca_6159bd62",
       "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -139,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "7c6e4b10_7b229083",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-19T06:05:18Z",
+      "side": 1,
+      "message": "This was a not very successful way of just getting just the files in the patch, but after more digging I think the work of the fetch command is the same. I replaced it with \u0027git checkout FETCH_HEAD\u0027 with the list of files appended.",
+      "parentUuid": "8f48f79a_71f177e7",
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e095ff8b_8189cca4",
         "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
         "patchSetId": 3
@@ -150,6 +294,24 @@
       "writtenOn": "2017-09-18T17:31:47Z",
       "side": 1,
       "message": "If the init or fetch fails, there\u0027s no point in trying the subsequent commands. Why not make this fatal?",
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51fae639_0eecb4c2",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-19T06:05:18Z",
+      "side": 1,
+      "message": "This was due to the cherry-pick attempt above. It\u0027s now back to fatal which makes more sense.",
+      "parentUuid": "e095ff8b_8189cca4",
       "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -173,6 +335,24 @@
     },
     {
       "key": {
+        "uuid": "c29d5c35_96de4589",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-19T06:05:18Z",
+      "side": 1,
+      "message": "This was a mistake. Fixed.",
+      "parentUuid": "7d698dc8_5c714fd9",
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8d7e74c_8f5a7eee",
         "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
         "patchSetId": 3
@@ -184,6 +364,24 @@
       "writtenOn": "2017-09-18T14:32:36Z",
       "side": 1,
       "message": "that\u0027s the default, not required.",
+      "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed8d1e18_52997a49",
+        "filename": "go/src/infra/tricium/analyzers/git-file-isolator/isolator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-19T06:05:18Z",
+      "side": 1,
+      "message": "Yes, indeed. Removed :)",
+      "parentUuid": "e8d7e74c_8f5a7eee",
       "revId": "c232a2e54820a436f999f0ff2335e0054c1fcac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
