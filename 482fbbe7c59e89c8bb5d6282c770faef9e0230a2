@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7296923_a2ae3eea",
+        "filename": "appengine/predator/app/common/model/cracas_crash_analysis.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-19T21:28:47Z",
+      "side": 1,
+      "message": "nit: how about\n\n\"Support legacy cracas data with a signle stacktrace instead of a list of stacktraces.\"",
+      "range": {
+        "startLine": 48,
+        "startChar": 20,
+        "endLine": 48,
+        "endChar": 25
+      },
+      "revId": "482fbbe7c59e89c8bb5d6282c770faef9e0230a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0011f95d_9363cb97",
+        "filename": "appengine/predator/app/frontend/main.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-19T21:28:47Z",
+      "side": 1,
+      "message": "doesn\u0027t this belong after /cracas/result-feedback?",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 64
+      },
+      "revId": "482fbbe7c59e89c8bb5d6282c770faef9e0230a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
