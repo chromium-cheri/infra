@@ -22,6 +22,30 @@
       "revId": "d9524b0a795edbb39b5a07dafab48b5fc72b9c8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1f4359f_5430636a",
+        "filename": "appengine/predator/analysis/clusterfuzz_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-19T03:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d1dc3ca_1cb32f3a",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 14
+      },
+      "revId": "d9524b0a795edbb39b5a07dafab48b5fc72b9c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
