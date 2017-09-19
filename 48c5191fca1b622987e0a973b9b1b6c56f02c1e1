@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "274523cf_d865046c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-19T05:57:17Z",
+      "side": 1,
+      "message": "Given the context that workers run in parallel, this might hit the limit of 1 write / second / entity group (IIRC for this limit).\n\nIs it possible to do writes in a batch like in the transaction write above at #156?",
+      "range": {
+        "startLine": 233,
+        "startChar": 3,
+        "endLine": 233,
+        "endChar": 18
+      },
+      "revId": "48c5191fca1b622987e0a973b9b1b6c56f02c1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cc020bc_d481a1b4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-19T05:57:17Z",
+      "side": 1,
+      "message": "I understand there is some difference, but is it possible to fold this into ViolationNotifier so that alerts are handled in one place?",
+      "range": {
+        "startLine": 235,
+        "startChar": 3,
+        "endLine": 238,
+        "endChar": 4
+      },
+      "revId": "48c5191fca1b622987e0a973b9b1b6c56f02c1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edba8f87_5d885709",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-19T05:57:17Z",
+      "side": 1,
+      "message": "In the case of being attacked (e.g. a well-formatted build url, but a non-existent build number), 3 hours seem pretty long. I\u0027d suggest shorter time and less retries.",
+      "range": {
+        "startLine": 49,
+        "startChar": 29,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "48c5191fca1b622987e0a973b9b1b6c56f02c1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e800f3c6_d345a7e6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-19T05:57:17Z",
+      "side": 1,
+      "message": "Add doc for this function?",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 23
+      },
+      "revId": "48c5191fca1b622987e0a973b9b1b6c56f02c1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77e028f5_259cff3c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-19T05:57:17Z",
+      "side": 1,
+      "message": "or just inline the commit hash here?",
+      "range": {
+        "startLine": 108,
+        "startChar": 33,
+        "endLine": 108,
+        "endChar": 49
+      },
+      "revId": "48c5191fca1b622987e0a973b9b1b6c56f02c1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "807f4a0a_7de1f931",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-19T05:57:17Z",
+      "side": 1,
+      "message": "\"\\nCommit hash: %s\"?",
+      "range": {
+        "startLine": 110,
+        "startChar": 28,
+        "endLine": 110,
+        "endChar": 30
+      },
+      "revId": "48c5191fca1b622987e0a973b9b1b6c56f02c1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
