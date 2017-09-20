@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "46ea4a09_281c6e72",
+        "filename": "go/src/infra/tricium/appengine/devcfg/services/tricium-dev/service.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-09-20T13:01:20Z",
+      "side": 1,
+      "message": "I disagree on the fact that pool would be special cased. I used pool as an example, but I meant about any dimension.\n\nAnyhow this can be refactored later as a breaking change.",
+      "parentUuid": "c8559ebd_5d5ea5c3",
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "080143ce_456505e5",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 5
@@ -208,6 +226,24 @@
       "side": 1,
       "message": "There is a lot of reading and then there is a lot of writing in the transaction towards the end. Do you think this will fail in a bad way? The processing of the state happens before the transaction to reduce the time in the transaction.\n\nI\u0027m considering a refactoring which chop things up into three sections, each one with it\u0027s own transaction. The first would be the worker state and results, the second the analyzer state, and the last the run and request state. Each transaction would abort early if the entity is already done. So if a task ran again it would skip the level already done and proceed to the next one. How does that sound?",
       "parentUuid": "c79e66d2_45010084",
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef7f7308_84050f49",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-09-20T13:01:20Z",
+      "side": 1,
+      "message": "Is it a transaction at all? I don\u0027t see it being one.",
+      "parentUuid": "f6c1fa2d_f157a5d3",
       "revId": "e17df208786f8dff387714495ab7e2744c146f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
