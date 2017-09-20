@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef3856f2_d859712c",
+        "filename": "go/src/infra/tricium/analyzers/spacey/.gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-09-20T13:58:51Z",
+      "side": 1,
+      "message": "sort",
+      "revId": "c854f499d168ced444d62a720b123a4c80fd5570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb65cffc_99677066",
+        "filename": "go/src/infra/tricium/analyzers/spacey/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-09-20T13:58:51Z",
+      "side": 1,
+      "message": "the style is to use 3 spaces (which I find weird but whatever)\n\nI generally recommend an empty line before, some markdown processors are unhappy otherwise",
+      "revId": "c854f499d168ced444d62a720b123a4c80fd5570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdad42fc_0d0a31bb",
+        "filename": "go/src/infra/tricium/analyzers/spacey/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-09-20T13:58:51Z",
+      "side": 1,
+      "message": "add an empty line above, so the file stays consistent with itself",
+      "revId": "c854f499d168ced444d62a720b123a4c80fd5570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69541474_ba1adeb5",
+        "filename": "go/src/infra/tricium/analyzers/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-09-20T13:58:51Z",
+      "side": 1,
+      "message": "} else if unicode.IsSpace(line[end]) {\n  other++",
+      "revId": "c854f499d168ced444d62a720b123a4c80fd5570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e62615fe_fe50e2fd",
+        "filename": "go/src/infra/tricium/analyzers/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-09-20T13:58:51Z",
+      "side": 1,
+      "message": "if len(line) \u003d\u003d 0 {\n  return nil\n}\nif end :\u003d len(line) - 1; unicode.IsSpace(line[end]) {\n  \u003clines 114-122\u003e\n}\nreturn nil",
+      "revId": "c854f499d168ced444d62a720b123a4c80fd5570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b8cfc95_2fd55e2d",
+        "filename": "go/src/infra/tricium/analyzers/spacey/test/src/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-09-20T13:58:51Z",
+      "side": 1,
+      "message": "Good luck committing that with a trailing space, there isn\u0027t any here. :)",
+      "revId": "c854f499d168ced444d62a720b123a4c80fd5570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
