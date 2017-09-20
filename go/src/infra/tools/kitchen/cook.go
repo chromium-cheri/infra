@@ -442,6 +442,13 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *buil
 		return fail(errors.Annotate(err, "failed to update process PATH").Err())
 	}
 
+	// Setup Git credential helper if requested.
+	if auth, ok := c.rr.properties["$kitchen/git_auth"].(bool); ok && auth {
+		if err := os.Setenv("INFRA_GIT_WRAPPER_AUTH", "1"); err != nil {
+			return fail(errors.Annotate(err, "failed to set INFRA_GIT_WRAPPER_AUTH").Err())
+		}
+	}
+
 	// Run the recipe.
 	result := c.ensureAndRunRecipe(ctx, env)
 

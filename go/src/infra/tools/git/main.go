@@ -13,9 +13,13 @@ import (
 
 	"golang.org/x/net/context"
 
+	"infra/libs/infraenv"
 	"infra/tools/git/state"
 
+	"google.golang.org/api/oauth2/v2"
+
 	"go.chromium.org/luci/cipd/version"
+	"go.chromium.org/luci/common/auth"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
@@ -50,6 +54,10 @@ const gitWrapperCheckENV = "INFRA_GIT_WRAPPER_CHECK"
 // NOTE: This can get in the way of some processes that require output parsing.
 const gitWrapperTraceENV = "INFRA_GIT_WRAPPER_TRACE"
 
+// gitAuthEnv is set and not empty, instructs Git wrapper to enable
+// authentication using LUCI_CONTEXT.
+const gitWrapperAuthENV = "INFRA_GIT_WRAPPER_AUTH"
+
 // gitProbe is the SystemProbe used by the main application to locate Git.
 var gitProbe = SystemProbe{
 	Target:               "git",
@@ -68,6 +76,32 @@ func probeVersionString() string {
 		return fmt.Sprintf("%s @ %s", info.PackageName, info.InstanceID)
 	}
 	return "Unknown Version"
+}
+
+func authenticate(c context.Context, args []string) ([]string, error) {
+	opts := infraenv.DefaultAuthOptions()
+	opts.Scopes = []string{
+		"https://www.googleapis.com/auth/userinfo.email",
+		"https://www.googleapis.com/auth/userinfo.profile",
+	}
+	auth := auth.NewAuthenticator(c, auth.SilentLogin, opts)
+	client, err := auth.Client()
+	if err != nil {
+		return nil, errors.Annotate(err, "cannot get authenticated client").Err()
+	}
+	srv, err := oauth2.New(client)
+	if err != nil {
+		return nil, err
+	}
+	resp, err := srv.Userinfo.Get().Context(c).Do()
+	if err != nil {
+		return nil, err
+	}
+	return append([]string{
+		"-c", "user.email=" + resp.Name,
+		"-c", "user.name=" + resp.Email,
+		"-c", "credential.helper=luci",
+	}, args...), nil
 }
 
 func mainImpl(c context.Context, argv []string, env environ.Env, stdin io.Reader, stdout, stderr io.Writer) int {
@@ -99,6 +133,16 @@ func mainImpl(c context.Context, argv []string, env environ.Env, stdin io.Reader
 			logging.Warningf(c, "Failed to decode "+gitWrapperENV+" [%s]: %s", v, err)
 		}
 		logging.Debugf(c, "Loaded state from ["+gitWrapperENV+"]: %#v", st)
+	}
+
+	if v, _ := env.Get(gitWrapperAuthENV); v != "" {
+		var err error
+		argv, err = authenticate(c, argv)
+		if err != nil {
+			errors.Log(c, errors.Annotate(err, "failed to setup authentication").Err())
+			return gitWrapperErrorReturnCode
+		}
+		env.Remove("HOME")
 	}
 
 	// Locate the system Git.
