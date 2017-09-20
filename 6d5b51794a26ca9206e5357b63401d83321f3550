@@ -16,6 +16,24 @@
       "revId": "6d5b51794a26ca9206e5357b63401d83321f3550",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "262a485b_9c1472e4",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2017-09-20T23:32:48Z",
+      "side": 1,
+      "message": "dunzo",
+      "parentUuid": "9340649c_05e453b5",
+      "revId": "6d5b51794a26ca9206e5357b63401d83321f3550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
