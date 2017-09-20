@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "70d6485b_562bf56d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-20T00:17:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "47ee1ccc_e1bfa861",
+      "range": {
+        "startLine": 10,
+        "startChar": 26,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "48c5191fca1b622987e0a973b9b1b6c56f02c1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "274523cf_d865046c",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
         "patchSetId": 1
