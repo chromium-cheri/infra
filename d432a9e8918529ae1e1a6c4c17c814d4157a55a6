@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6492f9e_8c4eaab3",
+        "filename": "appengine/findit/pipelines/compile_failure/detect_first_compile_failure_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T15:30:18Z",
+      "side": 1,
+      "message": "Double check: isn\u0027t this pipeline to figure out this instead?",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "d432a9e8918529ae1e1a6c4c17c814d4157a55a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24045e30_11456d0c",
+        "filename": "appengine/findit/pipelines/compile_failure/detect_first_compile_failure_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T15:30:18Z",
+      "side": 1,
+      "message": "there is only one step \"compile\".",
+      "range": {
+        "startLine": 85,
+        "startChar": 37,
+        "endLine": 85,
+        "endChar": 53
+      },
+      "revId": "d432a9e8918529ae1e1a6c4c17c814d4157a55a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6940a12_85c79f20",
+        "filename": "appengine/findit/pipelines/test_failure/detect_first_test_failure_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T15:30:18Z",
+      "side": 1,
+      "message": "As we already discussed offline, I\u0027d still suggest focusing on pipeline for compile failures so that the end-to-end pipeline for compile could be done earlier. We could handle test failure pipeline separately.",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "d432a9e8918529ae1e1a6c4c17c814d4157a55a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "585e8639_78f12617",
+        "filename": "appengine/findit/pipelines/test_failure/detect_first_test_failure_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T15:30:18Z",
+      "side": 1,
+      "message": "each test step and testcase?",
+      "range": {
+        "startLine": 13,
+        "startChar": 43,
+        "endLine": 13,
+        "endChar": 52
+      },
+      "revId": "d432a9e8918529ae1e1a6c4c17c814d4157a55a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c80d092_dba2e0db",
+        "filename": "appengine/findit/pipelines/test_failure/detect_first_test_failure_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T15:30:18Z",
+      "side": 1,
+      "message": "This is a builder instead of a tester.",
+      "range": {
+        "startLine": 23,
+        "startChar": 25,
+        "endLine": 23,
+        "endChar": 42
+      },
+      "revId": "d432a9e8918529ae1e1a6c4c17c814d4157a55a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

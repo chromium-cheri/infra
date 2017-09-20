@@ -16,6 +16,24 @@
       "revId": "8b92314424fa0feca0a8f86e568d8975d9830380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b231ce4d_2b688f78",
+        "filename": "appengine/findit/pipelines/compile_failure/detect_first_compile_failure_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T15:30:18Z",
+      "side": 1,
+      "message": "OK. That\u0027s fine.",
+      "parentUuid": "9ca7e6e5_fbd65825",
+      "revId": "8b92314424fa0feca0a8f86e568d8975d9830380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
