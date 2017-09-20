@@ -1,0 +1,19 @@
+{
+  "name": "tree-status",
+  "version": "0.0.0",
+  "moduleType": [
+    "es6"
+  ],
+  "license": "MIT",
+  "ignore": [
+    "**/.*",
+    "node_modules",
+    "bower_components",
+    "test",
+    "tests"
+  ],
+  "dependencies": {
+    "polymer": "Polymer/polymer#^2.0.0",
+    "web-component-tester": "Polymer/web-component-tester#^6.0.0"
+  }
+}
