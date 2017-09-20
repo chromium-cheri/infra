@@ -17,6 +17,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
 
+	"infra/appengine/cr-audit-commits/model"
 	"infra/monorail"
 )
 
@@ -40,7 +41,7 @@ func ViolationNotifier(rc *router.Context) {
 		return
 	}
 
-	repoState := &RepoState{RepoURL: cfg.RepoURL()}
+	repoState := &model.RepoState{RepoURL: cfg.RepoURL()}
 	if err := ds.Get(ctx, repoState); err != nil {
 		http.Error(resp, fmt.Sprintf("The specified repository %s is not configured", repo), 400)
 		return
@@ -48,8 +49,8 @@ func ViolationNotifier(rc *router.Context) {
 
 	cfgk := ds.KeyForObj(ctx, repoState)
 
-	cq := ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", auditCompletedWithViolation).Eq("IssueID", 0)
-	ds.Run(ctx, cq, func(rc *RelevantCommit) {
+	cq := ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", model.AuditCompletedWithViolation).Eq("IssueID", 0)
+	ds.Run(ctx, cq, func(rc *model.RelevantCommit) {
 		err := reportViolation(ctx, cfg, rc, cs)
 		if err != nil {
 			logging.WithError(err).Errorf(ctx, "Failed to file bug for audit failure on %s.", rc.CommitHash)
@@ -60,7 +61,7 @@ func ViolationNotifier(rc *router.Context) {
 // reportViolation checks if the failure has already been reported to monorail
 // and files a new bug if it hasn't. If a bug already exists this function will
 // try to add a comment and associate it to the bug.
-func reportViolation(ctx context.Context, cfg *RepoConfig, rc *RelevantCommit, cs *Clients) error {
+func reportViolation(ctx context.Context, cfg *RepoConfig, rc *model.RelevantCommit, cs *Clients) error {
 	summary := fmt.Sprintf("Audit violation detected on %q", rc.CommitHash)
 	if rc.IssueID == 0 {
 		sa, err := info.ServiceAccount(ctx)

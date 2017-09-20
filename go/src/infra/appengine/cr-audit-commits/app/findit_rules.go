@@ -15,6 +15,8 @@ import (
 
 	ds "go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/api/gerrit"
+
+	"infra/appengine/cr-audit-commits/model"
 )
 
 // Role is an enum describing the relationship between an email account and a
@@ -54,7 +56,7 @@ var failableStepNames = []string{"compile"}
 // account and action given as parameters.
 //
 // Panics upon datastore error.
-func countRelevantCommits(ctx context.Context, rc *RelevantCommit, cutoff time.Time, account string, role Role) int {
+func countRelevantCommits(ctx context.Context, rc *model.RelevantCommit, cutoff time.Time, account string, role Role) int {
 	counter := 0
 	current := rc
 	for {
@@ -75,7 +77,7 @@ func countRelevantCommits(ctx context.Context, rc *RelevantCommit, cutoff time.T
 			return counter
 		}
 
-		current = &RelevantCommit{
+		current = &model.RelevantCommit{
 			CommitHash:   current.PreviousRelevantCommit,
 			RepoStateKey: rc.RepoStateKey,
 		}
@@ -87,29 +89,29 @@ func countRelevantCommits(ctx context.Context, rc *RelevantCommit, cutoff time.T
 	}
 }
 
-func countCommittedBy(ctx context.Context, rc *RelevantCommit, cutoff time.Time, account string) int {
+func countCommittedBy(ctx context.Context, rc *model.RelevantCommit, cutoff time.Time, account string) int {
 	return countRelevantCommits(ctx, rc, cutoff, account, Committer)
 }
 
-func countAuthoredBy(ctx context.Context, rc *RelevantCommit, cutoff time.Time, account string) int {
+func countAuthoredBy(ctx context.Context, rc *model.RelevantCommit, cutoff time.Time, account string) int {
 	return countRelevantCommits(ctx, rc, cutoff, account, Author)
 }
 
 // AutoCommitsPerDay is a RuleFunc that verifies that at most
 // MaxAutoCommitsPerDay commits in the 24 hours preceding the triggering commit
 // were committed by the triggering account.
-func AutoCommitsPerDay(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-	result := &RuleResult{}
+func AutoCommitsPerDay(ctx context.Context, ap *AuditParams, rc *model.RelevantCommit, cs *Clients) *model.RuleResult {
+	result := &model.RuleResult{}
 	result.RuleName = "AutoCommitsPerDay"
 	cutoff := rc.CommitTime.Add(time.Duration(-24) * time.Hour)
 	autoCommits := countCommittedBy(ctx, rc, cutoff, ap.TriggeringAccount)
 	if autoCommits > MaxAutoCommitsPerDay {
-		result.RuleResultStatus = ruleFailed
+		result.RuleResultStatus = model.RuleFailed
 		result.Message = fmt.Sprintf(
 			"%d commits were committed by account %s in 24 hours, and the maximum allowed is %d",
 			autoCommits, ap.TriggeringAccount, MaxAutoCommitsPerDay)
 	} else {
-		result.RuleResultStatus = rulePassed
+		result.RuleResultStatus = model.RulePassed
 	}
 	return result
 }
@@ -117,26 +119,26 @@ func AutoCommitsPerDay(ctx context.Context, ap *AuditParams, rc *RelevantCommit,
 // AutoRevertsPerDay is a RuleFunc that verifies that at most
 // MaxAutoRevertsPerDay commits in the 24 hours preceding the triggering commit
 // were authored by the triggering account.
-func AutoRevertsPerDay(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-	result := &RuleResult{}
+func AutoRevertsPerDay(ctx context.Context, ap *AuditParams, rc *model.RelevantCommit, cs *Clients) *model.RuleResult {
+	result := &model.RuleResult{}
 	result.RuleName = "AutoRevertsPerDay"
 	cutoff := rc.CommitTime.Add(time.Duration(-24) * time.Hour)
 	autoReverts := countAuthoredBy(ctx, rc, cutoff, ap.TriggeringAccount)
 	if autoReverts > MaxAutoRevertsPerDay {
-		result.RuleResultStatus = ruleFailed
+		result.RuleResultStatus = model.RuleFailed
 		result.Message = fmt.Sprintf(
 			"%d commits were created by %s account in 24 hours, and the maximum allowed is %d",
 			autoReverts, ap.TriggeringAccount, MaxAutoRevertsPerDay)
 	} else {
-		result.RuleResultStatus = rulePassed
+		result.RuleResultStatus = model.RulePassed
 	}
 	return result
 }
 
 // CulpritAge is a RuleFunc that verifies that the culprit being reverted is
 // less than 24 hours older than the revert.
-func CulpritAge(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-	result := &RuleResult{}
+func CulpritAge(ctx context.Context, ap *AuditParams, rc *model.RelevantCommit, cs *Clients) *model.RuleResult {
+	result := &model.RuleResult{}
 	result.RuleName = "CulpritAge"
 
 	culprit, ok := getCulpritChange(ctx, ap, rc, cs)
@@ -156,20 +158,20 @@ func CulpritAge(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Cl
 		panic(err)
 	}
 	if rc.CommitTime.Sub(commitTime) > MaxCulpritAge {
-		result.RuleResultStatus = ruleFailed
+		result.RuleResultStatus = model.RuleFailed
 		result.Message = fmt.Sprintf("The revert %s landed more than %s after the culprit %s landed",
 			rc.CommitHash, MaxCulpritAge, c[0].Commit)
 
 	} else {
-		result.RuleResultStatus = rulePassed
+		result.RuleResultStatus = model.RulePassed
 	}
 	return result
 }
 
 // CulpritInBuild is a RuleFunc that verifies that the culprit is included in
 // the list of changes of the failed build.
-func CulpritInBuild(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-	result := &RuleResult{}
+func CulpritInBuild(ctx context.Context, ap *AuditParams, rc *model.RelevantCommit, cs *Clients) *model.RuleResult {
+	result := &model.RuleResult{}
 	result.RuleName = "CulpritInBuild"
 
 	culprit, ok := getCulpritChange(ctx, ap, rc, cs)
@@ -190,9 +192,9 @@ func CulpritInBuild(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs
 		}
 	}
 	if changeFound {
-		result.RuleResultStatus = rulePassed
+		result.RuleResultStatus = model.RulePassed
 	} else {
-		result.RuleResultStatus = ruleFailed
+		result.RuleResultStatus = model.RuleFailed
 		if buildURL != "" {
 			result.Message = fmt.Sprintf("Hash %s not found in changes for build %q",
 				culprit.CurrentRevision, buildURL)
@@ -210,7 +212,7 @@ func CulpritInBuild(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs
 
 // getCulpritChange finds (through Gerrit) the CL being reverted by another.
 // returns false as a second return value if the CL given is not a revert.
-func getCulpritChange(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) (*gerrit.Change, bool) {
+func getCulpritChange(ctx context.Context, ap *AuditParams, rc *model.RelevantCommit, cs *Clients) (*gerrit.Change, bool) {
 	cls, _, err := cs.gerrit.ChangeQuery(ctx, gerrit.ChangeQueryRequest{Query: rc.CommitHash})
 	if err != nil {
 		panic(err)
@@ -238,8 +240,8 @@ func getCulpritChange(ctx context.Context, ap *AuditParams, rc *RelevantCommit, 
 
 // FailedBuildIsCompileFailure is a RuleFunc that verifies that the referred
 // build contains a failed compile step.
-func FailedBuildIsCompileFailure(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-	result := &RuleResult{}
+func FailedBuildIsCompileFailure(ctx context.Context, ap *AuditParams, rc *model.RelevantCommit, cs *Clients) *model.RuleResult {
+	result := &model.RuleResult{}
 	result.RuleName = "FailedBuildIsCompileFailure"
 
 	buildURL, failedBuildInfo := getFailedBuild(ctx, cs.milo, rc)
@@ -251,14 +253,14 @@ func FailedBuildIsCompileFailure(ctx context.Context, ap *AuditParams, rc *Relev
 			for _, fs := range failableStepNames {
 				if s.Name == fs {
 					if int(r) == failedResultCode {
-						result.RuleResultStatus = rulePassed
+						result.RuleResultStatus = model.RulePassed
 						return result
 					}
 				}
 			}
 		}
 	}
-	result.RuleResultStatus = ruleFailed
+	result.RuleResultStatus = model.RuleFailed
 	if buildURL != "" {
 		result.Message = fmt.Sprintf("Referred build %q does not have an expected failure in either of the following steps: %s",
 			buildURL, failableStepNames)
@@ -272,21 +274,21 @@ func FailedBuildIsCompileFailure(ctx context.Context, ap *AuditParams, rc *Relev
 
 // RevertOfCulprit is a RuleFunc that verifies that the reverting commit is a
 // revert of the named culprit.
-func RevertOfCulprit(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-	result := &RuleResult{}
+func RevertOfCulprit(ctx context.Context, ap *AuditParams, rc *model.RelevantCommit, cs *Clients) *model.RuleResult {
+	result := &model.RuleResult{}
 	result.RuleName = "RevertOfCulprit"
-	result.RuleResultStatus = rulePassed
+	result.RuleResultStatus = model.RulePassed
 
 	culprit, ok := getCulpritChange(ctx, ap, rc, cs)
 	if !ok {
-		result.RuleResultStatus = ruleFailed
+		result.RuleResultStatus = model.RuleFailed
 		result.Message = fmt.Sprintf("Commit %q does not appear to be a revert according to gerrit",
 			rc.CommitHash)
 		return result
 	}
 	// The CommitMessage of the revert must contain the culprit' hash.
 	if !strings.Contains(rc.CommitMessage, culprit.CurrentRevision) {
-		result.RuleResultStatus = ruleFailed
+		result.RuleResultStatus = model.RuleFailed
 		result.Message = fmt.Sprintf("Commit %q does not include the revision it reverts in its commit message",
 			rc.CommitHash)
 	}

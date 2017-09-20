@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/luci/server/router"
 
 	"infra/appengine/cr-audit-commits/buildstatus"
+	"infra/appengine/cr-audit-commits/model"
 	buildbot "infra/monitoring/messages"
 	"infra/monorail"
 )
@@ -162,16 +163,16 @@ func issueFromID(ctx context.Context, cfg *RepoConfig, ID int32, cs *Clients) (*
 	return nil, fmt.Errorf("could not find an issue with ID %d", ID)
 }
 
-func resultText(cfg *RepoConfig, rc *RelevantCommit, issueExists bool) string {
+func resultText(cfg *RepoConfig, rc *model.RelevantCommit, issueExists bool) string {
 	rows := []string{}
 	for _, rr := range rc.Result {
 		row := ""
 		switch rr.RuleResultStatus {
-		case rulePassed:
+		case model.RulePassed:
 			row = fmt.Sprintf("%s PASSED", rr.RuleName)
-		case ruleFailed:
+		case model.RuleFailed:
 			row = fmt.Sprintf("%s FAILED (%s)", rr.RuleName, rr.Message)
-		case ruleSkipped:
+		case model.RuleSkipped:
 			row = fmt.Sprintf("%s was SKIPPED", rr.RuleName)
 		}
 		rows = append(rows, row)
@@ -191,7 +192,7 @@ func resultText(cfg *RepoConfig, rc *RelevantCommit, issueExists bool) string {
 
 }
 
-func getFailedBuild(ctx context.Context, miloClient miloClientInterface, rc *RelevantCommit) (string, *buildbot.Build) {
+func getFailedBuild(ctx context.Context, miloClient miloClientInterface, rc *model.RelevantCommit) (string, *buildbot.Build) {
 	buildURL, err := failedBuildFromCommitMessage(rc.CommitMessage)
 	if err != nil {
 		return "", nil

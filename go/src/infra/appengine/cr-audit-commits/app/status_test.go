@@ -20,6 +20,8 @@ import (
 	ds "go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
+
+	"infra/appengine/cr-audit-commits/model"
 )
 
 func TestStatusPage(t *testing.T) {
@@ -56,13 +58,13 @@ func TestStatusPage(t *testing.T) {
 				StartingCommit: "000000",
 				Rules: []RuleSet{AccountRules{
 					Account: "new@test.com",
-					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-						return &RuleResult{"Dummy rule", rulePassed, ""}
+					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *model.RelevantCommit, cs *Clients) *model.RuleResult {
+						return &model.RuleResult{"Dummy rule", model.RulePassed, ""}
 					}},
 				}},
 			}
 			Convey("No interesting revisions", func() {
-				rs := &RepoState{
+				rs := &model.RepoState{
 					RepoURL:            "https://new.googlesource.com/new.git/+/master",
 					LastRelevantCommit: "",
 					LastKnownCommit:    "000000",
@@ -79,7 +81,7 @@ func TestStatusPage(t *testing.T) {
 				So(string(b), ShouldContainSubstring, linkText)
 			})
 			Convey("Some interesting revisions", func() {
-				rs := &RepoState{
+				rs := &model.RepoState{
 					RepoURL:            RuleMap["new-repo"].RepoURL(),
 					LastRelevantCommit: "111111",
 					LastKnownCommit:    "121212",
@@ -90,14 +92,14 @@ func TestStatusPage(t *testing.T) {
 
 				for i := 0; i < 12; i++ {
 					cTime, _ := time.Parse("2006-01-02T15:04", fmt.Sprintf("2017-09-01T09:%02d", i+1))
-					relevantCommit := &RelevantCommit{
+					relevantCommit := &model.RelevantCommit{
 						RepoStateKey: rsk,
 						CommitHash:   fmt.Sprintf("%02d%02d%02d", i, i, i),
-						Status:       AuditStatus(i % 3), // Alternate all statuses.
-						Result: []RuleResult{
-							{"First Rule", rulePassed, ""},
-							{"Second Rule", ruleFailed, "Some rules fail"},
-							{"Third Rule", ruleSkipped, "Some rules are skipped"},
+						Status:       model.AuditStatus(i % 3), // Alternate all statuses.
+						Result: []model.RuleResult{
+							{"First Rule", model.RulePassed, ""},
+							{"Second Rule", model.RuleFailed, "Some rules fail"},
+							{"Third Rule", model.RuleSkipped, "Some rules are skipped"},
 						},
 						CommitTime: cTime,
 					}

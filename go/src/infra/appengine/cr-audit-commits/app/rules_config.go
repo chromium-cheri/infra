@@ -9,6 +9,8 @@ import (
 	"golang.org/x/net/context"
 
 	"go.chromium.org/luci/common/api/gitiles"
+
+	"infra/appengine/cr-audit-commits/model"
 )
 
 // RepoConfig represents the hard-coded config for a monitored repo and a
@@ -66,7 +68,7 @@ var RuleMap = map[string]*RepoConfig{
 // decide whether the rules in the set apply to a given commit.
 type RuleSet interface {
 	MatchesCommit(gitiles.Commit) bool
-	MatchesRelevantCommit(*RelevantCommit) bool
+	MatchesRelevantCommit(*model.RelevantCommit) bool
 }
 
 // AccountRules is a RuleSet that applies to a commit if the commit has a given
@@ -84,7 +86,7 @@ func (ar AccountRules) MatchesCommit(c gitiles.Commit) bool {
 
 // MatchesRelevantCommit determines whether the AccountRules set it's bound to,
 // applies to the given commit entity.
-func (ar AccountRules) MatchesRelevantCommit(c *RelevantCommit) bool {
+func (ar AccountRules) MatchesRelevantCommit(c *model.RelevantCommit) bool {
 	return c.CommitterAccount == ar.Account || c.AuthorAccount == ar.Account
 }
 
@@ -93,7 +95,7 @@ func (ar AccountRules) MatchesRelevantCommit(c *RelevantCommit) bool {
 type AuditParams struct {
 	TriggeringAccount string
 	RepoCfg           *RepoConfig
-	RepoState         *RepoState
+	RepoState         *model.RepoState
 }
 
 // RuleFunc is the function type for audit rules.
@@ -106,4 +108,4 @@ type AuditParams struct {
 // been broken or not.
 //
 // Rules should return a reference to a RuleResult
-type RuleFunc func(context.Context, *AuditParams, *RelevantCommit, *Clients) *RuleResult
+type RuleFunc func(context.Context, *AuditParams, *model.RelevantCommit, *Clients) *model.RuleResult

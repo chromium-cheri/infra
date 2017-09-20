@@ -17,6 +17,8 @@ import (
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/server/router"
+
+	"infra/appengine/cr-audit-commits/model"
 )
 
 func TestCommitScanner(t *testing.T) {
@@ -51,8 +53,8 @@ func TestCommitScanner(t *testing.T) {
 				StartingCommit: "000000",
 				Rules: []RuleSet{AccountRules{
 					Account: "new@test.com",
-					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-						return &RuleResult{"Dummy rule", rulePassed, ""}
+					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *model.RelevantCommit, cs *Clients) *model.RuleResult {
+						return &model.RuleResult{"Dummy rule", model.RulePassed, ""}
 					}},
 				}},
 			}
@@ -61,7 +63,7 @@ func TestCommitScanner(t *testing.T) {
 				resp, err := client.Get(srv.URL + scannerPath + "?repo=new-repo")
 				So(err, ShouldBeNil)
 				So(resp.StatusCode, ShouldEqual, 200)
-				rs := &RepoState{RepoURL: "https://new.googlesource.com/new.git/+/master"}
+				rs := &model.RepoState{RepoURL: "https://new.googlesource.com/new.git/+/master"}
 				err = datastore.Get(ctx, rs)
 				So(err, ShouldBeNil)
 				So(rs.LastKnownCommit, ShouldEqual, "000000")
@@ -73,7 +75,7 @@ func TestCommitScanner(t *testing.T) {
 				resp, err := client.Get(srv.URL + scannerPath + "?repo=new-repo")
 				So(err, ShouldBeNil)
 				So(resp.StatusCode, ShouldEqual, 200)
-				rs := &RepoState{RepoURL: "https://new.googlesource.com/new.git/+/master"}
+				rs := &model.RepoState{RepoURL: "https://new.googlesource.com/new.git/+/master"}
 				err = datastore.Get(ctx, rs)
 				So(err, ShouldBeNil)
 				So(rs.LastKnownCommit, ShouldEqual, "abcdef000123123")
@@ -109,12 +111,12 @@ func TestCommitScanner(t *testing.T) {
 				resp, err := client.Get(srv.URL + scannerPath + "?repo=new-repo")
 				So(err, ShouldBeNil)
 				So(resp.StatusCode, ShouldEqual, 200)
-				rs := &RepoState{RepoURL: "https://new.googlesource.com/new.git/+/master"}
+				rs := &model.RepoState{RepoURL: "https://new.googlesource.com/new.git/+/master"}
 				err = datastore.Get(ctx, rs)
 				So(err, ShouldBeNil)
 				So(rs.LastKnownCommit, ShouldEqual, "deadbeef")
 				So(rs.LastRelevantCommit, ShouldEqual, "c001c0de")
-				rc := &RelevantCommit{
+				rc := &model.RelevantCommit{
 					RepoStateKey: datastore.KeyForObj(ctx, rs),
 					CommitHash:   "c001c0de",
 				}
@@ -131,12 +133,12 @@ func TestCommitScanner(t *testing.T) {
 				StartingCommit: "000000",
 				Rules: []RuleSet{AccountRules{
 					Account: "old@test.com",
-					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-						return &RuleResult{"Dummy rule", rulePassed, ""}
+					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *model.RelevantCommit, cs *Clients) *model.RuleResult {
+						return &model.RuleResult{"Dummy rule", model.RulePassed, ""}
 					}},
 				}},
 			}
-			datastore.Put(ctx, &RepoState{
+			datastore.Put(ctx, &model.RepoState{
 				RepoURL:            "https://old.googlesource.com/old.git/+/master",
 				LastKnownCommit:    "123456",
 				LastRelevantCommit: "999999",
@@ -149,7 +151,7 @@ func TestCommitScanner(t *testing.T) {
 				resp, err := client.Get(srv.URL + scannerPath + "?repo=old-repo")
 				So(err, ShouldBeNil)
 				So(resp.StatusCode, ShouldEqual, 200)
-				rs := &RepoState{RepoURL: "https://old.googlesource.com/old.git/+/master"}
+				rs := &model.RepoState{RepoURL: "https://old.googlesource.com/old.git/+/master"}
 				err = datastore.Get(ctx, rs)
 				So(err, ShouldBeNil)
 				So(rs.LastKnownCommit, ShouldEqual, "abcdef000123123")
@@ -175,12 +177,12 @@ func TestCommitScanner(t *testing.T) {
 				resp, err := client.Get(srv.URL + scannerPath + "?repo=old-repo")
 				So(err, ShouldBeNil)
 				So(resp.StatusCode, ShouldEqual, 200)
-				rs := &RepoState{RepoURL: "https://old.googlesource.com/old.git/+/master"}
+				rs := &model.RepoState{RepoURL: "https://old.googlesource.com/old.git/+/master"}
 				err = datastore.Get(ctx, rs)
 				So(err, ShouldBeNil)
 				So(rs.LastKnownCommit, ShouldEqual, "deadbeef")
 				So(rs.LastRelevantCommit, ShouldEqual, "c001c0de")
-				rc := &RelevantCommit{
+				rc := &model.RelevantCommit{
 					RepoStateKey: datastore.KeyForObj(ctx, rs),
 					CommitHash:   "c001c0de",
 				}

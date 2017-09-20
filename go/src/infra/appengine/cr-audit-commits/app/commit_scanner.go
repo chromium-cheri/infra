@@ -18,6 +18,8 @@ import (
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
 	"go.chromium.org/luci/server/router"
+
+	"infra/appengine/cr-audit-commits/model"
 )
 
 var (
@@ -54,13 +56,13 @@ func CommitScanner(rc *router.Context) {
 		http.Error(resp, fmt.Sprintf("No audit rules defined for %s", repo), 400)
 		return
 	}
-	repoState := &RepoState{RepoURL: cfg.RepoURL()}
+	repoState := &model.RepoState{RepoURL: cfg.RepoURL()}
 	switch err := ds.Get(ctx, repoState); err {
 	case ds.ErrNoSuchEntity:
 		// This is the first time the scanner runs, use the hard-coded
 		// starting commit.
 		rev = cfg.StartingCommit
-		repoState = &RepoState{
+		repoState = &model.RepoState{
 			RepoURL:         cfg.RepoURL(),
 			LastKnownCommit: rev,
 		}
@@ -122,7 +124,7 @@ func CommitScanner(rc *router.Context) {
 	}
 }
 
-func saveNewRelevantCommit(ctx context.Context, state *RepoState, commit gitiles.Commit) (*RelevantCommit, error) {
+func saveNewRelevantCommit(ctx context.Context, state *model.RepoState, commit gitiles.Commit) (*model.RelevantCommit, error) {
 	rk := ds.KeyForObj(ctx, state)
 
 	commitTime, err := commit.Committer.GetTime()
@@ -130,11 +132,11 @@ func saveNewRelevantCommit(ctx context.Context, state *RepoState, commit gitiles
 		logging.WithError(err).Errorf(ctx, "Could not get commit time from commit")
 		return nil, err
 	}
-	rc := &RelevantCommit{
+	rc := &model.RelevantCommit{
 		RepoStateKey:           rk,
 		CommitHash:             commit.Commit,
 		PreviousRelevantCommit: state.LastRelevantCommit,
-		Status:                 auditScheduled,
+		Status:                 model.AuditScheduled,
 		CommitTime:             commitTime,
 		CommitterAccount:       commit.Committer.Email,
 		AuthorAccount:          commit.Author.Email,

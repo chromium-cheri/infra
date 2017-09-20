@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Package crauditcommits implements cr-audit-commits.appspot.com services.
-package crauditcommits
+// Package model contains types used in cr-audit-commits.appspot.com.
+package model
 
 import (
 	"fmt"
@@ -15,20 +15,21 @@ import (
 // AuditStatus is the enum for RelevantCommit.Status.
 type AuditStatus int
 
+// These represent the possible statuses a relevant commit can be in.
 const (
-	auditScheduled AuditStatus = iota
-	auditCompleted
-	auditCompletedWithViolation
+	AuditScheduled AuditStatus = iota
+	AuditCompleted
+	AuditCompletedWithViolation
 )
 
 // ToString returns a human-readable version of this status.
 func (as AuditStatus) ToString() string {
 	switch as {
-	case auditScheduled:
+	case AuditScheduled:
 		return "Audit Scheduled"
-	case auditCompleted:
+	case AuditCompleted:
 		return "Audited OK"
-	case auditCompletedWithViolation:
+	case AuditCompletedWithViolation:
 		return "Violation Found"
 	default:
 		return fmt.Sprintf("Unknown status: %d", int(as))
@@ -38,20 +39,21 @@ func (as AuditStatus) ToString() string {
 // RuleStatus is the enum for RuleResult.RuleResultStatus.
 type RuleStatus int
 
+// These are the possible results for executing a rule on a commit.
 const (
-	ruleFailed RuleStatus = iota
-	rulePassed
-	ruleSkipped
+	RuleFailed RuleStatus = iota
+	RulePassed
+	RuleSkipped
 )
 
 // ToString returns a human-readable version of this status.
 func (rs RuleStatus) ToString() string {
 	switch rs {
-	case ruleFailed:
+	case RuleFailed:
 		return "Rule Failed"
-	case rulePassed:
+	case RulePassed:
 		return "Rule Passed"
-	case ruleSkipped:
+	case RuleSkipped:
 		return "Rule Skipped"
 	default:
 		return fmt.Sprintf("Unknown status: %d", int(rs))

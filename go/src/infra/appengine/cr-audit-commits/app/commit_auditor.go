@@ -17,6 +17,8 @@ import (
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
 	"go.chromium.org/luci/server/router"
+
+	"infra/appengine/cr-audit-commits/model"
 )
 
 const (
@@ -33,10 +35,10 @@ const (
 // workerParams are passed on to the workers for communication.
 type workerParams struct {
 	// To send tasks to the worker goroutines.
-	jobs chan *RelevantCommit
+	jobs chan *model.RelevantCommit
 
 	// To receive results from the worker goroutines.
-	audited chan *RelevantCommit
+	audited chan *model.RelevantCommit
 
 	// Every worker is guaranteed to signal this channel.
 	workerFinished chan bool
@@ -85,7 +87,7 @@ func CommitAuditor(rc *router.Context) {
 		return
 	}
 
-	repoState := &RepoState{RepoURL: cfg.RepoURL()}
+	repoState := &model.RepoState{RepoURL: cfg.RepoURL()}
 	if err := ds.Get(ctx, repoState); err != nil {
 		http.Error(resp, fmt.Sprintf("The specified repository %s is not configured", repo), 400)
 		return
@@ -98,7 +100,7 @@ func CommitAuditor(rc *router.Context) {
 		RepoState: repoState,
 	}
 
-	cq := ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", auditScheduled).Limit(MaxWorkers * CommitsPerWorker)
+	cq := ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", model.AuditScheduled).Limit(MaxWorkers * CommitsPerWorker)
 
 	wp := &workerParams{rules: cfg.Rules, clients: cs}
 
@@ -126,7 +128,7 @@ func CommitAuditor(rc *router.Context) {
 	logging.Infof(ctx, "Starting %d workers", nWorkers)
 	startAuditWorkers(ctx, ap, wp, nWorkers)
 	// Send audit jobs to workers.
-	ds.Run(ctx, cq, func(rc *RelevantCommit) {
+	ds.Run(ctx, cq, func(rc *model.RelevantCommit) {
 		logging.Infof(ctx, "Sending %s to worker pool", rc.CommitHash)
 		wp.jobs <- rc
 	})
@@ -140,13 +142,13 @@ func CommitAuditor(rc *router.Context) {
 	// them, to ensure that we don't overwrite changes that may have been
 	// saved to the datastore between the time the query `cq` above ran and
 	// the beginning of the transaction below.
-	originalCommits := []*RelevantCommit{}
+	originalCommits := []*model.RelevantCommit{}
 	// Read results into a map.
-	auditedCommits := make(map[string]*RelevantCommit)
+	auditedCommits := make(map[string]*model.RelevantCommit)
 	close(wp.audited)
 	for auditedCommit := range wp.audited {
 		auditedCommits[auditedCommit.CommitHash] = auditedCommit
-		originalCommits = append(originalCommits, &RelevantCommit{CommitHash: auditedCommit.CommitHash, RepoStateKey: auditedCommit.RepoStateKey})
+		originalCommits = append(originalCommits, &model.RelevantCommit{CommitHash: auditedCommit.CommitHash, RepoStateKey: auditedCommit.RepoStateKey})
 	}
 
 	// We save all the results produced by the workers in a single
@@ -154,7 +156,7 @@ func CommitAuditor(rc *router.Context) {
 	// in a single entity group. (All relevant commits for a single repo
 	// are contained in a single entity group)
 	err = ds.RunInTransaction(ctx, func(ctx context.Context) error {
-		commitsToPut := make([]*RelevantCommit, 0, len(auditedCommits))
+		commitsToPut := make([]*model.RelevantCommit, 0, len(auditedCommits))
 		if err := ds.Get(ctx, originalCommits); err != nil {
 			return err
 		}
@@ -162,11 +164,11 @@ func CommitAuditor(rc *router.Context) {
 			if auditedCommit, ok := auditedCommits[currentCommit.CommitHash]; ok {
 				// Only save those that are still in the
 				// auditScheduled state.
-				if currentCommit.Status == auditScheduled {
-					currentCommit.Status = auditCompleted
+				if currentCommit.Status == model.AuditScheduled {
+					currentCommit.Status = model.AuditCompleted
 					for _, r := range auditedCommit.Result {
-						if r.RuleResultStatus == ruleFailed {
-							currentCommit.Status = auditCompletedWithViolation
+						if r.RuleResultStatus == model.RuleFailed {
+							currentCommit.Status = model.AuditCompletedWithViolation
 							break
 						}
 					}
@@ -181,7 +183,7 @@ func CommitAuditor(rc *router.Context) {
 			return err
 		}
 		for _, c := range commitsToPut {
-			AuditedCommits.Add(ctx, 1, c.Status == auditCompletedWithViolation, repo)
+			AuditedCommits.Add(ctx, 1, c.Status == model.AuditCompletedWithViolation, repo)
 		}
 		return nil
 	}, nil)
@@ -197,8 +199,8 @@ func CommitAuditor(rc *router.Context) {
 
 // Initialize the channels and spawn the goroutines.
 func startAuditWorkers(ctx context.Context, ap AuditParams, wp *workerParams, nWorkers int) {
-	wp.jobs = make(chan *RelevantCommit, nWorkers*CommitsPerWorker)
-	wp.audited = make(chan *RelevantCommit, nWorkers*CommitsPerWorker)
+	wp.jobs = make(chan *model.RelevantCommit, nWorkers*CommitsPerWorker)
+	wp.audited = make(chan *model.RelevantCommit, nWorkers*CommitsPerWorker)
 	wp.workerFinished = make(chan bool, nWorkers)
 	wp.finishedCleanly = make(chan bool, nWorkers)
 	for i := 0; i < nWorkers; i++ {
@@ -225,7 +227,7 @@ func audit(ctx context.Context, n int, ap AuditParams, wp *workerParams) {
 //
 // It swallows any panic, only logging an error in order to move to the next
 // commit.
-func runRules(ctx context.Context, rc *RelevantCommit, ap AuditParams, wp *workerParams) {
+func runRules(ctx context.Context, rc *model.RelevantCommit, ap AuditParams, wp *workerParams) {
 	defer func() {
 		r := recover()
 		if r != nil {

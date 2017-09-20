@@ -18,6 +18,7 @@ import (
 	ds "go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/server/router"
 
+	"infra/appengine/cr-audit-commits/model"
 	"infra/monorail"
 )
 
@@ -57,8 +58,8 @@ func TestNotifier(t *testing.T) {
 				MonorailLabels:    []string{"CommitLog-Audit-Violation", "Restrict-View-Fake"},
 				Rules: []RuleSet{AccountRules{
 					Account: "new@test.com",
-					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-						return &RuleResult{"Dummy rule", rulePassed, ""}
+					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *model.RelevantCommit, cs *Clients) *model.RuleResult {
+						return &model.RuleResult{"Dummy rule", model.RulePassed, ""}
 					}},
 				}},
 			}
@@ -79,12 +80,12 @@ func TestNotifier(t *testing.T) {
 				MonorailComponent: "Fake>Test>Findit",
 				Rules: []RuleSet{AccountRules{
 					Account: "author@test.com",
-					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-						return &RuleResult{"Dummy rule", rulePassed, ""}
+					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *model.RelevantCommit, cs *Clients) *model.RuleResult {
+						return &model.RuleResult{"Dummy rule", model.RulePassed, ""}
 					}},
 				}},
 			}
-			repoState := &RepoState{
+			repoState := &model.RepoState{
 				RepoURL:            "https://old.googlesource.com/old.git/+/master",
 				LastKnownCommit:    "123456",
 				LastRelevantCommit: "999999",
@@ -104,11 +105,11 @@ func TestNotifier(t *testing.T) {
 				testClients.monorail = mockMonorailClient{
 					e: fmt.Errorf("Monorail was called even though there were no failed audits"),
 				}
-				rc := &RelevantCommit{
+				rc := &model.RelevantCommit{
 					RepoStateKey:     rsk,
 					CommitHash:       "600dc0de",
-					Status:           auditCompleted,
-					Result:           []RuleResult{{"DummyRule", rulePassed, ""}},
+					Status:           model.AuditCompleted,
+					Result:           []model.RuleResult{{"DummyRule", model.RulePassed, ""}},
 					CommitterAccount: "committer@test.com",
 					AuthorAccount:    "author@test.com",
 					CommitMessage:    "This commit passed all audits.",
@@ -119,7 +120,7 @@ func TestNotifier(t *testing.T) {
 				resp, err := client.Get(srv.URL + notifierPath + "?repo=old-repo")
 				So(err, ShouldBeNil)
 				So(resp.StatusCode, ShouldEqual, 200)
-				rc = &RelevantCommit{
+				rc = &model.RelevantCommit{
 					RepoStateKey: rsk,
 					CommitHash:   "600dc0de",
 				}
@@ -137,11 +138,11 @@ func TestNotifier(t *testing.T) {
 						},
 					},
 				}
-				rc := &RelevantCommit{
+				rc := &model.RelevantCommit{
 					RepoStateKey:     rsk,
 					CommitHash:       "badc0de",
-					Status:           auditCompletedWithViolation,
-					Result:           []RuleResult{{"DummyRule", ruleFailed, "This commit is bad"}},
+					Status:           model.AuditCompletedWithViolation,
+					Result:           []model.RuleResult{{"DummyRule", model.RuleFailed, "This commit is bad"}},
 					CommitterAccount: "committer@test.com",
 					AuthorAccount:    "author@test.com",
 					CommitMessage:    "This commit failed all audits.",
@@ -152,7 +153,7 @@ func TestNotifier(t *testing.T) {
 				resp, err := client.Get(srv.URL + notifierPath + "?repo=old-repo")
 				So(err, ShouldBeNil)
 				So(resp.StatusCode, ShouldEqual, 200)
-				rc = &RelevantCommit{
+				rc = &model.RelevantCommit{
 					RepoStateKey: rsk,
 					CommitHash:   "badc0de",
 				}

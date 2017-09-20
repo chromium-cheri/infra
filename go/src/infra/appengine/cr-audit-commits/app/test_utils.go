@@ -18,6 +18,7 @@ import (
 	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/api/gitiles"
 
+	"infra/appengine/cr-audit-commits/model"
 	buildbot "infra/monitoring/messages"
 	mr "infra/monorail"
 )
@@ -50,14 +51,14 @@ func (c mockGerritClient) GetChangeDetails(ctx context.Context, cid string, opti
 	return ret[0], c.e
 }
 
-func fakeRelevantCommits(n int, k *ds.Key, bh string, s AuditStatus, t time.Time, d time.Duration, a, c string) []*RelevantCommit {
-	result := []*RelevantCommit{}
+func fakeRelevantCommits(n int, k *ds.Key, bh string, s model.AuditStatus, t time.Time, d time.Duration, a, c string) []*model.RelevantCommit {
+	result := []*model.RelevantCommit{}
 	for i := 0; i < n; i++ {
 		prevHash := bh + strconv.Itoa(i+1)
 		if i == n-1 {
 			prevHash = ""
 		}
-		result = append(result, &RelevantCommit{
+		result = append(result, &model.RelevantCommit{
 			RepoStateKey:           k,
 			CommitHash:             bh + strconv.Itoa(i),
 			Status:                 s,

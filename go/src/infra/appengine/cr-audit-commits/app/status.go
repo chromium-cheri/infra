@@ -15,6 +15,8 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
+
+	"infra/appengine/cr-audit-commits/model"
 )
 
 // Status displays recent information regarding the audit app's activity on
@@ -32,7 +34,7 @@ func Status(rctx *router.Context) {
 		http.Error(resp, "Getting status failed. See log for details.", 500)
 		return
 	}
-	repoState := &RepoState{RepoURL: cfg.RepoURL()}
+	repoState := &model.RepoState{RepoURL: cfg.RepoURL()}
 	err := ds.Get(ctx, repoState)
 	if err != nil {
 		handleError(ctx, err, repoName, cfg, repoState, resp)
@@ -49,9 +51,9 @@ func Status(rctx *router.Context) {
 			nCommits = 10
 		}
 	}
-	commits := []*RelevantCommit{}
+	commits := []*model.RelevantCommit{}
 	if repoState.LastRelevantCommit != "" {
-		rc := &RelevantCommit{
+		rc := &model.RelevantCommit{
 			CommitHash:   repoState.LastRelevantCommit,
 			RepoStateKey: ds.KeyForObj(ctx, repoState),
 		}
@@ -78,20 +80,20 @@ func Status(rctx *router.Context) {
 	templates.MustRender(ctx, resp, "pages/status.html", args)
 }
 
-func handleError(ctx context.Context, err error, repoName string, cfg *RepoConfig, repoState *RepoState, resp http.ResponseWriter) {
+func handleError(ctx context.Context, err error, repoName string, cfg *RepoConfig, repoState *model.RepoState, resp http.ResponseWriter) {
 	logging.WithError(err).Errorf(ctx, "Getting status of repo %s(%s), for revision %s", repoName, cfg.RepoURL(), repoState.LastRelevantCommit)
 	http.Error(resp, "Getting status failed. See log for details.", 500)
 }
 
-func lastXRelevantCommits(ctx context.Context, rc *RelevantCommit, x int) ([]*RelevantCommit, error) {
+func lastXRelevantCommits(ctx context.Context, rc *model.RelevantCommit, x int) ([]*model.RelevantCommit, error) {
 	current := rc
-	result := []*RelevantCommit{rc}
+	result := []*model.RelevantCommit{rc}
 	for counter := 1; counter < x; counter++ {
 		if current.PreviousRelevantCommit == "" {
 			break
 		}
 
-		current = &RelevantCommit{
+		current = &model.RelevantCommit{
 			CommitHash:   current.PreviousRelevantCommit,
 			RepoStateKey: rc.RepoStateKey,
 		}
