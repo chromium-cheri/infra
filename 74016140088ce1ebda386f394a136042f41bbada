@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "141c236b_a24f267f",
+        "filename": "appengine/findit/waterfall/flake/process_flake_try_job_result_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-20T22:47:14Z",
+      "side": 1,
+      "message": "Should this be an assert or a return False? add comment on why/why not.",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 51
+      },
+      "revId": "74016140088ce1ebda386f394a136042f41bbada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
