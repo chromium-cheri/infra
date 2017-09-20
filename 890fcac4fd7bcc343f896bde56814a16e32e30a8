@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "56aa0932_9712a963",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-20T05:52:21Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "6acbbedf_74e94d47",
+      "range": {
+        "startLine": 77,
+        "startChar": 63,
+        "endLine": 77,
+        "endChar": 72
+      },
+      "revId": "890fcac4fd7bcc343f896bde56814a16e32e30a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e94e4bcb_5f276e8b",
         "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "34ca9349_249fbb92",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-20T05:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e94e4bcb_5f276e8b",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 17
+      },
+      "revId": "890fcac4fd7bcc343f896bde56814a16e32e30a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ed14133_a7f2f4e1",
         "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
         "patchSetId": 9
@@ -59,6 +107,30 @@
       "writtenOn": "2017-09-20T04:28:50Z",
       "side": 1,
       "message": "confidence that the..?\n\nIDK, English is weird.",
+      "range": {
+        "startLine": 165,
+        "startChar": 37,
+        "endLine": 165,
+        "endChar": 52
+      },
+      "revId": "890fcac4fd7bcc343f896bde56814a16e32e30a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46752255_d38b769e",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-20T05:52:21Z",
+      "side": 1,
+      "message": "I *think* \"that\" is optional, so I\u0027ll leave this is as is. \"I have confidence this is correct\"\nvs \"I have have confidence that this is correct\" I think are both valid",
+      "parentUuid": "3ed14133_a7f2f4e1",
       "range": {
         "startLine": 165,
         "startChar": 37,
