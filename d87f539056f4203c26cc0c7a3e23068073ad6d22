@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4190ea16_fd0a7337",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T00:16:04Z",
+      "side": 1,
+      "message": "After reading more, this is still not clear enough for the 3 cases.\nI understand this is a bit of overhead for this CL, but would you mind including them here?\n\n1. If forced rerun, start the analysis right away without checking bot availability. (case: force)\n2. If retries is more than the max, start the analysis right away because it was guaranteed to run off the peak hour as scheduled after retries. (case: retries \u003e flake_constants.MAX_RETRY_TIMES)\n3. If there is available bot before/during the N retires, start the analysis right away. (case: swarming_util.BotsAvailableForTask(step_metadata))",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 67
+      },
+      "revId": "d87f539056f4203c26cc0c7a3e23068073ad6d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
