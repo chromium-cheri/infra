@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6acbbedf_74e94d47",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-20T04:28:50Z",
+      "side": 1,
+      "message": "The first line of the docstring says this should be a list of strings. Which is correct?",
+      "range": {
+        "startLine": 77,
+        "startChar": 63,
+        "endLine": 77,
+        "endChar": 72
+      },
+      "revId": "890fcac4fd7bcc343f896bde56814a16e32e30a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e94e4bcb_5f276e8b",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-20T04:28:50Z",
+      "side": 1,
+      "message": "super-nit: I would call this InverseDict, as Reverse somehow suggests to me that this is ordered.",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 17
+      },
+      "revId": "890fcac4fd7bcc343f896bde56814a16e32e30a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ed14133_a7f2f4e1",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-20T04:28:50Z",
+      "side": 1,
+      "message": "confidence that the..?\n\nIDK, English is weird.",
+      "range": {
+        "startLine": 165,
+        "startChar": 37,
+        "endLine": 165,
+        "endChar": 52
+      },
+      "revId": "890fcac4fd7bcc343f896bde56814a16e32e30a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
