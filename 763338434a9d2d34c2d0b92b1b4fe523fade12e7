@@ -22,6 +22,30 @@
       "revId": "763338434a9d2d34c2d0b92b1b4fe523fade12e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4342236c_46610b4c",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-20T21:43:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8638ca06_ff898086",
+      "range": {
+        "startLine": 60,
+        "startChar": 35,
+        "endLine": 60,
+        "endChar": 42
+      },
+      "revId": "763338434a9d2d34c2d0b92b1b4fe523fade12e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
