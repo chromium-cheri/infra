@@ -26,7 +26,8 @@ def _GetSwarmingTaskIdForTryJob(report, revision, step_name, test_name):
   if len(task_ids) == 1:
     return task_ids[0]
 
-  if not pass_fail_counts:  # Test doesn't exist.
+  if not pass_fail_counts:
+    # Either the test does not exist or something is wrong.
     return task_ids[0] if task_ids else None
 
   for task_id in task_ids:
@@ -38,6 +39,65 @@ def _GetSwarmingTaskIdForTryJob(report, revision, step_name, test_name):
         if data:
           return task_id
 
+  return None
+
+
+def _CheckSwarmingTaskForError(task_id):
+  """Checks a swarming task's outcome and deduces if an error occurred."""
+  http_client = HttpClientAppengine()
+  error = {
+      'message': 'Failed to validate swarming task output',
+      'reason': 'unknown',
+  }
+
+  # Task ID must exist.
+  if task_id is None:
+    # The task id is required to generate a well-formed data point.
+    error['reason'] = 'Failed to retrieve swarming task id'
+    return error
+
+  # Swarming task result must be availalbe.
+  json_data, _ = swarming_util.GetSwarmingTaskResultById(task_id, http_client)
+
+  if not json_data:
+    error['reason'] = 'Failed to get swarming task result'
+    return error
+
+  # Swarming task state must be available.
+  task_state = json_data.get('state')
+  if task_state is None:
+    error['reason'] = 'Unable to determine swarming task state'
+    return error
+
+  # Swarming task must be 'COMPLETED'.
+  if task_state != swarming_util.STATE_COMPLETED:
+    error['message'] = 'Task did not complete successfully'
+    error['reason'] = task_state
+    return error
+
+  # 'outputs_ref' must be avialble in the task
+  outputs_ref = json_data.get('outputs_ref')
+  if not outputs_ref:
+    error['reason'] = 'outputs_ref missing from swarming task data'
+    return error
+
+  # Swarming task failure log must be available.
+  output_json, _ = swarming_util.GetSwarmingTaskFailureLog(
+      outputs_ref, http_client)
+
+  if not output_json:
+    error['reason'] = 'Failed to get swarming task failure log'
+    return error
+
+  # 'per_iteration_data' must be available. This may be missing if an exception
+  # occurred in the underlying runner script that swarming called into to
+  # perform the test execution.
+  if not output_json.get('per_iteration_data'):
+    error['reason'] = ('per_iteration_data is empty or missing from swarming '
+                       'task failure log')
+    return error
+
+  # No error detected.
   return None
 
 
@@ -69,7 +129,7 @@ class ProcessFlakeTryJobResultPipeline(BasePipeline):
                               }
                           },
                           'step_metadata': {
-                              'task_ids': [],
+                              'swarm_task_ids': [],
                               ...
                           }
                       }
@@ -96,6 +156,17 @@ class ProcessFlakeTryJobResultPipeline(BasePipeline):
     if isinstance(result, basestring):
       # Result is a string 'infra failed'. Try job failed.
       return
+
+    task_id = _GetSwarmingTaskIdForTryJob(
+        try_job.flake_results[-1].get('report'), revision, step_name, test_name)
+
+    # Check the try job result for errors and bail out if detected.
+    error = _CheckSwarmingTaskForError(task_id)
+    if error:
+      try_job.error = error
+      try_job.put()
+      return
+
     pass_fail_counts = result[step_name].get('pass_fail_counts', {})
 
     if pass_fail_counts:
@@ -104,7 +175,8 @@ class ProcessFlakeTryJobResultPipeline(BasePipeline):
       fail_count = test_results['fail_count']
       tries = pass_count + fail_count
       pass_rate = float(pass_count) / tries
-    else:  # Test does not exist.
+    else:
+      # Test does not exist.
       pass_rate = -1
       tries = 0
 
@@ -114,7 +186,6 @@ class ProcessFlakeTryJobResultPipeline(BasePipeline):
     data_point.pass_rate = pass_rate
     data_point.try_job_url = try_job.flake_results[-1].get('url')
     data_point.iterations = tries
-    data_point.task_id = _GetSwarmingTaskIdForTryJob(
-        try_job.flake_results[-1].get('report'), revision, step_name, test_name)
+    data_point.task_id = task_id
     flake_analysis.data_points.append(data_point)
     flake_analysis.put()
