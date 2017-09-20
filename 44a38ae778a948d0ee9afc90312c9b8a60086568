@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dc948b3_6b101ddd",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T23:21:58Z",
+      "side": 1,
+      "message": "Should we verify that the retries is set properly?",
+      "range": {
+        "startLine": 137,
+        "startChar": 5,
+        "endLine": 137,
+        "endChar": 47
+      },
+      "revId": "44a38ae778a948d0ee9afc90312c9b8a60086568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
