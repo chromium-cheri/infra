@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ec822bda_5e036074",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-20T04:08:51Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "a1b97147_65863ce6",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 16
+      },
+      "revId": "169ff9c16f8059c3c3160851af8e981be693ab77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e801228_c7a43f01",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
         "patchSetId": 3
@@ -69,6 +93,30 @@
       "revId": "169ff9c16f8059c3c3160851af8e981be693ab77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c23af23_cb157ff2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-20T04:08:51Z",
+      "side": 1,
+      "message": "Wow, nice catch, thanks!",
+      "parentUuid": "3356659a_84903306",
+      "range": {
+        "startLine": 242,
+        "startChar": 3,
+        "endLine": 242,
+        "endChar": 29
+      },
+      "revId": "169ff9c16f8059c3c3160851af8e981be693ab77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a675d00a_f74955bd",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-20T04:08:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0181e370_66526220",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 104
+      },
+      "revId": "169ff9c16f8059c3c3160851af8e981be693ab77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ecb0177_1838e1bb",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
         "patchSetId": 3
@@ -141,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "1771286e_9098a06f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-20T04:08:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ecb0177_1838e1bb",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "169ff9c16f8059c3c3160851af8e981be693ab77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2851a1e_a7f383a9",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
         "patchSetId": 3
@@ -161,6 +257,30 @@
       "revId": "169ff9c16f8059c3c3160851af8e981be693ab77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d0e376c_bebe9dae",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-20T04:08:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2851a1e_a7f383a9",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 23
+      },
+      "revId": "169ff9c16f8059c3c3160851af8e981be693ab77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
