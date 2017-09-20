@@ -15,7 +15,11 @@ from waterfall.flake.process_flake_try_job_result_pipeline import (
 
 class ProcessFlakeTryJobResultPipelineTest(TestCase):
 
-  def testProcessFlakeTryJobResultPipeline(self):
+  @mock.patch.object(
+      process_flake_try_job_result_pipeline,
+      '_CheckSwarmingTaskForError',
+      return_value=None)
+  def testProcessFlakeTryJobResultPipelineNoError(self, _):
     master_name = 'm'
     builder_name = 'b'
     build_number = 100
@@ -38,7 +42,10 @@ class ProcessFlakeTryJobResultPipelineTest(TestCase):
                                 'pass_count': 20,
                                 'fail_count': 80
                             }
-                        }
+                        },
+                        'step_metadata': {
+                            'swarm_task_ids': ['task1'],
+                        },
                     }
                 }
             }
@@ -51,7 +58,7 @@ class ProcessFlakeTryJobResultPipelineTest(TestCase):
                                  test_name, revision)
     try_job.flake_results = [{
         'url': url,
-        'report': try_job_result,
+        'report': try_job_result['report'],
         'try_job_id': try_job_id
     }]
     try_job.try_job_ids = [try_job_id]
@@ -65,7 +72,11 @@ class ProcessFlakeTryJobResultPipelineTest(TestCase):
     self.assertEqual(commit_position, resulting_data_point.commit_position)
     self.assertEqual(url, resulting_data_point.try_job_url)
 
-  def testProcessFlakeTryJobResultPipelineTestDoesNotExist(self):
+  @mock.patch.object(
+      process_flake_try_job_result_pipeline,
+      '_CheckSwarmingTaskForError',
+      return_value=None)
+  def testProcessFlakeTryJobResultPipelineTestDoesNotExist(self, _):
     master_name = 'm'
     builder_name = 'b'
     build_number = 100
@@ -82,7 +93,10 @@ class ProcessFlakeTryJobResultPipelineTest(TestCase):
                     step_name: {
                         'status': 'skipped',
                         'valid': True
-                    }
+                    },
+                    'step_metadata': {
+                        'swarm_task_ids': ['task1'],
+                    },
                 }
             }
         }
@@ -94,7 +108,7 @@ class ProcessFlakeTryJobResultPipelineTest(TestCase):
                                  test_name, revision)
     try_job.flake_results = [{
         'url': url,
-        'report': try_job_result,
+        'report': try_job_result['report'],
         'try_job_id': try_job_id
     }]
     try_job.try_job_ids = [try_job_id]
@@ -107,6 +121,55 @@ class ProcessFlakeTryJobResultPipelineTest(TestCase):
     self.assertEqual(-1, resulting_data_point.pass_rate)
     self.assertEqual(commit_position, resulting_data_point.commit_position)
     self.assertEqual(url, resulting_data_point.try_job_url)
+
+  @mock.patch.object(
+      process_flake_try_job_result_pipeline,
+      '_CheckSwarmingTaskForError',
+      return_value={'reason': 'blabla',
+                    'message': 'blabla'})
+  def testProcessFlakeTryJobResultPipelineWithError(self, _):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 100
+    step_name = 's'
+    test_name = 't'
+    revision = 'r4'
+    commit_position = 4
+    try_job_id = 'try_job_id'
+    url = 'url'
+    try_job_result = {
+        'report': {
+            'result': {
+                revision: {
+                    step_name: {
+                        'status': 'skipped',
+                        'valid': True
+                    },
+                    'step_metadata': {
+                        'swarm_task_ids': ['task1'],
+                    },
+                }
+            }
+        }
+    }
+    analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
+                                          build_number, step_name, test_name)
+    analysis.Save()
+    try_job = FlakeTryJob.Create(master_name, builder_name, step_name,
+                                 test_name, revision)
+    try_job.flake_results = [{
+        'url': url,
+        'report': try_job_result['report'],
+        'try_job_id': try_job_id
+    }]
+    try_job.try_job_ids = [try_job_id]
+    try_job.put()
+    ProcessFlakeTryJobResultPipeline().run(revision, commit_position,
+                                           try_job_result,
+                                           try_job.key.urlsafe(),
+                                           analysis.key.urlsafe())
+    self.assertIsNotNone(try_job.error)
+    self.assertEqual([], analysis.data_points)
 
   @mock.patch.object(swarming_util, 'GetIsolatedOutputForTask')
   def testGetSwarmingTaskIdForTryJob(self, mock_fn):
@@ -287,3 +350,119 @@ class ProcessFlakeTryJobResultPipelineTest(TestCase):
                                            try_job.key.urlsafe(),
                                            analysis.key.urlsafe())
     self.assertEqual([], analysis.data_points)
+
+  def testCheckSwarmingTaskForErrorNoTaskId(self):
+    self.assertEqual({
+        'message': 'Failed to validate swarming task output',
+        'reason': 'Failed to retrieve swarming task id',
+    }, process_flake_try_job_result_pipeline._CheckSwarmingTaskForError(None))
+
+  @mock.patch.object(
+      swarming_util, 'GetSwarmingTaskResultById', return_value=(None, None))
+  def testCheckSwarmingTaskForErrorNoSwarmingTaskResult(self, _):
+    self.assertEqual(
+        {
+            'message': 'Failed to validate swarming task output',
+            'reason': 'Failed to get swarming task result',
+        },
+        process_flake_try_job_result_pipeline._CheckSwarmingTaskForError(
+            'task_id'))
+
+  @mock.patch.object(swarming_util, 'GetSwarmingTaskResultById')
+  def testCheckSwarmingTaskForErrorTaskMalformed(self,
+                                                 mocked_swarming_task_result):
+    mocked_swarming_task_result.return_value = ({'bla': 'blabla'}, None)
+    self.assertEqual(
+        {
+            'message': 'Failed to validate swarming task output',
+            'reason': 'Unable to determine swarming task state',
+        },
+        process_flake_try_job_result_pipeline._CheckSwarmingTaskForError(
+            'task_id'))
+
+  @mock.patch.object(swarming_util, 'GetSwarmingTaskResultById')
+  def testCheckSwarmingTaskForErrorTaskTimedOut(self,
+                                                mocked_swarming_task_result):
+    mocked_swarming_task_result.return_value = ({'state': 'TIMED_OUT'}, None)
+    self.assertEqual(
+        {
+            'message': 'Task did not complete successfully',
+            'reason': 'TIMED_OUT',
+        },
+        process_flake_try_job_result_pipeline._CheckSwarmingTaskForError(
+            'task_id'))
+
+  @mock.patch.object(swarming_util, 'GetSwarmingTaskResultById')
+  def testCheckSwarmingTaskForErrorTaskNoOutputsRef(
+      self, mocked_swarming_task_result):
+    mocked_swarming_task_result.return_value = ({'state': 'COMPLETED'}, None)
+    self.assertEqual(
+        {
+            'message': 'Failed to validate swarming task output',
+            'reason': 'outputs_ref missing from swarming task data',
+        },
+        process_flake_try_job_result_pipeline._CheckSwarmingTaskForError(
+            'task_id'))
+
+  @mock.patch.object(swarming_util, 'GetSwarmingTaskResultById')
+  @mock.patch.object(swarming_util, 'GetSwarmingTaskFailureLog')
+  def testCheckSwarmingTaskForErrorTaskNoFailureLog(
+      self, mocked_swarming_task_failure_log, mocked_swarming_task_result):
+    task_result = {
+        'state': 'COMPLETED',
+        'outputs_ref': {
+            'blabla': 'blabla',
+        }
+    }
+    mocked_swarming_task_result.return_value = (task_result, None)
+    mocked_swarming_task_failure_log.return_value = (None, None)
+
+    self.assertEqual(
+        {
+            'message': 'Failed to validate swarming task output',
+            'reason': 'Failed to get swarming task failure log',
+        },
+        process_flake_try_job_result_pipeline._CheckSwarmingTaskForError(
+            'task_id'))
+
+  @mock.patch.object(swarming_util, 'GetSwarmingTaskResultById')
+  @mock.patch.object(swarming_util, 'GetSwarmingTaskFailureLog')
+  def testCheckSwarmingTaskForErrorTaskNoPerIterationData(
+      self, mocked_swarming_task_failure_log, mocked_swarming_task_result):
+    task_result = {
+        'state': 'COMPLETED',
+        'outputs_ref': {
+            'blabla': 'blabla',
+        }
+    }
+    failure_log = {'blabla': 'blabla'}
+    mocked_swarming_task_result.return_value = (task_result, None)
+    mocked_swarming_task_failure_log.return_value = (failure_log, None)
+
+    self.assertEqual(
+        {
+            'message':
+                'Failed to validate swarming task output',
+            'reason': ('per_iteration_data is empty or missing from swarming '
+                       'task failure log'),
+        },
+        process_flake_try_job_result_pipeline._CheckSwarmingTaskForError(
+            'task_id'))
+
+  @mock.patch.object(swarming_util, 'GetSwarmingTaskResultById')
+  @mock.patch.object(swarming_util, 'GetSwarmingTaskFailureLog')
+  def testCheckSwarmingTaskForErrorTaskNoError(
+      self, mocked_swarming_task_failure_log, mocked_swarming_task_result):
+    task_result = {
+        'state': 'COMPLETED',
+        'outputs_ref': {
+            'blabla': 'blabla',
+        }
+    }
+    failure_log = {'per_iteration_data': [{}, {}, {}]}
+    mocked_swarming_task_result.return_value = (task_result, None)
+    mocked_swarming_task_failure_log.return_value = (failure_log, None)
+
+    self.assertIsNone(
+        process_flake_try_job_result_pipeline._CheckSwarmingTaskForError(
+            'task_id'))
