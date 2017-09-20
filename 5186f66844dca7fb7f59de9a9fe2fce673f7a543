@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "61be823a_cbbb5bba",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-09-20T01:03:07Z",
+      "side": 1,
+      "message": "logging.Errorf(c, \"failed to get login URL: %v\", err)\nhere and below.",
+      "revId": "5186f66844dca7fb7f59de9a9fe2fce673f7a543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b552512_71e88d75",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/chopsdash-app.html",
         "patchSetId": 2
