@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1801c5c_6717b3b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T20:09:15Z",
+      "side": 1,
+      "message": "I like this! it makes the review easier!\n\nKeep it up!",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 99
+      },
+      "revId": "d701339f05941396e4b65e1d7a7674cb92c4c5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd967b31_50bc1e52",
+        "filename": "appengine/findit/waterfall/flake/process_flake_try_job_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T20:09:15Z",
+      "side": 1,
+      "message": "This is a great function for all the checkings, and it should be put in a swarming.py module instead.\n\nHowever, here I\u0027m wondering whether it is more straightforward to use the field \"valid\": false in the recipe \"report\" as I suggested in the discussion for this issue?\n\nhttps://build.chromium.org/p/tryserver.chromium.win/builders/win_chromium_variable_deflake/builds/239\nhttps://luci-logdog.appspot.com/v/?s\u003dchromium%2Fbb%2Ftryserver.chromium.win%2Fwin_chromium_variable_deflake%2F239%2F%2B%2Frecipes%2Fsteps%2Freport%2F0%2Flogs%2Freport%2F0\n\nhttps://build.chromium.org/p/tryserver.chromium.win/builders/win_chromium_variable_deflake/builds/231\nhttps://luci-logdog.appspot.com/v/?s\u003dchromium%2Fbb%2Ftryserver.chromium.win%2Fwin_chromium_variable_deflake%2F231%2F%2B%2Frecipes%2Fsteps%2Freport%2F0%2Flogs%2Freport%2F0\n\nAny thought?",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "d701339f05941396e4b65e1d7a7674cb92c4c5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
