@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "76d2cb93_002f06d9",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T22:05:55Z",
+      "side": 1,
+      "message": "make it a TODO in the code instead of the docstring?",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 16
+      },
+      "revId": "c02b16c8c3a4e1c5fbba81dbec52e470dcc956f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd3d009b_91533baf",
         "filename": "appengine/findit/waterfall/flake/identify_suspected_revisions_pipeline.py",
         "patchSetId": 10
@@ -18,6 +41,121 @@
         "startChar": 4,
         "endLine": 63,
         "endChar": 23
+      },
+      "revId": "c02b16c8c3a4e1c5fbba81dbec52e470dcc956f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1301227a_2f543789",
+        "filename": "appengine/findit/waterfall/flake/identify_suspected_revisions_pipeline.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T22:05:55Z",
+      "side": 1,
+      "message": "%r as it is a list",
+      "range": {
+        "startLine": 70,
+        "startChar": 52,
+        "endLine": 70,
+        "endChar": 53
+      },
+      "revId": "c02b16c8c3a4e1c5fbba81dbec52e470dcc956f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "590bb23c_b3032b6f",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T22:05:55Z",
+      "side": 1,
+      "message": "%r",
+      "range": {
+        "startLine": 172,
+        "startChar": 43,
+        "endLine": 172,
+        "endChar": 44
+      },
+      "revId": "c02b16c8c3a4e1c5fbba81dbec52e470dcc956f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbe56ee0_e15fc3a1",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T22:05:55Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 186,
+        "startChar": 45,
+        "endLine": 186,
+        "endChar": 46
+      },
+      "revId": "c02b16c8c3a4e1c5fbba81dbec52e470dcc956f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c4c0de0_30733fbc",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T22:05:55Z",
+      "side": 1,
+      "message": "This seems not correct for following case:\nregression range \u003d (100, 120]\nsuspects_by_heuristic \u003d [105, 108, 110]\nActual culprit \u003d 103\n\nWith this, we always test 104, 105, 107, 108, 109, 110.\nHowever, we should only test 104, and then bisect (100, 104).",
+      "range": {
+        "startLine": 459,
+        "startChar": 2,
+        "endLine": 464,
+        "endChar": 0
+      },
+      "revId": "c02b16c8c3a4e1c5fbba81dbec52e470dcc956f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4a49cae_2fecd855",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T22:05:55Z",
+      "side": 1,
+      "message": "%r",
+      "range": {
+        "startLine": 542,
+        "startChar": 66,
+        "endLine": 542,
+        "endChar": 68
       },
       "revId": "c02b16c8c3a4e1c5fbba81dbec52e470dcc956f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
