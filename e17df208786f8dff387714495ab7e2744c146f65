@@ -161,6 +161,24 @@
     },
     {
       "key": {
+        "uuid": "dfe1576c_d3e39af5",
+        "filename": "go/src/infra/tricium/appengine/devcfg/services/tricium-dev/service.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-20T13:04:01Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "46ea4a09_281c6e72",
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "080143ce_456505e5",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 5
@@ -244,6 +262,24 @@
       "side": 1,
       "message": "Is it a transaction at all? I don\u0027t see it being one.",
       "parentUuid": "f6c1fa2d_f157a5d3",
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e562acbf_df37b7ce",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-20T13:04:01Z",
+      "side": 1,
+      "message": "Yes, see line 251 (collapsed by Gerrit).",
+      "parentUuid": "ef7f7308_84050f49",
       "revId": "e17df208786f8dff387714495ab7e2744c146f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
