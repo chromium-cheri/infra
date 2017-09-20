@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c4d1d7f6_2bca4dfd",
+        "filename": "go/src/infra/tricium/api/admin/v1/tracker.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-20T19:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7ef94c4_1e35a2cc",
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b15457d2_1f6822aa",
         "filename": "go/src/infra/tricium/appengine/devcfg/services/tricium-dev/service.cfg",
         "patchSetId": 5
@@ -69,6 +87,24 @@
       "revId": "e17df208786f8dff387714495ab7e2744c146f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0cc09bb_7fb11222",
+        "filename": "go/src/infra/tricium/appengine/devcfg/services/tricium-dev/service.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-20T19:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b0129cb_c64f6297",
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -176,6 +212,24 @@
       "revId": "e17df208786f8dff387714495ab7e2744c146f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3f06b0e_7c528b9b",
+        "filename": "go/src/infra/tricium/appengine/devcfg/services/tricium-dev/service.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-20T19:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfe1576c_d3e39af5",
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -304,6 +358,24 @@
     },
     {
       "key": {
+        "uuid": "d84c3526_2ebbe022",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-20T19:34:04Z",
+      "side": 1,
+      "message": "Comment added below. I assume that there is only one \"task queue worker\" processing the same task at any time.",
+      "parentUuid": "fac4d1d8_4fc9bbd5",
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a88b9218_960e6d85",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 5
@@ -315,6 +387,24 @@
       "writtenOn": "2017-09-20T13:24:01Z",
       "side": 1,
       "message": "Can you add an empty line here and a comment like:\n\n  // Now that all prerequisite data was loaded, run the mutations in a transaction.\n\nbecause the function is a tad long.",
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6472db73_c0e175d2",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-20T19:34:04Z",
+      "side": 1,
+      "message": "Yes, should refactor to make it smaller. Saving that change for later. Comment added.",
+      "parentUuid": "a88b9218_960e6d85",
       "revId": "e17df208786f8dff387714495ab7e2744c146f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -338,6 +428,24 @@
     },
     {
       "key": {
+        "uuid": "b6164620_aae4bf62",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-20T19:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eeab4e3_d6b669d0",
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a195cba7_ff1365ff",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 5
@@ -352,6 +460,24 @@
       "revId": "e17df208786f8dff387714495ab7e2744c146f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c06edada_ed6d74d8",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-20T19:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a195cba7_ff1365ff",
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -375,6 +501,30 @@
       "revId": "e17df208786f8dff387714495ab7e2744c146f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b100e927_eb9f8b61",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-20T19:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abaf3354_8a03c5e9",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 308,
+        "endChar": 0
+      },
+      "revId": "e17df208786f8dff387714495ab7e2744c146f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
