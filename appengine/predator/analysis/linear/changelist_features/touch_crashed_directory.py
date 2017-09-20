@@ -16,31 +16,45 @@ from analysis.linear.feature import FeatureValue
 from libs.gitiles.diff import ChangeType
 
 
-class TouchCrashedDirectoryFeature(Feature):
+class TouchCrashedDirectoryBaseFeature(Feature):  # pylint: disable=W0223
   """Returns either log one or log zero.
 
   When a suspect touched crashed directory, we return the log-domain
   value 0 (aka normal-domain value of 1). When the there is no directory match,
   we return log-domain value -inf (aka normal-domain value of 0).
   """
-  def __init__(self, include_test_files=True):
+  def __init__(self, include_test_files=True, level=0):
     """
     Args:
       include_test_files (boolean): If False, it makes the feature ignore test
         files that the suspect touched (e.g. unittest, browsertest, perftest).
+      level (int): The level of directory to look up, if the level is 0, that
+        means, the crashed directory is the directory where the crashed file is
+        located. If level if 1, it is the parent of the crashed directory.
     """
     self._include_test_files = include_test_files
+    self._level = level
 
-  @property
-  def name(self):
-    return 'TouchCrashedDirectory'
+  def GetCrashedDirectory(self, file_path):
+    directory = os.path.dirname(file_path)
+    level = self._level
+    while level > 0:
+      if not directory:
+        return directory
+
+      directory = '/'.join(directory.split('/')[:-1])
+      level -= 1
+
+    return directory
 
   def CrashedGroupFactory(self, frame):
     """Factory function to create ``CrashedDirectory``."""
     # Since files in root directory are files like OWNERS, DEPS. Skip it.
-    directory = os.path.dirname(frame.file_path)
-    return CrashedDirectory(
-        directory) if frame.file_path and directory else None
+    if not frame or not frame.file_path:
+      return None
+
+    directory = self.GetCrashedDirectory(frame.file_path)
+    return CrashedDirectory(directory) if directory else None
 
   def Match(self, crashed_directory, touched_file):
     """Determines whether a touched_file matches this crashed directory or not.
@@ -51,14 +65,16 @@ class TouchCrashedDirectoryFeature(Feature):
     Returns:
       Boolean indicating whether it is a match or not.
     """
+    if not crashed_directory:
+      return False
+
     if touched_file.change_type == ChangeType.DELETE:
       return False
 
     if not self._include_test_files and _IsTestFile(touched_file.new_path):
       return False
 
-    touched_dir = os.path.dirname(touched_file.new_path)
-    return crash_util.IsSameFilePath(crashed_directory.value, touched_dir)
+    return touched_file.new_path.startswith(crashed_directory.value)
 
   def __call__(self, report):
     """
@@ -105,3 +121,60 @@ def _IsTestFile(filename):
   regex = re.compile(
       r'(unittest|perftest|performancetest|browsertest|_test)\.[^/.]+$')
   return regex.search(filename) is not None
+
+
+class TouchCrashedDirectory0Feature(TouchCrashedDirectoryBaseFeature):
+  """Determine whether a changelog touched files under the crashed directory.
+
+  Crashed directory means the directory of crashed files in stacktrace.
+  """
+  def __init__(self, include_test_files=True):
+    """
+    Args:
+      include_test_files (boolean): If False, it makes the feature ignore test
+        files that the suspect touched (e.g. unittest, browsertest, perftest).
+    """
+    super(TouchCrashedDirectory0Feature, self).__init__(
+        include_test_files=include_test_files, level=0)
+
+  @property
+  def name(self):
+    return 'TouchCrashedDirectory0'
+
+
+class TouchCrashedDirectory1Feature(TouchCrashedDirectoryBaseFeature):
+  """Determine whether a changelog touched files under the crashed directory.
+
+  Crashed directory means the directory of crashed files in stacktrace.
+  """
+  def __init__(self, include_test_files=True):
+    """
+    Args:
+      include_test_files (boolean): If False, it makes the feature ignore test
+        files that the suspect touched (e.g. unittest, browsertest, perftest).
+    """
+    super(TouchCrashedDirectory1Feature, self).__init__(
+        include_test_files=include_test_files, level=1)
+
+  @property
+  def name(self):
+    return 'TouchCrashedDirectory1'
+
+
+class TouchCrashedDirectory2Feature(TouchCrashedDirectoryBaseFeature):
+  """Determine whether a changelog touched files under the crashed directory.
+
+  Crashed directory means the directory of crashed files in stacktrace.
+  """
+  def __init__(self, include_test_files=True):
+    """
+    Args:
+      include_test_files (boolean): If False, it makes the feature ignore test
+        files that the suspect touched (e.g. unittest, browsertest, perftest).
+    """
+    super(TouchCrashedDirectory2Feature, self).__init__(
+        include_test_files=include_test_files, level=2)
+
+  @property
+  def name(self):
+    return 'TouchCrashedDirectory2'

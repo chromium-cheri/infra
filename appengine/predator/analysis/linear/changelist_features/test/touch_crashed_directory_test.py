@@ -7,7 +7,13 @@ import unittest
 from analysis.analysis_testcase import AnalysisTestCase
 from analysis.crash_report import CrashReport
 from analysis.linear.changelist_features.touch_crashed_directory import (
-    TouchCrashedDirectoryFeature)
+    TouchCrashedDirectoryBaseFeature)
+from analysis.linear.changelist_features.touch_crashed_directory import (
+    TouchCrashedDirectory0Feature)
+from analysis.linear.changelist_features.touch_crashed_directory import (
+    TouchCrashedDirectory1Feature)
+from analysis.linear.changelist_features.touch_crashed_directory import (
+    TouchCrashedDirectory2Feature)
 from analysis.linear.changelist_features.touch_crashed_directory import (
     _IsTestFile)
 from analysis.linear.changelist_features.min_distance import Distance
@@ -28,11 +34,11 @@ from libs.gitiles.gitiles_repository import GitilesRepository
 import libs.math.logarithms as lmath
 
 
-class TouchCrashedDirectoryFeatureTest(AnalysisTestCase):
-  """Tests ``TouchCrashedDirectoryFeature``."""
+class TouchCrashedDirectoryBaseFeatureTest(AnalysisTestCase):
+  """Tests ``TouchCrashedDirectory0Feature``."""
 
   def setUp(self):
-    super(TouchCrashedDirectoryFeatureTest, self).setUp()
+    super(TouchCrashedDirectoryBaseFeatureTest, self).setUp()
     frame1 = StackFrame(0, 'src/', 'func', 'p/f.cc',
                         'src/p/f.cc', [2, 3], 'h://repo')
     stack = CallStack(0, frame_list=[frame1])
@@ -42,7 +48,33 @@ class TouchCrashedDirectoryFeatureTest(AnalysisTestCase):
 
     self._report = CrashReport('8', 'sig', 'linux', stack_trace, ('2', '6'),
                                deps, dep_rolls)
-    self._feature = TouchCrashedDirectoryFeature()
+    self._feature = TouchCrashedDirectory0Feature()
+
+  def testMatchWhenCrashedDirectryIsEmpty(self):
+    """Tests ``Match`` returns False when the crashed directory is empty."""
+    self.assertFalse(self._feature.Match(None, FileChangeInfo.FromDict({
+            'change_type': 'add',
+            'new_path': 'p/a.cc',
+            'old_path': None,
+    })))
+
+  def testCrashedGroupFactoryReturnsNoneWhenFrameIsEmpty(self):
+    """Tests ``CrashedGroupFactory`` returns None if frame is empty."""
+    self.assertIsNone(self._feature.CrashedGroupFactory(None))
+
+  def testGetCrashedDirectory(self):
+    """Tests ``GetCrashedDirectory`` get directory according to level."""
+    level_0_feature = TouchCrashedDirectoryBaseFeature(level=0)
+    self.assertEqual(level_0_feature.GetCrashedDirectory('a/b/c.cc'), 'a/b')
+
+    level_1_feature = TouchCrashedDirectoryBaseFeature(level=1)
+    self.assertEqual(level_1_feature.GetCrashedDirectory('a/b/c.cc'), 'a')
+
+    level_2_feature = TouchCrashedDirectoryBaseFeature(level=2)
+    self.assertEqual(level_2_feature.GetCrashedDirectory('a/b/c.cc'), '')
+
+    level_3_feature = TouchCrashedDirectoryBaseFeature(level=3)
+    self.assertEqual(level_3_feature.GetCrashedDirectory('a/b/c.cc'), '')
 
   def testFeatureValueIsOneWhenThereIsMatchedDirectory(self):
     """Test that feature value is 1 when there is matched directory."""
@@ -86,11 +118,11 @@ class TouchCrashedDirectoryFeatureTest(AnalysisTestCase):
         })])
     suspect = Suspect(changelog, 'src/')
 
-    feature_with_flag = TouchCrashedDirectoryFeature(include_test_files=True)
+    feature_with_flag = TouchCrashedDirectory0Feature(include_test_files=True)
     feature_value = feature_with_flag(self._report)(suspect)
     self.assertEqual(1.0, feature_value.value)
 
-    feature_without_flag = TouchCrashedDirectoryFeature(
+    feature_without_flag = TouchCrashedDirectory0Feature(
         include_test_files=False)
     feature_value = feature_without_flag(self._report)(suspect)
     self.assertEqual(0.0, feature_value.value)
@@ -110,3 +142,26 @@ class TouchCrashedDirectoryFeatureTest(AnalysisTestCase):
     self.assertFalse(_IsTestFile('gtest_xml_unittest_result_printer.cc'))
     self.assertFalse(_IsTestFile('shortest.cc'))
 
+
+class TouchCrashedDirectory0FeatureTest(AnalysisTestCase):
+  """Tests ``TouchCrashedDirectory0Feature``."""
+
+  def testFeatureName(self):
+    feature = TouchCrashedDirectory0Feature()
+    self.assertEqual(feature.name, 'TouchCrashedDirectory0')
+
+
+class TouchCrashedDirectory1FeatureTest(AnalysisTestCase):
+  """Tests ``TouchCrashedDirectory1Feature``."""
+
+  def testFeatureName(self):
+    feature = TouchCrashedDirectory1Feature()
+    self.assertEqual(feature.name, 'TouchCrashedDirectory1')
+
+
+class TouchCrashedDirectory2FeatureTest(AnalysisTestCase):
+  """Tests ``TouchCrashedDirectory2Feature``."""
+
+  def testFeatureName(self):
+    feature = TouchCrashedDirectory2Feature()
+    self.assertEqual(feature.name, 'TouchCrashedDirectory2')

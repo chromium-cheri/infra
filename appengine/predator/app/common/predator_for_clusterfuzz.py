@@ -19,7 +19,11 @@ from analysis.linear.changelist_features.top_frame_index import (
 from analysis.linear.changelist_features.touch_crashed_component import (
     TouchCrashedComponentFeature)
 from analysis.linear.changelist_features.touch_crashed_directory import (
-    TouchCrashedDirectoryFeature)
+    TouchCrashedDirectory0Feature)
+from analysis.linear.changelist_features.touch_crashed_directory import (
+    TouchCrashedDirectory1Feature)
+from analysis.linear.changelist_features.touch_crashed_directory import (
+    TouchCrashedDirectory2Feature)
 from analysis.linear.changelist_features.touch_crashed_file import (
     TouchCrashedFileFeature)
 from analysis.linear.changelist_features.touch_crashed_file_meta import (
@@ -43,11 +47,13 @@ class PredatorForClusterfuzz(PredatorApp):
     super(PredatorForClusterfuzz, self).__init__(get_repository, config)
     meta_weight = MetaWeight({
         'TouchCrashedFileMeta': MetaWeight({
-            'MinDistance': Weight(1.),
+            'MinDistance': Weight(2.),
             'TopFrameIndex': Weight(1.),
             'TouchCrashedFile': Weight(1.),
         }),
-        'TouchCrashedDirectory': Weight(1.),
+        'TouchCrashedDirectory0': Weight(1.),
+        'TouchCrashedDirectory1': Weight(0.2),
+        'TouchCrashedDirectory2': Weight(0.04),
         'TouchCrashedComponent': Weight(1.)
     })
 
@@ -59,7 +65,9 @@ class PredatorForClusterfuzz(PredatorApp):
         [TouchCrashedFileMetaFeature([min_distance_feature,
                                       top_frame_index_feature,
                                       touch_crashed_file_feature]),
-         TouchCrashedDirectoryFeature(),
+         TouchCrashedDirectory0Feature(),
+         TouchCrashedDirectory1Feature(),
+         TouchCrashedDirectory2Feature(),
          TouchCrashedComponentFeature(self._component_classifier)])
 
     self._predator = Predator(ChangelistClassifier(get_repository,
