@@ -22,8 +22,12 @@ import (
 	"github.com/golang/protobuf/proto"
 	"golang.org/x/net/context"
 
+	"google.golang.org/api/oauth2/v2"
+
+	"infra/libs/infraenv"
 	"infra/tools/git/state"
 
+	"go.chromium.org/luci/common/auth"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry"
@@ -31,6 +35,7 @@ import (
 	"go.chromium.org/luci/common/system/environ"
 	"go.chromium.org/luci/common/system/exitcode"
 	"go.chromium.org/luci/common/system/filesystem"
+	"go.chromium.org/luci/lucictx"
 )
 
 // GitRunnerMode determines how a GitRunner should be run.
@@ -91,6 +96,32 @@ type GitCommand struct {
 	testParseSkipArgs int
 }
 
+func authenticate(c context.Context, args []string) ([]string, error) {
+	opts := infraenv.DefaultAuthOptions()
+	opts.Scopes = []string{
+		"https://www.googleapis.com/auth/userinfo.email",
+		"https://www.googleapis.com/auth/userinfo.profile",
+	}
+	auth := auth.NewAuthenticator(c, auth.SilentLogin, opts)
+	client, err := auth.Client()
+	if err != nil {
+		return nil, errors.Annotate(err, "cannot get authenticated client").Err()
+	}
+	srv, err := oauth2.New(client)
+	if err != nil {
+		return nil, err
+	}
+	resp, err := srv.Userinfo.Get().Context(c).Do()
+	if err != nil {
+		return nil, err
+	}
+	return append([]string{
+		"-c", "user.email=" + resp.Name,
+		"-c", "user.name=" + resp.Email,
+		"-c", "credential.helper=luci",
+	}, args...), nil
+}
+
 // Run executes the configured Git command. On success, it will return the
 // return code from Git and a nil error. On failure, it will return an error
 // describing that failure.
@@ -113,6 +144,15 @@ func (gc *GitCommand) Run(c context.Context, args []string, env environ.Env) (in
 			logging.Warningf(c, "Couldn't get absolute path of effective working directory [%s]: %s",
 				effectiveWorkDir, err)
 		}
+	}
+
+	if _, ok := env.Get(lucictx.EnvKey); ok {
+		var err error
+		args, err = authenticate(c, args)
+		if err != nil {
+			return 0, errors.Annotate(err, "failed to setup authentication").Err()
+		}
+		env.Remove("HOME")
 	}
 
 	// Clone our environment, so we can modify it.
