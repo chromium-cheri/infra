@@ -483,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "6700b536_f149fdb9",
+        "filename": "appengine/findit/waterfall/flake/test/recursive_flake_try_job_pipeline_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-20T00:02:29Z",
+      "side": 1,
+      "message": "-import the function directly\n-surround the call in parens so the call can span multiple lines",
+      "parentUuid": "4f34ff26_5e462023",
+      "range": {
+        "startLine": 25,
+        "startChar": 64,
+        "endLine": 25,
+        "endChar": 79
+      },
+      "revId": "dcd82c2b5e91288f3df09550e3c0f67e4679b8aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ed14536_2e105449",
         "filename": "appengine/findit/waterfall/flake/test/recursive_flake_try_job_pipeline_test.py",
         "patchSetId": 7
