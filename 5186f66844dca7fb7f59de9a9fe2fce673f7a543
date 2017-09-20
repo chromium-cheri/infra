@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "15251883_cfa495e6",
+        "filename": "go/src/infra/appengine/dashboard/frontend/dashboard.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2017-09-20T22:17:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61be823a_cbbb5bba",
+      "revId": "5186f66844dca7fb7f59de9a9fe2fce673f7a543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b552512_71e88d75",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/chopsdash-app.html",
         "patchSetId": 2
