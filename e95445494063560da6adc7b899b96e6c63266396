@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee5fe3ec_cfd2a239",
+        "filename": "appengine/findit/pipelines/compile_failure/revert_and_notify_compile_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T23:01:06Z",
+      "side": 1,
+      "message": "Add a docstring for this.",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 43
+      },
+      "revId": "e95445494063560da6adc7b899b96e6c63266396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67ca6ea3_0c2b8be4",
+        "filename": "appengine/findit/pipelines/compile_failure/test/revert_and_notify_compile_culprit_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T23:01:06Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we mock ci_failure.AnyBuildSucceeded instead?",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 78
+      },
+      "revId": "e95445494063560da6adc7b899b96e6c63266396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a02d2764_6a61d1f5",
+        "filename": "appengine/findit/pipelines/compile_failure/test/revert_and_notify_compile_culprit_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T23:01:06Z",
+      "side": 1,
+      "message": "I would use the module instead of direct var in that module.",
+      "range": {
+        "startLine": 87,
+        "startChar": 30,
+        "endLine": 87,
+        "endChar": 43
+      },
+      "revId": "e95445494063560da6adc7b899b96e6c63266396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9674b086_2e64cf47",
+        "filename": "appengine/findit/pipelines/test_failure/revert_and_notify_test_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T23:01:06Z",
+      "side": 1,
+      "message": "So here it is build level, but we might have to do test/step level.\n\nFine as it is now, but better to add a TODO if test/step level makes sense.",
+      "range": {
+        "startLine": 20,
+        "startChar": 18,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "e95445494063560da6adc7b899b96e6c63266396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecdf8ffb_fc275989",
+        "filename": "appengine/findit/pipelines/test_failure/revert_and_notify_test_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T23:01:06Z",
+      "side": 1,
+      "message": "Add a comment on why we don\u0027t send if there is no heuristic result.",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "e95445494063560da6adc7b899b96e6c63266396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c9657d3_a2a650a0",
+        "filename": "appengine/findit/pipelines/test_failure/test/revert_and_notify_test_culprit_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T23:01:06Z",
+      "side": 1,
+      "message": "Same here and others.",
+      "range": {
+        "startLine": 46,
+        "startChar": 30,
+        "endLine": 46,
+        "endChar": 43
+      },
+      "revId": "e95445494063560da6adc7b899b96e6c63266396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcf1aa9d_bdc0efee",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T23:01:06Z",
+      "side": 1,
+      "message": "AnyNewerBuildSUcceeded",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 21
+      },
+      "revId": "e95445494063560da6adc7b899b96e6c63266396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
