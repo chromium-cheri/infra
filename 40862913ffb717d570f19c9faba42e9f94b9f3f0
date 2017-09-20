@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5be3daeb_99a7c0d4",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-09-20T17:16:53Z",
+      "side": 1,
+      "message": "I would much rather $kitchen correspond to a json object here, rather than having a bunch of top-level properties. Will also make it easier to delete in one swoop so it doesn\u0027t leak into the recipe itself.\n\nI would even go so far as to do:\n\n  type knownProperties struct {\n    Kitchen struct {\n      GitAuth bool `json:\"$git_auth\"`\n    } `json:\"$kitchen\"`\n\n    // definitions for any other properties that kitchen inspects\n  }\n\nAnd then decoding the raw properties into this struct a second time. This way we can document the set of properties that kitchen cares about, get type/compile-time safety, etc. etc.",
+      "range": {
+        "startLine": 446,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 73
+      },
+      "revId": "40862913ffb717d570f19c9faba42e9f94b9f3f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
