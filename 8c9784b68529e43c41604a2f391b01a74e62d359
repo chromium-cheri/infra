@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2858166a_42af49ab",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-20T05:23:15Z",
+      "side": 1,
+      "message": "optional nit: The wording here I think can be even clearer: \"By the time retries is greater than the max, this pipeline should already have been called to start off peak hours. In this case, we can start right away.\" or something.",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 26
+      },
+      "revId": "8c9784b68529e43c41604a2f391b01a74e62d359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8a76a0b_9de18216",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-20T05:23:15Z",
+      "side": 1,
+      "message": "optional nit: I don\u0027t think this comment is necessary anymore since the criteria are already defined in the function/docstring and the name of this function doesn\u0027t hint at bot availability . Without going into the definition of _CanStartAnalysis this comment looks out of place.",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 234,
+        "endChar": 67
+      },
+      "revId": "8c9784b68529e43c41604a2f391b01a74e62d359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95985a8a_aada35fe",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-20T05:23:15Z",
+      "side": 1,
+      "message": "optional nit: how about just if _CanStartAnalysis(...)?",
+      "range": {
+        "startLine": 237,
+        "startChar": 7,
+        "endLine": 237,
+        "endChar": 25
+      },
+      "revId": "8c9784b68529e43c41604a2f391b01a74e62d359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
