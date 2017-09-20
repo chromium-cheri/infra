@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f088dc6_d04bfba7",
+        "filename": "appengine/findit/pipelines/compile_failure/extract_signal_for_compile_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T15:35:09Z",
+      "side": 1,
+      "message": "Let\u0027s just inline this.",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "83284507eaee987a483894152c9a14886717092b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "203b2004_e6ebbedb",
+        "filename": "appengine/findit/pipelines/test_failure/extract_signal_for_test_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T15:35:09Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "83284507eaee987a483894152c9a14886717092b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a88ce4c2_54f2b707",
+        "filename": "appengine/findit/pipelines/test_failure/test/extract_signal_for_test_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-20T15:35:09Z",
+      "side": 1,
+      "message": "you may verify that it is an instance of RetryHttpClient instead if it is inlined.",
+      "range": {
+        "startLine": 35,
+        "startChar": 49,
+        "endLine": 35,
+        "endChar": 69
+      },
+      "revId": "83284507eaee987a483894152c9a14886717092b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
