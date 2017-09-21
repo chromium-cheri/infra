@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6bbb376_42caddfd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-21T19:09:55Z",
+      "side": 1,
+      "message": "was",
+      "revId": "f1f31f7d87a5c05c95411d717c7ed99d7b79c4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "856e4294_a963ff72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-21T19:09:55Z",
+      "side": 1,
+      "message": "it has (assuming you mean \"bug\")",
+      "range": {
+        "startLine": 10,
+        "startChar": 15,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "f1f31f7d87a5c05c95411d717c7ed99d7b79c4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc55781c_94ffd164",
+        "filename": "go/src/infra/appengine/luci-migration/app/cron.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-21T19:09:55Z",
+      "side": 1,
+      "message": "intentional?",
+      "revId": "f1f31f7d87a5c05c95411d717c7ed99d7b79c4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cbfd4f3_36402814",
+        "filename": "go/src/infra/appengine/luci-migration/app/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-21T19:09:55Z",
+      "side": 1,
+      "message": "\u003e don\u0027t bother with concurrency.\n\n:)",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 130,
+        "endChar": 62
+      },
+      "revId": "f1f31f7d87a5c05c95411d717c7ed99d7b79c4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61c1c8ab_616a72d0",
+        "filename": "go/src/infra/appengine/luci-migration/app/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-21T19:09:55Z",
+      "side": 1,
+      "message": "to avoid double-updates, why not check version first:\nif builder.IssueDescriptionVersion \u003d\u003d bugs.DescriptionVersion { return nil }",
+      "revId": "f1f31f7d87a5c05c95411d717c7ed99d7b79c4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d32e0b25_c754230d",
+        "filename": "go/src/infra/appengine/luci-migration/bugs/description.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-21T19:09:55Z",
+      "side": 1,
+      "message": "to",
+      "range": {
+        "startLine": 68,
+        "startChar": 40,
+        "endLine": 68,
+        "endChar": 41
+      },
+      "revId": "f1f31f7d87a5c05c95411d717c7ed99d7b79c4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4c55171_9838e0d3",
+        "filename": "go/src/infra/appengine/luci-migration/bugs/description.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-21T19:09:55Z",
+      "side": 1,
+      "message": "for consistency with CreateBuilderBug, why not also \n\nbuilder.IssueDescriptionVersion \u003d DescriptionVersion",
+      "revId": "f1f31f7d87a5c05c95411d717c7ed99d7b79c4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
