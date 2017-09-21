@@ -145,14 +145,19 @@ def _GetCulpritInfo(analysis):
 def _GetCoordinatesData(analysis):
 
   def _GetBasicData(point):
-    return {
+    basic_data = {
         'commit_position': point.commit_position,
         'pass_rate': point.pass_rate,
-        'task_id': point.task_id,
         'build_number': point.build_number,
         'git_hash': point.git_hash,
         'try_job_url': point.try_job_url
     }
+
+    # TODO(crbug/767541): Re-enable showing swarming tasks for try jobs.
+    if not point.try_job_url:
+      basic_data['task_id'] = point.task_id
+
+    return basic_data
 
   if not analysis or not analysis.data_points:
     return []
