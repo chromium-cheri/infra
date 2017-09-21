@@ -33,12 +33,20 @@ class CusterfuzzDataTest(AnalysisTestCase):
                      SanitizerType.ADDRESS_SANITIZER)
     self.assertEqual(crash_data.job_type,
                      raw_crash_data['customized_data']['job_type'])
-    self.assertEqual(crash_data.regression_range,
-                     raw_crash_data['customized_data']['regression_range'])
+    regression_range_dict = raw_crash_data[
+        'customized_data']['regression_range']
+    self.assertEqual(
+        crash_data.regression_range,
+        (regression_range_dict['old_revision'],
+         regression_range_dict['new_revision']))
     self.assertEqual(crash_data.testcase_id,
                      raw_crash_data['customized_data']['testcase_id'])
     self.assertEqual(crash_data.security_flag,
                      raw_crash_data['customized_data']['security_flag'])
+
+    raw_crash_data['customized_data']['regression_range'] = None
+    crash_data = ClusterfuzzData(raw_crash_data, self.GetMockRepoFactory())
+    self.assertIsNone(crash_data.regression_range)
 
   @mock.patch('analysis.clusterfuzz_parser.ClusterfuzzParser.Parse')
   def testParseStacktraceFailed(self, mock_parse):
