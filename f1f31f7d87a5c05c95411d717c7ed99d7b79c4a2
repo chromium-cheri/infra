@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0461ff83_d781cd49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-21T19:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6bbb376_42caddfd",
+      "revId": "f1f31f7d87a5c05c95411d717c7ed99d7b79c4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "856e4294_a963ff72",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "9cf52c61_1afc1afc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-21T19:19:19Z",
+      "side": 1,
+      "message": "fixed above",
+      "parentUuid": "856e4294_a963ff72",
+      "range": {
+        "startLine": 10,
+        "startChar": 15,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "f1f31f7d87a5c05c95411d717c7ed99d7b79c4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc55781c_94ffd164",
         "filename": "go/src/infra/appengine/luci-migration/app/cron.yaml",
         "patchSetId": 4
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "7c308446_b9d15557",
+        "filename": "go/src/infra/appengine/luci-migration/app/cron.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-21T19:19:19Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "cc55781c_94ffd164",
+      "revId": "f1f31f7d87a5c05c95411d717c7ed99d7b79c4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cbfd4f3_36402814",
         "filename": "go/src/infra/appengine/luci-migration/app/handlers.go",
         "patchSetId": 4
@@ -70,6 +130,30 @@
       "writtenOn": "2017-09-21T19:09:55Z",
       "side": 1,
       "message": "\u003e don\u0027t bother with concurrency.\n\n:)",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 130,
+        "endChar": 62
+      },
+      "revId": "f1f31f7d87a5c05c95411d717c7ed99d7b79c4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d8e1506_b9f598e2",
+        "filename": "go/src/infra/appengine/luci-migration/app/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-21T19:19:19Z",
+      "side": 1,
+      "message": "oops :) changed comment",
+      "parentUuid": "4cbfd4f3_36402814",
       "range": {
         "startLine": 130,
         "startChar": 1,
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "d8daf92e_946e5e20",
+        "filename": "go/src/infra/appengine/luci-migration/app/handlers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-21T19:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61c1c8ab_616a72d0",
+      "revId": "f1f31f7d87a5c05c95411d717c7ed99d7b79c4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d32e0b25_c754230d",
         "filename": "go/src/infra/appengine/luci-migration/bugs/description.go",
         "patchSetId": 4
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "4e20567c_71c2ea45",
+        "filename": "go/src/infra/appengine/luci-migration/bugs/description.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-21T19:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d32e0b25_c754230d",
+      "range": {
+        "startLine": 68,
+        "startChar": 40,
+        "endLine": 68,
+        "endChar": 41
+      },
+      "revId": "f1f31f7d87a5c05c95411d717c7ed99d7b79c4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4c55171_9838e0d3",
         "filename": "go/src/infra/appengine/luci-migration/bugs/description.go",
         "patchSetId": 4
@@ -136,6 +262,24 @@
       "revId": "f1f31f7d87a5c05c95411d717c7ed99d7b79c4a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "508f19c1_c60bd951",
+        "filename": "go/src/infra/appengine/luci-migration/bugs/description.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-21T19:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4c55171_9838e0d3",
+      "revId": "f1f31f7d87a5c05c95411d717c7ed99d7b79c4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
