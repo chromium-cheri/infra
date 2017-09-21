@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e73e6ad7_b5179df1",
+        "filename": "appengine/findit/pipelines/compile_failure/revert_and_notify_compile_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-21T17:46:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee5fe3ec_cfd2a239",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 43
+      },
+      "revId": "e95445494063560da6adc7b899b96e6c63266396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67ca6ea3_0c2b8be4",
         "filename": "appengine/findit/pipelines/compile_failure/test/revert_and_notify_compile_culprit_pipeline_test.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "e95445494063560da6adc7b899b96e6c63266396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc13d1c4_613243f9",
+        "filename": "appengine/findit/pipelines/compile_failure/test/revert_and_notify_compile_culprit_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-21T17:46:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67ca6ea3_0c2b8be4",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 78
+      },
+      "revId": "e95445494063560da6adc7b899b96e6c63266396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "25d92989_a3e38b9d",
+        "filename": "appengine/findit/pipelines/compile_failure/test/revert_and_notify_compile_culprit_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-21T17:46:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a02d2764_6a61d1f5",
+      "range": {
+        "startLine": 87,
+        "startChar": 30,
+        "endLine": 87,
+        "endChar": 43
+      },
+      "revId": "e95445494063560da6adc7b899b96e6c63266396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9674b086_2e64cf47",
         "filename": "appengine/findit/pipelines/test_failure/revert_and_notify_test_culprit_pipeline.py",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "e95445494063560da6adc7b899b96e6c63266396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54346c6f_e9d2d5cd",
+        "filename": "appengine/findit/pipelines/test_failure/revert_and_notify_test_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-21T17:46:08Z",
+      "side": 1,
+      "message": "TODO added",
+      "parentUuid": "9674b086_2e64cf47",
+      "range": {
+        "startLine": 20,
+        "startChar": 18,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "e95445494063560da6adc7b899b96e6c63266396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b18ae618_59a31c33",
+        "filename": "appengine/findit/pipelines/test_failure/revert_and_notify_test_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-21T17:46:08Z",
+      "side": 1,
+      "message": "This comment should be closer to line 32. It means we will send notification \"right away\" if both try job and heuristic found the same culprit.",
+      "parentUuid": "ecdf8ffb_fc275989",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "e95445494063560da6adc7b899b96e6c63266396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c9657d3_a2a650a0",
         "filename": "appengine/findit/pipelines/test_failure/test/revert_and_notify_test_culprit_pipeline_test.py",
         "patchSetId": 1
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "81376802_dccb2d98",
+        "filename": "appengine/findit/pipelines/test_failure/test/revert_and_notify_test_culprit_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-21T17:46:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c9657d3_a2a650a0",
+      "range": {
+        "startLine": 46,
+        "startChar": 30,
+        "endLine": 46,
+        "endChar": 43
+      },
+      "revId": "e95445494063560da6adc7b899b96e6c63266396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcf1aa9d_bdc0efee",
         "filename": "appengine/findit/services/ci_failure.py",
         "patchSetId": 1
@@ -160,6 +304,30 @@
       "revId": "e95445494063560da6adc7b899b96e6c63266396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b9253fe_f32582e7",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-21T17:46:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcf1aa9d_bdc0efee",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 21
+      },
+      "revId": "e95445494063560da6adc7b899b96e6c63266396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
