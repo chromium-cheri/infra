@@ -272,6 +272,10 @@
         if (tryJobUrl) {
           $('#try-job-link').attr('href', tryJobUrl);
           $('#try-job-container').show();
+
+          /*Temporarily disable showing swarming tasks for try jobs.
+            TODO(crbug/767541): Re-enable showing swarming tasks for try jobs.*/
+          $('#swarming-task-container').hide();
         } else {
           $('#try-job-container').hide();
         }
