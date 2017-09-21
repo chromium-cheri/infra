@@ -740,7 +740,8 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
     data_point_1.git_hash = 'git_hash_5'
     data_point_1.previous_build_commit_position = 4
     data_point_1.previous_build_git_hash = 'git_hash_4'
-    data_point_1.try_job_url = try_job_url
+    data_point_1.task_id = 'task_id'
+    data_point_1.try_job_url = None
     analysis.data_points.append(data_point_1)
 
     data_point_2 = DataPoint()
@@ -757,19 +758,18 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
     expected_result = [{
         'commit_position': 2,
         'pass_rate': success_rate,
-        'task_id': None,
         'build_number': build_number - 3,
         'git_hash': 'git_hash_2',
         'try_job_url': try_job_url
     }, {
         'commit_position': 5,
         'pass_rate': success_rate,
-        'task_id': None,
         'build_number': build_number,
         'git_hash': 'git_hash_5',
         'lower_bound_commit_position': 2,
         'lower_bound_git_hash': 'git_hash_2',
-        'try_job_url': try_job_url
+        'task_id': 'task_id',
+        'try_job_url': None
     }]
     self.assertEqual(expected_result, check_flake._GetCoordinatesData(analysis))
 
