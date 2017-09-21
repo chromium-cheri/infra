@@ -24,6 +24,7 @@ class Gerrit(codereview.CodeReview):
 
   def _HandleResponse(self, status_code, content):
     if status_code != 200:
+      print content
       return None
     # Remove XSSI magic prefix
     if content.startswith(')]}\''):
