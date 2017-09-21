@@ -105,7 +105,10 @@ class Project(namedtuple('Project',
     # For chromium project, get the name of the sub project from ``dep_path``.
     for host_directory in self.host_directories:
       if dep_path.startswith(host_directory):
+        import logging
+        logging.info('dep_path %s', dep_path)
         path = dep_path[len(host_directory):]
+        logging.info('path %s', path)
         if not path:
           return self.name
 

@@ -233,7 +233,8 @@ class StackFrame(namedtuple('StackFrame',
   # derieved or replaced by formate_type.
   @staticmethod
   def Parse(language_type, format_type, line, deps,
-            default_stack_frame_index=None):
+            default_stack_frame_index=None,
+            root_path=None, root_repo_url=None):
     """Parse line into a StackFrame instance, if possible.
 
     Args:
@@ -296,7 +297,8 @@ class StackFrame(namedtuple('StackFrame',
           match.group(2) + (match.group(3) if match.group(3) else ''))
     # Normalize the file path so that it can be compared to repository path.
     dep_path, file_path, repo_url = parse_util.GetDepPathAndNormalizedFilePath(
-        raw_file_path, deps, language_type == LanguageType.JAVA)
+        raw_file_path, deps, language_type == LanguageType.JAVA,
+        root_path=root_path, root_repo_url=root_repo_url)
 
     # If we have the common stack frame index pattern, then use it
     # since it is more reliable.
