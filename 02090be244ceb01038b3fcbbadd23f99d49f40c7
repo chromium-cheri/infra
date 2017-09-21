@@ -71,6 +71,78 @@
     },
     {
       "key": {
+        "uuid": "43fe71e7_4eadc565",
+        "filename": "doc/users/services/about_luci.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-09-21T01:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be9a5f1f_a6a64684",
+      "range": {
+        "startLine": 8,
+        "startChar": 40,
+        "endLine": 8,
+        "endChar": 43
+      },
+      "revId": "02090be244ceb01038b3fcbbadd23f99d49f40c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c0fcac3_bfa53123",
+        "filename": "doc/users/services/about_luci.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-09-21T01:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc6a25a2_7e9797fe",
+      "range": {
+        "startLine": 8,
+        "startChar": 52,
+        "endLine": 8,
+        "endChar": 62
+      },
+      "revId": "02090be244ceb01038b3fcbbadd23f99d49f40c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3173950_887a73c3",
+        "filename": "doc/users/services/about_luci.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-09-21T01:42:55Z",
+      "side": 1,
+      "message": "The core of LUCI runs on the cloud, but i\u0027ll change this to say \"primarily\".  The sentence below is to clarify worker machines is outside of the \"core luci\" scope.",
+      "parentUuid": "43140874_63c69645",
+      "range": {
+        "startLine": 8,
+        "startChar": 44,
+        "endLine": 8,
+        "endChar": 48
+      },
+      "revId": "02090be244ceb01038b3fcbbadd23f99d49f40c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e3055a8_8bdec0cc",
         "filename": "doc/users/services/about_luci.md",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "02090be244ceb01038b3fcbbadd23f99d49f40c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b96acf2_1e9ff19e",
+        "filename": "doc/users/services/about_luci.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-09-21T01:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e3055a8_8bdec0cc",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "02090be244ceb01038b3fcbbadd23f99d49f40c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ec9dba78_ebf8cebe",
+        "filename": "doc/users/services/about_luci.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-09-21T01:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f9a2bbd_97ca873b",
+      "range": {
+        "startLine": 15,
+        "startChar": 21,
+        "endLine": 15,
+        "endChar": 28
+      },
+      "revId": "02090be244ceb01038b3fcbbadd23f99d49f40c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fd6b0fc_2b82e2c6",
         "filename": "doc/users/services/about_luci.md",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "02090be244ceb01038b3fcbbadd23f99d49f40c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65c8a09b_e8acf402",
+        "filename": "doc/users/services/about_luci.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-09-21T01:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fd6b0fc_2b82e2c6",
+      "range": {
+        "startLine": 21,
+        "startChar": 23,
+        "endLine": 21,
+        "endChar": 69
+      },
+      "revId": "02090be244ceb01038b3fcbbadd23f99d49f40c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "067977c2_2e180c1b",
+        "filename": "doc/users/services/about_luci.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-09-21T01:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a4424cf_e82afb6a",
+      "range": {
+        "startLine": 23,
+        "startChar": 17,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "02090be244ceb01038b3fcbbadd23f99d49f40c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98f31109_983d5753",
         "filename": "doc/users/services/about_luci.md",
         "patchSetId": 4
@@ -183,6 +351,30 @@
       "revId": "02090be244ceb01038b3fcbbadd23f99d49f40c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac99773c_d24e2483",
+        "filename": "doc/users/services/about_luci.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-09-21T01:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98f31109_983d5753",
+      "range": {
+        "startLine": 26,
+        "startChar": 25,
+        "endLine": 26,
+        "endChar": 63
+      },
+      "revId": "02090be244ceb01038b3fcbbadd23f99d49f40c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "6573589c_1c55cd74",
+        "filename": "doc/users/services/about_luci.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-09-21T01:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dde6dc39_5f28dacd",
+      "range": {
+        "startLine": 27,
+        "startChar": 48,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "02090be244ceb01038b3fcbbadd23f99d49f40c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db5b3e44_6ad402a2",
         "filename": "doc/users/services/about_luci.md",
         "patchSetId": 4
@@ -223,6 +439,24 @@
       "revId": "02090be244ceb01038b3fcbbadd23f99d49f40c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e20c35dc_b1b3ee34",
+        "filename": "doc/users/services/about_luci.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-09-21T01:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db5b3e44_6ad402a2",
+      "revId": "02090be244ceb01038b3fcbbadd23f99d49f40c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
