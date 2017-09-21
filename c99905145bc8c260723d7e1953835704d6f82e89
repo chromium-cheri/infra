@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2d4d724_118f2268",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/mock/milo_mock.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-09-21T18:57:17Z",
+      "side": 1,
+      "message": "well, this sucks. It will probably regenerate it back.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "c99905145bc8c260723d7e1953835704d6f82e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
