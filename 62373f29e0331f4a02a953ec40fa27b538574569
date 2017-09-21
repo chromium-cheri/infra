@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7da61fe1_c235de14",
+        "filename": "go/src/infra/appengine/shared/bower.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-21T18:08:53Z",
+      "side": 1,
+      "message": "Nit: trailing whitespace.",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 6
+      },
+      "revId": "62373f29e0331f4a02a953ec40fa27b538574569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dfad077_37b5be21",
+        "filename": "go/src/infra/appengine/shared/elements/users-dropdown.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-21T18:08:53Z",
+      "side": 1,
+      "message": "Nit: indent these an extra level?",
+      "range": {
+        "startLine": 8,
+        "startChar": 6,
+        "endLine": 8,
+        "endChar": 21
+      },
+      "revId": "62373f29e0331f4a02a953ec40fa27b538574569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
