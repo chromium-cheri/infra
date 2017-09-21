@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "69310289_a6caf1fa",
+        "filename": "go/src/infra/tricium/analyzers/spacey/.gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-21T12:12:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef3856f2_d859712c",
+      "revId": "c854f499d168ced444d62a720b123a4c80fd5570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb65cffc_99677066",
         "filename": "go/src/infra/tricium/analyzers/spacey/README.md",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-09-20T13:58:51Z",
       "side": 1,
       "message": "the style is to use 3 spaces (which I find weird but whatever)\n\nI generally recommend an empty line before, some markdown processors are unhappy otherwise",
+      "revId": "c854f499d168ced444d62a720b123a4c80fd5570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0733e53b_4755ad6c",
+        "filename": "go/src/infra/tricium/analyzers/spacey/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-21T12:12:14Z",
+      "side": 1,
+      "message": "I think the 3 spaces are for nested bullet lists, see https://cs.chromium.org/chromium/infra/README.md for an example.\n\nAdding a new line.",
+      "parentUuid": "eb65cffc_99677066",
       "revId": "c854f499d168ced444d62a720b123a4c80fd5570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2980b831_8a870298",
+        "filename": "go/src/infra/tricium/analyzers/spacey/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-21T12:12:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdad42fc_0d0a31bb",
+      "revId": "c854f499d168ced444d62a720b123a4c80fd5570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69541474_ba1adeb5",
         "filename": "go/src/infra/tricium/analyzers/spacey/spacey.go",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2017-09-20T13:58:51Z",
       "side": 1,
       "message": "} else if unicode.IsSpace(line[end]) {\n  other++",
+      "revId": "c854f499d168ced444d62a720b123a4c80fd5570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc68c81d_08b90953",
+        "filename": "go/src/infra/tricium/analyzers/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-21T12:12:14Z",
+      "side": 1,
+      "message": "Sure. This changes the mandate of the check a little, but it would be a space mix check. Updating.",
+      "parentUuid": "69541474_ba1adeb5",
       "revId": "c854f499d168ced444d62a720b123a4c80fd5570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "f87451b8_9e8f6284",
+        "filename": "go/src/infra/tricium/analyzers/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-21T12:12:14Z",
+      "side": 1,
+      "message": "*face palm* for missing the first check.\n\nFor the second part, I\u0027d like the comment to mark all trailing space.\n\nUpdating.",
+      "parentUuid": "e62615fe_fe50e2fd",
+      "revId": "c854f499d168ced444d62a720b123a4c80fd5570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b8cfc95_2fd55e2d",
         "filename": "go/src/infra/tricium/analyzers/spacey/test/src/main.go",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2017-09-20T13:58:51Z",
       "side": 1,
       "message": "Good luck committing that with a trailing space, there isn\u0027t any here. :)",
+      "revId": "c854f499d168ced444d62a720b123a4c80fd5570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "717ca36b_1935dea1",
+        "filename": "go/src/infra/tricium/analyzers/spacey/test/src/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-09-21T12:12:14Z",
+      "side": 1,
+      "message": "Sigh. Go was a bad choice here :) Changing to Java.",
+      "parentUuid": "5b8cfc95_2fd55e2d",
       "revId": "c854f499d168ced444d62a720b123a4c80fd5570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
