@@ -46,6 +46,30 @@
       "revId": "c99905145bc8c260723d7e1953835704d6f82e89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "625684b3_ceab948e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/mock/milo_mock.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-21T21:43:33Z",
+      "side": 1,
+      "message": "because it is stdlib?\n\nit looks like a bug in MockGen, its output should be gofmted/goimported.\n\nperhaps it can be worked around by adding \n//go:generate gofmt -w -s milo_mock.go\n//go:generate goimport -w milo_mock.go",
+      "parentUuid": "1b08069e_f4812c0d",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "c99905145bc8c260723d7e1953835704d6f82e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
