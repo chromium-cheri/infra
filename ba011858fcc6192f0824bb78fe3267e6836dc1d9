@@ -16,6 +16,24 @@
       "revId": "ba011858fcc6192f0824bb78fe3267e6836dc1d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26851de3_848e8155",
+        "filename": "go/src/infra/tools/vpython/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-21T20:10:38Z",
+      "side": 1,
+      "message": "that was an accident, removed",
+      "parentUuid": "f9283e4b_7b338738",
+      "revId": "ba011858fcc6192f0824bb78fe3267e6836dc1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
