@@ -797,6 +797,15 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
                      swarming_util.URLFETCH_CONNECTION_CLOSED_ERROR)
     self.assertTrue(error['retry_timeout'])
 
+  @mock.patch.object(RetryHttpClient, 'Get')
+  def testSendRequestToServerUnexpectedStatusCode(self, mocked_get):
+    unexpected_status_code = 12345
+    mocked_get.return_value = (unexpected_status_code, None)
+    content, error = swarming_util._SendRequestToServer(
+        'http://www.someurl.com', HttpClientAppengine())
+    self.assertIsNone(content)
+    self.assertEqual(unexpected_status_code, error['code'])
+
   @mock.patch.object(
       swarming_util,
       'GetSwarmingTaskResultById',
