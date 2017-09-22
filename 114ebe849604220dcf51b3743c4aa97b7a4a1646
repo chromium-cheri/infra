@@ -25,6 +25,145 @@
     },
     {
       "key": {
+        "uuid": "6a2f79bb_46981523",
+        "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T23:04:50Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "7659fb58_b75ff10a",
+      "range": {
+        "startLine": 18,
+        "startChar": 42,
+        "endLine": 18,
+        "endChar": 58
+      },
+      "revId": "114ebe849604220dcf51b3743c4aa97b7a4a1646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00d59b2e_93a70f41",
+        "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T23:04:50Z",
+      "side": 1,
+      "message": "I believe that the correct noun in computing is abort. Abortion seems more like the medical term.",
+      "range": {
+        "startLine": 41,
+        "startChar": 45,
+        "endLine": 41,
+        "endChar": 53
+      },
+      "revId": "114ebe849604220dcf51b3743c4aa97b7a4a1646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce4d3ac5_0de43e3c",
+        "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T23:04:50Z",
+      "side": 1,
+      "message": "starting?",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "114ebe849604220dcf51b3743c4aa97b7a4a1646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d30e482f_216875aa",
+        "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T23:04:50Z",
+      "side": 1,
+      "message": "If we move the check, this arg is unnecessary.",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 76
+      },
+      "revId": "114ebe849604220dcf51b3743c4aa97b7a4a1646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2c88cd5_36392e09",
+        "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T23:04:50Z",
+      "side": 1,
+      "message": "Move this check to finalized.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 12
+      },
+      "revId": "114ebe849604220dcf51b3743c4aa97b7a4a1646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85cfc595_61ba04e9",
+        "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T23:04:50Z",
+      "side": 1,
+      "message": "as above.",
+      "range": {
+        "startLine": 53,
+        "startChar": 43,
+        "endLine": 53,
+        "endChar": 51
+      },
+      "revId": "114ebe849604220dcf51b3743c4aa97b7a4a1646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae8e6f2c_187ded08",
         "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
         "patchSetId": 1
@@ -88,6 +227,23 @@
         "endLine": 22,
         "endChar": 12
       },
+      "revId": "114ebe849604220dcf51b3743c4aa97b7a4a1646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "564cbf0f_c34f55ef",
+        "filename": "appengine/findit/pipelines/compile_failure/test/analyze_compile_failure_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T23:04:50Z",
+      "side": 1,
+      "message": "Is there a way to check that the continuing pipeline was created with the correct params?",
       "revId": "114ebe849604220dcf51b3743c4aa97b7a4a1646",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
