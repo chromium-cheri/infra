@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b87a4ef8_ffb59e47",
+        "filename": "appengine/findit/pipelines/compile_failure/identify_compile_try_job_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T00:53:53Z",
+      "side": 1,
+      "message": "Why is this list empty? What does this line do?",
+      "range": {
+        "startLine": 33,
+        "startChar": 37,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ab95536_cd0df1c2",
+        "filename": "appengine/findit/pipelines/compile_failure/test/identify_compile_try_job_culprit_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T00:53:53Z",
+      "side": 1,
+      "message": "Will this be called even if there are no culprits?",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 74
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9603f5a2_5c011c12",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T00:53:53Z",
+      "side": 1,
+      "message": "Returns a combined list .....?",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 36
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3e10270_d905f4b4",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T00:53:53Z",
+      "side": 1,
+      "message": "Should this copy be inside the if?",
+      "range": {
+        "startLine": 177,
+        "startChar": 3,
+        "endLine": 177,
+        "endChar": 59
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c27aca9d_f15af754",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T00:53:53Z",
+      "side": 1,
+      "message": "Blank line, git cl format?",
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46a52ed9_1efad278",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T00:53:53Z",
+      "side": 1,
+      "message": "This is a little confusing, maybe break down each condition and comment? Or perhaps a docstring would be easier.",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 234,
+        "endChar": 65
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1caf0b1_023de676",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T00:53:53Z",
+      "side": 1,
+      "message": "Should this be a transaction as well?",
+      "range": {
+        "startLine": 288,
+        "startChar": 4,
+        "endLine": 288,
+        "endChar": 22
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "384d9d03_784f9460",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T00:53:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the caller handle all_flaked? It feels awkward to call this function with the flag only to have it return a constant unconditionally.",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 0
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf054d59_d5fe2fdd",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T00:53:53Z",
+      "side": 1,
+      "message": "What are the implications of this possibility?",
+      "range": {
+        "startLine": 248,
+        "startChar": 69,
+        "endLine": 250,
+        "endChar": 17
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d517aa49_51b8214b",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T00:53:53Z",
+      "side": 1,
+      "message": "File a bug.",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 14
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
