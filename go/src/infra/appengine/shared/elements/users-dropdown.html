@@ -1,5 +1,6 @@
 <link rel="import" href="/bower_components/polymer/polymer.html">
 <link rel="import" href="/bower_components/paper-item/paper-item.html">
+<link rel="import" href="/bower_components/iron-behaviors/iron-control-state.html">
 
 <dom-module id="users-dropdown">
   <template>
@@ -11,10 +12,13 @@
       .hidden {
         display: none !important;
       }
+      paper-item:hover {
+        background: grey;
+      }
     </style>
     <div id="dropdown" class="resize">
       <template is="dom-repeat" items="[[suggestions]]">
-        <paper-item>[[item]]</paper-item>
+        <paper-item id$="[[index]]" on-click="_userSelected">[[item]]</paper-item>
       </template>
     </div>
   </template>
@@ -31,7 +35,7 @@
      * @polymer
      *
      */
-    class UsersDropdown extends Polymer.Element {
+    class UsersDropdown extends Polymer.mixinBehaviors([Polymer.IronControlState], Polymer.Element) {
       static get is() { return 'users-dropdown'; }
 
       static get properties() {
@@ -51,18 +55,24 @@
       ready() {
         super.ready();
         this.$.dropdown.classList.add('hidden');
-      }
-
-      /** Closes the dropdown element. */
-      close() {
-        this.$.dropdown.classList.add('hidden');
+//	this.addEventListener('click', e => this._userSelected(e));
       }
 
       /** Opens the dropdown element. */
       open() {
         this.$.dropdown.classList.remove('hidden');
       }
+	 
+      /** Closes the dropdown element. */
+      close() {
+        this.$.dropdown.classList.add('hidden');
+      }
 
+     _userSelected(e) {
+       let user = this.suggestions[e.currentTarget.id];
+       this.dispatchEvent(new CustomEvent('user-selected', {detail: {selectedUser: user}}));	 
+      }
+	 
     }
     customElements.define(UsersDropdown.is, UsersDropdown);
   </script>
