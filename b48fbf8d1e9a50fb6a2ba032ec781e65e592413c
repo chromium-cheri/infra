@@ -45,6 +45,30 @@
       "revId": "b48fbf8d1e9a50fb6a2ba032ec781e65e592413c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6347a2f_8c032eeb",
+        "filename": "go/deps.lock",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-22T01:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0ceb5b6_346f2049",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 51
+      },
+      "revId": "b48fbf8d1e9a50fb6a2ba032ec781e65e592413c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
