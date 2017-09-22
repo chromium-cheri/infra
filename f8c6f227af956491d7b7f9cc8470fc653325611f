@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "220a1da9_a2763be2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-22T15:49:26Z",
+      "side": 1,
+      "message": "Why we need this? Doesn\u0027t the deps file already have the same info?",
+      "range": {
+        "startLine": 11,
+        "startChar": 34,
+        "endLine": 11,
+        "endChar": 85
+      },
+      "revId": "f8c6f227af956491d7b7f9cc8470fc653325611f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
