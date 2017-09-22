@@ -22,6 +22,30 @@
       "revId": "78b96f811ac6d8e666518bf4c9c83c3f7c954d23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b723af6f_683ac835",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-extension-build-failure/som-extension-build-failure.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-09-22T00:30:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21035f97_103a37cf",
+      "range": {
+        "startLine": 198,
+        "startChar": 20,
+        "endLine": 198,
+        "endChar": 22
+      },
+      "revId": "78b96f811ac6d8e666518bf4c9c83c3f7c954d23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
