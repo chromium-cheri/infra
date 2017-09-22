@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc069d6a_4d76bbbf",
+        "filename": "appengine/findit/pipelines/compile_failure/identify_compile_try_job_culprit_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-22T17:12:06Z",
+      "side": 1,
+      "message": "double check: Is it a \"or\" or a \"and\"? Add comment to explain.",
+      "range": {
+        "startLine": 32,
+        "startChar": 22,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "2078c8f9b966f433344ed8b34ed0c02538f3de38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "726d5286_50d98ce3",
+        "filename": "appengine/findit/pipelines/compile_failure/identify_compile_try_job_culprit_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-22T17:12:06Z",
+      "side": 1,
+      "message": "What usage it is?",
+      "range": {
+        "startLine": 45,
+        "startChar": 48,
+        "endLine": 45,
+        "endChar": 57
+      },
+      "revId": "2078c8f9b966f433344ed8b34ed0c02538f3de38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c16f3c5_3cc92cfd",
+        "filename": "appengine/findit/pipelines/compile_failure/start_compile_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-22T17:12:06Z",
+      "side": 1,
+      "message": "Why we need this change?",
+      "range": {
+        "startLine": 9,
+        "startChar": 42,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "2078c8f9b966f433344ed8b34ed0c02538f3de38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32cda3cc_00fd5240",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-22T17:12:06Z",
+      "side": 1,
+      "message": "Why a good revision not in sub_ranges means that it is not flaky?",
+      "range": {
+        "startLine": 247,
+        "startChar": 18,
+        "endLine": 247,
+        "endChar": 64
+      },
+      "revId": "2078c8f9b966f433344ed8b34ed0c02538f3de38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a431d5bf_dd272330",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-22T17:12:06Z",
+      "side": 1,
+      "message": "I would just update in place without a new var name?",
+      "range": {
+        "startLine": 258,
+        "startChar": 24,
+        "endLine": 258,
+        "endChar": 54
+      },
+      "revId": "2078c8f9b966f433344ed8b34ed0c02538f3de38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fa95940_f5512857",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-22T17:12:06Z",
+      "side": 1,
+      "message": "Add a short comment why bail out on updating?",
+      "range": {
+        "startLine": 274,
+        "startChar": 5,
+        "endLine": 275,
+        "endChar": 25
+      },
+      "revId": "2078c8f9b966f433344ed8b34ed0c02538f3de38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
