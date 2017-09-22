@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f231bda_f8d0faaa",
+        "filename": "go/src/infra/appengine/cr-audit-commits/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-22T00:33:46Z",
+      "side": 1,
+      "message": "Nit: Findit\u0027s?",
+      "range": {
+        "startLine": 7,
+        "startChar": 55,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "6b061481ad49146ab2b3a3978a4b5ae73888ede6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca1fccdc_928f401c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-22T00:33:46Z",
+      "side": 1,
+      "message": "pure reverts?",
+      "range": {
+        "startLine": 8,
+        "startChar": 41,
+        "endLine": 8,
+        "endChar": 55
+      },
+      "revId": "6b061481ad49146ab2b3a3978a4b5ae73888ede6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e458be98_c3bf41e2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-22T00:33:46Z",
+      "side": 1,
+      "message": "Should we also mention the reverts have to be created by Findit as well?",
+      "revId": "6b061481ad49146ab2b3a3978a4b5ae73888ede6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
