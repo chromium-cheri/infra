@@ -367,6 +367,30 @@
     },
     {
       "key": {
+        "uuid": "16765e1c_30cb711f",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-22T19:07:25Z",
+      "side": 1,
+      "message": "suspected_cl_util.UpdateSuspectedCL is used to update culprits for both compile and test try jobs. Unlike compile (there should be only one culprit), there might be multiple culprits for test and updating each culprit should be atomic.\n\nWdyt?",
+      "parentUuid": "383476e6_94f50b78",
+      "range": {
+        "startLine": 288,
+        "startChar": 4,
+        "endLine": 288,
+        "endChar": 22
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "384d9d03_784f9460",
         "filename": "appengine/findit/services/try_job.py",
         "patchSetId": 4
