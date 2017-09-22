@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a9ce02c8_30f82159",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-22T18:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0377641e_21457fbc",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "18698024210d34ea3210beb29ba7ad646e972209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5185f38_90022f2a",
         "filename": "appengine/predator/app/frontend/handlers/dashboard.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-22T00:13:05Z",
       "side": 1,
       "message": "Optimization is to use index.",
+      "range": {
+        "startLine": 102,
+        "startChar": 34,
+        "endLine": 102,
+        "endChar": 43
+      },
+      "revId": "18698024210d34ea3210beb29ba7ad646e972209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fce06137_f70eff23",
+        "filename": "appengine/predator/app/frontend/handlers/dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-22T18:54:34Z",
+      "side": 1,
+      "message": "Sure, but I don\u0027t want to complicate the indexing if we just want to hide pending ones. \n\nI added a todo, will make the change if necessary.",
+      "parentUuid": "b5185f38_90022f2a",
       "range": {
         "startLine": 102,
         "startChar": 34,
