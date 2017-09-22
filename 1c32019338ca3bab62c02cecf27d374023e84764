@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c21ddb00_daa18bfd",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-09-22T19:46:51Z",
+      "side": 1,
+      "message": "nit: can this just be:\n\n  if not os.path.exists(container_workdir):\n    os.mkdir(container_workdir)\n  os.chown(container_workdir, uid, gid)\n\n?",
+      "revId": "1c32019338ca3bab62c02cecf27d374023e84764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
