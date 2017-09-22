@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b33915fa_06cbbdb5",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-09-22T01:41:08Z",
+      "side": 1,
+      "message": "well, this sucks\n\neach git invocation (even local, like \u0027git show\u0027 or whatever) will make an RPC to google to get this stupid email.\n\nI\u0027m considering adding email support directly to LUCI_CONTEXT stuff and make it available through\n\n auth :\u003d auth.NewAuthenticator(...)\n email, err :\u003d auth.ClientEmail()\n ...\n\nCan we put this on ice until this is implemented? (it\u0027ll require some non-zero work to add the support to Swarming and auth library). Considering you\u0027ll be OOO...",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "37c28c2697b3022d990d7c7e5de1963a73178348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "929a6c0d_eb6ffdb1",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-09-22T01:41:08Z",
+      "side": 1,
+      "message": ".Email",
+      "range": {
+        "startLine": 103,
+        "startChar": 28,
+        "endLine": 103,
+        "endChar": 33
+      },
+      "revId": "37c28c2697b3022d990d7c7e5de1963a73178348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e76489d_979bb417",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-09-22T01:41:08Z",
+      "side": 1,
+      "message": ".Name\n:)",
+      "range": {
+        "startLine": 104,
+        "startChar": 27,
+        "endLine": 104,
+        "endChar": 33
+      },
+      "revId": "37c28c2697b3022d990d7c7e5de1963a73178348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
