@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "82a4545c_770737d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-09-22T01:02:55Z",
+      "side": 1,
+      "message": "and while I\u0027m nit picking, there\u0027s a typo here :)",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "b48fbf8d1e9a50fb6a2ba032ec781e65e592413c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0ceb5b6_346f2049",
         "filename": "go/deps.lock",
         "patchSetId": 1
