@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4da1a97f_37a176f2",
+        "filename": "appengine/findit/pipelines/compile_failure/identify_compile_try_job_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-22T04:55:08Z",
+      "side": 1,
+      "message": "This was to be compatible with test failures, but on second thought I should probably also separate that logic.",
+      "parentUuid": "b87a4ef8_ffb59e47",
+      "range": {
+        "startLine": 33,
+        "startChar": 37,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ab95536_cd0df1c2",
         "filename": "appengine/findit/pipelines/compile_failure/test/identify_compile_try_job_culprit_pipeline_test.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66b968a3_52802512",
+        "filename": "appengine/findit/pipelines/compile_failure/test/identify_compile_try_job_culprit_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-22T04:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ab95536_cd0df1c2",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 74
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "deb0b698_0fefd4cc",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-22T04:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9603f5a2_5c011c12",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 36
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3e10270_d905f4b4",
         "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "15fef8ca_f02b6c8f",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-22T04:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3e10270_d905f4b4",
+      "range": {
+        "startLine": 177,
+        "startChar": 3,
+        "endLine": 177,
+        "endChar": 59
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c27aca9d_f15af754",
         "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
         "patchSetId": 4
@@ -108,6 +204,24 @@
       "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30beb18c_a43c9e8b",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-22T04:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c27aca9d_f15af754",
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "5e272a5d_9fac42f6",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-22T04:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46a52ed9_1efad278",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 234,
+        "endChar": 65
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1caf0b1_023de676",
         "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
         "patchSetId": 4
@@ -154,6 +292,30 @@
       "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d95d23eb_c825e09d",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-22T04:55:08Z",
+      "side": 1,
+      "message": "suspected_cl_util.UpdateSuspectedCL is transactional.",
+      "parentUuid": "c1caf0b1_023de676",
+      "range": {
+        "startLine": 288,
+        "startChar": 4,
+        "endLine": 288,
+        "endChar": 22
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "1fbfdaf5_99e87dbe",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-22T04:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "384d9d03_784f9460",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 0
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf054d59_d5fe2fdd",
         "filename": "appengine/findit/services/try_job.py",
         "patchSetId": 4
@@ -191,6 +377,30 @@
       "writtenOn": "2017-09-22T00:53:53Z",
       "side": 1,
       "message": "What are the implications of this possibility?",
+      "range": {
+        "startLine": 248,
+        "startChar": 69,
+        "endLine": 250,
+        "endChar": 17
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dd42fcf_9a070fae",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-22T04:55:08Z",
+      "side": 1,
+      "message": "That the old result status can also be result_status.NOT_FOUND_INCORRECT or result_status.NOT_FOUND_CORRECT. Although up until now we actually don\u0027t triage analysis with NOT_FOUND result status.",
+      "parentUuid": "bf054d59_d5fe2fdd",
       "range": {
         "startLine": 248,
         "startChar": 69,
@@ -223,6 +433,30 @@
       "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22aff80d_cb07d52f",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-22T04:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d517aa49_51b8214b",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 14
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
