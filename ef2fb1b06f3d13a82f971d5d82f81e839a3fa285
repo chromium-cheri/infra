@@ -272,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "c240de18_480b1416",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T17:42:16Z",
+      "side": 1,
+      "message": "Thanks for the clarifications :)",
+      "parentUuid": "5e272a5d_9fac42f6",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 234,
+        "endChar": 65
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1caf0b1_023de676",
         "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
         "patchSetId": 4
@@ -316,6 +340,30 @@
       "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383476e6_94f50b78",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T17:42:16Z",
+      "side": 1,
+      "message": "I mean, since you do several of those inside this func, should the set of updates be done atomically. (all or nothing) ?",
+      "parentUuid": "d95d23eb_c825e09d",
+      "range": {
+        "startLine": 288,
+        "startChar": 4,
+        "endLine": 288,
+        "endChar": 22
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -410,6 +458,30 @@
       "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cae63a1_912b9af0",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-22T17:42:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2dd42fcf_9a070fae",
+      "range": {
+        "startLine": 248,
+        "startChar": 69,
+        "endLine": 250,
+        "endChar": 17
+      },
+      "revId": "ef2fb1b06f3d13a82f971d5d82f81e839a3fa285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
