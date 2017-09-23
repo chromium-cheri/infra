@@ -234,7 +234,7 @@ def RevertCulprit(repo_name, revision):
   # TODO (chanli): Better handle cases where 2 analyses are trying to revert
   # at the same time.
   if not revert_change_id:
-    sample_build = list(culprit.builds)[0].split('/')
+    sample_build = sorted(culprit.builds.keys())[0].split('/')
     sample_build_url = buildbot.CreateBuildUrl(*sample_build)
     revert_reason = textwrap.dedent("""
         Findit (https://goo.gl/kROfz5) identified CL at revision %s as the

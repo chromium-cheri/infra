@@ -72,7 +72,20 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
     mock_revert.return_value = '54321'
 
     culprit = WfSuspectedCL.Create(repo_name, revision, commit_position)
-    culprit.builds = {'m/b/1': {'status': None}}
+    culprit.builds = {
+        'm/b/2': {
+            'status': None
+        },
+        'm/b/1': {
+            'status': None
+        },
+        'm/b/3': {
+            'status': None
+        },
+        'm1/b/0': {
+            'status': None
+        },
+    }
     culprit.put()
 
     revert_status = revert.RevertCulprit(repo_name, revision)
