@@ -14,7 +14,7 @@ PACKAGE_PREFIX = 'infra/python/cpython/'
 
 # This version suffix serves to distinguish different revisions of Python built
 # with this recipe.
-PACKAGE_VERSION_SUFFIX = '.chromium11'
+PACKAGE_VERSION_SUFFIX = '.chromium12'
 
 class PythonApi(util.ModuleShim):
 
@@ -99,7 +99,13 @@ class PythonApi(util.ModuleShim):
       probe_default_ssl_ca_certs = False
 
       strip_flags = None
+      python_bin_name = 'python'
       if self.m.platform.is_mac:
+        # On Mac, the Python binary name is "python.exe". This is probably
+        # because standard Mac filesystems are case insensitive and there is
+        # already a "Python" directory in the checkout root.
+        python_bin_name = 'python.exe'
+
         # On Mac, we want to link as much statically as possible. However, Mac
         # OSX comes with an OpenSSL library that has Mac keychain support built
         # in. In order to have Python's SSL use the system keychain, we must
@@ -218,48 +224,43 @@ class PythonApi(util.ModuleShim):
       gnu_sed = support.ensure_gnu_sed()
 
       with self.m.context(env_prefixes={'PATH': [gnu_sed.bin_dir]}):
-        setup_local_flags = []
-        setup_local_flags += [['--skip', v] for v in setup_local_skip]
-        setup_local_flags += [['--attach', v] for v in setup_local_attach]
-
-        # cwd is source checkout
-        with self.m.context(env=configure_env):
-          self.m.step('configure', ['./configure'] + configure_flags)
-
         # Create our 'pybuilddir.txt' and bootstrap interpreter.
         #
-        # Note that this has been observed causing OSX developer systems to
-        # freeze during "sharedmods" build, related to the "readline" module.
-        # This seems to work on our builder system, though, so leave it in.
-        #
-        # A slightly-better alternative would be to use "make sharedmods" and
-        # use the bootstrap Python interpreter (//python[.exe]) directly;
-        # however, "sharedmods" seems to cause OSX builds to freeze when run
-        # from recipes, something related to our "libreadline.a" include.
-        #
-        # TODO: Dive deeper into this maybe?
-        self.m.step('make platform', ['make', 'platform'])
+        # We build this in a separate, temporary directory so we don't get any
+        # cross-talk with the production Python checkout.
+        checkout_dir = self.m.context.cwd
+        bootstrap_dir = workdir.join('tpp_python_bootstrap')
+        self.m.file.ensure_directory('makedirs bootstrap', bootstrap_dir)
+        with self.m.context(cwd=bootstrap_dir):
+          self.m.step(
+              'configure platform',
+              [checkout_dir.join('configure')] + configure_flags)
 
-        # Generate our static module list. We need to use the bootstrap Python
-        # for this, since the generation process uses its runtime state as a
-        # baseline for builtin modules.
-        #
-        # We execute this using the local system's build Python interpreter,
-        # since it was actually configured with the target configuration state.
-        setup_local_path = self.m.context.cwd.join('Modules', 'Setup.local')
-        self.m.python(
-            'Static modules',
-            self.resource('python', 'python_build_bootstrap.py'),
-            [
-              '--root', self.m.context.cwd,
-              '--',
-              self.resource('python', 'python_mod_gen.py'),
-              '--output', setup_local_path,
-            ] + _combine(setup_local_flags),
-        )
+          self.m.step('make platform', ['make', 'sharedmods'])
 
-        # Clean up our bootstrap and module generation artifacts.
-        self.m.step('cleanup', ['make', 'clean'])
+          # Generate our static module list. We need to use the bootstrap Python
+          # for this, since the generation process uses its runtime state as a
+          # baseline for builtin modules.
+          #
+          # We execute this using the local system's build Python interpreter,
+          # since it was actually configured with the target configuration
+          # state.
+          setup_local_flags = []
+          setup_local_flags += [['--skip', v] for v in setup_local_skip]
+          setup_local_flags += [['--attach', v] for v in setup_local_attach]
+
+          setup_local_path = checkout_dir.join('Modules', 'Setup.local')
+          self.m.step(
+              'static modules',
+              [
+                bootstrap_dir.join(python_bin_name),
+                self.resource('python', 'python_mod_gen.py'),
+                '--output', setup_local_path,
+              ] + _combine(setup_local_flags),
+          )
+
+        with self.m.context(env=configure_env):
+          self.m.step('configure', ['./configure'] + configure_flags)
 
         # Build Python.
         self.m.step('make', ['make', 'install'])

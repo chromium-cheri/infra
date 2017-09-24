@@ -27,6 +27,16 @@ import sysconfig
 
 
 @contextlib.contextmanager
+def _temp_insert_sys_path(*v):
+  orig = sys.path[:]
+  try:
+    sys.path = list(v) + orig
+    yield
+  finally:
+    sys.path = orig
+
+
+@contextlib.contextmanager
 def _temp_sys_argv(v):
   orig = sys.argv
   try:
@@ -46,10 +56,11 @@ def _temp_sys_builtins(*v):
     sys.builtin_module_names = orig
 
 
-def _get_extensions():
+def _get_extensions(root):
   # Enter a "setup.py" expected library pathing, and tell distutil we want to
   # build extensions.
   with \
+      _temp_insert_sys_path(root), \
       _temp_sys_builtins(), \
       _temp_sys_argv(['python', 'build_ext']):
 
@@ -158,9 +169,14 @@ def main(argv):
       return (None, v)
     return parts
 
+  def _abspath(v):
+    return os.path.abspath(v)
+
   parser = argparse.ArgumentParser()
   parser.add_argument('--output', required=True,
       help='Path to the output Setup file.')
+  parser.add_argument('--root', required=True, type=_abspath,
+      help='Path to the root checkout directory.')
   parser.add_argument('--skip', default=[], action='append',
       help='Name of a Python module to skip when translating.')
   parser.add_argument('--attach',
@@ -173,14 +189,13 @@ def main(argv):
 
   # We need to clear the existing "Setup.local", as it can influence module
   # probing.
-  root = os.path.abspath(os.getcwd())
-  setup_local_path = os.path.join(root, 'Modules', 'Setup.local')
+  setup_local_path = os.path.join(args.root, 'Modules', 'Setup.local')
   logging.info('Clearing existing Setup.local: %r', setup_local_path)
   with open(setup_local_path, 'w+') as fd:
     pass
 
   logging.info('Loading base extension definitions...')
-  exts = _get_extensions()
+  exts = _get_extensions(args.root)
 
   # Compile our attachments into a dict.
   attachments = {}
@@ -206,7 +221,7 @@ def main(argv):
     w('')
     w('*static*')
     w('')
-    w('%s=%s' % (root_macro_name, root))
+    w('%s=%s' % (root_macro_name, args.root))
 
     # While it's more correct to have every module line list the static
     # libraries that we need to link against, Python will blindly aggregate
@@ -236,7 +251,7 @@ def main(argv):
 
       add_macro('DEFINES', [_define_macro(d) for d in ext.define_macros])
       add_macro('INCLUDES',
-          _flag_dirs(root, root_macro, 'I', ext.include_dirs))
+          _flag_dirs(args.root, root_macro, 'I', ext.include_dirs))
       add_macro('EXTRA_COMPILE', ext.extra_compile_args)
       add_macro('EXTRA_LINK', ext.extra_link_args)
       add_macro('ATTACHMENTS', attachments.get(ext.name))
@@ -249,10 +264,10 @@ def main(argv):
       entry = [
           ext.name,
       ]
-      entry += [_root_abspath(root, root_macro, s) for s in ext.sources]
+      entry += [_root_abspath(args.root, root_macro, s) for s in ext.sources]
       entry += _replace_suffix(
-          root, root_macro, ext.extra_objects or (), '.o', '.c')
-      entry += _flag_dirs(root, root_macro, 'L', ext.library_dirs)
+          args.root, root_macro, ext.extra_objects or (), '.o', '.c')
+      entry += _flag_dirs(args.root, root_macro, 'L', ext.library_dirs)
       for name, ents in macros:
         if not ents:
           continue
