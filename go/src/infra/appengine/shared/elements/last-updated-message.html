@@ -24,7 +24,7 @@
       <span id="lastUpdatedTime">
         <span class="line">[[lastUpdated.time]]</span>
         <span class="line">
-          ([[lastUpdated.relativeTime]] minute[[isPlural(lastUpdated.relativeTime)]] ago)
+          ([[lastUpdated.relativeTime]] minute[[_isPlural(lastUpdated.relativeTime)]] ago)
         </span>
       </span>
       <span id="lastUpdatedTimeShort">
@@ -35,6 +35,18 @@
   <script>
     'use strict';
 
+    /**
+     *
+     * `last-updated-message` displays the last-updated time for web pages that have
+     * automatic refresh.
+     *
+     * When using, provide the lastUpdated property.
+     *
+     * @customElement
+     * @polymer
+     * @demo /demo/last-updated-message_demo.html
+     *
+     */
     class LastUpdatedMessage extends Polymer.Element {
       static get is() { return 'last-updated-message'; }
 
@@ -44,6 +56,11 @@
 
       static get properties() {
         return {
+          /**
+           * Object containing the time of update as an absolute time and the relative (min) time.
+           *
+           * @type {{time: String, relativeTime: number}}
+           */
           lastUpdated: {
             type: Object,
             value: null,
@@ -51,7 +68,7 @@
         }
       }
 
-      isPlural(amount) {
+      _isPlural(amount) {
         return amount !== 1 ? 's' : '';
       }
     }
