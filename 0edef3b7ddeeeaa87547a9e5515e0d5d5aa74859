@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cbc5150_cdc1fb4d",
+        "filename": "go/src/infra/appengine/shared/demo/last-updated-message_demo.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-25T22:45:03Z",
+      "side": 1,
+      "message": "Small suggestion (I\u0027ll leave it up to you whether you want to change this), but perhaps it might be nicer to have last-updated-message receive a JavaScript Date object and compute the relative time and format the timestamp itself?",
+      "range": {
+        "startLine": 7,
+        "startChar": 40,
+        "endLine": 7,
+        "endChar": 89
+      },
+      "revId": "0edef3b7ddeeeaa87547a9e5515e0d5d5aa74859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e25dd8ae_c2f2e698",
+        "filename": "go/src/infra/appengine/shared/elements/last-updated-message.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-25T22:45:03Z",
+      "side": 1,
+      "message": "One small note: In Sheriff-o-Matic, I mostly added this responsive bit because the header didn\u0027t have enough space to store the full time at small widths. But in most places we display relative time, this might not be necessary.",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "0edef3b7ddeeeaa87547a9e5515e0d5d5aa74859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
