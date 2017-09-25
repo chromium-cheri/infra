@@ -32,6 +32,10 @@ BUILDERS = freeze({
     'repo': 'https://chromium.googlesource.com/v8/v8',
     'ref': 'refs/heads/lkgr',
   },
+  'WebRTC lkgr finder': {
+    'project': 'webrtc',
+    'repo': 'https://webrtc.googlesource.com/src',
+  }
 })
 
 
