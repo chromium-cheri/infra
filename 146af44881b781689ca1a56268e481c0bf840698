@@ -22,6 +22,30 @@
       "revId": "146af44881b781689ca1a56268e481c0bf840698",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9f2d460_34b39087",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-25T21:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4b33ea2_addfda87",
+      "range": {
+        "startLine": 237,
+        "startChar": 34,
+        "endLine": 237,
+        "endChar": 40
+      },
+      "revId": "146af44881b781689ca1a56268e481c0bf840698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
