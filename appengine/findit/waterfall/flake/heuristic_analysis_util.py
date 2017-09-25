@@ -59,6 +59,46 @@ def GetSuspectedRevisions(git_blame, revision_range):
       set(region.revision for region in git_blame) & set(revision_range))
 
 
+def ListCommitPositionsFromSuspectedRanges(commits_to_revisions_dict,
+                                           suspected_ranges):
+  """Generates an ordered list of commit positions (ints) from suspected_ranges.
+
+      This list is to be consumed when attempting to identify flake culprits
+      using heuristic guidance and its corresponding revisions analyzed first in
+      the order given.
+
+  Args:
+    suspected_ranges (list): The list output of GenerateSuspectedRanges.
+    commmits_to_revisions_dict (dict): A dict mapping commit positions to
+        revisions.
+
+  Returns:
+    A flattened list of commit positions. For example, if
+        [(None, 'r1'), ('r4', 'r5')] is passed in where 'r1' has commit position
+        1, returns [1, 4, 5]. The returned list should be in ascending order.
+  """
+
+  def Flatten(revision_ranges):
+    # Flattens revision_ranges into a list of revisions.
+    return [r for revision_range in revision_ranges for r in revision_range]
+
+  def InverseDict(commits_dict):
+    return dict(reversed(item) for item in commits_dict.items())
+
+  revisions_to_commits = InverseDict(commits_to_revisions_dict)
+
+  commit_positions = set()
+
+  for revision in Flatten(suspected_ranges):
+    if revision is None or revision not in revisions_to_commits:
+      continue
+    commit_positions.add(revisions_to_commits[revision])
+
+  # TODO(crbug/759806): Incorporate scores with heurstic results to associate
+  # scores with suspects and sort by highest score.
+  return sorted(list(commit_positions))
+
+
 # pylint: disable=E1120
 @ndb.transactional(xg=True)
 def SaveFlakeCulpritsForSuspectedRevisions(git_repo,
