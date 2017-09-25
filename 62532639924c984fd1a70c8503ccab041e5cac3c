@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "102506a8_9f89ba91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-25T19:23:05Z",
+      "side": 1,
+      "message": "Usually the directory of a DEPS won\u0027t change after it is added; if it is deleted, it is just gone.\n\nAs d8 build is the special case here, why not just have the special mapping from d8 layout to chromium/src layout and use the chromium/src/DEPS of master.\n\nI\u0027m just wondering whether the add-on complexity worth it: the mapping in the config, and a cron job to update it, etc.\n\nBut I don\u0027t want to block you on this change, and just want to make sure that other alternatives are considered and evaluated already.",
+      "range": {
+        "startLine": 20,
+        "startChar": 266,
+        "endLine": 20,
+        "endChar": 390
+      },
+      "revId": "62532639924c984fd1a70c8503ccab041e5cac3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
