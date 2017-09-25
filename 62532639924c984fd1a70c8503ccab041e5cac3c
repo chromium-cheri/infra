@@ -22,6 +22,30 @@
       "revId": "62532639924c984fd1a70c8503ccab041e5cac3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40d5b68a_92c15fe6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-25T20:36:20Z",
+      "side": 1,
+      "message": "Thanks for the advice, I want to make it more general so if clusterfuzz later supports more stand alone builds like d8, Predator can still support it.",
+      "parentUuid": "102506a8_9f89ba91",
+      "range": {
+        "startLine": 20,
+        "startChar": 266,
+        "endLine": 20,
+        "endChar": 390
+      },
+      "revId": "62532639924c984fd1a70c8503ccab041e5cac3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
