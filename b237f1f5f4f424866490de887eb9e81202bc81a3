@@ -16,6 +16,24 @@
       "revId": "b237f1f5f4f424866490de887eb9e81202bc81a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33ba6a0e_231d9891",
+        "filename": "recipes/recipe_modules/third_party_packages/python.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-25T14:52:53Z",
+      "side": 1,
+      "message": "It\u0027s big, but it\u0027s a script (think top-level \"bash\" script): starts at the beginning, does things in sequence, and and ends at the end. I think splitting it would be improper and confusing here, since the sequence of events would be broken up, making it more difficult to know what order things are executed in or where one should insert modifications..",
+      "parentUuid": "fa96cb91_cb3a13bd",
+      "revId": "b237f1f5f4f424866490de887eb9e81202bc81a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
