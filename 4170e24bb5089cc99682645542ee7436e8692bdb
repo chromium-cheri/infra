@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "946971e1_6de0ca5e",
+        "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-25T20:42:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fd4218b_65f090ac",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 13
+      },
+      "revId": "4170e24bb5089cc99682645542ee7436e8692bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca1b0345_385d1038",
         "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a0980d6b_a6ec6d10",
+        "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-25T20:42:26Z",
+      "side": 1,
+      "message": "I checked if heuristic analysis completes at line 55. So if heuristic analysis has completed, this function will not run.",
+      "parentUuid": "ca1b0345_385d1038",
+      "range": {
+        "startLine": 70,
+        "startChar": 9,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "4170e24bb5089cc99682645542ee7436e8692bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39039323_041cfab6",
         "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "4170e24bb5089cc99682645542ee7436e8692bdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f286865d_e83641de",
+        "filename": "appengine/findit/pipelines/compile_failure/analyze_compile_failure_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-25T20:42:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39039323_041cfab6",
+      "range": {
+        "startLine": 83,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "4170e24bb5089cc99682645542ee7436e8692bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
