@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf577678_3ca81a13",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-25T22:25:57Z",
+      "side": 1,
+      "message": "nit: period",
+      "range": {
+        "startLine": 251,
+        "startChar": 56,
+        "endLine": 251,
+        "endChar": 61
+      },
+      "revId": "70f82f2aca1487bc12e43f5758c01eb3d411e129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a4af503_2dcbc321",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-25T22:25:57Z",
+      "side": 1,
+      "message": "now this is the only call of ensureStart. Please inline it here and remove startOnce because it will be called once anyway. \n\nThis will make tickC field unused, please remove it.",
+      "revId": "70f82f2aca1487bc12e43f5758c01eb3d411e129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82b70f3a_1b084b64",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-25T22:25:57Z",
+      "side": 1,
+      "message": "i",
+      "range": {
+        "startLine": 271,
+        "startChar": 36,
+        "endLine": 271,
+        "endChar": 37
+      },
+      "revId": "70f82f2aca1487bc12e43f5758c01eb3d411e129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf120643_77580aa4",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-25T22:25:57Z",
+      "side": 1,
+      "message": "users don\u0027t know what is tickC. This package does not export such a symbol",
+      "range": {
+        "startLine": 272,
+        "startChar": 67,
+        "endLine": 272,
+        "endChar": 72
+      },
+      "revId": "70f82f2aca1487bc12e43f5758c01eb3d411e129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c353615_292e15c0",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-25T22:25:57Z",
+      "side": 1,
+      "message": "still Close should not accept a context. It should just tell the background goroutine to exit, wait till it exits (which includes uploading the remaining events) and simply return.\n\nAlso, Close may be called from different goroutines, so Close body should run only once.\n\nAlso, there literally one goroutine, so using a wait group is an overkill\n\nFWIU here is all the fields you really need:\n\ntype BatchUploader struct {\n\tu     eventUploader\n\tpending   []interface{}\n\tpendingMu        sync.Mutex\n\n        stopOnce sync.Once\n\tstopc chan struct{}\n\tstopped chan struct{}\n}\n\nin the beginning of the background goroutine:\n  defer close(bu.stopped)\n\nand then your Close can be just\n\nfunc (bu *BatchUploader) Close() {\n  closeOnce.Do(func() {\n    close(bu.stopc)\n    \u003c-bu.closed\n  })\n})",
+      "revId": "70f82f2aca1487bc12e43f5758c01eb3d411e129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
