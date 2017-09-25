@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa96cb91_cb3a13bd",
+        "filename": "recipes/recipe_modules/third_party_packages/python.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-25T14:43:38Z",
+      "side": 1,
+      "message": "this function is ~333 LOC. Perhaps we\u0027d need to split it at some point",
+      "revId": "b237f1f5f4f424866490de887eb9e81202bc81a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
