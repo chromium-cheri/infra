@@ -42,7 +42,7 @@ class SomRevRange extends Polymer.Element {
     let end = this._regressionEnd(this.range);
     let url = `/api/v1/revrange/${start}/${end}`;
     this.$.loadingMessage.hidden = false;
-    fetch(url).then(
+    /*fetch(url).then(
         (resp) => {
           resp.text().then(
               (bodyJson) => {
@@ -57,8 +57,9 @@ class SomRevRange extends Polymer.Element {
               });
         },
         (reject) => {
-          console.error(reject);
+          //console.error(reject);
         });
+        */
   }
 
   _toggleCollapse() {
