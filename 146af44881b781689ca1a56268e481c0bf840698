@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4b33ea2_addfda87",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-25T00:48:51Z",
+      "side": 1,
+      "message": "What builds are included?\n\nWonder whether it is better to pass the master/builder/build from the pipeline here if the selected build here is not guaranteed to have a try-job-based analysis.",
+      "range": {
+        "startLine": 237,
+        "startChar": 34,
+        "endLine": 237,
+        "endChar": 40
+      },
+      "revId": "146af44881b781689ca1a56268e481c0bf840698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
