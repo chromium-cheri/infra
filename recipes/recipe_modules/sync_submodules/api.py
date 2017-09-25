@@ -84,8 +84,11 @@ class SyncSubmodulesApi(recipe_api.RecipeApi):
             self.m.raw_io.test_api.stream_output('/foo')).stdout.strip()
 
     # Checkout the source repository.
+    # Adds progress to simplify tracking and to prevent the fetch step
+    # from timing out when fetch takes a long time to run.
     self.m.git.checkout(
-        mirror_dir, ref=source_ref, dir_path=checkout_dir, submodules=False)
+        mirror_dir, ref=source_ref, dir_path=checkout_dir, submodules=False,
+        progress=True)
 
     # Checkout the gitlink overlay repository.
     overlay_repo_dir = self.m.path['start_dir'].join('overlay')
