@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3877347_79a2169c",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-26T12:36:18Z",
+      "side": 1,
+      "message": "This is fine, but IMO unless there\u0027s a reason to limit to these platforms, you might as well just build for all.",
+      "range": {
+        "startLine": 510,
+        "startChar": 6,
+        "endLine": 510,
+        "endChar": 44
+      },
+      "revId": "084002d0ee4359ea88e87d189b123e2959bcc85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
