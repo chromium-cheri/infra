@@ -22,6 +22,30 @@
       "revId": "084002d0ee4359ea88e87d189b123e2959bcc85e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2f457d8_9c2a57af",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-09-26T19:04:02Z",
+      "side": 1,
+      "message": "Cross-compilation doesn\u0027t work (error during configure.sh step). Have no idea how to fix it.\n\nHaven\u0027t tried on Windows at all, but have little hope.\n\nThat\u0027s the reasons I limited it to only most common platforms, don\u0027t want to spend time to make it work for platforms where we aren\u0027t going to use it anyway.",
+      "parentUuid": "d3877347_79a2169c",
+      "range": {
+        "startLine": 510,
+        "startChar": 6,
+        "endLine": 510,
+        "endChar": 44
+      },
+      "revId": "084002d0ee4359ea88e87d189b123e2959bcc85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
