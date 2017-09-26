@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd20757d_0edf93a5",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-26T23:14:52Z",
+      "side": 1,
+      "message": "NewBatchUploader is the only user of tickC, thus there is no reason to store in the struct. You can use c parameter value here directly.",
+      "range": {
+        "startLine": 253,
+        "startChar": 13,
+        "endLine": 253,
+        "endChar": 18
+      },
+      "revId": "1503aa0c4f943a7b7f6b5599c0c7bf53d52375b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98be74cb_ad0ae608",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-26T23:14:52Z",
+      "side": 1,
+      "message": "this is racy because access to bu.closed is not synchronized",
+      "revId": "1503aa0c4f943a7b7f6b5599c0c7bf53d52375b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad0f7c0_fea5165b",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-26T23:14:52Z",
+      "side": 1,
+      "message": "the background goroutine is the only thing that uses the tick channel, thus I think the goroutine would be the best owner of this ticker, thus I think that it is the goroutine\u0027s job to close it.\n\nin the NewBatchUploder you could have\n\n  var ticker *time.Ticker\n  if c \u003d\u003d nil {\n    ticker \u003d time.NewTicker(time.Minute)\n    c \u003d ticker.C\n  }\n\nand in the background goroutine:\n\n  if ticker !\u003d nil {\n    defer ticker.Stop()\n  }\n\nI think it would be simpler because\n- we would have less fields in the struct, which means less methods would have access to that state\n- Close would have a single responsibility",
+      "revId": "1503aa0c4f943a7b7f6b5599c0c7bf53d52375b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

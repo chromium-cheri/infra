@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "fbb53ed5_84c8e36c",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-26T23:14:52Z",
+      "side": 1,
+      "message": "tickC field would not be used because the gorooutine would use c parameter directly. Also see my comment in the new patchset",
+      "parentUuid": "55c4da86_8b2f6388",
+      "revId": "70f82f2aca1487bc12e43f5758c01eb3d411e129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82b70f3a_1b084b64",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 5
@@ -225,6 +243,24 @@
       "side": 1,
       "message": "With the waitgroup and closed boolean combination, we can check if the uploader is closed in Stage(). I don\u0027t see a good way to do this with the alternative closed channel.",
       "parentUuid": "c91102d2_44a09e59",
+      "revId": "70f82f2aca1487bc12e43f5758c01eb3d411e129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fd0d718_2fee5405",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-26T23:14:52Z",
+      "side": 1,
+      "message": "i forgot that Stage checks whether uploader was closed. You are right that we should preserve the closed bit.\n\nThe waitgroup does not have anything to do with stage though, Stage does not touch wg. I am suggesting to replace wait group with a channel because channel is more lightweight.\n\nplease consider this:\n\ntype BatchUploader struct {\n\tu     eventUploader\n\tstopC chan struct{}\n\tstoppedC chan struct{}\n        mu sync.Mutex // protects pending and closed\n\tpending   []interface{}\n        closed bool\n}\n\nin the beginning of the background goroutine:\n  defer close(bu.stoppedC)\n\nand then your Close can be\n\nfunc (bu *BatchUploader) Close() {\n  bu.mu.Lock()\n  defer bu.mu.Unlock()\n  if !bu.closed {\n    bu.closed \u003d true\n    close(bu.stopC)\n    \u003c-bu.stoppedC\n  }\n})\n\nI think this is better because\n- it has a single responsibility: communicate to the background goroutine that it is time to exit\n- does not require context\n- not racy, e.g. if two goroutines called Close concurrently",
+      "parentUuid": "70a924b0_bbaa5ffa",
       "revId": "70f82f2aca1487bc12e43f5758c01eb3d411e129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
