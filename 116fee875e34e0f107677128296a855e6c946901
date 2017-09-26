@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cb624ac_90cc8236",
+        "filename": "appengine/predator/analysis/linear/changelist_features/min_distance.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-09-26T21:25:25Z",
+      "side": 1,
+      "message": "\"%d lines away\" might be a bit more understandable.",
+      "range": {
+        "startLine": 223,
+        "startChar": 27,
+        "endLine": 223,
+        "endChar": 38
+      },
+      "revId": "116fee875e34e0f107677128296a855e6c946901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
