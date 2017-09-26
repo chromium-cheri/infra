@@ -420,22 +420,6 @@ def _FetchOutputJsonInfoFromIsolatedServer(isolated_data, http_client):
   return _SendRequestToServer(url, http_client, post_data)
 
 
-def _GetOutputJsonHash(content):
-  """Gets hash for output.json.
-
-  Parses response content of the request using hash for .isolated file and
-  returns the hash for output.json file.
-
-  Args:
-    content (string): Content returned by the POST request to isolated server
-        for hash to output.json.
-  """
-  content_json = json.loads(content)
-  content_string = zlib.decompress(base64.b64decode(content_json['content']))
-  json_result = json.loads(content_string)
-  return json_result.get('files', {}).get('output.json', {}).get('h')
-
-
 def _RetrieveOutputJsonFile(output_json_content, http_client):
   """Downloads output.json file from isolated server or process it directly.
 
@@ -467,8 +451,12 @@ def _DownloadTestResults(isolated_data, http_client):
   if error:
     return None, error
 
-  output_json_hash = _GetOutputJsonHash(content)
-  if not output_json_hash:
+  # if not output_json_hash:
+  #   return None, None
+  processed_content = _RetrieveOutputJsonFile(content, http_client)
+  output_json_hash = processed_content.get(
+      'files', {}).get('output.json', {}).get('h')
+  if not processed_content or not output_json_hash:
     return None, None
 
   # Second POST request to get the redirect url for the output.json file.
