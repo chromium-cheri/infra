@@ -1,0 +1,25 @@
+[run]
+include = ./infra/services/android_docker/*
+omit = ./infra/services/android_docker/third_party/*
+
+[report]
+exclude_lines =
+    # Have to re-enable the standard pragma
+    pragma: no cover
+
+    # Don't complain about missing debug-only code:
+    def __repr__
+    if self\.debug
+
+    # Don't complain if tests don't hit defensive assertion code:
+    raise AssertionError
+    raise NotImplementedError
+
+    # Don't complain if non-runnable code isn't run:
+    if __name__ == ['"]__main__['"]:
+
+[expect_tests]
+# libusb imports fail on mac, which prevents these tests from running. Since
+# expect_tests can't be configured to conditionally apply coverage values,
+# just set coverage to 0 so it passes on all platforms.
+expected_coverage_min = 0

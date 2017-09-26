@@ -8,7 +8,12 @@ import docker
 import mock
 import subprocess
 import unittest
-import usb1
+import sys
+
+try:
+  import usb1
+except OSError:
+  sys.exit('Unable to find libusb on system.')
 
 from infra.services.android_docker import usb_device
 
