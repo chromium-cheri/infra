@@ -9,10 +9,13 @@ TODO: support strict mode, 'target_os', 'target_os_only', 'use_relative_paths',
       both forms of recursion, both forms of hooks, 'allowed_hosts', etc.
 """
 
+from collections import OrderedDict
+
 from libs.deps import dependency
 
 # All supported OSes in DEPS file.
 DEPS_OS_CHOICES = ('win', 'ios', 'mac', 'unix', 'android')
+SRC_INTERNAL_DEP_PATH = 'src-internal'
 
 
 class DEPSLoader(object):
@@ -40,7 +43,8 @@ class VarImpl(object):
     return self._local_scope['vars'][var_name]
 
 
-def ParseDEPSContent(deps_content, keys=('deps', 'deps_os')):
+def ParseDEPSContent(deps_content, keys=('deps', 'deps_os'),
+                     src_internal=False):
   """Returns dependencies by parsing the content of chromium DEPS file.
 
   Args:
@@ -108,7 +112,16 @@ def ParseDEPSContent(deps_content, keys=('deps', 'deps_os')):
   }
   exec deps_content in global_scope, local_scope
 
-  return [local_scope.get(key) for key in keys]
+  key_to_deps = OrderedDict([(key, local_scope.get(key)) for key in keys])
+  if 'deps' in key_to_deps:
+    deps = key_to_deps['deps']
+    if SRC_INTERNAL_DEP_PATH in deps:
+      if src_internal:
+        deps[SRC_INTERNAL_DEP_PATH] = deps[SRC_INTERNAL_DEP_PATH]['url']
+      else:
+        del deps[SRC_INTERNAL_DEP_PATH]
+
+  return key_to_deps.values()
 
 
 def MergeWithOsDeps(deps, deps_os, target_os_list):
