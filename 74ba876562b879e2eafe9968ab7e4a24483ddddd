@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1b2f79a1_ba3503b6",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-26T00:30:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "141d51ac_af649d70",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 27
+      },
+      "revId": "74ba876562b879e2eafe9968ab7e4a24483ddddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1dd988e2_05e2a995",
         "filename": "appengine/findit/services/revert.py",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "It\u0027s possible that there are builds from different masters/builds, but I think we just want to have a link to a first build no matter which one is it.\n\nAnd actually in pipelines since we always provide build_id, this value is unlikely to be used. Except, say, we run this function in a local script, or something.",
       "parentUuid": "1dd988e2_05e2a995",
+      "range": {
+        "startLine": 239,
+        "startChar": 39,
+        "endLine": 239,
+        "endChar": 60
+      },
+      "revId": "74ba876562b879e2eafe9968ab7e4a24483ddddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e9fbd7f_b9e9849d",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-26T00:30:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "13474c4b_36c9b8cd",
       "range": {
         "startLine": 239,
         "startChar": 39,
