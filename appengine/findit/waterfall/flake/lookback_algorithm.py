@@ -7,6 +7,10 @@ def IsStable(pass_rate, lower_flake_threshold, upper_flake_threshold):
   return pass_rate < lower_flake_threshold or pass_rate > upper_flake_threshold
 
 
+def IsFullyStable(pass_rate):
+  return pass_rate == 0.0 or pass_rate == 1.0
+
+
 def _TestDoesNotExist(pass_rate):
   return pass_rate < 0
 
