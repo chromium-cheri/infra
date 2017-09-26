@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d1e05cd5_6d39c4ee",
+        "filename": "build/packages/mpagent.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2017-09-26T00:37:14Z",
+      "side": 1,
+      "message": "Nothing uses \"latest\". We have \"canary\" and \"stable\", which are both labels I set manually.",
+      "parentUuid": "34a8696a_ff01bffa",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "0cc0a3bbadf5dacfa86d2d93d2e577da953d8c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99582464_44bd4582",
         "filename": "build/packages/mpagent.yaml",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-26T00:06:02Z",
       "side": 1,
       "message": "nah, flip it to false. We don\u0027t need mpagent for ARM and other platforms.",
+      "range": {
+        "startLine": 6,
+        "startChar": 28,
+        "endLine": 6,
+        "endChar": 32
+      },
+      "revId": "0cc0a3bbadf5dacfa86d2d93d2e577da953d8c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c1e525c_fa977e39",
+        "filename": "build/packages/mpagent.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2017-09-26T00:37:14Z",
+      "side": 1,
+      "message": "Oh, I thought it was about e.g. compiling for Windows on Linux (which is how I generated a binary for testing on Windows). Done.",
+      "parentUuid": "99582464_44bd4582",
       "range": {
         "startLine": 6,
         "startChar": 28,
