@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7b45a98d_38a0049e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-26T21:35:56Z",
+      "side": 1,
+      "message": "hm, just feel that removing the \u0027/\u0027 caused more code change in other places.",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "12969d6f69b220c46f40905305c3739527cefb6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3db6631c_16fc813e",
         "filename": "appengine/predator/analysis/parse_util.py",
         "patchSetId": 2
