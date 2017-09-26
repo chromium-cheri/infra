@@ -69,6 +69,30 @@
       "revId": "0edef3b7ddeeeaa87547a9e5515e0d5d5aa74859",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0674da1e_655bef1a",
+        "filename": "go/src/infra/appengine/shared/elements/last-updated-message.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-26T17:06:14Z",
+      "side": 1,
+      "message": "Actually, I just realized that this element is for a much for specific use case than I thought. so you can probably keep the responsive bit. I don\u0027t know of any apps other than Sheriff-o-Matic and ChopsDash that use a last updated display on the header and it seems those both use the responsive bit.",
+      "parentUuid": "01af6efb_ed0cf0d0",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "0edef3b7ddeeeaa87547a9e5515e0d5d5aa74859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
