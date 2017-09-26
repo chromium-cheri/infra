@@ -22,6 +22,30 @@
       "revId": "798443e45c298d5f5031ab54b533ee2a5e57d8f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eb7934d_69f4a7c9",
+        "filename": "infra/tools/dockerbuild/platform.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-09-26T19:12:07Z",
+      "side": 1,
+      "message": "Oh, I was thinking it was used for Windows platforms, but I think that\u0027s actually \"base\u003dNone\", so yeah.",
+      "parentUuid": "9f0bd383_925ac52e",
+      "range": {
+        "startLine": 103,
+        "startChar": 32,
+        "endLine": 103,
+        "endChar": 36
+      },
+      "revId": "798443e45c298d5f5031ab54b533ee2a5e57d8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
