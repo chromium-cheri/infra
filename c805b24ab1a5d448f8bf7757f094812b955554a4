@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d35cfe54_f505049d",
+        "filename": "appengine/findit/libs/deps/deps_parser.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-26T22:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb567220_ace33ca8",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "c805b24ab1a5d448f8bf7757f094812b955554a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56ab2c59_ca0c5575",
         "filename": "appengine/findit/libs/deps/deps_parser.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "51bb8f57_af0ba521",
+        "filename": "appengine/findit/libs/deps/deps_parser.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-26T22:36:57Z",
+      "side": 1,
+      "message": "Because we assume the returned values have the same order of keys. And using dict is convenient here.",
+      "parentUuid": "56ab2c59_ca0c5575",
+      "range": {
+        "startLine": 115,
+        "startChar": 16,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "c805b24ab1a5d448f8bf7757f094812b955554a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2fb291c6_aac09446",
         "filename": "appengine/findit/libs/deps/test/deps_parser_test.py",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2017-09-26T22:27:06Z",
       "side": 1,
       "message": "Need a test case for False?",
+      "range": {
+        "startLine": 120,
+        "startChar": 23,
+        "endLine": 120,
+        "endChar": 40
+      },
+      "revId": "c805b24ab1a5d448f8bf7757f094812b955554a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4fdce2a_a1edf22b",
+        "filename": "appengine/findit/libs/deps/test/deps_parser_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-26T22:36:57Z",
+      "side": 1,
+      "message": "I think the test above is the False test?",
+      "parentUuid": "2fb291c6_aac09446",
       "range": {
         "startLine": 120,
         "startChar": 23,
