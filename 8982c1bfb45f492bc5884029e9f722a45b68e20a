@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9c636a4e_fd7fc549",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-26T22:29:43Z",
+      "side": 1,
+      "message": "Sorry about the confusion, updated the description.",
+      "parentUuid": "5d3ded01_93a0354e",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 24
+      },
+      "revId": "8982c1bfb45f492bc5884029e9f722a45b68e20a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93e6da08_3335126a",
         "filename": "appengine/predator/analysis/clusterfuzz_data.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-26T21:41:10Z",
       "side": 1,
       "message": "Can we have a dedicated testcase?",
+      "range": {
+        "startLine": 162,
+        "startChar": 6,
+        "endLine": 162,
+        "endChar": 22
+      },
+      "revId": "8982c1bfb45f492bc5884029e9f722a45b68e20a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "955e7401_4eac95a6",
+        "filename": "appengine/predator/analysis/clusterfuzz_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-26T22:29:43Z",
+      "side": 1,
+      "message": "Do you mean I should add an testcase as example? the previous example is invalid now...",
+      "parentUuid": "93e6da08_3335126a",
       "range": {
         "startLine": 162,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "06f9f86f_caf21658",
+        "filename": "appengine/predator/analysis/clusterfuzz_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-26T22:29:43Z",
+      "side": 1,
+      "message": "Sorry about the confusion of the description.\nI meant:\nIf we only miss one of the \u0027old_revision\u0027 and \u0027new_revision\u0027, we replace the missing one with None. For example if we miss \u0027old_revision\u0027, the regression range should be (None, \u0027new_revision\u0027)\nIf we miss both \u0027old_revision\u0027 and \u0027new_revision\u0027, the regression range should be None.",
+      "parentUuid": "fa95a013_2eeb1457",
+      "range": {
+        "startLine": 164,
+        "startChar": 54,
+        "endLine": 164,
+        "endChar": 56
+      },
+      "revId": "8982c1bfb45f492bc5884029e9f722a45b68e20a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d01ccf79_0ba66510",
         "filename": "appengine/predator/analysis/clusterfuzz_data.py",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2017-09-26T21:41:10Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 186,
+        "startChar": 34,
+        "endLine": 186,
+        "endChar": 36
+      },
+      "revId": "8982c1bfb45f492bc5884029e9f722a45b68e20a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "226b65a7_7502c0ed",
+        "filename": "appengine/predator/analysis/clusterfuzz_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-26T22:29:43Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "d01ccf79_0ba66510",
       "range": {
         "startLine": 186,
         "startChar": 34,
