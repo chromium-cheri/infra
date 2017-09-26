@@ -45,6 +45,30 @@
       "revId": "0edef3b7ddeeeaa87547a9e5515e0d5d5aa74859",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01af6efb_ed0cf0d0",
+        "filename": "go/src/infra/appengine/shared/elements/last-updated-message.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2017-09-26T01:16:50Z",
+      "side": 1,
+      "message": "So in most places the lastUpdatedTimeShort is displayed with no other message format?\nIf I make a change based on this comment it sounds like the change should also include removing the non-relative time and just keeping the relativeTIme. Correct?",
+      "parentUuid": "e25dd8ae_c2f2e698",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "0edef3b7ddeeeaa87547a9e5515e0d5d5aa74859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
