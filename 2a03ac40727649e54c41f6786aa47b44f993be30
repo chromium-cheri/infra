@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "665c5fde_46adf8ed",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-26T20:20:31Z",
+      "side": 1,
+      "message": "Since you are \u0027inversing\u0027 this dictionary, the input type should just be the dictionary you need.",
+      "range": {
+        "startLine": 62,
+        "startChar": 43,
+        "endLine": 62,
+        "endChar": 68
+      },
+      "revId": "2a03ac40727649e54c41f6786aa47b44f993be30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25843d5b_7e9ae450",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-26T20:20:31Z",
+      "side": 1,
+      "message": "Be specific about the input here. What input is needed for this function to work?\n\nAlso mention in this comments that these revisions are monotonically increasing values.",
+      "range": {
+        "startLine": 71,
+        "startChar": 29,
+        "endLine": 71,
+        "endChar": 72
+      },
+      "revId": "2a03ac40727649e54c41f6786aa47b44f993be30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a28dffce_4d7baa6b",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-26T20:20:31Z",
+      "side": 1,
+      "message": "Is \u0027r\u0027 a prefix? If that\u0027s true you should mention it.",
+      "range": {
+        "startLine": 77,
+        "startChar": 17,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "2a03ac40727649e54c41f6786aa47b44f993be30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2e88f20_fa312c77",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-26T20:20:31Z",
+      "side": 1,
+      "message": "This should just be revision not in revisions_to_commits unless you expect None to be in your dictionary (which it probably shouldn\u0027t be).",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 64
+      },
+      "revId": "2a03ac40727649e54c41f6786aa47b44f993be30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83d0d6e7_1bb79498",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-26T20:20:31Z",
+      "side": 1,
+      "message": "crbug.com/759806",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 21
+      },
+      "revId": "2a03ac40727649e54c41f6786aa47b44f993be30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e253e67f_67034b49",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-26T20:20:31Z",
+      "side": 1,
+      "message": "Provide proper type annotations here (int) ([int]).",
+      "range": {
+        "startLine": 461,
+        "startChar": 4,
+        "endLine": 463,
+        "endChar": 62
+      },
+      "revId": "2a03ac40727649e54c41f6786aa47b44f993be30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc64911_2a7b8b8d",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-26T20:20:31Z",
+      "side": 1,
+      "message": "Use .get with default values here.",
+      "range": {
+        "startLine": 473,
+        "startChar": 4,
+        "endLine": 476,
+        "endChar": 80
+      },
+      "revId": "2a03ac40727649e54c41f6786aa47b44f993be30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "372edf60_1ad3ce05",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-26T20:20:31Z",
+      "side": 1,
+      "message": "list types should probably be documented as [\u003ctype\u003e]",
+      "range": {
+        "startLine": 509,
+        "startChar": 44,
+        "endLine": 509,
+        "endChar": 48
+      },
+      "revId": "2a03ac40727649e54c41f6786aa47b44f993be30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
