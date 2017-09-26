@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2783caa1_d45af338",
+        "filename": "appengine/findit/pipelines/delay_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-26T16:18:40Z",
+      "side": 1,
+      "message": "Should be \"Complete\" instead of \"complete\", otherwise output type validation will be bypassed.\n\nhttps://cs.chromium.org/chromium/infra/appengine/findit/gae_libs/pipelines.py?l\u003d280",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "e397ec50b2fc158bc1164b478f4147b1b8aa44f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6352373_f3c9d346",
+        "filename": "appengine/findit/pipelines/test/delay_pipeline_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-26T16:18:40Z",
+      "side": 1,
+      "message": "You may validate the output like https://cs.chromium.org/chromium/infra/appengine/findit/gae_libs/test/pipelines_test.py?l\u003d297",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "e397ec50b2fc158bc1164b478f4147b1b8aa44f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
