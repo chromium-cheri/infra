@@ -201,11 +201,8 @@ func prepareSrc(s bigquery.Schema, src interface{}) ([]*bigquery.StructSaver, er
 // BatchUploader contains the necessary data for asynchronously sending batches
 // of event row data to BigQuery.
 type BatchUploader struct {
-	// TickC is a channel used by BatchUploader to prompt upload(). Set
-	// TickC before the first call to Stage. A <-chan time.Time with a
-	// ticker can be constructed with time.NewTicker(time.Duration).C. If
-	// left unset, the default upload interval is one minute.
-	TickC <-chan time.Time
+	// tickC is a channel used to prompt upload()
+	tickC <-chan time.Time
 	// tick holds the default ticker
 	tick *time.Ticker
 
@@ -213,62 +210,71 @@ type BatchUploader struct {
 	stopc chan struct{}
 	wg    sync.WaitGroup
 
-	mu        sync.Mutex
-	pending   []interface{}
-	startOnce sync.Once
-	closed    bool
-}
-
-func (bu *BatchUploader) ensureStarted(ctx context.Context) {
-	bu.startOnce.Do(func() {
-		if bu.TickC == nil {
-			bu.tick = time.NewTicker(time.Minute)
-			bu.TickC = bu.tick.C
-		}
-
-		bu.wg.Add(1)
-		go func() {
-			defer bu.wg.Done()
-			for {
-				select {
-				case <-ctx.Done():
-					return
-				case <-bu.TickC:
-					bu.upload(ctx)
-				case <-bu.stopc:
-					return
-				}
-			}
-		}()
-	})
+	mu      sync.Mutex
+	pending []interface{}
+	closed  bool
 }
 
 // NewBatchUploader constructs a new BatchUploader, which may optionally be
 // further configured by setting its exported fields before the first call to
 // Stage. Its Close method should be called when it is no longer needed.
 //
+// ctx is used by a goroutine, started when a BatchUploader is created, that
+// periodically uploads events. ctx should not be cancelled as a means of
+// closing the BatchUploader, because it is needed for uploading events.
+// Instead, the client must call Close() on the BatchUploader. If ctx is
+// cancelled before calling Close(), the goroutine will panic.
+//
 // Uploader implements eventUploader.
-func NewBatchUploader(u eventUploader) (*BatchUploader, error) {
+//
+// c is a channel used by BatchUploader to prompt upload(). A
+// <-chan time.Time with a ticker can be constructed with
+// time.NewTicker(time.Duration).C. If left unset, the default upload
+// interval is one minute.
+func NewBatchUploader(ctx context.Context, u eventUploader, c <-chan time.Time) (*BatchUploader, error) {
 	bu := &BatchUploader{
 		u:     u,
 		stopc: make(chan struct{}),
+		tickC: c,
 	}
+
+	if bu.tickC == nil {
+		bu.tick = time.NewTicker(time.Minute)
+		bu.tickC = bu.tick.C
+	}
+
+	bu.wg.Add(1)
+	go func() {
+		defer bu.wg.Done()
+		for {
+			select {
+			case <-ctx.Done():
+				panic("Context was closed before calling Close() on BatchUploader")
+			case <-bu.tickC:
+				bu.upload(ctx)
+			case <-bu.stopc:
+				// Final upload.
+				bu.upload(ctx)
+				return
+			}
+		}
+	}()
+
 	return bu, nil
 }
 
 // Stage stages one or more rows for sending to BigQuery. src is expected to
 // be a struct matching the schema in Uploader, or a slice containing
 // such structs. Stage returns immediately and batches of rows will be sent to
-// BigQuery at regular intervals according to the configuration of TickC.
+// BigQuery at regular intervals.
 //
 // Stage will spawn another goroutine that manages uploads, if it hasn't been
 // started already. That routine depends on ctx, so be aware that if ctx is
 // cancelled immediately after calling Stage, those events will not be uploaded.
-func (bu *BatchUploader) Stage(ctx context.Context, src interface{}) {
+func (bu *BatchUploader) Stage(src interface{}) {
 	if bu.closed {
 		panic("Stage called on closed BatchUploader")
 	}
-	bu.ensureStarted(ctx)
 
 	bu.mu.Lock()
 	defer bu.mu.Unlock()
@@ -309,12 +315,9 @@ func (bu *BatchUploader) Close(ctx context.Context) {
 
 	close(bu.stopc)
 	bu.wg.Wait()
-
-	// Final upload.
-	bu.upload(ctx)
-
 	if bu.tick != nil {
 		bu.tick.Stop()
 	}
+
 	bu.closed = true
 }
