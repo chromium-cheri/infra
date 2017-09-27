@@ -40,3 +40,12 @@ try_job_errors = gae_ts_mon.CounterMetric(
         gae_ts_mon.StringField('master_name'),
         gae_ts_mon.StringField('builder_name')
     ])
+
+culprit_found = gae_ts_mon.CounterMetric(
+    'findit/culprits',
+    'Culprits identified by findit',
+    [
+        gae_ts_mon.StringField('type'),
+        # revert_created, revert_committed, notification
+        gae_ts_mon.StringField('action_taken')
+    ])
