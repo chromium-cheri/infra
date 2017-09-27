@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9f7a76df_236d65b6",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-09-27T18:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5913c378_0bca3198",
+      "range": {
+        "startLine": 217,
+        "startChar": 39,
+        "endLine": 217,
+        "endChar": 70
+      },
+      "revId": "8ce034611b9454f79213d895e8bb338d5db905d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc4c9952_3d967b8f",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2b3b2a29_c0eec33c",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-09-27T18:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc4c9952_3d967b8f",
+      "range": {
+        "startLine": 219,
+        "startChar": 64,
+        "endLine": 219,
+        "endChar": 71
+      },
+      "revId": "8ce034611b9454f79213d895e8bb338d5db905d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b68a66a_348e4622",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 7
@@ -68,6 +116,30 @@
       "revId": "8ce034611b9454f79213d895e8bb338d5db905d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c361e892_004f43c4",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-09-27T18:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b68a66a_348e4622",
+      "range": {
+        "startLine": 225,
+        "startChar": 49,
+        "endLine": 225,
+        "endChar": 58
+      },
+      "revId": "8ce034611b9454f79213d895e8bb338d5db905d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
