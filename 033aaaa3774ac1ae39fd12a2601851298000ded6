@@ -37,6 +37,29 @@
     },
     {
       "key": {
+        "uuid": "62ccddb8_d1adf35f",
+        "filename": "go/src/infra/tree/tree_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-27T22:03:40Z",
+      "side": 1,
+      "message": "nit: in luci-go repo we always start field and message comments with the name of the generated Go symbol, so that comments in the generated Go code follow Go\u0027s guideline, e.g. this comment would start with SomCfg and comment for bug_queue_label would start with BugQueueLabel.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8bbd0364_987482f0",
         "filename": "go/src/infra/tree/tree_config.proto",
         "patchSetId": 1
@@ -78,6 +101,70 @@
         "endLine": 21,
         "endChar": 10
       },
+      "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33d97409_e77fe1ef",
+        "filename": "go/src/infra/tree/tree_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-27T22:03:40Z",
+      "side": 1,
+      "message": "i think this won\u0027t compile. required was removed in proto3",
+      "parentUuid": "33296e4b_932da866",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02976902_bd9a8760",
+        "filename": "go/src/infra/tree/tree_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-27T22:03:40Z",
+      "side": 1,
+      "message": "nit: maybe just \"som\"",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "266d49f8_646bc906",
+        "filename": "go/src/infra/tree/tree_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-27T22:03:40Z",
+      "side": 1,
+      "message": "is this a project-level config? if so, please say that explicitly",
       "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
