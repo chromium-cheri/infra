@@ -34,6 +34,24 @@
       "revId": "a417f3901cbbbade53ceaa399e11aebf312c5848",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc8da4c2_9f83b6bc",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-09-27T17:54:57Z",
+      "side": 1,
+      "message": "\"**remove** is not a username or e-mail address of any person that we know.\" (moma) :)",
+      "parentUuid": "e7d26695_dafdd76e",
+      "revId": "a417f3901cbbbade53ceaa399e11aebf312c5848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
