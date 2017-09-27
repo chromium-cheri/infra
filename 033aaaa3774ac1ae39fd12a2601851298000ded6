@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4dec4f13_12dea305",
+        "filename": "go/src/infra/tree/tree_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-27T21:42:32Z",
+      "side": 1,
+      "message": "Thanks! I hadn\u0027t see that before, so I\u0027ll take a look. :)",
+      "parentUuid": "cb9e6633_30e0bc27",
+      "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8bbd0364_987482f0",
         "filename": "go/src/infra/tree/tree_config.proto",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2017-09-27T21:27:52Z",
       "side": 1,
       "message": "AFAIK, you never actually use required in protos. I think in proto3 you leave off the optional in front of everything, and just put required in the comments. I don\u0027t exactly know why; someone else on the foundations team could probably point to something explaining why this is convention.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33296e4b_932da866",
+        "filename": "go/src/infra/tree/tree_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-27T21:42:32Z",
+      "side": 1,
+      "message": "I think I remember hearing about this once. That required is bad because you can never remove a required field from a proto or something?",
+      "parentUuid": "8bbd0364_987482f0",
       "range": {
         "startLine": 21,
         "startChar": 2,
