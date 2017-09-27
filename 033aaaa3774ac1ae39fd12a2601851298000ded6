@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d420900f_86e3de24",
+        "filename": "go/src/infra/tree/tree_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-27T22:32:06Z",
+      "side": 1,
+      "message": "(Marked as resolved)",
+      "parentUuid": "4dec4f13_12dea305",
+      "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62ccddb8_d1adf35f",
         "filename": "go/src/infra/tree/tree_config.proto",
         "patchSetId": 1
@@ -57,6 +75,30 @@
       "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f4db705_fff91c94",
+        "filename": "go/src/infra/tree/tree_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-27T22:32:06Z",
+      "side": 1,
+      "message": "Thanks! That\u0027s a handy tip. Edited comments to match.",
+      "parentUuid": "62ccddb8_d1adf35f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -131,6 +173,30 @@
     },
     {
       "key": {
+        "uuid": "e6093137_549a4faa",
+        "filename": "go/src/infra/tree/tree_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-27T22:32:06Z",
+      "side": 1,
+      "message": "You\u0027re right. Thanks! Removed all of the required and optional specifiers.",
+      "parentUuid": "33d97409_e77fe1ef",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02976902_bd9a8760",
         "filename": "go/src/infra/tree/tree_config.proto",
         "patchSetId": 1
@@ -154,6 +220,30 @@
     },
     {
       "key": {
+        "uuid": "eec51a9c_71df9f0a",
+        "filename": "go/src/infra/tree/tree_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-27T22:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02976902_bd9a8760",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "266d49f8_646bc906",
         "filename": "go/src/infra/tree/tree_config.proto",
         "patchSetId": 1
@@ -165,6 +255,24 @@
       "writtenOn": "2017-09-27T22:03:40Z",
       "side": 1,
       "message": "is this a project-level config? if so, please say that explicitly",
+      "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65cab99b_d8cbcba8",
+        "filename": "go/src/infra/tree/tree_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-27T22:32:06Z",
+      "side": 1,
+      "message": "I believe so. Although I\u0027m not completely sure whether it makes more sense for this to be a project or service-level config. If I understand correctly, all of the services that read this would only exist in the chromium project, so I believe this wouldn\u0027t make a large difference?",
+      "parentUuid": "266d49f8_646bc906",
       "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
