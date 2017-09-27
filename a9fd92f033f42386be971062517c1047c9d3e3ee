@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "617cee40_556ff98b",
+        "filename": "appengine/findit/util_scripts/remote_queries/ctf_overlap.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-27T06:17:04Z",
+      "side": 1,
+      "message": "Here is the average, how about medium and the std?",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 36
+      },
+      "revId": "a9fd92f033f42386be971062517c1047c9d3e3ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8349cd2_73e9e55b",
+        "filename": "appengine/findit/util_scripts/remote_queries/ctf_overlap.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-27T06:17:04Z",
+      "side": 1,
+      "message": "Note: Since we don\u0027t track each occurrence but just use the earliest timestamp, this info is less reliable than those below.",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 55
+      },
+      "revId": "a9fd92f033f42386be971062517c1047c9d3e3ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
