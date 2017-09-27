@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "150849ec_9b5e2c7b",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-27T06:36:50Z",
+      "side": 1,
+      "message": "Could this live closer to the code that creates a reverting CL?",
+      "range": {
+        "startLine": 403,
+        "startChar": 6,
+        "endLine": 406,
+        "endChar": 8
+      },
+      "revId": "fab7e6e3d6ee599e1b675690d043393674fe50ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3849e232_40a52c43",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-27T06:36:50Z",
+      "side": 1,
+      "message": "be more closed to the code that sends an notification?",
+      "range": {
+        "startLine": 410,
+        "startChar": 27,
+        "endLine": 410,
+        "endChar": 39
+      },
+      "revId": "fab7e6e3d6ee599e1b675690d043393674fe50ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39a1a97d_1ff4b4e8",
+        "filename": "appengine/findit/waterfall/monitoring.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-27T06:36:50Z",
+      "side": 1,
+      "message": "just \"culprtis\"?",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 26
+      },
+      "revId": "fab7e6e3d6ee599e1b675690d043393674fe50ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
