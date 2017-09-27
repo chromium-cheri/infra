@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "09615bb0_b9ab675b",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-09-27T00:04:51Z",
+      "side": 1,
+      "message": "Oh, I see. You\u0027re not suggesting getting rid of the channel, just the field.",
+      "parentUuid": "fbb53ed5_84c8e36c",
+      "revId": "70f82f2aca1487bc12e43f5758c01eb3d411e129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82b70f3a_1b084b64",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 5
@@ -261,6 +279,24 @@
       "side": 1,
       "message": "i forgot that Stage checks whether uploader was closed. You are right that we should preserve the closed bit.\n\nThe waitgroup does not have anything to do with stage though, Stage does not touch wg. I am suggesting to replace wait group with a channel because channel is more lightweight.\n\nplease consider this:\n\ntype BatchUploader struct {\n\tu     eventUploader\n\tstopC chan struct{}\n\tstoppedC chan struct{}\n        mu sync.Mutex // protects pending and closed\n\tpending   []interface{}\n        closed bool\n}\n\nin the beginning of the background goroutine:\n  defer close(bu.stoppedC)\n\nand then your Close can be\n\nfunc (bu *BatchUploader) Close() {\n  bu.mu.Lock()\n  defer bu.mu.Unlock()\n  if !bu.closed {\n    bu.closed \u003d true\n    close(bu.stopC)\n    \u003c-bu.stoppedC\n  }\n})\n\nI think this is better because\n- it has a single responsibility: communicate to the background goroutine that it is time to exit\n- does not require context\n- not racy, e.g. if two goroutines called Close concurrently",
       "parentUuid": "70a924b0_bbaa5ffa",
+      "revId": "70f82f2aca1487bc12e43f5758c01eb3d411e129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb4848e_b8e238b7",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-09-27T00:04:51Z",
+      "side": 1,
+      "message": "This makes sense to me, but I think I\u0027m doing something wrong. I\u0027ve uploaded the not-working version to show you. When I run tests, something is blocking. If I remove the upload from the case \u003c-bu.stopc in the goroutine, the blocking doesn\u0027t happen, but of course neither does the final upload. I don\u0027t understand what is causing that blocking.",
+      "parentUuid": "6fd0d718_2fee5405",
       "revId": "70f82f2aca1487bc12e43f5758c01eb3d411e129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
