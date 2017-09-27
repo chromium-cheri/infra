@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7d835d4d_8aa494b1",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-27T21:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1b2e930_4e3f1b63",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 18
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e30cfc5a_f76d8438",
         "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d791e7ac_faf427c7",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-27T21:24:15Z",
+      "side": 1,
+      "message": "Done. Multiple keys mapping to the same value should not be valid input in the scenario this code will be used. Updated the function name and docstring as well as included asserts to enforce this.",
+      "parentUuid": "e30cfc5a_f76d8438",
+      "range": {
+        "startLine": 122,
+        "startChar": 14,
+        "endLine": 122,
+        "endChar": 28
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9d3deb55_b2a46ce0",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-27T21:24:15Z",
+      "side": 1,
+      "message": "I\u0027d rather keep lookback algorithm as simple as possible and not introduce the concept of heuristic results to it. IMO lookback algorithm should be purely mathematically driven (e.g. exponential lookback, linear search, and bisect), whereas heuristic results are more for try jobs only and is a way to circumvent bisect.",
+      "parentUuid": "af0c53dd_d242a21b",
+      "range": {
+        "startLine": 447,
+        "startChar": 4,
+        "endLine": 447,
+        "endChar": 46
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea496bc1_f669e0e4",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
         "patchSetId": 13
@@ -91,6 +163,30 @@
       "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "423d96d6_b4abd827",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-27T21:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea496bc1_f669e0e4",
+      "range": {
+        "startLine": 449,
+        "startChar": 36,
+        "endLine": 449,
+        "endChar": 60
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b5a21d62_7686fa51",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-27T21:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7305155_0dfeb5e3",
+      "range": {
+        "startLine": 454,
+        "startChar": 52,
+        "endLine": 454,
+        "endChar": 59
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba915aa5_13646590",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
         "patchSetId": 13
@@ -137,6 +257,30 @@
       "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6cc982b_8c2275c7",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-27T21:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba915aa5_13646590",
+      "range": {
+        "startLine": 456,
+        "startChar": 45,
+        "endLine": 456,
+        "endChar": 47
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "13012670_2208cf95",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-27T21:24:15Z",
+      "side": 1,
+      "message": "Oops, very good catch. This was an autocomplete error that was supposed to be previously_run_data_point, not previously_run_commit_position.",
+      "parentUuid": "1afa780c_3c8193f4",
+      "range": {
+        "startLine": 471,
+        "startChar": 4,
+        "endLine": 471,
+        "endChar": 10
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc03a800_1ef3015c",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
         "patchSetId": 13
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "576aed0e_fb9e1678",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-27T21:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc03a800_1ef3015c",
+      "range": {
+        "startLine": 483,
+        "startChar": 12,
+        "endLine": 483,
+        "endChar": 37
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97e7e72f_c7c78367",
         "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
         "patchSetId": 13
@@ -206,6 +398,30 @@
       "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "477233fe_b4086cb0",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-27T21:24:15Z",
+      "side": 1,
+      "message": "By the time this function is called, bisected_commit_position should never be None (or else a suspect has already been identified) and this function is never called as handled by 547 - 571.\n\nIn the scenario you describe, since suggested commits are run in ascending order (for now), it is impossible to have both [3, 4] in remaining and for 4 to be the most previously run point. For 4 to be most previous, then 3 was already ran.\n\nEven if 3 is stable and 4 is flaky, the checks in 554 would have identified 4 as the culprit since they are adjacent.\n\nThis branch is the data point that was just run is flaky (with also the lowest commit among the remaining_suspected_commit_positions). Since all commits in remaining_commits have greater commit positions than the one that was just run because they are in ascending order, there is no point to run them. Bisect at this point has already taken into account the data points that have been run and suggests a commit position that is earlier than all other commits in this list. Thus the commits can be discarded and the next iteration this function is called will always use what bisect suggests.\n\nI will add better commenting to make this more clear",
+      "parentUuid": "97e7e72f_c7c78367",
+      "range": {
+        "startLine": 487,
+        "startChar": 13,
+        "endLine": 487,
+        "endChar": 37
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
