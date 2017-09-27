@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1b2e930_4e3f1b63",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-27T00:10:10Z",
+      "side": 1,
+      "message": "nit: order to match parameters in function.",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 18
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e30cfc5a_f76d8438",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-27T00:10:10Z",
+      "side": 1,
+      "message": "If some values of the original dict are the same, this won\u0027t work.\nAdd comment/docstring to this function.",
+      "range": {
+        "startLine": 122,
+        "startChar": 14,
+        "endLine": 122,
+        "endChar": 28
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af0c53dd_d242a21b",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-27T00:10:10Z",
+      "side": 1,
+      "message": "Wondering whether it is better to merge this into the lookback algorithm? In that case, bisected_commit_position is not needed, and the API would look simpler.\n\nBut I\u0027d leave it to you as you know more about the lookback algorithm.",
+      "range": {
+        "startLine": 447,
+        "startChar": 4,
+        "endLine": 447,
+        "endChar": 46
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea496bc1_f669e0e4",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-27T00:10:10Z",
+      "side": 1,
+      "message": "since it is not bisected yet, I\u0027d say name it next_bisect_commit_position.",
+      "range": {
+        "startLine": 449,
+        "startChar": 36,
+        "endLine": 449,
+        "endChar": 60
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7305155_0dfeb5e3",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-27T00:10:10Z",
+      "side": 1,
+      "message": "Make it clear what order it is?",
+      "range": {
+        "startLine": 454,
+        "startChar": 52,
+        "endLine": 454,
+        "endChar": 59
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba915aa5_13646590",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-27T00:10:10Z",
+      "side": 1,
+      "message": "nit: one space",
+      "range": {
+        "startLine": 456,
+        "startChar": 45,
+        "endLine": 456,
+        "endChar": 47
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1afa780c_3c8193f4",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-27T00:10:10Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the assertion happen before the function call above?",
+      "range": {
+        "startLine": 471,
+        "startChar": 4,
+        "endLine": 471,
+        "endChar": 10
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc03a800_1ef3015c",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-27T00:10:10Z",
+      "side": 1,
+      "message": "The assumption is that the previous data point is for a smaller commit position than those remaining ones in the list.\n\nMake it clear will help.",
+      "range": {
+        "startLine": 483,
+        "startChar": 12,
+        "endLine": 483,
+        "endChar": 37
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97e7e72f_c7c78367",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-27T00:10:10Z",
+      "side": 1,
+      "message": "What if it is this case? is this value None? If None, line #583 will run into error; if not None, will there be a dead loop?\n\nremaining_suspected_commit_positions \u003d [3, 4]\nThe full regression range is: (1, 10]\npreviously_run_commit_position: 4\n\n3 is stable, and 4 is flaky.",
+      "range": {
+        "startLine": 487,
+        "startChar": 13,
+        "endLine": 487,
+        "endChar": 37
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
