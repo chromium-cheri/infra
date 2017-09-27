@@ -300,6 +300,24 @@
       "revId": "70f82f2aca1487bc12e43f5758c01eb3d411e129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36c95667_41115f2b",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-27T02:18:34Z",
+      "side": 1,
+      "message": "ah, it deadlocks b/c Close holds mu and wait for the background goroutine to exit and the goroutine calls upload() which tries to acquire mu, so they wait for each other.\n\nbu.Close uses bu.mu to serialize access to bu.closed and the goroutine uses bu.mu to serialize to bu.pending. Actually, bu.pending and bu.closed do not have to be protected by the same mutex, each of them can have its own mutex. Moreover, closed is just a bit. We can make it int32 and use atomic.LoadInt32(\u0026bu.closed)\u003d\u003d1 to check if bu is closed and use `if atomic.CompareAndSwap32(\u0026bu.closed, 0, 1)` in Close(). Then bu.mu can be used only for bu.pending (that\u0027s what the code in the master branch does already). Note that stopc and stoppedc do not have to be protected because we don\u0027t change the field values (init channels once) and sending/receiving is goroutine-safe by definition.",
+      "parentUuid": "dcb4848e_b8e238b7",
+      "revId": "70f82f2aca1487bc12e43f5758c01eb3d411e129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
