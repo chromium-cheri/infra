@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "840ca2c7_02fe3634",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-27T19:16:44Z",
+      "side": 1,
+      "message": "We discussed doing that, but at the moment of creating the revert we don\u0027t yet know if the revert will be committed. If we increased the metric there and also when the revert is committed we would be counting the same culprit twice.",
+      "parentUuid": "150849ec_9b5e2c7b",
+      "range": {
+        "startLine": 403,
+        "startChar": 6,
+        "endLine": 406,
+        "endChar": 8
+      },
+      "revId": "fab7e6e3d6ee599e1b675690d043393674fe50ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3849e232_40a52c43",
         "filename": "appengine/findit/services/revert.py",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-27T06:36:50Z",
       "side": 1,
       "message": "be more closed to the code that sends an notification?",
+      "range": {
+        "startLine": 410,
+        "startChar": 27,
+        "endLine": 410,
+        "endChar": 39
+      },
+      "revId": "fab7e6e3d6ee599e1b675690d043393674fe50ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8adbbcfc_1c8387cf",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-27T19:16:44Z",
+      "side": 1,
+      "message": "Same as above. The other option is to keep track of the actions taken and increment the metric only when the pipeline is finalized based on those actions, but this adds statefulness and complexity that might not be very good.",
+      "parentUuid": "3849e232_40a52c43",
       "range": {
         "startLine": 410,
         "startChar": 27,
