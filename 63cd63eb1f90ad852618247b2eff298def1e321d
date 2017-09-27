@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e5fa53a6_01b6c91d",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-27T00:45:14Z",
+      "side": 1,
+      "message": "resolved",
+      "parentUuid": "7f91d071_6ce0c33d",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "63cd63eb1f90ad852618247b2eff298def1e321d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03e9ccdf_66dc0bcb",
         "filename": "appengine/findit/services/revert.py",
         "patchSetId": 2
@@ -93,6 +117,30 @@
       "revId": "63cd63eb1f90ad852618247b2eff298def1e321d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "544db3de_ca8dd73c",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-27T00:45:14Z",
+      "side": 1,
+      "message": "fixed as discussed.",
+      "parentUuid": "6ade835c_002fbb48",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 8
+      },
+      "revId": "63cd63eb1f90ad852618247b2eff298def1e321d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -143,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "0749cf70_9ef879d3",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-27T00:45:14Z",
+      "side": 1,
+      "message": "fixed as discussed.",
+      "parentUuid": "8c9e15e3_b01532a0",
+      "range": {
+        "startLine": 403,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 8
+      },
+      "revId": "63cd63eb1f90ad852618247b2eff298def1e321d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39f671e3_612a8518",
         "filename": "appengine/findit/waterfall/revert_and_notify_culprit_pipeline.py",
         "patchSetId": 2
@@ -163,6 +235,30 @@
       "revId": "63cd63eb1f90ad852618247b2eff298def1e321d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ec9d9d2_287f8a18",
+        "filename": "appengine/findit/waterfall/revert_and_notify_culprit_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-27T00:45:14Z",
+      "side": 1,
+      "message": "Leaving in place as discussed.",
+      "parentUuid": "39f671e3_612a8518",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 8
+      },
+      "revId": "63cd63eb1f90ad852618247b2eff298def1e321d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
