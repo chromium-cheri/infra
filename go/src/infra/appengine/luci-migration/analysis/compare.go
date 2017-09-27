@@ -44,6 +44,7 @@ type diff struct {
 	TotalGroups int
 
 	CorrectnessGroups int
+	ConsistentGroups  []*group
 	FalseFailures     []*group
 	FalseSuccesses    []*group
 
@@ -67,12 +68,13 @@ func compare(groups []*group, minCorrectnessGroups int, currentStatus storage.Mi
 	for _, g := range groups {
 		if g.trustworthy() {
 			comp.CorrectnessGroups++
-			if luciSuccess := g.LUCI.success(); luciSuccess != g.Buildbot.success() {
-				if luciSuccess {
-					comp.FalseSuccesses = append(comp.FalseSuccesses, g)
-				} else {
-					comp.FalseFailures = append(comp.FalseFailures, g)
-				}
+			switch luciSuccess := g.LUCI.success(); {
+			case luciSuccess == g.Buildbot.success():
+				comp.ConsistentGroups = append(comp.ConsistentGroups, g)
+			case luciSuccess:
+				comp.FalseSuccesses = append(comp.FalseSuccesses, g)
+			default:
+				comp.FalseFailures = append(comp.FalseFailures, g)
 			}
 		}
 
