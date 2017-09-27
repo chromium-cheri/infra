@@ -146,6 +146,10 @@ class UpdateFlakeBugPipeline(BasePipeline):
     if not issue:
       logging.warn('Bug %s/%s or the merged-into one seems deleted!',
                    project_name, analysis.bug_id)
+      monitoring.culprit_found.increment({
+          'type': 'flake',
+          'action_taken': 'error',
+      })
       return False
 
     comment = _GenerateComment(analysis)
@@ -157,6 +161,10 @@ class UpdateFlakeBugPipeline(BasePipeline):
       issue.labels.append(_FINDIT_ANALYZED_LABEL_TEXT)
 
     monitoring.issues.increment({'operation': 'update', 'category': 'flake'})
+    monitoring.culprit_found.increment({
+        'type': 'flake',
+        'action_taken': 'notification',
+    })
 
     issue_tracker.update(issue, comment, send_email=True)
     logging.info('Bug %s/%s was updated.', project_name, analysis.bug_id)
