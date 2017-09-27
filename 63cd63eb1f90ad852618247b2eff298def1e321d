@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7f91d071_6ce0c33d",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-27T00:28:51Z",
+      "side": 1,
+      "message": "Adding a #yapf disable thingy",
+      "parentUuid": "d946d04c_ad88b1fd",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "63cd63eb1f90ad852618247b2eff298def1e321d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03e9ccdf_66dc0bcb",
         "filename": "appengine/findit/services/revert.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6ade835c_002fbb48",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-27T00:28:51Z",
+      "side": 1,
+      "message": "But then it will run regardless of whether it is to be committed, No?\nI wouldn\u0027t want to double-count such cases. (once when revert is created and then again when revert is committed)",
+      "parentUuid": "03e9ccdf_66dc0bcb",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 8
+      },
+      "revId": "63cd63eb1f90ad852618247b2eff298def1e321d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aabd3e7b_a3443084",
         "filename": "appengine/findit/services/revert.py",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2017-09-27T00:22:27Z",
       "side": 1,
       "message": "I would recommend putting this before https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/findit/waterfall/send_notification_for_culprit_pipeline.py#86. If sent is True.",
+      "range": {
+        "startLine": 403,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 8
+      },
+      "revId": "63cd63eb1f90ad852618247b2eff298def1e321d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c9e15e3_b01532a0",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-27T00:28:51Z",
+      "side": 1,
+      "message": "Wouldn\u0027t that also cause double counting as above?",
+      "parentUuid": "aabd3e7b_a3443084",
       "range": {
         "startLine": 403,
         "startChar": 0,
