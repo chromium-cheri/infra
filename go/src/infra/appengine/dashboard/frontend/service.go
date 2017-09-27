@@ -5,8 +5,11 @@
 package dashboard
 
 import (
+	"fmt"
 	dashpb "infra/appengine/dashboard/api/dashboard"
 	"infra/appengine/dashboard/backend"
+	"strconv"
+	"strings"
 	"time"
 
 	"google.golang.org/grpc"
@@ -88,5 +91,20 @@ func (s *dashboardService) GetAllServicesData(ctx context.Context, req *dashpb.G
 	return &dashpb.GetAllServicesDataResponse{
 		Services:       chopsServices,
 		NonslaServices: nonSLAChopsServices,
+	}, nil
+}
+
+func (s *dashboardService) GetIncidentLink(ctx context.Context, req *dashpb.GetIncidentLinkRequest) (*dashpb.GetIncidentLinkResponse, err) {
+	if req.IncidentId == nil {
+		return nil, grpc.Errorf(codes.InvalidArgument, "IncidentId field was empty")
+	}
+	// Convert the base36 IncidentId to an int64
+	linkID, err := strconv.ParseInt(strings.TrimPrefix(num, "0."), 36, 64)
+	if err != nil {
+		return nil, grpc.Errorf(codes.InvalidArgument, "IncidentId should be a base36 string")
+	}
+	linkIDString := strconv.FormatInt(linkID, 10)
+	return &dashpb.GetIncidentLinkResponse{
+		IncidentLink: fmt.Sprintf("a/i/%s", linkIDString),
 	}, nil
 }

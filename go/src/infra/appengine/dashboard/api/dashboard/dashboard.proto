@@ -10,6 +10,7 @@ package dashboard;
 service ChopsServiceStatus {
   rpc UpdateOpenIncidents (UpdateOpenIncidentsRequest) returns (UpdateOpenIncidentsResponse) {}
   rpc GetAllServicesData (GetAllServicesDataRequest) returns (GetAllServicesDataResponse){}
+  rpc GetIncidentLink (GetIncidentLinkRequest) returns (GetIncidentLinkResponse){}
 }
 
 enum Severity {
@@ -35,6 +36,14 @@ message GetAllServicesDataRequest {
 message GetAllServicesDataResponse {
   repeated ChopsService services = 1;
   repeated ChopsService nonsla_services = 2;
+}
+
+message GetIncidentLinkRequest {
+  string incident_id = 1;
+}
+
+message GetIncidentLinkResponse {
+  string incident_link = 1;
 }
 
 message ChopsIncident {
