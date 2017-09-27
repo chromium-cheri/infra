@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f6a3d28_0ad5a187",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-27T00:17:09Z",
+      "side": 1,
+      "message": "case",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 9
+      },
+      "revId": "f1e6a2f7340ef05c08372d7dbb74f3a419a744dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd954a5e_813cc035",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-27T00:17:09Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 23
+      },
+      "revId": "f1e6a2f7340ef05c08372d7dbb74f3a419a744dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cafc44c_0a66be41",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-27T00:17:09Z",
+      "side": 1,
+      "message": "this will break if the line above returns None.",
+      "range": {
+        "startLine": 466,
+        "startChar": 21,
+        "endLine": 467,
+        "endChar": 72
+      },
+      "revId": "f1e6a2f7340ef05c08372d7dbb74f3a419a744dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95b90920_a831cc2c",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-27T00:17:09Z",
+      "side": 1,
+      "message": "if processed_content is falsy, output_json_hash will also be falsy, no need to check both (if issue with line 466 is fixed)",
+      "range": {
+        "startLine": 468,
+        "startChar": 5,
+        "endLine": 468,
+        "endChar": 51
+      },
+      "revId": "f1e6a2f7340ef05c08372d7dbb74f3a419a744dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
