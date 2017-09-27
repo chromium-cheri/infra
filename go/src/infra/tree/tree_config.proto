@@ -1,0 +1,36 @@
+// Schemas for tree configs.
+
+syntax = "proto3";
+
+package tree;
+
+// Configuration options specific to the Sheriff-o-Matic frontend.
+message SomCfg {
+  // A Monorail label to use for a sheriffing bug queue attached to this tree.
+  optional string bug_queue_label = 1;
+  // A list of tree names that a sheriffing view for a tree should pull from.
+  // The terminology here is a little weird since a "Sheriff-o-Matic tree" can
+  // technically pull from more than one "Gatekeeper/Analyzer tree".
+  repeated string alert_streams = 2;
+}
+
+// A single tree configuration.
+message Tree {
+  // A unique string key to mark a specific tree. Should be lowercase and use
+  // only URL-safe characters.
+  required string name = 1;
+  // A fancier display name for the tree, which can include spaces,
+  // capitalization, and any other string fanciness.
+  optional string display_name = 2;
+  // If this is set, then Sheriff-o-Matic will load the tree into its UI and
+  // search for alerts.
+  optional SomCfg som_config = 3;
+  // A URL for the Tree-Status app attached to this tree. This should
+  // eventually be replaced once we consolidate the Tree-Status app.
+  optional string status_url = 4;
+}
+
+message TreeCfg {
+  // All of the trees in this configuration.
+  repeated Tree trees = 1;
+}
