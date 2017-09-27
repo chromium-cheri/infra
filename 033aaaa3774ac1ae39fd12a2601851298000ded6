@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb9e6633_30e0bc27",
+        "filename": "go/src/infra/tree/tree_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-09-27T21:27:52Z",
+      "side": 1,
+      "message": "Just checking, but http://go/protostyle should be followed here. Looks fine at a first glance to me, but an FYI if you didn\u0027t know about it.",
+      "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bbd0364_987482f0",
+        "filename": "go/src/infra/tree/tree_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-09-27T21:27:52Z",
+      "side": 1,
+      "message": "AFAIK, you never actually use required in protos. I think in proto3 you leave off the optional in front of everything, and just put required in the comments. I don\u0027t exactly know why; someone else on the foundations team could probably point to something explaining why this is convention.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
