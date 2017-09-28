@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f166ea25_c57b57f6",
+        "filename": "go/src/infra/config/tree/tree_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-28T18:17:22Z",
+      "side": 1,
+      "message": "without a repo URL, one cannot determine what tree a given CL belongs to. We can solve it by adding repo URL here and ensuring that repo URLs are unique.\n\nAn alternative is to map repo URLs to trees (as opposed to mapping trees to repo URLs). For example, a file \"/TREE\" in master branch contains the name of the tree. However it would be harder to ensure the 1:1 mapping because the mapping would be spread out in different places.",
+      "revId": "26ccdc3ea4f0854bb9456431252ee58f3ace44c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a3340bc_17dcef9e",
+        "filename": "go/src/infra/config/tree/tree_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-28T18:17:22Z",
+      "side": 1,
+      "message": "IMO ideally this should be a project-level config because a particular tree is project-specific. For example, a chromium tree that points to chromium-status.appspot.com is chromium specific, thus it should be defined in chromium repo (https://chromium.googlesource.com/chromium/src/+/infra/config/) as opposed to a global repo (https://chrome-internal.googlesource.com/infradata/config/+/master/configs/). If V8 wants to use SoM, what would be the best place to define v8-specific trees? I think the best place is a v8-specific place (https://chromium.googlesource.com/v8/v8/+/infra/config/), as opposed to the global repo. Same goes for WebRTC (https://webrtc.googlesource.com/src/+/infra/config) and maybe even infra.\n\nThis way each project defines its trees they are interested in. A v8 infra person own their tree config in their repo, and chromium infra people manage their tree config in their repo.\n\nSoM would become closer to a multi-tenant application. I understand that currently it may not be and making it multi-tenant would take time and not necessarily a priority, but let\u0027s consider designing configs in a way we can make SoM multi-tenant later in case it is so useful that different projects want to use it.\n\nNote, however, that supporting project-level configs means just a tree name does not identify a tree. A tuple (project id, tree name) does. I don\u0027t know SoM codebase, but if there is something that assumes that a tree name identifies a tree, making configs project-level would imply changing those assumptions.\n\n--\n\nAt least, this is the recommended usage of luci-config. All luci services use configs this way. \nIn most of interactions with a LUCI service, the service knows what is the current project id, e.g. they know that a particular build belongs to Chromium, as opposed to V8. If tree config is a service-level config, LUCI services wouldn\u0027t be able to determine the trees of the current LUCI project.\n\nWDYT?",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "26ccdc3ea4f0854bb9456431252ee58f3ace44c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
