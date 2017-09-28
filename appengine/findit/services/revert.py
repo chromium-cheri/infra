@@ -41,11 +41,17 @@ _DEFAULT_AUTO_COMMIT_DAILY_THRESHOLD = 4
 _DEFAULT_CULPRIT_COMMIT_LIMIT_HOURS = 24
 
 # List of emails of auto rollers.
-_AUTO_ROLLER_EMAILS = ['skia-deps-roller@chromium.org',
-                       'catapult-deps-roller@chromium.org',
-                       'pdfium-deps-roller@chromium.org',
-                       'v8-autoroll@chromium.org',
-                       'ios-autoroll@chromium.org']
+_AUTO_ROLLER_EMAILS = [
+    'skia-deps-roller@chromium.org', 'catapult-deps-roller@chromium.org',
+    'pdfium-deps-roller@chromium.org', 'v8-autoroll@chromium.org',
+    'ios-autoroll@chromium.org'
+]
+
+# List of current Findit team members.
+_FINDIT_MEMBER = [
+    'stgao@chromium.org', 'chanli@chromium.org', 'lijeffrey@chromium.org',
+    'robertocn@chromium.org', 'wylieb@chromium.org'
+]
 
 
 @ndb.transactional
@@ -83,6 +89,38 @@ def _UpdateCulprit(repo_name,
 
   culprit.put()
   return culprit
+
+
+def _AddReviewers(revision, culprit_key, codereview, revert_change_id,
+                  revert_type):
+  culprit_link = ('https://findit-for-me.appspot.com/waterfall/culprit?key=%s' %
+                  culprit_key)
+  bug_link = ('https://bugs.chromium.org/p/chromium/issues/entry?'
+              'status=Available&labels=Test-Findit-Wrong&'
+              'components=Tools>Test>FindIt&summary=Wrongly blame %s&'
+              'comment=Detail is %s') % (revision, culprit_link)
+  template = textwrap.dedent("""
+        Sheriffs, CL owner or CL reviewers:
+        Please confirm%sthis revert if it is correct.
+        If it is a false positive, please close it and report the false positive
+        at %s.""")
+  reviewers = rotations.current_sheriffs()
+
+  if revert_type == 'create':
+    # Findit only creates the revert but doesn't intend to submit it.
+    # This should only be used when auto_commit is disabled.
+    message = template % (' and "Quick L-G-T-M & CQ" ', bug_link)
+  elif revert_type == 'submit':
+    # Findit submits the revert successfully. Add sheriffs to confirm the
+    # revert is correct.
+    message = template % (' ', bug_link)
+  else:
+    # Findit failed to submit the revert. Notifies Findit team to debug.
+    reviewers = _FINDIT_MEMBER
+    message = textwrap.dedent("""
+        Failed to submit the revert of %s.""") % revision
+
+  return codereview.AddReviewers(revert_change_id, reviewers, message)
 
 
 ###################### Functions to create a revert. ######################
@@ -260,21 +298,17 @@ def RevertCulprit(repo_name, revision):
     _UpdateCulprit(repo_name, revision, None, revert_cl=revert_cl)
 
   # 3. Add reviewers.
-  sheriffs = rotations.current_sheriffs()
-  message = textwrap.dedent("""
-      Sheriffs, CL owner or CL reviewers:
-      Please confirm and "Quick L-G-T-M & CQ" this revert if it is correct.
-      If it is a false positive, please close it.
-      Findit (https://goo.gl/kROfz5) identified the original CL as the culprit
-      for failures in the build cycles as shown on:
-      https://findit-for-me.appspot.com/waterfall/culprit?key=%s""") % (
-      culprit.key.urlsafe())
-  success = codereview.AddReviewers(revert_change_id, sheriffs, message)
-  if not success:  # pragma: no cover
-    _UpdateCulprit(repo_name, revision, status.ERROR)
-    logging.error('Failed to add reviewers for revert of'
-                  ' culprit %s/%s' % (repo_name, revision))
-    return ERROR
+  # If Findit cannot commit the revert, add sheriffs as reviewers and ask them
+  # to 'LGTM' and commit the revert.
+  if not waterfall_config.GetActionSettings().get('commit_gerrit_revert'):
+    success = _AddReviewers(revision,
+                            culprit.key.urlsafe(), codereview, revert_change_id,
+                            'create')
+    if not success:  # pragma: no cover
+      _UpdateCulprit(repo_name, revision, status.ERROR)
+      logging.error('Failed to add reviewers for revert of'
+                    ' culprit %s/%s' % (repo_name, revision))
+      return ERROR
   _UpdateCulprit(repo_name, revision, revert_status=status.COMPLETED)
   return CREATED_BY_FINDIT
 
@@ -405,8 +439,13 @@ def CommitRevert(repo_name, revision, revert_status, pipeline_id):
   committed = codereview.SubmitRevert(revert_change_id)
 
   if committed:
+    _AddReviewers(revision,
+                  culprit.key.urlsafe(), codereview, revert_change_id, 'submit')
     _UpdateCulprit(
         repo_name, revision, revert_submission_status=status.COMPLETED)
+
   else:
+    _AddReviewers(revision,
+                  culprit.key.urlsafe(), codereview, revert_change_id, 'error')
     _UpdateCulprit(repo_name, revision, revert_submission_status=status.ERROR)
   return committed
