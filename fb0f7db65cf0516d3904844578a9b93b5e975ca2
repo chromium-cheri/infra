@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fde28665_0d9a9bc0",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-28T22:05:39Z",
+      "side": 1,
+      "message": "what if you move this out to a separate function to avoid Update growing in case we add more monitoring later on?\n\ne.g.\n\ndef _RecordCompletion():\n  if self.end_time and self.start_time:\n    ...\n    monitoring.analysis_durations.add(...)\n\n\nif arg \u003d\u003d \u0027end_time\u0027 and value:\n  _RecordCompletion()",
+      "range": {
+        "startLine": 461,
+        "startChar": 4,
+        "endLine": 468,
+        "endChar": 8
+      },
+      "revId": "fb0f7db65cf0516d3904844578a9b93b5e975ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28b4fdf9_ec87a465",
+        "filename": "appengine/findit/waterfall/flake/finish_build_analysis_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-28T22:05:39Z",
+      "side": 1,
+      "message": "Can you please put a TODO here to use .Update instead of setting each field? Reference bug https://bugs.chromium.org/p/chromium/issues/detail?id\u003d769948?",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 6
+      },
+      "revId": "fb0f7db65cf0516d3904844578a9b93b5e975ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f56a3356_5d3dca2f",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-28T22:05:39Z",
+      "side": 1,
+      "message": "can you please put a TODO before this to use .Update instead of setting each field like this?\n\nTracking bug https://bugs.chromium.org/p/chromium/issues/detail?id\u003d769948",
+      "range": {
+        "startLine": 216,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 6
+      },
+      "revId": "fb0f7db65cf0516d3904844578a9b93b5e975ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
