@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "405bbf13_846b8414",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-28T18:43:16Z",
+      "side": 1,
+      "message": "Yeah since these values should not change too often so I just hard code them instead of putting them in config. Or is there other approach?",
+      "parentUuid": "b4013a71_9a207b71",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "5275db5a80deda39c555630c3360f2073ba2a99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ddd18a40_91f680a2",
         "filename": "appengine/findit/services/revert.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "5275db5a80deda39c555630c3360f2073ba2a99d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a04be615_1f577b3e",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-28T18:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddd18a40_91f680a2",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "5275db5a80deda39c555630c3360f2073ba2a99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d71bf795_4720c666",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-28T18:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d73900f0_3e26617d",
+      "range": {
+        "startLine": 104,
+        "startChar": 22,
+        "endLine": 104,
+        "endChar": 24
+      },
+      "revId": "5275db5a80deda39c555630c3360f2073ba2a99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "303d2a47_d911a80b",
         "filename": "appengine/findit/services/revert.py",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ddc60a8f_c4989b33",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-28T18:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "303d2a47_d911a80b",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 11
+      },
+      "revId": "5275db5a80deda39c555630c3360f2073ba2a99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "509f0f41_b2dcad74",
         "filename": "appengine/findit/services/test/revert_test.py",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "5275db5a80deda39c555630c3360f2073ba2a99d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0045cded_83728ea2",
+        "filename": "appengine/findit/services/test/revert_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-28T18:43:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "509f0f41_b2dcad74",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 49
+      },
+      "revId": "5275db5a80deda39c555630c3360f2073ba2a99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
