@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "78958160_4ed68b92",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-28T20:35:04Z",
+      "side": 1,
+      "message": "Thanks for the clarification! I just made a change where we only increment the metric if the culprit key is set.",
+      "parentUuid": "6e560d58_da10e06b",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 10
+      },
+      "revId": "c722b3f578e6635cb4d8c9a7f55a84549aeb48e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acb3209e_c0901927",
         "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
         "patchSetId": 2
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "See my comment above, it might clear up some things. I\u0027ll leave the ultimate decision to you, just wanted to give you some context on when/where this is called.",
       "parentUuid": "64976fa5_7d6dd5dd",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 167,
+        "endChar": 6
+      },
+      "revId": "c722b3f578e6635cb4d8c9a7f55a84549aeb48e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d860f466_7fd1fc24",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-28T20:35:04Z",
+      "side": 1,
+      "message": "Understood, cytal at the latest patch?",
+      "parentUuid": "d67dead5_7f92c2ec",
       "range": {
         "startLine": 164,
         "startChar": 4,
