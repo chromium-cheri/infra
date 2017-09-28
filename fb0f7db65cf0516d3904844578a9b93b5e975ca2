@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "cab9b2d8_8d182986",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-28T23:20:34Z",
+      "side": 1,
+      "message": "hm, this seems not a good idea. waterfall/ should depends on model/ instead.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "fb0f7db65cf0516d3904844578a9b93b5e975ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ac202e8_83b65c0b",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-28T23:20:34Z",
+      "side": 1,
+      "message": "This seems too tricky.",
+      "range": {
+        "startLine": 455,
+        "startChar": 11,
+        "endLine": 455,
+        "endChar": 28
+      },
+      "revId": "fb0f7db65cf0516d3904844578a9b93b5e975ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fde28665_0d9a9bc0",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 2
@@ -18,6 +64,75 @@
         "startChar": 4,
         "endLine": 468,
         "endChar": 8
+      },
+      "revId": "fb0f7db65cf0516d3904844578a9b93b5e975ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cb24571_0f246a3c",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-28T23:20:34Z",
+      "side": 1,
+      "message": "Let\u0027s move this to the corresponding code in waterfall/ or services/ side.",
+      "range": {
+        "startLine": 461,
+        "startChar": 4,
+        "endLine": 468,
+        "endChar": 8
+      },
+      "revId": "fb0f7db65cf0516d3904844578a9b93b5e975ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eee76465_43863c43",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-28T23:20:34Z",
+      "side": 1,
+      "message": "This is only for Heuristic analysis, should we classify it as well different from try-job-based one?",
+      "range": {
+        "startLine": 890,
+        "startChar": 4,
+        "endLine": 890,
+        "endChar": 47
+      },
+      "revId": "fb0f7db65cf0516d3904844578a9b93b5e975ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47e20035_004956eb",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-28T23:20:34Z",
+      "side": 1,
+      "message": "single quote. Same for other occurrences.",
+      "range": {
+        "startLine": 904,
+        "startChar": 30,
+        "endLine": 904,
+        "endChar": 31
       },
       "revId": "fb0f7db65cf0516d3904844578a9b93b5e975ca2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -64,6 +179,29 @@
         "startChar": 4,
         "endLine": 227,
         "endChar": 6
+      },
+      "revId": "fb0f7db65cf0516d3904844578a9b93b5e975ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaafc878_a746f7b9",
+        "filename": "appengine/findit/waterfall/monitoring.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-28T23:20:34Z",
+      "side": 1,
+      "message": "To be more specific \"analysis-durations\"?",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 21
       },
       "revId": "fb0f7db65cf0516d3904844578a9b93b5e975ca2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
