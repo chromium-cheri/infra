@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb78439e_baab6221",
+        "filename": "appengine/predator/analysis/component_classifier.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-28T23:50:27Z",
+      "side": 1,
+      "message": "Why not just support the case without the suffix and strip the suffix at #57?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 64
+      },
+      "revId": "05e951a27eb68bd6f1397864273a3f2736c08be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
