@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f725ed02_0026f31c",
+        "filename": "packages/mac_toolchain/mac_toolchain/__init__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-09-28T19:57:48Z",
+      "side": 1,
+      "message": "__init__.py is special in a sense that it defines the \"public\" attributes of a module. While Python doesn\u0027t enforce it, it\u0027s a good practice to use only methods and classes exported through __init__.py, and treat everything else as internal implementation detail of a module.",
+      "parentUuid": "f2c99972_9cb30eb9",
+      "revId": "dbe1b064e33ed7a68f8c8f9b677968bf94088485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e3144e5_3f6e3c07",
         "filename": "packages/mac_toolchain/mac_toolchain/package_impl.py",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "dbe1b064e33ed7a68f8c8f9b677968bf94088485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb5f4753_d7409055",
+        "filename": "packages/mac_toolchain/mac_toolchain/package_impl.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-09-28T19:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e3144e5_3f6e3c07",
+      "revId": "dbe1b064e33ed7a68f8c8f9b677968bf94088485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "89253a89_d0045b84",
+        "filename": "packages/mac_toolchain/mac_toolchain/test/__init__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-09-28T19:57:48Z",
+      "side": 1,
+      "message": "Probably not anymore, but in the past we had problems with empty files in repos (something with CQ, maybe Rietveld [RIP], maybe trybots - I forgot). Just in case, I have a habbit of adding at least something to the file :-)",
+      "parentUuid": "0155ec07_5dd869e7",
+      "revId": "dbe1b064e33ed7a68f8c8f9b677968bf94088485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3a0fa95_2492f0e2",
         "filename": "packages/mac_toolchain/mac_toolchain/test/common_test.py",
         "patchSetId": 7
@@ -67,6 +121,24 @@
       "revId": "dbe1b064e33ed7a68f8c8f9b677968bf94088485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "042c2320_5c53f565",
+        "filename": "packages/mac_toolchain/mac_toolchain/test/common_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-09-28T19:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3a0fa95_2492f0e2",
+      "revId": "dbe1b064e33ed7a68f8c8f9b677968bf94088485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
