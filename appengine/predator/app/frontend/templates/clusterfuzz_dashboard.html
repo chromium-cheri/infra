@@ -6,7 +6,13 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
   <style type="text/css">
     .truncated {
-      max-width: 120px;
+      max-width: 100px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .truncated_long {
+      max-width: 400px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -191,12 +197,12 @@
             </td>
             <td>{{ crash.crash_type }}</td>
             <td>
-              <a href="./result-feedback?key={{crash.key}}" target="_blank"><pre>{{crash.signature}}</pre></a>
+              <a href="./result-feedback?key={{crash.key}}" target="_blank"><pre class="truncated_long">{{crash.signature}}</pre></a>
             </td>
             <td>{{ crash.commits }}</td>
             <td>{{ crash.platform }}</td>
-            <td class="truncated">{{ crash.job_type }}</td>
-            <td>{{ crash.error_name }}</td>
+            <td>{{ crash.job_type }}</td>
+            <td class="truncated">{{ crash.error_name }}</td>
             <td>
             {% if crash.suspected_cls %}
               {% for suspected_cl in crash.suspected_cls %}
