@@ -321,7 +321,9 @@ class MasterFlakeAnalysisTest(TestCase):
 
   def testUpdate(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
-    analysis.Update(status=analysis_status.COMPLETED)
+    analysis.start_time = datetime(2017, 6, 26, 20)
+    analysis.Update(
+        status=analysis_status.COMPLETED, end_time=datetime(2017, 6, 26, 23))
     self.assertEqual(analysis_status.COMPLETED, analysis.status)
 
   def testUpdateSameValue(self):
