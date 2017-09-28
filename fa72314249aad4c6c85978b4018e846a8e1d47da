@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e886b8ae_473dcdbc",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-28T15:15:18Z",
+      "side": 1,
+      "message": "i believe this is not how this library is supposed to be used. There should be a group in chrome-infra-auth that should contain \"bot:*\" and this code should check membership of the group. All bots are required to be in the whitelist.",
+      "revId": "fa72314249aad4c6c85978b4018e846a8e1d47da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "493d917b_fc9c5f0a",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-28T15:15:18Z",
+      "side": 1,
+      "message": "1) it is not a handler\u0027s responsibility to check if the protocol was HTTP\n2) unnecessary, app.yaml already disallows HTTP",
+      "revId": "fa72314249aad4c6c85978b4018e846a8e1d47da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "948137c2_5094bfe6",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-28T15:15:18Z",
+      "side": 1,
+      "message": "this conditionally overrides c variable that is used in the rest of this function depending on whether real bigquery is enabled or not. I think we should either unconditionally override it in the beginning of the function or not at all.\n\nplease either inline (preferred) or define a new variable:\n\n  c :\u003d appengine.WithContext(c, h.r)`",
+      "range": {
+        "startLine": 455,
+        "startChar": 3,
+        "endLine": 455,
+        "endChar": 4
+      },
+      "revId": "fa72314249aad4c6c85978b4018e846a8e1d47da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
