@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b4013a71_9a207b71",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-28T06:23:32Z",
+      "side": 1,
+      "message": "I am ok with this if there is no other approach that will accomplish the same goal without hardcoding a list of emails.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "5275db5a80deda39c555630c3360f2073ba2a99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ddd18a40_91f680a2",
         "filename": "appengine/findit/services/revert.py",
         "patchSetId": 1
@@ -18,6 +41,75 @@
         "startChar": 0,
         "endLine": 54,
         "endChar": 1
+      },
+      "revId": "5275db5a80deda39c555630c3360f2073ba2a99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d73900f0_3e26617d",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-28T06:23:32Z",
+      "side": 1,
+      "message": "add the surrounding spaces here, rather than in the string being inserted.",
+      "range": {
+        "startLine": 104,
+        "startChar": 22,
+        "endLine": 104,
+        "endChar": 24
+      },
+      "revId": "5275db5a80deda39c555630c3360f2073ba2a99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "303d2a47_d911a80b",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-28T06:23:32Z",
+      "side": 1,
+      "message": "Is there an assumption that the cl owner and reviewers are already cc\u0027d in the revert? If so, let\u0027s just state it in a comment.",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 11
+      },
+      "revId": "5275db5a80deda39c555630c3360f2073ba2a99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "509f0f41_b2dcad74",
+        "filename": "appengine/findit/services/test/revert_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-28T06:23:32Z",
+      "side": 1,
+      "message": "Comment: I don\u0027t want you to change anything here, I just wanted to mention that we have many blocks like this, and I\u0027ve been told that if we can\u0027t patch what we need in two or three lines, then we should do the patching inside the testcase (using \u0027with\u0027 clause and the like) instead of having massive blocks of decorators.\n\nJust a thought.",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 49
       },
       "revId": "5275db5a80deda39c555630c3360f2073ba2a99d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
