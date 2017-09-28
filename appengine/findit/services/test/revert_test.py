@@ -50,16 +50,17 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
 
     self.mock(suspected_cl_util, 'GetCulpritInfo', MockGetCulpritInfo)
 
+  @mock.patch.object(waterfall_config, 'GetActionSettings', return_value={})
   @mock.patch.object(
       time_util, 'GetUTCNow', return_value=datetime(2017, 2, 1, 16, 0, 0))
   @mock.patch.object(_CODEREVIEW, 'PostMessage', return_value=True)
-  @mock.patch.object(_CODEREVIEW, 'AddReviewers', return_value=True)
   @mock.patch.object(rotations, 'current_sheriffs', return_value=['a@b.com'])
   @mock.patch.object(
       codereview_util, 'GetCodeReviewForReview', return_value=_CODEREVIEW)
+  @mock.patch.object(_CODEREVIEW, 'AddReviewers', return_value=True)
   @mock.patch.object(_CODEREVIEW, 'CreateRevert')
   @mock.patch.object(_CODEREVIEW, 'GetClDetails')
-  def testRevertCLSucceed(self, mock_fn, mock_revert, *_):
+  def testRevertCLSucceed(self, mock_fn, mock_revert, mock_add, *_):
     repo_name = 'chromium'
     revision = 'rev1'
     commit_position = 123
@@ -89,7 +90,19 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
         https://findit-for-me.appspot.com/waterfall/culprit?key=%s\n
         Sample Failed Build: %s""") % (commit_position, culprit.key.urlsafe(),
                                        buildbot.CreateBuildUrl('m', 'b', '1'))
-    mock_revert.assert_called_with(reason, self.review_change_id, '20001')
+    mock_revert.assert_called_once_with(reason, self.review_change_id, '20001')
+
+    bug_link = ('https://bugs.chromium.org/p/chromium/issues/entry?'
+                'status=Available&labels=Test-Findit-Wrong&'
+                'components=Tools>Test>FindIt&summary=Wrongly blame %s&'
+                'comment=Detail is https://findit-for-me.appspot.com/waterfall/'
+                'culprit?key=%s') % (revision, culprit.key.urlsafe())
+    message = textwrap.dedent("""
+        Sheriffs, CL owner or CL reviewers:
+        Please confirm and "Quick L-G-T-M & CQ" this revert if it is correct.
+        If it is a false positive, please close it and report the false positive
+        at %s.""") % bug_link
+    mock_add.assert_called_once_with('54321', ['a@b.com'], message)
 
   @mock.patch.object(
       codereview_util, 'GetCodeReviewForReview', return_value=_CODEREVIEW)
@@ -118,6 +131,7 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
     self.assertIsNone(culprit.revert_cl)
     self.assertIsNone(culprit.revert_pipeline_id)
 
+  @mock.patch.object(waterfall_config, 'GetActionSettings', return_value={})
   @mock.patch.object(_CODEREVIEW, 'PostMessage', return_value=True)
   @mock.patch.object(_CODEREVIEW, 'AddReviewers', return_value=False)
   @mock.patch.object(rotations, 'current_sheriffs', return_value=['a@b.com'])
@@ -370,9 +384,11 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
       time_util, 'GetUTCNow', return_value=datetime(2017, 2, 1, 5, 0, 0))
   @mock.patch.object(
       codereview_util, 'GetCodeReviewForReview', return_value=_CODEREVIEW)
+  @mock.patch.object(rotations, 'current_sheriffs', return_value=['a@b.com'])
+  @mock.patch.object(_CODEREVIEW, 'AddReviewers', return_value=True)
   @mock.patch.object(_CODEREVIEW, 'SubmitRevert')
   @mock.patch.object(_CODEREVIEW, 'GetClDetails')
-  def testSubmitRevertFailed(self, mock_fn, mock_commit, *_):
+  def testSubmitRevertFailed(self, mock_fn, mock_commit, mock_add, *_):
     repo_name = 'chromium'
     revision = 'rev1'
     commit_position = 123
@@ -397,10 +413,14 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
                                     'pipeline_id')
 
     self.assertFalse(committed)
-    mock_commit.assert_called_with(revert_change_id)
+    mock_commit.assert_called_once_with(revert_change_id)
 
     culprit = WfSuspectedCL.Get(repo_name, revision)
     self.assertEqual(culprit.revert_submission_status, status.ERROR)
+    message = textwrap.dedent("""
+      Failed to submit the revert of rev1.""")
+    mock_add.assert_called_once_with(revert_change_id, revert._FINDIT_MEMBER,
+                                     message)
 
   @mock.patch.object(
       time_util, 'GetUTCNow', return_value=datetime(2017, 2, 4, 5, 0, 0))
@@ -441,9 +461,11 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
       time_util, 'GetUTCNow', return_value=datetime(2017, 2, 1, 5, 0, 0))
   @mock.patch.object(
       codereview_util, 'GetCodeReviewForReview', return_value=_CODEREVIEW)
+  @mock.patch.object(rotations, 'current_sheriffs', return_value=['a@b.com'])
+  @mock.patch.object(_CODEREVIEW, 'AddReviewers', return_value=True)
   @mock.patch.object(_CODEREVIEW, 'SubmitRevert')
   @mock.patch.object(_CODEREVIEW, 'GetClDetails')
-  def testSubmitRevertSucceed(self, mock_fn, mock_commit, *_):
+  def testSubmitRevertSucceed(self, mock_fn, mock_commit, mock_add, *_):
     repo_name = 'chromium'
     revision = 'rev1'
     commit_position = 123
@@ -471,7 +493,19 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
     culprit = WfSuspectedCL.Get(repo_name, revision)
     self.assertEqual(culprit.revert_submission_status, status.COMPLETED)
 
-    mock_commit.assert_called_with(revert_change_id)
+    mock_commit.assert_called_once_with(revert_change_id)
+
+    bug_link = ('https://bugs.chromium.org/p/chromium/issues/entry?'
+                'status=Available&labels=Test-Findit-Wrong&'
+                'components=Tools>Test>FindIt&summary=Wrongly blame %s&'
+                'comment=Detail is https://findit-for-me.appspot.com/waterfall/'
+                'culprit?key=%s') % (revision, culprit.key.urlsafe())
+    message = textwrap.dedent("""
+        Sheriffs, CL owner or CL reviewers:
+        Please confirm this revert if it is correct.
+        If it is a false positive, please close it and report the false positive
+        at %s.""") % bug_link
+    mock_add.assert_called_once_with(revert_change_id, ['a@b.com'], message)
 
   def testUpdateCulprit(self):
     repo_name = 'chromium'
@@ -492,18 +526,19 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
     revert_status = revert.CREATED_BY_FINDIT
     pipeline_id = 'pipeline_id'
     mock_info.return_value = {
-          'commit_position': self.culprit_commit_position,
-          'code_review_url': self.culprit_code_review_url,
-          'review_server_host': self.review_server_host,
-          'review_change_id': self.review_change_id,
-          'author': {
-              'email': 'v8-autoroll@chromium.org'
-          }
-      }
+        'commit_position': self.culprit_commit_position,
+        'code_review_url': self.culprit_code_review_url,
+        'review_server_host': self.review_server_host,
+        'review_change_id': self.review_change_id,
+        'author': {
+            'email': 'v8-autoroll@chromium.org'
+        }
+    }
     culprit = WfSuspectedCL.Create(repo_name, revision, 123)
     culprit.revert_cl = RevertCL()
     culprit.revert_status = status.COMPLETED
     culprit.put()
 
-    self.assertFalse(revert._ShouldCommitRevert(
-        repo_name, revision, revert_status, pipeline_id))
+    self.assertFalse(
+        revert._ShouldCommitRevert(repo_name, revision, revert_status,
+                                   pipeline_id))
