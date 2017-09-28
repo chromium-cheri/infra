@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2bf7cf3a_24fad022",
+        "filename": "appengine/findit/waterfall/flake/heuristic_analysis_util.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-28T22:55:17Z",
+      "side": 1,
+      "message": "Hm, the order in function is still the reversed of the order under \"Args\".",
+      "parentUuid": "7d835d4d_8aa494b1",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 18
+      },
+      "revId": "67c8db8b41dbcd4768bb4f1c83c6988577ffab12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e30cfc5a_f76d8438",
         "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
         "patchSetId": 13
