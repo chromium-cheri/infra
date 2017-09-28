@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19543aa9_8b2c6674",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-28T22:01:26Z",
+      "side": 1,
+      "message": "hm, it seems better to ask sheriffs to try again first, if they also fail, then ask them to file a bug against Findit component so that Findit rotation sheriff could investigate.\n\nWDYT?",
+      "range": {
+        "startLine": 11,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "e02dd709962f59e1218dc8fe8237271d0696bec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07d5241a_592d4e7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-28T22:01:26Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 11,
+        "startChar": 82,
+        "endLine": 11,
+        "endChar": 89
+      },
+      "revId": "e02dd709962f59e1218dc8fe8237271d0696bec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7c33a33_ee726e54",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-28T22:01:26Z",
+      "side": 1,
+      "message": "Is it a url-safe key?\n\nAdd docstrings here for function and parameters.",
+      "range": {
+        "startLine": 99,
+        "startChar": 28,
+        "endLine": 99,
+        "endChar": 39
+      },
+      "revId": "e02dd709962f59e1218dc8fe8237271d0696bec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acad6bd5_1fd94f1e",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-28T22:01:26Z",
+      "side": 1,
+      "message": "For this case, it is more of:\n1. if it is correct, it\u0027s appreciated that someone gives a +1. This makes it easier for us to track metrics.\n2. if it is false positive, someone should revert and file a bug. But what if later Findit reverts the revert (by sheriff) of the revert (by Findit). We have a flag to disable it right? For flags, Gerrit seems to use \":\" instead of \"\u003d\" as separator.",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 30
+      },
+      "revId": "e02dd709962f59e1218dc8fe8237271d0696bec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d866ea68_2f2134d8",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-28T22:01:26Z",
+      "side": 1,
+      "message": "See my comment above.",
+      "range": {
+        "startLine": 126,
+        "startChar": 42,
+        "endLine": 126,
+        "endChar": 62
+      },
+      "revId": "e02dd709962f59e1218dc8fe8237271d0696bec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
