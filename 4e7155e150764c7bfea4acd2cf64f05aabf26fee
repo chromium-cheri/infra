@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "609940e0_1889ebd2",
+        "filename": "appengine/predator/analysis/project.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-28T23:36:25Z",
+      "side": 1,
+      "message": "you may try :\nreturn file_path and any(r.match(file_path) for r in self.path_regexes)\n\nSame for below.",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "4e7155e150764c7bfea4acd2cf64f05aabf26fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
