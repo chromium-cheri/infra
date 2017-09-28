@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2c99972_9cb30eb9",
+        "filename": "packages/mac_toolchain/mac_toolchain/__init__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1205294
+      },
+      "writtenOn": "2017-09-28T02:39:22Z",
+      "side": 1,
+      "message": "I think these init configs could make it easier to be called in the \u0027shim\u0027. But I wonder if it\u0027s OK to keep this way, since in google python style seems like the imports are for packages and modules only? \nhttps://engdoc.corp.google.com/eng/doc/devguide/py/styleguide.shtml?cl\u003dhead#imports",
+      "revId": "dbe1b064e33ed7a68f8c8f9b677968bf94088485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e3144e5_3f6e3c07",
+        "filename": "packages/mac_toolchain/mac_toolchain/package_impl.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1205294
+      },
+      "writtenOn": "2017-09-28T02:39:22Z",
+      "side": 1,
+      "message": "nit: Add 2 blank lines here",
+      "revId": "dbe1b064e33ed7a68f8c8f9b677968bf94088485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0155ec07_5dd869e7",
+        "filename": "packages/mac_toolchain/mac_toolchain/test/__init__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1205294
+      },
+      "writtenOn": "2017-09-28T02:39:22Z",
+      "side": 1,
+      "message": "Since this file is empty, do we need it?",
+      "revId": "dbe1b064e33ed7a68f8c8f9b677968bf94088485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3a0fa95_2492f0e2",
+        "filename": "packages/mac_toolchain/mac_toolchain/test/common_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1205294
+      },
+      "writtenOn": "2017-09-28T02:39:22Z",
+      "side": 1,
+      "message": "nit: leave 1 blank line above between the class line and the first method. Same to other files.",
+      "revId": "dbe1b064e33ed7a68f8c8f9b677968bf94088485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
