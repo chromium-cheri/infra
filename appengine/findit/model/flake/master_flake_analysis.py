@@ -14,6 +14,7 @@ from model.base_analysis import BaseAnalysis
 from model.base_build_model import BaseBuildModel
 from model.base_triaged_model import TriagedModel
 from model.flake.flake_swarming_task import FlakeSwarmingTaskData
+from waterfall import monitoring
 
 
 class DataPoint(ndb.Model):
@@ -444,15 +445,27 @@ class MasterFlakeAnalysis(BaseAnalysis, BaseBuildModel, VersionedModel,
       try_job_status (int): The status of try job/culprit analysis.
     """
     any_changes = False
+    record_completion = False
 
     for arg, value in kwargs.iteritems():
       current_value = getattr(self, arg, None)
       if current_value != value:
         setattr(self, arg, value)
         any_changes = True
+        if arg == 'end_time' and value:
+          record_completion = True
 
     if any_changes:
       self.put()
+
+    if record_completion and self.end_time and self.start_time:
+      duration = self.end_time - self.start_time
+      status = result_status.RESULT_STATUS_TO_DESCRIPTION.get(
+          self.result_status, "no result")
+      monitoring.analysis_durations.add(duration.total_seconds(), {
+          'type': 'flake',
+          'result': status,
+      })
 
   # The original build/step/test in which a flake actually occurred.
   # A CQ trybot step has to be mapped to a Waterfall buildbot step.

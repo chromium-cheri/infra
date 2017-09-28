@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 import copy
+from datetime import datetime
 import mock
 
 from google.appengine.ext import ndb
@@ -841,6 +842,7 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(
         master_name, builder_name, master_build_number, step_name, test_name)
     analysis.status = analysis_status.COMPLETED
+    analysis.start_time = datetime(2017, 6, 26, 23)
     analysis.Save()
 
     try_job = FlakeTryJob.Create(master_name, builder_name, step_name,
@@ -884,6 +886,7 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     analysis = MasterFlakeAnalysis.Create(
         master_name, builder_name, master_build_number, step_name, test_name)
     analysis.status = analysis_status.COMPLETED
+    analysis.start_time = datetime(2017, 6, 26, 23)
     analysis.Save()
 
     try_job = FlakeTryJob.Create(master_name, builder_name, step_name,

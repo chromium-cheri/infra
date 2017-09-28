@@ -49,6 +49,7 @@ class FinishBuildAnalysisPipelineTest(wf_testcase.WaterfallTestCase):
     analysis.status = analysis_status.COMPLETED
     analysis.algorithm_parameters = copy.deepcopy(
         DEFAULT_CONFIG_DATA['check_flake_settings'])
+    analysis.start_time = datetime(2017, 6, 26, 23)
     analysis.put()
 
     task = FlakeSwarmingTask.Create(master_name, builder_name, build_number,
@@ -119,6 +120,7 @@ class FinishBuildAnalysisPipelineTest(wf_testcase.WaterfallTestCase):
   def testUpdateAnalysisResults(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.last_attempted_swarming_task_id = '12345'
+    analysis.start_time = datetime(2017, 6, 26, 23)
     finish_build_analysis_pipeline._UpdateAnalysisResults(
         analysis, 100, analysis_status.COMPLETED, None)
     self.assertEqual(analysis.suspected_flake_build_number, 100)
@@ -127,6 +129,7 @@ class FinishBuildAnalysisPipelineTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(2017, 6, 27))
   def testUpdateAnalysisResultsWithError(self, _):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.start_time = datetime(2017, 6, 26, 23)
     analysis.last_attempted_swarming_task_id = '12345'
     finish_build_analysis_pipeline._UpdateAnalysisResults(
         analysis, None, analysis_status.ERROR, {'error': 'error'})
