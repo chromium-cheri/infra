@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43373121_44da7276",
+        "filename": "appengine/findit/pipelines/compile_failure/revert_and_notify_compile_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-28T21:43:36Z",
+      "side": 1,
+      "message": "After a second thought, wondering if it is better to use master name, builder name, build number directly. Keep in mind that we want to convert parameters into an object.\n\nBut I\u0027d leave the decision to you.",
+      "range": {
+        "startLine": 40,
+        "startChar": 15,
+        "endLine": 40,
+        "endChar": 80
+      },
+      "revId": "4b3273a7f8936cfafc3b96e31dd0cf0eda792dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
