@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "24ecbc3f_70e54351",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-28T20:40:04Z",
+      "side": 1,
+      "message": "I was thinking keeping this if build_id is not provided, but I guess that\u0027s not necessary. Removed.",
+      "parentUuid": "695da3d1_7b6882d9",
+      "range": {
+        "startLine": 239,
+        "startChar": 32,
+        "endLine": 239,
+        "endChar": 64
+      },
+      "revId": "fd4af557e714d278f1cc3a74eb9179bbecbb7645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de1aa35d_aa30d591",
         "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "fd4af557e714d278f1cc3a74eb9179bbecbb7645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "495a5c1d_f95f50dd",
+        "filename": "appengine/findit/waterfall/create_revert_cl_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-28T20:40:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de1aa35d_aa30d591",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 28
+      },
+      "revId": "fd4af557e714d278f1cc3a74eb9179bbecbb7645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
