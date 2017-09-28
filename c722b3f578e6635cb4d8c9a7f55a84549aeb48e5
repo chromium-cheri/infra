@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6e560d58_da10e06b",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-28T19:28:20Z",
+      "side": 1,
+      "message": "Right now this case is -- we should update a bug but no bug is attached.\n\nFor instance this is called if an analysis fails. It\u0027s also called when a regression range is identified. Afaik this doesn\u0027t actually get called into when a culprit is identified.",
+      "parentUuid": "a7c2b41c_f1839d2a",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 10
+      },
+      "revId": "c722b3f578e6635cb4d8c9a7f55a84549aeb48e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acb3209e_c0901927",
         "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "We don\u0027t want to overly fragment the field. We only want to know what the final action taken was for the found culprit. \n\nOne further clarification that we could do would be to have two different actions:\n - \"filed_bug\"\n - \"posted_comment\"\n\nDo these make sense?",
       "parentUuid": "acb3209e_c0901927",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 167,
+        "endChar": 6
+      },
+      "revId": "c722b3f578e6635cb4d8c9a7f55a84549aeb48e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d67dead5_7f92c2ec",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-28T19:28:20Z",
+      "side": 1,
+      "message": "See my comment above, it might clear up some things. I\u0027ll leave the ultimate decision to you, just wanted to give you some context on when/where this is called.",
+      "parentUuid": "64976fa5_7d6dd5dd",
       "range": {
         "startLine": 164,
         "startChar": 4,
