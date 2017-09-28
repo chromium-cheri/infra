@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a61174c6_97bfa73f",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-28T21:46:38Z",
+      "side": 1,
+      "message": "I wonder if this is better to put earlier, e.g. before 139, which can bail out of making this call if config is set to False for updating bugs, also checking the analysis for other errors. To clarify what\u0027s being measured here, is this call purely to measure that a culprit was found but there was an error with _GetIssue specifically, and not some generic error that happened?",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 154,
+        "endChar": 10
+      },
+      "revId": "be73ddc3fa3fc00590660ceff001ab29ce709cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
