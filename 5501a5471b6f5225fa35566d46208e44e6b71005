@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f103bbc0_7e6941cd",
+        "filename": "appengine/predator/app/backend/handlers/update_repo_to_dep_path.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-28T18:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47494495_9abbc4f8",
+      "revId": "5501a5471b6f5225fa35566d46208e44e6b71005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fce9305f_a0582a12",
         "filename": "appengine/predator/app/backend/handlers/update_repo_to_dep_path.py",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "5501a5471b6f5225fa35566d46208e44e6b71005",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95c16ab4_cd963c44",
+        "filename": "appengine/predator/app/backend/handlers/update_repo_to_dep_path.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-28T18:17:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fce9305f_a0582a12",
+      "revId": "5501a5471b6f5225fa35566d46208e44e6b71005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
