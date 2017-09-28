@@ -22,6 +22,30 @@
       "revId": "4b3273a7f8936cfafc3b96e31dd0cf0eda792dd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f680b9f_8482f71a",
+        "filename": "appengine/findit/pipelines/compile_failure/revert_and_notify_compile_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-09-28T23:59:04Z",
+      "side": 1,
+      "message": "I\u0027ll leave this as is for now. since we\u0027ll do the refactoring in the near future.",
+      "parentUuid": "43373121_44da7276",
+      "range": {
+        "startLine": 40,
+        "startChar": 15,
+        "endLine": 40,
+        "endChar": 80
+      },
+      "revId": "4b3273a7f8936cfafc3b96e31dd0cf0eda792dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
