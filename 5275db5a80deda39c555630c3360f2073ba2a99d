@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5b36bdfb_370f2be2",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-28T18:50:38Z",
+      "side": 1,
+      "message": "My thoughts were to link to a list defined elsewhere, either https://chrome-infra-auth.appspot.com, or OWNERS file, or getting the members of findit-team@\n\nIf none of those is practical we could just file a low pri bug to fix it later and leave this as-is.",
+      "parentUuid": "405bbf13_846b8414",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "5275db5a80deda39c555630c3360f2073ba2a99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddd18a40_91f680a2",
         "filename": "appengine/findit/services/revert.py",
         "patchSetId": 1
