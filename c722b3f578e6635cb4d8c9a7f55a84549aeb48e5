@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8746d8e_8812fc65",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-28T18:40:29Z",
+      "side": 1,
+      "message": "Afaik this case is valid - FlakeAnalysisRequests don\u0027t need to have a bug attached to them (in the case of waterfall flakes.\n\nJeff can you confirm?",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 10
+      },
+      "revId": "c722b3f578e6635cb4d8c9a7f55a84549aeb48e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb3209e_c0901927",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-28T18:40:29Z",
+      "side": 1,
+      "message": "Since we\u0027re adding bug filing in the case where the analysis completely finishes, be more specific here. Regression range analysis notification, or something like that.",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 167,
+        "endChar": 6
+      },
+      "revId": "c722b3f578e6635cb4d8c9a7f55a84549aeb48e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
