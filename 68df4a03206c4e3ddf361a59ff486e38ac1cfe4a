@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4c95c002_10bdf97d",
+        "filename": "appengine/predator/analysis/component_classifier.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-28T18:26:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e6f00fa_f0aad876",
+      "revId": "68df4a03206c4e3ddf361a59ff486e38ac1cfe4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0edd41c0_78944cf3",
         "filename": "appengine/predator/analysis/component_classifier.py",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-09-28T01:09:52Z",
       "side": 1,
       "message": "It does seem like path endings have been complicating a lot in some of the recent CLs, and appending to this call feels a bit brittle. For the sake of this CL I wouldn\u0027t worry about it, but we may need to rethink this in general.",
+      "revId": "68df4a03206c4e3ddf361a59ff486e38ac1cfe4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b3ba1fe_1bd3f86a",
+        "filename": "appengine/predator/analysis/component_classifier.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-28T18:26:32Z",
+      "side": 1,
+      "message": "This is based on chromium DEPS format, the dep_path there don\u0027t end with \u0027/\u0027, as well as the deps from clusterfuzz, so I think we should stay consistent, even it is complicating things sometimes like this.",
+      "parentUuid": "0edd41c0_78944cf3",
       "revId": "68df4a03206c4e3ddf361a59ff486e38ac1cfe4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
