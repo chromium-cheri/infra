@@ -276,6 +276,24 @@
       "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aee60893_ed2c2f88",
+        "filename": "go/src/infra/tree/tree_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-28T17:47:37Z",
+      "side": 1,
+      "message": "Actually, I think this should probably be a service-level config. In Gatekeeper, the trees configuration is global to all of Gatekeeper, then trees (managed by clients) can each have an additional Gatekeeper config, so those would be project level configs.",
+      "parentUuid": "65cab99b_d8cbcba8",
+      "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
