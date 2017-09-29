@@ -73,7 +73,6 @@ class HttpClientAppengineTest(unittest.TestCase):
     self.assertEqual(500, status_code)
     self.assertEqual('E', content)
     mocked_GetHttpHeadersFor.assert_called_once_with('https://test')
-
     expected_headers = {'a': 'a', 'auth': 'key'}
     mocked_fetch.assert_called_once_with(
         'https://test',
@@ -83,6 +82,29 @@ class HttpClientAppengineTest(unittest.TestCase):
         deadline=timeout,
         follow_redirects=True,
         validate_certificate=True)
+
+  @mock.patch.object(
+      http_client_appengine.auth_util.Authenticator,
+      'GetHttpHeadersFor',
+      return_value={'auth': 'key'})
+  @mock.patch.object(http_client_appengine.urlfetch, 'fetch')
+  def testMetric(self, mocked_fetch, _):
+
+    class MockMetric(object):
+      increment = mock.Mock()
+
+    mock_metric = MockMetric()
+    client = http_client_appengine.HttpClientAppengine(metric=mock_metric)
+    mocked_fetch.side_effect = [
+        _Result(status_code=500, content='', headers={})
+    ]
+
+    client._Post('https://test', 'data', 60, {})
+    mock_metric.increment.assert_called_once_with({
+        'host': 'test',
+        'method': 'POST',
+        'status_code': 500
+    })
 
   @mock.patch.object(
       http_client_appengine.auth_util.Authenticator,

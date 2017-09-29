@@ -5,12 +5,15 @@
 from common import constants
 from common.waterfall import failure_type
 from gae_libs.http.http_client_appengine import HttpClientAppengine
+from libs import monitoring
 from libs import time_util
 from model.wf_build import WfBuild
 from waterfall import buildbot
 
-HTTP_CLIENT_LOGGING_ERRORS = HttpClientAppengine()
-HTTP_CLIENT_NO_404_ERROR = HttpClientAppengine(no_error_logging_statuses=[404])
+HTTP_CLIENT_LOGGING_ERRORS = HttpClientAppengine(
+    metric=monitoring.outgoing_http_requests)
+HTTP_CLIENT_NO_404_ERROR = HttpClientAppengine(
+    metric=monitoring.outgoing_http_requests, no_error_logging_statuses=[404])
 
 
 def _BuildDataNeedUpdating(build):

@@ -10,7 +10,7 @@ from google.appengine.ext import ndb
 from monorail_api import IssueTrackerAPI
 
 from gae_libs.pipeline_wrapper import BasePipeline
-from waterfall import monitoring
+from libs import monitoring
 
 
 def _GetIssue(bug_id, issue_tracker):

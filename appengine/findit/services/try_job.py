@@ -21,6 +21,7 @@ from google.appengine.ext import ndb
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 from libs import analysis_status
+from libs import monitoring
 from libs import time_util
 from model import result_status
 from model.wf_analysis import WfAnalysis
@@ -272,7 +273,7 @@ def GetCulpritInfo(failed_revisions):
   """Gets commit_positions and review urls for revisions."""
 
   git_repo = CachedGitilesRepository(
-      HttpClientAppengine(),
+      HttpClientAppengine(metric=monitoring.outgoing_http_requests),
       'https://chromium.googlesource.com/chromium/src.git')
   culprits = {}
   # TODO(crbug/767759): remove hard-coded 'chromium' when DEPS file parsing is

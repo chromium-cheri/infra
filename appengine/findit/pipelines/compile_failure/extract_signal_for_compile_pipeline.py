@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from libs import monitoring
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 from gae_libs.pipeline_wrapper import BasePipeline
 from services.compile_failure import extract_compile_signal
@@ -27,4 +28,5 @@ class ExtractSignalForCompilePipeline(BasePipeline):
     """
 
     return extract_compile_signal.ExtractSignalsForCompileFailure(
-        failure_info, HttpClientAppengine())
+        failure_info,
+        HttpClientAppengine(metric=monitoring.outgoing_http_requests))

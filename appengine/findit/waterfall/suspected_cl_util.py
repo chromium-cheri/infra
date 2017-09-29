@@ -7,6 +7,7 @@ from google.appengine.ext import ndb
 from common.waterfall import failure_type
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from gae_libs.http.http_client_appengine import HttpClientAppengine
+from libs import monitoring
 from libs import time_util
 from model import analysis_approach_type
 from model.wf_suspected_cl import WfSuspectedCL
@@ -151,7 +152,7 @@ def GetCulpritInfo(repo_name, revision):
   # TODO(stgao): get repo url at runtime based on the given repo name.
   # unused arg - pylint: disable=W0612,W0613
   repo = CachedGitilesRepository(
-      HttpClientAppengine(),
+      HttpClientAppengine(metric=monitoring.outgoing_http_requests),
       'https://chromium.googlesource.com/chromium/src.git')
   change_log = repo.GetChangeLog(revision)
   return {

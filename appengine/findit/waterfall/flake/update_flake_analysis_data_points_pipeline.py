@@ -10,6 +10,7 @@ from gae_libs.http.http_client_appengine import HttpClientAppengine
 from gae_libs.pipeline_wrapper import BasePipeline
 from gae_libs.pipeline_wrapper import pipeline
 from libs import analysis_status
+from libs import monitoring
 from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.flake.master_flake_analysis import DataPoint
 from waterfall import build_util
@@ -29,7 +30,9 @@ def _GetCommitsBetweenRevisions(start_revision, end_revision):
   Returns:
     A list of revisions sorted in order by oldest to newest.
   """
-  repo = CachedGitilesRepository(HttpClientAppengine(), _CHROMIUM_REPO_URL)
+  repo = CachedGitilesRepository(
+      HttpClientAppengine(metric=monitoring.outgoing_http_requests),
+      _CHROMIUM_REPO_URL)
   commits = repo.GetCommitsBetweenRevisions(start_revision, end_revision)
   commits.reverse()
   return commits

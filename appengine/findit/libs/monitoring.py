@@ -14,6 +14,13 @@ outgoing_http_errors = gae_ts_mon.CounterMetric(
     [gae_ts_mon.StringField('host'),
      gae_ts_mon.StringField('exception')])
 
+outgoing_http_requests = gae_ts_mon.CounterMetric(
+    'findit/outgoinghttprequests', 'Http requests made to external services', [
+        gae_ts_mon.StringField('host'),
+        gae_ts_mon.StringField('method'),
+        gae_ts_mon.IntegerField('status_code')
+    ])
+
 issues = gae_ts_mon.CounterMetric(
     'findit/issues', 'Bugs updated with findings',
     [gae_ts_mon.StringField('category'),

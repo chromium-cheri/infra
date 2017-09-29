@@ -18,6 +18,7 @@ from google.appengine.ext import ndb
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from libs import analysis_status
+from libs import monitoring
 from libs import time_util
 from libs.deps import chrome_dependency_fetcher
 from libs.gitiles.diff import ChangeType
@@ -61,7 +62,8 @@ def _GetGitBlame(repo_info, touched_file_path):
   """
   if repo_info:
     repo_url = repo_info['repo_url']
-    git_repo = CachedGitilesRepository(HttpClientAppengine(), repo_url)
+    git_repo = CachedGitilesRepository(
+        HttpClientAppengine(metric=monitoring.outgoing_http_requests), repo_url)
     revision = repo_info['revision']
     return git_repo.GetBlame(touched_file_path, revision)
 
@@ -501,7 +503,9 @@ def _GetChangedLinesForDependencyRepo(roll, file_path_in_log, line_numbers):
     Tests if the same lines mentioned in failure log are changed within
     the DEPS roll, if so, return those line numbers.
   """
-  roll_repo = CachedGitilesRepository(HttpClientAppengine(), roll['repo_url'])
+  roll_repo = CachedGitilesRepository(
+      HttpClientAppengine(metric=monitoring.outgoing_http_requests),
+      roll['repo_url'])
   old_revision = roll['old_revision']
   new_revision = roll['new_revision']
   old_change_log = roll_repo.GetChangeLog(old_revision)
@@ -782,7 +786,7 @@ def PullChangeLogs(failure_info):
     }
   """
   git_repo = CachedGitilesRepository(
-      HttpClientAppengine(),
+      HttpClientAppengine(metric=monitoring.outgoing_http_requests),
       'https://chromium.googlesource.com/chromium/src.git')
 
   change_logs = {}
@@ -832,7 +836,8 @@ def ExtractDepsInfo(failure_info, change_logs):
                                        failure_info['builder_name'])
 
   dep_fetcher = chrome_dependency_fetcher.ChromeDependencyFetcher(
-      CachedGitilesRepository.Factory(HttpClientAppengine()))
+      CachedGitilesRepository.Factory(
+          HttpClientAppengine(metric=monitoring.outgoing_http_requests)))
 
   return {
       'deps':
