@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "995464b8_9da5615b",
+        "filename": "go/src/infra/config/tree/tree_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-29T20:48:11Z",
+      "side": 1,
+      "message": "sounds like GK can map a build-\u003ebuilder-\u003etree, not CL-\u003etree. \n\nThe relationship repo:tree is M:1 (or 1:1), repo cannot have multiple associated trees, right? \nThe relationship CL:repo is M:1 \u003d\u003e \nThe relationship CL:tree must be M:1\n\nA CL may cause builds in different builders, i am not so sure relationship repo:builder is 1:M, i.e. I remember we had builders that listened to two repos at the same time and trigger a build when any of them has a new change. I am not sure what GK config for such a builder should look like, though. Also determining CL-\u003etree association from a list of builds that the CL might cause seems much less straightforward to me than simply finding a tree that has the CL\u0027s repo. \n\nHowever, we don\u0027t have this need now, so let\u0027s do it when we actually need this\n\nre masters: please note that buildbot masters are going away, and so does the master concept. The new concept is \"bucket\", but it is not present in waterfall builders yet. If we can postpone adding masters/builders here, let\u0027s postpone so that we do less migration work later.",
+      "parentUuid": "cfa08a97_6e390db7",
+      "revId": "26ccdc3ea4f0854bb9456431252ee58f3ace44c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a3340bc_17dcef9e",
         "filename": "go/src/infra/config/tree/tree_config.proto",
         "patchSetId": 4
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "SGTM in general\n\nAt the moment, there are a lot of different trees defined in both Sheriff-o-Matic and Gatekeeper, which are used by different teams, but I don\u0027t think either of these apps has ever really done a good job at making those teams feel like they own their configuration. Both tend to store tree lists in a giant global config. ie: https://cs.chromium.org/chromium/build/scripts/slave/gatekeeper_trees.json\n\nI think we should definitely design for eventually allowing these configs to be split so that clients can own their configuration. Though for now, probably we would just have one project-level config that defines all of the trees? Then we could split up that single configuration into smaller client-owned configs. \n\nSheriff-o-Matic is definitely designed at the moment to assume a tree name defines a tree. I think this wouldn\u0027t be too bad to change though since the most important part is that Sheriff-o-Matic has /some/ sort of unique tree identifier and preferably one that\u0027s easy for users to remember. We could use a scheme like \"chromium\" for the top level chromium tree then \"chromium/perf\" for a perf tree owned by Chromium. \n\nThough redefining the tree identifiers would require some additional thought into how to structure the tree names. I think perhaps deciding on the exact details here can wait until the config is split (and Sheriff-o-Matic is adjusted to deal with the new scheme)?",
       "parentUuid": "7a3340bc_17dcef9e",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "26ccdc3ea4f0854bb9456431252ee58f3ace44c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d842ffc1_6ff2ed12",
+        "filename": "go/src/infra/config/tree/tree_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-29T20:48:11Z",
+      "side": 1,
+      "message": "\u003e SGTM in general\n\u003e \n\u003e At the moment, there are a lot of different trees defined in both Sheriff-o-Matic and Gatekeeper, which are used by different teams, but I don\u0027t think either of these apps has ever really done a good job at making those teams feel like they own their configuration. Both tend to store tree lists in a giant global config. ie: https://cs.chromium.org/chromium/build/scripts/slave/gatekeeper_trees.json\n\u003e \n\u003e I think we should definitely design for eventually allowing these configs to be split so that clients can own their configuration. Though for now, probably we would just have one project-level config that defines all of the trees? Then we could split up that single configuration into smaller client-owned configs. \n\nSG\n\n\u003e Sheriff-o-Matic is definitely designed at the moment to assume a tree name defines a tree. I think this wouldn\u0027t be too bad to change though since the most important part is that Sheriff-o-Matic has /some/ sort of unique tree identifier and preferably one that\u0027s easy for users to remember. We could use a scheme like \"chromium\" for the top level chromium tree then \"chromium/perf\" for a perf tree owned by Chromium. \n\nSG, let me just change this a bit.\nA tree \"chromium\" may mean \"tree \u0027main\u0027 defined in project \u0027chromium\u0027\". A tree \"chromium/perf\" may mean \"tree \u0027perf\u0027 defined in project \u0027chromium\u0027\". I think this is simple enough and still follows luci-config best practices.\n\n\u003e Though redefining the tree identifiers would require some additional thought into how to structure the tree names. I think perhaps deciding on the exact details here can wait until the config is split (and Sheriff-o-Matic is adjusted to deal with the new scheme)?\n\nAre you suggesting for SoM to assume that tree names are unique across projects? That\u0027s OK i guess. It is not ideal, but acceptable for a limited period of time. CQ does that too, e.g. user configs specify CQ name. If different configs specify same CQ name, something bad will probably happen, perhaps one of them won\u0027t work.\n\nFrom your comments I understand that you agree to make this config a project-level config. If so, please update comments to explicitly mention that. The config file would live in https://chromium.googlesource.com/chromium/src/+/infra/config/ then, e.g. trees.cfg or something like that.",
+      "parentUuid": "fdd98c30_4b8c2e23",
       "range": {
         "startLine": 34,
         "startChar": 3,
