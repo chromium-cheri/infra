@@ -4,6 +4,7 @@
 
 import json
 import logging
+from urlparse import urlparse
 
 from google.appengine.api import urlfetch
 
@@ -17,11 +18,13 @@ class HttpClientAppengine(RetryHttpClient):
   def __init__(self,
                follow_redirects=True,
                authenticator=auth_util.Authenticator(),
+               metric=None,
                *args,
                **kwargs):
     super(HttpClientAppengine, self).__init__(*args, **kwargs)
     self.follow_redirects = follow_redirects
     self.authenticator = authenticator
+    self.metric = metric
 
   def _ShouldLogError(self, status_code):
     if status_code == 200:
@@ -45,6 +48,19 @@ class HttpClientAppengine(RetryHttpClient):
         deadline=timeout,
         follow_redirects=self.follow_redirects,
         validate_certificate=True)
+
+    if self.metric:
+      method_string = {
+          urlfetch.GET: 'GET',
+          urlfetch.POST: 'POST',
+          urlfetch.PUT: 'PUT'
+      }.get(method, 'OTHER')
+      hostname = urlparse(url).hostname or ""
+      self.metric.increment({
+          'host': hostname,
+          'method': method_string,
+          'status_code': result.status_code,
+      })
 
     if self._ShouldLogError(result.status_code):
       logging.error('Request to %s resulted in %d, headers:%s', url,

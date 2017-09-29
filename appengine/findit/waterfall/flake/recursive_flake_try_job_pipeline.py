@@ -15,6 +15,7 @@ from gae_libs.pipeline_wrapper import BasePipeline
 from gae_libs.pipeline_wrapper import pipeline
 from libs import analysis_status
 from libs import time_util
+from libs import monitoring
 from model.flake.flake_culprit import FlakeCulprit
 from model.flake.flake_try_job import FlakeTryJob
 from model.flake.flake_try_job_data import FlakeTryJobData
@@ -34,7 +35,8 @@ from waterfall.flake.send_notification_for_flake_culprit_pipeline import (
 from waterfall.monitor_try_job_pipeline import MonitorTryJobPipeline
 
 _GIT_REPO = CachedGitilesRepository(
-    HttpClientAppengine(), 'https://chromium.googlesource.com/chromium/src.git')
+    HttpClientAppengine(metric=monitoring.outgoing_http_requests),
+    'https://chromium.googlesource.com/chromium/src.git')
 _DEFAULT_ITERATIONS_TO_RERUN = 100
 
 _MAX_RETRY_TIMES = 5
@@ -159,8 +161,9 @@ def _CanStartTryJob(try_job, rerun, retries):
   if (try_master.startswith('luci.') and not rerun and
       retries < _MAX_RETRY_TIMES):
     dimensions = waterfall_config.GetTrybotDimensions(try_master, try_builder)
-    bot_counts = swarming_util.GetSwarmingBotCounts(dimensions,
-                                                    HttpClientAppengine())
+    bot_counts = swarming_util.GetSwarmingBotCounts(
+        dimensions,
+        HttpClientAppengine(metric=monitoring.outgoing_http_requests))
     waterfall_reserved_rate = waterfall_config.GetTryJobSettings().get(
         'waterfall_reserved_rate', .5)
     total_count = bot_counts.get('count') or -1

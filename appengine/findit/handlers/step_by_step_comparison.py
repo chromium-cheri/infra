@@ -10,6 +10,7 @@ from common import rpc_util
 from gae_libs.handlers.base_handler import BaseHandler
 from gae_libs.handlers.base_handler import Permission
 from gae_libs.http.http_client_appengine import HttpClientAppengine
+from libs import monitoring
 from libs import time_util
 
 from waterfall import buildbot
@@ -161,7 +162,7 @@ class StepByStepComparison(BaseHandler):
   PERMISSION_LEVEL = Permission.ANYONE
 
   def HandleGet(self):
-    http_client = HttpClientAppengine()
+    http_client = HttpClientAppengine(metric=monitoring.outgoing_http_requests)
     left_url = self.request.get('swarmbucket_try_job')
     right_url = self.request.get('buildbot_try_job')
     if not left_url or not right_url:

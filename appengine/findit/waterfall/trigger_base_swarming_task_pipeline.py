@@ -11,6 +11,7 @@ from common.waterfall.pubsub_callback import MakeSwarmingPubsubCallback
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 from gae_libs.pipeline_wrapper import BasePipeline
 from libs import analysis_status
+from libs import monitoring
 from libs import time_util
 from model.flake.flake_swarming_task import FlakeSwarmingTask
 from waterfall import buildbot
@@ -264,7 +265,7 @@ class TriggerBaseSwarmingTaskPipeline(BasePipeline):  # pragma: no cover.
         *call_args, iterations_to_rerun=iterations_to_rerun, force=force):
       return self._GetSwarmingTaskId(*call_args)
     assert tests
-    http_client = HttpClientAppengine()
+    http_client = HttpClientAppengine(metric=monitoring.outgoing_http_requests)
 
     # 0. Retrieve existing Swarming task ids for the given step.
     swarming_task_items = swarming_util.ListSwarmingTasksDataByTags(

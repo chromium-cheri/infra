@@ -7,6 +7,7 @@ import logging
 from common.waterfall import failure_type
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 from gae_libs.pipeline_wrapper import BasePipeline
+from libs import monitoring
 from waterfall import buildbot
 from waterfall import build_util
 from waterfall.create_revert_cl_pipeline import CreateRevertCLPipeline
@@ -18,7 +19,7 @@ from waterfall.submit_revert_cl_pipeline import SubmitRevertCLPipeline
 
 
 def _AnyBuildSucceeded(master_name, builder_name, build_number):
-  http_client = HttpClientAppengine()
+  http_client = HttpClientAppengine(metric=monitoring.outgoing_http_requests)
   latest_build_numbers = buildbot.GetRecentCompletedBuilds(
       master_name, builder_name, http_client)
 

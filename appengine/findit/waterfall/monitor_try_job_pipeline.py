@@ -20,12 +20,12 @@ from gae_libs.http.http_client_appengine import HttpClientAppengine
 from gae_libs.pipeline_wrapper import BasePipeline
 from gae_libs.pipeline_wrapper import pipeline
 from libs import analysis_status
+from libs import monitoring
 from libs import time_util
 from model.flake.flake_try_job_data import FlakeTryJobData
 from model.wf_try_bot_cache import WfTryBotCache
 from model.wf_try_job_data import WfTryJobData
 from waterfall import buildbot
-from waterfall import monitoring
 from waterfall import swarming_util
 from waterfall import waterfall_config
 
@@ -206,7 +206,7 @@ def _RecordCacheStats(build, report):
   cache_name = swarming_util.GetBuilderCacheName(build)
   if bot and cache_name:
     git_repo = CachedGitilesRepository(
-        HttpClientAppengine(),
+        HttpClientAppengine(metric=monitoring.outgoing_http_requests),
         'https://chromium.googlesource.com/chromium/src.git')
 
     last_checked_out_revision = report.get('last_checked_out_revision')
@@ -483,7 +483,10 @@ class MonitorTryJobPipeline(BasePipeline):
       if swarming_task_id:
         try:
           report = swarming_util.GetStepLog(
-              try_job_id, 'report', HttpClientAppengine(), 'report')
+              try_job_id,
+              'report',
+              HttpClientAppengine(metric=monitoring.outgoing_http_requests),
+              'report')
           if report:
             _RecordCacheStats(build, report)
         except (ValueError, TypeError) as e:  # pragma: no cover
@@ -497,8 +500,12 @@ class MonitorTryJobPipeline(BasePipeline):
 
         try:
           report = buildbot.GetStepLog(
-              try_job_master_name, try_job_builder_name, try_job_build_number,
-              'report', HttpClientAppengine(), 'report')
+              try_job_master_name,
+              try_job_builder_name,
+              try_job_build_number,
+              'report',
+              HttpClientAppengine(metric=monitoring.outgoing_http_requests),
+              'report')
         except (ValueError, TypeError) as e:  # pragma: no cover
           report = {}
           logging.exception(

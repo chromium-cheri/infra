@@ -15,6 +15,7 @@ from gae_libs import appengine_util
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 from gae_libs.pipeline_wrapper import BasePipeline
 from libs import analysis_status
+from libs import monitoring
 from waterfall import swarming_util
 from waterfall import waterfall_config
 from waterfall.trigger_base_swarming_task_pipeline import NO_TASK
@@ -28,7 +29,7 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
   generate a dict for statuses for each test run.
   """
 
-  HTTP_CLIENT = HttpClientAppengine()
+  HTTP_CLIENT = HttpClientAppengine(metric=monitoring.outgoing_http_requests)
   # Making this pipeline asynchronous by setting this class variable.
   async = True
 

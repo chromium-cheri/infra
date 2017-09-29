@@ -8,6 +8,7 @@ from common import constants
 from gae_libs import appengine_util
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 from libs import analysis_status
+from libs import monitoring
 from libs import time_util
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from waterfall import buildbot
@@ -157,9 +158,12 @@ def ScheduleAnalysisIfNeeded(
         repr(normalized_test), repr(original_test), analysis.version_number)
 
     step_metadata = buildbot.GetStepLog(
-        normalized_test.master_name, normalized_test.builder_name,
-        normalized_test.build_number, normalized_test.step_name,
-        HttpClientAppengine(), 'step_metadata')
+        normalized_test.master_name,
+        normalized_test.builder_name,
+        normalized_test.build_number,
+        normalized_test.step_name,
+        HttpClientAppengine(metric=monitoring.outgoing_http_requests),
+        'step_metadata')
 
     logging.info('Initializing flake analysis pipeline for key: %s',
                  analysis.key)

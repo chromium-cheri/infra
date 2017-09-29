@@ -4,6 +4,7 @@
 
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 from gae_libs.pipeline_wrapper import BasePipeline
+from libs import monitoring
 from services.compile_failure import extract_compile_signal
 
 
@@ -27,4 +28,5 @@ class ExtractSignalForCompilePipeline(BasePipeline):
     """
 
     return extract_compile_signal.ExtractSignalsForCompileFailure(
-        failure_info, HttpClientAppengine())
+        failure_info,
+        HttpClientAppengine(metric=monitoring.outgoing_http_requests))

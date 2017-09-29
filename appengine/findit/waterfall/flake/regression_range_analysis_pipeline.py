@@ -10,6 +10,7 @@ from gae_libs.http.http_client_appengine import HttpClientAppengine
 from gae_libs.pipeline_wrapper import BasePipeline
 from gae_libs.pipeline_wrapper import pipeline
 from libs import analysis_status
+from libs import monitoring
 from waterfall import build_util
 from waterfall import buildbot
 from waterfall.flake.lookback_algorithm import IsStable
@@ -145,8 +146,10 @@ def _GetBoundedRangeFromBuild(commit_position, master_name, builder_name,
 
 def _GetLatestBuildNumber(master_name, builder_name):
   """Attempts to get the latest build number on master_name/builder_name."""
-  recent_builds = buildbot.GetRecentCompletedBuilds(master_name, builder_name,
-                                                    HttpClientAppengine())
+  recent_builds = buildbot.GetRecentCompletedBuilds(
+      master_name,
+      builder_name,
+      HttpClientAppengine(metric=monitoring.outgoing_http_requests))
 
   if recent_builds is None:  # pragma: no cover
     # Likely a network error.
@@ -309,8 +312,12 @@ class RegressionRangeAnalysisPipeline(BasePipeline):
     upper_bound_build_number = _GetEarliestContainingBuildNumber(
         upper_bound_commit_position, analysis)
     step_metadata = buildbot.GetStepLog(
-        analysis.master_name, analysis.builder_name, analysis.build_number,
-        analysis.step_name, HttpClientAppengine(), 'step_metadata')
+        analysis.master_name,
+        analysis.builder_name,
+        analysis.build_number,
+        analysis.step_name,
+        HttpClientAppengine(metric=monitoring.outgoing_http_requests),
+        'step_metadata')
 
     _RemoveStablePointsWithinRange(analysis, lower_bound_build_number,
                                    upper_bound_build_number,

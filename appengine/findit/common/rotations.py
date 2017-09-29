@@ -5,12 +5,13 @@
 
 import json
 
-from libs import time_util
 from gae_libs.http.http_client_appengine import HttpClientAppengine
+from libs import monitoring
+from libs import time_util
 
 ROTATIONS_URL = 'https://build.chromium.org/p/chromium/all_rotations.js'
 
-HTTP_CLIENT = HttpClientAppengine()
+HTTP_CLIENT = HttpClientAppengine(metric=monitoring.outgoing_http_requests)
 
 
 def get_all_rotations():

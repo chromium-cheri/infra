@@ -5,6 +5,7 @@
 from common.waterfall import failure_type
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 from gae_libs.pipeline_wrapper import BasePipeline
+from libs import monitoring
 from services.compile_failure import extract_compile_signal
 from services.test_failure import extract_test_signal
 
@@ -12,7 +13,7 @@ from services.test_failure import extract_test_signal
 class ExtractSignalPipeline(BasePipeline):
   """A pipeline to extract failure signals from each failed step."""
 
-  HTTP_CLIENT = HttpClientAppengine()
+  HTTP_CLIENT = HttpClientAppengine(metric=monitoring.outgoing_http_requests)
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   def run(self, failure_info):

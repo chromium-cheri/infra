@@ -8,6 +8,7 @@ import logging
 from common.waterfall import failure_type
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 from libs import analysis_status
+from libs import monitoring
 from model import result_status
 from model.wf_analysis import WfAnalysis
 from waterfall import build_util
@@ -201,7 +202,9 @@ def GetBuildFailureInfo(master_name, builder_name, build_number):
 
 def AnyNewBuildSucceeded(master_name, builder_name, build_number):
   latest_build_numbers = buildbot.GetRecentCompletedBuilds(
-      master_name, builder_name, HttpClientAppengine())
+      master_name,
+      builder_name,
+      HttpClientAppengine(metric=monitoring.outgoing_http_requests))
 
   for newer_build_number in xrange(build_number + 1,
                                    latest_build_numbers[0] + 1):

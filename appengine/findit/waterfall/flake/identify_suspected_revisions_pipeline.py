@@ -7,6 +7,7 @@ from google.appengine.ext import ndb
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from gae_libs.http.http_client_appengine import HttpClientAppengine
 from gae_libs.pipeline_wrapper import BasePipeline
+from libs import monitoring
 from waterfall import extractor_util
 from waterfall.flake import heuristic_analysis_util
 
@@ -15,7 +16,7 @@ class IdentifySuspectedRevisionsPipeline(BasePipeline):
   """Generates suspected CLs for flake analysis."""
 
   GIT_REPO = CachedGitilesRepository(
-      HttpClientAppengine(),
+      HttpClientAppengine(metric=monitoring.outgoing_http_requests),
       'https://chromium.googlesource.com/chromium/src.git')
 
   # Arguments number differs from overridden method - pylint: disable=W0221

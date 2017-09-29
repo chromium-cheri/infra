@@ -5,6 +5,7 @@
 import logging
 
 from gae_libs.http.http_client_appengine import HttpClientAppengine
+from libs import monitoring
 from waterfall import buildbot
 from waterfall import swarming_util
 
@@ -95,7 +96,7 @@ def FindMatchingWaterfallStep(build_step, test_name):
   build_step.swarmed = False
   build_step.supported = False
 
-  http_client = HttpClientAppengine()
+  http_client = HttpClientAppengine(metric=monitoring.outgoing_http_requests)
 
   if build_step.on_cq:
     wf_master_name, wf_builder_name, wf_build_number, wf_step_name, metadata = (
