@@ -22,6 +22,30 @@
       "revId": "eb66fcfca8ab2e4b112f56a3bca9943ebe8aa275",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "831d47c0_36d88d21",
+        "filename": "recipes/recipes/lkgr_finder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2017-09-29T13:20:12Z",
+      "side": 1,
+      "message": "How soon? Do you have your process documented somewhere?\nAlso, you mentioned hooking WebRTC into the skia-roller. I was wondering if you knew of some docs or who can we talk to?\nThanks :)",
+      "parentUuid": "53697fd0_bf0961aa",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "eb66fcfca8ab2e4b112f56a3bca9943ebe8aa275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
