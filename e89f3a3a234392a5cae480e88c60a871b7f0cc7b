@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e02a730_d1e61e01",
+        "filename": "go/src/infra/libs/eventupload/insertid.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-09-29T20:14:23Z",
+      "side": 1,
+      "message": "nit: \"defaultPrefix is\"\n\nin Go, symbol comments must start with the symbol name",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "e89f3a3a234392a5cae480e88c60a871b7f0cc7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
