@@ -30,12 +30,29 @@ class HttpClientAppengine(RetryHttpClient):
       return True
     return status_code not in self.no_error_logging_statuses
 
-  def _SendRequest(self, url, method, data, timeout, headers=None):
+  def _SendRequest(self,
+                   url,
+                   method,
+                   data,
+                   timeout,
+                   headers=None,
+                   observer=None):
     # We wanted to validate certificate to avoid the man in the middle.
     headers = headers or {}
 
     # For google hosts, add Oauth2.0 token to authenticate the requests.
     headers.update(self.authenticator.GetHttpHeadersFor(url))
+
+    if observer:
+      observer.ObserveRequest({
+          'url': url,
+          'payload': data,
+          'method': method,
+          'headers': headers,
+          'deadline': timeout,
+          'follow_redirects': self.follow_redirects,
+          'validate_certificate': True,
+      })
 
     result = urlfetch.fetch(
         url,
@@ -46,17 +63,23 @@ class HttpClientAppengine(RetryHttpClient):
         follow_redirects=self.follow_redirects,
         validate_certificate=True)
 
+    if observer:
+      observer.ObserveResponse(result)
+
     if self._ShouldLogError(result.status_code):
       logging.error('Request to %s resulted in %d, headers:%s', url,
                     result.status_code, json.dumps(result.headers.items()))
 
     return result.status_code, result.content
 
-  def _Get(self, url, timeout, headers):
-    return self._SendRequest(url, urlfetch.GET, None, timeout, headers)
+  def _Get(self, url, timeout, headers, observer):
+    return self._SendRequest(url, urlfetch.GET, None, timeout, headers,
+                             observer)
 
-  def _Post(self, url, data, timeout, headers):
-    return self._SendRequest(url, urlfetch.POST, data, timeout, headers)
+  def _Post(self, url, data, timeout, headers, observer):
+    return self._SendRequest(url, urlfetch.POST, data, timeout, headers,
+                             observer)
 
-  def _Put(self, url, data, timeout, headers):
-    return self._SendRequest(url, urlfetch.PUT, data, timeout, headers)
+  def _Put(self, url, data, timeout, headers, observer):
+    return self._SendRequest(url, urlfetch.PUT, data, timeout, headers,
+                             observer)
