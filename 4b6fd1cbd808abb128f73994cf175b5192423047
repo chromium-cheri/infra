@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95adced2_115b8c7a",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-09-29T14:02:26Z",
+      "side": 1,
+      "message": "This was necessary because json module does not support passing files that are both inputs and outputs.",
+      "revId": "4b6fd1cbd808abb128f73994cf175b5192423047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
