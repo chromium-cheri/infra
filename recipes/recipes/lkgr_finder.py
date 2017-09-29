@@ -6,10 +6,13 @@ from recipe_engine.recipe_api import Property
 from recipe_engine.types import freeze
 
 DEPS = [
+  'build/v8',
   'depot_tools/bot_update',
   'depot_tools/gclient',
+  'depot_tools/git',
   'depot_tools/gitiles',
   'depot_tools/gsutil',
+  'recipe_engine/context',
   'recipe_engine/path',
   'recipe_engine/properties',
   'recipe_engine/python',
@@ -35,6 +38,10 @@ BUILDERS = freeze({
   'WebRTC lkgr finder': {
     'project': 'webrtc',
     'repo': 'https://webrtc.googlesource.com/src',
+    # TODO(sergiyb): This ref does not actually exist yet, but this is needed
+    # for tests below. When this recipe starts to be actually used for 'WebRTC
+    # lkgr finder' builder, one would need to create the refs/heads/lkgr first.
+    'ref': 'refs/heads/lkgr',
   }
 })
 
@@ -43,8 +50,18 @@ def RunSteps(api, buildername):
   botconfig = BUILDERS[buildername]
   api.gclient.set_config('infra')
   api.gclient.c.revisions['infra'] = 'HEAD'
+  api.gclient.apply_config('v8')
+
+  # Infra and V8 side-by-side makes the got_revision mapping ambiguous.
+  api.gclient.c.got_revision_reverse_mapping.pop('got_revision')
+  api.gclient.c.got_revision_mapping['v8'] = 'got_v8_revision'
+
   api.bot_update.ensure_checkout()
   api.gclient.runhooks()
+
+  repo, ref = botconfig['repo'], botconfig['ref']
+  lkgr_from_ref = api.gitiles.commit_log(
+      repo, ref, step_name='read lkgr from ref')['commit']
 
   args = [
     'infra.services.lkgr_finder',
@@ -54,40 +71,27 @@ def RunSteps(api, buildername):
         botconfig['project'],
     '--verbose',
     '--email-errors',
+    # TODO(sergiyb): Remove this after we have verified that pushing to ref
+    # works and removed LKGR pushing mechanism from status app in the
+    # auto_roll_release_process recipe.
     '--post',
+    '--read-from-file', api.raw_io.input_text(lkgr_from_ref),
+    '--write-to-file', api.raw_io.output(),
   ]
-
-  # Check if somebody manually pushed a newer lkgr to the lkgr ref.
-  # In this case manually override the lkgr in the app. This can be used
-  # to manually advance the lkgr when backing services are down.
-  if botconfig.get('ref'):
-    lkgr_from_ref = api.gitiles.commit_log(
-        botconfig['repo'], botconfig['ref'],
-        step_name='lkgr from ref')['commit']
-    lkgr_from_app = api.url.get_text(
-        'https://%s-status.appspot.com/lkgr' % botconfig['project'],
-        step_name='lkgr from app'
-    ).output
-    commits, _ = api.gitiles.log(
-        botconfig['repo'], '%s..%s' % (lkgr_from_app, lkgr_from_ref),
-        step_name='check lkgr override')
-    if commits:
-      args.append('--manual=%s' % lkgr_from_ref)
+  step_test_data = api.raw_io.test_api.output('deadbeef' * 5)
 
   if botconfig.get('allowed_lag') is not None:
     args.append('--allowed-lag=%d' % botconfig['allowed_lag'])
 
-  kwargs = {}
   if botconfig.get('lkgr_status_gs_path'):
     args += ['--html', api.raw_io.output_text()]
-    kwargs['step_test_data'] = lambda: api.raw_io.test_api.output_text(
-        '<html>lkgr-status</html>')
+    step_test_data += api.raw_io.test_api.output_text('<html>lkgr</html>')
 
   step_result = api.python(
       'calculate %s lkgr' % botconfig['project'],
-      api.path['checkout'].join('run.py'),
+      api.path['start_dir'].join('infra', 'run.py'),
       args,
-      **kwargs
+      step_test_data=lambda: step_test_data
   )
 
   if botconfig.get('lkgr_status_gs_path'):
@@ -99,34 +103,20 @@ def RunSteps(api, buildername):
       metadata={'Content-Type': 'text/html'},
     )
 
+  lkgr_commit = step_result.raw_io.output
+  if lkgr_commit != lkgr_from_ref:
+    with api.context(cwd=api.path['start_dir'].join('v8')):
+      api.git('push', repo, '%s:%s' % (lkgr_commit, ref),
+              name='push lkgr to ref')
+
 
 def GenTests(api):
-  def lkgr_test_data(buildername, botconfig, suffix='', revision=None, n=3):
-    test_data = (
-        api.test(botconfig['project'] + suffix) +
-        api.properties.generic(
-            buildername=buildername,
-            revision=revision,
+  for buildername, botconfig in BUILDERS.iteritems():
+    yield (
+        api.test(botconfig['project']) +
+        api.properties.generic(buildername=buildername) +
+        api.step_data(
+            'read lkgr from ref',
+            api.gitiles.make_commit_test_data('deadbeef1', 'Commit1'),
         )
     )
-    if botconfig.get('ref'):
-      test_data += (
-          api.step_data(
-              'lkgr from ref',
-              api.gitiles.make_commit_test_data('deadbeef1', 'Commit1'),
-          ) +
-          api.url.text(
-              'lkgr from app',
-              'deadbeef2',
-          ) +
-          api.step_data(
-              'check lkgr override',
-              api.gitiles.make_log_test_data('A', n=n),
-          )
-      )
-    return test_data
-
-  for buildername, botconfig in BUILDERS.iteritems():
-    yield lkgr_test_data(buildername, botconfig, n=0)
-    yield lkgr_test_data(buildername, botconfig, suffix='_manual',
-                         revision='deadbeef')
