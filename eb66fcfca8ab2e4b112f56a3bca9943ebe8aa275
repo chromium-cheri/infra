@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53697fd0_bf0961aa",
+        "filename": "recipes/recipes/lkgr_finder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-09-29T13:08:41Z",
+      "side": 1,
+      "message": "Note that we are going to make having a ref required and will soon only push to the ref directly instead of updating the status-app. The status-app is going to be deprecated.\n\nCould you create refs/heads/lkgr in webrtc and make sure the your auto-roller account can write to it and has creds on the bot where you plan to run this?",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "eb66fcfca8ab2e4b112f56a3bca9943ebe8aa275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
