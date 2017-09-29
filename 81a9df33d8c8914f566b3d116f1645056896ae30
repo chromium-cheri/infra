@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "619e6153_0c8b1c1d",
+        "filename": "appengine/findit/gae_libs/http/http_client_appengine.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-09-29T17:18:48Z",
+      "side": 1,
+      "message": "For the inverse of control we discuss yesterday, it is not like this way.\n\nThis implementation makes http client depends on ts_mon metric, so the problem is still there. And libs/ should not depends on ts_mon as stated in its readme.\n\nIOC usually involves an interface and its implementation as discussed.\nThe code below, http client depends on the interface Observer, but not on the ts_mon. This is just a sample, and there are more fine-grained stuff to incorporate it into our code.\n\n-------------------------- http_client.py ---------------------\nclass Observer(object):\n  def OnHttpResponse(self, host, status_code):\n    raise NotImplementedError()\n\nclass HttpClient(object):\n\n  def __init__(self, observer):\n     self._observer \u003d observer\n\n  def Get(self, url):\n     host \u003d ...\n     status_code \u003d ...\n     observer.OnHttpResponse(host, status_code)\n\n-------------------------- waterfall/metric_collector.py ------------------\nclass TsMonObserver(Observer):\n  def OnHttpResponse(self, host, status_code):\n    metric.increment({\n        \u0027host\u0027: host, \n        \u0027status_code\u0027: status_code,\n        ...\n    })",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 0
+      },
+      "revId": "81a9df33d8c8914f566b3d116f1645056896ae30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
