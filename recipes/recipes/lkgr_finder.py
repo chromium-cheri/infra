@@ -113,7 +113,7 @@ def RunSteps(api, buildername):
     )
 
   lkgr_commit = step_result.raw_io.output_texts['lkgr_ref']
-  if lkgr_commit != lkgr_from_ref:
+  if lkgr_commit and lkgr_commit != lkgr_from_ref:
     with api.context(cwd=api.path['start_dir'].join(botconfig['checkout_dir'])):
       api.git('push', repo, '%s:%s' % (lkgr_commit, ref),
               name='push lkgr to ref')
