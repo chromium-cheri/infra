@@ -21,7 +21,7 @@ class DummyHttpClient(retry_http_client.RetryHttpClient):
   def GetBackoff(self, *_):
     return 0
 
-  def _Get(self, url, timeout_seconds, headers=None):
+  def _Get(self, url, timeout_seconds, headers=None, observer=None):
     self.requests.append({
         'url': url,
         'timeout_seconds': timeout_seconds,
@@ -32,7 +32,7 @@ class DummyHttpClient(retry_http_client.RetryHttpClient):
     else:
       return self.failure_status, 'failure - GET'
 
-  def _Post(self, url, data, timeout_seconds, headers=None):
+  def _Post(self, url, data, timeout_seconds, headers=None, observer=None):
     self.requests.append({
         'url': url,
         'timeout_seconds': timeout_seconds,
@@ -43,7 +43,7 @@ class DummyHttpClient(retry_http_client.RetryHttpClient):
     else:
       return self.failure_status, 'failure - POST'
 
-  def _Put(self, url, data, timeout_seconds, headers=None):
+  def _Put(self, url, data, timeout_seconds, headers=None, observer=None):
     self.requests.append({
         'url': url,
         'timeout_seconds': timeout_seconds,

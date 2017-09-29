@@ -2,10 +2,50 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import logging
 import time
 import urllib
 
 _NO_RETRY_CODE = [200, 302, 401, 403, 404, 409, 501]
+
+
+class HttpObserverBase(object):
+  """Base for an observer to be called by an http client for each request. """
+
+  def __init__(self):
+    self.requests = []
+    self.responses = []
+    self.retries = 0
+    self.retried_status_codes = []
+    self.retried_exceptions = []
+
+  def __enter__(self):
+    pass
+
+  def __exit__(self, exceptionType, exceptionInstance, traceback):
+    raise NotImplementedError()
+
+  def ObserveRequest(self, request):
+    self.requests.append(request)
+
+  def ObserveRetry(self, exception=None, status_code=None):
+    self.retries += 1
+    if exception is not None:
+      self.retried_exceptions.append(exception)
+    if status_code is not None:
+      self.retried_status_codes.append(status_code)
+
+  def ObserveResponse(self, response):
+    self.reponses.append(response)
+
+
+class LoggingObserver(HttpObserverBase):
+
+  def __exit__(self, exceptionType, exceptionInstance, traceback):
+    # Just an example, not final implementation.
+    if self.responses:
+      logging.info('Request %s took %d retries to obtain response %s',
+                   self.requests[-1], self.retries, self.responses[-1])
 
 
 class RetryHttpClient(object):
@@ -14,12 +54,17 @@ class RetryHttpClient(object):
   Subclasses should implement abstract functions below.
   """
 
-  def __init__(self, no_error_logging_statuses=None):
+  def __init__(self,
+               no_error_logging_statuses=None,
+               retriable_exceptions=None,
+               observer_class=None):
     # If an http request results in the given statuses, the subclasses should
     # not log an error.
     self.no_error_logging_statuses = no_error_logging_statuses
+    self.retriable_exceptions = retriable_exceptions or []
+    self.observer_class = observer_class or LoggingObserver
 
-  def _Get(self, url, timeout_seconds, headers):  # pylint: disable=W0613, R0201
+  def _Get(self, url, timeout_seconds, headers, observer):  # pylint: disable=W0613, R0201
     """Sends the actual HTTP GET request.
 
     Returns:
@@ -30,7 +75,7 @@ class RetryHttpClient(object):
     raise NotImplementedError(
         '_Get() should be implemented in the child class')  # pragma: no cover
 
-  def _Post(self, url, data, timeout_seconds, headers):  # pylint: disable=W0613, R0201
+  def _Post(self, url, data, timeout_seconds, headers, observer):  # pylint: disable=W0613, R0201
     """Sends the actual HTTP POST request.
 
     Returns:
@@ -39,7 +84,7 @@ class RetryHttpClient(object):
     raise NotImplementedError(
         '_Post() should be implemented in the child class')  # pragma: no cover
 
-  def _Put(self, url, data, timeout_seconds, headers):  # pylint: disable=W0613, R0201
+  def _Put(self, url, data, timeout_seconds, headers, observer):  # pylint: disable=W0613, R0201
     """Sends the actual HTTP PUT request.
 
     Returns:
@@ -75,20 +120,33 @@ class RetryHttpClient(object):
     if params and method == 'GET':
       url = '%s?%s' % (url, urllib.urlencode(params))
 
-    tries = 0
-    while tries < max_retries:
-      tries += 1
+    with self.observer_class() as observer:
+      tries = 0
+      while tries < max_retries:
+        tries += 1
 
-      if method == 'POST':
-        status_code, content = self._Post(url, data, timeout_seconds, headers)
-      elif method == 'PUT':
-        status_code, content = self._Put(url, data, timeout_seconds, headers)
-      else:
-        status_code, content = self._Get(url, timeout_seconds, headers)
+        try:
+          if method == 'POST':
+            status_code, content = self._Post(url, data, timeout_seconds,
+                                              headers, observer)
+          elif method == 'PUT':
+            status_code, content = self._Put(url, data, timeout_seconds,
+                                             headers, observer)
+          else:
+            status_code, content = self._Get(url, timeout_seconds, headers,
+                                             observer)
 
-      if status_code in _NO_RETRY_CODE:
-        break
-      else:
+          if status_code in _NO_RETRY_CODE:
+            break
+        except Exception as e:
+          for exceptionType in self.retriable_exceptions:
+            if isinstance(e, exceptionType):
+              observer.ObserveRetry(exception=e)
+              time.sleep(self.GetBackoff(retry_backoff, tries))
+              continue
+          raise e
+
+        observer.ObserveRetry(status_code=status_code)
         time.sleep(self.GetBackoff(retry_backoff, tries))
 
     return status_code, content
