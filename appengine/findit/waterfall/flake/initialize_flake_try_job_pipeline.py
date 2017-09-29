@@ -10,6 +10,7 @@ from gae_libs.pipeline_wrapper import BasePipeline
 from libs import analysis_status
 from libs import time_util
 from waterfall import build_util
+from waterfall import monitoring
 from waterfall import swarming_util
 from waterfall import waterfall_config
 from waterfall.flake import confidence
@@ -119,6 +120,17 @@ def _GetFullBlamedCLsAndLowerBound(suspected_build_point, data_points):
   return blamed_cls, point_lower_bound.previous_build_commit_position
 
 
+def _SkipAnalysis(analysis):
+      analysis.Update(
+          end_time=time_util.GetUTCNow(),
+          try_job_status=analysis_status.SKIPPED)
+      duration = analysis.end_time - analysis.start_time
+      monitoring.analysis_durations.add(duration.total_seconds(), {
+          'type': 'flake',
+          'result': 'skipped',
+      })
+
+
 class InitializeFlakeTryJobPipeline(BasePipeline):
   """Determines whether try jobs need to be run and where to start."""
 
@@ -148,25 +160,19 @@ class InitializeFlakeTryJobPipeline(BasePipeline):
     if analysis.confidence_in_suspected_build is None:
       analysis.LogInfo(
           'Skipping try jobs due to no suspected flake build being identified')
-      analysis.Update(
-          end_time=time_util.GetUTCNow(),
-          try_job_status=analysis_status.SKIPPED)
+      _SkipAnalysis(analysis)
     elif _SuspectedBuildResultOfDive(analysis) and not user_specified_range:
       # Suspected flakes as a result of already-flaky data points becoming
       # much flakier should skip revision-level analysis, unless explicitly
       # requested by a user.
       analysis.LogInfo(
           'Skipping try jobs for dives in pass rate when already flaky')
-      analysis.Update(
-          end_time=time_util.GetUTCNow(),
-          try_job_status=analysis_status.SKIPPED)
+      _SkipAnalysis(analysis)
     elif not (_HasSufficientConfidenceToRunTryJobs(analysis) or
               user_specified_range):
       logging.info('Bailing out from automatic try job analysis due to '
                    'insufficiene confidence in suspected build')
-      analysis.Update(
-          end_time=time_util.GetUTCNow(),
-          try_job_status=analysis_status.SKIPPED)
+      _SkipAnalysis(analysis)
     else:
       suspected_build_point = analysis.GetDataPointOfSuspectedBuild()
       assert suspected_build_point
@@ -226,3 +232,8 @@ class InitializeFlakeTryJobPipeline(BasePipeline):
             try_job_status=analysis_status.ERROR,
             error=error,
             end_time=time_util.GetUTCNow())
+        duration = analysis.end_time - analysis.start_time
+        monitoring.analysis_durations.add(duration.total_seconds(), {
+            'type': 'flake',
+            'result': 'skipped',
+        })
