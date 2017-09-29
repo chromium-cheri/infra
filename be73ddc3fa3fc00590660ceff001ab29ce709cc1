@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cf0fb448_e0b6ce0e",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-29T05:52:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f27f6433_ea1849a4",
+      "range": {
+        "startLine": 153,
+        "startChar": 29,
+        "endLine": 153,
+        "endChar": 34
+      },
+      "revId": "be73ddc3fa3fc00590660ceff001ab29ce709cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a61174c6_97bfa73f",
         "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "516cab47_eae45c13",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-29T05:52:32Z",
+      "side": 1,
+      "message": "The purpose is to keep track of the actions findit takes when a culprit is found. In this case it seems to me that every time a culprit is found and we determine we should update a bug we\u0027ll get to one of the two blocks of code I\u0027ve inserted here.",
+      "parentUuid": "a61174c6_97bfa73f",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 154,
+        "endChar": 10
+      },
+      "revId": "be73ddc3fa3fc00590660ceff001ab29ce709cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18dadb0d_ab1a471d",
         "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "be73ddc3fa3fc00590660ceff001ab29ce709cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "909a791c_37302c2b",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-09-29T05:52:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18dadb0d_ab1a471d",
+      "range": {
+        "startLine": 169,
+        "startChar": 27,
+        "endLine": 169,
+        "endChar": 39
+      },
+      "revId": "be73ddc3fa3fc00590660ceff001ab29ce709cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
