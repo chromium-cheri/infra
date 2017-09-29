@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "9aaf0632_a7f2c725",
+        "filename": "go/src/infra/config/tree/tree_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-29T21:23:44Z",
+      "side": 1,
+      "message": "SGTM. The definition of masters isn\u0027t needed quite yet, and I would definitely prefer to design this to support the future if possible. Gatekeeper probably won\u0027t read this config until more work is done to adjust Gatekeeper, and at that time, we should also work on making sure Gatekeeper works well with LUCI.",
+      "parentUuid": "995464b8_9da5615b",
+      "revId": "26ccdc3ea4f0854bb9456431252ee58f3ace44c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a3340bc_17dcef9e",
         "filename": "go/src/infra/config/tree/tree_config.proto",
         "patchSetId": 4
@@ -123,6 +141,30 @@
       "revId": "26ccdc3ea4f0854bb9456431252ee58f3ace44c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15d41b65_9697cd4d",
+        "filename": "go/src/infra/config/tree/tree_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-09-29T21:23:44Z",
+      "side": 1,
+      "message": "Yup, I was thinking that SoM should at last temporarily assume tree names are unique across projects, at least until the point when we decide to explicitly adjust Sheriff-o-Matic to support multiple project tenants. \n\nChanged the comment. Thanks!",
+      "parentUuid": "d842ffc1_6ff2ed12",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "26ccdc3ea4f0854bb9456431252ee58f3ace44c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
