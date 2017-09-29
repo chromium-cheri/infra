@@ -31,9 +31,7 @@ class IdentifySuspectedRevisionsPipeline(BasePipeline):
       }
 
     Returns:
-      A list of revision tuples as output by
-          heuristc_analysis_util.GenerateSuspectedRanges(), e.g.
-          [('r1', 'r2'), ('r4', 'r5')].
+      A list of revision tuples as output by _GenerateSuspectedRanges().
     """
     analysis = ndb.Key(urlsafe=analysis_urlsafe_key).get()
     assert analysis
@@ -65,8 +63,5 @@ class IdentifySuspectedRevisionsPipeline(BasePipeline):
     heuristic_analysis_util.SaveFlakeCulpritsForSuspectedRevisions(
         self.GIT_REPO, analysis_urlsafe_key, suspected_revisions)
 
-    suspected_ranges = heuristic_analysis_util.GenerateSuspectedRanges(
+    return heuristic_analysis_util.GenerateSuspectedRanges(
         suspected_revisions, blame_list)
-    analysis.LogInfo('Identified suspected ranges: %r' % suspected_ranges)
-
-    return suspected_ranges
