@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "1dfd666c_5899a6f0",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-09-29T17:58:51Z",
+      "side": 1,
+      "message": "What about _ShouldUpdateBugForAnalysis bailing out in line 139-140? e.g. a culprit was found, but the config settings have bug updating turned off? I\u0027m ok with leaving this as is as long as we\u0027re aware that branch is possible but we\u0027re not interested in measuring those?",
+      "parentUuid": "516cab47_eae45c13",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 154,
+        "endChar": 10
+      },
+      "revId": "be73ddc3fa3fc00590660ceff001ab29ce709cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18dadb0d_ab1a471d",
         "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
         "patchSetId": 3
