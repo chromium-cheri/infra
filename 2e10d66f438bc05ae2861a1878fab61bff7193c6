@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "908b4ed7_8d4bed9b",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-30T00:15:41Z",
+      "side": 1,
+      "message": "n+ what?",
+      "range": {
+        "startLine": 39,
+        "startChar": 29,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "2e10d66f438bc05ae2861a1878fab61bff7193c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e3829a5_414c3496",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-30T00:15:41Z",
+      "side": 1,
+      "message": "n+ what?",
+      "revId": "2e10d66f438bc05ae2861a1878fab61bff7193c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cc7f2e3_76a53237",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-30T00:15:41Z",
+      "side": 1,
+      "message": "This is too dense imo.\n\nAlso would you mind explaining why you have a wrapper for the function? Why not just use this constant in the function, and refactor it when you actually need it for something else?",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 70
+      },
+      "revId": "2e10d66f438bc05ae2861a1878fab61bff7193c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2b5cd19_118889a4",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-30T00:15:41Z",
+      "side": 1,
+      "message": "Can you change this to be\n\nif failure_case_1:\n  return False\n\nif failure_case_2:\n  return False\n\n...\n\n# Success case\nreturn True",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 15
+      },
+      "revId": "2e10d66f438bc05ae2861a1878fab61bff7193c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0ddd9dc_9c661c9a",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-30T00:15:41Z",
+      "side": 1,
+      "message": "nit: ...to code review due to the likelyhood...\u0027\n\nadd the",
+      "range": {
+        "startLine": 145,
+        "startChar": 74,
+        "endLine": 145,
+        "endChar": 75
+      },
+      "revId": "2e10d66f438bc05ae2861a1878fab61bff7193c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb7671f_55a5cb30",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-30T00:15:41Z",
+      "side": 1,
+      "message": "Assert this exists so we don\u0027t fail silently here.",
+      "range": {
+        "startLine": 151,
+        "startChar": 6,
+        "endLine": 151,
+        "endChar": 74
+      },
+      "revId": "2e10d66f438bc05ae2861a1878fab61bff7193c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6102aa9f_053ac848",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-09-30T00:15:41Z",
+      "side": 1,
+      "message": "You get all this from analysis.LogInfo afaik.",
+      "range": {
+        "startLine": 212,
+        "startChar": 49,
+        "endLine": 214,
+        "endChar": 51
+      },
+      "revId": "2e10d66f438bc05ae2861a1878fab61bff7193c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
