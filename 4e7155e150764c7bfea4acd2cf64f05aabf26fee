@@ -22,6 +22,30 @@
       "revId": "4e7155e150764c7bfea4acd2cf64f05aabf26fee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b3ae9d1_e4ef19c4",
+        "filename": "appengine/predator/analysis/project.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-30T01:55:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "609940e0_1889ebd2",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "4e7155e150764c7bfea4acd2cf64f05aabf26fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
