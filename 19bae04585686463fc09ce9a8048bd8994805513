@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a800e2b1_92be4f99",
+        "filename": "appengine/predator/app/backend/handlers/update_repo_to_dep_path.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-30T00:05:46Z",
+      "side": 1,
+      "message": "Oops, done.",
+      "parentUuid": "d87a2424_76c22a1c",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 62
+      },
+      "revId": "19bae04585686463fc09ce9a8048bd8994805513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f0635d3_65c6c64a",
         "filename": "appengine/predator/app/backend/handlers/update_repo_to_dep_path.py",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9fe758a2_4af69de0",
+        "filename": "appengine/predator/app/backend/handlers/update_repo_to_dep_path.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-30T00:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f0635d3_65c6c64a",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "19bae04585686463fc09ce9a8048bd8994805513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "398a9519_f65d36be",
         "filename": "appengine/predator/app/backend/handlers/update_repo_to_dep_path.py",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "19bae04585686463fc09ce9a8048bd8994805513",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0286d6fd_989e8c76",
+        "filename": "appengine/predator/app/backend/handlers/update_repo_to_dep_path.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-30T00:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "398a9519_f65d36be",
+      "range": {
+        "startLine": 43,
+        "startChar": 24,
+        "endLine": 43,
+        "endChar": 61
+      },
+      "revId": "19bae04585686463fc09ce9a8048bd8994805513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
