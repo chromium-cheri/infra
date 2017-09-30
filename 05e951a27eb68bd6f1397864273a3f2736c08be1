@@ -22,6 +22,30 @@
       "revId": "05e951a27eb68bd6f1397864273a3f2736c08be1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3489674_1c9c5268",
+        "filename": "appengine/predator/analysis/component_classifier.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-09-30T01:01:59Z",
+      "side": 1,
+      "message": "In that case, I need to strip every repository in the repo_to_dep_path, so I think this way may be more light-weighted?",
+      "parentUuid": "fb78439e_baab6221",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 64
+      },
+      "revId": "05e951a27eb68bd6f1397864273a3f2736c08be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
