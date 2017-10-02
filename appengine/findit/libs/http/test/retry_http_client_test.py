@@ -2,17 +2,21 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import logging
+import mock
 import urllib
 
 from testing_utils import testing
 
 from libs.http import retry_http_client
+from libs.http.observer import LoggingObserver
 
 
 class DummyHttpClient(retry_http_client.RetryHttpClient):
 
-  def __init__(self, simulated_failures, failure_status):
-    super(DummyHttpClient, self).__init__()
+  def __init__(self, simulated_failures, failure_status, observer=None):
+    super(DummyHttpClient, self).__init__(
+        retriable_exceptions=[RuntimeError], observer=observer)
     self.requests = []
     self.request_count = 0
     self.simulated_failures = simulated_failures
@@ -22,6 +26,11 @@ class DummyHttpClient(retry_http_client.RetryHttpClient):
     return 0
 
   def _Get(self, url, timeout_seconds, headers=None):
+    if 'runtimeerror' in url:
+      raise RuntimeError(url)
+    elif 'exception' in url:
+      raise Exception(url)
+
     self.requests.append({
         'url': url,
         'timeout_seconds': timeout_seconds,
@@ -187,3 +196,42 @@ class HttpClientTest(testing.AppengineTestCase):
     self.assertEquals(3, dummy_http_client.request_count)
     self.assertEquals(503, status_code)
     self.assertEquals('failure - PUT', content)
+
+  @mock.patch.object(logging, 'info')
+  def testRetryForPutWithObserver(self, mock_logging):
+    dummy_http_client = DummyHttpClient(
+        5, 503, observer=LoggingObserver())
+    status_code, content = dummy_http_client.Put(
+        'http://test', {'data': 0}, max_retries=3)
+    self.assertEquals(3, dummy_http_client.request_count)
+    self.assertEquals(503, status_code)
+    self.assertEquals('failure - PUT', content)
+    mock_logging.assert_called()
+
+  @mock.patch.object(logging, 'warning')
+  def testRetriableException(self, mock_logging):
+    dummy_http_client = DummyHttpClient(0, 404, observer=None)
+    with self.assertRaises(RuntimeError):
+      _status_code, _content = dummy_http_client.Get('http://runtimeerror')
+    mock_logging.assert_not_called()
+
+  @mock.patch.object(logging, 'warning')
+  def testNonRetriableException(self, mock_logging):
+    dummy_http_client = DummyHttpClient(0, 404, observer=None)
+    with self.assertRaises(Exception):
+      _status_code, _content = dummy_http_client.Get('http://exception')
+    mock_logging.assert_not_called()
+
+  @mock.patch.object(logging, 'warning')
+  def testRetriableExceptionWithObserver(self, mock_logging):
+    dummy_http_client = DummyHttpClient(0, 404, LoggingObserver())
+    with self.assertRaises(RuntimeError):
+      _status_code, _content = dummy_http_client.Get('http://runtimeerror')
+    self.assertEqual(5, len(mock_logging.call_args_list))
+
+  @mock.patch.object(logging, 'warning')
+  def testNonRetriableExceptionWithObserver(self, mock_logging):
+    dummy_http_client = DummyHttpClient(0, 404, LoggingObserver())
+    with self.assertRaises(Exception):
+      _status_code, _content = dummy_http_client.Get('http://exception')
+    self.assertEqual(1, len(mock_logging.call_args_list))
