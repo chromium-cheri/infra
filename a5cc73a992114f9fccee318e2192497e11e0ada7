@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee94b005_753fb52e",
+        "filename": "go/src/infra/appengine/dashboard/frontend/helpers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-10-02T23:54:38Z",
+      "side": 1,
+      "message": "If there\u0027s an error here, I don\u0027t think it warrants returning an error and turning it into a grpc error, since the page can still be rendered with almost all the information. Is logging it here enough?",
+      "revId": "a5cc73a992114f9fccee318e2192497e11e0ada7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
