@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed5d4ee5_cb20a503",
+        "filename": "appengine/findit/gae_libs/http/http_client_appengine.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-02T23:38:12Z",
+      "side": 1,
+      "message": "If we add another function HttpObserverBase.GetAuthenticateHeaders, will it make the code simpler?",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "bea9c34b3287437a00e1c6744daa0f9821800db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b8ffbe_902b5349",
+        "filename": "appengine/findit/libs/http/observer.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-02T23:38:12Z",
+      "side": 1,
+      "message": "how about naming it interceptor instead as you suggested in the offline discussion?",
+      "range": {
+        "startLine": 8,
+        "startChar": 10,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "bea9c34b3287437a00e1c6744daa0f9821800db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16033d9a_a3d4607a",
+        "filename": "appengine/findit/libs/http/observer.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-02T23:38:12Z",
+      "side": 1,
+      "message": "Define input and output of these three functions, and its expected behavior.",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "bea9c34b3287437a00e1c6744daa0f9821800db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67cdce38_3eb6ef04",
+        "filename": "appengine/findit/libs/http/observer.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-02T23:38:12Z",
+      "side": 1,
+      "message": "For response, we also wanted to log the headers if the http status code is not 200.",
+      "range": {
+        "startLine": 35,
+        "startChar": 32,
+        "endLine": 35,
+        "endChar": 40
+      },
+      "revId": "bea9c34b3287437a00e1c6744daa0f9821800db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69cfbc1e_477cbb94",
+        "filename": "appengine/findit/libs/http/observer.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-02T23:38:12Z",
+      "side": 1,
+      "message": "Print the class of the exception too?",
+      "range": {
+        "startLine": 41,
+        "startChar": 53,
+        "endLine": 41,
+        "endChar": 62
+      },
+      "revId": "bea9c34b3287437a00e1c6744daa0f9821800db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "352edaae_8258139b",
+        "filename": "appengine/findit/libs/http/retry_http_client.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-02T23:38:12Z",
+      "side": 1,
+      "message": "I would suggest including those that are needed for now (url, headers, etc), and add more later.",
+      "range": {
+        "startLine": 87,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 28
+      },
+      "revId": "bea9c34b3287437a00e1c6744daa0f9821800db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdb7d40f_51476d10",
+        "filename": "appengine/findit/libs/http/retry_http_client.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-02T23:38:12Z",
+      "side": 1,
+      "message": "it seems possible to encapsulate both no-retry-code and retriable exceptions into the http interceptor/observer with OnResponse (return 0 status code for retry) and OnException (return None for retry) respectively.",
+      "range": {
+        "startLine": 125,
+        "startChar": 8,
+        "endLine": 141,
+        "endChar": 17
+      },
+      "revId": "bea9c34b3287437a00e1c6744daa0f9821800db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
