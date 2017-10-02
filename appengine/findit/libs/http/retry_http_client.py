@@ -5,6 +5,8 @@
 import time
 import urllib
 
+from libs.http.observer import LoggingObserver
+
 _NO_RETRY_CODE = [200, 302, 401, 403, 404, 409, 501]
 
 
@@ -14,10 +16,15 @@ class RetryHttpClient(object):
   Subclasses should implement abstract functions below.
   """
 
-  def __init__(self, no_error_logging_statuses=None):
+  def __init__(self,
+               no_error_logging_statuses=None,
+               retriable_exceptions=None,
+               observer=LoggingObserver()):
     # If an http request results in the given statuses, the subclasses should
     # not log an error.
     self.no_error_logging_statuses = no_error_logging_statuses
+    self.retriable_exceptions = retriable_exceptions or []
+    self.observer = observer
 
   def _Get(self, url, timeout_seconds, headers):  # pylint: disable=W0613, R0201
     """Sends the actual HTTP GET request.
@@ -75,21 +82,65 @@ class RetryHttpClient(object):
     if params and method == 'GET':
       url = '%s?%s' % (url, urllib.urlencode(params))
 
+    if self.observer:
+      request = {
+          'url': url,
+          'method': method,
+          'data': data,
+          'params': params,
+          'timeout_seconds': timeout_seconds,
+          'max_retries': max_retries,
+          'retry_backoff': retry_backoff,
+          'headers': headers
+      }
+      request = self.observer.OnRequest(request)
+
+      url = request.get('url')
+      method = request.get('method')
+      data = request.get('data')
+      params = request.get('params')
+      timeout_seconds = request.get('timeout_seconds')
+      max_retries = request.get('max_retries')
+      retry_backoff = request.get('retry_backoff')
+      headers = request.get('headers')
+
     tries = 0
     while tries < max_retries:
       tries += 1
 
-      if method == 'POST':
-        status_code, content = self._Post(url, data, timeout_seconds, headers)
-      elif method == 'PUT':
-        status_code, content = self._Put(url, data, timeout_seconds, headers)
-      else:
-        status_code, content = self._Get(url, timeout_seconds, headers)
+      try:
+        if method == 'POST':
+          status_code, content = self._Post(url, data, timeout_seconds, headers)
+        elif method == 'PUT':
+          status_code, content = self._Put(url, data, timeout_seconds, headers)
+        else:
+          status_code, content = self._Get(url, timeout_seconds, headers)
 
-      if status_code in _NO_RETRY_CODE:
-        break
-      else:
-        time.sleep(self.GetBackoff(retry_backoff, tries))
+        if self.observer:
+          response = {'status_code': status_code, 'content': content}
+          status_code = response.get('status_code')
+          content = response.get('content')
+          self.observer.OnResponse(request, response)
+
+        if status_code in _NO_RETRY_CODE:
+          break
+      except Exception as e:
+        if self.observer:
+          e = self.observer.OnException(request, e)
+
+        retriable_exception = False
+        for exceptionType in self.retriable_exceptions:
+          if isinstance(e, exceptionType):
+            if tries < max_retries:
+              retriable_exception = True
+
+        if retriable_exception:
+          time.sleep(self.GetBackoff(retry_backoff, tries))
+          continue
+        else:
+          raise e
+
+      time.sleep(self.GetBackoff(retry_backoff, tries))
 
     return status_code, content
 

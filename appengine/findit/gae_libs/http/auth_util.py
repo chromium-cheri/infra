@@ -10,6 +10,8 @@ from google.appengine.api import oauth
 from google.appengine.api import users
 from google.appengine.api.app_identity import app_identity
 
+from libs.http.observer import LoggingObserver
+
 _EMAIL_SCOPE = 'https://www.googleapis.com/auth/userinfo.email'
 _HOST_REGEX_TO_SCOPES = [
     (
@@ -97,3 +99,18 @@ def GetUserInfo(url='/'):
   else:
     info['login_url'] = GetLoginUrl(url)
   return info
+
+
+class AuthenticatingObserver(LoggingObserver):
+  """Observer that injects auth header to http requests."""
+
+  def __init__(self, authenticator=Authenticator()):
+    super(AuthenticatingObserver, self).__init__()
+    self.authenticator = authenticator
+
+  def OnRequest(self, request):
+    request['headers'] = request.get('headers') or {}
+    # For google hosts, add Oauth2.0 token to authenticate the requests.
+    request['headers'].update(
+        self.authenticator.GetHttpHeadersFor(request.get('url')))
+    return super(AuthenticatingObserver, self).OnRequest(request)
