@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "be63b011_bbf7ca1e",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T23:10:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b6c3b7dc_2720e915",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 31
+      },
+      "revId": "c77ac73099fbceaeffc4b450bb64f8ef557dfab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "168944cb_ca5e8fc1",
         "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "c77ac73099fbceaeffc4b450bb64f8ef557dfab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d1d0173_0c21b6df",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T23:10:30Z",
+      "side": 1,
+      "message": "Ack. Leaving as is to simplify eye-parsing.",
+      "parentUuid": "168944cb_ca5e8fc1",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 8
+      },
+      "revId": "c77ac73099fbceaeffc4b450bb64f8ef557dfab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "39d1c2a4_a1a378e6",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T23:10:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "796c4a9a_19fac816",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 8
+      },
+      "revId": "c77ac73099fbceaeffc4b450bb64f8ef557dfab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72e56d4a_6a2d5202",
         "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "c77ac73099fbceaeffc4b450bb64f8ef557dfab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4abd4926_a4616708",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T23:10:30Z",
+      "side": 1,
+      "message": "Yeah, all fields are mandatory. (tsmon quirk)",
+      "parentUuid": "72e56d4a_6a2d5202",
+      "range": {
+        "startLine": 222,
+        "startChar": 10,
+        "endLine": 222,
+        "endChar": 22
+      },
+      "revId": "c77ac73099fbceaeffc4b450bb64f8ef557dfab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
