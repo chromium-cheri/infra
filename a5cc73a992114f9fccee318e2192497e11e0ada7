@@ -16,6 +16,24 @@
       "revId": "a5cc73a992114f9fccee318e2192497e11e0ada7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb9e4c6e_0d299857",
+        "filename": "go/src/infra/appengine/dashboard/frontend/helpers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-03T00:10:11Z",
+      "side": 1,
+      "message": "yeah, logging is fine",
+      "parentUuid": "ee94b005_753fb52e",
+      "revId": "a5cc73a992114f9fccee318e2192497e11e0ada7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
