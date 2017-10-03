@@ -46,3 +46,12 @@ analysis_durations = gae_ts_mon.CumulativeDistributionMetric(
         gae_ts_mon.StringField('type'),
         gae_ts_mon.StringField('result'),
     ])
+
+culprit_found = gae_ts_mon.CounterMetric(
+    'findit/culprits',
+    'Culprits identified by findit',
+    [
+        gae_ts_mon.StringField('type'),
+        # revert_created, revert_committed, notification
+        gae_ts_mon.StringField('action_taken')
+    ])
