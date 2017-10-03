@@ -1043,7 +1043,7 @@
     "cwd": "[START_DIR]/python/checkout",
     "env": {
       "CPPFLAGS": "-I[START_DIR]/python/_support/bzip2-1.0.6/prefix/include -I[START_DIR]/python/_support/readline-7.0/prefix/include -I[START_DIR]/python/_support/ncurses-6.0/prefix/include -I[START_DIR]/python/_support/sqlite-autoconf-3190300/prefix/include -I[START_DIR]/python/_support/zlib-1.2.11/prefix/include -I[START_DIR]/python/_support/libnsl-1.0.4/prefix/include -I[START_DIR]/python/_support/openssl-1.1.0f/prefix/include -I[START_DIR]/python/tpp_libffi -I[START_DIR]/python/tpp_libffi/include",
-      "LDFLAGS": "-L[START_DIR]/python/_support/bzip2-1.0.6/prefix/lib -L[START_DIR]/python/_support/readline-7.0/prefix/lib -L[START_DIR]/python/_support/ncurses-6.0/prefix/lib -L[START_DIR]/python/_support/sqlite-autoconf-3190300/prefix/lib -L[START_DIR]/python/_support/zlib-1.2.11/prefix/lib -L[START_DIR]/python/_support/libnsl-1.0.4/prefix/lib -L[START_DIR]/python/_support/openssl-1.1.0f/prefix/lib -Wl,--exclude-libs,ALL -Wl,--version-script=RECIPE_MODULE[infra::third_party_packages]/resources/python/gnu_version_script.txt"
+      "LDFLAGS": "-L[START_DIR]/python/_support/bzip2-1.0.6/prefix/lib -L[START_DIR]/python/_support/readline-7.0/prefix/lib -L[START_DIR]/python/_support/ncurses-6.0/prefix/lib -L[START_DIR]/python/_support/sqlite-autoconf-3190300/prefix/lib -L[START_DIR]/python/_support/zlib-1.2.11/prefix/lib -L[START_DIR]/python/_support/libnsl-1.0.4/prefix/lib -L[START_DIR]/python/_support/openssl-1.1.0f/prefix/lib -Wl,--version-script=RECIPE_MODULE[infra::third_party_packages]/resources/python/gnu_version_script.txt"
     },
     "env_prefixes": {
       "PATH": [
@@ -1064,7 +1064,7 @@
     "cwd": "[START_DIR]/python/checkout",
     "env": {
       "CPPFLAGS": "-I[START_DIR]/python/_support/bzip2-1.0.6/prefix/include -I[START_DIR]/python/_support/readline-7.0/prefix/include -I[START_DIR]/python/_support/ncurses-6.0/prefix/include -I[START_DIR]/python/_support/sqlite-autoconf-3190300/prefix/include -I[START_DIR]/python/_support/zlib-1.2.11/prefix/include -I[START_DIR]/python/_support/libnsl-1.0.4/prefix/include -I[START_DIR]/python/_support/openssl-1.1.0f/prefix/include -I[START_DIR]/python/tpp_libffi -I[START_DIR]/python/tpp_libffi/include",
-      "LDFLAGS": "-L[START_DIR]/python/_support/bzip2-1.0.6/prefix/lib -L[START_DIR]/python/_support/readline-7.0/prefix/lib -L[START_DIR]/python/_support/ncurses-6.0/prefix/lib -L[START_DIR]/python/_support/sqlite-autoconf-3190300/prefix/lib -L[START_DIR]/python/_support/zlib-1.2.11/prefix/lib -L[START_DIR]/python/_support/libnsl-1.0.4/prefix/lib -L[START_DIR]/python/_support/openssl-1.1.0f/prefix/lib -Wl,--exclude-libs,ALL -Wl,--version-script=RECIPE_MODULE[infra::third_party_packages]/resources/python/gnu_version_script.txt"
+      "LDFLAGS": "-L[START_DIR]/python/_support/bzip2-1.0.6/prefix/lib -L[START_DIR]/python/_support/readline-7.0/prefix/lib -L[START_DIR]/python/_support/ncurses-6.0/prefix/lib -L[START_DIR]/python/_support/sqlite-autoconf-3190300/prefix/lib -L[START_DIR]/python/_support/zlib-1.2.11/prefix/lib -L[START_DIR]/python/_support/libnsl-1.0.4/prefix/lib -L[START_DIR]/python/_support/openssl-1.1.0f/prefix/lib -Wl,--version-script=RECIPE_MODULE[infra::third_party_packages]/resources/python/gnu_version_script.txt"
     },
     "env_prefixes": {
       "PATH": [

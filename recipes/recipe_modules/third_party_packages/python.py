@@ -234,14 +234,9 @@ class PythonApi(util.ModuleShim):
         # conflict with the same libraries from wheels or other dynamically
         # linked sources.
         #
-        # This set of commands was determined by trial, see:
+        # This set of symbols was determined by trial, see:
         # - crbug.com/763792
         ldflags += [
-            # Tell symbols from imported static libraries to be marked as LOCAL.
-            # This seems to not cover all symbols, but it gets most of them.
-            '-Wl,--exclude-libs,ALL',
-
-            # Use this to get any remaining problematic symbols.
             '-Wl,--version-script=%s' % (
               self.resource('python', 'gnu_version_script.txt'),),
         ]
