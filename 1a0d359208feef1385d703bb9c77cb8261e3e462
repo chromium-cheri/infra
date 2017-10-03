@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "66dd6067_2d914e88",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-03T19:59:33Z",
+      "side": 1,
+      "message": "Done. Real config updated as well.",
+      "parentUuid": "35e05eb9_009af732",
+      "range": {
+        "startLine": 35,
+        "startChar": 48,
+        "endLine": 35,
+        "endChar": 51
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63b6382a_f7e0c138",
         "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0084a7ea_3ce68443",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-03T19:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63b6382a_f7e0c138",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,54 @@
     },
     {
       "key": {
+        "uuid": "133a8ed2_8212bfac",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-03T19:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b0027cb_36d0a24d",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ae5628c_4666678c",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-03T19:59:33Z",
+      "side": 1,
+      "message": "Indeed, it is not valid input for the first data point to be the culprit (it needs a history of stable points before the culprit to identify it as such). Added comments to point this out and made the list start from the second data point.",
+      "parentUuid": "a1c06357_5ac2549e",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca0ad060_5fcfdcf3",
         "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
         "patchSetId": 4
@@ -137,6 +233,78 @@
       "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6b0b0a4_7044b316",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-03T19:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca0ad060_5fcfdcf3",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 61
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdc27cb8_c196e557",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-03T19:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee1cdd95_597f3688",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 61
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c7f3229_3e779ae1",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-03T19:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca0ad060_5fcfdcf3",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 61
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +354,54 @@
     },
     {
       "key": {
+        "uuid": "bd70ec21_4eef85d0",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-03T19:59:33Z",
+      "side": 1,
+      "message": "As discussed in the case [stable, stable, stable, slightly-flaky, stable, stable, stable, culprit], we indeed want to send notifications, but with close monitoring.",
+      "parentUuid": "9e5533f0_a149b524",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 43
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24af1c2b_ce0fdfcb",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-03T19:59:33Z",
+      "side": 1,
+      "message": "New test added to check for this as well.",
+      "parentUuid": "ff0343bb_77b6b945",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 43
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c1f8166_a62b68d7",
         "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
         "patchSetId": 4
@@ -209,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "6ceee7cc_5d235258",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-03T19:59:33Z",
+      "side": 1,
+      "message": "Yes, order in these rules matter. In the case of newly-added tests, there may not be a minimum number of data points. e.g. a newly-added test was quickly discovered to have flaked and was the first commit in a build cycle, then there would be a maximum of 2 data points including itself and the previous build\u0027s latest commit, but that would only be 1 preceding stable which would fail the 3 point check",
+      "parentUuid": "3c1f8166_a62b68d7",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 62
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a4ee45c_eea4c6ba",
         "filename": "appengine/findit/waterfall/flake/test/send_notification_for_flake_culprit_pipeline_test.py",
         "patchSetId": 4
@@ -229,6 +469,30 @@
       "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f9a3761_28a21288",
+        "filename": "appengine/findit/waterfall/flake/test/send_notification_for_flake_culprit_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-03T19:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a4ee45c_eea4c6ba",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
