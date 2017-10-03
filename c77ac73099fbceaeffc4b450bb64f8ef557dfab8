@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6c3b7dc_2720e915",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-03T22:15:50Z",
+      "side": 1,
+      "message": "The new metric looks good to me.\nBut we need Jeff\u0027s input on whether these monitorings make sense.",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 31
+      },
+      "revId": "c77ac73099fbceaeffc4b450bb64f8ef557dfab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
