@@ -1,0 +1,22 @@
+<link rel="import" href="../../bower_components/polymer/polymer-element.html">
+
+<link rel="import" href="../tree-status-styles.html">
+
+<dom-module id="ts-all-trees">
+  <template>
+    <style include="tree-status-styles">
+      .tree-status-container {
+        border-bottom: 1px solid #ddd;
+        margin-bottom: 1em;
+      }
+    </style>
+    <template is="dom-repeat" items="[[_trees]]" as="tree">
+      <div class="tree-status-container">
+        <h2>
+          <a href$="/[[tree.name]]">[[tree.name]] Tree Status</a>
+        </h2>
+      </div>
+    </template>
+  </template>
+  <script src="ts-all-trees.js"></script>
+</dom-module>

@@ -1,0 +1,26 @@
+<link rel="import" href="../../bower_components/polymer/polymer.html">
+<link rel="import" href="../../bower_components/polymer/polymer-element.html">
+<link rel="import" href="../../bower_components/app-route/app-location.html">
+<link rel="import" href="../../bower_components/app-route/app-route.html">
+
+<link rel="import" href="../../elements/ts-all-trees/ts-all-trees.html">
+<link rel="import" href="../../elements/ts-tree-view/ts-tree-view.html">
+
+<dom-module id="ts-app">
+  <template>
+    <style>
+    </style>
+    <app-location route="{{route}}" query-params={{queryParams}}></app-location>
+    <app-route route="{{route}}" pattern="/" active="{{_mainRouteIsActive}}">
+      <template is="dom-if" if="[[_mainRouteIsActive]]">
+        <ts-all-trees></ts-all-trees>
+      </template>
+    </app-route>
+    <app-route route="{{route}}" pattern="/:tree" data="{{_treeViewData}}">
+      <template is="dom-if" if="[[_computeTree(_trees, _treeViewData.tree)]]">
+        <ts-tree-view tree="[[_computeTree(_trees, _treeViewData.tree)]]" status-limit="[[queryParams.limit]]"></ts-tree-view>
+      </template>
+    </app-route>
+  </template>
+  <script src="ts-app.js"></script>
+</dom-module>
