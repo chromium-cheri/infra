@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "564c51c8_e8a79df8",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-03T19:55:16Z",
+      "side": 1,
+      "message": "Just keep in mind that this metric is not the number of culprits without bug updating, but it is the number of analyses that identify the same culprit but not updating bugs. Because each analysis will check and then bail out.\n\nFor other bug updatings, it is also the same. We are updating the bug for each of the analyses. I think that is not a desired behavior if we analyze the same test on all test configs (Win, Linux, etc).\n\nRegarding this CL, I\u0027d suggest using a different metric name like \"flake_analysis\" with fields \"result\" (of value\"culprit-identified\" etc) and \"action_taken\" (of value \"update-bug-disabled\" etc) to avoid confusion.\n\nSorry, I should have catch this earlier in last review.",
+      "range": {
+        "startLine": 116,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 8
+      },
+      "revId": "93d691259fabaaab2ebc641876dde14ebbce6c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
