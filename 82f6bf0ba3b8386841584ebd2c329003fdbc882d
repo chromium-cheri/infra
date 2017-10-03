@@ -16,6 +16,24 @@
       "revId": "82f6bf0ba3b8386841584ebd2c329003fdbc882d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a215e8c_d9cc76dc",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-10-03T18:41:29Z",
+      "side": 1,
+      "message": "Ehh, a case could be made for either option. For now, it\u0027ll check that it\u0027s not none.",
+      "parentUuid": "d4af1f31_babb70d3",
+      "revId": "82f6bf0ba3b8386841584ebd2c329003fdbc882d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
