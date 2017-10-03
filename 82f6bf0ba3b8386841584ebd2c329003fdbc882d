@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4af1f31_babb70d3",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2017-10-03T08:01:39Z",
+      "side": 1,
+      "message": "Should we do this if cipd_version is present and current_cipd_version is None?",
+      "revId": "82f6bf0ba3b8386841584ebd2c329003fdbc882d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
