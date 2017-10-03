@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d45ced32_400cdd83",
+        "filename": "appengine/findit/gae_libs/http/http_client_appengine.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T23:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7df88b6f_cd3e1305",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 67
+      },
+      "revId": "39ee12d1c2736de2f737ca1076f1c9c3f6ab4bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6636d9ac_dd7a1b23",
         "filename": "appengine/findit/libs/http/interceptor.py",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "39ee12d1c2736de2f737ca1076f1c9c3f6ab4bda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29d9cbe6_4827308e",
+        "filename": "appengine/findit/libs/http/interceptor.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T23:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6636d9ac_dd7a1b23",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 16
+      },
+      "revId": "39ee12d1c2736de2f737ca1076f1c9c3f6ab4bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0804f77f_110943fe",
+        "filename": "appengine/findit/libs/http/interceptor.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T23:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9160cde2_cb127061",
+      "range": {
+        "startLine": 96,
+        "startChar": 12,
+        "endLine": 96,
+        "endChar": 19
+      },
+      "revId": "39ee12d1c2736de2f737ca1076f1c9c3f6ab4bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cb43a25_90d029f0",
         "filename": "appengine/findit/libs/http/retry_http_client.py",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "39ee12d1c2736de2f737ca1076f1c9c3f6ab4bda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a51880a2_125262e1",
+        "filename": "appengine/findit/libs/http/retry_http_client.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T23:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cb43a25_90d029f0",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 61
+      },
+      "revId": "39ee12d1c2736de2f737ca1076f1c9c3f6ab4bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f725ddab_c98c9df1",
+        "filename": "appengine/findit/libs/http/retry_http_client.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T23:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b7c2d77_c440108b",
+      "range": {
+        "startLine": 119,
+        "startChar": 10,
+        "endLine": 122,
+        "endChar": 17
+      },
+      "revId": "39ee12d1c2736de2f737ca1076f1c9c3f6ab4bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e18d5942_ba71c04e",
         "filename": "appengine/findit/libs/http/test/interceptor_test.py",
         "patchSetId": 7
@@ -137,6 +257,30 @@
       "revId": "39ee12d1c2736de2f737ca1076f1c9c3f6ab4bda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afc6d0de_efb0aa15",
+        "filename": "appengine/findit/libs/http/test/interceptor_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T23:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e18d5942_ba71c04e",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 21
+      },
+      "revId": "39ee12d1c2736de2f737ca1076f1c9c3f6ab4bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
