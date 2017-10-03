@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74aad23e_be5bd99e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-10-03T22:24:50Z",
+      "side": 1,
+      "message": "can we add regression tests (e.g. \u0027import psutil\u0027, and one to repro the cryptography/pyOpenSSL wombo combo) too?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "dabd0520464bef780fd6e4cab95e4d649db98917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ed1ade4_2a2f167c",
+        "filename": "recipes/recipe_modules/third_party_packages/python.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-10-03T22:24:50Z",
+      "side": 1,
+      "message": "can you mention the readme/script that does this?",
+      "range": {
+        "startLine": 19,
+        "startChar": 29,
+        "endLine": 19,
+        "endChar": 36
+      },
+      "revId": "dabd0520464bef780fd6e4cab95e4d649db98917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
