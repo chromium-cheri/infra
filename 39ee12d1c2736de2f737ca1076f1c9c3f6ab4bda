@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7df88b6f_cd3e1305",
+        "filename": "appengine/findit/gae_libs/http/http_client_appengine.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-03T19:22:27Z",
+      "side": 1,
+      "message": "Make it a default value so that it is more discover-able?",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 67
+      },
+      "revId": "39ee12d1c2736de2f737ca1076f1c9c3f6ab4bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6636d9ac_dd7a1b23",
+        "filename": "appengine/findit/libs/http/interceptor.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-03T19:22:27Z",
+      "side": 1,
+      "message": "Could we add a TODO to log the headers if not 200 response status code?",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 16
+      },
+      "revId": "39ee12d1c2736de2f737ca1076f1c9c3f6ab4bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9160cde2_cb127061",
+        "filename": "appengine/findit/libs/http/interceptor.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-03T19:22:27Z",
+      "side": 1,
+      "message": "Or should we use logging.exception instead?",
+      "range": {
+        "startLine": 96,
+        "startChar": 12,
+        "endLine": 96,
+        "endChar": 19
+      },
+      "revId": "39ee12d1c2736de2f737ca1076f1c9c3f6ab4bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cb43a25_90d029f0",
+        "filename": "appengine/findit/libs/http/retry_http_client.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-03T19:22:27Z",
+      "side": 1,
+      "message": "Move it after #85? We don\u0027t want the tokens/credentials to be logged if OnRequest does that.",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 61
+      },
+      "revId": "39ee12d1c2736de2f737ca1076f1c9c3f6ab4bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b7c2d77_c440108b",
+        "filename": "appengine/findit/libs/http/retry_http_client.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-03T19:22:27Z",
+      "side": 1,
+      "message": "Merge into one?",
+      "range": {
+        "startLine": 119,
+        "startChar": 10,
+        "endLine": 122,
+        "endChar": 17
+      },
+      "revId": "39ee12d1c2736de2f737ca1076f1c9c3f6ab4bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e18d5942_ba71c04e",
+        "filename": "appengine/findit/libs/http/test/interceptor_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-03T19:22:27Z",
+      "side": 1,
+      "message": "Should we assert these values?",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 21
+      },
+      "revId": "39ee12d1c2736de2f737ca1076f1c9c3f6ab4bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
