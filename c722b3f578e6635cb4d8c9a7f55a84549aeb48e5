@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "96c3ee8f_6257f7c3",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-03T20:03:03Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t see this comment. Yes, not all flake analysis requests need to have bugs, e.g. automatic analysis upon detection on main waterfall. I think what we have here is fine.",
+      "parentUuid": "78958160_4ed68b92",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 10
+      },
+      "revId": "c722b3f578e6635cb4d8c9a7f55a84549aeb48e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acb3209e_c0901927",
         "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
         "patchSetId": 2
