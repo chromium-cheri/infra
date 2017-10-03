@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1c06357_5ac2549e",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T18:33:04Z",
+      "side": 1,
+      "message": "Does this behave as expected when culprit is data_points[0]?\n\nIt ends up checking the pass_rate of the culprit instead of the previous one. (which is not in the list of points)\n\nMaybe this is a moot point if culprit is never the first point in the list, but we should state that, or maybe even start checking at data_points[1] instead.",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca0ad060_5fcfdcf3",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T18:33:04Z",
+      "side": 1,
+      "message": "Maybe break this out into a function? \n\nThe purpose is to check that they are the same type of fully-stable, not that they have equal pass rates (which maybe functionally the same thing, but only as an implementation detail)",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 61
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff0343bb_77b6b945",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T18:33:04Z",
+      "side": 1,
+      "message": "Should this be set to 1 if the datapoint is fully stable, but was the other kind of fully stable?",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 43
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c1f8166_a62b68d7",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T18:33:04Z",
+      "side": 1,
+      "message": "Question, does this rule short-circuit the ones below?",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 62
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
