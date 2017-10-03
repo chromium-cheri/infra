@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "35e05eb9_009af732",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-03T18:51:10Z",
+      "side": 1,
+      "message": "I would suggest bumping this up to 0.7 or 0.8 if there is no data to back the selection of 0.6 to avoid false positives.",
+      "range": {
+        "startLine": 35,
+        "startChar": 48,
+        "endLine": 35,
+        "endChar": 51
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63b6382a_f7e0c138",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-03T18:51:10Z",
+      "side": 1,
+      "message": "Add docstring as well.",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1c06357_5ac2549e",
         "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
         "patchSetId": 4
@@ -16,6 +62,29 @@
       "range": {
         "startLine": 31,
         "startChar": 3,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b0027cb_36d0a24d",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-03T18:51:10Z",
+      "side": 1,
+      "message": "nit: missing an explicit return on the else case.",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
         "endLine": 33,
         "endChar": 55
       },
@@ -48,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "ee1cdd95_597f3688",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-03T18:51:10Z",
+      "side": 1,
+      "message": "floating point equal comparison is dangerous as in the other CL. Alternative is: |a -b| \u003c 0.0000001",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 61
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff0343bb_77b6b945",
         "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
         "patchSetId": 4
@@ -62,6 +154,29 @@
       "range": {
         "startLine": 71,
         "startChar": 5,
+        "endLine": 71,
+        "endChar": 43
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e5533f0_a149b524",
+        "filename": "appengine/findit/waterfall/flake/send_notification_for_flake_culprit_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-03T18:51:10Z",
+      "side": 1,
+      "message": "Should we require that all preceding data points are stable for notification? For a reproducible flake, this should be true. For low flakiness that is hard to repro, this could filter them out.",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
         "endLine": 71,
         "endChar": 43
       },
@@ -87,6 +202,29 @@
         "startChar": 3,
         "endLine": 93,
         "endChar": 62
+      },
+      "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a4ee45c_eea4c6ba",
+        "filename": "appengine/findit/waterfall/flake/test/send_notification_for_flake_culprit_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-03T18:51:10Z",
+      "side": 1,
+      "message": "nit: the name is a bit confusing. How about testNewlyAddedTestNegativeCase? Same for above.",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 36
       },
       "revId": "1a0d359208feef1385d703bb9c77cb8261e3e462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
