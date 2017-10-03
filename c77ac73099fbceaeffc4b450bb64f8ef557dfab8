@@ -22,6 +22,75 @@
       "revId": "c77ac73099fbceaeffc4b450bb64f8ef557dfab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "168944cb_ca5e8fc1",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-03T22:27:56Z",
+      "side": 1,
+      "message": "optional nit:\n\nno_bug_to_update \u003d {\n  \u0027action_taken\u0027: \u0027none\u0027,\n  \u0027reason\u0027: \u0027no-bug-to-update\u0027,\n}\n\nno_bug_to_update[\u0027result\u0027] \u003d \u0027culprit-identified\u0027 if analysis.culprit_urlsafe_key else \u0027culprit-not-identified\u0027\n\nmonitoring.flake_analyses.increment(no_bug_to_update)\n\n\nNot a big deal IMO, since the existing version is quite readable",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 8
+      },
+      "revId": "c77ac73099fbceaeffc4b450bb64f8ef557dfab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "796c4a9a_19fac816",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-03T22:27:56Z",
+      "side": 1,
+      "message": "optional nit: same here, but also not a big deal.",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 8
+      },
+      "revId": "c77ac73099fbceaeffc4b450bb64f8ef557dfab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72e56d4a_6a2d5202",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-03T22:27:56Z",
+      "side": 1,
+      "message": "is this necessary to include if it\u0027s to be blank?",
+      "range": {
+        "startLine": 222,
+        "startChar": 10,
+        "endLine": 222,
+        "endChar": 22
+      },
+      "revId": "c77ac73099fbceaeffc4b450bb64f8ef557dfab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
