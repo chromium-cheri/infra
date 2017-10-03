@@ -22,6 +22,30 @@
       "revId": "23e79816e9fc63ed8367078c61d616e0c743621f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58270ae7_da86f4c4",
+        "filename": "go/src/infra/appengine/test-results/frontend/frontend.infra_testing",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-10-03T19:27:29Z",
+      "side": 1,
+      "message": "I think this is probably fine for this. \n\nIf you did potentially want to test this, you could try mocking isStagingEnv to return true and then creating an uploadHandler with the middleware and testing sendEvent? But I think that\u0027s rather complicated for the amount of test coverage you would get.",
+      "parentUuid": "21385cba_71d25a74",
+      "range": {
+        "startLine": 3,
+        "startChar": 27,
+        "endLine": 3,
+        "endChar": 30
+      },
+      "revId": "23e79816e9fc63ed8367078c61d616e0c743621f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
