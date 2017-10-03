@@ -112,6 +112,12 @@ def _ShouldUpdateBugForAnalysis(analysis):
 
   if not analysis.algorithm_parameters.get('update_monorail_bug'):
     _LogBugNotUpdated('update_monorail_bug not set or is False')
+    if analysis.culprit_urlsafe_key:
+      monitoring.culprit_found.increment({
+          # There is a culprit, but updating bugs is disabled.
+          'type': 'flake',
+          'action_taken': 'update-bug-disabled',
+      })
     return False
 
   if (not analysis.culprit_urlsafe_key and
@@ -146,6 +152,12 @@ class UpdateFlakeBugPipeline(BasePipeline):
     if not issue:
       logging.warn('Bug %s/%s or the merged-into one seems deleted!',
                    project_name, analysis.bug_id)
+      if analysis.culprit_urlsafe_key:
+        monitoring.culprit_found.increment({
+            # There is a culprit, but there is no bug to update.
+            'type': 'flake',
+            'action_taken': 'missing-bug-not-updated',
+        })
       return False
 
     comment = _GenerateComment(analysis)
@@ -157,6 +169,11 @@ class UpdateFlakeBugPipeline(BasePipeline):
       issue.labels.append(_FINDIT_ANALYZED_LABEL_TEXT)
 
     monitoring.issues.increment({'operation': 'update', 'category': 'flake'})
+    if analysis.culprit_urlsafe_key:
+      monitoring.culprit_found.increment({
+          'type': 'flake',
+          'action_taken': 'bug-updated',
+      })
 
     issue_tracker.update(issue, comment, send_email=True)
     logging.info('Bug %s/%s was updated.', project_name, analysis.bug_id)
