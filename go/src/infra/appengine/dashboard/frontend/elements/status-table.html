@@ -1,5 +1,4 @@
 <link rel="import" href="/bower_components/polymer/polymer.html">
-<link rel="import" href="/bower_components/paper-tooltip/paper-tooltip.html">
 <link rel="import" href="/elements/service-row.html">
 <link rel="import" href="/elements/table-footer.html">
 
@@ -31,6 +30,9 @@
       .header {
         height: 64px;
         line-height: 64px; // vertically center text
+      }
+      .incident-link {
+        text-decoration: none;
       }
       .marker {
         background-color: #e8eaed;
@@ -83,10 +85,9 @@
               <td>
                 <template is="dom-repeat" items="[[_computeCurrentIncidents(item.incidents)]]">
                   <span class="circle-container">
-                    <i class$="circle [[item]]"></i>
-                    <template is="dom-if" if="{{_showToolTip(item)}}">
-                      <paper-tooltip>Details coming soon!</paper-tooltip>
-                    </template>
+                    <a class="incident-link" href="http://www.google.com">
+                      <i class$="circle [[item]]"></i>
+                    </a>
                   </span>
                 </template>
                 [[item.name]]
@@ -96,7 +97,7 @@
                   <i class="marker" style="left: [[position]]%"></i>
                 </template>
                 <service-row incidents="[[_computePreviousIncidents(item.incidents)]]"
-                  dates="[[dates]]"></service-row>
+                  dates="[[dates]]" is-googler="[[isGoogler]]"></service-row>
               </td>
             </tr>
           </template>
@@ -146,6 +147,9 @@
           _markerPositions: {
             type: Array,
             value: () => { return MARKER_POSITIONS; }
+          },
+          isGoogler: {
+            type: Boolean,
           },
         }
       }
@@ -197,9 +201,6 @@
         return prevInc;
       }
 
-      _showToolTip(color) {
-        return color != 'green';
-      }
     }
     customElements.define(StatusTable.is, StatusTable);
   </script>
