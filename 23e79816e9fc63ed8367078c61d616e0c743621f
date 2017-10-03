@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21385cba_71d25a74",
+        "filename": "go/src/infra/appengine/test-results/frontend/frontend.infra_testing",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-03T17:56:37Z",
+      "side": 1,
+      "message": "This feels icky, but I wasn\u0027t sure how to test this. If you have suggestions, I\u0027m totally open to them.",
+      "range": {
+        "startLine": 3,
+        "startChar": 27,
+        "endLine": 3,
+        "endChar": 30
+      },
+      "revId": "23e79816e9fc63ed8367078c61d616e0c743621f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
