@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "28457926_8aad79df",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T01:08:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23ba28ee_e64550b4",
+      "range": {
+        "startLine": 410,
+        "startChar": 27,
+        "endLine": 410,
+        "endChar": 39
+      },
+      "revId": "5d0f624274aa638e53ad13721c11327a1f72a874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92681084_afab7fa6",
         "filename": "appengine/findit/services/revert.py",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "5d0f624274aa638e53ad13721c11327a1f72a874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b141446_a8f0b6dd",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T01:08:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92681084_afab7fa6",
+      "range": {
+        "startLine": 415,
+        "startChar": 27,
+        "endLine": 415,
+        "endChar": 32
+      },
+      "revId": "5d0f624274aa638e53ad13721c11327a1f72a874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9ea55c15_4bb22925",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T01:08:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cab38be_271891b1",
+      "range": {
+        "startLine": 439,
+        "startChar": 25,
+        "endLine": 439,
+        "endChar": 30
+      },
+      "revId": "5d0f624274aa638e53ad13721c11327a1f72a874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d43d890_28c7fd7e",
         "filename": "appengine/findit/waterfall/monitoring.py",
         "patchSetId": 6
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a57b97c2_f7c09d53",
+        "filename": "appengine/findit/waterfall/monitoring.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T01:08:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d43d890_28c7fd7e",
+      "range": {
+        "startLine": 49,
+        "startChar": 44,
+        "endLine": 49,
+        "endChar": 56
+      },
+      "revId": "5d0f624274aa638e53ad13721c11327a1f72a874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa28eb68_cd909cd2",
         "filename": "appengine/findit/waterfall/revert_and_notify_culprit_pipeline.py",
         "patchSetId": 6
@@ -114,6 +210,30 @@
       "revId": "5d0f624274aa638e53ad13721c11327a1f72a874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d2a879a_56b2681a",
+        "filename": "appengine/findit/waterfall/revert_and_notify_culprit_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-03T01:08:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa28eb68_cd909cd2",
+      "range": {
+        "startLine": 73,
+        "startChar": 27,
+        "endLine": 73,
+        "endChar": 39
+      },
+      "revId": "5d0f624274aa638e53ad13721c11327a1f72a874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
