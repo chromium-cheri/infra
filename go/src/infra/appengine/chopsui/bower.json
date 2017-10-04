@@ -8,13 +8,15 @@
   "ignore": [
     "**/.*",
     "node_modules",
-    "bower_components",
+    "shared/bower_components",
     "test",
     "tests"
   ],
   "dependencies": {
       "iron-behaviors": "PolymerElements/iron-behaviors",
       "iron-dropdown": "PolymerElements/iron-dropdown",
+      "moment": "^2.17.1",
+      "moment-timezone": "^0.5.10",
       "paper-item": "PolymerElements/paper-item",
       "paper-input": "PolymerElements/paper-input",
       "polymer": "Polymer/polymer#^2.0.0",

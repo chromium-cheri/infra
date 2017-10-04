@@ -1,4 +1,7 @@
-<link rel="import" href="/bower_components/polymer/polymer.html">
+<link rel="import" href="/shared/bower_components/polymer/polymer.html">
+
+<script src="/shared/bower_components/moment/min/moment.min.js"></script>
+<script src="/shared/bower_components/moment-timezone/builds/moment-timezone-with-data.min.js"></script>
 
 <dom-module id="last-updated-message">
   <template>
@@ -22,9 +25,9 @@
     <div id="lastUpdated">
       Last updated:
       <span id="lastUpdatedTime">
-        <span class="line">[[lastUpdated.time]]</span>
+        <span class="line">[[_formatTime(lastUpdated.time)]]</span>
         <span class="line">
-          ([[lastUpdated.relativeTime]] minute[[isPlural(lastUpdated.relativeTime)]] ago)
+          ([[lastUpdated.relativeTime]] minute[[_isPlural(lastUpdated.relativeTime)]] ago)
         </span>
       </span>
       <span id="lastUpdatedTimeShort">
@@ -35,6 +38,18 @@
   <script>
     'use strict';
 
+    /**
+     *
+     * `last-updated-message` displays the last-updated time for web pages that have
+     * automatic refresh.
+     *
+     * When using, provide the lastUpdated property.
+     *
+     * @customElement
+     * @polymer
+     * @demo /demo/last-updated-message_demo.html
+     *
+     */
     class LastUpdatedMessage extends Polymer.Element {
       static get is() { return 'last-updated-message'; }
 
@@ -44,16 +59,27 @@
 
       static get properties() {
         return {
+          /**
+           * Object containing the time of update as an absolute time and the relative (min) time.
+           *
+           * @type {{time: String, relativeTime: number}}
+           */
           lastUpdated: {
             type: Object,
-            value: null,
+            value: {},
+            //value: {time: Date.now(), relativeTime: 0},
           }
         }
       }
 
-      isPlural(amount) {
+      _isPlural(amount) {
         return amount !== 1 ? 's' : '';
       }
+    
+      _formatTime(time) {
+        return moment(time).format('M/DD/YYYY, h:mm a');
+      }
+    
     }
     customElements.define(LastUpdatedMessage.is, LastUpdatedMessage);
   </script>

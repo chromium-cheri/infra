@@ -3,13 +3,10 @@
 <link rel="import" href="/bower_components/app-layout/app-toolbar/app-toolbar.html">
 <link rel="import" href="/bower_components/app-layout/app-scroll-effects/effects/waterfall.html">
 <link rel="import" href="/bower_components/iron-ajax/iron-ajax.html">
-<link rel="import" href="/elements/last-updated-message.html">
 <link rel="import" href="/elements/tree-status.html">
 <link rel="import" href="/elements/status-table.html">
-<link rel="import" href="/elements/shared/elements/user-login.html">
-
-<script src="/bower_components/moment/min/moment.min.js"></script>
-<script src="/bower_components/moment-timezone/builds/moment-timezone-with-data.min.js"></script>
+<link rel="import" href="/elements/chopsui/shared/elements/user-login.html">
+<link rel="import" href="/elements/chopsui/shared/elements/last-updated-message.html">
 
 <dom-module id="chopsdash-app">
   <template>
@@ -119,7 +116,7 @@
           },
           lastUpdated: {
             type: Object,
-            value: {time: moment(Date.now()).format('M/DD/YYYY, h:mm a'), relativeTime: 0}
+            value: {time: Date.now(), relativeTime: 0}
           },
           // latestDateTs is a timestamp in milliseconds.
           latestDateTs: {
@@ -163,7 +160,7 @@
       _countdown(lastRefresh) {
         if (lastRefresh == RELOAD_TIME_MIN) {
           this.set('lastUpdated.relativeTime', 0);
-          this.set('lastUpdated.time', moment(Date.now()).format('M/DD/YYYY, h:mm a'));
+          this.set('lastUpdated.time', Date.now());
           this._refreshData();
         } else {
           Polymer.Async.timeOut.run(() => {

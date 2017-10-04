@@ -10,6 +10,10 @@ handlers:
   static_dir: elements
   secure: always
 
+- url: /shared
+  static_dir: elements/chopsui/shared
+  secure: always
+
 - url: /bower_components
   static_dir: bower_components
   secure: always
