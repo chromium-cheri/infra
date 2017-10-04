@@ -96,7 +96,6 @@ func dashboard(ctx *router.Context) {
 			return
 		}
 	}
-
 	templates.MustRender(c, w, "pages/home.html", templates.Args{
 		"IsAnoymous": isAnonymous,
 		"User":       user,
