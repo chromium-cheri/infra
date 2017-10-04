@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3feb5e13_b2442823",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-10-04T00:05:23Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "74aad23e_be5bd99e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "dabd0520464bef780fd6e4cab95e4d649db98917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5ed1ade4_2a2f167c",
         "filename": "recipes/recipe_modules/third_party_packages/python.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "dabd0520464bef780fd6e4cab95e4d649db98917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66d8a19e_29168c01",
+        "filename": "recipes/recipe_modules/third_party_packages/python.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-10-04T00:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ed1ade4_2a2f167c",
+      "range": {
+        "startLine": 19,
+        "startChar": 29,
+        "endLine": 19,
+        "endChar": 36
+      },
+      "revId": "dabd0520464bef780fd6e4cab95e4d649db98917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
