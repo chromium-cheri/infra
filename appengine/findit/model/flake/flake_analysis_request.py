@@ -88,6 +88,9 @@ class FlakeAnalysisRequest(VersionedModel):
   # The bug id for this flake on Monorail.
   bug_id = ndb.IntegerProperty(indexed=False)
 
+  # The reporter of this bug.
+  bug_reporter = ndb.IntegerProperty(indexed=False)
+
   # The emails of users who request analysis of this flake.
   user_emails = ndb.StringProperty(indexed=False, repeated=True)
 
