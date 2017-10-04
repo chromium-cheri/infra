@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "1005e568_4a7e6f8f",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-04T00:05:44Z",
+      "side": 1,
+      "message": "I think we have it somewhere.\n\nFor try-jobs, I think we have the request time, and end time in model/base_try_job_data.py inherited by wf_try_job.py\n\nHow about adding metrics on try-job queuing time and running time in a separate CLs? We might want to rework how it is retrieved and set.",
+      "parentUuid": "44d65ae7_5210ce81",
+      "range": {
+        "startLine": 890,
+        "startChar": 4,
+        "endLine": 890,
+        "endChar": 47
+      },
+      "revId": "fb0f7db65cf0516d3904844578a9b93b5e975ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47e20035_004956eb",
         "filename": "appengine/findit/services/build_failure_analysis.py",
         "patchSetId": 2
