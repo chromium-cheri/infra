@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "7342fa39_f24c4945",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-04T21:08:44Z",
+      "side": 1,
+      "message": "It\u0027s about time to introduce an AlertTestFailure alert type, no?",
+      "range": {
+        "startLine": 911,
+        "startChar": 25,
+        "endLine": 911,
+        "endChar": 42
+      },
+      "revId": "eeb52e227e5326bc7135bd915ebcc3134a90e4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1187348_e0a5d1fc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-04T21:08:44Z",
+      "side": 1,
+      "message": "You could put a continue at the end of the first if body (maybe use a label to disambiguate w/ the continue on line 561), and get rid of the else wrapping the code below. Removes some unnecessary indentation.",
+      "range": {
+        "startLine": 928,
+        "startChar": 5,
+        "endLine": 928,
+        "endChar": 9
+      },
+      "revId": "eeb52e227e5326bc7135bd915ebcc3134a90e4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7485deb_aa5bc186",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/analyzer.go",
         "patchSetId": 1
@@ -67,6 +113,23 @@
         "endLine": 945,
         "endChar": 4
       },
+      "revId": "eeb52e227e5326bc7135bd915ebcc3134a90e4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87d98e07_584d196a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-04T21:08:44Z",
+      "side": 1,
+      "message": "mae 5 * time.Second a named const. Why this particular timeout and value?",
       "revId": "eeb52e227e5326bc7135bd915ebcc3134a90e4a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
