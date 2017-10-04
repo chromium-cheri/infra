@@ -16,6 +16,24 @@
       "revId": "9c40d1788330996028ceecf6a18dc8cdd013864f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8058d585_87f67705",
+        "filename": "recipes/recipes/recipe_roll_tryjob.expected/diff_train_fail_ack_engine_checkout.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2017-10-04T01:40:25Z",
+      "side": 1,
+      "message": "I think this is correct, and was actually wrong before. AFAIK, specs without a url param are invalid (at least, some simple testing with gclient seems to indicate as much).",
+      "parentUuid": "9f94d074_d861a5e8",
+      "revId": "9c40d1788330996028ceecf6a18dc8cdd013864f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
