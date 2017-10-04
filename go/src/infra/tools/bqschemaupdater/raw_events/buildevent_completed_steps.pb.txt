@@ -1,0 +1,53 @@
+# This is a text protobuf specification for the BuildBot / Kitchen completed
+# steps table.
+#
+# For the underlying protobuf, see:
+# https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/libs/bqschema/tabledef/table_def.proto
+
+table_id: "completed_steps"
+name: "Completed build steps."
+description: "Record of completed build steps."
+partition_table: true
+
+fields: <
+  name: "build_id"
+  description: "An unique identifier of the build. Shared with 'build_id' in other tables."
+  is_required: true
+  type: STRING
+>
+fields: <
+  name: "step_name"
+  description: "The name of this step. Fields build_id and step_name uniquely identify a step."
+  is_required: true
+  type: STRING
+>
+fields: <
+  name: "step_text"
+  description: "Step text output."
+  type: STRING
+>
+fields: <
+  name: "step_number"
+  description: "The ordinal of this step, relative to other steps in the build."
+  type: INTEGER
+>
+fields: <
+  name: "result"
+  description: "The step result (enum)."
+  type: STRING
+>
+fields: <
+  name: "start_time"
+  description: "The step's started time."
+  type: TIMESTAMP
+>
+fields: <
+  name: "step_duration_usec"
+  description: "The step's duration, in microseconds."
+  type: INTEGER
+>
+fields: <
+  name: "finish_time"
+  description: "The step's finish time."
+  type: TIMESTAMP
+>

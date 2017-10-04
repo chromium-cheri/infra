@@ -1,0 +1,191 @@
+# This is a text protobuf specification for the BuildBot / Kitchen completed
+# builds table.
+#
+# For the underlying protobuf, see:
+# https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/libs/bqschema/tabledef/table_def.proto
+
+table_id: "completed_builds"
+name: "Completed builds"
+description: "Records of completed builds."
+partition_table: true
+
+fields: <
+  name: "build_id"
+  description: "An unique identifier of the build. Shared with 'build_id' in other tables."
+  is_required: true
+  type: STRING
+>
+fields: <
+  name: "bucket"
+  description: "The buildbucket bucket."
+  is_required: true
+  type: STRING
+>
+fields: <
+  name: "builder"
+  description: "The name of the builder. Unique within the bucket."
+  is_required: true
+  type: STRING
+>
+fields: <
+  name: "number"
+  description: "The build number, unique within the builder. May be not present."
+  type: INTEGER
+>
+fields: <
+  name: "creation_time"
+  description: "The build creation time."
+  is_required: true
+  type: TIMESTAMP
+>
+fields: <
+  name: "start_time"
+  description: "The build start time."
+  type: TIMESTAMP
+>
+fields: <
+  name: "completion_time"
+  description: "The build completion time."
+  type: TIMESTAMP
+>
+fields: <
+  name: "host_name"
+  description: "The build machine host name."
+  is_required: true
+  type: STRING
+>
+fields: <
+  name: "status"
+  description: "The build status. Valid value are SUCCESS, FAILURE, ERROR, TIMEOUT, CANCELLED"
+  type: STRING
+>
+fields: <
+  name: "queue_duration_usec"
+  description: "The queue duration, in microseconds."
+  type: INTEGER
+>
+fields: <
+  name: "execution_duration_usec"
+  description: "The execution duration, in microseconds."
+  type: INTEGER
+>
+fields: <
+  name: "buildset"
+  description: "Buildset, format documented in go/buildbucket-buildset. Identifies a patchset."
+  type: STRING
+>
+# TODO(nodir,iannucci): add manifests field, when ready to emit.
+fields: <
+  name: "input"
+  description: "Build input"
+  type: RECORD
+  schema: <
+    name: "user_data"
+    description: "Input user data, a list of key-value pairs. In practice, recipe properties."
+    # NOTE: this schema must be synced with output.user_data field schema.
+    is_repeated: true
+    type: RECORD
+    schema: <
+      name: "key"
+      is_required: true
+      type: STRING
+    >
+    schema: <
+      name: "value_json"
+      type: STRING
+    >
+  >
+>
+fields: <
+  name: "output"
+  description: "Build output"
+  type: RECORD
+  schema: <
+    name: "user_data"
+    description: "Output user data, a list of key-value pairs. In practice, recipe properties."
+    # NOTE: this schema must be synced with input.user_data field schema.
+    is_repeated: true
+    type: RECORD
+    schema: <
+      name: "key"
+      is_required: true
+      type: STRING
+    >
+    schema: <
+      name: "value_json"
+      type: STRING
+    >
+  >
+>
+fields: <
+  name: "swarming"
+  description: "Swarming information."
+  type: RECORD
+  schema: <
+    name: "host"
+    description: "The host name."
+    type: STRING
+  >
+  schema: <
+    name: "run_id"
+    description: "The run ID (zero out last digit for task ID)."
+    type: STRING
+  >
+>
+fields: <
+  name: "kitchen"
+  description: "Kitchen information."
+  type: RECORD
+  schema: <
+    name: "version"
+    description: "The Kitchen package version."
+    type: STRING
+  >
+>
+fields: <
+  name: "recipes"
+  description: "Recipe information."
+  type: RECORD
+  schema: <
+    name: "repository"
+    description: "The recipe repository, if checked out."
+    type: STRING
+  >
+  schema: <
+    name: "revision"
+    description: "The recipe repository's revision, if checked out."
+    type: STRING
+  >
+  schema: <
+    name: "name"
+    description: "The recipe name that was invoked."
+    type: STRING
+  >
+  schema: <
+    name: "deps"
+    description: "List of recipe packages the recipe depends on."
+    # Derived from Package message in
+    # https://chromium.googlesource.com/infra/luci/recipes-py/+/master/recipe_engine/package.proto
+    is_repeated: true
+    type: RECORD
+    schema: <
+      name: "project_id"
+      type: STRING
+    >
+    schema: <
+      name: "url"
+      description: "The URL of where to fetch the package data. Must always be a git repo URL."
+      type: STRING
+    >
+    schema: <
+      name: "branch"
+      description: "The ref to git-fetch when syncing this dependency."
+      type: STRING
+    >
+    schema: <
+      name: "revision"
+      description: "The git commit that we depend on."
+      type: STRING
+    >
+  >
+>
