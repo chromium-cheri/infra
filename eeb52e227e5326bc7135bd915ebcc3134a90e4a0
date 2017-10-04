@@ -151,6 +151,24 @@
       "revId": "eeb52e227e5326bc7135bd915ebcc3134a90e4a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a0c42b1_7506b690",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-04T23:59:08Z",
+      "side": 1,
+      "message": "can you range iterate over the channel and have whoever is writing to it close the channel when it\u0027s done?\n\nOr probably even simpler, sync.WaitGroup?",
+      "parentUuid": "583b2235_86372c55",
+      "revId": "eeb52e227e5326bc7135bd915ebcc3134a90e4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
