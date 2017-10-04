@@ -16,6 +16,24 @@
       "revId": "d9e3b5bfa931343b3115b938304761289bcc3931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25809754_fdaee4e1",
+        "filename": "go/src/infra/libs/bqschema/tabledef/table_def.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-04T22:35:55Z",
+      "side": 1,
+      "message": "Ok, I was thinking that too. Since you agree, I\u0027ll go ahead and do that.",
+      "parentUuid": "6055fd44_fd604a45",
+      "revId": "d9e3b5bfa931343b3115b938304761289bcc3931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
