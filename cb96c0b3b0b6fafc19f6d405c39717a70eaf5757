@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8118f9fa_21013dd3",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-04T05:29:13Z",
+      "side": 1,
+      "message": "instance of uploadHandler is global, and so is this field, but it stores a request-specific data. A second HTTP request will replace r with its own data while first HTTP request is still being served.\n\ntry saving the request into the context, e.g. https://chromium.googlesource.com/infra/luci/luci-go/+/1af25a30cf1d41ed6170e61f001caab1ad80e920/milo/frontend/middleware.go#331",
+      "revId": "cb96c0b3b0b6fafc19f6d405c39717a70eaf5757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
