@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<title>currentIncidentIcon</title>
+<meta charset="utf-8">
+<link rel="import" href="/elements/current-incident-icon.html">
+<script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+<script src="/bower_components/web-component-tester/browser.js"></script>
+
+<test-fixture id="current-incident-icon-test">
+  <template>
+    <current-incident-icon></current-incident-icon>
+  </template>
+</test-fixture>
+
+<script>
+  'use strict';
+
+  suite('current-incident-icon', function() {
+    var element;
+    setup(function() {
+      element = fixture('current-incident-icon-test');
+      element.isGoogler = true;
+      element.incidents = [
+          {
+            severity: 'YELLOW',
+          },{
+            severity: 'YELLOW',
+            startTime: '1497773923',
+            open: 'true',
+          },
+        ];
+    });
+
+    test('test elements created', function(done) {
+      flush(function() {
+
+        assert.equal(2, 3);
+        done();
+      });
+    });
+
+  });
+</script>'
