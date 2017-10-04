@@ -197,6 +197,30 @@
     },
     {
       "key": {
+        "uuid": "51e7062b_ca4c60e7",
+        "filename": "go/src/infra/tree/tree_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-04T16:26:05Z",
+      "side": 1,
+      "message": "The rationale for not using required fields is here: go/required-considered-harmful It\u0027s an interesting read about unforeseen consequences in distributed system design, if you have the time.",
+      "parentUuid": "e6093137_549a4faa",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "revId": "033aaaa3774ac1ae39fd12a2601851298000ded6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02976902_bd9a8760",
         "filename": "go/src/infra/tree/tree_config.proto",
         "patchSetId": 1
