@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec347e04_22f73cbe",
+        "filename": "appengine/monorail/tools/spam/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-04T20:39:53Z",
+      "side": 1,
+      "message": "\"uses the high-level learn_runner API\" ... to do what?",
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59838e8c_4d3e55ec",
+        "filename": "appengine/monorail/tools/spam/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-04T20:39:53Z",
+      "side": 1,
+      "message": "you probably want more than a couple of days\u0027 worth of labeled data. I think gsutil can use wildcards, something like:\ngsutil cp gs://monorail-staging-mlengine/data/spam_training_data/* $TRAIN_DATA_DIR\n\nAlso, what populates the gs://monorail-staging-mlengine bucket?",
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efb4f9e6_081be62e",
+        "filename": "appengine/monorail/tools/spam/trainer/model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-04T20:39:53Z",
+      "side": 1,
+      "message": "I don\u0027t know enough about python dict syntax to grok this. Does the for loop on the following line do anything? It doesn\u0027t appear to have a body or lambda to evaluate as return value.",
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8ecd687_f28a3936",
+        "filename": "appengine/monorail/tools/spam/trainer/model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-04T20:39:53Z",
+      "side": 1,
+      "message": "then do this! :) The existing hash bucket code isn\u0027t special or any better than tf\u0027s.",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 31
+      },
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b366c3f6_5455a724",
+        "filename": "appengine/monorail/tools/spam/trainer/model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-04T20:39:53Z",
+      "side": 1,
+      "message": "This confused me at first. It appears to be the number of records to read per read_up_to, and training batch size. It depends on input_fn\u0027s return value, rather than determining it, correct? Should this read more like \"Number of records to process at a time. Should be equal to the size of input_fn\u0027s return value\u0027s first dimension\"?",
+      "range": {
+        "startLine": 168,
+        "startChar": 22,
+        "endLine": 169,
+        "endChar": 16
+      },
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7e783b7_3d1aa863",
+        "filename": "appengine/monorail/tools/spam/trainer/model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-04T20:39:53Z",
+      "side": 1,
+      "message": "values are tensors I take it. What are the keys?",
+      "range": {
+        "startLine": 171,
+        "startChar": 63,
+        "endLine": 171,
+        "endChar": 73
+      },
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e93d09f9_e7d533e2",
+        "filename": "appengine/monorail/tools/spam/trainer/model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-04T20:39:53Z",
+      "side": 1,
+      "message": "nit: end with .",
+      "range": {
+        "startLine": 183,
+        "startChar": 29,
+        "endLine": 183,
+        "endChar": 37
+      },
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acaaa2e8_bc89a573",
+        "filename": "appengine/monorail/tools/spam/trainer/spam_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-04T20:39:53Z",
+      "side": 1,
+      "message": "gitiles link to the original source? Or just import the original package instead of using this new file? \n\nWish code review and/or git had some way to \"hint\" the original files explicitly.",
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "332824ad_2749bc63",
+        "filename": "appengine/monorail/tools/spam/trainer/task.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-04T20:39:53Z",
+      "side": 1,
+      "message": "does hparams have .eval_input or similar? Shouldn\u0027t eval using your training data.",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 54
+      },
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
