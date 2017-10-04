@@ -14,6 +14,10 @@ message TableDef {
     RAW_EVENTS = 0;
     // Events aggregated by Cloud Dataflow.
     AGGREGATED = 1;
+    // Tables owned by CQ team.
+    CQ = 2;
+    // Tables owned by Flakiness team.
+    FLAKINESS = 3;
   }
   DataSet dataset = 1;
   // Name of the table.
