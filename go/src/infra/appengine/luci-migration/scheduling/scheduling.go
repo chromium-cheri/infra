@@ -14,10 +14,10 @@
 
 // Package scheduling schedules Buildbot builds on LUCI.
 //
-// It accepts PubSub messages published by Buildbucket for each build.
-// If it is a Buildbot build for a builder that we want to migrate,
-// schedules an equivalent LUCI build, for a percentage of CLs.
-// If it is a failed LUCI build, retries at most 2 times.
+// It accepts PubSub messages published by Buildbucket for each Build.
+// If it is a Buildbot Build for a builder that we want to migrate,
+// schedules an equivalent LUCI Build, for a percentage of CLs.
+// If it is a failed LUCI Build, retries at most 2 times.
 //
 // Other packages of luci-migration app must not depend on the fact that this
 // functionality is implemented in this app.
@@ -36,12 +36,13 @@ import (
 
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/gae/service/memcache"
-	"go.chromium.org/luci/common/api/buildbucket/buildbucket/v1"
+	"go.chromium.org/luci/buildbucket"
+	bbapi "go.chromium.org/luci/common/api/buildbucket/buildbucket/v1"
+	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 
-	"infra/appengine/luci-migration/bbutil"
 	"infra/appengine/luci-migration/config"
 	"infra/appengine/luci-migration/storage"
 )
@@ -51,13 +52,27 @@ const (
 	buildbotBuildIDTagKey = "luci_migration_buildbot_build_id"
 )
 
+// Build is buildbucket.Build plus
+// original ParametersJSON.
+type Build struct {
+	buildbucket.Build
+	ParametersJSON string // original ParametersJSON
+}
+
+// OutputUserData is used for parsing Build.Output.UserData.
+type OutputUserData struct {
+	GotRevision string `json:"got_revision"`
+}
+
 // HandleNotification retries builds on LUCI.
-func HandleNotification(c context.Context, build *buildbucket.ApiCommonBuildMessage, bbService *buildbucket.Service) error {
+func HandleNotification(c context.Context, build *Build, bbService *bbapi.Service) error {
 	switch {
-	case build.Status == bbutil.StatusCompleted && strings.HasPrefix(build.Bucket, "master."):
+	case build.Status.Completed() && strings.HasPrefix(build.Bucket, "master."):
 		return handleCompletedBuildbotBuild(c, build, bbService)
 
-	case build.Result == bbutil.ResultFailure && strings.HasPrefix(build.Bucket, "luci."):
+	case (build.Status == buildbucket.StatusFailure || build.Status == buildbucket.StatusError) &&
+		strings.HasPrefix(build.Bucket, "luci."):
+
 		// Note that result==FAILURE builds include infra-failed builds.
 		return handleFailedLUCIBuild(c, build, bbService)
 
@@ -66,18 +81,13 @@ func HandleNotification(c context.Context, build *buildbucket.ApiCommonBuildMess
 	}
 }
 
-// handleCompletedBuildbot schedules a Buildbot build on LUCI if the build
+// handleCompletedBuildbot schedules a Buildbot Build on LUCI if the Build
 // is for a builder that we track. Honors builder's experiment percentage.
-func handleCompletedBuildbotBuild(c context.Context, build *buildbucket.ApiCommonBuildMessage, bbService *buildbucket.Service) error {
-	buildSet := bbutil.BuildSet(build)
-	if buildSet == "" {
-		return nil
-	}
-
+func handleCompletedBuildbotBuild(c context.Context, build *Build, bbService *bbapi.Service) error {
 	// Is it a builder that we care about?
 	builder := &storage.Builder{ID: storage.BuilderID{
 		Master:  strings.TrimPrefix(build.Bucket, "master."),
-		Builder: bbutil.Builder(build),
+		Builder: build.Builder,
 	}}
 	switch err := datastore.Get(c, builder); {
 	case err == datastore.ErrNoSuchEntity:
@@ -91,123 +101,107 @@ func handleCompletedBuildbotBuild(c context.Context, build *buildbucket.ApiCommo
 	}
 
 	// Should we experiment with this CL?
-	if !shouldExperiment(buildSet, builder.ExperimentPercentage) {
+	if !shouldExperiment(build.Tags.Get(buildbucket.TagBuildSet), builder.ExperimentPercentage) {
 		return nil
 	}
 
-	// This build should be scheduled on LUCI.
+	// This Build should be scheduled on LUCI.
 
-	// Retrieve "got_revision"
-	revision, err := gotRevision(build)
-	switch {
-	case err != nil:
-		return err
-	case revision == "":
-		return errors.Reason("could not find got_revision in build %d", build.Id).Err()
+	revision := (build.Output.UserData).(*OutputUserData).GotRevision
+	if revision == "" {
+		return errors.Reason("could not find got_revision in Build %d", build.ID).Err()
 	}
 
-	// Prepare new build request.
+	// Prepare new Build request.
 
-	newParamsJSON, err := setProps(build.ParametersJson, map[string]interface{}{
+	newParamsJSON, err := setProps(build.ParametersJSON, map[string]interface{}{
 		"revision": revision,
-		// Mark the build as experimental, so it does not confuse users of Rietveld and Gerrit.
+		// Mark the Build as experimental, so it does not confuse users of Rietveld and Gerrit.
 		"category": "cq_experimental",
 	})
 	if err != nil {
 		return err
 	}
-	newBuild := &buildbucket.ApiPutRequestMessage{
+	newTags := strpair.Map{}
+	newTags.Set(buildbotBuildIDTagKey, strconv.FormatInt(build.ID, 10))
+	newTags.Set(attemptTagKey, "0")
+	newTags[buildbucket.TagBuildSet] = build.Tags[buildbucket.TagBuildSet]
+	newBuild := &bbapi.ApiPutRequestMessage{
 		Bucket:            builder.LUCIBuildbucketBucket,
-		ClientOperationId: "luci-migration-retry-" + strconv.FormatInt(build.Id, 10),
+		ClientOperationId: "luci-migration-retry-" + strconv.FormatInt(build.ID, 10),
 		ParametersJson:    newParamsJSON,
-		Tags: []string{
-			bbutil.FormatTag(buildbotBuildIDTagKey, strconv.FormatInt(build.Id, 10)),
-			bbutil.FormatTag(attemptTagKey, "0"),
-			bbutil.FormatTag(bbutil.TagBuildSet, buildSet),
-		},
+		Tags:              newTags.Format(),
 	}
-	return withLock(c, build.Id, func() error {
+	return withLock(c, build.ID, func() error {
 		logging.Infof(
 			c,
-			"scheduling Buildbot build %d on LUCI for builder %q and buildset %q",
-			build.Id, &builder.ID, buildSet)
+			"scheduling Buildbot Build %d on LUCI for builder %q and buildset %q",
+			build.ID, &builder.ID, build.Tags.Get(buildbucket.TagBuildSet))
 		return schedule(c, newBuild, bbService)
 	})
 }
 
-func handleFailedLUCIBuild(c context.Context, build *buildbucket.ApiCommonBuildMessage, bbService *buildbucket.Service) error {
-	buildSet := ""
-	attempt := -1
-	buildbotBuildID := ""
-	for _, t := range build.Tags {
-		var err error
-		switch k, v := bbutil.ParseTag(t); k {
-		case attemptTagKey:
-			attempt, err = strconv.Atoi(v)
-		case buildbotBuildIDTagKey:
-			buildbotBuildID = v
-		case bbutil.TagBuildSet:
-			buildSet = v
-		}
-		if err != nil {
-			return errors.Annotate(err, "invalid tag %q", t).Err()
-		}
-	}
+func handleFailedLUCIBuild(c context.Context, build *Build, bbService *bbapi.Service) error {
+	attempt, attemptErr := strconv.Atoi(build.Tags.Get(attemptTagKey))
+	buildSet := build.Tags.Get(buildbucket.TagBuildSet)
+	buildbotBuildID := build.Tags.Get(buildbotBuildIDTagKey)
 	switch {
-	case attempt < 0 || buildSet == "":
-		return nil // we don't recognize this build
+	case attemptErr != nil || buildSet == "" || buildbotBuildID == "":
+		return nil // we don't recognize this Build
 
 	// Do at most 3 attempts.
 	case attempt >= 2:
-		logging.Infof(c, "enough retries for build %s", buildbotBuildID)
+		logging.Infof(c, "enough retries for Build %s", buildbotBuildID)
 		return nil
 	}
 
-	// Before retrying the build, see if there is a newer one already created.
-	// It may happen if a new Buildbot build completed.
+	// Before retrying the Build, see if there is a newer one already created.
+	// It may happen if a new Buildbot Build completed.
 	req := bbService.Search()
+	req.Context(c)
 	req.Bucket(build.Bucket)
+	req.CreationTsLow(buildbucket.FormatTimestamp(build.CreationTime) + 1)
 	req.Tag(
-		bbutil.FormatTag(bbutil.TagBuildSet, buildSet),
-		bbutil.FormatTag("builder", bbutil.Builder(build)),
+		strpair.Format(buildbucket.TagBuildSet, buildSet),
+		strpair.Format(buildbucket.TagBuilder, build.Builder),
 	)
-	switch newerBuilds, err := bbutil.SearchAll(c, req, bbutil.ParseTimestamp(build.CreatedTs+1)); {
+	switch newerBuilds, err := req.Fetch(1, nil); {
 	case err != nil:
 		return errors.Annotate(err, "failed to search newer builds").Err()
 	case len(newerBuilds) > 0:
-		logging.Infof(c, "not retrying because build %d is newer", newerBuilds[0].Id)
+		logging.Infof(c, "not retrying because Build %d is newer", newerBuilds[0].Id)
 		return nil
 	}
 
-	newBuild := &buildbucket.ApiPutRequestMessage{
+	newTags := strpair.Map{}
+	newTags.Set(buildbotBuildIDTagKey, buildbotBuildID)
+	newTags.Set(attemptTagKey, strconv.Itoa(attempt+1))
+	newTags.Set(buildbucket.TagBuildSet, buildSet)
+	newBuild := &bbapi.ApiPutRequestMessage{
 		Bucket:            build.Bucket,
-		ClientOperationId: "luci-migration-retry-" + strconv.FormatInt(build.Id, 10),
-		ParametersJson:    build.ParametersJson,
-		Tags: []string{
-			bbutil.FormatTag(buildbotBuildIDTagKey, buildbotBuildID),
-			bbutil.FormatTag(attemptTagKey, strconv.Itoa(attempt+1)),
-			bbutil.FormatTag(bbutil.TagBuildSet, buildSet),
-		},
+		ClientOperationId: "luci-migration-retry-" + strconv.FormatInt(build.ID, 10),
+		ParametersJson:    build.ParametersJSON,
+		Tags:              newTags.Format(),
 	}
 
-	return withLock(c, build.Id, func() error {
-		logging.Infof(c, "retrying LUCI build %d", build.Id)
+	return withLock(c, build.ID, func() error {
+		logging.Infof(c, "retrying LUCI Build %d", build.ID)
 		return schedule(c, newBuild, bbService)
 	})
 }
 
-// withLock locks on the build id and, on success, calls f.
+// withLock locks on the Build id and, on success, calls f.
 // Does not release the lock if f returns nil.
 func withLock(c context.Context, buildID int64, f func() error) error {
-	// Lock the build via memcache.
-	lock := memcache.NewItem(c, "retry-build-"+strconv.FormatInt(buildID, 10))
+	// Lock the Build via memcache.
+	lock := memcache.NewItem(c, "retry-Build-"+strconv.FormatInt(buildID, 10))
 	switch err := memcache.Add(c, lock); {
 	case err == memcache.ErrNotStored:
-		logging.Infof(c, "build %d is locked, letting go", buildID)
+		logging.Infof(c, "Build %d is locked, letting go", buildID)
 		return nil
 
 	case err != nil:
-		return errors.Annotate(err, "could not lock on build %d", buildID).Err()
+		return errors.Annotate(err, "could not lock on Build %d", buildID).Err()
 	}
 
 	unlock := true
@@ -215,7 +209,7 @@ func withLock(c context.Context, buildID int64, f func() error) error {
 		if unlock {
 			if err := memcache.Delete(c, lock.Key()); err != nil {
 				// too bad. The analysis algorithm will probably ignore this patchset.
-				logging.WithError(err).Errorf(c, "could not unlock build")
+				logging.WithError(err).Errorf(c, "could not unlock Build")
 			}
 		}
 	}()
@@ -228,8 +222,8 @@ func withLock(c context.Context, buildID int64, f func() error) error {
 	return nil
 }
 
-// schedule creates a build and logs a successful result.
-func schedule(c context.Context, req *buildbucket.ApiPutRequestMessage, service *buildbucket.Service) error {
+// schedule creates a Build and logs a successful result.
+func schedule(c context.Context, req *bbapi.ApiPutRequestMessage, service *bbapi.Service) error {
 	req.Tags = append(req.Tags, "user_agent:luci-migration")
 	res, err := service.Put(req).Context(c).Do()
 	if err == nil && res.Error != nil {
@@ -243,7 +237,7 @@ func schedule(c context.Context, req *buildbucket.ApiPutRequestMessage, service 
 			return errors.Annotate(err, "not allowed to schedule builds in bucket %q", req.Bucket).Err()
 		}
 
-		return errors.Annotate(err, "could not schedule a build").
+		return errors.Annotate(err, "could not schedule a Build").
 			Tag(transient.Tag). // Cause a retry by returning a transient error
 			Err()
 	}
@@ -252,7 +246,7 @@ func schedule(c context.Context, req *buildbucket.ApiPutRequestMessage, service 
 	if err != nil {
 		panic(errors.Annotate(err, "could not marshal JSON response back to JSON").Err())
 	}
-	logging.Infof(c, "scheduled new build: %s", resJSON)
+	logging.Infof(c, "scheduled new Build: %s", resJSON)
 	return nil
 }
 
@@ -268,19 +262,6 @@ func shouldExperiment(buildSet string, percentage int) bool {
 		aByte := sha256.Sum256([]byte(buildSet))[0]
 		return int(aByte)*100 <= percentage*255
 	}
-}
-
-// gotRevision returns "got_revision" property value.
-func gotRevision(build *buildbucket.ApiCommonBuildMessage) (string, error) {
-	var resultDetails struct {
-		Properties struct {
-			GotRevision string `json:"got_revision"`
-		}
-	}
-	if err := json.Unmarshal([]byte(build.ResultDetailsJson), &resultDetails); err != nil {
-		return "", errors.Annotate(err, "could not parse buildbot build result details").Err()
-	}
-	return resultDetails.Properties.GotRevision, nil
 }
 
 func setProps(paramsJSON string, values map[string]interface{}) (string, error) {
