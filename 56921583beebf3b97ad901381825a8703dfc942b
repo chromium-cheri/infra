@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6ebf552c_9cb7e41f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-05T16:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c52e0ccd_28d3a2e1",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 4
+      },
+      "revId": "56921583beebf3b97ad901381825a8703dfc942b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a4b8daa_a36a952b",
         "filename": "go/src/infra/libs/bqschema/tabledef/table_def.proto",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1be01d77_3cb0e2ca",
+        "filename": "go/src/infra/libs/bqschema/tabledef/table_def.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-05T16:43:27Z",
+      "side": 1,
+      "message": "I relied on the calls on the BQ client to fail with an empty dataset ID. Should I explicitly check as well?",
+      "parentUuid": "1a4b8daa_a36a952b",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "56921583beebf3b97ad901381825a8703dfc942b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d7e9ace_746bb454",
         "filename": "go/src/infra/tools/bqschemaupdater/aggregated/cq_attempts.pb.txt",
         "patchSetId": 3
@@ -59,6 +107,24 @@
       "writtenOn": "2017-10-05T04:42:30Z",
       "side": 1,
       "message": "FWIU, we will change actual dataset ids in separate CLs. I think this is the right approach",
+      "revId": "56921583beebf3b97ad901381825a8703dfc942b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4e686cd_3a2c41c8",
+        "filename": "go/src/infra/tools/bqschemaupdater/aggregated/cq_attempts.pb.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-05T16:43:27Z",
+      "side": 1,
+      "message": "Yup, that\u0027s what I was thinking.",
+      "parentUuid": "9d7e9ace_746bb454",
       "revId": "56921583beebf3b97ad901381825a8703dfc942b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
