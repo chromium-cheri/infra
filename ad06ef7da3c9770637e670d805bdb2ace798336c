@@ -16,6 +16,24 @@
       "revId": "ad06ef7da3c9770637e670d805bdb2ace798336c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae172492_4dc8d84a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-05T19:12:22Z",
+      "side": 1,
+      "message": "Triggering account could be the committer or the author.\n\nThe commit is deemed relevant based on having the account in either field. The reason why we need to pass it to the rules is that a commit could be in theory authored by a monitored service account and committed by a different one and we need to tell the rule which we are currently auditing. \n\ntldr: Triggering account will always be findit\u0027s, committer account could be any committer that submits a change.",
+      "parentUuid": "798934a7_4ba6fe45",
+      "revId": "ad06ef7da3c9770637e670d805bdb2ace798336c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
