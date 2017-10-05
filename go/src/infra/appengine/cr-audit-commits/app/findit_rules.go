@@ -245,6 +245,34 @@ func getCulpritChange(ctx context.Context, ap *AuditParams, rc *RelevantCommit, 
 	return culprit, true
 }
 
+// IsPureRevert is a RuleFunc that verifies that the commit is a pure revert of
+// another according to Gerrit.
+//
+// Whether the commit being reverted *is* the culprit of the build failure is
+// checked elsewhere.
+func IsPureRevert(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
+	result := &RuleResult{}
+	result.RuleName = "IsPureRevert"
+	cls, _, err := cs.gerrit.ChangeQuery(ctx, gerrit.ChangeQueryRequest{Query: rc.CommitHash})
+	if err != nil {
+		panic(err)
+	}
+	if len(cls) == 0 {
+		panic(fmt.Sprintf("no CL found for commit %q", rc.CommitHash))
+	}
+	r, err := cs.gerrit.IsChangePureRevert(ctx, cls[0].ChangeID)
+	if err != nil {
+		panic(err)
+	}
+	if r {
+		result.RuleResultStatus = rulePassed
+		return result
+	}
+	result.RuleResultStatus = ruleFailed
+	result.Message = "This is not a pure revert"
+	return result
+}
+
 // FailedBuildIsCompileFailure is a RuleFunc that verifies that the referred
 // build contains a failed compile step.
 func FailedBuildIsCompileFailure(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {

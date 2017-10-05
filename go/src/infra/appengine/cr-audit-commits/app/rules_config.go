@@ -71,6 +71,7 @@ var RuleMap = map[string]*RepoConfig{
 				CulpritAge,
 				CulpritInBuild,
 				FailedBuildIsCompileFailure,
+				IsPureRevert,
 				RevertOfCulprit,
 			},
 		}},

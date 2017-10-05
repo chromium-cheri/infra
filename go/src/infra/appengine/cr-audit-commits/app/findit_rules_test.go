@@ -62,13 +62,22 @@ func TestFinditRules(t *testing.T) {
 			ChangeNumber:    666,
 			CurrentRevision: "badc0de",
 		}
+		bad := &gerrit.Change{
+			ChangeID:        "badcid",
+			ChangeNumber:    999,
+			CurrentRevision: "badbadbad",
+		}
 		q := map[string][]*gerrit.Change{
 			"12ebe127":  {rvc},
 			"revertcid": {rvc},
 			"666":       {cc},
+			"badbadbad": {bad},
+		}
+		pr := map[string]bool{
+			"revertcid": true,
 		}
 		testClients = &Clients{}
-		testClients.gerrit = &mockGerritClient{q: q}
+		testClients.gerrit = &mockGerritClient{q: q, pr: pr}
 
 		Convey("Culprit age Pass", func() {
 			// Inject gitiles log response
@@ -220,6 +229,16 @@ func TestFinditRules(t *testing.T) {
 			So(rr.RuleResultStatus, ShouldEqual, ruleFailed)
 			So(rr.Message, ShouldContainSubstring, "does not have an expected failure")
 			So(rr.Message, ShouldContainSubstring, "compile")
+		})
+		Convey("IsPureRevert Pass", func() {
+			rr := IsPureRevert(ctx, ap, rc, testClients)
+			So(rr.RuleResultStatus, ShouldEqual, rulePassed)
+		})
+		Convey("IsPureRevert Fail - no revert", func() {
+			rc.CommitHash = "badbadbad"
+			rr := IsPureRevert(ctx, ap, rc, testClients)
+			So(rr.RuleResultStatus, ShouldEqual, ruleFailed)
+			So(rr.Message, ShouldContainSubstring, "not a pure revert")
 		})
 		Convey("RevertOfCulprit Pass", func() {
 			rc.CommitMessage = "This reverts commit badc0de\n" + rc.CommitMessage
