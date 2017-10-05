@@ -22,6 +22,30 @@
       "revId": "ac2ee0225b62f8166b465e44f009fa7ea287593c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91afc4b5_93d37634",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/som_alerts.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-05T18:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0985b06b_bb904576",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "ac2ee0225b62f8166b465e44f009fa7ea287593c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
