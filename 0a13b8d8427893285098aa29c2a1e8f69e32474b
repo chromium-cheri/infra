@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15455c48_6efe2a9d",
+        "filename": "appengine/findit/model/flake/flake_analysis_request.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-05T17:41:29Z",
+      "side": 1,
+      "message": "can you clarify how triggering_source is to be used in this context?",
+      "range": {
+        "startLine": 91,
+        "startChar": 34,
+        "endLine": 91,
+        "endChar": 51
+      },
+      "revId": "0a13b8d8427893285098aa29c2a1e8f69e32474b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e0279e3_6c4fb2b4",
+        "filename": "appengine/findit/model/flake/flake_analysis_request.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-05T17:41:29Z",
+      "side": 1,
+      "message": "nit: how about \u0027bug_reported_by\u0027 to be more clear?",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "0a13b8d8427893285098aa29c2a1e8f69e32474b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4b9c711_0e57a7bb",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-05T17:41:29Z",
+      "side": 1,
+      "message": "how about analysis.LogInfo?",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 16
+      },
+      "revId": "0a13b8d8427893285098aa29c2a1e8f69e32474b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae6ca79c_2ddb4d6a",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-05T17:41:29Z",
+      "side": 1,
+      "message": "make this a function _HasSufficientConfidenceInCulprit",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "0a13b8d8427893285098aa29c2a1e8f69e32474b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d24587ff_fb59bf76",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-05T17:41:29Z",
+      "side": 1,
+      "message": "add logging for each of these cases for why bailout is occurring",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "0a13b8d8427893285098aa29c2a1e8f69e32474b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c52b612_938f5f80",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-05T17:41:29Z",
+      "side": 1,
+      "message": "put this in a function UpdateFlakeAnalaysisRequest, or create a .Update() function for flake_analysis_request like the one we have for MasterFlakeAnalysis to save ink. I think the Update() method can be a TODO as part of our upcoming refactoring work: I think all data models should have a basic .Update() method like the one in MasterFlakeAnalysis for making the code cleaner, wdyt?",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 32
+      },
+      "revId": "0a13b8d8427893285098aa29c2a1e8f69e32474b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4ce688a_687cee94",
+        "filename": "appengine/findit/pipelines/flake_failure/test/create_bug_for_flake_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-05T17:41:29Z",
+      "side": 1,
+      "message": "nit: 1.0",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "0a13b8d8427893285098aa29c2a1e8f69e32474b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e49ad223_83573b5d",
+        "filename": "appengine/findit/pipelines/flake_failure/test/create_bug_for_flake_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-05T17:41:29Z",
+      "side": 1,
+      "message": "can this have a more descriptive name?",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "0a13b8d8427893285098aa29c2a1e8f69e32474b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c283cd8f_1ee8649f",
+        "filename": "appengine/findit/pipelines/flake_failure/test/create_bug_for_flake_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-05T17:41:29Z",
+      "side": 1,
+      "message": "move these to variables and reference them in code later on to make it more readable what the 1\u0027s represent",
+      "revId": "0a13b8d8427893285098aa29c2a1e8f69e32474b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b36f4b39_b4c8d02d",
+        "filename": "appengine/findit/pipelines/flake_failure/test/create_bug_for_flake_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-05T17:41:29Z",
+      "side": 1,
+      "message": "nit: use .Save() for analyses after creation since they\u0027re versioned",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 18
+      },
+      "revId": "0a13b8d8427893285098aa29c2a1e8f69e32474b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
