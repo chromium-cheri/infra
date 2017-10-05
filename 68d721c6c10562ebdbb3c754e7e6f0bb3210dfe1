@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dee45505_caf322ef",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-05T21:51:58Z",
+      "side": 1,
+      "message": "nit: this is not necessarily \"sendEvent\", since it might be sendEventToBigQuery\n\"error sending event\"? it is more consistent with logPutMultiError too",
+      "range": {
+        "startLine": 481,
+        "startChar": 38,
+        "endLine": 481,
+        "endChar": 56
+      },
+      "revId": "68d721c6c10562ebdbb3c754e7e6f0bb3210dfe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
