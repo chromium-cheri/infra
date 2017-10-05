@@ -52,6 +52,24 @@
       "revId": "ad06ef7da3c9770637e670d805bdb2ace798336c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b810e10d_975f7ced",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-05T23:00:13Z",
+      "side": 1,
+      "message": "Makes sense. I\u0027ll file a bug for removing the triggering account concept from the current implementation.",
+      "parentUuid": "c10b2ff5_b5360486",
+      "revId": "ad06ef7da3c9770637e670d805bdb2ace798336c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
