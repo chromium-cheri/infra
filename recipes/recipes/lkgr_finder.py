@@ -8,6 +8,7 @@ from recipe_engine.types import freeze
 DEPS = [
   'build/v8',
   'build/webrtc',
+  'build/chromium_checkout',
   'depot_tools/bot_update',
   'depot_tools/gclient',
   'depot_tools/git',
@@ -63,7 +64,9 @@ def RunSteps(api, buildername):
   api.gclient.c.got_revision_mapping = {}
   api.gclient.c.got_revision_reverse_mapping = {'got_revision': 'infra'}
 
-  api.bot_update.ensure_checkout()
+  checkout_dir = api.chromium_checkout.get_checkout_dir({})
+  with api.context(cwd=checkout_dir):
+    api.bot_update.ensure_checkout()
   api.gclient.runhooks()
 
   repo, ref = botconfig['repo'], botconfig['ref']
@@ -98,7 +101,7 @@ def RunSteps(api, buildername):
 
   step_result = api.python(
       'calculate %s lkgr' % botconfig['project'],
-      api.path['start_dir'].join('infra', 'run.py'),
+      checkout_dir.join('infra', 'run.py'),
       args,
       step_test_data=lambda: step_test_data
   )
@@ -114,7 +117,7 @@ def RunSteps(api, buildername):
 
   new_lkgr = step_result.raw_io.output_texts['lkgr_hash']
   if new_lkgr and new_lkgr != current_lkgr:
-    with api.context(cwd=api.path['start_dir'].join(botconfig['checkout_dir'])):
+    with api.context(cwd=checkout_dir.join(botconfig['checkout_dir'])):
       api.git('push', repo, '%s:%s' % (new_lkgr, ref), name='push lkgr to ref')
 
 
@@ -123,6 +126,7 @@ def GenTests(api):
     yield (
         api.test(botconfig['project']) +
         api.properties.generic(buildername=buildername) +
+        api.properties(path_config='kitchen') +
         api.step_data(
             'read lkgr from ref',
             api.gitiles.make_commit_test_data('deadbeef1', 'Commit1'),
