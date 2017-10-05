@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86ebe402_a6412adf",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-05T15:52:43Z",
+      "side": 1,
+      "message": "Maybe ask Nodir for more clarity on this? I had to use appengine.NewContext in test-results as well. IDK if you need the \"This is so annoying.\" bit. :)",
+      "revId": "4974cd38dab60de5f3f1ae1b349adf0ec8702490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c28fce3_8c19f880",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-05T15:52:43Z",
+      "side": 1,
+      "message": "IDK if I saw a schema CL for this. BQ has a timestamp type if you want to use that.",
+      "revId": "4974cd38dab60de5f3f1ae1b349adf0ec8702490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c728e0fd_0a36d920",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/som_alerts.pb.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-05T15:52:43Z",
+      "side": 1,
+      "message": "Oh, I see it now! :)\n\nThese should be separate CLs so that you can put the schema through CR, then create the table, then send events.",
+      "revId": "4974cd38dab60de5f3f1ae1b349adf0ec8702490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0996231c_2406b618",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/som_alerts.pb.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-05T15:52:43Z",
+      "side": 1,
+      "message": "This can actually be a timestamp, if you wish.",
+      "revId": "4974cd38dab60de5f3f1ae1b349adf0ec8702490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73f209ff_f01523c4",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/som_alerts.pb.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-05T15:52:43Z",
+      "side": 1,
+      "message": "Some of your descriptions have periods and some don\u0027t. This kind of inconsistency bugs me, but is nbd. If you want to change it, change it.",
+      "revId": "4974cd38dab60de5f3f1ae1b349adf0ec8702490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb5301a4_9c644647",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/som_alerts.pb.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-05T15:52:43Z",
+      "side": 1,
+      "message": "latest",
+      "range": {
+        "startLine": 74,
+        "startChar": 24,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "4974cd38dab60de5f3f1ae1b349adf0ec8702490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
