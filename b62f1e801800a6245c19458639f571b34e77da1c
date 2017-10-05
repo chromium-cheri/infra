@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5b7edcf1_d87646a6",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/chopsdash-app.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-10-05T17:26:02Z",
+      "side": 1,
+      "message": "making isGoogler a Boolean was originally the plan.\n\nOriginally, isGoogler is a Boolean in dashboard.go (https://cs.chromium.org/chromium/infra/go/src/infra/appengine/dashboard/frontend/dashboard.go?rcl\u003dbdfff9f5e51e44f2461d2c56169a3f2f8f0e3eac\u0026l\u003d83)\n\nHowever, the value of isGoogler is passed from dashboard.go to chopsdash-app via this template: https://cs.chromium.org/chromium/infra/go/src/infra/appengine/dashboard/frontend/templates/pages/home.html\n\nWhich causes isGoogler to become a string that\u0027s either \"true\" or \"false\"\nSo chopsdash-app\u0027s Boolean isGoogler will always be evaluated to true.\n\nI also considered having dashboard.go only pass isGoogler to the template when it\u0027s true and pass nothing when it\u0027s false. \n\nBut I wasn\u0027t sure which strategy was the best (so I went with adding isGooglerBool) and I don\u0027t know if there are more elegant ways to solve this.",
+      "parentUuid": "c6588b3e_deb18c11",
+      "range": {
+        "startLine": 117,
+        "startChar": 10,
+        "endLine": 117,
+        "endChar": 19
+      },
+      "revId": "b62f1e801800a6245c19458639f571b34e77da1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15ced198_00bc2ea5",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/current-incident-icon.html",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "b62f1e801800a6245c19458639f571b34e77da1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f41e75b_4c2ff398",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/current-incident-icon.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-10-05T17:26:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15ced198_00bc2ea5",
+      "range": {
+        "startLine": 63,
+        "startChar": 6,
+        "endLine": 63,
+        "endChar": 33
+      },
+      "revId": "b62f1e801800a6245c19458639f571b34e77da1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5d298b19_97273549",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/incident-icon.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-10-05T17:26:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07477d62_6e7d0f10",
+      "range": {
+        "startLine": 67,
+        "startChar": 69,
+        "endLine": 67,
+        "endChar": 82
+      },
+      "revId": "b62f1e801800a6245c19458639f571b34e77da1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fd6586f_475dafab",
         "filename": "go/src/infra/appengine/dashboard/frontend/test/current-incident-icon_test.html",
         "patchSetId": 8
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "0fbc6390_2adfc2b2",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/current-incident-icon_test.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-10-05T17:26:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fd6586f_475dafab",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "b62f1e801800a6245c19458639f571b34e77da1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41c05bc6_545f7b12",
         "filename": "go/src/infra/appengine/dashboard/frontend/test/current-incident-icon_test.html",
         "patchSetId": 8
@@ -108,6 +204,24 @@
       "revId": "b62f1e801800a6245c19458639f571b34e77da1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa869e81_01c6e114",
+        "filename": "go/src/infra/appengine/dashboard/frontend/test/current-incident-icon_test.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-10-05T17:26:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41c05bc6_545f7b12",
+      "revId": "b62f1e801800a6245c19458639f571b34e77da1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
