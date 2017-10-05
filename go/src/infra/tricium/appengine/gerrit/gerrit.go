@@ -130,20 +130,25 @@ func (g gerritServer) PostRobotComments(ctx context.Context, host, change, revis
 		if _, ok := robos[comment.Path]; !ok {
 			robos[comment.Path] = []*robotCommentInput{}
 		}
-		robos[comment.Path] = append(robos[comment.Path], &robotCommentInput{
+		roco := &robotCommentInput{
 			Message:    comment.Message,
 			RobotID:    comment.Category,
 			RobotRunID: strconv.FormatInt(runID, 10),
 			URL:        comment.Url,
 			Path:       comment.Path,
-			Line:       int(comment.StartLine),
-			Range: &commentRange{
-				StartLine:      int(comment.StartLine),
-				EndLine:        int(comment.EndLine),
-				StartCharacter: int(comment.StartChar),
-				EndCharacter:   int(comment.EndChar),
-			},
-		})
+		}
+		if comment.StartLine > 0 {
+			roco.Line = int(comment.StartLine)
+			if comment.EndLine > 0 {
+				roco.Range = &commentRange{
+					StartLine:      int(comment.StartLine),
+					EndLine:        int(comment.EndLine),
+					StartCharacter: int(comment.StartChar),
+					EndCharacter:   int(comment.EndChar),
+				}
+			}
+		}
+		robos[comment.Path] = append(robos[comment.Path], roco)
 	}
 	return g.setReview(ctx, host, change, revision, &reviewInput{RobotComments: robos})
 }
