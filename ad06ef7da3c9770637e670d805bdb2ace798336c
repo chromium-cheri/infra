@@ -34,6 +34,24 @@
       "revId": "ad06ef7da3c9770637e670d805bdb2ace798336c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c10b2ff5_b5360486",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-10-05T19:16:51Z",
+      "side": 1,
+      "message": "Ah gotcha, that makes sense.\n\nThis is closely related to one of the things I wanted to discuss as we expand the audit app to be able to cover more use-cases: I think that we\u0027ll want to do away with the \u0027TriggeringAccount\u0027 concept, because we\u0027ll eventually want to be auditing *every* commit, albeit with a different set of rules based on who the committer is (e.g. normal commits by Alice and Bob should be audited to make sure they have proper Reviewed-by and To-be-reviewed-by trailers).",
+      "parentUuid": "ae172492_4dc8d84a",
+      "revId": "ad06ef7da3c9770637e670d805bdb2ace798336c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
