@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae763058_26bce354",
+        "filename": "appengine/findit/model/flake/flake_analysis_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-05T21:43:39Z",
+      "side": 1,
+      "message": "can you add a TODO here to refactor into a base class? reference bug https://bugs.chromium.org/p/chromium/issues/detail?id\u003d772156",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 199,
+        "endChar": 16
+      },
+      "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
