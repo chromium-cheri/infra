@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "432f6322_99754e5a",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-05T23:27:44Z",
+      "side": 1,
+      "message": "binary",
+      "range": {
+        "startLine": 3,
+        "startChar": 20,
+        "endLine": 3,
+        "endChar": 27
+      },
+      "revId": "7feb3e93a65f38ef52c75c9453c9391e3ab5e088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88c674bf_e96a716a",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-05T23:27:44Z",
+      "side": 1,
+      "message": "if sufficient number of developers use it, we can put it into depot_tools: https://chromium.googlesource.com/chromium/tools/depot_tools/+/master/cipd_manifest.txt\n\n(there\u0027s a way to restrict it to OSX there too, https://godoc.org/github.com/luci/luci-go/cipd/client/cipd/ensure#hdr-Package_Definitions)",
+      "range": {
+        "startLine": 17,
+        "startChar": 18,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "7feb3e93a65f38ef52c75c9453c9391e3ab5e088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c4850f9_36bdb33c",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-05T23:27:44Z",
+      "side": 1,
+      "message": "mention \"cipd auth-login\".\n\nAlso ACLs (once they are setup). We should probably restrict set of people who can upload stuff there.",
+      "range": {
+        "startLine": 57,
+        "startChar": 18,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "7feb3e93a65f38ef52c75c9453c9391e3ab5e088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
