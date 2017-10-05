@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57cdde59_134d46ae",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-05T23:27:27Z",
+      "side": 1,
+      "message": "This seems not needed as it is already set above.",
+      "range": {
+        "startLine": 313,
+        "startChar": 3,
+        "endLine": 313,
+        "endChar": 39
+      },
+      "revId": "9cd61738fe25c21c3a8aff03a14dfd42fac44c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
