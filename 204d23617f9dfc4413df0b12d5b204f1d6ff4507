@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c80e8ee0_4ff45767",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-05T22:11:38Z",
+      "side": 0,
+      "message": "Brandon \u0026 Jeff, can you two work together to confirm that this change could also address the bug that was fixed by the deletion?",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 270,
+        "endChar": 38
+      },
+      "revId": "204d23617f9dfc4413df0b12d5b204f1d6ff4507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
