@@ -127,6 +127,13 @@ class _AsynchronousPipelineOutputAList(pipelines.AsynchronousPipeline):
 class PipelinesTest(TestCase):
   app_module = pipelines.pipeline_handlers._APP
 
+  def testModuleCreateInstance(self):
+    input_obj = pipelines.CreateInstance(_SimpleInfo, param=1)
+    self.assertEqual(input_obj.param, 1)
+
+    with self.assertRaises(AssertionError):
+      pipelines.CreateInstance(_SimpleInfo, param='foo')
+
   def testAssertionForOnlyOnePositionalInputParameter(self):
     cases = [
         (['a', 'b'], {}),
