@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "893b0ff7_c6760dbb",
+        "filename": "go/src/infra/libs/bqschema/tabledef/table_def.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-05T17:01:05Z",
+      "side": 1,
+      "message": "no, I was meaning that IF we do those checks, those checks must be updated in this CL. Since we don\u0027t, that\u0027s OK",
+      "parentUuid": "1be01d77_3cb0e2ca",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "56921583beebf3b97ad901381825a8703dfc942b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d7e9ace_746bb454",
         "filename": "go/src/infra/tools/bqschemaupdater/aggregated/cq_attempts.pb.txt",
         "patchSetId": 3
