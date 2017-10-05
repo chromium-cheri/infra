@@ -26,15 +26,28 @@ func TestCheckSpaceMix(t *testing.T) {
 
 func TestCheckTrailingSpace(t *testing.T) {
 	Convey("Test Environment", t, func() {
-		path := "test.file"
-		line := "some code  "
-		pos := 1
-		c := checkTrailingSpace(path, line, pos)
-		So(c, ShouldNotBeNil)
-		So(c.StartLine, ShouldEqual, pos)
-		So(c.EndLine, ShouldEqual, pos)
-		So(c.StartChar, ShouldEqual, 9)
-		So(c.EndChar, ShouldEqual, 10)
+		Convey("Single trailing spaces", func() {
+			path := "test.file"
+			line := "some code "
+			pos := 1
+			c := checkTrailingSpace(path, line, pos)
+			So(c, ShouldNotBeNil)
+			So(c.StartLine, ShouldEqual, pos)
+			So(c.EndLine, ShouldEqual, pos)
+			So(c.StartChar, ShouldEqual, len(line)-1)
+			So(c.EndChar, ShouldEqual, len(line)-1)
+		})
+		Convey("Multiple trailing spaces", func() {
+			path := "test.file"
+			line := "some code  "
+			pos := 1
+			c := checkTrailingSpace(path, line, pos)
+			So(c, ShouldNotBeNil)
+			So(c.StartLine, ShouldEqual, pos)
+			So(c.EndLine, ShouldEqual, pos)
+			So(c.StartChar, ShouldEqual, len(line)-2)
+			So(c.EndChar, ShouldEqual, len(line)-1)
+		})
 	})
 
 }
