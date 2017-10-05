@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddf6138d_589a6b58",
+        "filename": "appengine/third_party/monorail_api/issue_tracker_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-05T17:48:59Z",
+      "side": 1,
+      "message": "issue",
+      "range": {
+        "startLine": 131,
+        "startChar": 24,
+        "endLine": 131,
+        "endChar": 25
+      },
+      "revId": "075ef46e12c1e289d0d38cb43fd1a683e2676161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5944651_ffeeea3a",
+        "filename": "appengine/third_party/monorail_api/issue_tracker_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-05T17:48:59Z",
+      "side": 1,
+      "message": "usually we avoid abbreviation in python.",
+      "range": {
+        "startLine": 138,
+        "startChar": 22,
+        "endLine": 138,
+        "endChar": 23
+      },
+      "revId": "075ef46e12c1e289d0d38cb43fd1a683e2676161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd60f75_7a8a27f1",
+        "filename": "appengine/third_party/monorail_api/issue_tracker_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-05T17:48:59Z",
+      "side": 1,
+      "message": "it is not all the issues, but those matching the query.",
+      "range": {
+        "startLine": 139,
+        "startChar": 12,
+        "endLine": 139,
+        "endChar": 18
+      },
+      "revId": "075ef46e12c1e289d0d38cb43fd1a683e2676161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
