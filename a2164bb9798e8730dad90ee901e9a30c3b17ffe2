@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b73ebd70_55ddbf2d",
+        "filename": "appengine/predator/analysis/changelist_classifier.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-10-05T22:14:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28847dea_2b9015a5",
+      "range": {
+        "startLine": 69,
+        "startChar": 35,
+        "endLine": 69,
+        "endChar": 44
+      },
+      "revId": "a2164bb9798e8730dad90ee901e9a30c3b17ffe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "235a6734_5600f9d7",
         "filename": "appengine/predator/analysis/crash_match.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "a2164bb9798e8730dad90ee901e9a30c3b17ffe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14bd38e3_a8303239",
+        "filename": "appengine/predator/analysis/crash_match.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-10-05T22:14:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "235a6734_5600f9d7",
+      "range": {
+        "startLine": 76,
+        "startChar": 45,
+        "endLine": 76,
+        "endChar": 51
+      },
+      "revId": "a2164bb9798e8730dad90ee901e9a30c3b17ffe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
