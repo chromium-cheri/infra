@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5e7c50b_5425843c",
+        "filename": "go/src/infra/libs/bqschema/tabledef/table_def.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-05T15:44:52Z",
+      "side": 1,
+      "message": "Depending on who goes first, you might have to rebase this with a change that I\u0027m making that will make this field \"dataset_id\" and string type. If you go first, I\u0027ll update it.",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 18
+      },
+      "revId": "360aecbc08d2355710bb9a367c86269ecac9296c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
