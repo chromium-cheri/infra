@@ -22,6 +22,30 @@
       "revId": "af1a28e9e94f0dc82bd19a258766e40b0523c40c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d046207_9edba1a9",
+        "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-05T21:20:12Z",
+      "side": 1,
+      "message": "Yes, based on the old code which would delete the flake swarming task altogether, so the branch for flake swarming tasks would always go into the create branch which is functionally equivalent afaik.\n\nThis is the main part of the change I think we should be careful with: For waterfall swarming tasks, they reset only when forced to. For flake swarming tasks, they reset always, since they\u0027re broken down into chunks and the FlakeSwarmingTask entity is recycled each time regardless if it\u0027s a forced rerun, fewer or more iterations, etc.",
+      "parentUuid": "a2f02ae1_83e8fadb",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "af1a28e9e94f0dc82bd19a258766e40b0523c40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
