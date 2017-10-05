@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5eb9f9f0_87ef4c2e",
+        "filename": "appengine/monorail/tools/spam/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-05T20:20:16Z",
+      "side": 1,
+      "message": "It\u0027s my understanding that MLE requires using the tensorflow.contrib.learn.python.learn.learn_runner API. I\u0027ll clarify that here.",
+      "parentUuid": "ec347e04_22f73cbe",
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59838e8c_4d3e55ec",
         "filename": "appengine/monorail/tools/spam/README.md",
         "patchSetId": 6
@@ -36,6 +54,58 @@
     },
     {
       "key": {
+        "uuid": "c66a4716_18121393",
+        "filename": "appengine/monorail/tools/spam/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-05T20:20:16Z",
+      "side": 1,
+      "message": "This was intended to be a quick example with just enough data to put through the model for it to work (not enough to train a real model). I copied a few files from monorail-prod to that bucket for testing. Do you think this would be more helpful if it was a full example with all available real data?",
+      "parentUuid": "59838e8c_4d3e55ec",
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8bdf342_1480efa6",
+        "filename": "appengine/monorail/tools/spam/trainer/model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-05T20:20:16Z",
+      "side": 1,
+      "message": "Looking at some existing source files, it looks like they begin with copyright notices so I\u0027ll add that to all the files in this CL.",
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81a811d6_11925342",
+        "filename": "appengine/monorail/tools/spam/trainer/model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-05T20:20:16Z",
+      "side": 1,
+      "message": "So I was able to symlink spam_helpers.py into tools/spam/trainer/ (similar to the spam_helpers.py symlink in tools/spam/), however I can\u0027t do the same with settings.py since settings.py imports google.appengine. I\u0027m just going to add a comment saying that this value must be equal to the one in settings, but lmk if you think it should be done differently.",
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "efb4f9e6_081be62e",
         "filename": "appengine/monorail/tools/spam/trainer/model.py",
         "patchSetId": 6
@@ -47,6 +117,24 @@
       "writtenOn": "2017-10-04T20:39:53Z",
       "side": 1,
       "message": "I don\u0027t know enough about python dict syntax to grok this. Does the for loop on the following line do anything? It doesn\u0027t appear to have a body or lambda to evaluate as return value.",
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4c06f0b_f68e228c",
+        "filename": "appengine/monorail/tools/spam/trainer/model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-05T20:20:16Z",
+      "side": 1,
+      "message": "This syntax was from an example and also confused me. These two lines are part of the same comprehension. Roughly I think what\u0027s happening is equal to:\n\nfeatures \u003d {}\nfor key, tensor in feature_scalars.iteritems():\n  features[key] \u003d tf.expand_dims(tensor, -1)\n\nAdditionally I think this is part of a serving function for protos that we won\u0027t be using, so I\u0027ll remove this method.",
+      "parentUuid": "efb4f9e6_081be62e",
       "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -73,6 +161,30 @@
       "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a24a6bc6_d82d7e6a",
+        "filename": "appengine/monorail/tools/spam/trainer/model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-05T20:20:16Z",
+      "side": 1,
+      "message": "Sounds good! I think that means we\u0027ll need to move from sending features to the Prediction API to sending raw content strings to ML Engine online prediction.\n\n(Re: our conversation - I\u0027ll look into whether preprocessing might help)",
+      "parentUuid": "f8ecd687_f28a3936",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 31
+      },
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +274,24 @@
     },
     {
       "key": {
+        "uuid": "f4fb550a_0b1bd7e2",
+        "filename": "appengine/monorail/tools/spam/trainer/spam_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-05T20:20:16Z",
+      "side": 1,
+      "message": "Update: I was able to add a relative symlink here.",
+      "parentUuid": "acaaa2e8_bc89a573",
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "332824ad_2749bc63",
         "filename": "appengine/monorail/tools/spam/trainer/task.py",
         "patchSetId": 6
@@ -173,6 +303,30 @@
       "writtenOn": "2017-10-04T20:39:53Z",
       "side": 1,
       "message": "does hparams have .eval_input or similar? Shouldn\u0027t eval using your training data.",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 54
+      },
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "151fa5e3_3a453e45",
+        "filename": "appengine/monorail/tools/spam/trainer/task.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-05T20:20:16Z",
+      "side": 1,
+      "message": "I have a question about this: do we keep a separate dataset around for evaluation? Or can we download 100% of training data and have this trainer do the 80%/20% split?",
+      "parentUuid": "332824ad_2749bc63",
       "range": {
         "startLine": 36,
         "startChar": 6,
