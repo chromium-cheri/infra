@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "ab4ac2cd_157c8585",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/som_alerts.pb.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-05T16:54:35Z",
+      "side": 1,
+      "message": "sent a separate CL with just this change.",
+      "parentUuid": "c728e0fd_0a36d920",
+      "revId": "4974cd38dab60de5f3f1ae1b349adf0ec8702490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0996231c_2406b618",
         "filename": "go/src/infra/tools/bqschemaupdater/raw_events/som_alerts.pb.txt",
         "patchSetId": 2
@@ -67,6 +85,24 @@
       "revId": "4974cd38dab60de5f3f1ae1b349adf0ec8702490",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f55685a3_e7b4a225",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/som_alerts.pb.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-05T16:54:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0996231c_2406b618",
+      "revId": "4974cd38dab60de5f3f1ae1b349adf0ec8702490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "966de76d_d8744eeb",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/som_alerts.pb.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-05T16:54:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73f209ff_f01523c4",
+      "revId": "4974cd38dab60de5f3f1ae1b349adf0ec8702490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb5301a4_9c644647",
         "filename": "go/src/infra/tools/bqschemaupdater/raw_events/som_alerts.pb.txt",
         "patchSetId": 2
@@ -98,6 +152,30 @@
       "writtenOn": "2017-10-05T15:52:43Z",
       "side": 1,
       "message": "latest",
+      "range": {
+        "startLine": 74,
+        "startChar": 24,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "4974cd38dab60de5f3f1ae1b349adf0ec8702490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2e30a0c_75461795",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/som_alerts.pb.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-05T16:54:35Z",
+      "side": 1,
+      "message": "totes.",
+      "parentUuid": "eb5301a4_9c644647",
       "range": {
         "startLine": 74,
         "startChar": 24,
