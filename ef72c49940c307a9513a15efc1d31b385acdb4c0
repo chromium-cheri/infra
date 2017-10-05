@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dccddc08_a2cf2fac",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-05T21:48:02Z",
+      "side": 1,
+      "message": "nit: how about move this closer to when it\u0027s needed, e.g. inside the if statement?",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 63
+      },
+      "revId": "ef72c49940c307a9513a15efc1d31b385acdb4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
