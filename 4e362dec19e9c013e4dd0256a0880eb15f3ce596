@@ -22,6 +22,30 @@
       "revId": "4e362dec19e9c013e4dd0256a0880eb15f3ce596",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1ef29fc_70a7affd",
+        "filename": "recipes/recipes/lkgr_finder.expected/v8.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-05T15:36:32Z",
+      "side": 1,
+      "message": "Yes, that makes sense.",
+      "parentUuid": "fc3190f9_69d8bdbc",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 52
+      },
+      "revId": "4e362dec19e9c013e4dd0256a0880eb15f3ce596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
