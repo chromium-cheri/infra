@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2f02ae1_83e8fadb",
+        "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-05T20:27:45Z",
+      "side": 1,
+      "message": "So every time we get called for a flake swarming task, we\u0027ll reset and return True?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "af1a28e9e94f0dc82bd19a258766e40b0523c40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
