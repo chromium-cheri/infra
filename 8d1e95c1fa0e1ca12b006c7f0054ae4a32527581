@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5769a69_0ade3e2b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-05T23:39:35Z",
+      "side": 1,
+      "message": "If the CL is not a revert, this will always panic because the revert_of field is None in the CL while the Gerrit api requires a given revert_of value or an existing one in the CL itself.\n\nSo this rule should fail if the revert_of field is not existing.\n\nI believe this rule should be merged into the existing one called RevertOfCulprit below.",
+      "range": {
+        "startLine": 265,
+        "startChar": 2,
+        "endLine": 265,
+        "endChar": 12
+      },
+      "revId": "8d1e95c1fa0e1ca12b006c7f0054ae4a32527581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aee827bb_ca480bfb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-05T23:39:35Z",
+      "side": 1,
+      "message": "move down to #330",
+      "range": {
+        "startLine": 315,
+        "startChar": 1,
+        "endLine": 315,
+        "endChar": 37
+      },
+      "revId": "8d1e95c1fa0e1ca12b006c7f0054ae4a32527581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ad5c28_ca24306a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-05T23:39:35Z",
+      "side": 1,
+      "message": "The pure revert checking should replace this one instead.",
+      "range": {
+        "startLine": 325,
+        "startChar": 1,
+        "endLine": 325,
+        "endChar": 64
+      },
+      "revId": "8d1e95c1fa0e1ca12b006c7f0054ae4a32527581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
