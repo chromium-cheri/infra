@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbe132c1_30d5f7d2",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-06T06:06:17Z",
+      "side": 1,
+      "message": "why is it a property then? normally we ues flags for that, see cookflags.CookFlags\nthen you don\u0027t have to parse properties out, or exclude from passed props\n\ndo we want to set git_auth on per build-basis? Why git auth is conditional at all?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 9
+      },
+      "revId": "ba604fa72fac0436448e0232fc38701b839b90e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
