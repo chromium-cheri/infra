@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a7b9fc5_da5232dc",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-06T19:11:22Z",
+      "side": 1,
+      "message": "how about iterations_for_task \u003d min(iterations_for_task, max_iterations_per_task)",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 49
+      },
+      "revId": "6272304cbb3b10c60f14fe91ca04f6e71c8dcc3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
