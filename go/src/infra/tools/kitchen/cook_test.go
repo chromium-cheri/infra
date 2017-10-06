@@ -106,6 +106,9 @@ func TestCook(t *testing.T) {
 						"exitCode":           recipeExitCode,
 						"mocked_result_path": mockedRecipeResultPath,
 					},
+					"$kitchen": map[string]interface{}{
+						"git_auth": true,
+					},
 				})
 				So(err, ShouldBeNil)
 				args := []string{
@@ -137,6 +140,11 @@ func TestCook(t *testing.T) {
 					So(err, ShouldBeNil)
 					t.Logf("logdog debug file:\n%s\n", logdogFileContents)
 				}
+
+				// Check parsed kitchen own properties.
+				So(cook.kitchenProps, ShouldResemble, &kitchenProperties{
+					GitAuth: true,
+				})
 
 				// Check recipes.py input.
 				recipeInputFile, err := ioutil.ReadFile(recipeInputPath)
