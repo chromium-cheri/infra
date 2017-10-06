@@ -46,6 +46,30 @@
       "revId": "b791518502fb98ddec0bbb31c22582f544af42ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5722a1aa_05df2a0d",
+        "filename": "go/src/infra/tools/bqschemaupdater/cq/attempts.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-06T20:20:45Z",
+      "side": 1,
+      "message": "If that\u0027s the case, we can totally remove them. \n\nI don\u0027t recall exactly where start and stop events come from. Is there an additional concern there?",
+      "parentUuid": "9aff36ff_541159d5",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "b791518502fb98ddec0bbb31c22582f544af42ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
