@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "31a7436e_198be8c7",
+        "filename": "go/src/infra/tools/bqschemaupdater/flakiness/test_results.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-06T22:32:58Z",
+      "side": 1,
+      "message": "Great point! I\u0027ll file a bug.",
+      "parentUuid": "42da6a55_20de3172",
+      "revId": "39f3aa307787b7c87d3411842741980a990cae52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02beee0a_8c9ded14",
         "filename": "go/src/infra/tools/bqschemaupdater/flakiness/test_results.pb.txt",
         "patchSetId": 1
@@ -62,6 +80,54 @@
       "revId": "39f3aa307787b7c87d3411842741980a990cae52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c92998d_1b83125a",
+        "filename": "go/src/infra/tools/bqschemaupdater/flakiness/test_results.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-06T22:32:58Z",
+      "side": 1,
+      "message": ":D",
+      "parentUuid": "02beee0a_8c9ded14",
+      "range": {
+        "startLine": 58,
+        "startChar": 41,
+        "endLine": 58,
+        "endChar": 89
+      },
+      "revId": "39f3aa307787b7c87d3411842741980a990cae52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65bc8712_3db40839",
+        "filename": "go/src/infra/tools/bqschemaupdater/flakiness/test_results.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-06T22:32:58Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "23d8848c_2e0c6740",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 220
+      },
+      "revId": "39f3aa307787b7c87d3411842741980a990cae52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
