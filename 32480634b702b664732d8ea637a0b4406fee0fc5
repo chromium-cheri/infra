@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3cf6d8c_4ae55d6c",
+        "filename": "appengine/monorail/services/spam_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-06T21:10:21Z",
+      "side": 1,
+      "message": "Added a TODO here to merge the two functions to reduce duplication.",
+      "revId": "32480634b702b664732d8ea637a0b4406fee0fc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbd80668_c6d3cc67",
+        "filename": "appengine/monorail/tools/spam/local_predict.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-06T21:10:21Z",
+      "side": 1,
+      "message": "This is a temporary file for testing using `gcloud ml-engine local predict`. I\u0027ll clean it up or delete it before finalizing this CL.",
+      "revId": "32480634b702b664732d8ea637a0b4406fee0fc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8d069ac_7e3d8d86",
+        "filename": "appengine/monorail/tools/spam/trainer/model.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-06T21:10:21Z",
+      "side": 1,
+      "message": "The methods below are no longer used due to ingesting all data from GCS and preprocessing it in task.py. I\u0027ll clean these up once I\u0027m certain.",
+      "revId": "32480634b702b664732d8ea637a0b4406fee0fc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57791c03_58b1adb0",
+        "filename": "appengine/monorail/tools/spam/trainer/task.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-06T21:10:21Z",
+      "side": 1,
+      "message": "Confirmed that we can access GCS. Will clean this function up.",
+      "revId": "32480634b702b664732d8ea637a0b4406fee0fc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
