@@ -70,6 +70,31 @@
       "revId": "e2216218d63b3c670cbf50fe08efec02c2088d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42a2e1a3_57d14b76",
+        "filename": "recipes/recipes/lkgr_finder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-06T06:14:32Z",
+      "side": 1,
+      "message": "--\n\nSergiy Byelozyorov | Software Engineer |\n\nGoogle Germany GmbH\n\nErika-Mann-Strasse 33\n\n80636 München\n\nAG Hamburg, HRB 86891 | Sitz der Gesellschaft: Hamburg | Geschäftsführer: Paul Manicle, Halimah DeLaine Prado",
+      "parentUuid": "903861c3_a05e5829",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 51
+      },
+      "tag": "mailMessageId\u003d\u003cCAADpsr4rnMf2J2Xt5ezAXsdR+DDtr61HP09UvyyX5vzj23-5Aw@mail.gmail.com\u003e",
+      "revId": "e2216218d63b3c670cbf50fe08efec02c2088d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
