@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "72cda793_546b6269",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-06T01:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5769a69_0ade3e2b",
+      "range": {
+        "startLine": 265,
+        "startChar": 2,
+        "endLine": 265,
+        "endChar": 12
+      },
+      "revId": "8d1e95c1fa0e1ca12b006c7f0054ae4a32527581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aee827bb_ca480bfb",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2433f05a_c917156d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-06T01:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aee827bb_ca480bfb",
+      "range": {
+        "startLine": 315,
+        "startChar": 1,
+        "endLine": 315,
+        "endChar": 37
+      },
+      "revId": "8d1e95c1fa0e1ca12b006c7f0054ae4a32527581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14ad5c28_ca24306a",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "8d1e95c1fa0e1ca12b006c7f0054ae4a32527581",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dab7c76_d2b87d83",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-06T01:54:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "14ad5c28_ca24306a",
+      "range": {
+        "startLine": 325,
+        "startChar": 1,
+        "endLine": 325,
+        "endChar": 64
+      },
+      "revId": "8d1e95c1fa0e1ca12b006c7f0054ae4a32527581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
