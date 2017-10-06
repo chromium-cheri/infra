@@ -22,6 +22,30 @@
       "revId": "ba604fa72fac0436448e0232fc38701b839b90e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cc07b1d_9112fb9c",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-06T17:17:29Z",
+      "side": 1,
+      "message": "Yes, we want it to be set on per build basis to be able to migrate builders one by one.\n\nIt is conditional because it is a breaking change for many builders that currently rely on preexisting git credentials (while will be ignored if git_auth is true). The idea is to carefully migrate all builders and only then make it default.",
+      "parentUuid": "bbe132c1_30d5f7d2",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 9
+      },
+      "revId": "ba604fa72fac0436448e0232fc38701b839b90e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
