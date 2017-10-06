@@ -114,7 +114,7 @@ _MOCK_CHECK_FLAKE_SETTINGS = {
         'per_iteration_timeout_seconds': 60,
         'timeout_per_test_seconds': 120,
         'timeout_per_swarming_task_seconds': 3600,
-        'data_point_sample_size': 5,
+        'swarming_task_cushion': 2.0,
         'swarming_task_retries_per_build': 2,
         'iterations_to_run_after_timeout': 10,
     },
@@ -1214,7 +1214,7 @@ class ConfigTest(testing.AppengineTestCase):
             'max_iterations_to_rerun': 800,
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 3600,
-            'data_point_sample_size': 5,
+            'swarming_task_cushion': 2.0,
             'swarming_task_retries_per_build': 2,
             'iterations_to_run_after_timeout': 10,
         }))
@@ -1230,7 +1230,7 @@ class ConfigTest(testing.AppengineTestCase):
             'max_iterations_to_rerun': 800,
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 3600,
-            'data_point_sample_size': 5,
+            'swarming_task_cushion': 2.0,
             'swarming_task_retries_per_build': 2,
             'iterations_to_run_after_timeout': 10,
         }))
@@ -1246,7 +1246,7 @@ class ConfigTest(testing.AppengineTestCase):
             'max_iterations_to_rerun': 800,
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 3600,
-            'data_point_sample_size': 5,
+            'swarming_task_cushion': 2.0,
             'swarming_task_retries_per_build': 2,
             'iterations_to_run_after_timeout': 10,
         }))
@@ -1262,7 +1262,7 @@ class ConfigTest(testing.AppengineTestCase):
             'max_iterations_to_rerun': 800,
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 3600,
-            'data_point_sample_size': 5,
+            'swarming_task_cushion': 2.0,
             'swarming_task_retries_per_build': 2,
             'iterations_to_run_after_timeout': 10,
         }))
@@ -1278,7 +1278,7 @@ class ConfigTest(testing.AppengineTestCase):
             'max_iterations_to_rerun': 800,
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 3600,
-            'data_point_sample_size': 5,
+            'swarming_task_cushion': 2.0,
             'swarming_task_retries_per_build': 2,
             'iterations_to_run_after_timeout': 10,
         }))
@@ -1294,7 +1294,7 @@ class ConfigTest(testing.AppengineTestCase):
             'max_iterations_to_rerun': 800,
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 3600,
-            'data_point_sample_size': 5,
+            'swarming_task_cushion': 2.0,
             'swarming_task_retries_per_build': 2,
             'iterations_to_run_after_timeout': 10,
         }))
@@ -1310,7 +1310,7 @@ class ConfigTest(testing.AppengineTestCase):
             'max_iterations_to_rerun': 800,
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 3600,
-            'data_point_sample_size': 5,
+            'swarming_task_cushion': 2.0,
             'swarming_task_retries_per_build': 2,
             'iterations_to_run_after_timeout': 10,
         }))
@@ -1326,7 +1326,7 @@ class ConfigTest(testing.AppengineTestCase):
             'max_iterations_to_rerun': 800,
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 3600,
-            'data_point_sample_size': 5,
+            'swarming_task_cushion': 2.0,
             'swarming_task_retries_per_build': 2,
             'iterations_to_run_after_timeout': 10,
         }))
@@ -1344,7 +1344,7 @@ class ConfigTest(testing.AppengineTestCase):
             'max_iterations_to_rerun': 800,
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 3600,
-            'data_point_sample_size': 5,
+            'swarming_task_cushion': 2.0,
             'swarming_task_retries_per_build': 2,
             'iterations_to_run_after_timeout': 10,
         }))
@@ -1361,7 +1361,7 @@ class ConfigTest(testing.AppengineTestCase):
             'max_iterations_to_rerun': 800,
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 3600,
-            'data_point_sample_size': 5,
+            'swarming_task_cushion': 2.0,
             'swarming_task_retries_per_build': 2,
             'iterations_to_run_after_timeout': 10,
         }))
@@ -1380,7 +1380,7 @@ class ConfigTest(testing.AppengineTestCase):
             'max_iterations_to_rerun': 800.0,  # Should be an int.
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 3600,
-            'data_point_sample_size': 5,
+            'swarming_task_cushion': 2.0,
             'swarming_task_retries_per_build': 2,
             'iterations_to_run_after_timeout': 10,
         }))
@@ -1400,7 +1400,7 @@ class ConfigTest(testing.AppengineTestCase):
             'per_iteration_timeout_seconds': {},  # Should be an int.
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 3600,
-            'data_point_sample_size': 5,
+            'swarming_task_cushion': 2.0,
             'swarming_task_retries_per_build': 2,
             'iterations_to_run_after_timeout': 10,
         }))
@@ -1420,7 +1420,7 @@ class ConfigTest(testing.AppengineTestCase):
             'per_iteration_timeout_seconds': 'a',  # Should be an int.
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 3600,
-            'data_point_sample_size': 5,
+            'swarming_task_cushion': 2.0,
             'swarming_task_retries_per_build': 2,
             'iterations_to_run_after_timeout': 10,
         }))
@@ -1440,7 +1440,7 @@ class ConfigTest(testing.AppengineTestCase):
             'per_iteration_timeout_seconds': 60,
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 360.0,  # Should be an int.
-            'data_point_sample_size': 5,
+            'swarming_task_cushion': 2.0,
             'swarming_task_retries_per_build': 2,
             'iterations_to_run_after_timeout': 10,
         }))
@@ -1460,7 +1460,7 @@ class ConfigTest(testing.AppengineTestCase):
             'per_iteration_timeout_seconds': 60,
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 3600,
-            'data_point_sample_size': {},  # Should be an int
+            'swarming_task_cushion': {},  # Should be an int
             'swarming_task_retries_per_build': 2,
             'iterations_to_run_after_timeout': 10,
         }))
@@ -1480,7 +1480,7 @@ class ConfigTest(testing.AppengineTestCase):
             'per_iteration_timeout_seconds': 60,
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 3600,
-            'data_point_sample_size': 5,
+            'swarming_task_cushion': 2.0,
             'swarming_task_retries_per_build': {},  # Should be an int.
             'iterations_to_run_after_timeout': 10,
         }))
@@ -1500,7 +1500,7 @@ class ConfigTest(testing.AppengineTestCase):
             'per_iteration_timeout_seconds': 60,
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 3600,
-            'data_point_sample_size': 5,
+            'swarming_task_cushion': 2.0,
             'swarming_task_retries_per_build': 2,
             'iterations_to_run_after_timeout': {},  # Should be an int.
         }))
@@ -1520,7 +1520,7 @@ class ConfigTest(testing.AppengineTestCase):
             'per_iteration_timeout_seconds': 60,
             'timeout_per_test_seconds': 120,
             'timeout_per_swarming_task_seconds': 3600,
-            'data_point_sample_size': 5,
+            'swarming_task_cushion': 2.0,
             'swarming_task_retries_per_build': 2,
             'iterations_to_run_after_timeout': 10,
         }))
