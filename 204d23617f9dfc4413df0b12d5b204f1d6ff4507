@@ -46,6 +46,30 @@
       "revId": "204d23617f9dfc4413df0b12d5b204f1d6ff4507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24851133_b3cc2332",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-06T23:10:16Z",
+      "side": 0,
+      "message": "The thought process here is this was a 1-off error (still have not seen another case of it since this one), and the only changes made to the general flow was the swarming tasks were being deleted. From code inspection the previous approach\u0027s logic appears sound, but in general we shouldn\u0027t be deleting swarming tasks.",
+      "parentUuid": "960ef2fe_ce281ea2",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 270,
+        "endChar": 38
+      },
+      "revId": "204d23617f9dfc4413df0b12d5b204f1d6ff4507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

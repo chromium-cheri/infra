@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b6383458_61ac2e9b",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-06T23:10:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a376f3e_0bda1760",
+      "range": {
+        "startLine": 124,
+        "startChar": 16,
+        "endLine": 124,
+        "endChar": 33
+      },
+      "revId": "af1a28e9e94f0dc82bd19a258766e40b0523c40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60144ec1_4a5c4328",
         "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "af1a28e9e94f0dc82bd19a258766e40b0523c40c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0989df48_7d9c9f46",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-06T23:10:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60144ec1_4a5c4328",
+      "range": {
+        "startLine": 138,
+        "startChar": 28,
+        "endLine": 138,
+        "endChar": 51
+      },
+      "revId": "af1a28e9e94f0dc82bd19a258766e40b0523c40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +131,30 @@
       "side": 1,
       "message": "Do we want to track FlakePredeictor runs through FlakeSwarmingTaskRequest? We could just silo requests like that and run them independently of all the other analyses.\n\nWdyt?",
       "parentUuid": "b95255d1_fc9def01",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 66
+      },
+      "revId": "af1a28e9e94f0dc82bd19a258766e40b0523c40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "739c3265_9d8e049f",
+        "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-06T23:10:16Z",
+      "side": 1,
+      "message": "Latest docstring has a reference to the tracking bug. For now let\u0027s keep this as-is, since it is extremely unlikely that flake predictor is requesting a build configuration that findit is analyzing at the exact same time",
+      "parentUuid": "c8c8bdd2_b1a2f967",
       "range": {
         "startLine": 58,
         "startChar": 3,
@@ -163,6 +235,30 @@
       "revId": "af1a28e9e94f0dc82bd19a258766e40b0523c40c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8efb77f_caa835eb",
+        "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-06T23:10:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fdf1eb4_ddbc6dab",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "af1a28e9e94f0dc82bd19a258766e40b0523c40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
