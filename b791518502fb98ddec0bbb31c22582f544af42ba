@@ -94,6 +94,30 @@
       "revId": "b791518502fb98ddec0bbb31c22582f544af42ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91ea0a82_e6195a6c",
+        "filename": "go/src/infra/tools/bqschemaupdater/cq/attempts.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-10-06T21:16:22Z",
+      "side": 1,
+      "message": "so, I\u0027m 100% in favor of getting rid of them. However, I have no understanding whatsover wrt what might be referring to these fields elsewhere (like some kind of CQ stats + flakiness computation query).",
+      "parentUuid": "21c429f2_af21c8f6",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "b791518502fb98ddec0bbb31c22582f544af42ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
