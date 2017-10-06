@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33c43aa2_2a6d9679",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-06T05:57:48Z",
+      "side": 1,
+      "message": "The function getCulpritChange is used by three rules: CulpritAge, CulpritInBuild, and RevertOfCulprit.\n\nAdding the verification here will cause false alarm for CulpritAge and CulpritInBuild, and this checking is not necessary for them and introduces two more http requests to Gerrit.",
+      "range": {
+        "startLine": 239,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 2
+      },
+      "revId": "7968ecd23473b05fd63c3af264bf28e8e0a44999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
