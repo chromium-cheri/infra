@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a0f05836_ece38a33",
+        "filename": "go/src/infra/tools/bqschemaupdater/raw_events/buildevent_completed_builds.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-06T21:58:29Z",
+      "side": 1,
+      "message": "renamed to properties because I agree, but still would like Robbie\u0027s opinion.",
+      "parentUuid": "631b3409_b4c02002",
+      "range": {
+        "startLine": 84,
+        "startChar": 75,
+        "endLine": 84,
+        "endChar": 92
+      },
+      "revId": "0e6d75a7bbc146142e962308417ed667145e4193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6daf1410_f31db699",
         "filename": "go/src/infra/tools/bqschemaupdater/raw_events/buildevent_completed_builds.pb.txt",
         "patchSetId": 1
