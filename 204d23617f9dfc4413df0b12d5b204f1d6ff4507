@@ -22,6 +22,30 @@
       "revId": "204d23617f9dfc4413df0b12d5b204f1d6ff4507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960ef2fe_ce281ea2",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-06T16:48:20Z",
+      "side": 0,
+      "message": "Reference bug: crbug.com/770759\n\nNot 100% sure this will fix it. We thought it was a race condition between the deletion and new creation. AFAIK key.delete() is synchronous, so this is probably not the case.\n\nJeff wdyt?",
+      "parentUuid": "c80e8ee0_4ff45767",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 270,
+        "endChar": 38
+      },
+      "revId": "204d23617f9dfc4413df0b12d5b204f1d6ff4507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
