@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31967dfc_ea97ab2f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-06T23:59:12Z",
+      "side": 1,
+      "message": "revert CL?",
+      "range": {
+        "startLine": 216,
+        "startChar": 71,
+        "endLine": 216,
+        "endChar": 73
+      },
+      "revId": "c221121e5c1d2b4cc280d91bfefb9af43da7d626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c020c6ef_f36cdfef",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-06T23:59:12Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 291,
+        "startChar": 28,
+        "endLine": 291,
+        "endChar": 38
+      },
+      "revId": "c221121e5c1d2b4cc280d91bfefb9af43da7d626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a12ea17b_ad9d083d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-06T23:59:12Z",
+      "side": 1,
+      "message": "nit: move up to #287, and delete #310 below?",
+      "range": {
+        "startLine": 302,
+        "startChar": 2,
+        "endLine": 302,
+        "endChar": 38
+      },
+      "revId": "c221121e5c1d2b4cc280d91bfefb9af43da7d626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
