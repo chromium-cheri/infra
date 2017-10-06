@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02beee0a_8c9ded14",
+        "filename": "go/src/infra/tools/bqschemaupdater/flakiness/test_results.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-06T00:34:05Z",
+      "side": 1,
+      "message": "I bet these are highly compressible due to long runs of repeated path prefixes. Too bad there\u0027s no native \"TRIE\" field type.",
+      "range": {
+        "startLine": 58,
+        "startChar": 41,
+        "endLine": 58,
+        "endChar": 89
+      },
+      "revId": "39f3aa307787b7c87d3411842741980a990cae52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
