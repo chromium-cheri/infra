@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "42da6a55_20de3172",
+        "filename": "go/src/infra/tools/bqschemaupdater/flakiness/test_results.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-06T00:38:16Z",
+      "side": 1,
+      "message": "do we ever want not to partition table?\nin case we do, maybe invert this field? e.g. \"single_table: true\" or \"unpartitioned_table: true\", so false is default\n\nI don\u0027t like \"single\" or \"unpartitioned\" though. We may want to read bq docs for a better term, maybe they already have a term for a non-partitioned table.\n\n(that\u0027s for another CL)",
+      "revId": "39f3aa307787b7c87d3411842741980a990cae52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "02beee0a_8c9ded14",
         "filename": "go/src/infra/tools/bqschemaupdater/flakiness/test_results.pb.txt",
         "patchSetId": 1
@@ -18,6 +35,29 @@
         "startChar": 41,
         "endLine": 58,
         "endChar": 89
+      },
+      "revId": "39f3aa307787b7c87d3411842741980a990cae52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23d8848c_2e0c6740",
+        "filename": "go/src/infra/tools/bqschemaupdater/flakiness/test_results.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-06T00:38:16Z",
+      "side": 1,
+      "message": "i\u0027ve filed https://chromium-review.googlesource.com/c/infra/infra/+/703891 so that we can have nicer long descriptions, like build_id description in https://chromium-review.googlesource.com/c/infra/infra/+/701034/3/go/src/infra/tools/bqschemaupdater/raw_events/buildevent_completed_builds.pb.txt",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 220
       },
       "revId": "39f3aa307787b7c87d3411842741980a990cae52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
