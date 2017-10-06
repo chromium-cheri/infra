@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "57b95a24_ec916956",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-06T17:22:09Z",
+      "side": 1,
+      "message": "Sorry for making the bad name. But would you mind renaming it to CreateInputObjectInstance or the like?",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 18
+      },
+      "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ed17eeb_ac33e60a",
+        "filename": "appengine/findit/gae_libs/test/pipelines_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-06T17:22:09Z",
+      "side": 1,
+      "message": "To test the function, it would be great if we also test setting a pipeline Future value to the object.",
+      "range": {
+        "startLine": 131,
+        "startChar": 54,
+        "endLine": 131,
+        "endChar": 61
+      },
+      "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae763058_26bce354",
         "filename": "appengine/findit/model/flake/flake_analysis_request.py",
         "patchSetId": 2
@@ -46,6 +92,259 @@
       "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbb1098c_ac597eec",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-06T17:22:09Z",
+      "side": 1,
+      "message": "comparing floating point is dangerous. let\u0027s do a \u003e0.9999999",
+      "range": {
+        "startLine": 22,
+        "startChar": 40,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca61c7a2_43fc8159",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-06T17:22:09Z",
+      "side": 1,
+      "message": "Input?",
+      "range": {
+        "startLine": 25,
+        "startChar": 31,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e2753a1_5c0d59c8",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-06T17:22:09Z",
+      "side": 1,
+      "message": "Move this up to first checking since it has no http request and is cheaper?",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 12
+      },
+      "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82788beb_4cee31e0",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-06T17:22:09Z",
+      "side": 1,
+      "message": "this seems not useful to fix the flaky. The config mastername/buildername might be more helpful.\n\nBut since we give the link, it seems OK to skip it.",
+      "range": {
+        "startLine": 60,
+        "startChar": 52,
+        "endLine": 60,
+        "endChar": 63
+      },
+      "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eca75598_2b65ee2f",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-06T17:22:09Z",
+      "side": 1,
+      "message": "Can we update both at once?",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 48
+      },
+      "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae32739_b061e29d",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-06T17:22:09Z",
+      "side": 1,
+      "message": "If a bug is merged into another, we need to check the bug into which the old one is merged.\n\nhttps://cs.chromium.org/chromium/infra/appengine/findit/waterfall/flake/update_flake_bug_pipeline.py?l\u003d16",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce32033c_c50aad00",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-06T17:22:09Z",
+      "side": 1,
+      "message": "hm, I think we\u0027d better get rid of this, because CTF already allows no activity on a flake bug for a few days.",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 76
+      },
+      "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ed2d13c_90d43e3a",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-06T17:22:09Z",
+      "side": 1,
+      "message": "could be simplified by \"if open_issues\".",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 53
+      },
+      "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb3f1659_89519ac3",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-06T17:22:09Z",
+      "side": 1,
+      "message": "This is the same as above. It will result in creating too many open/duplicate bugs for the same test.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 80
+      },
+      "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7c72288_507c3846",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-06T17:22:09Z",
+      "side": 1,
+      "message": "rename to description?",
+      "range": {
+        "startLine": 52,
+        "startChar": 41,
+        "endLine": 52,
+        "endChar": 45
+      },
+      "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0690c75_1da2359d",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-06T17:22:09Z",
+      "side": 1,
+      "message": "just wonder whether you consider testing this feature on staging Monorail before we really push it to Prod Monorail.",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 52
+      },
+      "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
