@@ -46,6 +46,30 @@
       "revId": "ba604fa72fac0436448e0232fc38701b839b90e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c25a67d_65f7dfa8",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-06T18:07:34Z",
+      "side": 1,
+      "message": "resolved",
+      "parentUuid": "3cc07b1d_9112fb9c",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 9
+      },
+      "revId": "ba604fa72fac0436448e0232fc38701b839b90e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
