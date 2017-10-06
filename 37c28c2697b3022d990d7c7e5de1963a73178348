@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a56b686c_14dc1839",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-10-06T01:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b33915fa_06cbbdb5",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "37c28c2697b3022d990d7c7e5de1963a73178348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "929a6c0d_eb6ffdb1",
         "filename": "go/src/infra/tools/git/main.go",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "563e0379_11ee3be8",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-10-06T01:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "929a6c0d_eb6ffdb1",
+      "range": {
+        "startLine": 103,
+        "startChar": 28,
+        "endLine": 103,
+        "endChar": 33
+      },
+      "revId": "37c28c2697b3022d990d7c7e5de1963a73178348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e76489d_979bb417",
         "filename": "go/src/infra/tools/git/main.go",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "37c28c2697b3022d990d7c7e5de1963a73178348",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2ba26b0_593f06f3",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-10-06T01:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e76489d_979bb417",
+      "range": {
+        "startLine": 104,
+        "startChar": 27,
+        "endLine": 104,
+        "endChar": 33
+      },
+      "revId": "37c28c2697b3022d990d7c7e5de1963a73178348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
