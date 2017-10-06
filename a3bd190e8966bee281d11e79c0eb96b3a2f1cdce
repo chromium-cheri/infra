@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ec6a5e18_c7c94764",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-06T19:19:48Z",
+      "side": 1,
+      "message": "This is a repeated structure making it [] if empty",
+      "parentUuid": "35dbecb9_71a90486",
+      "range": {
+        "startLine": 95,
+        "startChar": 9,
+        "endLine": 95,
+        "endChar": 44
+      },
+      "revId": "a3bd190e8966bee281d11e79c0eb96b3a2f1cdce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "362fa9c2_43ba9e66",
         "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9856b7d8_23de25c6",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-06T19:19:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "362fa9c2_43ba9e66",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 13
+      },
+      "revId": "a3bd190e8966bee281d11e79c0eb96b3a2f1cdce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6784a8c_9fb13ea1",
         "filename": "appengine/findit/waterfall/flake/test/initialize_flake_try_job_pipeline_test.py",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2017-10-06T16:51:34Z",
       "side": 1,
       "message": "Is it possible to end up with a key to a suspect that\u0027s been deleted?",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 73
+      },
+      "revId": "a3bd190e8966bee281d11e79c0eb96b3a2f1cdce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "065672c2_1568e9ab",
+        "filename": "appengine/findit/waterfall/flake/test/initialize_flake_try_job_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-06T19:19:48Z",
+      "side": 1,
+      "message": "Only if it\u0027s manually deleted, which we\u0027re not supposed to do, I don\u0027t think we should be testing for sabotage cases :)",
+      "parentUuid": "b6784a8c_9fb13ea1",
       "range": {
         "startLine": 183,
         "startChar": 2,
