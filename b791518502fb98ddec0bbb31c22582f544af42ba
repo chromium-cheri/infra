@@ -70,6 +70,30 @@
       "revId": "b791518502fb98ddec0bbb31c22582f544af42ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21c429f2_af21c8f6",
+        "filename": "go/src/infra/tools/bqschemaupdater/cq/attempts.pb.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-06T20:26:27Z",
+      "side": 1,
+      "message": "i recommend removing. It is extremely hard to remove bq fields, but easy to add.\nwe should be very conservative when defining fields",
+      "parentUuid": "5722a1aa_05df2a0d",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "b791518502fb98ddec0bbb31c22582f544af42ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
