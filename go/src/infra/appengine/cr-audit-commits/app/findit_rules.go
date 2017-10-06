@@ -235,6 +235,16 @@ func getCulpritChange(ctx context.Context, ap *AuditParams, rc *RelevantCommit, 
 	if d.RevertOf == 0 {
 		return nil, false
 	}
+
+	r, err := cs.gerrit.IsChangePureRevert(ctx, cls[0].ChangeID)
+	if err != nil {
+		panic(err)
+	}
+
+	if !r {
+		return nil, false
+	}
+
 	culprit, err := cs.gerrit.GetChangeDetails(ctx, strconv.Itoa(d.RevertOf), []string{"CURRENT_REVISION"})
 	if err != nil {
 		panic(err)
@@ -289,7 +299,7 @@ func RevertOfCulprit(ctx context.Context, ap *AuditParams, rc *RelevantCommit, c
 	culprit, ok := getCulpritChange(ctx, ap, rc, cs)
 	if !ok {
 		result.RuleResultStatus = ruleFailed
-		result.Message = fmt.Sprintf("Commit %q does not appear to be a revert according to gerrit",
+		result.Message = fmt.Sprintf("Commit %q does not appear to be a pure revert according to gerrit",
 			rc.CommitHash)
 		return result
 	}
