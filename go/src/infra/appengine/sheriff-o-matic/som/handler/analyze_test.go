@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"golang.org/x/net/context"
+	"google.golang.org/appengine/aetest"
 
 	"infra/appengine/sheriff-o-matic/som/analyzer"
 	"infra/appengine/sheriff-o-matic/som/client"
@@ -19,12 +20,14 @@ import (
 	"infra/monitoring/messages"
 
 	"go.chromium.org/gae/impl/dummy"
+	"go.chromium.org/gae/impl/memory"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/gae/service/info"
 	tq "go.chromium.org/gae/service/taskqueue"
 	"go.chromium.org/gae/service/urlfetch"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/data/caching"
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/router"
 
@@ -205,11 +208,20 @@ func TestGetAnalyzeHandler(t *testing.T) {
 		})
 
 		w := httptest.NewRecorder()
+		r := makeGetRequest()
+		c, done, err := aetest.NewContext()
+		defer done()
+		if err != nil {
+			t.Errorf(err.Error())
+		}
+
+		c = memory.Use(c)
+		c = caching.WithRequestCache(c, nil)
 
 		ctx := &router.Context{
 			Context: c,
 			Writer:  w,
-			Request: makeGetRequest(),
+			Request: r,
 			Params:  makeParams("tree", "chromium"),
 		}
 		GetAnalyzeHandler(ctx)
@@ -231,11 +243,17 @@ func TestGetAnalyzeHandler(t *testing.T) {
 		})
 
 		w := httptest.NewRecorder()
+		r := makeGetRequest()
+		c, done, err := aetest.NewContext()
+		defer done()
+		if err != nil {
+			t.Errorf(err.Error())
+		}
 
 		ctx := &router.Context{
 			Context: c,
 			Writer:  w,
-			Request: makeGetRequest(),
+			Request: r,
 			Params:  makeParams("tree", "chromium"),
 		}
 		GetAnalyzeHandler(ctx)

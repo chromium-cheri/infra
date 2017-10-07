@@ -1,5 +1,5 @@
 runtime: go
-api_version: go1
+api_version: go1.8
 service: analyzer
 instance_class: F4_1G
 
