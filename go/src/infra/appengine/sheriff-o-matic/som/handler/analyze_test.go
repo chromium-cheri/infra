@@ -10,6 +10,8 @@ import (
 	"time"
 
 	"golang.org/x/net/context"
+	"google.golang.org/appengine"
+	"google.golang.org/appengine/aetest"
 
 	"infra/appengine/sheriff-o-matic/som/analyzer"
 	"infra/appengine/sheriff-o-matic/som/client"
@@ -19,13 +21,16 @@ import (
 	"infra/monitoring/messages"
 
 	"go.chromium.org/gae/impl/dummy"
+	"go.chromium.org/gae/impl/memory"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/gae/service/info"
 	tq "go.chromium.org/gae/service/taskqueue"
 	"go.chromium.org/gae/service/urlfetch"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/data/caching/lru"
 	"go.chromium.org/luci/server/auth/authtest"
+	"go.chromium.org/luci/server/caching"
 	"go.chromium.org/luci/server/router"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -183,14 +188,21 @@ func TestGetAnalyzeHandler(t *testing.T) {
 	})
 
 	Convey("ok request", t, func() {
-		c := newTestContext()
-		c = info.SetFactory(c, func(ic context.Context) info.RawInterface {
-			return giMock{dummy.Info(), "", time.Now(), nil}
-		})
-		c = setUpGitiles(c)
+		inst, err := aetest.NewInstance(nil)
+		if err != nil {
+			t.Fatalf("failed to create instance: %v", err)
+		}
+		defer inst.Close()
 
+		r, err := inst.NewRequest("GET", "doesntmatter", nil)
+		if err != nil {
+			t.Fatalf("failed to create request: %v", err)
+		}
+
+		c := appengine.NewContext(r)
 		c = gologger.StdConfig.Use(c)
 		c = authtest.MockAuthConfig(c)
+
 		mockCtrl := gomock.NewController(t)
 		bbMock := mock.NewMockBuildbotClient(mockCtrl)
 		biMock := mock.NewMockBuildInfoClient(mockCtrl)
@@ -205,11 +217,18 @@ func TestGetAnalyzeHandler(t *testing.T) {
 		})
 
 		w := httptest.NewRecorder()
+		c = memory.Use(c)
+		c = caching.WithRequestCache(c, nil)
+		c = caching.WithProcessCache(c, lru.New(0))
+		c = info.SetFactory(c, func(ic context.Context) info.RawInterface {
+			return giMock{dummy.Info(), "", time.Now(), nil}
+		})
+		c = setUpGitiles(c)
 
 		ctx := &router.Context{
 			Context: c,
 			Writer:  w,
-			Request: makeGetRequest(),
+			Request: r,
 			Params:  makeParams("tree", "chromium"),
 		}
 		GetAnalyzeHandler(ctx)
@@ -231,11 +250,12 @@ func TestGetAnalyzeHandler(t *testing.T) {
 		})
 
 		w := httptest.NewRecorder()
+		r := makeGetRequest()
 
 		ctx := &router.Context{
 			Context: c,
 			Writer:  w,
-			Request: makeGetRequest(),
+			Request: r,
 			Params:  makeParams("tree", "chromium"),
 		}
 		GetAnalyzeHandler(ctx)
