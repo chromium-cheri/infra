@@ -9,6 +9,19 @@ fields: <
   type: TIMESTAMP
 >
 fields: <
+  name: "project_id"
+  description: "LUCI project id"
+  type: STRING
+>
+fields: <
+  name: "patchset"
+  description: <<END
+    A string identifying a patchset.
+    On Gerrit, the format is "gerrit/<host>/<change number>/<patchset number>"
+  END
+  type: STRING
+>
+fields: <
   name: "action"
   description: "Type of CQ event, e.g. PATCH_COMMITTED."
   type: STRING
@@ -17,21 +30,6 @@ fields: <
   name: "attempt_start"
   description: "Time when the CQ attempt was started (user clicked on CQ bit)."
   type: TIMESTAMP
->
-fields: <
-  name: "cq_name"
-  description: "Name of the CQ that sends this event."
-  type: STRING
->
-fields: <
-  name: "issue"
-  description: "Issue ID that is processed by CQ."
-  type: STRING
->
-fields: <
-  name: "patchset"
-  description: "Patchset ID that is processed by CQ."
-  type: STRING
 >
 fields: <
   name: "dry_run"
@@ -55,7 +53,8 @@ fields: <
     is_repeated: true
     type: RECORD
     schema: <
-      name: "master"
+      name: "bucket"
+      description: "Buildbucket bucket"
       type: STRING
     >
     schema: <
@@ -64,6 +63,7 @@ fields: <
     >
     schema: <
       name: "build_id"
+      description: "Buildbucket build id."
       type: INTEGER
     >
     schema: <
