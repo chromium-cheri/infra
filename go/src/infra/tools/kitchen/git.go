@@ -15,6 +15,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/lucictx"
 	"golang.org/x/net/context"
 )
 
@@ -100,7 +101,8 @@ func gitGetRevision(c context.Context, gitDir string) (string, error) {
 	return string(bytes.TrimSpace(out)), nil
 }
 
-// runGit prints the git command, runs it, redirects Stdout and Stderr and returns an error.
+// runGit prints the git command, runs it, redirects Stdout and Stderr and
+// returns an error.
 func runGit(c context.Context, workDir string, args ...string) ([]byte, error) {
 	// Make the tests independent of user/bot configuration.
 	newArgs := append([]string{
@@ -113,6 +115,14 @@ func runGit(c context.Context, workDir string, args ...string) ([]byte, error) {
 		cmd.Dir = workDir
 	}
 	cmd.Stderr = os.Stderr
+
+	// Make sure LUCI_CONTEXT is propagated.
+	lc, err := lucictx.Export(c, "")
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to export LUCI_CONTEXT").Err()
+	}
+	defer lc.Close()
+	lc.SetInCmd(cmd)
 
 	// Write STDOUT to both a buffer and our process' STDOUT.
 	var buf bytes.Buffer
