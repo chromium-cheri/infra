@@ -5,13 +5,16 @@
 package main
 
 import (
-	"context"
 	"io/ioutil"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"golang.org/x/net/context"
+
+	"go.chromium.org/luci/common/auth/authtest"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
@@ -23,7 +26,11 @@ func TestGit(t *testing.T) {
 	}
 
 	Convey("checkoutRepository", t, func() {
-		ctx := context.Background()
+		fakeAuth := authtest.FakeContext{}
+		ctx, err := fakeAuth.Start(context.Background())
+		So(err, ShouldBeNil)
+		defer fakeAuth.Stop(ctx)
+
 		tmp, err := ioutil.TempDir("", "")
 		So(err, ShouldBeNil)
 		defer os.RemoveAll(tmp)
