@@ -24,13 +24,11 @@ fields: <
   type: STRING
 >
 fields: <
-  name: "issue"
-  description: "Issue ID that is processed by CQ."
-  type: STRING
->
-fields: <
   name: "patchset"
-  description: "Patchset ID that is processed by CQ."
+  description: <<END
+    A string identifying a patchset.
+    On Gerrit, the format is "gerrit/<host>/<change number>/<patchset number>"
+  END
   type: STRING
 >
 fields: <
@@ -55,26 +53,16 @@ fields: <
     is_repeated: true
     type: RECORD
     schema: <
-      name: "master"
-      type: STRING
-    >
-    schema: <
-      name: "builder"
-      type: STRING
-    >
-    schema: <
       name: "build_id"
-      type: INTEGER
+      description: <<END
+        Global unique identifier of the build.
+        See completed_builds.build_id for format.
+      END
+      type: STRING
     >
     schema: <
       name: "fail_type"
       type: STRING
     >
   >
->
-fields: <
-  name: "contributing_buildbucket_ids"
-  description: "List of build buildbucket IDs that contributed to an attempt."
-  is_repeated: true
-  type: INTEGER
 >
