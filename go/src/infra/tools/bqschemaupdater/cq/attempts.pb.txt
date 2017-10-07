@@ -2,10 +2,17 @@ dataset: "cq"
 table_id: "attempts"
 name: "CQ Attempts"
 fields: <
-  name: "attempt_start"
-  description: "Time when the attempt starts. CQ calculates this by searching for the last 'The CQ bit checked by...' message, which corresponds to the moment when the user has clicked on the CQ checkbox"
-  is_required: true
-  type: TIMESTAMP
+  name: "project_id"
+  description: "LUCI project id"
+  type: STRING
+>
+fields: <
+  name: "patchset"
+  description: <<END
+    A string identifying a patchset.
+    On Gerrit, the format is "gerrit/<host>/<change number>/<patchset number>"
+  END
+  type: STRING
 >
 fields: <
   name: "start"
@@ -14,7 +21,10 @@ fields: <
 >
 fields: <
   name: "stop"
-  description: "The time when CQ stopped processing the patchset. This is when attempt ends."
+  description: <<END
+    The time when CQ stopped processing the patchset.
+    This is when attempt ends.
+  END
   type: TIMESTAMP
 >
 fields: <
@@ -24,7 +34,9 @@ fields: <
 >
 fields: <
   name: "was_throttled"
-  description: "True if the request was throttled due to too many CLs being committed."
+  description: <<END
+    True if the request was throttled due to too many CLs being committed.
+  END
   type: BOOLEAN
 >
 fields: <
@@ -33,26 +45,19 @@ fields: <
   type: BOOLEAN
 >
 fields: <
-  name: "cq_name"
-  description: "CQ name"
-  type: STRING
->
-fields: <
-  name: "issue"
-  description: "Issue ID. Maybe non-numeric for Gerrit issues."
-  type: STRING
->
-fields: <
-  name: "patchset"
->
-fields: <
   name: "dry_run"
-  description: "True if this attempt is a CQ dry run: CQ runs all jobs but won't commit a patch."
+  description: <<END
+    True if this attempt is a CQ dry run: CQ runs all jobs but won't commit a 
+    patch.
+  END
   type: BOOLEAN
 >
 fields: <
   name: "no_tryjobs_launched"
-  description: "True CQ did not launch any tryjobs due to NOTRY=true flag or because all tryjobs have finished before CQ started processing the patch"
+  description: <<<END
+    True if CQ did not launch any tryjobs due to NOTRY=true flag or
+    because all tryjobs have finished before CQ started processing the patch
+  END
   type: BOOLEAN
 >
 fields: <
@@ -106,7 +111,10 @@ fields: <
 >
 fields: <
   name: "verifier_pass_latency_sec"
-  description: "Time between start of request (SoR) and first VERIFIER_PASS if it exists, Null if there is no VERIFIER_PASS."
+  description: <<END
+    Time between start of request (SoR) and first VERIFIER_PASS if it exists, 
+    NULL if there is no VERIFIER_PASS.
+  END
   type: FLOAT
 >
 fields: <
@@ -116,7 +124,7 @@ fields: <
 >
 fields: <
   name: "vcs_commit_latency_sec"
-  description: "Time between first PATCH_COMMITTING and PATCH_COMMITTED. This also includes download patch from Rietv"
+  description: "Time between first PATCH_COMMITTING and PATCH_COMMITTED."
   type: FLOAT
 >
 fields: <
@@ -135,8 +143,8 @@ fields: <
   type: FLOAT
 >
 fields: <
-  name: "contributing_bbucket_ids"
-  description: "List of builds' buildbucket IDs that have contributed to an attempt."
+  name: "contributing_build_ids"
+  description: "List of build IDs that contributed to an attempt."
   is_repeated: true
-  type: INTEGER
+  type: STRING
 >
