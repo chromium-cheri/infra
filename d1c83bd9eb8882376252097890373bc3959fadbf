@@ -57,6 +57,30 @@
       "revId": "d1c83bd9eb8882376252097890373bc3959fadbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b76d33e3_7a37d3af",
+        "filename": "go/src/infra/tools/vpython/pep425.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-10-08T19:33:36Z",
+      "side": 1,
+      "message": "Reason is that \"platform\" is the formal PEP425 name for that field, so having \"py_platform\" not match its counterpart is unfortunate.\n\nHow about \"py_binary_platform\"?",
+      "parentUuid": "d8702dd1_1bd62162",
+      "range": {
+        "startLine": 246,
+        "startChar": 12,
+        "endLine": 246,
+        "endChar": 28
+      },
+      "revId": "d1c83bd9eb8882376252097890373bc3959fadbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
