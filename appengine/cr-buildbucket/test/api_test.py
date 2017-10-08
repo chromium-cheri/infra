@@ -273,7 +273,7 @@ class ApiTests(object):
 
     res = self.call_api('search', req).json_body
 
-    search.assert_called_once_with(
+    search.assert_called_once_with(service.SearchQuery(
       buckets=req['bucket'],
       tags=req['tag'],
       status=model.BuildStatus.COMPLETED,
@@ -287,7 +287,7 @@ class ApiTests(object):
       canary=True,
       create_time_low=None,
       create_time_high=None,
-    )
+    ))
     self.assertEqual(len(res['builds']), 1)
     self.assertEqual(res['builds'][0]['id'], str(self.test_build.key.id()))
     self.assertEqual(res['next_cursor'], 'the cursor')
@@ -315,7 +315,7 @@ class ApiTests(object):
 
     res = self.call_api('search', req).json_body
 
-    search.assert_called_once_with(
+    search.assert_called_once_with(service.SearchQuery(
       buckets=req['bucket'],
       tags=req['tag'],
       status=model.BuildStatus.COMPLETED,
@@ -329,7 +329,7 @@ class ApiTests(object):
       canary=True,
       create_time_low=time_low,
       create_time_high=time_high,
-    )
+    ))
     self.assertEqual(len(res['builds']), 1)
     self.assertEqual(res['builds'][0]['id'], str(self.test_build.key.id()))
     self.assertEqual(res['next_cursor'], 'the cursor')
