@@ -16,6 +16,24 @@
       "revId": "7f9b1c290899973bc3f610903fd31ee4806282db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5037f35_35343bfa",
+        "filename": "go/src/infra/tools/bqschemaupdater/cq/attempts.pb.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-09T18:46:26Z",
+      "side": 0,
+      "message": "oops, didn\u0027t mean to remove it. restored",
+      "parentUuid": "472dc220_407b75c7",
+      "revId": "7f9b1c290899973bc3f610903fd31ee4806282db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7dda7e3a_02c1d920",
+        "filename": "go/src/infra/tools/bqschemaupdater/cq/events.pb.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-09T18:46:26Z",
+      "side": 1,
+      "message": "yeah, looks like this field was called incorrectly\nin https://bigquery.cloud.google.com/savedquery/551248552751:d20586ff51f14729b8ea2084a801ad67\ni see bucket names\na master does not have \"master.\" prefix",
+      "parentUuid": "c18c1ba7_3b78ec91",
+      "revId": "f0ec7b0222d721830b774c66777d8289c74e8dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ba4532a_c35a1de5",
         "filename": "go/src/infra/tools/bqschemaupdater/cq/events.pb.txt",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "f0ec7b0222d721830b774c66777d8289c74e8dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de28fcd6_8aff672a",
+        "filename": "go/src/infra/tools/bqschemaupdater/cq/events.pb.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-09T18:46:26Z",
+      "side": 1,
+      "message": "not the same thing, it is buildbucket build id integers, which\n + easier to paste to constructing an SQL query manually\n - work only for buildbuckets, obviously. Prevent CQ to switching to non-buildbucket in the \n future.\n - support only one buildbucket host, cr-buildbucket.appspot.com, and prevent a CQ staging that \n schedules builds on cr-buildbucket-dev.appspot.com\n - a bit harder to join with builds, steps and goma tables\n\nat some point I was thinking of replacing it with the unified build_id strings and had a patchset with that, but then reverted because I wasn\u0027t sure. I\u0027ve just talked to tandrii offline and he said that\n- it is very important to him to be able to join with builds and steps tables\n- important to be able to support different buildbucket hostnames in the future\nso I\u0027ve ultimately replaced it with build ids",
+      "parentUuid": "6ba4532a_c35a1de5",
+      "range": {
+        "startLine": 66,
+        "startChar": 20,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "f0ec7b0222d721830b774c66777d8289c74e8dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
