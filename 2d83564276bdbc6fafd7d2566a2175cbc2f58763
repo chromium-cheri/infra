@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69392729_d6502257",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-10-09T20:44:30Z",
+      "side": 1,
+      "message": "Why deepcopy here?\n\nI understand the purpose in _tag_index_search, since q can be used again in _query_search and it\u0027s modified, but it doesn\u0027t seem like the value can escape between the API search call and here (unless it escapes in validate_tags..?)",
+      "range": {
+        "startLine": 637,
+        "startChar": 2,
+        "endLine": 637,
+        "endChar": 22
+      },
+      "revId": "2d83564276bdbc6fafd7d2566a2175cbc2f58763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
