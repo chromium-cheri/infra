@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import logging
 import os
 
 from testing_utils import testing
@@ -71,5 +72,21 @@ class TestCase(BaseTestCase, testing.AppengineTestCase):  # pragma: no cover.
     def Mocked_RunImpl(pipeline_class_instance, arg):
       self.assertEqual(expected_input, arg)
       pipeline_class_instance.Complete(mocked_output)
+
+    self.mock(pipeline_class, 'RunImpl', Mocked_RunImpl)
+
+  def MockGeneratorPipeline(self, pipeline_class, expected_input,
+                            mocked_output):
+    """Mocks a generator pipeline to return a output and assert the input.
+
+    Args:
+      pipeline_class (class): The class of the pipeline to be mocked.
+      expected_input (object): The single input expected by the pipeline.
+      mocked_output (object): The mocked result to be returned by the pipeline.
+    """
+
+    def Mocked_RunImpl(_, arg):
+      self.assertEqual(expected_input, arg)
+      return mocked_output
 
     self.mock(pipeline_class, 'RunImpl', Mocked_RunImpl)
