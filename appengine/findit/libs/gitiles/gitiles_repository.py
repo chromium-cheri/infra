@@ -137,6 +137,19 @@ class GitilesRepository(GitRepository):
 
     return self._ParseChangeLogFromLogData(data)
 
+  def _GetChangeLogUrl(self, start_revision, end_revision):
+    """Generate url to get changelogs in (start_revision, end_revision]."""
+    if not start_revision:
+      # Url that contains all the changelogs before and including end_revision.
+      return '%s/+log/%s' % (self.repo_url, end_revision)
+
+    if not end_revision:
+      # Set the end_revision to master to get all the changelogs after the
+      # start_revision.
+      end_revision = 'master'
+
+    return '%s/+log/%s..%s' % (self.repo_url, start_revision, end_revision)
+
   def GetCommitsBetweenRevisions(self, start_revision, end_revision, n=1000):
     """Gets a list of commit hashes between start_revision and end_revision.
 
@@ -155,8 +168,7 @@ class GitilesRepository(GitRepository):
     commits = []
 
     while next_end_revision:
-      url = '%s/+log/%s..%s' % (self.repo_url, start_revision,
-                                next_end_revision)
+      url = self._GetChangeLogUrl(start_revision, next_end_revision)
       data = self._SendRequestForJsonResponse(url, params)
 
       if not data:
