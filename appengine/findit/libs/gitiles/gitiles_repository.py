@@ -137,6 +137,19 @@ class GitilesRepository(GitRepository):
 
     return self._ParseChangeLogFromLogData(data)
 
+  def _GetChangeLogUrl(self, start_revision, end_revision):
+    """Generate url to get changelogs in (start_revision, end_revision]."""
+    if not end_revision:
+      # Set the end_revision to master to get all the changelogs after the
+      # start_revision.
+      end_revision = 'master'
+
+    if not start_revision:
+      # Url that contains all the changelogs before and including end_revision.
+      return '%s/+log/%s' % (self.repo_url, end_revision)
+
+    return '%s/+log/%s..%s' % (self.repo_url, start_revision, end_revision)
+
   def GetCommitsBetweenRevisions(self, start_revision, end_revision, n=1000):
     """Gets a list of commit hashes between start_revision and end_revision.
 
@@ -152,11 +165,11 @@ class GitilesRepository(GitRepository):
     """
     params = {'n': n}
     next_end_revision = end_revision
+    has_next_page = True
     commits = []
 
-    while next_end_revision:
-      url = '%s/+log/%s..%s' % (self.repo_url, start_revision,
-                                next_end_revision)
+    while has_next_page:
+      url = self._GetChangeLogUrl(start_revision, next_end_revision)
       data = self._SendRequestForJsonResponse(url, params)
 
       if not data:
@@ -167,7 +180,10 @@ class GitilesRepository(GitRepository):
         if commit:
           commits.append(commit)
 
-      next_end_revision = data.get('next')
+      if 'next' in data:
+        next_end_revision = data['next']
+      else:
+        has_next_page = False
 
     return commits
 
@@ -215,11 +231,11 @@ class GitilesRepository(GitRepository):
       A list of changelogs in (start_revision, end_revision].
     """
     next_end_revision = end_revision
+    has_next_page = True
     changelogs = []
 
-    while next_end_revision:
-      url = '%s/+log/%s..%s' % (self.repo_url, start_revision,
-                                next_end_revision)
+    while has_next_page:
+      url = self._GetChangeLogUrl(start_revision, next_end_revision)
       data = self._SendRequestForJsonResponse(
           url, params={'n': str(n),
                        'name-status': '1'})
@@ -231,6 +247,6 @@ class GitilesRepository(GitRepository):
       if 'next' in data:
         next_end_revision = data['next']
       else:
-        next_end_revision = None
+        has_next_page = False
 
     return changelogs
