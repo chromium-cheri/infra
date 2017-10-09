@@ -91,6 +91,13 @@ class ChangelistClassifier(object):
     revision_to_suspects = {}
     for dep_roll in report.dependency_rolls.itervalues():
       repository = self._get_repository(dep_roll.repo_url)
+      # TODO(katesonia): A dep_roll like (None, 23n4b34...) is a newly added
+      # dependency and it can be the regression range, but we don't process this
+      # kind of regression range for now. Handle this kind of regression range
+      # if needed.
+      if not dep_roll.old_revision or not dep_roll.new_revision:
+        continue
+
       changelogs = repository.GetChangeLogs(dep_roll.old_revision,
                                             dep_roll.new_revision)
 
