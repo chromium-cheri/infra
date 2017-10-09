@@ -150,4 +150,6 @@ class IssueTrackerAPI(object):
       project_id = self.project_name
     request = self.client.issues().list(projectId=project_id, q=query)
     feed = endpoints.retry_request(request)
+    if 'totalResults' not in feed or feed['totalResults'] <= 0:
+      return []
     return [Issue(entry) for entry in feed['items']]
