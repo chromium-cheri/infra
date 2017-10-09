@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cccfcec7_4146e448",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-10-09T22:21:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "432f6322_99754e5a",
+      "range": {
+        "startLine": 3,
+        "startChar": 20,
+        "endLine": 3,
+        "endChar": 27
+      },
+      "revId": "7feb3e93a65f38ef52c75c9453c9391e3ab5e088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88c674bf_e96a716a",
         "filename": "go/src/infra/cmd/mac_toolchain/README.md",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0c9c5d0c_2269b62b",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-10-09T22:21:04Z",
+      "side": 1,
+      "message": "\u003e if sufficient number of developers use it, we can put it into depot_tools: https://chromium.googlesource.com/chromium/tools/depot_tools/+/master/cipd_manifest.txt\n\nYep, I was thinking about the same thing. It\u0027ll be used (mostly implicitly) pretty much by all the Mac developers, so it would make sense. Updated the doc in anticipation of https://crbug.com/773078.\n\n\u003e (there\u0027s a way to restrict it to OSX there too, https://godoc.org/github.com/luci/luci-go/cipd/client/cipd/ensure#hdr-Package_Definitions)\n\nCool, thx!",
+      "parentUuid": "88c674bf_e96a716a",
+      "range": {
+        "startLine": 17,
+        "startChar": 18,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "7feb3e93a65f38ef52c75c9453c9391e3ab5e088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c4850f9_36bdb33c",
         "filename": "go/src/infra/cmd/mac_toolchain/README.md",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "7feb3e93a65f38ef52c75c9453c9391e3ab5e088",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99bdc8f7_8c590c22",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-10-09T22:21:04Z",
+      "side": 1,
+      "message": "\u003e mention \"cipd auth-login\".\n\nDone (in previous section - downloading Xcode package will also need auth).\n\n\u003e Also ACLs (once they are setup). We should probably restrict set of people who can upload stuff there.\n\nFor now, it inherits infra_internal ACLs, so writers are basically troopers. We\u0027ll revisit this once the tool is operational.",
+      "parentUuid": "0c4850f9_36bdb33c",
+      "range": {
+        "startLine": 57,
+        "startChar": 18,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "7feb3e93a65f38ef52c75c9453c9391e3ab5e088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
