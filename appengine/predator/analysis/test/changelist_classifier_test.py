@@ -213,6 +213,22 @@ class ChangelistClassifierTest(AppengineTestCase):
     suspects = self.changelist_classifier.GenerateSuspects(report)
     self.assertListEqual(suspects, [])
 
+  @mock.patch('libs.gitiles.gitiles_repository.GitilesRepository.GetChangeLogs')
+  def testGenerateSuspectsFilterNewlyAddedOrDeletedDepRolls(
+      self, mock_get_change_logs):
+    """Tests ``GenerateSuspects`` filters dep_rolls lik (None, rev)."""
+    added_dep_roll = DependencyRoll('src/', 'https://repo', None, 'rev5')
+    deleted_dep_roll = DependencyRoll('src/', 'https://repo', 'rev1', None)
+    report = DUMMY_REPORT._replace(
+        dependency_rolls={added_dep_roll.path: added_dep_roll,
+                          deleted_dep_roll.path: deleted_dep_roll})
+    mock_get_change_logs.return_value = [DUMMY_CHANGELOG1,
+                                         DUMMY_CHANGELOG2,
+                                         DUMMY_CHANGELOG3]
+
+    suspects = self.changelist_classifier.GenerateSuspects(report)
+    self.assertListEqual(suspects, [])
+
   def testRankSuspectsAllLogZeros(self):
     """Tests ``RankSuspects`` method."""
     # the return value of _model.Features isn't used in this case so there's no
