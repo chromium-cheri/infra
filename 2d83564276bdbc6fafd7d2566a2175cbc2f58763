@@ -22,6 +22,30 @@
       "revId": "2d83564276bdbc6fafd7d2566a2175cbc2f58763",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd13ecec_12d2835c",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-09T20:53:23Z",
+      "side": 1,
+      "message": "you are right, deepcopy is unnecessary here\n\nthe reason deepcopy is required in _tag_index_search because is different: _tag_index_search excludes the indexed tag from q.tags.\nsearch only changes attributes of q, but not values of q attributes.",
+      "parentUuid": "69392729_d6502257",
+      "range": {
+        "startLine": 637,
+        "startChar": 2,
+        "endLine": 637,
+        "endChar": 22
+      },
+      "revId": "2d83564276bdbc6fafd7d2566a2175cbc2f58763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
