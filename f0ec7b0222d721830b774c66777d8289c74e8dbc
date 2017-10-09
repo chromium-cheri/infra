@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c18c1ba7_3b78ec91",
+        "filename": "go/src/infra/tools/bqschemaupdater/cq/events.pb.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-09T17:54:58Z",
+      "side": 1,
+      "message": "Is this the same string?",
+      "revId": "f0ec7b0222d721830b774c66777d8289c74e8dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba4532a_c35a1de5",
+        "filename": "go/src/infra/tools/bqschemaupdater/cq/events.pb.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-09T17:54:58Z",
+      "side": 1,
+      "message": "I thought this was the unified build_id. Is it the same thing?",
+      "range": {
+        "startLine": 66,
+        "startChar": 20,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "f0ec7b0222d721830b774c66777d8289c74e8dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
