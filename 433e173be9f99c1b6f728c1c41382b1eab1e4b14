@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "49428c02_4e07ee6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-09T23:22:30Z",
+      "side": 1,
+      "message": "Based on our earlier discussion, this is fine with me.",
+      "parentUuid": "bbf69de1_4d3d4d7e",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "433e173be9f99c1b6f728c1c41382b1eab1e4b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da707b96_3d44cddb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
