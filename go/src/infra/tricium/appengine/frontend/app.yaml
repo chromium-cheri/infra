@@ -18,3 +18,6 @@ handlers:
   script: _go_app
   secure: always
   login: admin
+
+includes:
+- first_party/gae_ts_mon  # handles /internal/cron/ts_mon/send
