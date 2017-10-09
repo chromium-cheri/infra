@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e974891_cc7e02c2",
+        "filename": "appengine/findit/pipelines/compile_failure/revert_and_notify_compile_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-09T18:23:47Z",
+      "side": 1,
+      "message": "Can we add a todo and a tracking bug for removing this when it\u0027s no longer necessary? i.e. when the luci migration is complete.",
+      "revId": "68af75284d76b30cd2e125f87ee4531d55a11f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
