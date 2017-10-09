@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10544a80_81f79375",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-09T20:12:08Z",
+      "side": 1,
+      "message": "I am getting slightly worried that we\u0027re doing too much at once. We will have to make corresponding changes to CQ/dataflow job and I\u0027d prefer those to be as incremental as possible. Perhaps we could limit this CL to things that would be difficult to do after table creation, e.g. field deletion and modification and then add fields later.",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "433e173be9f99c1b6f728c1c41382b1eab1e4b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da707b96_3d44cddb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-09T20:12:08Z",
+      "side": 1,
+      "message": "In the past it has been really helpful to have that very specific user action for explaining the data to Chrome devs. Could you include an example in the description below of \"initiating the CQ flow\"?",
+      "range": {
+        "startLine": 24,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "433e173be9f99c1b6f728c1c41382b1eab1e4b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86a39092_e9dc7373",
+        "filename": "go/src/infra/tools/bqschemaupdater/cq/events.pb.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-09T20:12:08Z",
+      "side": 1,
+      "message": "Got it, thanks!",
+      "parentUuid": "7dda7e3a_02c1d920",
+      "revId": "433e173be9f99c1b6f728c1c41382b1eab1e4b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

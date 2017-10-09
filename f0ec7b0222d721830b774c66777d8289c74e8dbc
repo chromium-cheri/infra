@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "2185e87a_5b7d5c9c",
+        "filename": "go/src/infra/tools/bqschemaupdater/cq/events.pb.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-09T20:12:08Z",
+      "side": 1,
+      "message": "Got it.",
+      "parentUuid": "de28fcd6_8aff672a",
+      "range": {
+        "startLine": 66,
+        "startChar": 20,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "f0ec7b0222d721830b774c66777d8289c74e8dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5b9ef94_181687de",
         "filename": "go/src/infra/tools/bqschemaupdater/cq/events.pb.txt",
         "patchSetId": 4
@@ -95,6 +119,30 @@
       "writtenOn": "2017-10-09T18:47:25Z",
       "side": 1,
       "message": "this looks aggregated. This table is about events, not attempts overall. Is this actually \"to the event\"?",
+      "range": {
+        "startLine": 77,
+        "startChar": 62,
+        "endLine": 77,
+        "endChar": 76
+      },
+      "revId": "f0ec7b0222d721830b774c66777d8289c74e8dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c79cd4ba_a22d3118",
+        "filename": "go/src/infra/tools/bqschemaupdater/cq/events.pb.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-09T20:12:08Z",
+      "side": 1,
+      "message": "I think it probably is.",
+      "parentUuid": "b5b9ef94_181687de",
       "range": {
         "startLine": 77,
         "startChar": 62,
