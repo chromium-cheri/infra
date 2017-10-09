@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "cef4e89c_df525686",
+        "filename": "go/src/infra/tools/bqschemaupdater/builds/builds.pb.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-09T22:34:43Z",
+      "side": 1,
+      "message": "How does this interact with the swarming host field below?",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "5d49b361f70a6560da44ab09353713212bbfcc57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "018b99cd_9474e7ed",
         "filename": "go/src/infra/tools/bqschemaupdater/builds/builds.pb.txt",
         "patchSetId": 8
