@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bbefeaa_036be578",
+        "filename": "go/src/infra/appengine/shared/elements/user-id.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-09T16:11:33Z",
+      "side": 1,
+      "message": "\"The only required attribute is userId.\"",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "a769a3d55afd58bfe1cbc525f7b0a841207855dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76429f96_df7d4dd9",
+        "filename": "go/src/infra/appengine/shared/elements/user-id.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-09T16:11:33Z",
+      "side": 1,
+      "message": "Optional. \nHere and below.",
+      "range": {
+        "startLine": 68,
+        "startChar": 40,
+        "endLine": 68,
+        "endChar": 48
+      },
+      "revId": "a769a3d55afd58bfe1cbc525f7b0a841207855dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
