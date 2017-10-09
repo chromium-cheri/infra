@@ -1,9 +1,15 @@
 cron:
+
 - description: "Gerrit poll"
   url: /gerrit/internal/poll
   schedule: every 1 mins
   target: gerrit
+
 - description: "Config cache refresh"
   url: /admin/config/cache/manager
   schedule: every 10 mins
   target: default
+
+- description: "Send ts_mon metrics"
+  url: /internal/cron/ts_mon/send
+  schedule: every 1 minutes
