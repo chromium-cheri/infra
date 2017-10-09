@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57244831_1f94c3b6",
+        "filename": "appengine/third_party/monorail_api/issue_tracker_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-09T21:01:00Z",
+      "side": 1,
+      "message": "If the exception is KeyError here, it seems simpler to do feed.get(\u0027items\u0027, []).\n\nOne more test is not a bad idea I guess :)",
+      "range": {
+        "startLine": 155,
+        "startChar": 42,
+        "endLine": 155,
+        "endChar": 51
+      },
+      "revId": "5904db5f7ecb8e74a94469b1b3df165ef8f094a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
