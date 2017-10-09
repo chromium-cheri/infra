@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "683109a8_2eb9566f",
+        "filename": "appengine/monorail/tools/spam/local_predict.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-09T17:25:53Z",
+      "side": 1,
+      "message": "I\u0027m using this file to generate /tmp/instances.json in order to feed to `gcloud ml-engine local predict`. \n\nI can either move this code to the documentation in README, delete it, or merge it with test_predition.py.",
+      "revId": "5a5705311c714b7df71d93e7a1cb8e6970fc1154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
