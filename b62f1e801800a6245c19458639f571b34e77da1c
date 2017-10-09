@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6d7eb6a9_6c099296",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/chopsdash-app.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-09T18:12:26Z",
+      "side": 1,
+      "message": "Oh, in that case can you change the template to use the more-html-standard way of treating boolean attributes as either present or not? \n  is-googler\u003d\"{{.IsGoogler}}\"\nbecomes something like\n  {{if .IsGoogler}}is-googler{{end}}\nso the is-googler attribute doesn\u0027t appear at all on on the element when the user isn\u0027t a googler.",
+      "parentUuid": "5b7edcf1_d87646a6",
+      "range": {
+        "startLine": 117,
+        "startChar": 10,
+        "endLine": 117,
+        "endChar": 19
+      },
+      "revId": "b62f1e801800a6245c19458639f571b34e77da1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15ced198_00bc2ea5",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/current-incident-icon.html",
         "patchSetId": 8
