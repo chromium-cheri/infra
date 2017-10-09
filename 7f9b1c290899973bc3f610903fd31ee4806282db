@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "472dc220_407b75c7",
+        "filename": "go/src/infra/tools/bqschemaupdater/cq/attempts.pb.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-09T17:46:12Z",
+      "side": 0,
+      "message": "This is different from \"start.\" It\u0027s referenced by many scripts so we should keep it.",
+      "revId": "7f9b1c290899973bc3f610903fd31ee4806282db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
