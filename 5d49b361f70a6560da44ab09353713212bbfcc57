@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4a2d445_5a3ff3a1",
+        "filename": "go/src/infra/tools/bqschemaupdater/builds/builds.pb.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-10-09T22:24:21Z",
+      "side": 1,
+      "message": "maybe document how this and start time work on buildbucket v. buildbot?",
+      "range": {
+        "startLine": 41,
+        "startChar": 26,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "5d49b361f70a6560da44ab09353713212bbfcc57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "018b99cd_9474e7ed",
+        "filename": "go/src/infra/tools/bqschemaupdater/builds/builds.pb.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-10-09T22:24:21Z",
+      "side": 1,
+      "message": "no way to make an enum type?",
+      "range": {
+        "startLine": 63,
+        "startChar": 34,
+        "endLine": 63,
+        "endChar": 93
+      },
+      "revId": "5d49b361f70a6560da44ab09353713212bbfcc57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c306aea2_f686fe38",
+        "filename": "go/src/infra/tools/bqschemaupdater/builds/builds.pb.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-10-09T22:24:21Z",
+      "side": 1,
+      "message": "why not add it now? the schema for it is fixed already, I think.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 64
+      },
+      "revId": "5d49b361f70a6560da44ab09353713212bbfcc57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53396af3_1a1b235f",
+        "filename": "go/src/infra/tools/bqschemaupdater/builds/builds.pb.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-10-09T22:24:21Z",
+      "side": 1,
+      "message": "what about stuff like skia and led where they always isolate their recipes?\n\nI would much rather this (and the deps below) be reported in the manifest format, instead of being special purpose. We could have a reserved manifest named \u0027luci.recipes\u0027 which contains the main checkout at a local path of \u0027.\u0027, and the deps at local paths of \u0027depname\u0027.\n\nThis would support isolated recipes (in whole or part), as well as git repos, etc.",
+      "range": {
+        "startLine": 135,
+        "startChar": 11,
+        "endLine": 135,
+        "endChar": 21
+      },
+      "revId": "5d49b361f70a6560da44ab09353713212bbfcc57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
