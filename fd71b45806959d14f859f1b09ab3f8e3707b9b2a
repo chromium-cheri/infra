@@ -444,6 +444,30 @@
       "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dc1d160_977136ef",
+        "filename": "appengine/monorail/tools/spam/trainer/task.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-09T22:47:52Z",
+      "side": 1,
+      "message": "I can\u0027t yet tell from the docs if this trainer does the train/eval split for you or not. Still researching...",
+      "parentUuid": "151fa5e3_3a453e45",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 54
+      },
+      "revId": "fd71b45806959d14f859f1b09ab3f8e3707b9b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

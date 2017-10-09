@@ -34,6 +34,24 @@
       "revId": "5a5705311c714b7df71d93e7a1cb8e6970fc1154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5035beeb_77f802ec",
+        "filename": "appengine/monorail/tools/spam/local_predict.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-09T22:47:52Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "a6eabe04_e9d59c1f",
+      "revId": "5a5705311c714b7df71d93e7a1cb8e6970fc1154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
