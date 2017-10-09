@@ -16,6 +16,24 @@
       "revId": "58e60b5c2b1f552b6f0995232f4675aeede18892",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07620ad0_fb9dd6fd",
+        "filename": "appengine/cr-buildbucket/sequence.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-09T22:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2edd89a_b9eeb028",
+      "revId": "58e60b5c2b1f552b6f0995232f4675aeede18892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
