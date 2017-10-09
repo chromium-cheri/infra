@@ -67,7 +67,7 @@
       }
 
       /** Gets the selected user information and fires 'user-selected'. */
-      _userSelected(e) {
+      _userSelected(e) {console.log(e.currentTarget.id);
         let user = this.suggestions[e.currentTarget.id];
         this.dispatchEvent(new CustomEvent('user-selected', {detail: {selectedUser: user}}));
       }

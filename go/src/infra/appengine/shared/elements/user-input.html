@@ -14,7 +14,7 @@
       </template>
       -->
     </paper-input>
-    <users-dropdown id="dropdown" on-user-selected="_saveUser" suggestions="[[suggestions]]">
+    <users-dropdown id="dropdown" on-user-selected="_saveUser" suggestions="[[_suggestions]]">
     </users-dropdown>
   </template>
   <script>
@@ -25,9 +25,8 @@
      * `<user-input>` as an input element for choosing users with
      * dropdown suggestions and autocomplete.
      *
-     * When using, provide all possible suggestions to the suggestions
-     * property. The final (list) of selected users will be in the
-     * selectedUsers property.
+     * Provide all possible users as allUsers. The final list of
+     * of selected users will be in the selectedUsers property.
      *
      * customElement
      * @polymer
@@ -41,12 +40,22 @@
       static get properties() {
         return {
           /**
+           * List of all possible users.
+           *
+           * @type Array<string>
+           */
+          allUsers: {
+            type: Array,
+            value: () => { return []; },
+          },
+          /**
            * List of suggestions displayed in the dropdown.
            *
            * @type Array<string>
            */
-          suggestions: {
+          _suggestions: {
             type: Array,
+            computed: 'computeSuggestions(allUsers)',
             value: () => { return []; },
           },
           /**
@@ -81,9 +90,21 @@
         this.push('selectedUsers', e.detail.selectedUser);
       }
 
+      _computeSuggestions(allUsers) {
+        if (allUsers.length == 0) {
+          return [];
+        }
+        if (this.$.input.value == '') {
+          return allUsers; // TODO(jojwang): return most likely rather than all.
+        }
+        // TODO(jojwang): actually make suggestions based on input value/allUsers.
+        return allUsers
+      }
+
       /** Updates the suggestions property. */
       _updateSuggestions() {
-        // TODO(jojwang): use this.$.input.value to update this.suggestions
+        let newSuggestions = this._computeSuggestions(this.allUsers);
+        this.set('_suggestions', newSuggestions);
       }
 
     }
