@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bbf69de1_4d3d4d7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-09T20:49:13Z",
+      "side": 1,
+      "message": "FWIU if we add gerrit hostname later, we\u0027d have to update the dataflow query and CQ code later again (otherwise dataflow might group unrelated patchsets together). I think the overall amount of work will be less if we update the dataflow SQL query and CQ code after these table schemas are finalized. Then dataflow SQL query and CQ code will be updated once, as opposed to each time we make a change to the schema. That\u0027s basically the reason why this CL makes multiple changes.\n\nAside, a minor problem that this item is implicitly solving is that \"issue\" and \"patch\" fields are actually gerrit specific, but currently are not explicitly marked so. For example, if hypothetically, we CQ adds support for GitHub, then these fields would be empty, or a field would have two meanings (like field \"issue\" does now, it works for Rietveld and Gerrit, although Gerrit does not have a concept of \"issue\"), which is undesired. The field \"gerrit\" with gerrit-specific subfields \"change\" and \"patchset\" solve this problem. This is essentially a rename of the \"issue\" and \"patchset\" to \"gerrit.change\" and \"gerrit.patchset\" respectively. If we don\u0027t do it before we start sending events to the new table, we won\u0027t be able to do that later. If CQ ever adds GitHub support, we\u0027d add \"github\" record field.",
+      "parentUuid": "10544a80_81f79375",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "433e173be9f99c1b6f728c1c41382b1eab1e4b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da707b96_3d44cddb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "433e173be9f99c1b6f728c1c41382b1eab1e4b14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e416b56_4a9e405d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-09T20:49:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da707b96_3d44cddb",
+      "range": {
+        "startLine": 24,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "433e173be9f99c1b6f728c1c41382b1eab1e4b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
