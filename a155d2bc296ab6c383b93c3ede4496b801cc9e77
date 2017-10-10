@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "01453fe6_6535f37d",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-10T00:34:32Z",
+      "side": 1,
+      "message": "See my reply to nodir@ below.",
+      "parentUuid": "9404c475_f3dfa169",
+      "range": {
+        "startLine": 31,
+        "startChar": 43,
+        "endLine": 31,
+        "endChar": 58
+      },
+      "revId": "a155d2bc296ab6c383b93c3ede4496b801cc9e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f9b46d4_2f25d707",
         "filename": "go/src/infra/tools/kitchen/git.go",
         "patchSetId": 1
@@ -60,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "6e416871_7a1dff00",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-10T00:34:32Z",
+      "side": 1,
+      "message": "yes, but I\u0027m not ready to do this change now, because if we just simply hide environ.Env in context, everyone will definitely start ignoring it completely when using exec.Command.\n\nTo make it less dangerous, we\u0027ll have to write wrappers for exec.LookPath and exec.CommandContext that understand our context-hidden environment and then require all LUCI code to use these wrappers. \n\nI\u0027m punting on this change for now.\n\nNote that remoteRun.command (and surrounding machinery) is already using explicit environ.Env propagation. I\u0027m just making kitchen use this approach consistently, so we can fix it later all at once. (Also consistency \u003d\u003d less mistakes).",
+      "parentUuid": "7f9b46d4_2f25d707",
+      "revId": "a155d2bc296ab6c383b93c3ede4496b801cc9e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c480ddfd_0ae4def9",
         "filename": "go/src/infra/tools/kitchen/git.go",
         "patchSetId": 1
@@ -80,6 +122,30 @@
       "revId": "a155d2bc296ab6c383b93c3ede4496b801cc9e77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9d6049f_212d9579",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-10T00:34:32Z",
+      "side": 1,
+      "message": "kitchen_test@example.com in production logs frighten and confuse me",
+      "parentUuid": "c480ddfd_0ae4def9",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 22
+      },
+      "revId": "a155d2bc296ab6c383b93c3ede4496b801cc9e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
