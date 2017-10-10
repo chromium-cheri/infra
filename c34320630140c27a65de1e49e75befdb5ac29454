@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bb2b03d_5b495622",
+        "filename": "infra/tools/dockerbuild/platform.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-10-10T17:47:25Z",
+      "side": 1,
+      "message": "This will create a platform called \"linux_arm64.linux_aarch64\". I *think* this will have \"pip\" allow it to align with either platform.",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 51
+      },
+      "revId": "c34320630140c27a65de1e49e75befdb5ac29454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
