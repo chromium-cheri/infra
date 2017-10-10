@@ -169,6 +169,24 @@
       "revId": "eeb52e227e5326bc7135bd915ebcc3134a90e4a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b761cd28_e8cbc272",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2017-10-10T01:37:39Z",
+      "side": 1,
+      "message": "I used a sync.WaitGroup, and got rid of the timeout. It\u0027s still a bit ugly, but it does seem to work.",
+      "parentUuid": "4a0c42b1_7506b690",
+      "revId": "eeb52e227e5326bc7135bd915ebcc3134a90e4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
