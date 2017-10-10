@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9ef6e174_7b7d794d",
+        "filename": "go/src/infra/tools/bqschemaupdater/builds/builds.pb.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-10T00:55:26Z",
+      "side": 1,
+      "message": "this table does not contain events from buildbot\nI\u0027ve make descriptions more concrete.",
+      "parentUuid": "c4a2d445_5a3ff3a1",
+      "range": {
+        "startLine": 41,
+        "startChar": 26,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "5d49b361f70a6560da44ab09353713212bbfcc57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cef4e89c_df525686",
         "filename": "go/src/infra/tools/bqschemaupdater/builds/builds.pb.txt",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "5d49b361f70a6560da44ab09353713212bbfcc57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ab65ac6_c960ee0c",
+        "filename": "go/src/infra/tools/bqschemaupdater/builds/builds.pb.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-10T00:55:26Z",
+      "side": 1,
+      "message": "clarified the difference",
+      "parentUuid": "cef4e89c_df525686",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "5d49b361f70a6560da44ab09353713212bbfcc57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1d77717f_35be4251",
+        "filename": "go/src/infra/tools/bqschemaupdater/builds/builds.pb.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-10T00:55:26Z",
+      "side": 1,
+      "message": "BQ does not have enum concept https://cloud.google.com/bigquery/data-types\nBQ compresses data though",
+      "parentUuid": "018b99cd_9474e7ed",
+      "range": {
+        "startLine": 63,
+        "startChar": 34,
+        "endLine": 63,
+        "endChar": 93
+      },
+      "revId": "5d49b361f70a6560da44ab09353713212bbfcc57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c306aea2_f686fe38",
         "filename": "go/src/infra/tools/bqschemaupdater/builds/builds.pb.txt",
         "patchSetId": 8
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d072ae4c_ed14ab4a",
+        "filename": "go/src/infra/tools/bqschemaupdater/builds/builds.pb.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-10T00:55:26Z",
+      "side": 1,
+      "message": "I prefer to add it in a separate CL. This one is big enough.",
+      "parentUuid": "c306aea2_f686fe38",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 64
+      },
+      "revId": "5d49b361f70a6560da44ab09353713212bbfcc57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53396af3_1a1b235f",
         "filename": "go/src/infra/tools/bqschemaupdater/builds/builds.pb.txt",
         "patchSetId": 8
@@ -114,6 +210,30 @@
       "revId": "5d49b361f70a6560da44ab09353713212bbfcc57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62991fde_9619104f",
+        "filename": "go/src/infra/tools/bqschemaupdater/builds/builds.pb.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-10T00:55:26Z",
+      "side": 1,
+      "message": "I\u0027ve removed the recipe field. We can add it later. Nothing uses it now. Once we add it, it would be hard to change. Let\u0027s design add manifests in another CL.",
+      "parentUuid": "53396af3_1a1b235f",
+      "range": {
+        "startLine": 135,
+        "startChar": 11,
+        "endLine": 135,
+        "endChar": 21
+      },
+      "revId": "5d49b361f70a6560da44ab09353713212bbfcc57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
