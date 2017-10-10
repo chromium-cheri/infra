@@ -50,6 +50,9 @@ credentials = GoogleCredentials.get_application_default()
 service = build(
     'prediction', 'v1.6', credentials=credentials)
 
+# This must be identical with settings.spam_feature_hashes
+SPAM_FEATURE_HASHES = 500
+
 def Status(args):
   result = service.trainedmodels().get(
       project=args.project,
@@ -353,6 +356,61 @@ def Generate(args):
     return {"status": "ok"}
 
 
+def Predict(args):
+  summary = raw_input('Summary: ')
+  description = raw_input('Description: ')
+  instance = spam_helpers.GenerateFeaturesRaw(summary, description,
+    SPAM_FEATURE_HASHES)
+
+  ml = googleapiclient.discovery.build('ml', 'v1', credentials=credentials)
+
+  project_ID = 'projects/%s' % args.project
+  model_name = '%s/models/spam' % project_ID
+  request = ml.projects().predict(name=model_name, body={
+    'instances': [instance]
+  })
+
+  try:
+    response = request.execute()
+    print(response)
+  except googleapiclient.errors.HttpError, err:
+    print('There was an error. Check the details:')
+    print(err._get_reason())
+
+
+def LocalPredict(_):
+  print('This will write /tmp/instances.json.')
+  print('Then you can call:')
+  print('gcloud ml-engine local predict --json-instances /tmp/instances.json')
+
+  summary = raw_input('Summary: ')
+  description = raw_input('Description: ')
+  email = raw_input('Email: ')
+
+  instances = [
+    {
+      'subject': summary,
+      'description': description,
+      'email': email,
+    },
+  ]
+
+  with open('/tmp/instances.json', 'w') as f:
+    for row in instances:
+      features = spam_helpers.GenerateFeaturesRaw(row['subject'],
+        row['description'], 500)
+      instances = {
+        'num_urls': features[0],
+        'num_duplicate_urls': features[1],
+        'uncompressed_summary_len': features[2],
+        'compressed_summary_len': features[3],
+        'uncompressed_description_len': features[4],
+        'compressed_description_len': features[5],
+        'word_hashes': features[-500:],
+      }
+      json.dump(instances, f)
+
+
 def main():
   if 'GOOGLE_APPLICATION_CREDENTIALS' not in os.environ:
     print ('GOOGLE_APPLICATION_CREDENTIALS environment variable is not set. '
@@ -421,6 +479,12 @@ def main():
   parser_generate.add_argument('--keep_scratch', '-k', type=bool, default=False,
       help='Keep scratch dir after run.', )
 
+  subparsers.add_parser('predict',
+      help='Submit a prediction to the default model in ML Engine.')
+
+  subparsers.add_parser('local-predict',
+      help='Submit a prediction to a model on the local filesystem.')
+
   args = parser.parse_args()
 
   cmds = {
@@ -432,6 +496,8 @@ def main():
       "prep": Prep,
       'roc':  ROC,
       'generate':  Generate,
+      'predict':  Predict,
+      'local-predict':  LocalPredict,
   }
   res = cmds[args.command](args)
 
