@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f375b12_b06b28dc",
+        "filename": "go/src/infra/tricium/appengine/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-10T16:58:31Z",
+      "side": 1,
+      "message": "this is not needed for go apps, the handler is baked in into the main binary that already handles /.*",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 62
+      },
+      "revId": "41cb60b3def5422441aa25836a7ce4a097b247d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bccf6a45_31315e92",
+        "filename": "go/src/infra/tricium/appengine/frontend/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-10T16:58:31Z",
+      "side": 1,
+      "message": "nit: add some \u0027target: ...\u0027, to be consistent with other handlers here. It can be any module.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 1
+      },
+      "revId": "41cb60b3def5422441aa25836a7ce4a097b247d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6383225_3122541f",
+        "filename": "go/src/infra/tricium/appengine/frontend/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-10T16:58:31Z",
+      "side": 1,
+      "message": "/internal/cron/ts_mon/housekeeping\n\n/send is also from Python version of tsmon. It is a bad name, since it doesn\u0027t actually send anything :-/ It\u0027s the reason it\u0027s named differently in go.\n\nHere\u0027s relevant doc: https://godoc.org/go.chromium.org/luci/appengine/gaemiddleware#hdr-Cron_setup",
+      "range": {
+        "startLine": 14,
+        "startChar": 7,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "41cb60b3def5422441aa25836a7ce4a097b247d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
