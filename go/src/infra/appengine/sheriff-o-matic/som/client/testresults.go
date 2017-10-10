@@ -54,6 +54,7 @@ func (trc *testResults) TestResults(ctx context.Context, master *messages.Master
 	v.Add("testtype", stepName)
 
 	URL := fmt.Sprintf("%s/testfile?%s", trc.Host, v.Encode())
+	logging.Debugf(ctx, "DOING %s", URL)
 	tr := &messages.TestResults{}
 
 	if code, err := trc.getJSON(ctx, URL, tr); err != nil {
