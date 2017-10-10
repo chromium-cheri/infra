@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9404c475_f3dfa169",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-10-10T00:26:30Z",
+      "side": 1,
+      "message": "we really don\u0027t have a consistent way to put this in the context? :(\n\nmight as well make this `func(context, otherContext, arg, arg ...)` :p",
+      "range": {
+        "startLine": 31,
+        "startChar": 43,
+        "endLine": 31,
+        "endChar": 58
+      },
+      "revId": "a155d2bc296ab6c383b93c3ede4496b801cc9e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c480ddfd_0ae4def9",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-10-10T00:26:30Z",
+      "side": 1,
+      "message": "nasty",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 22
+      },
+      "revId": "a155d2bc296ab6c383b93c3ede4496b801cc9e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
