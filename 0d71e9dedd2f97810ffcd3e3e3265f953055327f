@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff631f63_be162b19",
+        "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T07:01:11Z",
+      "side": 1,
+      "message": "Since we only want to support the case that one of them is missing, we should assert that as well. Otherwise .GetChangeLogs(None, None) will return everything.",
+      "range": {
+        "startLine": 140,
+        "startChar": 29,
+        "endLine": 140,
+        "endChar": 57
+      },
+      "revId": "0d71e9dedd2f97810ffcd3e3e3265f953055327f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43b708d2_d4e8f2fa",
+        "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T07:01:11Z",
+      "side": 1,
+      "message": "update docstring to reflect the supported cases.",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 158,
+        "endChar": 53
+      },
+      "revId": "0d71e9dedd2f97810ffcd3e3e3265f953055327f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05fb9877_3c231dbf",
+        "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T07:01:11Z",
+      "side": 1,
+      "message": "True here and break at #186 so that we could get rid of this var?",
+      "range": {
+        "startLine": 171,
+        "startChar": 10,
+        "endLine": 171,
+        "endChar": 23
+      },
+      "revId": "0d71e9dedd2f97810ffcd3e3e3265f953055327f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cf7d48f_3e9a6208",
+        "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T07:01:11Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 226,
+        "endChar": 59
+      },
+      "revId": "0d71e9dedd2f97810ffcd3e3e3265f953055327f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87b55cf2_a53ff0f0",
+        "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T07:01:11Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 237,
+        "startChar": 10,
+        "endLine": 237,
+        "endChar": 23
+      },
+      "revId": "0d71e9dedd2f97810ffcd3e3e3265f953055327f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
