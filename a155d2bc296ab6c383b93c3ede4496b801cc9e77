@@ -188,6 +188,30 @@
       "revId": "a155d2bc296ab6c383b93c3ede4496b801cc9e77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6fef3c_fefd2f08",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-10T00:41:43Z",
+      "side": 1,
+      "message": "This CL changes this. kitchen_test@example.com is now used only in kitchen\u0027s own unit tests. In production it will use whatever user.email is configured in global git config. (Which will be set based on auth in followup CLs).",
+      "parentUuid": "7df38db0_c7d90ad8",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 22
+      },
+      "revId": "a155d2bc296ab6c383b93c3ede4496b801cc9e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
