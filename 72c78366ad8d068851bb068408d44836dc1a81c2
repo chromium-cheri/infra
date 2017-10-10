@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3535c00d_c7cd7633",
+        "filename": "appengine/findit/gae_libs/testcase.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T21:10:05Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 5,
+        "startChar": 7,
+        "endLine": 5,
+        "endChar": 14
+      },
+      "revId": "72c78366ad8d068851bb068408d44836dc1a81c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebbc6d32_0ba1b5d9",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T21:10:05Z",
+      "side": 1,
+      "message": "setting it here might be fine, but if two analyses compete to file the bug, there is a little chance to have two bugs for the same test.\n\nSetting it in FlakeAnalysisRequest could resolve the issue since it is global for the test.\n\nYou may try this out first, but keep the race in mind.",
+      "range": {
+        "startLine": 470,
+        "startChar": 2,
+        "endLine": 470,
+        "endChar": 59
+      },
+      "revId": "72c78366ad8d068851bb068408d44836dc1a81c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10bacd5e_7dbf2586",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T21:10:05Z",
+      "side": 1,
+      "message": "nit: move it down to #10",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "72c78366ad8d068851bb068408d44836dc1a81c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b63d0a06_fcc2a4f3",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T21:10:05Z",
+      "side": 1,
+      "message": "hm, I thought we wanted to check the commit time of the culprit CL instead.\n\nWe could run an analysis for the first time, and the request time is recent enough, but the culprit CL was committed a long while ago.",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 60
+      },
+      "revId": "72c78366ad8d068851bb068408d44836dc1a81c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d80cdff5_8a85afea",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T21:10:05Z",
+      "side": 1,
+      "message": "maybe it is a bit late, but moving the code outside into a module-level function or a separate module could ease the testing I guess.\n keeping as it is right now is fine, but a refactoring seems a must-have follow-up.\n\nWe are trying to move as much logic as possible out of the pipeline flow.",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "72c78366ad8d068851bb068408d44836dc1a81c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50af00d4_52731d5e",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T21:10:05Z",
+      "side": 1,
+      "message": "see my comment above.",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 47
+      },
+      "revId": "72c78366ad8d068851bb068408d44836dc1a81c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62c6ea57_1785224a",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T21:10:05Z",
+      "side": 1,
+      "message": "a Warning seems better?",
+      "range": {
+        "startLine": 67,
+        "startChar": 15,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "72c78366ad8d068851bb068408d44836dc1a81c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21230c11_e4cf05ed",
+        "filename": "appengine/findit/pipelines/flake_failure/test/create_bug_for_flake_pipeline_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T21:10:05Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 6,
+        "startChar": 5,
+        "endLine": 6,
+        "endChar": 9
+      },
+      "revId": "72c78366ad8d068851bb068408d44836dc1a81c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cb2f505_0ee1695a",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T21:10:05Z",
+      "side": 1,
+      "message": "double check: is this needed?",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 8
+      },
+      "revId": "72c78366ad8d068851bb068408d44836dc1a81c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a09801ba_9a0539f9",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T21:10:05Z",
+      "side": 1,
+      "message": "import module instead of function?",
+      "range": {
+        "startLine": 25,
+        "startChar": 31,
+        "endLine": 25,
+        "endChar": 56
+      },
+      "revId": "72c78366ad8d068851bb068408d44836dc1a81c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
