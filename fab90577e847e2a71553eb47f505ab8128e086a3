@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3700e95_ff707422",
+        "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T17:42:46Z",
+      "side": 1,
+      "message": "add an message like\n\nassert False, \"This should not be False\"",
+      "range": {
+        "startLine": 144,
+        "startChar": 11,
+        "endLine": 144,
+        "endChar": 41
+      },
+      "revId": "fab90577e847e2a71553eb47f505ab8128e086a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
