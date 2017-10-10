@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4cadb342_97e823b7",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-10T21:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6accf5f2_5dac0882",
+      "range": {
+        "startLine": 149,
+        "startChar": 25,
+        "endLine": 149,
+        "endChar": 31
+      },
+      "revId": "c0c345fb8c3a42bf6753e5a8ed84959e3ae5c49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e847de84_f9c6681d",
         "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "c0c345fb8c3a42bf6753e5a8ed84959e3ae5c49c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "def01b94_806e16bd",
+        "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-10T21:27:33Z",
+      "side": 1,
+      "message": "queued is only set if a request comes in from flake predictor, it\u0027s false by default and shouldn\u0027t affect flake analyzer\u0027s regular analyses. The idea is so in case they request the same task multiple times (because some of them are run off peak hours and they may have a retry loop if they don\u0027t get results fast enough) only 1 will eventually be triggered. I\u0027ll clarify this in the comments.",
+      "parentUuid": "e847de84_f9c6681d",
+      "range": {
+        "startLine": 68,
+        "startChar": 18,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "revId": "c0c345fb8c3a42bf6753e5a8ed84959e3ae5c49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
