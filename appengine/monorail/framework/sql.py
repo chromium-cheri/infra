@@ -38,8 +38,8 @@ def MakeConnection(instance, database):
     raise ValueError('unit tests should not need real database connections')
   try:
     if settings.dev_mode:
-      cnxn = MySQLdb.connect(
-        host='127.0.0.1', port=3306, db=database, user='root', charset='utf8')
+      # cnxn = MySQLdb.connect(host='127.0.0.1', port=3306, db=database, user='root', charset='utf8')
+      cnxn = MySQLdb.connect(host='127.0.0.1', port=3306, db=database, user='root', charset='utf8', passwd='timanous')
     else:
       cnxn = MySQLdb.connect(
         unix_socket='/cloudsql/' + instance, db=database, user='root',

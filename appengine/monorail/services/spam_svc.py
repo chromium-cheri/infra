@@ -73,6 +73,14 @@ class SpamService(object):
     except (Oauth2ClientError, ApiClientError):
       logging.error("Error getting GoogleCredentials: %s" % sys.exc_info()[0])
 
+    self.ml_engine = None
+    try:
+      self.ml_engine = build('ml', 'v1',
+                             http=httplib2.Http(),
+                             credentials=credentials)
+    except (Oauth2ClientError, ApiClientError):
+      logging.error("Error setting up ML Engine API: %s" % sys.exc_info()[0])
+
   def LookupIssueFlaggers(self, cnxn, issue_id):
     """Returns users who've reported the issue or its comments as spam.
 
@@ -288,6 +296,13 @@ class SpamService(object):
         id=settings.classifier_model_id,
         body=body).execute()
 
+  def _mle_predict(self, instance):
+    project_ID = 'monorail-staging' # TODO(CL) parameterize this
+    model_name = 'projects/%s/models/spam' % project_ID
+    body = {'instances': [instance]}
+    request = self.ml_engine.projects().predict(name=model_name, body=body)
+    return request.execute()
+
   def _IsExempt(self, author, is_project_member):
     """Return True if the user is exempt from spam checking."""
     if author.email is not None and author.email.endswith(
@@ -322,19 +337,26 @@ class SpamService(object):
               'outputMulti': [{'label':'ham', 'score': '1.0'}],
               'failed_open': False}
 
+    """
     if self._IsExempt(reporter, is_project_member):
       return result
+    """
 
     if not self.prediction_service:
       logging.error("prediction_service not initialized.")
       return result
 
+    '''
     features = spam_helpers.GenerateFeatures(issue.summary,
         firstComment.content, settings.spam_feature_hashes)
+    '''
+
+    instance = self.content_to_feature_dict(issue.summary, firstComment.content)
 
     remaining_retries = 3
     while remaining_retries > 0:
       try:
+        """
         result = self._predict(
              {
                'input': {
@@ -342,6 +364,26 @@ class SpamService(object):
                }
              }
            )
+        """
+        result = self._mle_predict(instance)
+        print '\n' * 20
+        print 'RESULT RESULT RESULT'
+        print result
+        print '\n' * 20
+
+        prediction = result['predictions'][0]
+        p_ham, p_spam = prediction['probabilities']
+
+        result['outputMulti'] = [
+          {'label': 'ham', 'score': str(p_ham)},
+          {'label': 'spam', 'score': str(p_spam)},
+        ]
+
+        if p_spam >= settings.classifier_spam_thresh:
+          result['outputLabel'] = 'spam'
+        else:
+          result['outputLabel'] = 'ham'
+
         result['failed_open'] = False
         return result
       except Exception as ex:
@@ -367,8 +409,10 @@ class SpamService(object):
               'outputMulti': [{'label':'ham', 'score': '1.0'}],
               'failed_open': False}
 
+    """
     if self._IsExempt(commenter, is_project_member):
       return result
+    """
 
     if not self.prediction_service:
       logging.error("prediction_service not initialized.")
@@ -382,6 +426,7 @@ class SpamService(object):
     remaining_retries = 3
     while remaining_retries > 0:
       try:
+        """
         result = self._predict(
              {
                'input': {
@@ -389,6 +434,8 @@ class SpamService(object):
                }
              }
            )
+        """
+        result = self._mle_predict(features)
         result['failed_open'] = False
         return result
       except Exception as ex:
@@ -599,6 +646,20 @@ class SpamService(object):
         ])
 
     return comments, count
+
+  def content_to_feature_dict(self, summary, description):
+    features = spam_helpers.GenerateFeaturesRaw(summary, description,
+      settings.spam_feature_hashes)
+
+    return {
+      'num_urls': features[0],
+      'num_duplicate_urls': features[1],
+      'uncompressed_summary_len': features[2],
+      'compressed_summary_len': features[3],
+      'uncompressed_description_len': features[4],
+      'compressed_description_len': features[5],
+      'word_hashes': features[-500:],
+    }
 
 
 class ModerationItem:
