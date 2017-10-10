@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2e0769b_e3e2ebd4",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T08:37:45Z",
+      "side": 1,
+      "message": "nit: add a TODO to remove this function once all pipelines switch to the new style below",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 29
+      },
+      "revId": "5e4ce29229b828ee417fe7b79cbceb82cc96827e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40fb5936_f709758b",
+        "filename": "appengine/findit/gae_libs/test/pipelines_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T08:37:45Z",
+      "side": 1,
+      "message": "let\u0027s not import pipeline directly, but instead import through pipelines.py above so that it is easier to update or remove dependencies.",
+      "range": {
+        "startLine": 6,
+        "startChar": 7,
+        "endLine": 6,
+        "endChar": 15
+      },
+      "revId": "5e4ce29229b828ee417fe7b79cbceb82cc96827e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "033042cd_276a0e89",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T08:37:45Z",
+      "side": 1,
+      "message": "What if we are rerunning an analysis during release and the culprit was committed 3 days ago? Should we not file the bug?",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "5e4ce29229b828ee417fe7b79cbceb82cc96827e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0fa45ee_09a2df11",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T08:37:45Z",
+      "side": 1,
+      "message": "nit: add a short comment to explain why update first.",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 46
+      },
+      "revId": "5e4ce29229b828ee417fe7b79cbceb82cc96827e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d082fb9_ba45ab87",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T08:37:45Z",
+      "side": 1,
+      "message": "The merged-into one is not necessarily open.",
+      "range": {
+        "startLine": 18,
+        "startChar": 14,
+        "endLine": 18,
+        "endChar": 18
+      },
+      "revId": "5e4ce29229b828ee417fe7b79cbceb82cc96827e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "436b3c32_00966175",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T08:37:45Z",
+      "side": 1,
+      "message": "for logging, it seems pylint suggests logging.info(\u0027format template %s\u0027, \u0027a string here\u0027)",
+      "revId": "5e4ce29229b828ee417fe7b79cbceb82cc96827e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f355336_669674a5",
+        "filename": "appengine/findit/waterfall/flake/update_flake_bug_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T08:37:45Z",
+      "side": 1,
+      "message": "style: usually we import the module instead of the function directly.",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 78
+      },
+      "revId": "5e4ce29229b828ee417fe7b79cbceb82cc96827e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

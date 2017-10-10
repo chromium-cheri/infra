@@ -657,6 +657,30 @@
       "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1451a145_237ed1e4",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-10T08:37:45Z",
+      "side": 1,
+      "message": "Sorry for the confusion. I was trying to suggest that we let Findit Prod file bugs on Monorail Staging first, and see how it goes for a week. But if we are confident enough on corner-case handling, we could go with Monorail Prod directly. I\u0027d leave the decision to you.",
+      "parentUuid": "2455c811_cdcc5b69",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 52
+      },
+      "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
