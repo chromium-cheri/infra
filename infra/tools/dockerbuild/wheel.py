@@ -5,6 +5,7 @@
 """Manages the generation and uploading of Python wheel CIPD packages."""
 
 import collections
+import glob
 import itertools
 import os
 import shutil
@@ -56,7 +57,11 @@ class Wheel(_Wheel):
 
   @property
   def platform(self):
-    return 'any' if self.spec.universal else self.plat.wheel_plat
+    return ['any'] if self.spec.universal else self.plat.wheel_plat
+
+  @property
+  def primary_platform(self):
+    return self.platform[0]
 
   def default_filename(self):
     d = {
@@ -64,7 +69,7 @@ class Wheel(_Wheel):
         'version': self.spec.version,
         'pyversion': self.pyversion_str,
         'abi': self.abi,
-        'platform': self.platform,
+        'platform': '.'.join(self.platform),
     }
     return '%(name)s-%(version)s-%(pyversion)s-%(abi)s-%(platform)s.whl' % d
 
@@ -126,13 +131,14 @@ class Builder(object):
     # layout. This can differ from the local platform value if the package was
     # valid and built for multiple platforms, which seems to happen on Mac a
     # lot.
+    plat_wheel = wheel._replace(
+      plat=wheel.plat._replace(
+        wheel_abi=self._abi_map.get(plat.name, plat.wheel_abi),
+        wheel_plat=self._arch_map.get(plat.name, plat.wheel_plat),
+      ),
+    )
     return wheel._replace(
-        filename=wheel._replace(
-          plat=wheel.plat._replace(
-            wheel_abi=self._abi_map.get(plat.name, plat.wheel_abi),
-            wheel_plat=self._arch_map.get(plat.name, plat.wheel_plat),
-          ),
-        ).default_filename(),
+        filename=plat_wheel.default_filename(),
     )
 
   def build(self, wheel, system, rebuild=False):
@@ -205,6 +211,17 @@ def check_run_script(system, dx, work_root, script, args=None, cwd=None):
   return check_run(system, dx, work_root, cmd, cwd=cwd)
 
 
+def _install_wheel(system, wheel_dir, wheel):
+  # Find the wheel in "wheel_dir". We scan expecting exactly one wheel.
+  wheels = glob.glob(os.path.join(wheel_dir, '*.whl'))
+  assert len(wheels) == 1, 'Unexpected wheels: %s' % (wheels,)
+  dst = os.path.join(system.wheel_dir, wheel.filename)
+
+  source_path = wheels[0]
+  util.LOGGER.debug('Identified source wheel: %s', source_path)
+  shutil.copy(source_path, dst)
+
+
 def _build_package(system, wheel):
   with system.temp_subdir('%s_%s' % wheel.spec.tuple) as tdir:
     check_run(
@@ -218,12 +235,12 @@ def _build_package(system, wheel):
           '--only-binary=:all:',
           '--abi=%s' % (wheel.abi,),
           '--python-version=%s' % (wheel.pyversion,),
-          '--platform=%s' % (wheel.platform,),
+          '--platform=%s' % (wheel.primary_platform,),
           '%s==%s' % (wheel.spec.name, wheel.spec.version),
         ],
         cwd=tdir)
-    wheel_path = os.path.join(tdir, wheel.filename)
-    shutil.copy(wheel_path, system.wheel_dir)
+
+    _install_wheel(system, tdir, wheel)
 
 
 def _build_source(system, wheel, src, universal=False):
@@ -235,7 +252,7 @@ def _build_source(system, wheel, src, universal=False):
     if universal:
       bdist_wheel_opts.append('--universal')
     else:
-      bdist_wheel_opts.append('--plat-name=%s' % (wheel.plat.wheel_plat,))
+      bdist_wheel_opts.append('--plat-name=%s' % (wheel.primary_platform,))
 
     cmd = [
       'pip',
@@ -245,7 +262,7 @@ def _build_source(system, wheel, src, universal=False):
       '--wheel-dir', tdir,
     ]
     for opt in bdist_wheel_opts:
-      cmd += ['--build-option', opt]
+      cmd += ['--build-option=%s' % (opt,)]
     cmd.append('.')
 
     check_run(
@@ -255,8 +272,7 @@ def _build_source(system, wheel, src, universal=False):
         cmd,
         cwd=build_dir)
 
-    wheel_path = os.path.join(tdir, wheel.filename)
-    shutil.copy(wheel_path, system.wheel_dir)
+    _install_wheel(system, tdir, wheel)
 
 
 def _build_cryptography(system, wheel, src, openssl_src):
@@ -328,14 +344,14 @@ def _build_cryptography(system, wheel, src, openssl_src):
             '--force', 'build',
             '--force', 'build_scripts',
             '--executable=/usr/local/bin/python',
-            '--force', 'bdist_wheel', '--plat-name', wheel.plat.wheel_plat,
+            '--force', 'bdist_wheel',
+            '--plat-name', wheel.primary_platform,
           ]),
         ],
         cwd=crypt_dir,
     )
 
-    wheel_path = os.path.join(crypt_dir, 'dist', wheel.filename)
-    shutil.copy(wheel_path, system.wheel_dir)
+    _install_wheel(system, os.path.join(crypt_dir, 'dist'), wheel)
 
 
 def BuildWheel(name, version, **kwargs):
