@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6accf5f2_5dac0882",
+        "filename": "appengine/findit/waterfall/flake/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-10T20:53:12Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 149,
+        "startChar": 25,
+        "endLine": 149,
+        "endChar": 31
+      },
+      "revId": "c0c345fb8c3a42bf6753e5a8ed84959e3ae5c49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e847de84_f9c6681d",
+        "filename": "appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-10T20:53:12Z",
+      "side": 1,
+      "message": "I\u0027m not so familiar with queued, typically when should it be set and why do we want to keep the value before reset? Shouldn\u0027t we focus on the newly created task?",
+      "range": {
+        "startLine": 68,
+        "startChar": 18,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "revId": "c0c345fb8c3a42bf6753e5a8ed84959e3ae5c49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
