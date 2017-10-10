@@ -52,7 +52,7 @@ type CompletedBuildsLegacy_Recipes struct {
 	// The recipe name that was invoked.
 	Name string `bigquery:"name"`
 
-	// List of recipe packages the recipe depends on. See also
+	// List of recipe packages the recipe depends on.
 	Deps []*CompletedBuildsLegacy_Deps `bigquery:"deps"`
 }
 
