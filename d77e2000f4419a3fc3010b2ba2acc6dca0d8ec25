@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3bf77cb_c5c754ca",
+        "filename": "infra/tools/dockerbuild/platform.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-10T23:24:43Z",
+      "side": 1,
+      "message": "Tuple",
+      "range": {
+        "startLine": 13,
+        "startChar": 20,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "d77e2000f4419a3fc3010b2ba2acc6dca0d8ec25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b61f4980_78320b81",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-10T23:24:43Z",
+      "side": 1,
+      "message": "please document that first one is the primary in platform\u0027s \"docstring\"\n\nalso, what is primary platform? are others aliases of the primary?",
+      "range": {
+        "startLine": 64,
+        "startChar": 24,
+        "endLine": 64,
+        "endChar": 27
+      },
+      "revId": "d77e2000f4419a3fc3010b2ba2acc6dca0d8ec25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a70327_fbdf4d99",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-10T23:24:43Z",
+      "side": 1,
+      "message": "Robbie says that installing a wheel means something different.\n_copy_wheel?",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 12
+      },
+      "revId": "d77e2000f4419a3fc3010b2ba2acc6dca0d8ec25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db3e67c2_f6bc0292",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-10T23:24:43Z",
+      "side": 1,
+      "message": "this needs a docstring describing args, e.g. what is packaged",
+      "revId": "d77e2000f4419a3fc3010b2ba2acc6dca0d8ec25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
