@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74aa31a8_470c1e85",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-10T19:11:58Z",
+      "side": 1,
+      "message": "is this also to be removed eventually? If so, also add the TODO like you have below.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 45
+      },
+      "revId": "82d70dd2883c812f598aebb5a62b1a43705715d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66c03456_d32ba185",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-10T19:11:58Z",
+      "side": 1,
+      "message": "nit: Move this inside the function definition, maybe in line 150. Also TODO(crbug.com/number) without the space",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 76
+      },
+      "revId": "82d70dd2883c812f598aebb5a62b1a43705715d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "741a2043_eedf66be",
+        "filename": "appengine/findit/model/flake/flake_analysis_request.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-10T19:11:58Z",
+      "side": 1,
+      "message": "nit: move the TODO inside the docstring",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 60
+      },
+      "revId": "82d70dd2883c812f598aebb5a62b1a43705715d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aedf2818_3d7db454",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-10T19:11:58Z",
+      "side": 1,
+      "message": "nit: .",
+      "range": {
+        "startLine": 23,
+        "startChar": 54,
+        "endLine": 23,
+        "endChar": 61
+      },
+      "revId": "82d70dd2883c812f598aebb5a62b1a43705715d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9fa7a04_ae820f89",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-10T19:11:58Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 18
+      },
+      "revId": "82d70dd2883c812f598aebb5a62b1a43705715d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4114d34_881ebe19",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-10T19:11:58Z",
+      "side": 1,
+      "message": "move to flake_constants, should this value be configurable? If so, use a TODO and add in a follow up CL if needed, else add a comment why it shouldn\u0027t be in flake_constants.py",
+      "revId": "82d70dd2883c812f598aebb5a62b1a43705715d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f11af9e_9435932b",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-10T19:11:58Z",
+      "side": 1,
+      "message": "nit: Add a docstring for the rules and their precedence",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "82d70dd2883c812f598aebb5a62b1a43705715d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40c22f43_45aca4f5",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-10T19:11:58Z",
+      "side": 1,
+      "message": "Move these to a function that returns whether or not the bug should be updated",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "82d70dd2883c812f598aebb5a62b1a43705715d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca2019bc_a09c5b8e",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-10T19:11:58Z",
+      "side": 1,
+      "message": "Move this logic to a function that returns the bug text",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 71
+      },
+      "revId": "82d70dd2883c812f598aebb5a62b1a43705715d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a303c835_cd502110",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-10T19:11:58Z",
+      "side": 1,
+      "message": "nit: add an empty line",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 34
+      },
+      "revId": "82d70dd2883c812f598aebb5a62b1a43705715d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64d25f2d_f549c5c3",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-10T19:11:58Z",
+      "side": 1,
+      "message": "This comment is unecessary as the statement is \"break\". How about elaborate why it\u0027s safe to exit the loop? e.g. \"Issue already checked\" or something",
+      "range": {
+        "startLine": 36,
+        "startChar": 13,
+        "endLine": 36,
+        "endChar": 30
+      },
+      "revId": "82d70dd2883c812f598aebb5a62b1a43705715d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f34c8735_4beb017d",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-10T19:11:58Z",
+      "side": 1,
+      "message": "nit: remove empty line before this and add one after",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 57
+      },
+      "revId": "82d70dd2883c812f598aebb5a62b1a43705715d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
