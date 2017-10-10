@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "703a2e84_b85e08cf",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-10T00:33:13Z",
+      "side": 1,
+      "message": "i see Robbie suggests to put env to ctx too. Maybe add GetEnv(c), env.With(c) to environ package?",
+      "parentUuid": "7f9b46d4_2f25d707",
+      "revId": "a155d2bc296ab6c383b93c3ede4496b801cc9e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c480ddfd_0ae4def9",
         "filename": "go/src/infra/tools/kitchen/git.go",
         "patchSetId": 1
