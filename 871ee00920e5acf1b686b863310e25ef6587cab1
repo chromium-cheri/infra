@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99ea28d7_aa1bbce4",
+        "filename": "appengine/predator/analysis/changelist_classifier.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-10-11T22:26:58Z",
+      "side": 1,
+      "message": "Rather than operate on self.log directly, add a helper function to log if needed.",
+      "revId": "871ee00920e5acf1b686b863310e25ef6587cab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4be9c79_2c31578d",
+        "filename": "appengine/predator/analysis/culprit.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-10-11T22:26:58Z",
+      "side": 1,
+      "message": "This wording is a bit confusing. The example is fine, but just explain that this is information about how we reached the conclusion.",
+      "revId": "871ee00920e5acf1b686b863310e25ef6587cab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85835b73_3f4fa44d",
+        "filename": "appengine/predator/analysis/culprit.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-10-11T22:26:58Z",
+      "side": 1,
+      "message": "No need for this to be on its own line.",
+      "revId": "871ee00920e5acf1b686b863310e25ef6587cab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d93cb450_854aefae",
+        "filename": "appengine/predator/analysis/culprit.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-10-11T22:26:58Z",
+      "side": 1,
+      "message": "\"messages\" is not a very descriptive name, but I\u0027m having trouble thinking of a better one. If possible, we should try to find something a bit less ambiguous. Maybe just \"log_messages\", but I feel like there\u0027s probably something a bit better.",
+      "revId": "871ee00920e5acf1b686b863310e25ef6587cab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
