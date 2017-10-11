@@ -51,8 +51,8 @@ def _HashFeatures(content, num_features):
   return features
 
 
-def GenerateFeatures(summary, description, num_hashes):
-  """ Generates a vector of features for a given issue or comment.
+def GenerateFeaturesRaw(summary, description, num_hashes):
+  """Generates a vector of features for a given issue or comment.
 
   Args:
     summary: The summary text of the Issue.
@@ -80,14 +80,34 @@ def GenerateFeatures(summary, description, num_hashes):
   num_duplicate_urls_feature = len(urls) - len(list(set(urls)))
 
   ret = [
-    '%s' % num_urls_feature,
-    '%s' % num_duplicate_urls_feature,
-    '%s' % uncompressed_summary_len,
-    '%s' % compressed_summary_len,
-    '%s' % uncompressed_description_len,
-    '%s' % compressed_description_len,
+    num_urls_feature,
+    num_duplicate_urls_feature,
+    uncompressed_summary_len,
+    compressed_summary_len,
+    uncompressed_description_len,
+    compressed_description_len,
    ]
 
-  ret.extend(['%f' % f for f in feature_hashes])
+  ret.extend(feature_hashes)
   return ret
 
+
+def GenerateFeatures(summary, description, num_hashes):
+  """Stringifies GenerateFeatures.
+
+  This function must be named GenerateFeatures to preserve
+  backward-compatibility.
+  """
+
+  features = GenerateFeaturesRaw(summary, description, num_hashes)
+  ret = [
+    '%s' % features[0],
+    '%s' % features[1],
+    '%s' % features[2],
+    '%s' % features[3],
+    '%s' % features[4],
+    '%s' % features[5],
+   ]
+
+  ret.extend(['%f' % f for f in features[6:]])
+  return ret
