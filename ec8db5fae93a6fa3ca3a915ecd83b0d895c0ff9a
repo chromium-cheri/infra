@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74ab8d63_e6859cc4",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-11T17:02:55Z",
+      "side": 1,
+      "message": "How about just moving to common/constants.py for now?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "ec8db5fae93a6fa3ca3a915ecd83b0d895c0ff9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
