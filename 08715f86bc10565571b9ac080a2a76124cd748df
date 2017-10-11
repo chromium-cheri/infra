@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9513756_8289fc79",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-11T21:13:17Z",
+      "side": 1,
+      "message": "nit: filing a bug has been attempted before?",
+      "revId": "08715f86bc10565571b9ac080a2a76124cd748df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aede4b37_7fe93f43",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-11T21:13:17Z",
+      "side": 1,
+      "message": "this looks like it should be a constant, e.g. MINIMUM_CONFIDENCE_TO_UPDATE_BUGS \u003d 1.0? I\u0027m ok with this value not being configurable",
+      "range": {
+        "startLine": 29,
+        "startChar": 46,
+        "endLine": 29,
+        "endChar": 49
+      },
+      "revId": "08715f86bc10565571b9ac080a2a76124cd748df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

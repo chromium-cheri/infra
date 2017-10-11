@@ -413,6 +413,30 @@
     },
     {
       "key": {
+        "uuid": "4d31a2f2_6734dee3",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-11T21:13:17Z",
+      "side": 1,
+      "message": "Rather since there\u0027s no if-else logic that\u0027s probably not necessary. How about make the strings here hard-coded templates at the top?",
+      "parentUuid": "9902a799_fc375c25",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 71
+      },
+      "revId": "82d70dd2883c812f598aebb5a62b1a43705715d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a303c835_cd502110",
         "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
         "patchSetId": 8
