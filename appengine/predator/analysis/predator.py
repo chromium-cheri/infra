@@ -2,7 +2,10 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import traceback
+
 from analysis.culprit import Culprit
+from analysis.log import Log
 
 
 # TODO(http://crbug.com/659346): write coverage tests.
@@ -10,14 +13,15 @@ class Predator(object): # pragma: no cover
   """The Main entry point into the Predator library."""
 
   def __init__(self, cl_classifier, component_classifier, project_classifier):
+    self.log = Log()
+    cl_classifier.SetLog(self.log)
     self.cl_classifier = cl_classifier
     self.component_classifier = component_classifier
     self.project_classifier = project_classifier
 
-  def FindCulprit(self, report):
+  def _FindCulprit(self, report):
     """Given a CrashReport, return a Culprit."""
-    suspected_cls = self.cl_classifier(report)
-    assert suspected_cls is not None
+    suspected_cls = self.cl_classifier(report, self.log)
 
     suspected_project = self.project_classifier.ClassifyCallStack(
         report.stacktrace.crash_stack) if report.stacktrace else ''
@@ -33,8 +37,24 @@ class Predator(object): # pragma: no cover
         suspected_components or
         self.component_classifier.ClassifyRepoUrl(report.root_repo_url))
 
-    return Culprit(project=suspected_project,
-                   components=suspected_components,
-                   cls=suspected_cls,
-                   regression_range=report.regression_range,
-                   algorithm='core_algorithm')
+    return suspected_project, suspected_components, suspected_cls
+
+  def FindCulprit(self, report):
+    try:
+      suspected_project, suspected_components, suspected_cls = (
+          self._FindCulprit(report))
+      return True, Culprit(project=suspected_project,
+                           components=suspected_components,
+                           changelogs=suspected_cls,
+                           regression_range=report.regression_range,
+                           algorithm='core_algorithm',
+                           message=self.log.ToDict())
+    except Exception as error:
+      self.log.error(error.__class__.__name__, traceback.format_exc())
+
+    return False, Culprit(project='',
+                          components=[],
+                          changelogs=[],
+                          regression_range=report.regression_range,
+                          algorithm='core_algorithm',
+                          message=self.log.ToDict())

@@ -41,6 +41,10 @@ class ClusterfuzzDashBoard(DashBoard):
 
     crashes = []
     for crash in crash_analyses:
+      message_names = []
+      for messages in crash.result.get('messages', {}).itervalues():
+        message_names.extend(messages.keys())
+
       display_data = {
           'signature': crash.signature,
           'testcase_id': crash.testcase_id,
@@ -49,7 +53,7 @@ class ClusterfuzzDashBoard(DashBoard):
           'crash_type': crash.crash_type,
           'platform': crash.platform,
           'commits': crash.commit_count_in_regression_range,
-          'error_name': crash.error_name or '',
+          'messages': message_names,
           'suspected_cls': (crash.result.get('suspected_cls', [])
                             if crash.result else []),
           'suspected_project': (crash.result.get('suspected_project', '')

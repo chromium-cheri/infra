@@ -72,6 +72,10 @@ class ResultFeedback(BaseHandler):
       culprit_cls = [(cl if isinstance(cl, basestring) else cl['url'])
                      for cl in analysis.culprit_cls]
 
+    messages = []
+    for message_entries in analysis.result.get('messages', {}).itervalues():
+      messages.extend(message_entries.values())
+
     data = {
         'client': self.client,
         'crash_url': analysis.crash_url,
@@ -93,7 +97,7 @@ class ResultFeedback(BaseHandler):
         'request_time': time_util.FormatDatetime(analysis.requested_time),
         'analysis_completed': analysis.completed,
         'analysis_failed': analysis.failed,
-        'analysis_error_stack': analysis.error_stack,
+        'messages': messages,
         'triage_history': _GetTriageHistory(analysis),
         'analysis_correct': {
             'regression_range': analysis.regression_range_triage_status,
