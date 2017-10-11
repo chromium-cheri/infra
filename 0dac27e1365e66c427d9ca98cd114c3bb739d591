@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b22e74c_893e1f8f",
+        "filename": "appengine/predator/analysis/clusterfuzz_data.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-11T22:23:41Z",
+      "side": 1,
+      "message": "wrap with a \"()\" to make it more readable?",
+      "range": {
+        "startLine": 204,
+        "startChar": 8,
+        "endLine": 205,
+        "endChar": 58
+      },
+      "revId": "0dac27e1365e66c427d9ca98cd114c3bb739d591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
