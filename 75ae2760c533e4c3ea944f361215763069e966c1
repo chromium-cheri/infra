@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eff10a58_37578824",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-10-11T20:44:10Z",
+      "side": 1,
+      "message": "Please add semicolon.",
+      "revId": "75ae2760c533e4c3ea944f361215763069e966c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fb383de_a4bd414b",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-10-11T20:44:10Z",
+      "side": 1,
+      "message": "Please add space after if.",
+      "revId": "75ae2760c533e4c3ea944f361215763069e966c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
