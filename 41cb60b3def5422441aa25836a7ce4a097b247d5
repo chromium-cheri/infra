@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "29966992_b1c3412f",
+        "filename": "go/src/infra/tricium/appengine/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-10-11T12:34:25Z",
+      "side": 1,
+      "message": "Ack. Removed.",
+      "parentUuid": "3f375b12_b06b28dc",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 62
+      },
+      "revId": "41cb60b3def5422441aa25836a7ce4a097b247d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bccf6a45_31315e92",
         "filename": "go/src/infra/tricium/appengine/frontend/cron.yaml",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7f503cd7_18cffca7",
+        "filename": "go/src/infra/tricium/appengine/frontend/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-10-11T12:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bccf6a45_31315e92",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 1
+      },
+      "revId": "41cb60b3def5422441aa25836a7ce4a097b247d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6383225_3122541f",
         "filename": "go/src/infra/tricium/appengine/frontend/cron.yaml",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "41cb60b3def5422441aa25836a7ce4a097b247d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ade6e48d_bc000b20",
+        "filename": "go/src/infra/tricium/appengine/frontend/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-10-11T12:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6383225_3122541f",
+      "range": {
+        "startLine": 14,
+        "startChar": 7,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "41cb60b3def5422441aa25836a7ce4a097b247d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
