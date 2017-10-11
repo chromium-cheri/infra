@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87d78fd3_1450f4bb",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-11T18:17:36Z",
+      "side": 1,
+      "message": "if you prefer, I can move this into Kitchen.",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 36
+      },
+      "revId": "2bb70f95e4c8ee034aef68f510694a45c69438d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
