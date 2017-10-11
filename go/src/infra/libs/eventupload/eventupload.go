@@ -24,6 +24,8 @@ import (
 // ID is the global InsertIDGenerator
 var ID InsertIDGenerator
 
+const bqRowLimit = 10000
+
 // EventUploader is an interface for types which implement a Put method. It
 // exists for the purpose of mocking Uploader in tests.
 type EventUploader interface {
@@ -121,23 +123,50 @@ func (u *Uploader) Put(ctx context.Context, src interface{}) error {
 	if len(sss) == 0 {
 		return nil
 	}
-	err = u.Uploader.Put(ctx, sss)
-	if err != nil {
-		logging.WithError(err).Errorf(ctx, "eventupload: Uploader.Put failed")
-		if merr, ok := err.(bigquery.PutMultiError); ok {
-			failed = int64(len(merr))
-		} else {
-			failed = int64(len(sss))
+	rowSets := batch(sss, bqRowLimit)
+	for _, rowSet := range rowSets {
+		err = u.Uploader.Put(ctx, rowSet)
+		if err != nil {
+			logging.WithError(err).Errorf(ctx, "eventupload: Uploader.Put failed")
+			if merr, ok := err.(bigquery.PutMultiError); ok {
+				failed = int64(len(merr))
+			} else {
+				failed = int64(len(rowSet))
+			}
+			u.updateUploads(ctx, failed, "failure")
 		}
-		u.updateUploads(ctx, failed, "failure")
+		succeeded := int64(len(rowSet)) - failed
+		if succeeded < 0 {
+			logging.Errorf(ctx, "eventupload: Uploader.Put succeeded < 0: %v", succeeded)
+		} else {
+			u.updateUploads(ctx, succeeded, "success")
+		}
+		if err != nil {
+			return err
+		}
 	}
-	succeeded := int64(len(sss)) - failed
-	if succeeded < 0 {
-		logging.Errorf(ctx, "eventupload: Uploader.Put succeeded < 0: %v", succeeded)
-	} else {
-		u.updateUploads(ctx, succeeded, "success")
+	return nil
+}
+
+func batch(sss []*bigquery.StructSaver, rowLimit int) [][]*bigquery.StructSaver {
+	rowSetsLen := len(sss)/rowLimit + 1
+	rowSets := make([][]*bigquery.StructSaver, rowSetsLen)
+	for i := 0; i < rowSetsLen; i++ {
+		var rowSetLen int
+		if i == rowSetsLen-1 {
+			rowSetLen = len(sss) % rowLimit
+		} else {
+			rowSetLen = rowLimit
+		}
+		if rowSetLen > 0 {
+			rowSets[i] = make([]*bigquery.StructSaver, rowSetLen)
+		}
 	}
-	return err
+
+	for i, tre := range sss {
+		rowSets[i/rowLimit][i%rowLimit] = tre
+	}
+	return rowSets
 }
 
 func prepareSrc(s bigquery.Schema, src interface{}) ([]*bigquery.StructSaver, error) {

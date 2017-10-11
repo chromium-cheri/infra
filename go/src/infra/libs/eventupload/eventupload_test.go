@@ -213,3 +213,31 @@ func TestStage(t *testing.T) {
 		}
 	})
 }
+
+func fakeStructSaver() *bigquery.StructSaver {
+	return &bigquery.StructSaver{}
+}
+
+func TestBatch(t *testing.T) {
+	t.Parallel()
+
+	Convey("Test batch", t, func() {
+		rowLimit := 2
+		sss := make([]*bigquery.StructSaver, 3)
+		for i := 0; i < 3; i++ {
+			sss[i] = fakeStructSaver()
+		}
+
+		want := [][]*bigquery.StructSaver{
+			{
+				fakeStructSaver(),
+				fakeStructSaver(),
+			},
+			{
+				fakeStructSaver(),
+			},
+		}
+		rowSets := batch(sss, rowLimit)
+		So(rowSets, ShouldResemble, want)
+	})
+}
