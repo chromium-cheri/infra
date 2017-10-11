@@ -6,7 +6,8 @@ from collections import namedtuple
 
 
 class Culprit(namedtuple('Culprit',
-    ['project', 'components', 'cls', 'regression_range', 'algorithm'])):
+    ['project', 'components', 'changelogs', 'regression_range', 'algorithm',
+     'messages'])):
   """The result of successfully identifying the culprit of a crash report.
 
   That is, this is what ``Predator.FindCultprit`` returns. It encapsulates
@@ -15,11 +16,20 @@ class Culprit(namedtuple('Culprit',
   Args:
     project (str): the most-suspected project
     components (list of str): the suspected crbug components.
-    cls (list of ??): the suspected CLs.
+    changelogs (list of Suspects): the suspected changelogs.
     regression_range (tuple): a pair of the last-good and first-bad versions.
     algorithm (str): What algorithm was used to produce this object.
+    messages (dict): Provide information about the results, for example, if the
+      crash doesn't have regression range, there won't be any suspected
+      changelogs.
+      message can provide information like this.
   """
   __slots__ = ()
+
+  def __new__(cls, project, components, changelogs, regression_range, algorithm,
+              message=None):
+    return super(cls, Culprit).__new__(cls, project, components, changelogs,
+                                       regression_range, algorithm, message)
 
   @property
   def fields(self):
@@ -95,7 +105,7 @@ class Culprit(namedtuple('Culprit',
     result['found'] = (
         bool(self.project) or
         bool(self.components) or
-        bool(self.cls) or
+        bool(self.changelogs) or
         bool(self.regression_range))
     if self.regression_range:
       result['regression_range'] = self.regression_range
@@ -103,11 +113,13 @@ class Culprit(namedtuple('Culprit',
       result['suspected_project'] = self.project
     if self.components:
       result['suspected_components'] = self.components
-    if self.cls:
-      result['suspected_cls'] = [cl.ToDict() for cl in self.cls]
+    if self.changelogs:
+      result['suspected_cls'] = [cl.ToDict() for cl in self.changelogs]
+    if self.messages:
+      result['messages'] = self.messages
 
     tags = {
-      'found_suspects': bool(self.cls),
+      'found_suspects': bool(self.changelogs),
       'has_regression_range': bool(self.regression_range),
       'found_project': bool(self.project),
       'found_components': bool(self.components),
