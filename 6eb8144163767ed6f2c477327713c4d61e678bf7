@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "776aece7_d84828b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-11T16:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bd7e822_b3e5a288",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "6eb8144163767ed6f2c477327713c4d61e678bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d4e031e_4957616f",
         "filename": "appengine/findit/services/revert.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5815534b_006f413f",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-11T16:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d4e031e_4957616f",
+      "range": {
+        "startLine": 122,
+        "startChar": 27,
+        "endLine": 122,
+        "endChar": 47
+      },
+      "revId": "6eb8144163767ed6f2c477327713c4d61e678bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6ddda25_3703a14e",
         "filename": "appengine/findit/services/revert.py",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "6eb8144163767ed6f2c477327713c4d61e678bf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7752e3ed_9c488978",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-11T16:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6ddda25_3703a14e",
+      "range": {
+        "startLine": 123,
+        "startChar": 42,
+        "endLine": 123,
+        "endChar": 47
+      },
+      "revId": "6eb8144163767ed6f2c477327713c4d61e678bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
