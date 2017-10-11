@@ -448,3 +448,46 @@ func TestCreateTestResultEvent(t *testing.T) {
 		})
 	})
 }
+
+func fakeTestResultEvent() *TestResultEvent {
+	return &TestResultEvent{
+		MasterName:     "testmaster",
+		BuilderName:    "testbuilder",
+		BuildNumber:    int64(123),
+		TestType:       "testtype",
+		StepName:       "teststep",
+		Interrupted:    true,
+		Version:        int64(456),
+		UsecSinceEpoch: int64(1507677080000000),
+		Test: &TestResultEvent_Test{
+			TestName: "testtest",
+			Actual:   []string{"PASS"},
+			Expected: []string{"FAIL"},
+			Bugs:     []string{"crbug.com/700"},
+		},
+	}
+}
+
+func TestBatchEvents(t *testing.T) {
+	t.Parallel()
+
+	Convey("Test batchEvents", t, func() {
+		rowLimit := 2
+		tres := make([]*TestResultEvent, 3)
+		for i := 0; i < 3; i++ {
+			tres[i] = fakeTestResultEvent()
+		}
+
+		want := [][]*TestResultEvent{
+			{
+				fakeTestResultEvent(),
+				fakeTestResultEvent(),
+			},
+			{
+				fakeTestResultEvent(),
+			},
+		}
+		rowSets := batchEvents(tres, rowLimit)
+		So(rowSets, ShouldResemble, want)
+	})
+}

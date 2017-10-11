@@ -39,6 +39,8 @@ import (
 // context.
 var requestKey = "http.request"
 
+const bqRowLimit = 10000
+
 type uploadHandler struct {
 	// If nil, send to BigQuery
 	sendEvent func(c context.Context, tre *model.TestResultEvent) error
@@ -328,20 +330,25 @@ func sendEventToBigQuery(c context.Context, tre *model.TestResultEvent) error {
 	return up.Put(c, tre)
 }
 
-func sendEventsToBigQuery(c context.Context, tres []*TestResultEvent) error {
-	for _, tre := range tres {
-		if tre.MasterName == "" || tre.BuilderName == "" || tre.TestType == "" || tre.Version == 0 || tre.UsecSinceEpoch == 0 {
-			return errors.Reason("TestResultEvent is missing required field").Err()
+func batchEvents(tres []*TestResultEvent, rowLimit int) [][]*TestResultEvent {
+	rowSetsLen := len(tres)/rowLimit + 1
+	rowSets := make([][]*TestResultEvent, rowSetsLen)
+	for i := 0; i < rowSetsLen; i++ {
+		var rowSetLen int
+		if i == rowSetsLen-1 {
+			rowSetLen = len(tres) % rowLimit
+		} else {
+			rowSetLen = rowLimit
+		}
+		if rowSetLen > 0 {
+			rowSets[i] = make([]*TestResultEvent, rowSetLen)
 		}
 	}
-	client, err := bigquery.NewClient(c, infraenv.ChromeInfraEventsProject)
-	if err != nil {
-		return err
+
+	for i, tre := range tres {
+		rowSets[i/rowLimit][i%rowLimit] = tre
 	}
-	up := eventupload.NewUploader(c, client, TestResultEventTable)
-	up.SkipInvalidRows = true
-	up.IgnoreUnknownValues = true
-	return up.Put(c, tres)
+	return rowSets
 }
 
 func createTestResultEvent(c context.Context, f *model.FullResult, p *UploadParams) (*model.TestResultEvent, error) {
@@ -528,7 +535,15 @@ func (h *uploadHandler) updateFullResults(c context.Context, data io.Reader) err
 				panic("No http.request found in context")
 			}
 			eventErrs = append(eventErrs, sendEventToBigQuery(appengine.WithContext(c, req), tre))
-			eventErrs = append(eventErrs, sendEventsToBigQuery(appengine.WithContext(c, req), tres))
+			// Send one event per row
+			client, err := bigquery.NewClient(c, infraenv.ChromeInfraEventsProject)
+			if err != nil {
+				logging.WithError(err).Errorf(c, "could not create BigQuery client")
+			}
+			up := eventupload.NewUploader(c, client, TestResultEventTable)
+			up.SkipInvalidRows = true
+			up.IgnoreUnknownValues = true
+			eventErrs = append(eventErrs, up.Put(c, batchEvents(tres, bqRowLimit)))
 		} else {
 			eventErrs = append(eventErrs, h.sendEvent(c, tre))
 		}
