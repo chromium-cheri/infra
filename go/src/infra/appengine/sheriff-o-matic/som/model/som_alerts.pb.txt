@@ -16,6 +16,11 @@ fields: <
   is_required: true
 >
 fields: <
+  name: "requestID"
+  description: "ID of the request that generated these alerts. This ID appears in GAE request logs as protoPayload.requestId."
+  type: STRING
+>
+fields: <
   name: "alerts"
   type: RECORD
   is_repeated: true

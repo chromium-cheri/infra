@@ -59,5 +59,8 @@ type SOMAlertsEvent struct {
 	// Timestamp when the alerts were generated.
 	Timestamp time.Time `bigquery:"timestamp"`
 
+	// ID of the request that generated these alerts.
+	RequestID string `bigquery:"requestID"`
+
 	Alerts []*SOMAlertsEvent_Alerts `bigquery:"alerts"`
 }
