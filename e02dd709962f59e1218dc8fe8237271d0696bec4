@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "ffc84b58_28d7cd5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-11T04:31:15Z",
+      "side": 1,
+      "message": "sg",
+      "parentUuid": "428b93ef_acf530e2",
+      "range": {
+        "startLine": 11,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "e02dd709962f59e1218dc8fe8237271d0696bec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7c33a33_ee726e54",
         "filename": "appengine/findit/services/revert.py",
         "patchSetId": 2
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "message changed, and I\u0027ll use another CL to handle the case you mentioned.",
       "parentUuid": "acad6bd5_1fd94f1e",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 30
+      },
+      "revId": "e02dd709962f59e1218dc8fe8237271d0696bec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ded52f4_26f55c44",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-11T04:31:15Z",
+      "side": 1,
+      "message": "Can we have a bug to track that case?",
+      "parentUuid": "747dabca_8a215946",
       "range": {
         "startLine": 120,
         "startChar": 7,
