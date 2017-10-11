@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6629758e_a6db156c",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-11T03:14:03Z",
+      "side": 1,
+      "message": "nit: insertLimit",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "6e41a420ad8c27ef4392059f054457a31df97bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80f4d300_7d7c56c7",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-11T03:14:03Z",
+      "side": 1,
+      "message": "please declare this closer to usage, inside the loop\nright now the code looks like failed carries over to the next iteration (it does, but it is 0 every time)",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 17
+      },
+      "revId": "6e41a420ad8c27ef4392059f054457a31df97bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9beeff0_665e1892",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-11T03:14:03Z",
+      "side": 1,
+      "message": "we should not need this anymore. The function that makes batches should return an empty slice of batches and we would not iterate over it",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 2
+      },
+      "revId": "6e41a420ad8c27ef4392059f054457a31df97bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d54f520c_4dcbbee9",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-11T03:14:03Z",
+      "side": 1,
+      "message": "nit: inline, doesn\u0027t deserve a variable",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 8
+      },
+      "revId": "6e41a420ad8c27ef4392059f054457a31df97bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1515b11e_38f70dfb",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-11T03:14:03Z",
+      "side": 1,
+      "message": "is this possible?\nif we really care about this case, I\u0027d rather check the number of returned failures is \u003e number of rows we are trying to add, which means there is a bug in bq, rather than saying that indirectly through negative number of successes (which may not make sense to users)",
+      "range": {
+        "startLine": 139,
+        "startChar": 5,
+        "endLine": 139,
+        "endChar": 18
+      },
+      "revId": "6e41a420ad8c27ef4392059f054457a31df97bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e8ab4ec_acf38657",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-11T03:14:03Z",
+      "side": 1,
+      "message": "this might be more than we need in case len(sss) is dividable by rowLimit\nideally we would not return empty bathes, otherwise L128 would fail because the request is empty",
+      "range": {
+        "startLine": 153,
+        "startChar": 44,
+        "endLine": 153,
+        "endChar": 54
+      },
+      "revId": "6e41a420ad8c27ef4392059f054457a31df97bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "623ed1b6_5e1490d6",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-11T03:14:03Z",
+      "side": 1,
+      "message": "i am not sure this is what we want, cause len(rowSets) is not necessarily rowLimit. This is a bit hard to reason about, consider this approachhttps://cs.chromium.org/chromium/infra/go/src/go.chromium.org/gae/service/taskqueue/interface.go?q\u003dbatch+file:%5Einfra/go/src/go%5C.chromium%5C.org/gae/service/taskqueue/+package:%5Echromium$\u0026l\u003d39\nI think it is a bit simpler",
+      "range": {
+        "startLine": 167,
+        "startChar": 9,
+        "endLine": 167,
+        "endChar": 20
+      },
+      "revId": "6e41a420ad8c27ef4392059f054457a31df97bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
