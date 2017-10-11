@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "428b93ef_acf530e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-11T01:39:20Z",
+      "side": 1,
+      "message": "In that sense we don\u0027t need this case any more? Because that should fall to the default process then.",
+      "parentUuid": "19543aa9_8b2c6674",
+      "range": {
+        "startLine": 11,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "e02dd709962f59e1218dc8fe8237271d0696bec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bcbf443_96dd6a12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-11T01:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07d5241a_592d4e7a",
+      "range": {
+        "startLine": 11,
+        "startChar": 82,
+        "endLine": 11,
+        "endChar": 89
+      },
+      "revId": "e02dd709962f59e1218dc8fe8237271d0696bec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7c33a33_ee726e54",
         "filename": "appengine/findit/services/revert.py",
         "patchSetId": 2
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7aebfa49_26cfc27d",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-11T01:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7c33a33_ee726e54",
+      "range": {
+        "startLine": 99,
+        "startChar": 28,
+        "endLine": 99,
+        "endChar": 39
+      },
+      "revId": "e02dd709962f59e1218dc8fe8237271d0696bec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acad6bd5_1fd94f1e",
         "filename": "appengine/findit/services/revert.py",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2017-09-28T22:01:26Z",
       "side": 1,
       "message": "For this case, it is more of:\n1. if it is correct, it\u0027s appreciated that someone gives a +1. This makes it easier for us to track metrics.\n2. if it is false positive, someone should revert and file a bug. But what if later Findit reverts the revert (by sheriff) of the revert (by Findit). We have a flag to disable it right? For flags, Gerrit seems to use \":\" instead of \"\u003d\" as separator.",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 30
+      },
+      "revId": "e02dd709962f59e1218dc8fe8237271d0696bec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "747dabca_8a215946",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-11T01:39:20Z",
+      "side": 1,
+      "message": "message changed, and I\u0027ll use another CL to handle the case you mentioned.",
+      "parentUuid": "acad6bd5_1fd94f1e",
       "range": {
         "startLine": 120,
         "startChar": 7,
@@ -114,6 +210,30 @@
       "revId": "e02dd709962f59e1218dc8fe8237271d0696bec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f68e011_9635a898",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-11T01:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d866ea68_2f2134d8",
+      "range": {
+        "startLine": 126,
+        "startChar": 42,
+        "endLine": 126,
+        "endChar": 62
+      },
+      "revId": "e02dd709962f59e1218dc8fe8237271d0696bec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
