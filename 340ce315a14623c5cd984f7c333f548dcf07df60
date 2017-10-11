@@ -22,6 +22,30 @@
       "revId": "340ce315a14623c5cd984f7c333f548dcf07df60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "009922bf_3b10bc53",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-11T23:36:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6df86af5_9ad3fb12",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "340ce315a14623c5cd984f7c333f548dcf07df60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
