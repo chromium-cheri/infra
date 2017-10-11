@@ -322,8 +322,15 @@
   <div>
     <br><br>
     {% if analysis_failed %}
-    <span class="error">No result because of some error in analysis!<br></span>
-    <pre>{{ analysis_error_stack}}</pre>
+      <span class="error">No result because of some error in analysis!<br></span>
+      {% for log_level, log in messages.iteritems() %}
+        {% if log_level == 'warning' or log_level == 'error' %}
+          {{log_level}}:<br>
+          {% for message in log.itervalue() %}
+            {{ message }} <br>
+          {% endfor %}
+        {% endif %}
+      {% endfor %}
     {% elif not analysis_completed %}
     <span class="error">Analysis is not finished...<br></span>
     {% else %}

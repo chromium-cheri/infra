@@ -322,8 +322,12 @@
   <div>
     <br><br>
     {% if analysis_failed %}
-    <span class="error">No result because of some error in analysis!<br></span>
-    <pre>{{ analysis_error_stack}}</pre>
+      <span class="error">No result because of some error in analysis!<br></span>
+      {% if messages %}
+        {% for message in messages %}
+          <li><pre>{{message}}</pre></li>
+        {% endfor %}
+      {% endif %}
     {% elif not analysis_completed %}
     <span class="error">Analysis is not finished...<br></span>
     {% else %}
