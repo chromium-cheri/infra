@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "b7c8ca07_af9ed671",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-10-11T18:59:20Z",
+      "side": 1,
+      "message": "this may not be true; I actually have the wrapper in my $PATH as a means of dogfooding. We also will probably want to replace the crappy `git-retry.py` script with this wrapper at some point.\n\nMoving the extra bot stuff to kitchen I think will always do what we want; the bots (and local debugging) will get the bot behavior, and non-bots won\u0027t get the bot behavior.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "2bb70f95e4c8ee034aef68f510694a45c69438d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a512102_e5040ee6",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-10-11T18:59:20Z",
+      "side": 1,
+      "message": "should this be set in LUCI_CONTEXT instead?",
+      "range": {
+        "startLine": 56,
+        "startChar": 27,
+        "endLine": 56,
+        "endChar": 49
+      },
+      "revId": "2bb70f95e4c8ee034aef68f510694a45c69438d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87d78fd3_1450f4bb",
         "filename": "go/src/infra/tools/git/main.go",
         "patchSetId": 1
@@ -13,6 +59,30 @@
       "writtenOn": "2017-10-11T18:17:36Z",
       "side": 1,
       "message": "if you prefer, I can move this into Kitchen.",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 36
+      },
+      "revId": "2bb70f95e4c8ee034aef68f510694a45c69438d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39b92c6c_da28599e",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-10-11T18:59:20Z",
+      "side": 1,
+      "message": "Yeah I think I would prefer that",
+      "parentUuid": "87d78fd3_1450f4bb",
       "range": {
         "startLine": 134,
         "startChar": 1,
