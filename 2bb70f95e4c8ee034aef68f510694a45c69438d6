@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "e92ad030_2b97b2b7",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-11T19:18:59Z",
+      "side": 1,
+      "message": "I don\u0027t think its important enough to go there. Also:\n  * The git wrapper now is not really LUCI aware, and I kind of like it.\n  * There\u0027s a bunch of other env vars already anyway. Arbitrary put some of them into LUCI_CONTEXT is odd.",
+      "parentUuid": "0a512102_e5040ee6",
+      "range": {
+        "startLine": 56,
+        "startChar": 27,
+        "endLine": 56,
+        "endChar": 49
+      },
+      "revId": "2bb70f95e4c8ee034aef68f510694a45c69438d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87d78fd3_1450f4bb",
         "filename": "go/src/infra/tools/git/main.go",
         "patchSetId": 1
@@ -92,6 +116,30 @@
       "revId": "2bb70f95e4c8ee034aef68f510694a45c69438d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f470ac98_75f731aa",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-11T19:18:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39b92c6c_da28599e",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 36
+      },
+      "revId": "2bb70f95e4c8ee034aef68f510694a45c69438d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
