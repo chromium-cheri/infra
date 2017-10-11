@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb0c0c27_59a5a88c",
+        "filename": "infra/tools/dockerbuild/platform.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-10-11T00:14:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3bf77cb_c5c754ca",
+      "range": {
+        "startLine": 13,
+        "startChar": 20,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "d77e2000f4419a3fc3010b2ba2acc6dca0d8ec25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b61f4980_78320b81",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-10-10T23:24:43Z",
       "side": 1,
       "message": "please document that first one is the primary in platform\u0027s \"docstring\"\n\nalso, what is primary platform? are others aliases of the primary?",
+      "range": {
+        "startLine": 64,
+        "startChar": 24,
+        "endLine": 64,
+        "endChar": 27
+      },
+      "revId": "d77e2000f4419a3fc3010b2ba2acc6dca0d8ec25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "193f30a2_e204261c",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-10-11T00:14:00Z",
+      "side": 1,
+      "message": "Done.\n\nReally, nothing special. Gotta name it something. It\u0027s a stupid term that I came up for a thing that I had to do :(",
+      "parentUuid": "b61f4980_78320b81",
       "range": {
         "startLine": 64,
         "startChar": 24,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d6bba7fd_3eb27878",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-10-11T00:14:00Z",
+      "side": 1,
+      "message": "_stage_wheel_for_package",
+      "parentUuid": "02a70327_fbdf4d99",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 12
+      },
+      "revId": "d77e2000f4419a3fc3010b2ba2acc6dca0d8ec25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db3e67c2_f6bc0292",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 4
@@ -82,6 +154,24 @@
       "writtenOn": "2017-10-10T23:24:43Z",
       "side": 1,
       "message": "this needs a docstring describing args, e.g. what is packaged",
+      "revId": "d77e2000f4419a3fc3010b2ba2acc6dca0d8ec25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba54846d_b69c58d6",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-10-11T00:14:00Z",
+      "side": 1,
+      "message": "I guess I will do this? Feel free to add any docstrings you want, too :P",
+      "parentUuid": "db3e67c2_f6bc0292",
       "revId": "d77e2000f4419a3fc3010b2ba2acc6dca0d8ec25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
