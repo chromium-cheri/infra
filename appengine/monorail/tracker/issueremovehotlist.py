@@ -1,0 +1,63 @@
+# Copyright 2017 The Chromium Authors. All rights reserved.
+# Use of this source code is govered by a BSD-style
+# license that can be found in the LICENSE file or at
+# https://developers.google.com/open-source/licenses/bsd
+
+"""Classes that implement removing an issue from a hotlist on /issues/ pages."""
+
+import logging
+import time
+
+from features import hotlist_helpers
+from framework import jsonfeed
+from framework import permissions
+
+class RemoveFromHotlist(jsonfeed.Jsonfeed):
+  """RemoveFromHotlist is a servlet which removes an issue from a hotlist."""
+
+  def AssertBasePermission(self, mr):
+    super(RemoveFromHotlist, self).AssertBasePermission(mr)
+    if mr.hotlist_ids:
+      hotlist_ids_dict = self.services.features.GetHotlists(
+          mr.cnxn, mr.hotlist_ids)
+      for _id, hotlist in hotlist_ids_dict.iteritems():
+        if not permissions.CanEditHotlist(mr.auth.effective_ids, hotlist):
+          raise permissions.PermissionException(
+              'You are not allowed to edit hotlist %s' % hotlist.name)
+
+  def HandleRequest(self, mr):
+
+    hotlist_id = mr.hotlist_ids[0]
+    issue_ref = mr.issue_refs[0]
+
+    issue_split = mr.issue_ref.split(':')
+    issue_tuple_ref = (issue_split[0], int(issue_split[1]))
+    ref_projects = self.services.project.GetProjectsByName(
+        mr.cnxn, issue_split[0])
+    issue_ids, misses = self.services.issue.ResolveIssueRefs(
+        mr.cnxn, ref_projects, '', [issue_tuple_ref])
+
+    if issue_ids:
+      issue_id = issue_ids[0]
+      self.services.features.RemoveIssueFromHotlist(
+          mr.cnxn, hotlist_id, issue_id)
+    if misses:
+      missed = issue_ref
+
+    removed_hotlist_pb = self.services.features.GetHotlist(
+        mr.cnxn, hotlist_id)
+
+    user_issue_hotlists = list(set(self.services.features.GetHotlistsByUserID(
+        mr.cnxn, mr.auth.user_id)) &
+                               set(self.services.features.GetHotlistsByIssueID(
+                                   mr.cnxn, issue_id)))
+
+    all_hotlist_names = [hotlist.name for hotlist in user_issue_hotlists]
+    all_hotlist_urls = [hotlist_helpers.GetURLOfHotlist(
+        mr.cnxn, hotlist, self.srevices.user) for
+                        hotlist in user_issue_hotlists]
+
+    return {'missed': [missed],
+            'udpatedHotlistNames': [removed_hotlist_pb.name],
+            'allHotlistNames': all_hotlist_names,
+            'allHotlistUrls': all_hotlist_urls}

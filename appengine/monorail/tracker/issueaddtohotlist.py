@@ -80,10 +80,8 @@ class AddToHotlist(jsonfeed.JsonFeed):
         mr.cnxn, hotlist, self.services.user) for
                         hotlist in user_issue_hotlists]
     all_hotlist_names = [hotlist.name for hotlist in user_issue_hotlists]
-    return {'addedHotlistIDs': hotlist_ids,
-            # hotlist_ids issues were added to or new hotlist's id
-            'missed': missed,  # missed issues
-            'addedHotlistNames': [h.name for h in added_hotlist_pbs],
-            # hotlist names issues were added to or new hotlist's name
+    return {'missed': missed,  # missed issues
+            'updatedHotlistNames': [h.name for h in added_hotlist_pbs],
+            # names of hotlsits that issues were added to or new hotlist
             'allHotlistNames': all_hotlist_names,  # user's hotlists' names
             'allHotlistUrls': all_hotlist_urls}  # user's hotlists' urls
