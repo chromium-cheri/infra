@@ -22,6 +22,30 @@
       "revId": "f21ac8b65441dd0385a441759294d50e67151359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3523105_2f6993d1",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-11T02:50:40Z",
+      "side": 1,
+      "message": "it\u0027s fine, but i wish it was done in a separate CL. This CL is full of diffs unrelated to fetching",
+      "parentUuid": "700f1cf8_979c294b",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 7
+      },
+      "revId": "f21ac8b65441dd0385a441759294d50e67151359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
