@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09bce3a3_f9bd9db0",
+        "filename": "appengine/monorail/tracker/issueremovehotlist.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-10-11T21:43:18Z",
+      "side": 1,
+      "message": "If this servlet can only handle exactly one issue at a time, then it would probably be better to check for len(issue_ids) !\u003d 1, log that, and bail out with HTTP status code 400.",
+      "revId": "eb8b75651098dee583674ea0b96b12c2b4c9d952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
