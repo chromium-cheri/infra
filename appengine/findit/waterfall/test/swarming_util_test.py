@@ -126,14 +126,14 @@ class SwarmingHttpClient(RetryHttpClient):
 
   def _Get(self, url, *_):
     if url in self.get_responses:
-      return 200, self.get_responses[url]
-    return 404, 'Download Failed!'
+      return 200, self.get_responses[url], {}
+    return 404, 'Download Failed!', {}
 
   def _Post(self, url, data, *_):
     data = json.loads(data)
     if data and data.get('digest') and data['digest'] in self.post_responses:
-      return 200, self.post_responses[data['digest']]
-    return 404, 'Download Failed!'
+      return 200, self.post_responses[data['digest']], {}
+    return 404, 'Download Failed!', {}
 
   def _Put(self, *_):  # pragma: no cover
     pass
@@ -152,13 +152,13 @@ class _LoggedHttpClient(RetryHttpClient):
 
   def _Post(self, url, responses, _, headers):
     self.requests[url] = ('post', responses, headers)
-    return self.responses.get('post', {}).get(url, (None, 404))
+    return self.responses.get('post', {}).get(url, (404, None, {}))
 
   def _Put(self, *_):  # pragma: no cover
     pass
 
   def SetResponse(self, method, url, content=None, status_code=200):
-    self.responses[method][url] = (status_code, content)
+    self.responses[method][url] = (status_code, content, {})
 
   def GetRequest(self, url):
     return self.requests.get(url)
@@ -821,7 +821,7 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(RetryHttpClient, 'Get')
   def testSendRequestToServerUnexpectedStatusCode(self, mocked_get):
     unexpected_status_code = 12345
-    mocked_get.return_value = (unexpected_status_code, None)
+    mocked_get.return_value = (unexpected_status_code, None, {})
     content, error = swarming_util._SendRequestToServer(
         'http://www.someurl.com', FinditHttpClient())
     self.assertIsNone(content)

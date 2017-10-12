@@ -22,7 +22,7 @@ class DummyHttpClient(findit_http_client.FinditHttpClient):
     query = urlparse.parse_qs(url.query)
     status_string = query.get('status', ['404'])[0]  # parse_qs returns a list.
     content = query.get('content', [''])[0]  # Ditto.
-    return int(status_string), content
+    return int(status_string), content, {}
 
   def _Post(self, url, data, timeout_seconds, headers=None):
     raise NotImplementedError('Post not supported')
@@ -35,7 +35,7 @@ class HttpClientMetricsInterceptorTest(testing.AppengineTestCase):
   def testNoException(self, mock_status_metric, mock_error_metric):
     client = DummyHttpClient()
     url = 'https://test.com/help?status=200&content=hello'
-    status, content = client.Get(url)
+    status, content, _headers = client.Get(url)
     self.assertEqual(200, status)
     self.assertEqual('hello', content)
     mock_status_metric.increment.assert_called_once_with({
@@ -50,7 +50,7 @@ class HttpClientMetricsInterceptorTest(testing.AppengineTestCase):
     client = DummyHttpClient()
     url = 'https://test.com/'
     with self.assertRaises(NotImplementedError):
-      _status, _content = client.Post(url, {})
+      _status, _content, _headers = client.Post(url, {})
     mock_error_metric.increment.assert_called_once_with({
         'host': 'test.com',
         'exception': 'exceptions.NotImplementedError',

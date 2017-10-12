@@ -28,7 +28,7 @@ class DummyHttpClient(retry_http_client.RetryHttpClient):
 
   def _Get(self, url, _, headers):
     self.requests.append((url, None, headers))
-    return self.responses.get(url, (404, 'Not Found'))
+    return self.responses.get(url, (404, 'Not Found', {}))
 
   def _Post(self, *_):  # pragma: no cover
     pass
@@ -67,7 +67,7 @@ class RotationsTest(testing.AppengineTestCase):
         ],
         'rotations': ['dummy1', 'dummy2']
     })
-    self.http_client.SetResponse(rotations.ROTATIONS_URL, (200, response))
+    self.http_client.SetResponse(rotations.ROTATIONS_URL, (200, response, {}))
     self.assertIn('ham@google.com', rotations.current_sheriffs('dummy1'))
     self.assertIn('beef@google.com', rotations.current_sheriffs('dummy1'))
 
@@ -85,7 +85,7 @@ class RotationsTest(testing.AppengineTestCase):
         ],
         'rotations': ['dummy1', 'dummy2']
     })
-    self.http_client.SetResponse(rotations.ROTATIONS_URL, (200, response))
+    self.http_client.SetResponse(rotations.ROTATIONS_URL, (200, response, {}))
     self.assertFalse(rotations.current_sheriffs('dummy2'))
 
   def testCurrentSheriffsBadRotationName(self):
@@ -102,7 +102,7 @@ class RotationsTest(testing.AppengineTestCase):
         ],
         'rotations': ['dummy1', 'dummy2']
     })
-    self.http_client.SetResponse(rotations.ROTATIONS_URL, (200, response))
+    self.http_client.SetResponse(rotations.ROTATIONS_URL, (200, response, {}))
     self.assertFalse(rotations.current_sheriffs('memegen-rotation'))
 
   def testCurrentSheriffsMissingDate(self):
@@ -115,11 +115,12 @@ class RotationsTest(testing.AppengineTestCase):
         ],
         'rotations': ['dummy1', 'dummy2']
     })
-    self.http_client.SetResponse(rotations.ROTATIONS_URL, (200, response))
+    self.http_client.SetResponse(rotations.ROTATIONS_URL, (200, response, {}))
     with self.assertRaises(Exception):
       rotations.current_sheriffs('dummy2')
 
   def testCurrentSheriffsBadHttp(self):
-    self.http_client.SetResponse(rotations.ROTATIONS_URL, (403, 'forbidden'))
+    self.http_client.SetResponse(rotations.ROTATIONS_URL, (403, 'forbidden',
+                                                           {}))
     with self.assertRaises(Exception):
       rotations.current_sheriffs('dummy2')

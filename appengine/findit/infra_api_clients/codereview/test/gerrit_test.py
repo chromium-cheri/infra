@@ -32,11 +32,11 @@ class DummyHttpClient(retry_http_client.RetryHttpClient):
 
   def _SetPostMessageResponse(self, host, change_id, response_str):
     url = 'https://%s/a/changes/%s/revisions/current/review' % (host, change_id)
-    self.SetResponse(url, (200, response_str))
+    self.SetResponse(url, (200, response_str, {}))
 
   def _SetSubmitRevertResponse(self, host, change_id, response):
     url = 'https://%s/a/changes/%s/submit' % (host, change_id)
-    self.SetResponse(url, (200, response))
+    self.SetResponse(url, (200, response, {}))
 
   def GetBackoff(self, *_):  # pragma: no cover
     """Override to avoid sleep."""
@@ -57,7 +57,7 @@ class DummyHttpClient(retry_http_client.RetryHttpClient):
     If there is no response for the url, return 404.
     """
     if url not in self.responses:
-      return (404, 'Not Found')
+      return (404, 'Not Found', {})
     return self.responses[url]
 
   def _Put(self, *_):  # pragma: no cover
@@ -484,7 +484,7 @@ class GerritTest(testing.AppengineTestCase):
         'change_id': reverting_change_id
     })
     url = 'https://%s/a/changes/%s/revert' % (self.server_hostname, change_id)
-    self.http_client.SetResponse(url, (200, response))
+    self.http_client.SetResponse(url, (200, response, {}))
 
     with mock.patch.object(
         self.gerrit, '_GenerateRevertCLDescription', return_value='Reason'):
@@ -762,7 +762,7 @@ class GerritTest(testing.AppengineTestCase):
     change_id = '123456'
     url = 'https://%s/a/changes/%s/submit' % (self.server_hostname, change_id)
     response = 'Change 123456: needs Is-Pure-Revert'
-    self.http_client.SetResponse(url, (409, response))
+    self.http_client.SetResponse(url, (409, response, {}))
     self.assertFalse(self.gerrit.SubmitRevert(change_id))
     mock_logging.assert_has_called_with(
         'Committing revert failed: Change 123456: needs Is-Pure-Revert')
