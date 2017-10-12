@@ -22,6 +22,30 @@
       "revId": "188183bdb3f66d11491fac07a2486c306d464fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34650011_f70a838b",
+        "filename": "appengine/cr-buildbucket/doc/index.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-12T17:46:30Z",
+      "side": 1,
+      "message": "CQ code is removing support now. Rietveld code is still exists. I don\u0027t see a reason to delete the docs though, in case someone wants to find builds for old Rietveld Cls (whose URLs are forever persisted in src.git history)",
+      "parentUuid": "5dfbf627_891cbe82",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 12
+      },
+      "revId": "188183bdb3f66d11491fac07a2486c306d464fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
