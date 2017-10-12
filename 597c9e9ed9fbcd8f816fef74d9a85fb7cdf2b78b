@@ -22,6 +22,30 @@
       "revId": "597c9e9ed9fbcd8f816fef74d9a85fb7cdf2b78b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06ac54cb_252e8ca2",
+        "filename": "appengine/predator/scripts/run.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-10-12T23:15:58Z",
+      "side": 1,
+      "message": "This means the app_id starts with google.com:\n${app_id:11} means the app_id with the \"google.com:\" stripped.",
+      "parentUuid": "2d5ec12f_3b874c2f",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 35
+      },
+      "revId": "597c9e9ed9fbcd8f816fef74d9a85fb7cdf2b78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
