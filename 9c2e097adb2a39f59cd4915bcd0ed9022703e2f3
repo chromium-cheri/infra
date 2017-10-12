@@ -117,6 +117,23 @@
       "revId": "9c2e097adb2a39f59cd4915bcd0ed9022703e2f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79760c5e_6be6acc1",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-12T18:08:43Z",
+      "side": 1,
+      "message": "Do we have plans to \u0027polymerize\u0027 stuff around here?",
+      "revId": "9c2e097adb2a39f59cd4915bcd0ed9022703e2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
