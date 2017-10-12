@@ -24,20 +24,60 @@ class CrashedGroup(namedtuple('CrashedGroup', ['value'])):
   def name(self):  # pragma: no cover
     return self.__class__.__name__
 
+  def AssociationReason(self, touched_files, frame_infos):
+    """Association of suspected cl and stacktrace under the crashed group.
+
+    The association happens when a suspected cl touched files under the
+    crashed group, and there are also frames in the stacktrace associated with
+    this group.
+    """
+    raise NotImplementedError()
+
 
 class CrashedFile(CrashedGroup):
   """Represents a crashed file in stacktrace."""
-  pass
+
+  def AssociationReason(self, touched_files, frame_infos):  # pragma: no cover.
+    """Association of suspected cl and stacktrace under the crashed file.
+
+    The association happens when a suspected cl touched files, which also appear
+    in the stacktrace.
+    """
+    assert len(touched_files) == 1
+    return 'Suspected changelist touched file ' % os.path.basename(
+        touched_files[0].new_path)
 
 
 class CrashedDirectory(CrashedGroup):
   """Represents a crashed directory, which has crashed files in stacktrace."""
-  pass
+
+  def AssociationReason(self, touched_files, frame_infos):  # pragma: no cover.
+    """Association of suspected cl and stacktrace under the crashed directory.
+
+    The association happens when a suspected cl touched files under the
+    directory, which also appear in the stacktrace.
+    """
+    plural = len(touched_files) > 1
+
+    return ('Suspected changelist touched file%s in the directory %s, '
+            'which appear%s in the stacktrace' % (
+                's' if plural else '', self.value, '' if plural else 's'))
 
 
 class CrashedComponent(CrashedGroup):
   """Represents a crashed component, for example, 'Blink>DOM'."""
-  pass
+
+  def AssociationReason(self, touched_files, frame_infos):  # pragma: no cover.
+    """Association of suspected cl and stacktrace under the crashed component.
+
+    The association happens when a suspected cl touched files under the
+    component, which also appear in the stacktrace.
+    """
+    plural = len(touched_files) > 1
+
+    return ('Suspected changelist touched file%s in the component %s, '
+            'which appear%s in the stacktrace' % (
+                's' if plural else '', self.value, '' if plural else 's'))
 
 
 # TODO(wrengr): it's not clear why the ``priority`` is stored at all,
@@ -63,19 +103,5 @@ class CrashMatch(namedtuple('CrashMatch',
   __slots__ = ()
 
   def __str__(self):  # pragma: no cover
-    frame_file_path_to_index = defaultdict(list)
-    for frame_info in self.frame_infos:
-      frame_file_path_to_index[
-          frame_info.frame.file_path].append(frame_info.frame.index)
-
-    frame_file_path_to_index = {
-        file_path:
-            'frame #%s' % ','.join([str(indice) for indice in set(index)])
-        for file_path, index in frame_file_path_to_index.iteritems()
-    }
-    return 'Changed file(s) %s with the same %s (%s) as %s' % (
-        ', '.join([os.path.basename(f.new_path) for f in self.touched_files
-                   if f.new_path]),
-        self.crashed_group.name, self.crashed_group.value,
-        ', '.join(['%s (in %s)' % (os.path.basename(path), index)
-                   for path, index in frame_file_path_to_index.iteritems()]))
+    return self.crashed_group.AssociationReason(self.touched_files,
+                                                self.frame_infos)
