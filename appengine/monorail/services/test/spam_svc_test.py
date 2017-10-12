@@ -382,3 +382,16 @@ class SpamServiceTest(unittest.TestCase):
     res = self.spam_service.ClassifyComment('this is spam', commenter, False)
     self.assertEqual('ham', res['outputLabel'])
 
+  def testFeaturesToDict(self):
+    features = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    actual = self.spam_service._FeaturesToDict(features)
+    expected = {
+      'num_urls': 1,
+      'num_duplicate_urls': 2,
+      'uncompressed_summary_len': 3,
+      'compressed_summary_len': 4,
+      'uncompressed_description_len': 5,
+      'compressed_description_len': 6,
+      'word_hashes': [7, 8, 9, 10],
+    }
+    self.assertEqual(expected, actual)
