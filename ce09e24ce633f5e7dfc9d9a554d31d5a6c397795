@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b48e1da2_a7b38c4c",
+        "filename": "appengine/predator/analysis/crash_match.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-10-12T00:55:40Z",
+      "side": 1,
+      "message": "Might as well include \"which appears in the stacktrace\" here as well for consistency.",
+      "revId": "ce09e24ce633f5e7dfc9d9a554d31d5a6c397795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1518f14e_0bf3fe26",
+        "filename": "appengine/predator/analysis/crash_match.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-10-12T00:55:40Z",
+      "side": 1,
+      "message": "This wording doesn\u0027t quite seem like the one we had in the doc. I also left a more recent comment in reply to Abhishek\u0027s comment (pasted below for ease-of-access):\n\nMaybe some wording along the lines of, \"The suspected changelist touches files associated with the component Some\u003eComponent, which we believe is related to this test case based on information in OWNERS files.\"",
+      "range": {
+        "startLine": 78,
+        "startChar": 49,
+        "endLine": 78,
+        "endChar": 51
+      },
+      "revId": "ce09e24ce633f5e7dfc9d9a554d31d5a6c397795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eda83b0_f99f6d93",
+        "filename": "appengine/predator/analysis/linear/changelist_features/file_path_idf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-10-12T00:55:40Z",
+      "side": 1,
+      "message": "No reason for a todo. Let\u0027s just fix it as well.",
+      "revId": "ce09e24ce633f5e7dfc9d9a554d31d5a6c397795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd8ad809_11284762",
+        "filename": "appengine/predator/analysis/linear/changelist_features/min_distance.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-10-12T00:55:40Z",
+      "side": 1,
+      "message": "Sorry for missing this in the doc. Either \"the file\" or simply remove this.",
+      "range": {
+        "startLine": 222,
+        "startChar": 74,
+        "endLine": 222,
+        "endChar": 79
+      },
+      "revId": "ce09e24ce633f5e7dfc9d9a554d31d5a6c397795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "345a0041_ffe427bf",
+        "filename": "appengine/predator/analysis/linear/changelist_features/top_frame_index.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-10-12T00:55:40Z",
+      "side": 1,
+      "message": "Also emphasize that it\u0027s redundant and why.",
+      "revId": "ce09e24ce633f5e7dfc9d9a554d31d5a6c397795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
