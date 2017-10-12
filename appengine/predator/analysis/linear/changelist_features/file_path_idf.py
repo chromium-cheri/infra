@@ -118,8 +118,10 @@ class FilePathIdfFeature(Feature):
       logging.info('Computing crash idf feature')
       max_idf, max_idf_file_path = GetMaxIdfInMatches(matches)
       value = LogRegressNomalize(max_idf)
-      reason = 'Frame with highest idf (%.3f) - %s' % (
-          value, os.path.basename(max_idf_file_path))
+      # TODO(katesonia): This feature is currently not in clusterfuzz, but it
+      # is very confusing message, need to be cleaned up.
+      reason = ['Frame with highest idf (%.3f) - %s' % (
+          value, os.path.basename(max_idf_file_path))]
 
       return FeatureValue(self.name, value, reason, None)
 
