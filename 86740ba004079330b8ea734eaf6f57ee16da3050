@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e27f9a19_cf4e95cb",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-12T22:06:49Z",
+      "side": 1,
+      "message": "No, it is more consistent to use list explicitly, since other structs (like auth.Options) consume lists.",
+      "parentUuid": "8250474a_a16e935a",
+      "range": {
+        "startLine": 115,
+        "startChar": 44,
+        "endLine": 115,
+        "endChar": 46
+      },
+      "revId": "86740ba004079330b8ea734eaf6f57ee16da3050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d266e62b_91f59222",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "86740ba004079330b8ea734eaf6f57ee16da3050",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "943a1318_fa4bf5ed",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-12T22:06:49Z",
+      "side": 1,
+      "message": "two defers back-to-back is identical to one defer that does same things (in reverse order), so there\u0027s no difference. But doing two defers is 2 lines shorter, so did that.",
+      "parentUuid": "d266e62b_91f59222",
+      "range": {
+        "startLine": 493,
+        "startChar": 1,
+        "endLine": 496,
+        "endChar": 4
+      },
+      "revId": "86740ba004079330b8ea734eaf6f57ee16da3050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
