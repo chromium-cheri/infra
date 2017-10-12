@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7eab9cc9_1e416539",
+        "filename": "appengine/findit/model/base_suspected_cl.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-12T17:59:19Z",
+      "side": 1,
+      "message": "this is the built-in to_dict() that all ndb models have, however it\u0027s returning only the ndb properties and not the stuff in @property, so this method overloads that one to include the computed ones too",
+      "parentUuid": "8dc9ee70_b6afe029",
+      "range": {
+        "startLine": 124,
+        "startChar": 6,
+        "endLine": 124,
+        "endChar": 13
+      },
+      "revId": "9c2e097adb2a39f59cd4915bcd0ed9022703e2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1b98472_0022e29e",
         "filename": "appengine/findit/model/base_suspected_cl.py",
         "patchSetId": 3
