@@ -85,7 +85,7 @@ class TouchCrashedComponentFeature(Feature):
       return FeatureValue(
           name=self.name,
           value=1.0,
-          reason='\n'.join([str(match) for match in matches.itervalues()]),
+          reason=[str(match) for match in matches.itervalues()],
           changed_files=None)
 
     return FeatureValueGivenReport
