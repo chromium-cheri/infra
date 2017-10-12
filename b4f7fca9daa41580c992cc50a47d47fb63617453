@@ -681,6 +681,30 @@
       "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d94964bf_45419be4",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-12T17:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1451a145_237ed1e4",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 52
+      },
+      "revId": "b4f7fca9daa41580c992cc50a47d47fb63617453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

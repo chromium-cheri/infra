@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7b1f284a_db9e1e90",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-12T17:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9513756_8289fc79",
+      "revId": "08715f86bc10565571b9ac080a2a76124cd748df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aede4b37_7fe93f43",
         "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
         "patchSetId": 12
@@ -39,6 +57,30 @@
       "revId": "08715f86bc10565571b9ac080a2a76124cd748df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35c3291e_82d0bacd",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-12T17:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aede4b37_7fe93f43",
+      "range": {
+        "startLine": 29,
+        "startChar": 46,
+        "endLine": 29,
+        "endChar": 49
+      },
+      "revId": "08715f86bc10565571b9ac080a2a76124cd748df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
