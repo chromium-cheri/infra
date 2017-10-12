@@ -105,6 +105,8 @@ class ClInfo(object):
 
     self.description = None
 
+    self.revert_of = None
+
   def AddCqAttempt(self, patchset_id, committer, timestamp):
     if patchset_id not in self.commit_attempts.keys():
       self.commit_attempts[patchset_id] = CommitAttempt(patchset_id, committer,
@@ -139,7 +141,9 @@ class ClInfo(object):
         'subject':
             self.subject,
         'description':
-            self.description
+            self.description,
+        'revert_of':
+            self.revert_of
     }
 
   def GetPatchsetIdByRevision(self, revision):
