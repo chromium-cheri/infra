@@ -243,11 +243,11 @@
           [for user_issue_hotlists]
             <a href="[user_issue_hotlists.url]">[user_issue_hotlists.name]</a><br>
           [end]
-          <br>
         </div>
+	<br>
     </span>
 
-    [if-any logged_in_user]<a id="add-issue-to-hotlist">Add to hotlist</a><br>
+    [if-any logged_in_user]<a id="add-issue-to-hotlist">Update hotlist</a><br>
     [include "add-to-hotlist-dialog.ezt"]
     [end]
 
@@ -310,15 +310,19 @@ runOnLoad(function() {
       event.preventDefault();
     });
   }
+  window.issueRef = "[issue.project_name]:[issue.local_id]";
   [if-any logged_in_user]
   $("add-issue-to-hotlist").addEventListener("click", function(event) {
     ShowAddToHotlistDialog();
   });
   $('add-issues').addEventListener('click', function () {
-    AddIssuesToHotlist(onResponseUpdateUI, [[]"[issue.project_name]:[issue.local_id]"])
+    AddIssuesToHotlist(onResponseUpdateUI, [[]"[issue.project_name]:[issue.local_id]"]);
+  });
+  $('remove-issues').addEventListener('click', function () {
+    RemoveIssuesFromHotlist(onResponseUpdateUI);
   });
   $('create-new-hotlist').addEventListener('click', function () {
-    CreateNewHotlistWithIssues(onResponseUpdateUI, [[]"[issue.project_name]:[issue.local_id]"])
+    CreateNewHotlistWithIssues(onResponseUpdateUI, [[]"[issue.project_name]:[issue.local_id]"]);
   });
   [end]
 
