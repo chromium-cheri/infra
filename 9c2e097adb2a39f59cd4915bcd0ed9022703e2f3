@@ -197,6 +197,29 @@
     },
     {
       "key": {
+        "uuid": "2c4cc53a_214f9ff0",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-12T22:00:29Z",
+      "side": 1,
+      "message": "I feel that this header and previous header should be consistent.\n\nSo how about change this header to\n\nAnalysis Result\nRegression Range / Culprit",
+      "range": {
+        "startLine": 193,
+        "startChar": 14,
+        "endLine": 193,
+        "endChar": 44
+      },
+      "revId": "9c2e097adb2a39f59cd4915bcd0ed9022703e2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc7ac61f_4fce5fb7",
         "filename": "appengine/findit/templates/flake/dashboard.html",
         "patchSetId": 3
@@ -208,6 +231,30 @@
       "writtenOn": "2017-10-12T21:49:06Z",
       "side": 1,
       "message": "Do we really want two pieces of information in the same cell? If so, maybe we should have an else clause (if there is no try job status) to say that there is no tryjob status.\n\nOtherwise, put the slash inside the if clause, because there\u0027s nothing to divide if there is no try job status.",
+      "range": {
+        "startLine": 223,
+        "startChar": 12,
+        "endLine": 226,
+        "endChar": 23
+      },
+      "revId": "9c2e097adb2a39f59cd4915bcd0ed9022703e2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2fb2aba_001c15ec",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-12T22:00:29Z",
+      "side": 1,
+      "message": "I actually think keeping the slash out of the if clause makes sense, because in that way, if there is no try job status, we will have something like \u0027Running/\u0027 and the fact that nothing is after / means no try job status.",
+      "parentUuid": "fc7ac61f_4fce5fb7",
       "range": {
         "startLine": 223,
         "startChar": 12,
