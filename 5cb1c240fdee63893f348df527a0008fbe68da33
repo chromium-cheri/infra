@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7f00d27_23ef0956",
+        "filename": "appengine/predator/analysis/linear/changelist_features/touch_crashed_component.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-10-12T20:48:46Z",
+      "side": 1,
+      "message": "Nit: In general, try to keep the spaces at the end of lines to make it easier to manage.",
+      "range": {
+        "startLine": 90,
+        "startChar": 11,
+        "endLine": 90,
+        "endChar": 12
+      },
+      "revId": "5cb1c240fdee63893f348df527a0008fbe68da33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
