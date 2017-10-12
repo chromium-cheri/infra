@@ -33,11 +33,11 @@ class AddToHotlistTest(unittest.TestCase):
         self.project.project_id, 1, 'one', 'New', 111L)
     services.issue.TestAddIssue(self.issue)
 
-    services.features.TestAddHotlist(
+    self.h1 = services.features.TestAddHotlist(
         'name_111', hotlist_id=111, owner_ids=[111L], editor_ids=[222L])
-    services.features.TestAddHotlist(
+    self.h2 = services.features.TestAddHotlist(
         'name_222', hotlist_id=222, owner_ids=[111L], editor_ids=[222L])
-    services.features.TestAddHotlist(
+    self.h3 = services.features.TestAddHotlist(
         'name_333', hotlist_id=333,  owner_ids=[222L], editor_ids=[111L],
         hotlist_item_fields=[(self.issue.issue_id, 1, 111L, 23461443, '')])
 
@@ -54,8 +54,9 @@ class AddToHotlistTest(unittest.TestCase):
     json_data = self.servlet.HandleRequest(mr)
     self.assertItemsEqual(json_data['updatedHotlistNames'],
                           ['name_111', 'name_222'])
-    self.assertItemsEqual(json_data['allHotlistNames'],
-                         ['name_111', 'name_222', 'name_333'])
+    self.assertItemsEqual(json_data['userIssueHotlists'],
+                         [self.h1, self.h2, self.h3])
+    self.assertItemsEqual(json_data['userRemainingHotlists'], [])
     self.assertItemsEqual(json_data['missed'], [])
 
   def testHandleRequest_NewHotlist(self):
@@ -65,6 +66,8 @@ class AddToHotlistTest(unittest.TestCase):
     mr.issue_refs = ['proj: 1']
     json_data = self.servlet.HandleRequest(mr)
     self.assertItemsEqual(json_data['updatedHotlistNames'], ['Hotlist-1'])
-    self.assertItemsEqual(json_data['allHotlistNames'],
+    self.assertItemsEqual([h.name for h in json_data['userIssueHotlists']],
                          ['Hotlist-1', 'name_333'])
+    self.assertItemsEqual(json_data['userRemainingHotlists'],
+                          [self.h1, self.h2])
     self.assertItemsEqual(json_data['missed'], [])

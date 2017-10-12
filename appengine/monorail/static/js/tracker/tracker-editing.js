@@ -1159,12 +1159,12 @@ function GetSelectedIssues() {
   return selectedIssues;
 }
 
-function GetSelectedHotlists() {
-  var selectedHotlistIDs = [];
-  for (var i = 0; i < usersHotlists.length; i++) {
-    var checkbox = document.getElementById('cb_hotlist_' + usersHotlists[i]);
+function GetSelectedHotlists(prefix, hotlists) {
+  let selectedHotlistIDs = [];
+  hotlists.forEach((hotlist) => {
+    let checkbox = document.getElementById(prefix + hotlist);
     if (checkbox && checkbox.checked) {
-      selectedHotlistIDs.push(usersHotlists[i]);
+      selectedHotlistIDs.push(hotlist);
     }
   }
   return selectedHotlistIDs;
@@ -1183,7 +1183,7 @@ function CreateNewHotlistWithIssues(onResponse, opt_SelectedIssueRefs) {
 
 function AddIssuesToHotlist(onResponse, opt_SelectedIssueRefs) {
   var selectedIssueRefs = opt_SelectedIssueRefs || GetSelectedIssues();
-  selectedHotlistIDs = GetSelectedHotlists();
+  selectedHotlistIDs = GetSelectedHotlists('cb_hotlist_', usersHotlists);
   if (selectedHotlistIDs.length > 0) {
     var data = {
       hotlist_ids: selectedHotlistIDs.join(','),
@@ -1192,6 +1192,19 @@ function AddIssuesToHotlist(onResponse, opt_SelectedIssueRefs) {
     CS_doPost('/hosting/addToHotlist.do', onResponse, data);
   } else {
     alert('Please select some hotlists');
+  }
+}
+
+function RemoveIssuesFromHotlist(onResponse) {
+  let selectedHotlistIDs = GetSelectedHotlists('cb_issue_hotlist_', userIssueHotlists);
+  if (selectedHotlistIDs.length > 0) {
+    let data = {
+      hotlist_ids: selectedHotlistIDs.join(', '),
+      issue_refs: issueRef,
+    }
+    CS_doPost('/hosting/removeFromHotlist.do', onResponse, data);
+  } else {
+    aler('Please select some hotlists');
   }
 }
 

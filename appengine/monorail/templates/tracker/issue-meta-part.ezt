@@ -315,10 +315,13 @@ runOnLoad(function() {
     ShowAddToHotlistDialog();
   });
   $('add-issues').addEventListener('click', function () {
-    AddIssuesToHotlist(onResponseUpdateUI, [[]"[issue.project_name]:[issue.local_id]"])
+    AddIssuesToHotlist(onResponseUpdateUI, [[]"[issue.project_name]:[issue.local_id]"]);
+  });
+  $('remove-issues').addEventListener('click', function () {
+    RemoveIssuesFromHotlist(onResponseUpdateUI);
   });
   $('create-new-hotlist').addEventListener('click', function () {
-    CreateNewHotlistWithIssues(onResponseUpdateUI, [[]"[issue.project_name]:[issue.local_id]"])
+    CreateNewHotlistWithIssues(onResponseUpdateUI, [[]"[issue.project_name]:[issue.local_id]"]);
   });
   [end]
 

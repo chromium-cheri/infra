@@ -34,27 +34,29 @@ class RemoveFromHotlist(unittest.TestCase):
     services.issue.TestAddIssue(self.issue)
 
     hotlist_item_tuple = (self.issue.issue_id, 11, 111L, 23461443, '')
-    services.features.TestAddHotlist(
+    self.h1 = services.features.TestAddHotlist(
         'name_111', hotlist_id=111, owner_ids=[111L], editor_ids=[222L],
         hotlist_item_fields=[hotlist_item_tuple])
-    services.features.TestAddHotlist(
+    self.h2 = services.features.TestAddHotlist(
         'name_222', hotlist_id=222, owner_ids=[111L], editor_ids=[222L],
         hotlist_item_fields=[hotlist_item_tuple])
+    self.h3 = services.features.TestAddHotlist(
+        'name_333', hotlist_id=333, owner_ids=[111L], editor_ids=[222L])
 
     self.servlet = issueremovehotlist.RemoveFromHotlist(
         'req', webapp2.Response(), services=services)
     self.services = services
 
-  def testHandleRequest_ExistingHotlist(self):
+  def testHandleRequest(self):
     mr = testing_helpers.MakeMonorailRequest(project=self.project)
     mr.auth.user_id = 222L
     mr.auth.effective_ids = {222L}
-    mr.hotlist_ids = [111]
+    mr.hotlist_ids = [111, 222]
     mr.issue_refs = ['proj: 1']
     json_data = self.servlet.HandleRequest(mr)
-    logging.info(json_data)
     self.assertItemsEqual(json_data['updatedHotlistNames'],
-                          ['name_111'])
-    self.assertItemsEqual(json_data['allHotlistNames'],
-                         ['name_222'])
+                          ['name_111', 'name_222'])
+    self.assertItemsEqual(json_data['userIssueHotlists'], [])
+    self.assertItemsEqual(json_data['userRemainingHotlists'],
+                          [self.h1, self.h2, self.h3])
     self.assertItemsEqual(json_data['missed'], [])
