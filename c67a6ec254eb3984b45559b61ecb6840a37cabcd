@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61931a86_231cf302",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-12T05:41:27Z",
+      "side": 0,
+      "message": "this is being replaced with INFRA_GIT_WRAPPER_HOME, see https://chromium.googlesource.com/infra/infra/+/3e5eb824dd810046bd79b6021ca9fff2fcd2d527\n\n(Will be done in next CL, keeping this as pure refactoring).",
+      "range": {
+        "startLine": 496,
+        "startChar": 11,
+        "endLine": 496,
+        "endChar": 33
+      },
+      "revId": "c67a6ec254eb3984b45559b61ecb6840a37cabcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "494eeaa9_31f024c7",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-12T05:41:27Z",
+      "side": 0,
+      "message": "this wasn\u0027t derived from infraenv.DefaultAuthOptions() and thus didn\u0027t inherit default CacheDir, and thus didn\u0027t actually cache tokens between runs",
+      "range": {
+        "startLine": 630,
+        "startChar": 54,
+        "endLine": 635,
+        "endChar": 3
+      },
+      "revId": "c67a6ec254eb3984b45559b61ecb6840a37cabcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

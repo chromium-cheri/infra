@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "244ee3d2_731fb0e3",
+        "filename": "go/src/infra/tools/kitchen/cook_mode.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-12T05:41:27Z",
+      "side": 1,
+      "message": "This is actually preparation for making $kitchen/git_auth property be default. It will not work on Buildbot.",
+      "range": {
+        "startLine": 129,
+        "startChar": 54,
+        "endLine": 129,
+        "endChar": 66
+      },
+      "revId": "86740ba004079330b8ea734eaf6f57ee16da3050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
