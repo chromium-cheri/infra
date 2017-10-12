@@ -1159,14 +1159,14 @@ function GetSelectedIssues() {
   return selectedIssues;
 }
 
-function GetSelectedHotlists() {
-  var selectedHotlistIDs = [];
-  for (var i = 0; i < usersHotlists.length; i++) {
-    var checkbox = document.getElementById('cb_hotlist_' + usersHotlists[i]);
+function GetSelectedHotlists(prefix, hotlists) {
+  let selectedHotlistIDs = [];
+  hotlists.forEach((hotlist) => {
+    let checkbox = document.getElementById(prefix + hotlist);
     if (checkbox && checkbox.checked) {
-      selectedHotlistIDs.push(usersHotlists[i]);
+      selectedHotlistIDs.push(hotlist);
     }
-  }
+  });
   return selectedHotlistIDs;
 }
 
@@ -1183,13 +1183,26 @@ function CreateNewHotlistWithIssues(onResponse, opt_SelectedIssueRefs) {
 
 function AddIssuesToHotlist(onResponse, opt_SelectedIssueRefs) {
   var selectedIssueRefs = opt_SelectedIssueRefs || GetSelectedIssues();
-  selectedHotlistIDs = GetSelectedHotlists();
+  selectedHotlistIDs = GetSelectedHotlists('cb_remaining_hotlist_', userRemainingHotlists);
   if (selectedHotlistIDs.length > 0) {
     var data = {
       hotlist_ids: selectedHotlistIDs.join(','),
       issue_refs: selectedIssueRefs.join(','),
     }
     CS_doPost('/hosting/addToHotlist.do', onResponse, data);
+  } else {
+    alert('Please select some hotlists');
+  }
+}
+
+function RemoveIssuesFromHotlist(onResponse) {
+  let selectedHotlistIDs = GetSelectedHotlists('cb_issue_hotlist_', userIssueHotlists);
+  if (selectedHotlistIDs.length > 0) {
+    let data = {
+      hotlist_ids: selectedHotlistIDs.join(', '),
+      issue_refs: issueRef,
+    }
+    CS_doPost('/hosting/removeFromHotlist.do', onResponse, data);
   } else {
     alert('Please select some hotlists');
   }
@@ -1204,6 +1217,53 @@ function createResponseMessage(response) {
     message = `Successfully updated ${response['updatedHotlistNames'].join(', ')}`;
   }
   return message;
+}
+
+function updateAddToHotlistDialog(response) {
+  updateHotlistRows(
+      response['issueHotlistNames'],
+      response['issueHotlistIds'],
+      'cb_issue_hotlist_',
+      'issue_hotlists');
+  updateHotlistRows(
+      response['remainingHotlistNames'],
+      response['remainingHotlistIds'],
+      'cb_remaining_hotlist_',
+      'remaining_hotlists');
+  userRemainingHotlists = response['remainingHotlistIds'];
+  userIssueHotlists = response['issueHotlistIds'];
+
+}
+
+function updateHotlistRows(hotlistNames, hotlistIds, idPrefix, categoryId) {
+  let table = $(categoryId);
+  while(table.firstChild) {
+    table.removeChild(table.firstChild);
+  }
+
+  for (let i = 0; i< hotlistNames.length; i++) {
+    let name = hotlistNames[i];
+    let id = hotlistIds[i];
+    let tr = document.createElement('tr');
+    tr.classList.add('hotlist_rows');
+
+    let cbCell = document.createElement('td');
+    let cb = document.createElement('input');
+    cb.classList.add('checkRangeSelect');
+    cb.setAttribute('id', idPrefix + id);
+    cb.setAttribute('type', 'checkbox');
+    cbCell.appendChild(cb);
+
+    let nameCell = document.createElement('td');
+    let label = document.createElement('label');
+    label.htmlFor = cb.id;
+    label.textContent = name;
+    nameCell.appendChild(label);
+
+    tr.appendChild(cbCell);
+    tr.appendChild(nameCell);
+    table.appendChild(tr);
+  }
 }
 
 function onResponseUpdateUI(event) {
@@ -1222,15 +1282,16 @@ function onResponseUpdateUI(event) {
   while (list.firstChild) {
     list.removeChild(list.firstChild);
   }
-  for (var i = 0; i < response['allHotlistNames'].length; i++) {
-    var url = response['allHotlistUrls'][i];
-    var name = response['allHotlistNames'][i];
+  for (var i = 0; i < response['issueHotlistNames'].length; i++) {
+    var url = response['issueHotlistUrls'][i];
+    var name = response['issueHotlistNames'][i];
     var hotlistLink = document.createElement('a');
     hotlistLink.setAttribute('href', url);
     hotlistLink.textContent = name;
     list.appendChild(hotlistLink);
     list.appendChild(document.createElement('br'));
   }
+  updateAddToHotlistDialog(response);
   message = createResponseMessage(response);
   $('user-hotlists').style.display = 'block';
   $('add-to-hotlist').style.display = 'none';
