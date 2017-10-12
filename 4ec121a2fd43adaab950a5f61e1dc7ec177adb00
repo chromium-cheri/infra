@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ff1ad96_a54fcda2",
+        "filename": "appengine/findit/libs/http/retry_http_client.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-12T22:39:03Z",
+      "side": 1,
+      "message": "Could you explain to me why do we need to return response_headers? I mean the header has been logged in interceptor, so it seems we don\u0027t need it anymore?",
+      "range": {
+        "startLine": 132,
+        "startChar": 33,
+        "endLine": 132,
+        "endChar": 49
+      },
+      "revId": "4ec121a2fd43adaab950a5f61e1dc7ec177adb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
