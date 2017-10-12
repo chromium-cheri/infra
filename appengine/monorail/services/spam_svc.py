@@ -11,7 +11,6 @@ import httplib2
 import logging
 import settings
 import sys
-import settings
 
 from collections import defaultdict
 from features import filterrules_helpers
@@ -72,6 +71,14 @@ class SpamService(object):
                                       credentials=credentials)
     except (Oauth2ClientError, ApiClientError):
       logging.error("Error getting GoogleCredentials: %s" % sys.exc_info()[0])
+
+    self.ml_engine = None
+    try:
+      self.ml_engine = build('ml', 'v1',
+                             http=httplib2.Http(),
+                             credentials=credentials)
+    except (Oauth2ClientError, ApiClientError):
+      logging.error("Error setting up ML Engine API: %s" % sys.exc_info()[0])
 
   def LookupIssueFlaggers(self, cnxn, issue_id):
     """Returns users who've reported the issue or its comments as spam.
@@ -288,6 +295,13 @@ class SpamService(object):
         id=settings.classifier_model_id,
         body=body).execute()
 
+  def _mle_predict(self, instance):
+    project_ID = 'monorail-staging' # TODO(CL) parameterize this
+    model_name = 'projects/%s/models/spam' % project_ID
+    body = {'instances': [instance]}
+    request = self.ml_engine.projects().predict(name=model_name, body=body)
+    return request.execute()
+
   def _IsExempt(self, author, is_project_member):
     """Return True if the user is exempt from spam checking."""
     if author.email is not None and author.email.endswith(
@@ -331,6 +345,7 @@ class SpamService(object):
 
     features = spam_helpers.GenerateFeatures(issue.summary,
         firstComment.content, settings.spam_feature_hashes)
+    instance = self._FeaturesToDict(features)
 
     remaining_retries = 3
     while remaining_retries > 0:
@@ -342,6 +357,16 @@ class SpamService(object):
                }
              }
            )
+        logging.info('Cloud Prediction result: %r' % result)
+
+        # Send prediction to MLE for comparison.
+        # Catch and suppress any errors.
+        try:
+          mle_result = self._mle_predict(instance)
+          logging.info('ML Engine result: %r' % mle_result)
+        except Exception as e:
+          logging.error('Got error in MLE prediction: %r' % e)
+
         result['failed_open'] = False
         return result
       except Exception as ex:
@@ -378,6 +403,7 @@ class SpamService(object):
 
     features = spam_helpers.GenerateFeatures('', comment_content,
         settings.spam_feature_hashes)
+    instance = self._FeaturesToDict(features)
 
     remaining_retries = 3
     while remaining_retries > 0:
@@ -389,6 +415,16 @@ class SpamService(object):
                }
              }
            )
+        logging.info('Cloud Prediction result: %r' % result)
+
+        # Send prediction to MLE for comparison.
+        # Catch and suppress any errors.
+        try:
+          mle_result = self._mle_predict(instance)
+          logging.info('ML Engine result: %r' % mle_result)
+        except Exception as e:
+          logging.error('Got error in MLE prediction: %r' % e)
+
         result['failed_open'] = False
         return result
       except Exception as ex:
@@ -599,6 +635,26 @@ class SpamService(object):
         ])
 
     return comments, count
+
+  def _FeaturesToDict(self, features):
+    """Converts a list of features from GenerateFeatures to a dict.
+
+    Args:
+      features: a list of length (6 + settings.spam_feature_hashes)
+    Returns:
+      A dict of:
+      - Key: feature name (see tools/spam/trainer)
+      - Value: the feature as a scalar or list
+    """
+    return {
+      'num_urls': features[0],
+      'num_duplicate_urls': features[1],
+      'uncompressed_summary_len': features[2],
+      'compressed_summary_len': features[3],
+      'uncompressed_description_len': features[4],
+      'compressed_description_len': features[5],
+      'word_hashes': features[6:],
+    }
 
 
 class ModerationItem:

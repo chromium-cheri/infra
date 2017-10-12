@@ -91,3 +91,44 @@ def GenerateFeatures(summary, description, num_hashes):
   ret.extend(['%f' % f for f in feature_hashes])
   return ret
 
+
+def GenerateFeaturesRaw(summary, description, num_hashes):
+  """ Generates a vector of features for a given issue or comment.
+
+  Args:
+    summary: The summary text of the Issue.
+    description: The description of the Issue or the content of the Comment.
+    num_hashes: The number of feature hashes to generate.
+  """
+  # If we've been passed real unicode strings, convert them to just bytestrings.
+  if isinstance(summary, unicode):
+    summary = summary.encode('utf-8')
+  if isinstance(description, unicode):
+    description = description.encode('utf-8')
+
+  # Compression ratio lets us know how much repeated data there is.
+  uncompressed_summary_len = len(summary)
+  uncompressed_description_len = len(description)
+  compressed_summary_len = len(zlib.compress(summary))
+  compressed_description_len = len(zlib.compress(description))
+
+  # If hash features are requested, generate those instead of
+  # the raw text.
+  feature_hashes = _HashFeatures([summary, description], num_hashes)
+
+  urls = _ExtractUrls(description)
+  num_urls_feature = len(urls) if urls else 0
+  num_duplicate_urls_feature = len(urls) - len(list(set(urls)))
+
+  ret = [
+    num_urls_feature,
+    num_duplicate_urls_feature,
+    uncompressed_summary_len,
+    compressed_summary_len,
+    uncompressed_description_len,
+    compressed_description_len,
+   ]
+
+  ret.extend(feature_hashes)
+  return ret
+
