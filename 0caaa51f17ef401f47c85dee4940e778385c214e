@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6c9c6aa_cd06039d",
+        "filename": "appengine/monorail/services/spam_helpers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-10-12T18:16:53Z",
+      "side": 1,
+      "message": "If this is only called from this file and tests, you could name it _GenerateFeaturesRaw().",
+      "revId": "0caaa51f17ef401f47c85dee4940e778385c214e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "225dfe7c_e53990a0",
+        "filename": "appengine/monorail/services/spam_helpers.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-10-12T18:16:53Z",
+      "side": 1,
+      "message": "This might be cleaner if GenerateFeaturesRaw() returned two lists: one for int-type features and one for float-type features.  Then you could return [\u0027%s\u0027 % f for f in int_features] + [\u0027%f\u0027 %f for f in float_features].",
+      "revId": "0caaa51f17ef401f47c85dee4940e778385c214e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2f3248b_57605730",
+        "filename": "appengine/monorail/tools/spam/README.md",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-10-12T18:16:53Z",
+      "side": 1,
+      "message": "Can these long lines be word-wrapped? Just the English text, not the code examples.",
+      "revId": "0caaa51f17ef401f47c85dee4940e778385c214e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
