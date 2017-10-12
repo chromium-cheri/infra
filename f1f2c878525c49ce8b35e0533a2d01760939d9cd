@@ -46,6 +46,30 @@
       "revId": "f1f2c878525c49ce8b35e0533a2d01760939d9cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e65eaac_87bde88e",
+        "filename": "go/src/infra/tools/bugtemplate/templates/luci-registration.pb.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-10-12T17:15:43Z",
+      "side": 1,
+      "message": "No, it\u0027s the opposite.  If there is a prefix in square brackets or with a colon, that is kept.  E.g., summary \"[Label request] name of label\" or \"Speed: reason for slowdown\" then that prefix will be kept when the user starts typing in the summary field.  The colon form does not accept whitespace, so your example would need to be \"[Register LUCI Project] project ID\" or \"Register-LUCI-Project: project id\" to use that feature.",
+      "parentUuid": "5aa05d04_73153e58",
+      "range": {
+        "startLine": 1,
+        "startChar": 32,
+        "endLine": 1,
+        "endChar": 44
+      },
+      "revId": "f1f2c878525c49ce8b35e0533a2d01760939d9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
