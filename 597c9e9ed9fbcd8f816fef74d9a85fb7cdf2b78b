@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d5ec12f_3b874c2f",
+        "filename": "appengine/predator/scripts/run.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-12T23:11:55Z",
+      "side": 1,
+      "message": "Does this mean the value of app_id is \u0027google.com\u0027? in that case what do you expect out of ${app_id:11}?",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 35
+      },
+      "revId": "597c9e9ed9fbcd8f816fef74d9a85fb7cdf2b78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
