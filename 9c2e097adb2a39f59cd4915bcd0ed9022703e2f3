@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dc9ee70_b6afe029",
+        "filename": "appengine/findit/model/base_suspected_cl.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-12T17:16:41Z",
+      "side": 1,
+      "message": "Isn\u0027t the style ToDict (that\u0027s what I see in other classes like StructuredObject)?",
+      "range": {
+        "startLine": 124,
+        "startChar": 6,
+        "endLine": 124,
+        "endChar": 13
+      },
+      "revId": "9c2e097adb2a39f59cd4915bcd0ed9022703e2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1b98472_0022e29e",
+        "filename": "appengine/findit/model/base_suspected_cl.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-12T17:16:41Z",
+      "side": 1,
+      "message": "Same, should be ToDict()",
+      "range": {
+        "startLine": 125,
+        "startChar": 47,
+        "endLine": 125,
+        "endChar": 54
+      },
+      "revId": "9c2e097adb2a39f59cd4915bcd0ed9022703e2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
