@@ -1195,6 +1195,23 @@ function AddIssuesToHotlist(onResponse, opt_SelectedIssueRefs) {
   }
 }
 
+function RemoveIssueFromHotlist(onResponse, issueRef, hotlistId) {
+  let data = {
+    hotlist_ids: hotlistId,
+    issue_refs: issueRef,
+  }
+  CS_doPost('/hosting/removeFromHotlist.do', onResponse, data);
+}
+
+function AttachHotlistListeners(opt_hotlistIds) {
+  userIssueHotlistIds = opt_hotlistIds || userIssueHotlistsIds;
+  userIssueHotlistIds.forEach(id => {
+    $(`userHotlist_${id}`).addEventListener('click', function() {
+      RemoveIssueFromHotlist(onResponseUpdateUI, issueRef, id);
+    });
+  });
+}
+
 function createResponseMessage(response) {
   let message;
   if (response['missed'] && response['missed'].length > 0) {
@@ -1218,6 +1235,7 @@ function onResponseUpdateUI(event) {
     return;
   }
   var response = CS_parseJSON(xhr);
+
   var list = $('user-hotlists-list');
   while (list.firstChild) {
     list.removeChild(list.firstChild);
@@ -1225,12 +1243,20 @@ function onResponseUpdateUI(event) {
   for (var i = 0; i < response['allHotlistNames'].length; i++) {
     var url = response['allHotlistUrls'][i];
     var name = response['allHotlistNames'][i];
+    let id = response['allHotlistIds'][i];
     var hotlistLink = document.createElement('a');
     hotlistLink.setAttribute('href', url);
     hotlistLink.textContent = name;
     list.appendChild(hotlistLink);
+    let deleteIcon = document.createElement('span');
+    deleteIcon.textContent = '\u274c';
+    deleteIcon.id = `userHotlist_${id}`;
+    deleteIcon.classList.add('delete-hotlist');
+    list.appendChild(deleteIcon);
     list.appendChild(document.createElement('br'));
   }
+  AttachHotlistListeners(response['allHotlistIds']);
+
   message = createResponseMessage(response);
   $('user-hotlists').style.display = 'block';
   $('add-to-hotlist').style.display = 'none';

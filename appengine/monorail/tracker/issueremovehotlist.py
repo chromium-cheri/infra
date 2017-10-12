@@ -45,6 +45,7 @@ class RemoveFromHotlist(jsonfeed.JsonFeed):
     missed = []
     all_hotlist_names = []
     all_hotlist_urls = []
+    all_hotlist_ids = []
     removed_hotlist_names = []
     if issue_ids:
       issue_id = issue_ids[0]
@@ -65,6 +66,7 @@ class RemoveFromHotlist(jsonfeed.JsonFeed):
       all_hotlist_urls = [hotlist_helpers.GetURLOfHotlist(
           mr.cnxn, hotlist, self.services.user) for
                           hotlist in user_issue_hotlists]
+      all_hotlist_ids = [hotlist.hotlist_id for hotlist in user_issue_hotlists]
     if misses:
       missed = issue_ref
 
@@ -72,4 +74,5 @@ class RemoveFromHotlist(jsonfeed.JsonFeed):
         'missed': missed,
         'updatedHotlistNames': removed_hotlist_names,
         'allHotlistNames': all_hotlist_names,
-        'allHotlistUrls': all_hotlist_urls}
+        'allHotlistUrls': all_hotlist_urls,
+        'allHotlistIds': all_hotlist_ids}

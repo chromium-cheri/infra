@@ -74,6 +74,7 @@ class AddToHotlist(jsonfeed.JsonFeed):
 
     all_hotlist_names = []
     all_hotlist_urls = []
+    all_hotlist_ids = []
     if selected_iids:
       # For updating user's hotlist when adding issues via the issue
       # details page. selected_iids should only contain one issue in this case.
@@ -86,8 +87,10 @@ class AddToHotlist(jsonfeed.JsonFeed):
           mr.cnxn, hotlist, self.services.user) for
                           hotlist in user_issue_hotlists]
       all_hotlist_names = [hotlist.name for hotlist in user_issue_hotlists]
+      all_hotlist_ids = [hotlist.hotlist_id for hotlist in user_issue_hotlists]
     return {'missed': missed,  # missed issues
             'updatedHotlistNames': [h.name for h in added_hotlist_pbs],
             # names of hotlsits that issues were added to or new hotlist
             'allHotlistNames': all_hotlist_names,  # user's hotlists' names
-            'allHotlistUrls': all_hotlist_urls}  # user's hotlists' urls
+            'allHotlistUrls': all_hotlist_urls,  # user's hotlists' urls
+            'allHotlistIds': all_hotlist_ids}

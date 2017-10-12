@@ -5,6 +5,15 @@
          on the issue peek page.
 ]
 
+<style>
+  .delete-hotlist {
+    display: none;
+  }
+  .show-delete:hover .delete-hotlist{
+    display: inline;
+  }
+</style>
+
 <table cellspacing="0" cellpadding="0">
      <tr><th align="left" style="padding-right:.3em">Status:</th>
       <td width="100%">
@@ -239,12 +248,13 @@
     <br>
     <span id="user-hotlists" style=display:[if-any user_issue_hotlists]block[else]none[end]>
       <b>Your hotlists:</b>
-        <div id="user-hotlists-list">
+        <div id="user-hotlists-list" class="show-delete">
           [for user_issue_hotlists]
-            <a href="[user_issue_hotlists.url]">[user_issue_hotlists.name]</a><br>
+            <a href="[user_issue_hotlists.url]">[user_issue_hotlists.name]</a>
+	    <span class="delete-hotlist"  id="userHotlist_[user_issue_hotlists.hotlist_id]">&#10060</span><br>
           [end]
-          <br>
         </div>
+	<br>
     </span>
 
     [if-any logged_in_user]<a id="add-issue-to-hotlist">Add to hotlist</a><br>
@@ -322,5 +332,14 @@ runOnLoad(function() {
   });
   [end]
 
+  [if-any user_issue_hotlists]
+  window.issueRef = "[issue.project_name]:[issue.local_id]";
+  window.userIssueHotlistsIds = [[]
+    [for user_issue_hotlists]
+    "[user_issue_hotlists.hotlist_id]"[if-index user_issue_hotlists last][else],[end]
+    [end]
+  ];
+  AttachHotlistListeners();
+  [end]
 });
 </script>
