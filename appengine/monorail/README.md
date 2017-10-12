@@ -40,3 +40,4 @@ or edit the `Makefile` to add an entry for your AppEngine app ID. It is likely
 that you'll also want to edit many of the values in `settings.py`, which
 specify debug email addresses, instance counts, and default Google Storage
 buckets.
+Thu Oct 12 10:37:00 PDT 2017
