@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31053968_4df5d4ea",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-12T17:25:39Z",
+      "side": 1,
+      "message": "nit: you could do this on one line if you think it makes sense\n\nmatches \u003d [pattern.match(url) for pattern in _MASTER_URL_PATTERNS]",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 11
+      },
+      "revId": "821158ddc09abd40d7346f75002ecdb878809d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
