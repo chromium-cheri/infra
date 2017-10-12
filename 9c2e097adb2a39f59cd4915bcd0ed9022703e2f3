@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "b3e2c9fd_5417d28c",
+        "filename": "appengine/findit/model/base_suspected_cl.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-12T21:49:06Z",
+      "side": 1,
+      "message": "Can we add comment or docstring explaining that this is overloading the ndb.Model method?",
+      "parentUuid": "890707cb_784709dd",
+      "range": {
+        "startLine": 124,
+        "startChar": 6,
+        "endLine": 124,
+        "endChar": 13
+      },
+      "revId": "9c2e097adb2a39f59cd4915bcd0ed9022703e2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1b98472_0022e29e",
         "filename": "appengine/findit/model/base_suspected_cl.py",
         "patchSetId": 3
@@ -170,6 +194,29 @@
       "revId": "9c2e097adb2a39f59cd4915bcd0ed9022703e2f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc7ac61f_4fce5fb7",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-12T21:49:06Z",
+      "side": 1,
+      "message": "Do we really want two pieces of information in the same cell? If so, maybe we should have an else clause (if there is no try job status) to say that there is no tryjob status.\n\nOtherwise, put the slash inside the if clause, because there\u0027s nothing to divide if there is no try job status.",
+      "range": {
+        "startLine": 223,
+        "startChar": 12,
+        "endLine": 226,
+        "endChar": 23
+      },
+      "revId": "9c2e097adb2a39f59cd4915bcd0ed9022703e2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
