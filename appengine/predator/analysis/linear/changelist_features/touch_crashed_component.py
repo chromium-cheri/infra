@@ -82,10 +82,20 @@ class TouchCrashedComponentFeature(Feature):
                             reason=None,
                             changed_files=None)
 
+      reason = []
+      for crashed_component, match in matches.iteritems():
+        plural = len(match.touched_files) > 1
+
+        reason.append(
+            'Suspected changelist touched file%s associated with the component '
+            '%s, which we believe is related to this testcase based on '
+            'information in OWNERS files.' % (
+                's' if plural else '', crashed_component.value))
+
       return FeatureValue(
           name=self.name,
           value=1.0,
-          reason='\n'.join([str(match) for match in matches.itervalues()]),
+          reason=reason,
           changed_files=None)
 
     return FeatureValueGivenReport
