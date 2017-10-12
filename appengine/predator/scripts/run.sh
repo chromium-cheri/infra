@@ -157,7 +157,12 @@ deploy_for_prod() {
   echo "New version '${new_version}' of Predator was deployed to ${app_id}."
 
   app_console_url="https://pantheon.corp.google.com/appengine/versions?project=${app_id}"
-  local frontend_url="https://${new_version}-dot-${app_id}.appspot.com/"
+  if [[ ${app_id} == "google.com:"* ]]; then
+    local stripped_app_id = ${app_id:11}
+    local frontend_url = "https://${new_version}-dot-${stripped_app_id}.googleplex.com/"
+  else
+    local frontend_url="https://${new_version}-dot-${app_id}.appspot.com/"
+  fi
   echo "Please checkout the frontend ${frontend_url}, and verify that the new version works as expected."
   echo
   echo "Then press [ENTER] to confirm that the new version works as expected:"
