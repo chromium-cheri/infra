@@ -14,7 +14,7 @@ HTTP_CLIENT = HttpClientAppengine()
 
 
 def get_all_rotations():
-  status_code, content = HTTP_CLIENT.Get(ROTATIONS_URL)
+  status_code, content, _headers = HTTP_CLIENT.Get(ROTATIONS_URL)
   if status_code == 200:
     content = json.loads(content)
     today = time_util.GetPSTNow().date().isoformat()

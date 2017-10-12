@@ -23,6 +23,7 @@ class DummyHttpClient(retry_http_client.RetryHttpClient):
     self.requests = []
 
   def SetResponse(self, url, result):
+    assert len(result) == 3
     self.responses[url] = result
 
   def GetBackoff(self, *_):  # pragma: no cover
@@ -31,11 +32,11 @@ class DummyHttpClient(retry_http_client.RetryHttpClient):
 
   def _Get(self, url, _, headers):
     self.requests.append((url, None, headers))
-    return self.responses.get(url, (404, 'Not Found'))
+    return self.responses.get(url, (404, 'Not Found', {}))
 
   def _Post(self, url, data, _, headers):
     self.requests.append((url, data, headers))
-    return self.responses.get(url, (404, 'Not Found'))
+    return self.responses.get(url, (404, 'Not Found', {}))
 
   def _Put(self, *_):  # pragma: no cover
     pass
@@ -52,7 +53,7 @@ class RietveldTest(testing.AppengineTestCase):
 
   def testGetXsrfTokenSuccess(self):
     self.http_client.SetResponse('https://%s/xsrf_token' % self.server_hostname,
-                                 (200, 'abc'))
+                                 (200, 'abc', {}))
     self.assertEqual('abc', self.rietveld._GetXsrfToken())
     self.assertEqual(1, len(self.http_client.requests))
     _, _, headers = self.http_client.requests[0]
@@ -60,7 +61,7 @@ class RietveldTest(testing.AppengineTestCase):
 
   def testGetXsrfTokenFailure(self):
     self.http_client.SetResponse('https://%s/xsrf_token' % self.server_hostname,
-                                 (302, 'login'))
+                                 (302, 'login', {}))
     self.assertIsNone(self.rietveld._GetXsrfToken())
 
   def testEncodeMultipartFormDataOfEmptyFormFields(self):
@@ -87,8 +88,8 @@ class RietveldTest(testing.AppengineTestCase):
     message_publish_url = 'https://%s/%s/publish' % (self.server_hostname,
                                                      change_id)
     self.http_client.SetResponse('https://%s/xsrf_token' % self.server_hostname,
-                                 (200, 'abc'))
-    self.http_client.SetResponse(message_publish_url, (200, 'OK'))
+                                 (200, 'abc', {}))
+    self.http_client.SetResponse(message_publish_url, (200, 'OK', {}))
     self.assertTrue(self.rietveld.PostMessage(change_id, 'message'))
     self.assertEqual(2, len(self.http_client.requests))
 
@@ -97,8 +98,8 @@ class RietveldTest(testing.AppengineTestCase):
     message_publish_url = 'https://%s/%s/publish' % (self.server_hostname,
                                                      change_id)
     self.http_client.SetResponse('https://%s/xsrf_token' % self.server_hostname,
-                                 (302, 'login'))
-    self.http_client.SetResponse(message_publish_url, (200, 'OK'))
+                                 (302, 'login', {}))
+    self.http_client.SetResponse(message_publish_url, (200, 'OK', {}))
     self.assertFalse(self.rietveld.PostMessage(change_id, 'message'))
     self.assertEqual(1, len(self.http_client.requests))
 
@@ -107,14 +108,14 @@ class RietveldTest(testing.AppengineTestCase):
     message_publish_url = 'https://%s/%s/publish' % (self.server_hostname,
                                                      change_id)
     self.http_client.SetResponse('https://%s/xsrf_token' % self.server_hostname,
-                                 (200, 'abc'))
-    self.http_client.SetResponse(message_publish_url, (404, 'Error'))
+                                 (200, 'abc', {}))
+    self.http_client.SetResponse(message_publish_url, (404, 'Error', {}))
     self.assertFalse(self.rietveld.PostMessage(change_id, 'message'))
     self.assertEqual(2, len(self.http_client.requests))
 
   @mock.patch.object(Rietveld, '_SendPostRequest')
   def testCreateRevertSuccess(self, mocked_SendPostRequest):
-    mocked_SendPostRequest.side_effect = [(200, '1234')]
+    mocked_SendPostRequest.side_effect = [(200, '1234', {})]
     change_id = self.rietveld.CreateRevert('reason', 1222, 20001)
     self.assertEqual('1234', change_id)
     mocked_SendPostRequest.assert_called_once_with('/api/1222/20001/revert', {
@@ -125,7 +126,7 @@ class RietveldTest(testing.AppengineTestCase):
 
   @mock.patch.object(Rietveld, '_SendPostRequest')
   def testCreateRevertFail(self, mocked_SendPostRequest):
-    mocked_SendPostRequest.side_effect = [(404, 'error')]
+    mocked_SendPostRequest.side_effect = [(404, 'error', {})]
     change_id = self.rietveld.CreateRevert('reason', 1222, 20001)
     self.assertIsNone(change_id)
     mocked_SendPostRequest.assert_called_once_with('/api/1222/20001/revert', {
@@ -142,13 +143,13 @@ class RietveldTest(testing.AppengineTestCase):
     revert_change_id = '2713613003'
     with open(
         os.path.join(os.path.dirname(__file__), 'testissuedetails.json')) as f:
-      response = 200, f.read()
+      response = 200, f.read(), {}
     self.http_client.SetResponse('%s/api/%s?messages=true' %
                                  (rietveld_url, change_id), response)
     with open(
         os.path.join(os.path.dirname(__file__),
                      'reverttestissuedetails.json')) as f:
-      response = 200, f.read()
+      response = 200, f.read(), {}
     self.http_client.SetResponse('%s/api/%s?messages=true' %
                                  (rietveld_url, revert_change_id), response)
     cl_info = self.rietveld.GetClDetails(change_id)
@@ -232,7 +233,7 @@ class RietveldTest(testing.AppengineTestCase):
     with open(
         os.path.join(os.path.dirname(__file__),
                      'manualtestissuedetails.json')) as f:
-      response = 200, f.read()
+      response = 200, f.read(), {}
     self.http_client.SetResponse('%s/api/%s?messages=true' %
                                  (rietveld_url, change_id), response)
     cl_info = self.rietveld.GetClDetails(change_id)
@@ -241,13 +242,13 @@ class RietveldTest(testing.AppengineTestCase):
 
   @mock.patch('infra_api_clients.codereview.rietveld.Rietveld._SendPostRequest')
   def testAddReviewersNewReviewer(self, mock_send):
-    mock_send.return_value = (200, 'OK')
+    mock_send.return_value = (200, 'OK', {})
     rietveld_url = 'https://server.host.name'
     change_id = '2713613003'
     with open(
         os.path.join(os.path.dirname(__file__),
                      'reverttestissuedetails.json')) as f:
-      response = 200, f.read()
+      response = 200, f.read(), {}
     self.http_client.SetResponse('%s/api/%s?messages=true' %
                                  (rietveld_url, change_id), response)
     self.rietveld.AddReviewers(change_id, ['dummy@dummy.com'])

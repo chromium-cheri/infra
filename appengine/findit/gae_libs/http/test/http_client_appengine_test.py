@@ -40,7 +40,7 @@ class HttpClientAppengineTest(unittest.TestCase):
     mocked_fetch.side_effect = [
         _Result(status_code=200, content='OK', headers={})
     ]
-    status_code, content = client.Get(
+    status_code, content, _headers = client.Get(
         'https://test', None, timeout, headers=headers)
 
     self.assertEqual(200, status_code)
@@ -56,9 +56,8 @@ class HttpClientAppengineTest(unittest.TestCase):
         follow_redirects=True,
         validate_certificate=True)
 
-  @mock.patch.object(
-      http_client_appengine.auth_util.Authenticator,
-      'GetHttpHeadersFor',
+  @mock.patch(
+      'gae_libs.http.auth_util.Authenticator.GetHttpHeadersFor',
       return_value={'auth': 'key'})
   @mock.patch.object(http_client_appengine.urlfetch, 'fetch')
   def testPost(self, mocked_fetch, mocked_GetHttpHeadersFor):
@@ -69,7 +68,7 @@ class HttpClientAppengineTest(unittest.TestCase):
         _Result(status_code=500, content='E', headers={}),
         _Result(status_code=200, content='P', headers={})
     ]
-    status_code, content = client.Post(
+    status_code, content, _headers = client.Post(
         'https://test', 'data', timeout, headers=headers)
 
     self.assertEqual(200, status_code)
@@ -98,7 +97,7 @@ class HttpClientAppengineTest(unittest.TestCase):
     mocked_fetch.side_effect = [
         _Result(status_code=200, content='OK', headers={'n': 'v'})
     ]
-    status_code, content = client.Put(
+    status_code, content, _headers = client.Put(
         'https://test', 'data', timeout, headers=headers)
 
     self.assertEqual(200, status_code)
@@ -126,7 +125,7 @@ class HttpClientAppengineTest(unittest.TestCase):
     mocked_fetch.side_effect = [
         _Result(status_code=200, content='OK', headers={})
     ]
-    status_code, content = client.Get(
+    status_code, content, _headers = client.Get(
         'https://test', None, timeout, headers=headers)
 
     self.assertEqual(200, status_code)

@@ -180,7 +180,7 @@ def TriggerTryJobs(try_jobs, notification_id=''):
   }
 
   for try_job in try_jobs:
-    status_code, content = HttpClientAppengine().Put(
+    status_code, content, _headers = HttpClientAppengine().Put(
         _BUILDBUCKET_PUT_GET_ENDPOINT,
         json.dumps(try_job.ToBuildbucketRequest(notification_id)),
         headers=headers)
@@ -211,7 +211,7 @@ def GetTryJobs(build_ids):
   }
 
   for build_id in build_ids:
-    status_code, content = HttpClientAppengine().Get(
+    status_code, content, _headers = HttpClientAppengine().Get(
         _BUILDBUCKET_PUT_GET_ENDPOINT + '/' + build_id, headers=headers)
     if status_code == 200:  # pragma: no cover
       json_results.append(json.loads(content))

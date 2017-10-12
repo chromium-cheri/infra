@@ -24,7 +24,7 @@ class DummyHttpClient(retry_http_client.RetryHttpClient):
     query = urlparse.parse_qs(url.query)
     status_string = query.get('status', ['404'])[0]  # parse_qs returns a list.
     content = query.get('content', [''])[0]  # Ditto.
-    return int(status_string), content
+    return int(status_string), content, {}
 
   def _Post(self, url, data, timeout_seconds, headers=None):
     raise NotImplementedError('Post not supported')
@@ -36,17 +36,31 @@ class InterceptorTest(testing.AppengineTestCase):
   def testNoException(self, mock_logging):
     client = DummyHttpClient()
     url = 'https://test.com/help?status=200&content=hello'
-    status, content = client.Get(url)
+    status, content, headers = client.Get(url)
     self.assertEqual(status, 200)
     self.assertEqual(content, 'hello')
-    mock_logging.assert_called_once_with('got response %d for url %s', 200, url)
+    self.assertIsInstance(headers, dict)
+    mock_logging.assert_called_once_with('got response status 200 for url %s',
+                                         url)
+
+  @mock.patch.object(logging, 'info')
+  def testNoExceptionHttpError(self, mock_logging):
+    client = DummyHttpClient()
+    url = 'https://test.com/help?status=404&content=Not_Found'
+    status, content, headers = client.Get(url)
+    self.assertEqual(status, 404)
+    self.assertEqual(content, 'Not_Found')
+    self.assertIsInstance(headers, dict)
+    mock_logging.assert_called_once_with(
+        'request to %s responded with %d http status and headers %s', url, 404,
+        '{}')
 
   @mock.patch.object(logging, 'warning')
   def testWithException(self, mock_logging):
     client = DummyHttpClient()
     url = 'https://test.com/'
     with self.assertRaises(NotImplementedError):
-      _status, _content = client.Post(url, {})
+      _status, _content, _headers = client.Post(url, {})
     mock_logging.assert_called_once_with('got exception %s("%s") for url %s',
                                          NotImplementedError,
                                          'Post not supported', url)
@@ -56,7 +70,7 @@ class InterceptorTest(testing.AppengineTestCase):
     client = DummyHttpClient()
     url = 'https://test.com/'
     with self.assertRaises(NotImplementedError):
-      _status, _content = client.Post(url, {}, max_retries=1)
+      _status, _content, _headers = client.Post(url, {}, max_retries=1)
     mock_logging.assert_called_once_with('got exception %s("%s") for url %s',
                                          NotImplementedError,
                                          'Post not supported', url)

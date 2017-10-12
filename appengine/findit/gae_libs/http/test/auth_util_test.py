@@ -138,9 +138,10 @@ class AuthUtilTest(unittest.TestCase):
     class HeaderReturningHttpClient(http_client_appengine.HttpClientAppengine):
 
       def _Get(self, _url, _timeout_seconds, headers):
-        return 200, json.dumps(headers)
+        return 200, json.dumps(headers), {}
 
     client = HeaderReturningHttpClient(
         interceptor=auth_util.AuthenticatingInterceptor())
-    _status, content = client.Get('https://codereview.chromium.org/api')
+    _status, content, _headers = client.Get(
+        'https://codereview.chromium.org/api')
     self.assertEqual('{"Authorization": "Bearer abc"}', content)

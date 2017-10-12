@@ -63,7 +63,7 @@ def _RetrieveTreeStatus(tree_name, start_time, end_time=None):
     # Tree status app treats startTime as the end of the time range.
     params['startTime'] = time_util.ConvertToTimestamp(end_time)
   http_client = HttpClientAppengine()
-  status_code, content = http_client.Get(url, params=params)
+  status_code, content, _headers = http_client.Get(url, params=params)
   if status_code == 200:
     all_statuses = map(_CreateTreeStatus, json.loads(content))
     all_statuses.sort(key=lambda s: s.time)

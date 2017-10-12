@@ -51,7 +51,7 @@ class CollectTreeClosuresTest(TestCase):
         'message': 'm1',
         'general_state': 'open',
         'username': 'test@chromium.org',
-    }]))]
+    }]), {})]
     statuses = collect_tree_closures._RetrieveTreeStatus(
         'chromium', datetime(2017, 03, 31))
     self.assertEqual(1, len(statuses))
@@ -70,7 +70,7 @@ class CollectTreeClosuresTest(TestCase):
 
   @mock.patch.object(collect_tree_closures.HttpClientAppengine, 'Get')
   def testRetrieveTreeStatusFailure(self, mocked_Get):
-    mocked_Get.side_effect = [(400, 'error')]
+    mocked_Get.side_effect = [(400, 'error', {})]
     statuses = collect_tree_closures._RetrieveTreeStatus(
         'chromium', datetime(2017, 03, 31), end_time=datetime(2017, 04, 01))
 
@@ -205,8 +205,8 @@ class CollectTreeClosuresTest(TestCase):
       collect_tree_closures, '_DetectTreeClosureForTree', return_value=2)
   def testGetWithoutStartTime(self, mocked_detect_fun, mocked_retrive_fun,
                               mocked_check_fun):
-    response = self.test_app.get('/collect-tree-closures',
-                                 headers={'X-AppEngine-Cron': 'true'})
+    response = self.test_app.get(
+        '/collect-tree-closures', headers={'X-AppEngine-Cron': 'true'})
     self.assertEquals(200, response.status_int)
     expected_result = {'chromium': 2}
     self.assertEqual(expected_result, response.json_body)
