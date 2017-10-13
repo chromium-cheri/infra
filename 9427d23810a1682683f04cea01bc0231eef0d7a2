@@ -22,6 +22,30 @@
       "revId": "9427d23810a1682683f04cea01bc0231eef0d7a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0846e2e3_4972a6f8",
+        "filename": "go/src/infra/appengine/tree-status/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-10-13T17:44:43Z",
+      "side": 1,
+      "message": "Fixed, thanks!",
+      "parentUuid": "8168e489_5c23ed7a",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "9427d23810a1682683f04cea01bc0231eef0d7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
