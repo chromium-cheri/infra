@@ -14,6 +14,8 @@ import (
 	"strings"
 	"time"
 
+	"google.golang.org/appengine"
+
 	"infra/appengine/sheriff-o-matic/som/model"
 	"infra/monorail"
 
@@ -216,6 +218,7 @@ func PostAnnotationsHandler(ctx *router.Context) {
 	}
 
 	needRefresh := false
+	c = appengine.WithContext(c, r)
 	// The annotation probably doesn't exist if we're adding something.
 	data := bytes.NewReader([]byte(*req.Data))
 	if action == "add" {
