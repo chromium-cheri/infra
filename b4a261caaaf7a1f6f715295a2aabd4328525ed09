@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac33143a_5df6453c",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-13T06:19:22Z",
+      "side": 1,
+      "message": "How will failures in these asserts be handled? Will they show up as 500s?",
+      "revId": "b4a261caaaf7a1f6f715295a2aabd4328525ed09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e60462d_0bd08dfd",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-13T06:19:22Z",
+      "side": 1,
+      "message": "Should there be 2 newlines here? Not sure if it\u0027s just Gerrit formatting.",
+      "revId": "b4a261caaaf7a1f6f715295a2aabd4328525ed09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
