@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d344b0aa_b4c13912",
+        "filename": "go/src/infra/appengine/shared/demo/user-id_demo.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-10-13T00:24:43Z",
+      "side": 1,
+      "message": "Added TODO.",
+      "parentUuid": "61229f7c_edc461ee",
+      "range": {
+        "startLine": 8,
+        "startChar": 68,
+        "endLine": 8,
+        "endChar": 78
+      },
+      "revId": "2632111bb4b5676f6fb934dd1f57a7ab62ebd65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ba74480_d114dddf",
         "filename": "go/src/infra/appengine/shared/elements/user-id.html",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-10-12T22:20:24Z",
       "side": 1,
       "message": "I think you can replace all of this with a single cloning operation:\nlet user \u003d Object.assign({}, this.user);",
+      "range": {
+        "startLine": 108,
+        "startChar": 19,
+        "endLine": 111,
+        "endChar": 70
+      },
+      "revId": "2632111bb4b5676f6fb934dd1f57a7ab62ebd65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faee8204_0a4ba1cb",
+        "filename": "go/src/infra/appengine/shared/elements/user-id.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-10-13T00:24:43Z",
+      "side": 1,
+      "message": "This element has no \u0027user\u0027 property.\nI considered it. \nBut I\u0027m not sure if it\u0027s better to keep all the properties separate and allow users to provide any information they want\nOr if it\u0027s better to require users to put all the information in an object before passing it to this element.\nWDYT?",
+      "parentUuid": "6ba74480_d114dddf",
       "range": {
         "startLine": 108,
         "startChar": 19,
