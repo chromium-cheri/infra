@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d5eab7d_2a468d3c",
+        "filename": "cr-buildbucket-dev.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-13T19:59:26Z",
+      "side": 1,
+      "message": "does this exist on chromium-swarm-dev?",
+      "range": {
+        "startLine": 23,
+        "startChar": 24,
+        "endLine": 23,
+        "endChar": 37
+      },
+      "revId": "05f8f84031775f74c56d74df6a17c29cebb4b6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
