@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0e9fd2a_10205e1c",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-13T05:27:49Z",
+      "side": 1,
+      "message": "this is based on https://chrome-internal.googlesource.com/infra/puppet/+/master/puppetm/etc/puppet/modules/chrome_infra/templates/setup/gitconfig.erb\n\nI removed parameters that we leave at their default values (like core.filemode).\n\nI have fear that eventually we may need to extend this to support all cases here: https://chrome-internal.googlesource.com/infra/puppet/+/master/puppetm/etc/puppet/hieradata/default.yaml#137\n\n:(\n\nBut should be good enough for now.",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 18
+      },
+      "revId": "1b266801d50e1beb31809a93cc04f333aabfc32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
