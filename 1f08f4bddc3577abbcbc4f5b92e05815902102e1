@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bafedf15_390b7ad2",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-13T17:55:02Z",
+      "side": 1,
+      "message": "Because without it:\n\n\u003e git ls-remote https://chromium.googlesource.com/a/infra/infra refs/heads/*\nfatal: remote error: Git repository not found\n\nBecause it unrolls it into /a/a/infra/infra",
+      "parentUuid": "fb842dc9_9218a10c",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "1f08f4bddc3577abbcbc4f5b92e05815902102e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab8048c8_11acda89",
         "filename": "go/src/infra/tools/kitchen/git.go",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2017-10-13T14:36:27Z",
       "side": 1,
       "message": "I\u0027ve just tried to clone with http:// and it worked\ndon\u0027t know if it actually used http and not https, but can we add http:// URLs here too?",
+      "revId": "1f08f4bddc3577abbcbc4f5b92e05815902102e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99748ae7_c246208d",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-13T17:55:02Z",
+      "side": 1,
+      "message": "Gerrit redirects to https:// already. Also we shouldn\u0027t have http:// anywhere in the source code. If we do and it hits anonymous quota: good, the sooner it breaks the better.",
+      "parentUuid": "ab8048c8_11acda89",
       "revId": "1f08f4bddc3577abbcbc4f5b92e05815902102e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "3718ecb4_b336ad40",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-13T17:55:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6fe7fba_b83dee34",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 17
+      },
+      "revId": "1f08f4bddc3577abbcbc4f5b92e05815902102e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8abb62d_fc6b3523",
         "filename": "go/src/infra/tools/kitchen/git.go",
         "patchSetId": 2
@@ -85,6 +151,30 @@
       "revId": "1f08f4bddc3577abbcbc4f5b92e05815902102e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63638255_6a443fcc",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-13T17:55:02Z",
+      "side": 1,
+      "message": "Done. gitConfig struct was introduced in later refactoring, and I forgot that I can just pass it here :)",
+      "parentUuid": "c8abb62d_fc6b3523",
+      "range": {
+        "startLine": 73,
+        "startChar": 33,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "1f08f4bddc3577abbcbc4f5b92e05815902102e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
