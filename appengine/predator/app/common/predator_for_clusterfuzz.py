@@ -109,7 +109,7 @@ class PredatorForClusterfuzz(PredatorApp):
     }
 
   def MessageToTryBot(self, analysis):
-    """Gets messages to push to try bot topic."""
+    """Gets log to push to try bot topic."""
     regression_ranges = []
     dep_rolls = (analysis.dependency_rolls.itervalues()
                  if analysis.dependency_rolls else [])
