@@ -1222,9 +1222,9 @@ function onResponseUpdateUI(event) {
   while (list.firstChild) {
     list.removeChild(list.firstChild);
   }
-  for (var i = 0; i < response['allHotlistNames'].length; i++) {
-    var url = response['allHotlistUrls'][i];
-    var name = response['allHotlistNames'][i];
+  for (var i = 0; i < response['issueHotlistNames'].length; i++) {
+    var url = response['issueHotlistUrls'][i];
+    var name = response['issueHotlistNames'][i];
     var hotlistLink = document.createElement('a');
     hotlistLink.setAttribute('href', url);
     hotlistLink.textContent = name;
