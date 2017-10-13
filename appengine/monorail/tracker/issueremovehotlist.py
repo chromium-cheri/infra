@@ -26,13 +26,12 @@ class RemoveFromHotlist(jsonfeed.JsonFeed):
               'You are not allowed to edit hotlist %s' % hotlist.name)
 
   def HandleRequest(self, mr):
-    if len(mr.issue_refs) != 1 or len(mr.hotlist_ids) != 1:
+    if len(mr.issue_refs) != 1:
       logging.error(
-          'Wrong number of issues/hotlists: issues: %s, hotlists: %s.' % (
-              mr.issue_refs, mr.hotlist_ids))
-      self.abort(400, 'only one issue and one hotlist can be given.')
+          'wrong number of issues, issues: %s' % (
+              mr.issue_refs))
+      self.abort(400, 'only one issue can be given')
 
-    hotlist_id = mr.hotlist_ids[0]
     issue_ref = mr.issue_refs[0]
     issue_split = issue_ref.split(':')
     issue_tuple_ref = (issue_split[0], int(issue_split[1]))
@@ -43,33 +42,36 @@ class RemoveFromHotlist(jsonfeed.JsonFeed):
 
     # The returned values must all be arrays.
     missed = []
-    all_hotlist_names = []
-    all_hotlist_urls = []
-    removed_hotlist_names = []
+    user_issue_hotlists = []
+    user_remaining_hotlists = []
+    removed_hotlist_pbs = []
     if issue_ids:
       issue_id = issue_ids[0]
-      self.services.features.RemoveIssueFromHotlist(
-          mr.cnxn, hotlist_id, issue_id)
+      for hotlist_id in mr.hotlist_ids:
+        self.services.features.RemoveIssueFromHotlist(
+            mr.cnxn, hotlist_id, issue_id)
 
-      removed_hotlist_pb = self.services.features.GetHotlist(
-          mr.cnxn, hotlist_id)
-      removed_hotlist_names = [removed_hotlist_pb.name]
+      removed_hotlist_pbs = [self.services.features.GetHotlist(
+          mr.cnxn, hotlist_id) for hotlist_id in mr.hotlist_ids]
 
-      user_issue_hotlists = list(
-          set(self.services.features.GetHotlistsByUserID(
-              mr.cnxn, mr.auth.user_id)) &
-          set(self.services.features.GetHotlistsByIssueID(
-              mr.cnxn, issue_id)))
+      user_hotlists = self.services.features.GetHotlistsByUserID(
+          mr.cnxn, mr.auth.user_id)
+      user_issue_hotlists = list(set(user_hotlists) & set(
+          self.services.features.GetHotlistsByIssueID(mr.cnxn, issue_id)))
 
-      all_hotlist_names = [hotlist.name for hotlist in user_issue_hotlists]
-      all_hotlist_urls = [hotlist_helpers.GetURLOfHotlist(
-          mr.cnxn, hotlist, self.services.user) for
-                          hotlist in user_issue_hotlists]
+      user_remaining_hotlists = list(set(user_hotlists).difference(
+          set(user_issue_hotlists)))
+
     if misses:
       missed = issue_ref
 
     return {
         'missed': missed,
-        'updatedHotlistNames': removed_hotlist_names,
-        'allHotlistNames': all_hotlist_names,
-        'allHotlistUrls': all_hotlist_urls}
+        'updatedHotlistNames': [h.name for h in removed_hotlist_pbs],
+        'issueHotlistIds': [h.hotlist_id for h in user_issue_hotlists],
+        'issueHotlistNames': [h.name for h in user_issue_hotlists],
+        'issueHotlistUrls': [hotlist_helpers.GetURLOfHotlist(
+            mr.cnxn, hotlist, self.services.user) for
+                             hotlist in user_issue_hotlists],
+        'remainingHotlistNames': [h.name for h in user_remaining_hotlists],
+        'remainingHotlistIds': [h.hotlist_id for h in user_remaining_hotlists]}

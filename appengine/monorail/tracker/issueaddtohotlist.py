@@ -72,22 +72,30 @@ class AddToHotlist(jsonfeed.JsonFeed):
     added_hotlist_pbs = [self.services.features.GetHotlist(
         mr.cnxn, hotlist_id) for hotlist_id in hotlist_ids]
 
-    all_hotlist_names = []
-    all_hotlist_urls = []
+    user_issue_hotlists = []
+    user_remaining_hotlists = []
     if selected_iids:
       # For updating user's hotlist when adding issues via the issue
       # details page. selected_iids should only contain one issue in this case.
-      user_issue_hotlists = list(
-          set(self.services.features.GetHotlistsByUserID(
-              mr.cnxn, mr.auth.user_id)) &
-          set(self.services.features.GetHotlistsByIssueID(
+      user_hotlists = self.services.features.GetHotlistsByUserID(
+          mr.cnxn, mr.auth.user_id)
+
+      user_issue_hotlists = list(set(user_hotlists) & set(
+          self.services.features.GetHotlistsByIssueID(
               mr.cnxn, selected_iids[0])))
-      all_hotlist_urls = [hotlist_helpers.GetURLOfHotlist(
-          mr.cnxn, hotlist, self.services.user) for
-                          hotlist in user_issue_hotlists]
-      all_hotlist_names = [hotlist.name for hotlist in user_issue_hotlists]
+
+      user_remaining_hotlists = list(
+          set(user_hotlists).difference(set(user_issue_hotlists)))
+
     return {'missed': missed,  # missed issues
+            # names of hotlists that issues were added to or a new hotlist
             'updatedHotlistNames': [h.name for h in added_hotlist_pbs],
-            # names of hotlsits that issues were added to or new hotlist
-            'allHotlistNames': all_hotlist_names,  # user's hotlists' names
-            'allHotlistUrls': all_hotlist_urls}  # user's hotlists' urls
+            'issueHotlistIds': [h.hotlist_id for h in user_issue_hotlists],
+            'issueHotlistNames': [h.name for h in user_issue_hotlists],
+            'issueHotlistUrls': [hotlist_helpers.GetURLOfHotlist(
+                mr.cnxn, hotlist, self.services.user) for
+                                 hotlist in user_issue_hotlists],
+            'remainingHotlistNames': [h.name for h in user_remaining_hotlists],
+            'remainingHotlistIds': [h.hotlist_id for h in
+                                    user_remaining_hotlists]
+    }
