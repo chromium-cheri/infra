@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb842dc9_9218a10c",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-13T14:36:27Z",
+      "side": 1,
+      "message": "why is this needed?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "1f08f4bddc3577abbcbc4f5b92e05815902102e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab8048c8_11acda89",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-13T14:36:27Z",
+      "side": 1,
+      "message": "I\u0027ve just tried to clone with http:// and it worked\ndon\u0027t know if it actually used http and not https, but can we add http:// URLs here too?",
+      "revId": "1f08f4bddc3577abbcbc4f5b92e05815902102e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6fe7fba_b83dee34",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-13T14:36:27Z",
+      "side": 1,
+      "message": "gitConfig",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 17
+      },
+      "revId": "1f08f4bddc3577abbcbc4f5b92e05815902102e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8abb62d_fc6b3523",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-13T14:36:27Z",
+      "side": 1,
+      "message": "uhm, why not pass gc itself? why else all of its fields are public?",
+      "range": {
+        "startLine": 73,
+        "startChar": 33,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "1f08f4bddc3577abbcbc4f5b92e05815902102e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
