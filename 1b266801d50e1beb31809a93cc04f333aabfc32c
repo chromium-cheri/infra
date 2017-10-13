@@ -22,6 +22,30 @@
       "revId": "1b266801d50e1beb31809a93cc04f333aabfc32c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7555044b_5d6e1820",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-13T17:58:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d0e9fd2a_10205e1c",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 18
+      },
+      "revId": "1b266801d50e1beb31809a93cc04f333aabfc32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3232eb5e_4d4c8f3c",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-13T17:58:47Z",
+      "side": 1,
+      "message": "lol\nplease add a comment about that, this is not obvious\nlooks like you can use # or ; for comments in .gitconfig",
+      "parentUuid": "bafedf15_390b7ad2",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "1f08f4bddc3577abbcbc4f5b92e05815902102e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab8048c8_11acda89",
         "filename": "go/src/infra/tools/kitchen/git.go",
         "patchSetId": 2
@@ -81,6 +105,24 @@
       "revId": "1f08f4bddc3577abbcbc4f5b92e05815902102e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "089f4e47_33c2914b",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-13T17:58:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99748ae7_c246208d",
+      "revId": "1f08f4bddc3577abbcbc4f5b92e05815902102e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
