@@ -93,6 +93,30 @@
       "revId": "2632111bb4b5676f6fb934dd1f57a7ab62ebd65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d898b7d_7b4415e2",
+        "filename": "go/src/infra/appengine/shared/elements/user-id.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-13T00:30:35Z",
+      "side": 1,
+      "message": "oh, duh I see what\u0027s going on here now. This is fine, forget the Object.assign suggestion.\n\nIn principle, it\u0027s probably best to keep the Web Component property types as simple as we can. The fewer assumptions we make about the importing application\u0027s data structures, the better.",
+      "parentUuid": "faee8204_0a4ba1cb",
+      "range": {
+        "startLine": 108,
+        "startChar": 19,
+        "endLine": 111,
+        "endChar": 70
+      },
+      "revId": "2632111bb4b5676f6fb934dd1f57a7ab62ebd65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
