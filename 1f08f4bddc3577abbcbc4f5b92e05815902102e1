@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "d926d3bd_4e2b2321",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-13T18:35:39Z",
+      "side": 1,
+      "message": "Added it in Go code. There\u0027s no good place for it in the template.",
+      "parentUuid": "3232eb5e_4d4c8f3c",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "1f08f4bddc3577abbcbc4f5b92e05815902102e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab8048c8_11acda89",
         "filename": "go/src/infra/tools/kitchen/git.go",
         "patchSetId": 2
