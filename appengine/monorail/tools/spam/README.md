@@ -123,8 +123,8 @@ gcloud ml-engine versions set-default $VERSION --model spam
 
 ## Submit a prediction
 
-Use the script [`test_prediction.py`](test_prediction.py) to make predictions
-from the command line. It will prompt for a subject and content.
+Use the `spam.py` script to make predictions from the command line.
+It will prompt for a subject and content.
 
 ```sh
 $ ./spam.py predict
