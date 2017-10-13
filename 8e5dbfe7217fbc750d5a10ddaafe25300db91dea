@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6065e0cd_2b5c2bd6",
+        "filename": "cr-buildbucket-dev.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-10-13T19:49:16Z",
+      "side": 1,
+      "message": "i have to fix this too :(",
+      "range": {
+        "startLine": 23,
+        "startChar": 18,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "8e5dbfe7217fbc750d5a10ddaafe25300db91dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "500f63c0_29b3eb78",
+        "filename": "luci-scheduler-dev.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-10-13T19:49:16Z",
+      "side": 1,
+      "message": "ci\n\ni\u0027ve renamed it ~30 mins ago.",
+      "revId": "8e5dbfe7217fbc750d5a10ddaafe25300db91dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
