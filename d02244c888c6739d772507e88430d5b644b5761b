@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55567508_5f0e4873",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-14T01:54:05Z",
+      "side": 1,
+      "message": "for the reference, here\u0027s its full content (grabbed from corresponding CIPD package):\n\n[core]\n  symlinks \u003d false\n  autocrlf \u003d false\n  filemode \u003d false\n  preloadindex \u003d true\n  fscache \u003d true\n[color]\n  diff \u003d auto\n  status \u003d auto\n  branch \u003d auto\n  interactive \u003d true\n[pack]\n  packSizeLimit \u003d 2g\n[help]\n  format \u003d html\n[http]\n  sslCAinfo \u003d /ssl/certs/ca-bundle.crt\n[diff \"astextplain\"]\n  textconv \u003d astextplain\n[rebase]\n  autosquash \u003d true\n[filter \"lfs\"]\n  clean \u003d git-lfs clean -- %f\n  smudge \u003d git-lfs smudge -- %f\n  required \u003d true\n  process \u003d git-lfs filter-process\n[credential]\n  helper \u003d manager\n\nThe whole point of this CL is to get rid of last 2 lines :\u0027( I decided it\u0027s better to do this way in Kitchen, instead of modifying git CIPD package (it is used by developers too, maybe they use default credential helper).",
+      "range": {
+        "startLine": 37,
+        "startChar": 44,
+        "endLine": 37,
+        "endChar": 79
+      },
+      "revId": "d02244c888c6739d772507e88430d5b644b5761b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
