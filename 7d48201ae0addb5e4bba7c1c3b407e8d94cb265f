@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b380c272_f1e098db",
+        "filename": "infra/libs/git2/test/repo_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-16T19:35:59Z",
+      "side": 1,
+      "message": "as I said in the bug, this is essentially a hack since it breaks gitwrapper abstraction layer. We can modify gitwrapper to be smarter, but I decided to go with the hack instead, since tests that modify HOME for git are testing a feature (custom .netrc) that is being replaced in LUCI with another approach (per-task service accounts).",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 50
+      },
+      "revId": "7d48201ae0addb5e4bba7c1c3b407e8d94cb265f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
