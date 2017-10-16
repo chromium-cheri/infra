@@ -271,7 +271,7 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
     data_point = DataPoint()
     data_point.build_number = int(build_number)
     data_point.pass_rate = success_rate
-    data_point.task_id = '1'
+    data_point.task_ids = ['1']
     analysis.data_points.append(data_point)
     analysis.status = analysis_status.COMPLETED
     analysis.suspected_flake_build_number = 100
