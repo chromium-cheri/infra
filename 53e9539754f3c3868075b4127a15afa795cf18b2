@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58fee707_1843bf9d",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-10-16T22:43:56Z",
+      "side": 1,
+      "message": "hm... is catch/raise here a good idea? Why not just let it go?",
+      "range": {
+        "startLine": 149,
+        "startChar": 6,
+        "endLine": 150,
+        "endChar": 72
+      },
+      "revId": "53e9539754f3c3868075b4127a15afa795cf18b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
