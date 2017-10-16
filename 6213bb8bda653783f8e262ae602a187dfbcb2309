@@ -22,6 +22,30 @@
       "revId": "6213bb8bda653783f8e262ae602a187dfbcb2309",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47b3efa8_3598b397",
+        "filename": "infra/tools/dockerbuild/resources/Dockerfile.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-10-16T22:31:12Z",
+      "side": 1,
+      "message": "Docker filesystem problem, after every \"chmod\" you can hit issues if you don\u0027t explicitly sync. Search for \"docker chmod sync\" if you want more info but it\u0027s pretty much just BS.",
+      "parentUuid": "0e32d78e_45d04760",
+      "range": {
+        "startLine": 56,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 7
+      },
+      "revId": "6213bb8bda653783f8e262ae602a187dfbcb2309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
