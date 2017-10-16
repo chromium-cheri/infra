@@ -16,6 +16,86 @@
       "revId": "f65b3e5c5643c884b29102643a23b23a73b00636",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47afe906_ae947969",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-16T18:57:57Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/714299/8/milo/api/config/project.proto\n\nrenamed all fields",
+      "revId": "f65b3e5c5643c884b29102643a23b23a73b00636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "169342f7_2c04a597",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-16T18:57:57Z",
+      "side": 1,
+      "message": "manifest names are always all caps? +Robbie (why?)",
+      "range": {
+        "startLine": 8,
+        "startChar": 16,
+        "endLine": 8,
+        "endChar": 26
+      },
+      "revId": "f65b3e5c5643c884b29102643a23b23a73b00636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f21f4f11_a3ca634e",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-16T18:57:57Z",
+      "side": 1,
+      "message": "consider \n\nbuilders { name: \"..............\" }",
+      "revId": "f65b3e5c5643c884b29102643a23b23a73b00636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e361cbcf_02973318",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-16T18:57:57Z",
+      "side": 1,
+      "message": "this copy-pasta will start annoy users soon",
+      "range": {
+        "startLine": 184,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 3
+      },
+      "revId": "f65b3e5c5643c884b29102643a23b23a73b00636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
