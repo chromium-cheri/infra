@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "5059373d_c1e59d0a",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-10-16T19:13:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47afe906_ae947969",
+      "revId": "f65b3e5c5643c884b29102643a23b23a73b00636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "169342f7_2c04a597",
         "filename": "luci-milo.cfg",
         "patchSetId": 2
@@ -47,6 +65,30 @@
       "writtenOn": "2017-10-16T18:57:57Z",
       "side": 1,
       "message": "manifest names are always all caps? +Robbie (why?)",
+      "range": {
+        "startLine": 8,
+        "startChar": 16,
+        "endLine": 8,
+        "endChar": 26
+      },
+      "revId": "f65b3e5c5643c884b29102643a23b23a73b00636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e7fb6bf_c33c5a00",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-10-16T19:13:25Z",
+      "side": 1,
+      "message": "and apparently I need UNPATCHED.",
+      "parentUuid": "169342f7_2c04a597",
       "range": {
         "startLine": 8,
         "startChar": 16,
@@ -76,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "4094ef48_17836b25",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-10-16T19:13:25Z",
+      "side": 1,
+      "message": "In fact I considered, but decided against because diffs are nicer if new properties are added such as category.",
+      "parentUuid": "f21f4f11_a3ca634e",
+      "revId": "f65b3e5c5643c884b29102643a23b23a73b00636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e361cbcf_02973318",
         "filename": "luci-scheduler.cfg",
         "patchSetId": 2
@@ -96,6 +156,30 @@
       "revId": "f65b3e5c5643c884b29102643a23b23a73b00636",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c0d17a5_5b8572b6",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-10-16T19:13:25Z",
+      "side": 1,
+      "message": "Yes, annoys me too, but Pri0 is setting up pure-LUCI consoles, Pri1 adding syntactic sugar.",
+      "parentUuid": "e361cbcf_02973318",
+      "range": {
+        "startLine": 184,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 3
+      },
+      "revId": "f65b3e5c5643c884b29102643a23b23a73b00636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
