@@ -1,0 +1,147 @@
+# Copyright 2017 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+set -x
+set -e
+
+# This script builds OpenCV wheels.
+#
+# To build an OpenCV wheel, we require:
+# 1) The OpenCV source code for the version being built.
+# 2) A Python package description to construct the actual wheel
+#    (using "opencv-python").
+# 3) A "numpy" version that is compatible with the OpenCV version. These two
+#    must be deployed alongside each other. Ensuring this is left to the user,
+#    but we must establish this dependency during build for the build to work.
+#
+# This script is higly influenced by the "opencv-python" project and its
+# documentation. However, since we want to build for an expanded set of
+# platforms and for additional versions ("opencv-python" supports OpenCV3+
+# only), and want to build without Travis CI, we perform the build here in our
+# own script.
+#
+# To package "opencv-python" source, run:
+# $ git clone https://github.com/skvark/opencv-python
+# $ git -C opencv-python submodule update --init --recursive
+#
+# Arguments:
+#   <workdir>
+#   <opencv_python_checkout>
+#   <opencv_version>
+#   <virtualenv_root>
+#   <numpy_wheel_path>
+WORKDIR=$1; shift
+PY_OPENCV_ROOT=$1; shift
+OPENCV_VERSION=$1; shift
+VENV_PKG_PATH=$1; shift
+NUMPY_WHEEL_PATH=$1; shift
+
+# Create a VirutalEnv with our "numpy" wheel installed.
+VENV_ROOT="${WORKDIR}/venv"
+(cd "${WORKDIR}" && python "${VENV_PKG_PATH}"/virtualenv.py "${VENV_ROOT}")
+
+# Add that VirtualEnv to our PATH.
+export PATH="${VENV_ROOT}/bin/python:${PATH}"
+
+# Install "numpy" into the VirutalEnv.
+PYTHON="${VENV_ROOT}/bin/python"
+"${PYTHON}" -m pip install "${NUMPY_WHEEL_PATH}"
+
+# To satisfy (1) and (2), we will use a submodule-recursive "opencv-python"
+# checkout. To select our OpenCV version, we will explicitly check it out in
+# the "opencv-python" vendored directory.
+#
+# This script is whittled down from "opencv-python"'s
+# //travis/build-wheels.sh
+PYTHON_VERSION_STRING=$(${PYTHON} -c "\
+from platform import python_version; \
+print(python_version()) \
+")
+PYTHON_INCLUDE_PATH=$(${PYTHON} -c "\
+from distutils.sysconfig import get_python_inc;
+print(get_python_inc()) \
+")
+PYTHON_PACKAGES_PATH=$(${PYTHON} -c "\
+from distutils.sysconfig import get_python_lib; \
+print(get_python_lib()) \
+")
+PYTHON_NUMPY_INCLUDE_DIRS=$(${PYTHON} -c "\
+import os; \
+os.environ['DISTUTILS_USE_SDK']='1'; \
+import numpy.distutils; \
+print(os.pathsep.join(numpy.distutils.misc_util.get_numpy_include_dirs())) \
+")
+PYTHON_NUMPY_VERSION=$(${PYTHON} -c "\
+import numpy; \
+print(numpy.version.version)\
+")
+
+echo "Python version string: $PYTHON_VERSION_STRING"
+echo "Python include path: $PYTHON_INCLUDE_PATH"
+echo "Python packages path: $PYTHON_PACKAGES_PATH"
+echo "Python numpy incude dirs: $PYTHON_NUMPY_INCLUDE_DIRS"
+echo "Python numpy version: $PYTHON_NUMPY_VERSION"
+
+# Begin build
+echo "Begin build"
+OPENCV_BUILD="${WORKDIR}/opencv"
+mkdir -p "${OPENCV_BUILD}"
+
+echo "Checkout OpenCV [${OPENCV_VERSION}]"
+git -C "${PY_OPENCV_ROOT}/opencv" checkout "${OPENCV_VERSION}"
+
+echo 'Config for Py2'
+(cd "${PY_OPENCV_ROOT}/opencv"; \
+ cmake -H"." -B"${OPENCV_BUILD}" \
+  -DCMAKE_BUILD_TYPE=Release -DBUILD_opencv_python3=OFF -DBUILD_opencv_java=OFF \
+  -DBUILD_SHARED_LIBS=OFF \
+  -DWITH_IPP=OFF -DBUILD_DOCS=OFF \
+  -DINSTALL_C_EXAMPLES=OFF -DINSTALL_PYTHON_EXAMPLES=OFF -DBUILD_TESTS=OFF \
+  -DBUILD_PERF_TESTS=OFF \
+  -DBUILD_EXAMPLES=OFF \
+  -DPYTHON2INTERP_FOUND=ON -DPYTHON2LIBS_FOUND=ON \
+  -DPYTHON2_EXECUTABLE="${PYTHON}" \
+  -DPYTHON2_VERSION_STRING="$PYTHON_VERSION_STRING" \
+  -DPYTHON2_INCLUDE_PATH="$PYTHON_INCLUDE_PATH" \
+  -DPYTHON2_PACKAGES_PATH="$PYTHON_PACKAGES_PATH" \
+  -DPYTHON2_NUMPY_INCLUDE_DIRS="$PYTHON_NUMPY_INCLUDE_DIRS" \
+  -DPYTHON2_NUMPY_VERSION="$PYTHON_NUMPY_VERSION" \
+)
+
+echo 'Build for Py2'
+
+# Build targets:
+# OpenCV 2: "opencv_python"
+# OpenCV 3+: "opencv_python2"
+case "${OPENCV_VERSION}" in
+2.*)
+  OPENCV_TARGET="opencv_python"
+  ;;
+
+3.*)
+  OPENCV_TARGET="opencv_python2"
+  ;;
+
+*)
+  echo "ERROR: Unknown OpenCV version: [${OPENCV_VERSION}]."
+  exit 1
+esac
+(cd "${OPENCV_BUILD}"; make -j8 "${OPENCV_TARGET}")
+
+# Moving back to opencv-python
+echo 'Copying *.so for Py2'
+WHEEL_STAGING="${WORKDIR}/wheel"
+mkdir -p "${WHEEL_STAGING}"
+
+# Mimic "opencv-python"'s "find_version.py", but with our version.
+echo "opencv_version = '${OPENCV_VERSION}'" > "${WHEEL_STAGING}/cv_version.py"
+
+for src in requirements.txt setup.py README.rst cv2; do
+  (cd "${PY_OPENCV_ROOT}" && cp -R $src "${WHEEL_STAGING}")
+done
+cp "${OPENCV_BUILD}/lib/cv2.so" "${WHEEL_STAGING}/cv2/"
+
+# Build wheel
+echo 'Build wheel'
+(cd "${WHEEL_STAGING}"; "${PYTHON}" setup.py bdist_wheel)

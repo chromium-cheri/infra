@@ -378,6 +378,54 @@ def _build_cryptography(system, wheel, src, openssl_src):
 
     _stage_wheel_for_package(system, os.path.join(crypt_dir, 'dist'), wheel)
 
+def _build_opencv(system, wheel, numpy_version):
+  # See "resources/build-opencv.sh" for more information.
+  opencv_python = (
+      'infra/third_party/source/opencv_python_repo',
+      'git_revision:83b0ac8a200195d466bd7b4b5ac26923c98f0a64')
+  virtualenv = (
+        'infra/python/virtualenv',
+        'version:15.1.0')
+
+  # Build our "numpy" wheel.
+  numpy_builder = BuildWheel('numpy', numpy_version)
+  numpy_wheel = numpy_builder.wheel(system, wheel.plat)
+  numpy_builder.build(numpy_wheel, system)
+  numpy_path = numpy_wheel.path(system)
+
+  dx = system.dockcross_image(wheel.plat)
+  with system.temp_subdir('%s_%s' % wheel.spec.tuple) as tdir:
+    numpy_tdir_path = os.path.join(tdir, os.path.basename(numpy_path))
+    shutil.copy(numpy_path, numpy_tdir_path)
+
+    # Get OpenCV source.
+    opencv_path = os.path.join(tdir, 'opencv')
+    system.cipd.install(opencv_python[0], opencv_python[1], opencv_path)
+
+    # Get VirtualEnv source.
+    venv_root = os.path.join(tdir, 'virtualenv')
+    system.cipd.install(virtualenv[0], virtualenv[1], venv_root)
+    venv_path = os.path.join(venv_root, 'virtualenv-15.1.0')
+
+    # Run our build script.
+    workdir = util.ensure_directory(tdir, 'workdir')
+    check_run(
+        system,
+        dx,
+        tdir,
+        [
+          'sh',
+          dx.workrel(util.resource_path('build-opencv.sh')),
+          dx.workrel(workdir),
+          dx.workrel(opencv_path),
+          wheel.version,
+          dx.workrel(venv_path),
+          dx.workrel(numpy_tdir_path),
+        ],
+    )
+
+    _stage_wheel_for_package(system, os.path.join(tdir, 'wheel', 'dist'), wheel)
+
 
 def BuildWheel(name, version, **kwargs):
   """General-purpose wheel builder.
@@ -435,6 +483,32 @@ def BuildCryptographyWheel(name, crypt_src, openssl_src, packaged=None,
     return _build_cryptography(system, wheel, crypt_src, openssl_src)
 
   return Builder(spec, build_fn, arch_map=arch_map)
+
+
+def BuildOpenCVWheel(name, version, numpy_version, packaged=None,
+                     skip_plat=None):
+  """Specialized wheel builder for the "OpenCV" package.
+
+  Args:
+    name (str): The wheel name.
+    version (str): The OpenCV version (must be a Git tag within the source).
+    numpy_version (str): The "numpy" wheel version to build against.
+        version will be extracted from this.
+    packaged (iterable or None): The names of platforms that have this wheel
+        available via PyPi. If None, will build from source for all platforms.
+    skip_plat (iterable or None): List of platforms to skip building for.
+
+  Returns (Builder): A configured Builder for the specified wheel.
+  """
+  spec = Spec(name=name, version=version, universal=None)
+
+  def build_fn(system, wheel):
+    if wheel.plat.name in (packaged or ()):
+      return _build_package(system, wheel)
+    return _build_opencv(system, wheel, numpy_version)
+
+  return Builder(spec, build_fn, skip_plat=skip_plat)
+
 
 
 def Packaged(name, version, only_plat, **kwargs):
@@ -525,6 +599,22 @@ SPECS = {s.spec.tag: s for s in (
       'mac-x64': 'macosx_10_6_intel',
     },
   ),
+  BuildWheel('numpy', '1.11.3',
+      abi_map={
+        'windows-x86': 'none',
+        'windows-x64': 'none',
+      },
+      arch_map={
+        'mac-x64': '.'.join([
+          'macosx_10_6_intel',
+          'macosx_10_9_intel',
+          'macosx_10_9_x86_64',
+          'macosx_10_10_intel',
+          'macosx_10_10_x86_64',
+        ]),
+      },
+      skip_plat=('linux-arm64',),
+  ),
   BuildWheel('numpy', '1.12.1',
       abi_map={
         'windows-x86': 'none',
@@ -571,6 +661,9 @@ SPECS = {s.spec.tag: s for s in (
         ]),
       },
   ),
+
+  BuildOpenCVWheel('opencv_python', '2.4.13.2', '1.11.3',
+      skip_plat=['windows-x86', 'windows-x64']),
 
   Packaged('opencv_python', '3.2.0.7',
       [
