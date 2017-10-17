@@ -35,12 +35,27 @@
   </template>
   <script>
     'use strict';
-
+    /**
+     * `<tree-status>` is an element used for displaying the tree status
+     * available via the statusUrl.
+     *
+     * Provide a statusUrl like 'https://infra-status.appspot.com/' or
+     * 'http://chromium-status.appspot.com/'
+     *
+     * @customElement
+     * @polymer
+     * @demo /demo/tree-status_demo.html
+     */
     class TreeStatus extends Polymer.Element {
       static get is() { return 'tree-status'; }
 
       static get properties() {
         return {
+          /**
+           * The url where the tree's status can be found.
+           *
+           * @type String
+           */
           statusUrl: {
             type: String,
             value: '',
