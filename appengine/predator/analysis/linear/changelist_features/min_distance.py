@@ -218,11 +218,17 @@ class MinDistanceFeature(Feature):
 
       value = LinearlyScaled(float(distance.distance), float(self._maximum))
       if distance.frame is not None:
-        reason = [
-            'Suspected changelist touched lines near the crashing line in '
-            '%s (%d lines away)' % (
-                os.path.basename(distance.frame.file_path),
-                int(distance.distance))]
+        count_of_lines = int(distance.distance)
+        file_name = os.path.basename(distance.frame.file_path)
+        if count_of_lines == 0:
+          reason = [
+              'Suspected changelist touched the crashing line in ' + file_name]
+        else:
+          plural = count_of_lines > 1
+          reason = [
+              'Suspected changelist touched lines near the crashing line in '
+              '%s (%d line%s away)' % (file_name, count_of_lines,
+                                       's' if plural else '')]
       else:
         reason = None
 
