@@ -22,6 +22,30 @@
       "revId": "cf636a4af539200444f32c6daa48ef7e04922013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7621fef_b40fd65b",
+        "filename": "recipes/recipe_modules/third_party_packages/go.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-10-17T23:21:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "012f96d1_78268b9a",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 4
+      },
+      "revId": "cf636a4af539200444f32c6daa48ef7e04922013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
