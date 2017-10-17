@@ -1,0 +1,68 @@
+// Copyright 2017 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// This is an attempt to capture the requirements of the test-results json
+// format* in a formal protocol buffer definition. 
+// * http://www.chromium.org/developers/the-json-test-results-format
+
+syntax = "proto3";
+
+package model;
+
+// TODO: add comments about layout-test specific results, and deprecated results.
+enum ResultType {
+	SKIP = 0;
+	PASS = 1;
+	FAIL = 2;
+	CRASH = 3;
+	TIMEOUT = 4;
+	MISSING = 5;
+	LEAK = 6;
+	SLOW = 7;
+	TEXT = 8;
+	AUDIO = 9;
+	IMAGE = 10;
+	IMAGE_TEXT = 11;
+	REBASELINE = 12;
+	NEEDS_REBASELINE = 13;
+	NEEDS_MANUAL_REBASELINE = 14;
+}
+
+message TestResults {
+	bool interrupted = 1;
+	// ResultType is an enum, so is not a valid proto map key type. :(
+	// Consider using a string for the key, or replacing map with a repeated
+	// message that just has result_type and num_failures fields.
+	// map<ResultType, int64> NumFailuresByType = 2;
+	message NumFailuresByType {
+		ResultType type = 1;
+		int64 count = 2;
+	}
+	repeated NumFailuresByType num_failures_by_type = 2;
+
+	string path_delimiter = 3;
+	float seconds_since_epoch = 4;
+
+	// In the original JSON, this is a trie. Here, just flatten out as path strings.
+	// They *should* compress just fine in transit/at rest, but we should verify
+	// with measurements in the wild.
+	map<string, TestRun> Tests = 5;
+
+	int32 version = 6; // Even necessary with proto?
+}
+
+message TestRun {
+	repeated ResultType actual =  1;
+	repeated ResultType expected = 2;
+	repeated string bugs = 3;
+	bool is_unexpected = 4;
+	float time = 5;
+	repeated float times = 6;
+	bool has_repaint_overlay = 7;
+	bool is_missing_audio = 8;
+	bool is_missing_text = 9;
+	bool is_missing_video = 10;
+	bool is_testharness_test = 11;
+	string reftest_type = 12;
+}
