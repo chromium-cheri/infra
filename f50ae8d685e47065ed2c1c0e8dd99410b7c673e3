@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7eb1e8e6_47321858",
+        "filename": "appengine/predator/analysis/linear/changelist_features/min_distance.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-17T23:28:08Z",
+      "side": 1,
+      "message": "nit: should this also check plurals?",
+      "range": {
+        "startLine": 229,
+        "startChar": 44,
+        "endLine": 229,
+        "endChar": 49
+      },
+      "revId": "f50ae8d685e47065ed2c1c0e8dd99410b7c673e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
