@@ -101,6 +101,30 @@
     },
     {
       "key": {
+        "uuid": "6006bb0a_440efdb8",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-10-17T01:43:12Z",
+      "side": 1,
+      "message": "don\u0027t have a why... wanted to make it look enumey.\n\nREVISION will use the build\u0027s revision property. I\u0027m adding `BUILD_SET/GitilesCommit` soon, which will use the buildbucket buildset instead (and will deprecate REVISION)",
+      "parentUuid": "9e7fb6bf_c33c5a00",
+      "range": {
+        "startLine": 8,
+        "startChar": 16,
+        "endLine": 8,
+        "endChar": 26
+      },
+      "revId": "f65b3e5c5643c884b29102643a23b23a73b00636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f21f4f11_a3ca634e",
         "filename": "luci-milo.cfg",
         "patchSetId": 2
