@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f65c0d97_75ee266e",
+        "filename": "go/src/infra/appengine/test-results/model/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-17T04:57:53Z",
+      "side": 1,
+      "message": "please run go generate so there is nothing new to generate after this CL lands",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "8225df65795ba2f457e5ae39fb3e57c47f73ee69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c00f1b04_e2aeb711",
+        "filename": "go/src/infra/appengine/test-results/model/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-17T04:57:53Z",
+      "side": 1,
+      "message": "why is this needed?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "8225df65795ba2f457e5ae39fb3e57c47f73ee69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "771951d1_f647d1f7",
+        "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-17T04:57:53Z",
+      "side": 1,
+      "message": "please copy descriptions from http://www.chromium.org/developers/the-json-test-results-format over to comments in this file. Ideally we would replace that page with a link to (nice) proto",
+      "revId": "8225df65795ba2f457e5ae39fb3e57c47f73ee69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13a947d4_02203e2a",
+        "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-17T04:57:53Z",
+      "side": 1,
+      "message": "Google uses spaces. please use spaces.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 1
+      },
+      "revId": "8225df65795ba2f457e5ae39fb3e57c47f73ee69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46dd5c4c_8422b09d",
+        "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-17T04:57:53Z",
+      "side": 1,
+      "message": "map\u003cResultType, int64\u003e num_failures_by_type\n\nwould match http://www.chromium.org/developers/the-json-test-results-format, guarantee uniqueness of type and shorter",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "8225df65795ba2f457e5ae39fb3e57c47f73ee69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
