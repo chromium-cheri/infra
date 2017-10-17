@@ -237,7 +237,7 @@
         var thisBuildCommitPosition = itemData[0];
         var passRate = itemData[1];
         var dataPoint = GetDataPointByCommitPosition(thisBuildCommitPosition);
-        var swarmingTaskId = dataPoint.task_id;
+        var swarmingTaskId = dataPoint.task_ids;
         var buildNumber = dataPoint.build_number;
         var thisBuildGitHash = dataPoint.git_hash;
         var lowerBoundCommitPosition = dataPoint.lower_bound_commit_position;
