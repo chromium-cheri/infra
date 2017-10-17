@@ -72,6 +72,12 @@ _MOCK_REPO_TO_DEP_PATH = {
     'https://chromium.v8.git': 'src/v8',
 }
 
+_MOCK_FEATURES_CONFIG = {
+    'TouchCrashedComponent': {
+        'blacklist': ['Internals>Core'],
+    },
+}
+
 _MOCK_CONFIG = {
     'fracas': _MOCK_FRACAS_CONFIG,
     'cracas': _MOCK_FRACAS_CONFIG,
@@ -80,6 +86,7 @@ _MOCK_CONFIG = {
     'component_classifier': _MOCK_COMPONENT_CONFIG,
     'project_classifier': _MOCK_PROJECT_CONFIG,
     'repo_to_dep_path': _MOCK_REPO_TO_DEP_PATH,
+    'features': _MOCK_FEATURES_CONFIG,
 }
 
 

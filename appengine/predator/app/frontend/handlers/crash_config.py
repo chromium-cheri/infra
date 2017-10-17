@@ -335,6 +335,7 @@ class CrashConfig(BaseHandler):
         'component_classifier': settings.component_classifier,
         'project_classifier': settings.project_classifier,
         'repo_to_dep_path': settings.repo_to_dep_path,
+        'features': settings.features,
     }
 
     return {'template': 'crash_config.html', 'data': data}
