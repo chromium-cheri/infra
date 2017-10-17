@@ -178,6 +178,23 @@
     },
     {
       "key": {
+        "uuid": "be82d647_f12e582b",
+        "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-17T18:45:44Z",
+      "side": 1,
+      "message": "Why is this comment here? To explain why you\u0027re using a message, NumFailuresByType, instead of a map? If so, could you make that clearer?",
+      "revId": "8225df65795ba2f457e5ae39fb3e57c47f73ee69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46dd5c4c_8422b09d",
         "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
         "patchSetId": 3
@@ -219,6 +236,57 @@
         "endLine": 41,
         "endChar": 27
       },
+      "revId": "8225df65795ba2f457e5ae39fb3e57c47f73ee69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d427ff3f_f5b2d572",
+        "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-17T18:45:44Z",
+      "side": 1,
+      "message": "What does this version refer to?",
+      "revId": "8225df65795ba2f457e5ae39fb3e57c47f73ee69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "696537dc_5dcde13d",
+        "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-17T18:45:44Z",
+      "side": 1,
+      "message": "Descriptions would be good!",
+      "revId": "8225df65795ba2f457e5ae39fb3e57c47f73ee69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c05253d7_9cb14b88",
+        "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-17T18:45:44Z",
+      "side": 1,
+      "message": "Can this be calculated from actual \u003d\u003d expected?",
       "revId": "8225df65795ba2f457e5ae39fb3e57c47f73ee69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
