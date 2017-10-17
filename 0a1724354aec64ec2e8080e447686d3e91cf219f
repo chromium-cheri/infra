@@ -16,6 +16,24 @@
       "revId": "0a1724354aec64ec2e8080e447686d3e91cf219f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5cd8c6a_03678be0",
+        "filename": "appengine/chromium_rietveld/templates/base.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-10-17T20:58:32Z",
+      "side": 0,
+      "message": "Yeah, I realized that as I was creating https://chromium-review.googlesource.com/c/infra/infra/+/723612.\n\nI\u0027m going to leave it here for the sake of not rebasing literally everything, though.",
+      "parentUuid": "3bbc9a88_37ac4c9a",
+      "revId": "0a1724354aec64ec2e8080e447686d3e91cf219f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
