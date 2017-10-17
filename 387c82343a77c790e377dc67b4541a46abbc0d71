@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d52ca2b_60d8bd8c",
+        "filename": "appengine/predator/analysis/linear/changelist_features/min_distance.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-10-17T23:20:13Z",
+      "side": 1,
+      "message": "Nit: this name change doesn\u0027t really seem intuitive here. I\u0027m sure there\u0027s a better name than this suggestion, but even something like current_distance seems clearer.",
+      "range": {
+        "startLine": 221,
+        "startChar": 8,
+        "endLine": 221,
+        "endChar": 22
+      },
+      "revId": "387c82343a77c790e377dc67b4541a46abbc0d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
