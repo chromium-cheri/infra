@@ -22,6 +22,30 @@
       "revId": "f50ae8d685e47065ed2c1c0e8dd99410b7c673e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "621dafec_b6ae235b",
+        "filename": "appengine/predator/analysis/linear/changelist_features/min_distance.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-10-17T23:30:44Z",
+      "side": 1,
+      "message": "There is no good way to do that without some effort, but I can change it to line(s) instead.",
+      "parentUuid": "7eb1e8e6_47321858",
+      "range": {
+        "startLine": 229,
+        "startChar": 44,
+        "endLine": 229,
+        "endChar": 49
+      },
+      "revId": "f50ae8d685e47065ed2c1c0e8dd99410b7c673e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
