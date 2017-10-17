@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ba370f6_665b6e73",
+        "filename": "appengine/findit/common/swarmbucket/__init__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-17T05:06:05Z",
+      "side": 1,
+      "message": "are these necessary for init files?",
+      "revId": "319849900845942fc5fa0526c89a77f53cb2dcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eeaa063_cb83b4a0",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-17T05:06:05Z",
+      "side": 1,
+      "message": "would we want to log or monitor an error here if !\u003d 200?",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "319849900845942fc5fa0526c89a77f53cb2dcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
