@@ -22,6 +22,30 @@
       "revId": "53e9539754f3c3868075b4127a15afa795cf18b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01a5ed57_bd6a9466",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-17T21:12:43Z",
+      "side": 1,
+      "message": "this exception message goes to the response. A message\n`Invalid tag \"buildset:commit/gitiles/abc\": does not match regex \"^commit/gitiles/[^/]+/(.+?)/\\+/[a-f0-9]{40}$\"`\nis better than\n`does not match regex \"^commit/gitiles/[^/]+/(.+?)/\\+/[a-f0-9]{40}$\"` (what is does not match)?",
+      "parentUuid": "58fee707_1843bf9d",
+      "range": {
+        "startLine": 149,
+        "startChar": 6,
+        "endLine": 150,
+        "endChar": 72
+      },
+      "revId": "53e9539754f3c3868075b4127a15afa795cf18b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
