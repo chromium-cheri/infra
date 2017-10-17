@@ -11,7 +11,7 @@ import numpy as np
 import tensorflow as tf
 
 # Must be identical to settings.spam_feature_hashes.
-SPAM_FEATURE_HASHES = 500
+SPAM_FEATURE_HASHES = 100
 
 # Important: we assume this list mirrors the output of GenerateFeatures.
 INPUT_COLUMNS = [
@@ -38,6 +38,7 @@ def build_estimator(config):
   # TODO(jeffcarp): Experiment with other estimators
   return tf.contrib.learn.DNNClassifier(
     config=config,
+    n_classes=2,
     feature_columns=INPUT_COLUMNS,
     hidden_units=[1024, 512, 256]
   )

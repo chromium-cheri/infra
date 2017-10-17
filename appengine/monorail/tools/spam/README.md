@@ -30,8 +30,13 @@ To test the trainer without waiting for it to download all its training data, yo
 can download and supply some manually with the `--train-file` argument.
 
 ```sh
-TRAIN_DATA_DIR={fill this in}
-gsutil cp gs://monorail-staging-mlengine/data/spam_training_data/2017-09-14 $TRAIN_DATA_DIR
+TRAIN_DATA={fill this in}/trail-eval-data.csv
+
+# Train with a little bit of data for debugging
+gsutil cp gs://monorail-staging-mlengine/data/spam_training_data/2017-09-14 $TRAIN_DATA
+
+# Download all training data up to now
+gsutil cat gs://monorail-prod.appspot.com/spam_training_data/* > $TRAIN_DATA
 ```
 
 To kick off the local job, run:
@@ -46,7 +51,7 @@ gcloud ml-engine local train \
     -- \
     --train-steps 1000 \
     --verbosity DEBUG \
-    --train-file $TRAIN_DATA_DIR/2017-09-14
+    --train-file $TRAIN_DATA
 ```
 
 To have the trainer download all training data, you'll need to supply the
@@ -123,8 +128,8 @@ gcloud ml-engine versions set-default $VERSION --model spam
 
 ## Submit a prediction
 
-Use the script [`test_prediction.py`](test_prediction.py) to make predictions
-from the command line. It will prompt for a subject and content.
+Use the `spam.py` script to make predictions from the command line.
+It will prompt for a subject and content.
 
 ```sh
 $ ./spam.py predict
