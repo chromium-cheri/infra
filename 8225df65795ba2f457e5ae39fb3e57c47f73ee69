@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d815ccbc_85d5e94d",
+        "filename": "go/src/infra/appengine/test-results/model/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-17T19:20:55Z",
+      "side": 1,
+      "message": "added the generated code, against my better judgement. Still curious why we check in generated bindings instead of just the proto definition.",
+      "parentUuid": "b3f60445_7f0775b7",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "8225df65795ba2f457e5ae39fb3e57c47f73ee69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c00f1b04_e2aeb711",
         "filename": "go/src/infra/appengine/test-results/model/generate.go",
         "patchSetId": 3
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "I think I just copied this from https://cs.chromium.org/chromium/infra/go/src/infra/libs/bqschema/tabledef/generate.go - should it not be there either? Assumed it was to address some weird gotcha with code that uses this generated code but doesn\u0027t import the actual proto package itself.",
       "parentUuid": "c00f1b04_e2aeb711",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "8225df65795ba2f457e5ae39fb3e57c47f73ee69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "597e43e3_7c6ecd3a",
+        "filename": "go/src/infra/appengine/test-results/model/generate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-17T19:20:55Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "37f79954_56f81b3f",
       "range": {
         "startLine": 11,
         "startChar": 0,
@@ -195,6 +243,24 @@
     },
     {
       "key": {
+        "uuid": "154c7c2d_fad63432",
+        "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-17T19:20:55Z",
+      "side": 1,
+      "message": "I hope I clarified this with the new comment. Also see my response about enum types as keys to maps, to nodir@ below.",
+      "parentUuid": "be82d647_f12e582b",
+      "revId": "8225df65795ba2f457e5ae39fb3e57c47f73ee69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46dd5c4c_8422b09d",
         "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
         "patchSetId": 3
@@ -259,6 +325,24 @@
     },
     {
       "key": {
+        "uuid": "04c92db5_0c705c66",
+        "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-17T19:20:55Z",
+      "side": 1,
+      "message": "Removed. I don\u0027t think it\u0027s necessary with protos.",
+      "parentUuid": "d427ff3f_f5b2d572",
+      "revId": "8225df65795ba2f457e5ae39fb3e57c47f73ee69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "696537dc_5dcde13d",
         "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
         "patchSetId": 3
@@ -276,6 +360,24 @@
     },
     {
       "key": {
+        "uuid": "671546d8_abf7af00",
+        "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-17T19:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "696537dc_5dcde13d",
+      "revId": "8225df65795ba2f457e5ae39fb3e57c47f73ee69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c05253d7_9cb14b88",
         "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
         "patchSetId": 3
@@ -287,6 +389,24 @@
       "writtenOn": "2017-10-17T18:45:44Z",
       "side": 1,
       "message": "Can this be calculated from actual \u003d\u003d expected?",
+      "revId": "8225df65795ba2f457e5ae39fb3e57c47f73ee69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3158363_b5ee23d4",
+        "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-17T19:20:55Z",
+      "side": 1,
+      "message": "good question :) If we had logs with this field to query, I could answer that! Seriously though, some of these fields might be redundant, mislabeled or totally unused at this point. Protos are versionable though so we can remove the field later.",
+      "parentUuid": "c05253d7_9cb14b88",
       "revId": "8225df65795ba2f457e5ae39fb3e57c47f73ee69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
