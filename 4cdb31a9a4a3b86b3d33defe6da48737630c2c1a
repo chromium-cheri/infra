@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f892fa1c_69806953",
+        "filename": "appengine/findit/handlers/flake/test/check_flake_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-17T05:01:46Z",
+      "side": 1,
+      "message": "nit: just to be safe these are technically strings so use something that can\u0027t be converted to an int accidentally",
+      "range": {
+        "startLine": 274,
+        "startChar": 28,
+        "endLine": 274,
+        "endChar": 29
+      },
+      "revId": "4cdb31a9a4a3b86b3d33defe6da48737630c2c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19f9887b_d1d7023f",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-17T05:01:46Z",
+      "side": 1,
+      "message": "this will always return the first swarming task id. What if it\u0027s one with error/timeout? Is there some way to make it return one that\u0027s representative of the true pass rate?",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 54
+      },
+      "revId": "4cdb31a9a4a3b86b3d33defe6da48737630c2c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a00749ff_137bccaa",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-17T05:01:46Z",
+      "side": 1,
+      "message": "It appears this always going to add flake swarming task ids, even the ones with error. Is this intended behavior? I\u0027m all for storing those too for investigation purposes but in the UI it appears all data points will be sent to the template with no clear way to differentiate which ones had error, which ones were successful, stable, etc.",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 57
+      },
+      "revId": "4cdb31a9a4a3b86b3d33defe6da48737630c2c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
