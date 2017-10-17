@@ -5,6 +5,7 @@
 from datetime import datetime
 import mock
 import textwrap
+import urllib
 
 from common import constants
 from common import rotations
@@ -49,6 +50,13 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
       return culprit_info
 
     self.mock(suspected_cl_util, 'GetCulpritInfo', MockGetCulpritInfo)
+
+    self.false_positive_bug_summary = urllib.quote('Wrongly blame ')
+    self.auto_revert_bug_summary = urllib.quote('Auto Revert failed on ')
+    self.bug_comment = urllib.quote('Detail is ')
+    self.false_positive_bug_component = urllib.quote('Tools>Test>FindIt')
+    self.auto_revert_bug_component = urllib.quote(
+        'Tools>Test>FindIt>Autorevert')
 
   @mock.patch.object(waterfall_config, 'GetActionSettings', return_value={})
   @mock.patch.object(
@@ -108,14 +116,18 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
     false_positive_bug_link = (
         'https://bugs.chromium.org/p/chromium/issues/entry?'
         'status=Available&labels=Test-Findit-Wrong&'
-        'components=Tools>Test>FindIt&summary=Wrongly blame %s&'
-        'comment=Detail is https://findit-for-me.appspot.com/waterfall/'
-        'culprit?key=%s') % (revision, culprit.key.urlsafe())
+        'components=%s&summary=%s%s&'
+        'comment=%shttps://findit-for-me.appspot.com/waterfall/'
+        'culprit?key=%s') % (self.false_positive_bug_component,
+                             self.false_positive_bug_summary, revision,
+                             self.bug_comment, culprit.key.urlsafe())
     auto_revert_bug_link = (
         'https://bugs.chromium.org/p/chromium/issues/entry?status=Available&'
-        '&components=Tools>Test>FindIt>Autorevert&summary=Auto Revert failed '
-        'on %s&comment=Detail is https://findit-for-me.appspot.com/waterfall/'
-        'culprit?key=%s') % (revision, culprit.key.urlsafe())
+        '&components=%s&summary=%s%s&comment=%s'
+        'https://findit-for-me.appspot.com/waterfall/'
+        'culprit?key=%s') % (self.auto_revert_bug_component,
+                             self.auto_revert_bug_summary, revision,
+                             self.bug_comment, culprit.key.urlsafe())
     message = textwrap.dedent("""
         Sheriffs, CL owner or CL reviewers:
         Please approve and submit this revert if it is correct.
@@ -447,14 +459,18 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
     false_positive_bug_link = (
         'https://bugs.chromium.org/p/chromium/issues/entry?'
         'status=Available&labels=Test-Findit-Wrong&'
-        'components=Tools>Test>FindIt&summary=Wrongly blame %s&'
-        'comment=Detail is https://findit-for-me.appspot.com/waterfall/'
-        'culprit?key=%s') % (revision, culprit.key.urlsafe())
+        'components=%s&summary=%s%s&'
+        'comment=%shttps://findit-for-me.appspot.com/waterfall/'
+        'culprit?key=%s') % (self.false_positive_bug_component,
+                             self.false_positive_bug_summary, revision,
+                             self.bug_comment, culprit.key.urlsafe())
     auto_revert_bug_link = (
         'https://bugs.chromium.org/p/chromium/issues/entry?status=Available&'
-        '&components=Tools>Test>FindIt>Autorevert&summary=Auto Revert failed '
-        'on %s&comment=Detail is https://findit-for-me.appspot.com/waterfall/'
-        'culprit?key=%s') % (revision, culprit.key.urlsafe())
+        '&components=%s&summary=%s%s&comment=%s'
+        'https://findit-for-me.appspot.com/waterfall/'
+        'culprit?key=%s') % (self.auto_revert_bug_component,
+                             self.auto_revert_bug_summary, revision,
+                             self.bug_comment, culprit.key.urlsafe())
     message = textwrap.dedent("""
         Sheriffs, CL owner or CL reviewers:
         Please approve and submit this revert if it is correct.
@@ -539,9 +555,11 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
 
     bug_link = ('https://bugs.chromium.org/p/chromium/issues/entry?'
                 'status=Available&labels=Test-Findit-Wrong&'
-                'components=Tools>Test>FindIt&summary=Wrongly blame %s&'
-                'comment=Detail is https://findit-for-me.appspot.com/waterfall/'
-                'culprit?key=%s') % (revision, culprit.key.urlsafe())
+                'components=%s&summary=%s%s&'
+                'comment=%shttps://findit-for-me.appspot.com/waterfall/'
+                'culprit?key=%s') % (self.false_positive_bug_component,
+                                     self.false_positive_bug_summary, revision,
+                                     self.bug_comment, culprit.key.urlsafe())
     message = textwrap.dedent("""
         Sheriffs, CL owner or CL reviewers:
         Please confirm this revert if it is correct.

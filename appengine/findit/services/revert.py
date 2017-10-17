@@ -13,6 +13,7 @@ It provides fuctions to:
 from datetime import timedelta
 import logging
 import textwrap
+import urllib
 
 from google.appengine.ext import ndb
 
@@ -93,14 +94,24 @@ def _AddReviewers(revision, culprit_key, codereview, revert_change_id,
   """
   culprit_link = ('https://findit-for-me.appspot.com/waterfall/culprit?key=%s' %
                   culprit_key)
+  false_positive_bug_component = urllib.quote('Tools>Test>FindIt')
+  false_positive_bug_summary = urllib.quote('Wrongly blame ')
+  bug_comment = urllib.quote('Detail is ')
   false_positive_bug_link = (
       'https://bugs.chromium.org/p/chromium/issues/entry?status=Available&'
-      'labels=Test-Findit-Wrong&components=Tools>Test>FindIt&summary=Wrongly '
-      'blame %s&comment=Detail is %s') % (revision, culprit_link)
+      'labels=Test-Findit-Wrong&components=%s&summary=%s%s&'
+      'comment=%s%s') % (false_positive_bug_component,
+                         false_positive_bug_summary, revision, bug_comment,
+                         culprit_link)
+
+  auto_revert_bug_component = urllib.quote('Tools>Test>FindIt>Autorevert')
+  auto_revert_bug_summary = urllib.quote('Auto Revert failed on ')
   auto_revert_bug_link = (
       'https://bugs.chromium.org/p/chromium/issues/entry?status=Available&'
-      '&components=Tools>Test>FindIt>Autorevert&summary=Auto Revert failed on '
-      '%s&comment=Detail is %s') % (revision, culprit_link)
+      '&components=%s&summary=%s%s&comment=%s%s') % (auto_revert_bug_component,
+                                                     auto_revert_bug_summary,
+                                                     revision, bug_comment,
+                                                     culprit_link)
 
   new_reviewers = rotations.current_sheriffs()
 
