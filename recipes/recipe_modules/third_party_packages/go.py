@@ -75,11 +75,11 @@ class GoApi(util.ModuleShim):
   def _get_latest_version(self, platform_name, platform_bits):
     # Get the latest version of Go. We do this by checking the build version
     # on the Go front page.
-    resp = self.m.url.get_json(VERSION_URL, step_name='version',
+    resp = self.m.url.get_text(VERSION_URL, step_name='version',
         default_test_data='Build version go1.2.3.')
     resp.raise_on_error()
 
-    m = VERSION_RE.match(resp.output)
+    m = VERSION_RE.search(resp.output)
     assert m is not None
     version = m.group(1)
 

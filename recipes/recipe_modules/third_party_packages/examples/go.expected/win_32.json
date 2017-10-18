@@ -24,7 +24,7 @@
       "--status-json",
       "/path/to/tmp/json",
       "--outfile",
-      "/path/to/tmp/json"
+      "/path/to/tmp/"
     ],
     "name": "version",
     "~followup_annotations": [
