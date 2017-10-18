@@ -76,6 +76,11 @@ class CallStackDetectorTest(AnalysisTestCase):
     self.assertTupleEqual(
         stack_detector('blabla: runtime error: blabla', flag_manager),
         StartOfCallStack(1, CallStackFormatType.DEFAULT, LanguageType.CPP, {}))
+
+    self.assertTupleEqual(
+        stack_detector('==28956==ERROR: UndefinedBehaviorSanitizer: blabla...',
+                       flag_manager),
+        StartOfCallStack(1, CallStackFormatType.DEFAULT, LanguageType.CPP, {}))
     self.assertIsNone(stack_detector('dummy', flag_manager))
 
   def testMsanDetector(self):
