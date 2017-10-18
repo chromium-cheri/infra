@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6169790_879c98b4",
+        "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-18T00:20:09Z",
+      "side": 1,
+      "message": "This is deprecated? Do we need it then?",
+      "revId": "f505970919828e0c0c19eb69382fe1562dc98a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae578a14_c5f57152",
+        "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-18T00:20:09Z",
+      "side": 1,
+      "message": "\"in the original JSON\" and then later \"here, instead of a trie...\"",
+      "range": {
+        "startLine": 112,
+        "startChar": 32,
+        "endLine": 112,
+        "endChar": 53
+      },
+      "revId": "f505970919828e0c0c19eb69382fe1562dc98a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd5c04b7_4d4d3f84",
+        "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-18T00:20:09Z",
+      "side": 1,
+      "message": "Nit: I found this phrase confusing and think you could remove it.",
+      "range": {
+        "startLine": 134,
+        "startChar": 28,
+        "endLine": 134,
+        "endChar": 51
+      },
+      "revId": "f505970919828e0c0c19eb69382fe1562dc98a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d91baa99_5c1f50e5",
+        "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-18T00:20:09Z",
+      "side": 1,
+      "message": "that",
+      "range": {
+        "startLine": 151,
+        "startChar": 30,
+        "endLine": 151,
+        "endChar": 34
+      },
+      "revId": "f505970919828e0c0c19eb69382fe1562dc98a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c30d7b29_97222fa5",
+        "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-18T00:20:09Z",
+      "side": 1,
+      "message": "should this be video baseline or should this be called is_missing_video?",
+      "range": {
+        "startLine": 159,
+        "startChar": 68,
+        "endLine": 160,
+        "endChar": 13
+      },
+      "revId": "f505970919828e0c0c19eb69382fe1562dc98a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f0b99ec_ce106ca1",
+        "filename": "go/src/infra/appengine/test-results/model/testresults.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-18T00:20:09Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 187,
+        "endChar": 2
+      },
+      "revId": "f505970919828e0c0c19eb69382fe1562dc98a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
