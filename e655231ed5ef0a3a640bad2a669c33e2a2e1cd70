@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "214ba5f0_c0241111",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-10-18T23:16:49Z",
+      "side": 1,
+      "message": "It seems like we\u0027ve had some trouble in general with the generic signal handler type cases. Would it be possible to have some kind of more generic crash stack detector where we could fall back to having the ERROR|WARNING lines, and maybe also piggyback on that when we see issues with things like CHECK failures or otherwise fatal errors?\n\nIf for whatever reason that\u0027s a pain, it seems like we aren\u0027t actually using the match groups here. This could just be combined into one regex.",
+      "revId": "e655231ed5ef0a3a640bad2a669c33e2a2e1cd70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
