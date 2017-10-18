@@ -31,11 +31,11 @@ deps = {
 
   "infra/go/src/go.chromium.org/luci":
     ("https://chromium.googlesource.com/infra/luci/luci-go"
-     "@b1e7bc36178785f38cbd82bef3bf536629865153"),
+     "@5eb07dafad344a69dfbb54b62764dce9b9a748af"),
 
   "infra/go/src/go.chromium.org/gae":
     ("https://chromium.googlesource.com/infra/luci/gae"
-     "@999f62772ed790cd29cc74a682acdc3ab06758d5"),
+     "@3189938fb96ef6dd05f00faddb3959afc1fc9602"),
 
   # Appengine third_party DEPS
   "infra/appengine/third_party/bootstrap":
