@@ -86,8 +86,22 @@ def GenerateFeaturesRaw(summary, description, num_hashes):
     'compressed_summary_len': compressed_summary_len,
     'uncompressed_description_len': uncompressed_description_len,
     'compressed_description_len': compressed_description_len,
+    # 'case_ratio_summary': CaseRatio(summary),
+    # 'case_ratio_description': CaseRatio(description),
     'word_hashes': feature_hashes,
   }
+
+
+def CaseRatio(s, upper=True):
+  if len(s):
+      num_upper = float(len(re.sub('[^A-Z]', '', s))) / float(len(s))
+      num_lower = float(len(re.sub('[^a-z]', '', s))) / float(len(s))
+      if num_lower == 0.0:
+        return 0.0
+      else:
+        return float(num_upper) / float(num_lower)
+  else:
+    return 0.0
 
 
 def GenerateFeatures(summary, description, num_hashes):

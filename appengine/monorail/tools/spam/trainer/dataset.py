@@ -94,7 +94,8 @@ def transform_csv_to_features(csv_training_data):
   y = []
   for row in csv_training_data:
       verdict, subject, content, _ = row
-      X.append(GenerateFeaturesRaw(str(subject), str(content),
-        trainer.model.SPAM_FEATURE_HASHES))
+
+      features = GenerateFeaturesRaw(str(subject), str(content), trainer.model.SPAM_FEATURE_HASHES)
+      X.append(features)
       y.append(1 if verdict == 'spam' else 0)
   return X, y
