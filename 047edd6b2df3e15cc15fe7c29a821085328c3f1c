@@ -16,6 +16,24 @@
       "revId": "047edd6b2df3e15cc15fe7c29a821085328c3f1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5362cfbe_96a4de41",
+        "filename": "appengine/predator/analysis/predator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-10-18T23:09:52Z",
+      "side": 1,
+      "message": "I expect it may grow later, we may not only set log for cl_classifier, maybe component_classifier or project_classifier. So I make it to be its own function.",
+      "parentUuid": "51118dff_93ac637a",
+      "revId": "047edd6b2df3e15cc15fe7c29a821085328c3f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
