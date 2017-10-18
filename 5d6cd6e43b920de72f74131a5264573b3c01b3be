@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "162b1c8c_a87632bd",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-18T17:47:14Z",
+      "side": 1,
+      "message": "Do we need an ERROR state?",
+      "revId": "5d6cd6e43b920de72f74131a5264573b3c01b3be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0fdbc01_c1eadd9e",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-18T17:47:14Z",
+      "side": 1,
+      "message": "Is there a specific reason you need to use messages.Enum to save these states?",
+      "range": {
+        "startLine": 14,
+        "startChar": 24,
+        "endLine": 14,
+        "endChar": 32
+      },
+      "revId": "5d6cd6e43b920de72f74131a5264573b3c01b3be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90809073_2d25f93d",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-18T17:47:14Z",
+      "side": 1,
+      "message": "Is it possible to get a specific entity?",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "5d6cd6e43b920de72f74131a5264573b3c01b3be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "677e577e_0e91622b",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-18T17:47:14Z",
+      "side": 1,
+      "message": "What will be the key to this model?",
+      "revId": "5d6cd6e43b920de72f74131a5264573b3c01b3be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4fb52be_bfe8d23a",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-18T17:47:14Z",
+      "side": 1,
+      "message": "Should we save state of a task in task request? IIUC, request model should save info for initiate the task, but after the request is sent, the rest should relate to task not task request.",
+      "revId": "5d6cd6e43b920de72f74131a5264573b3c01b3be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
