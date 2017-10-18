@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "a7be9015_241a0c99",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-18T23:53:24Z",
+      "side": 1,
+      "message": "why not repeated string?",
+      "range": {
+        "startLine": 41,
+        "startChar": 19,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "9841beb7b2da6aa3caa22b0a90607696ac071f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7985e651_99a4330f",
         "filename": "appengine/findit/model/swarming_task_request.py",
         "patchSetId": 1

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a29405fd_91c77a3e",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-18T23:53:24Z",
+      "side": 1,
+      "message": "Will the same task request ever be used in more than one run? i.e. Can you re-trigger a request or, would you create a separate request that has identical properties?",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0faf896c_8d8637b2",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-18T23:53:24Z",
+      "side": 1,
+      "message": "Is there an example somewhere of \u0027validation by assert\u0027 in the codebase?\nI ask because I\u0027ve mostly seen \u0027if condition raise CustomValidationException\u0027 sort of validation blocks.\n\nThe idea is that an unhandled AssertionError is less helpful than say SwarmingTaskRequestSerializationError",
+      "range": {
+        "startLine": 162,
+        "startChar": 6,
+        "endLine": 162,
+        "endChar": 12
+      },
+      "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
