@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc824ef3_b28312ca",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-18T22:47:16Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 14
+      },
+      "revId": "3b89e61b853661b07db19d2e1fa96575e19dfc28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d1fb410_c751d61c",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-18T22:47:16Z",
+      "side": 1,
+      "message": "i wonder if there\u0027s a better way to implement a singleton in python, but this isn\u0027t a big deal IMO",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 23
+      },
+      "revId": "3b89e61b853661b07db19d2e1fa96575e19dfc28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "136d8b3a_0119f65b",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-18T22:47:16Z",
+      "side": 1,
+      "message": "nit: use full length variable names",
+      "range": {
+        "startLine": 121,
+        "startChar": 6,
+        "endLine": 121,
+        "endChar": 9
+      },
+      "revId": "3b89e61b853661b07db19d2e1fa96575e19dfc28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "334f985d_8d0bcfea",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-18T22:47:16Z",
+      "side": 1,
+      "message": "what\u0027s this for?",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 20
+      },
+      "revId": "3b89e61b853661b07db19d2e1fa96575e19dfc28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
