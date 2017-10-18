@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5b774e51_1f78f8c4",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-18T22:44:12Z",
+      "side": 1,
+      "message": "I guess it\u0027s unnecessary.",
+      "parentUuid": "7807f574_c62ab273",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "782ea11b1f66b23a162dd9c90d52a87f9f4c1fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "239cd733_8810acfb",
         "filename": "appengine/findit/model/swarming_task_request.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-10-18T22:37:40Z",
       "side": 1,
       "message": "who requests the results? Is it necessary to have both completed and ready?",
+      "range": {
+        "startLine": 33,
+        "startChar": 32,
+        "endLine": 33,
+        "endChar": 63
+      },
+      "revId": "782ea11b1f66b23a162dd9c90d52a87f9f4c1fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6783d498_bf09d213",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-18T22:44:12Z",
+      "side": 1,
+      "message": "I think it probably is for now, since getting the results is another network request.",
+      "parentUuid": "239cd733_8810acfb",
       "range": {
         "startLine": 33,
         "startChar": 32,
