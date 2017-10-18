@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "10260a18_65bb5ce9",
+        "filename": "appengine/predator/analysis/culprit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-18T23:47:05Z",
+      "side": 1,
+      "message": "why not just name it suspected_cls?",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "047edd6b2df3e15cc15fe7c29a821085328c3f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8d192fa_82c2b797",
+        "filename": "appengine/predator/analysis/predator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-18T23:47:05Z",
+      "side": 1,
+      "message": "nit: It\u0027ll be much easier to follow if you name this changelist_classifier.",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "047edd6b2df3e15cc15fe7c29a821085328c3f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51118dff_93ac637a",
         "filename": "appengine/predator/analysis/predator.py",
         "patchSetId": 6
@@ -31,6 +77,69 @@
       "side": 1,
       "message": "I expect it may grow later, we may not only set log for cl_classifier, maybe component_classifier or project_classifier. So I make it to be its own function.",
       "parentUuid": "51118dff_93ac637a",
+      "revId": "047edd6b2df3e15cc15fe7c29a821085328c3f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dfe6a63_8841dc58",
+        "filename": "appengine/predator/analysis/predator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-18T23:47:05Z",
+      "side": 1,
+      "message": "log or message? See https://chromium-review.googlesource.com/c/infra/infra/+/713661/6/appengine/predator/analysis/culprit.py#10",
+      "range": {
+        "startLine": 74,
+        "startChar": 26,
+        "endLine": 74,
+        "endChar": 33
+      },
+      "revId": "047edd6b2df3e15cc15fe7c29a821085328c3f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c62074a6_c561bc3a",
+        "filename": "appengine/predator/app/common/model/crash_analysis.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-18T23:47:05Z",
+      "side": 1,
+      "message": "IIUC, log is already saved in result[\u0027log\u0027]? Or is this another kind of log? If so, rename and add a comment.",
+      "revId": "047edd6b2df3e15cc15fe7c29a821085328c3f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbddae3f_ac3c3ef1",
+        "filename": "appengine/predator/app/common/model/crash_analysis.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-18T23:47:05Z",
+      "side": 1,
+      "message": "log will not be reset?",
+      "range": {
+        "startLine": 120,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 11
+      },
       "revId": "047edd6b2df3e15cc15fe7c29a821085328c3f1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
