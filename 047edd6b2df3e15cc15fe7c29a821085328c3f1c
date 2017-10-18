@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51118dff_93ac637a",
+        "filename": "appengine/predator/analysis/predator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-10-18T21:49:03Z",
+      "side": 1,
+      "message": "Any reason for this to be its own function?",
+      "revId": "047edd6b2df3e15cc15fe7c29a821085328c3f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
