@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18bdf41c_a1ca034f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-18T19:31:45Z",
+      "side": 1,
+      "message": "there\u0027re no cipd packages for any previous versions ¯\\_(ツ)_/¯",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "5988fa59382c282ed0b6e4945a6306f285c64f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "743b1249_8c93fa1b",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-18T19:31:45Z",
+      "side": 1,
+      "message": "just replacing gs with cipd here, don\u0027t want to introduce any large scale changes yet",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 19
+      },
+      "revId": "5988fa59382c282ed0b6e4945a6306f285c64f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
