@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "be7c8e73_f69787a5",
+        "filename": "appengine/findit/common/swarmbucket/__init__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-18T00:32:25Z",
+      "side": 1,
+      "message": "I don\u0027t think they are strictly required, but this is the practice throughout the project.",
+      "parentUuid": "8ba370f6_665b6e73",
+      "revId": "319849900845942fc5fa0526c89a77f53cb2dcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe3a3b80_2ecde2d3",
         "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "319849900845942fc5fa0526c89a77f53cb2dcb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb36679e_d946be28",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-18T00:32:25Z",
+      "side": 1,
+      "message": "Go habits die hard :(",
+      "parentUuid": "fe3a3b80_2ecde2d3",
+      "range": {
+        "startLine": 10,
+        "startChar": 36,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "319849900845942fc5fa0526c89a77f53cb2dcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "d17de2dc_169d978b",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-18T00:32:25Z",
+      "side": 1,
+      "message": "We already do, the FinditHttpClient logs warnings for all non-200 responses including response headers, even if they are retried and eventually succeed.",
+      "parentUuid": "1eeaa063_cb83b4a0",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "319849900845942fc5fa0526c89a77f53cb2dcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b91bdee2_2b47cbea",
         "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "319849900845942fc5fa0526c89a77f53cb2dcb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40b684a1_4fa91330",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-18T00:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b91bdee2_2b47cbea",
+      "range": {
+        "startLine": 25,
+        "startChar": 20,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "319849900845942fc5fa0526c89a77f53cb2dcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +224,54 @@
     },
     {
       "key": {
+        "uuid": "3bb33239_8ef42ed5",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-18T00:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10c397c4_43c2710e",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "319849900845942fc5fa0526c89a77f53cb2dcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7dafbf77_52de3053",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-18T00:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "870cb078_63a9dd95",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "319849900845942fc5fa0526c89a77f53cb2dcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "443d1ac7_bc42a685",
         "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
         "patchSetId": 1
@@ -154,6 +292,30 @@
       "revId": "319849900845942fc5fa0526c89a77f53cb2dcb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7b242cc_7e42f03d",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-18T00:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "443d1ac7_bc42a685",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 10
+      },
+      "revId": "319849900845942fc5fa0526c89a77f53cb2dcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "272f7160_5a91c763",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-18T00:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d18cee6_4b5f3b68",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 45
+      },
+      "revId": "319849900845942fc5fa0526c89a77f53cb2dcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2591746e_5d3fccae",
         "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
         "patchSetId": 1
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "3a017c30_a3694a89",
+        "filename": "appengine/findit/common/swarmbucket/swarmbucket.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-18T00:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2591746e_5d3fccae",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "319849900845942fc5fa0526c89a77f53cb2dcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a63a2fc8_edff4894",
         "filename": "appengine/findit/common/swarmbucket/test/swarmbucket_test.py",
         "patchSetId": 1
@@ -223,6 +433,30 @@
       "revId": "319849900845942fc5fa0526c89a77f53cb2dcb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "548ba703_0eee1311",
+        "filename": "appengine/findit/common/swarmbucket/test/swarmbucket_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-18T00:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a63a2fc8_edff4894",
+      "range": {
+        "startLine": 37,
+        "startChar": 53,
+        "endLine": 37,
+        "endChar": 54
+      },
+      "revId": "319849900845942fc5fa0526c89a77f53cb2dcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
