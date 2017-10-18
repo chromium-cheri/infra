@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "eb9e4f71_fbdae060",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-18T22:59:43Z",
+      "side": 1,
+      "message": "Did some research on this, and there doesn\u0027t seem to be a good thread-safe singleton pattern for classes. Module-level functions with module-level state can execute on that since they\u0027re only interpreted once at \u0027compilation\u0027 time (ie .py -\u003e .pyc).",
+      "parentUuid": "4d1fb410_c751d61c",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 23
+      },
+      "revId": "3b89e61b853661b07db19d2e1fa96575e19dfc28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "136d8b3a_0119f65b",
         "filename": "appengine/findit/services/swarming_task_queue.py",
         "patchSetId": 2
@@ -82,6 +106,30 @@
       "writtenOn": "2017-10-18T22:47:16Z",
       "side": 1,
       "message": "what\u0027s this for?",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 20
+      },
+      "revId": "3b89e61b853661b07db19d2e1fa96575e19dfc28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70332589_0c9e7630",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-18T22:59:43Z",
+      "side": 1,
+      "message": "If you set module level variables, you need this so python doesn\u0027t create a new \u0027scoped\u0027 variable with the same name as the module-level variable.",
+      "parentUuid": "334f985d_8d0bcfea",
       "range": {
         "startLine": 135,
         "startChar": 0,
