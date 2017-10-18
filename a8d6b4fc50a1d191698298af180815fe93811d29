@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23bc0202_d2207c54",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-18T00:33:35Z",
+      "side": 1,
+      "message": "Why not\nquery \u003d urllib.urlencode({\n    \u0027status\u0027: \u0027Available\u0027,\n    \u0027labels\u0027: \u0027Test-Findit-Wrong\u0027,\n    \u0027components\u0027: \u0027Tools\u003eTest\u003eFindIt\u0027,\n    ...\n})\nlink \u003d \u0027https://...?\u0027 + query",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 38
+      },
+      "revId": "a8d6b4fc50a1d191698298af180815fe93811d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
