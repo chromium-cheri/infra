@@ -9,8 +9,7 @@ from gae_libs.testcase import TestCase
 from model.flake.flake_try_job import FlakeTryJob
 from model.flake.flake_try_job_data import FlakeTryJobData
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
-from waterfall import swarming_util
-from waterfall.flake import process_flake_try_job_result_pipeline
+from services.flake_failure import flake_try_job_service
 from waterfall.flake.process_flake_try_job_result_pipeline import (
     ProcessFlakeTryJobResultPipeline)
 
@@ -18,9 +17,7 @@ from waterfall.flake.process_flake_try_job_result_pipeline import (
 class ProcessFlakeTryJobResultPipelineTest(TestCase):
 
   @mock.patch.object(
-      process_flake_try_job_result_pipeline,
-      '_IsResultValid',
-      return_value=True)
+      flake_try_job_service, 'IsTryJobResultValid', return_value=True)
   def testProcessFlakeTryJobResultPipeline(self, _):
     master_name = 'm'
     builder_name = 'b'
@@ -82,9 +79,7 @@ class ProcessFlakeTryJobResultPipelineTest(TestCase):
     self.assertEqual(3600, resulting_data_point.elapsed_seconds)
 
   @mock.patch.object(
-      process_flake_try_job_result_pipeline,
-      '_IsResultValid',
-      return_value=True)
+      flake_try_job_service, 'IsTryJobResultValid', return_value=True)
   def testProcessFlakeTryJobResultPipelineTestDoesNotExist(self, _):
     master_name = 'm'
     builder_name = 'b'
@@ -138,9 +133,7 @@ class ProcessFlakeTryJobResultPipelineTest(TestCase):
     self.assertEqual(url, resulting_data_point.try_job_url)
 
   @mock.patch.object(
-      process_flake_try_job_result_pipeline,
-      '_IsResultValid',
-      return_value=False)
+      flake_try_job_service, 'IsTryJobResultValid', return_value=False)
   def testProcessFlakeTryJobResultPipelineInvalidResult(self, _):
     master_name = 'm'
     builder_name = 'b'
@@ -195,172 +188,6 @@ class ProcessFlakeTryJobResultPipelineTest(TestCase):
 
     self.assertEqual(expected_error, try_job.error)
     self.assertEqual([], analysis.data_points)
-
-  def testIsResultValid(self):
-    self.assertTrue(
-        process_flake_try_job_result_pipeline._IsResultValid({
-            'browser_tests': {
-                'valid': True
-            }
-        }, 'browser_tests'))
-    self.assertFalse(
-        process_flake_try_job_result_pipeline._IsResultValid({
-            'browser_tests': {
-                'valid': False
-            }
-        }, 'browser_tests'))
-
-  @mock.patch.object(swarming_util, 'GetIsolatedOutputForTask')
-  def testGetSwarmingTaskIdForTryJob(self, mock_fn):
-    output_json_1 = {'per_iteration_data': [{}, {}]}
-    output_json_2 = {'per_iteration_data': [{'Test.One': 'log for Test.One'}]}
-    mock_fn.side_effect = [output_json_1, output_json_2]
-
-    revision = 'r0'
-    step_name = 'gl_tests'
-    test_name = 'Test.One'
-    report = {
-        'result': {
-            'r0': {
-                'gl_tests': {
-                    'status': 'passed',
-                    'valid': True,
-                    'pass_fail_counts': {
-                        'Test.One': {
-                            'pass_count': 100,
-                            'fail_count': 0
-                        }
-                    },
-                    'step_metadata': {
-                        'swarm_task_ids': ['task1', 'task2']
-                    }
-                }
-            }
-        }
-    }
-
-    task_id = process_flake_try_job_result_pipeline._GetSwarmingTaskIdForTryJob(
-        report, revision, step_name, test_name)
-
-    self.assertEquals('task2', task_id)
-
-  def testGetSwarmingTaskIdForTryJobNoReport(self):
-    self.assertIsNone(
-        process_flake_try_job_result_pipeline._GetSwarmingTaskIdForTryJob(
-            None, None, None, None))
-
-  @mock.patch.object(swarming_util, 'GetIsolatedOutputForTask')
-  def testGetSwarmingTaskIdForTryJobNotFoundTaskWithResult(self, mock_fn):
-    output_json = {'per_iteration_data': [{}, {}]}
-    mock_fn.return_result = output_json
-
-    revision = 'r0'
-    step_name = 'gl_tests'
-    test_name = 'Test.One'
-    report = {
-        'result': {
-            'r0': {
-                'gl_tests': {
-                    'status': 'passed',
-                    'valid': True,
-                    'pass_fail_counts': {
-                        'Test.One': {
-                            'pass_count': 100,
-                            'fail_count': 0
-                        }
-                    },
-                    'step_metadata': {
-                        'swarm_task_ids': ['task1', 'task2']
-                    }
-                }
-            }
-        }
-    }
-
-    self.assertIsNone(
-        process_flake_try_job_result_pipeline._GetSwarmingTaskIdForTryJob(
-            report, revision, step_name, test_name))
-
-  @mock.patch.object(
-      swarming_util, 'GetIsolatedOutputForTask', return_value=None)
-  def testGetSwarmingTaskIdForTryJobNoOutputJson(self, _):
-    revision = 'r0'
-    step_name = 'gl_tests'
-    test_name = 'Test.One'
-    report = {
-        'result': {
-            'r0': {
-                'gl_tests': {
-                    'status': 'passed',
-                    'valid': True,
-                    'pass_fail_counts': {
-                        'Test.One': {
-                            'pass_count': 100,
-                            'fail_count': 0
-                        }
-                    },
-                    'step_metadata': {
-                        'swarm_task_ids': ['task1', 'task2']
-                    }
-                }
-            }
-        }
-    }
-
-    self.assertIsNone(
-        process_flake_try_job_result_pipeline._GetSwarmingTaskIdForTryJob(
-            report, revision, step_name, test_name))
-
-  def testGetSwarmingTaskIdForTryJobOnlyOneTask(self):
-    revision = 'r0'
-    step_name = 'gl_tests'
-    test_name = 'Test.One'
-    report = {
-        'result': {
-            'r0': {
-                'gl_tests': {
-                    'status': 'passed',
-                    'valid': True,
-                    'pass_fail_counts': {
-                        'Test.One': {
-                            'pass_count': 100,
-                            'fail_count': 0
-                        }
-                    },
-                    'step_metadata': {
-                        'swarm_task_ids': ['task1']
-                    }
-                }
-            }
-        }
-    }
-
-    self.assertEquals(
-        process_flake_try_job_result_pipeline._GetSwarmingTaskIdForTryJob(
-            report, revision, step_name, test_name), 'task1')
-
-  def testGetSwarmingTaskIdForTryJobTestNotExist(self):
-    revision = 'r0'
-    step_name = 'gl_tests'
-    test_name = 'Test.One'
-    report = {
-        'result': {
-            'r0': {
-                'gl_tests': {
-                    'status': 'passed',
-                    'valid': True,
-                    'pass_fail_counts': {},
-                    'step_metadata': {
-                        'swarm_task_ids': ['task1']
-                    }
-                }
-            }
-        }
-    }
-
-    self.assertEquals(
-        process_flake_try_job_result_pipeline._GetSwarmingTaskIdForTryJob(
-            report, revision, step_name, test_name), 'task1')
 
   def testProcessFlakeTryJobResultPipelineTryJobFailed(self):
     master_name = 'm'
