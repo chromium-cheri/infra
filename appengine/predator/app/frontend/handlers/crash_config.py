@@ -278,13 +278,61 @@ def _ValidateProjectClassifierConfig(project_classifier_config):
   return True
 
 
+def _ValidateRepoToDepPathConfig(repo_to_dep_path):
+  """Checks that the repo_to_dep_path is properly formatted.
+
+  Args:
+    repo_to_dep_path (dict): A dictionary mapping repository url to its
+      chromium repo path.
+      For example:
+      {
+          "https://boringssl.googlesource.com/boringssl.git":
+              "src/third_party/boringssl/src",
+          "https://chromium.googlesource.com/android_tools.git":
+              "src/third_party/android_tools",
+          "https://chromium.googlesource.com/angle/angle.git":
+              "src/third_party/angle",
+          ...
+      }
+
+  Returns:
+    True if ``repo_to_dep_path`` is properly formatted, False otherwise.
+  """
+  if not isinstance(repo_to_dep_path, dict):
+    return False
+
+  return True
+
+
+def _ValidateFeaturesConfig(features):
+  """Checks that the features is properly formatted.
+
+  Args:
+    features (dict): A dictionary mapping features to its
+      configurations.
+      For example:
+      {
+          'TouchCrashedComponent': {
+              'blacklist': ['Internals>Core'],
+      }
+  Returns:
+    True if ``features`` is properly formatted, False otherwise.
+  """
+  if not isinstance(features, dict):
+    return False
+
+  return True
+
+
 _CONFIG_VALIDATION_FUNCTIONS = {
     'fracas': _ValidateChromeCrashConfig,
     'cracas': _ValidateChromeCrashConfig,
     'clusterfuzz': _ValidateClusterfuzzConfig,
     'uma_sampling_profiler': _ValidateUMASamplingProfilerConfig,
     'component_classifier': _ValidateComponentClassifierConfig,
-    'project_classifier': _ValidateProjectClassifierConfig
+    'project_classifier': _ValidateProjectClassifierConfig,
+    'repo_to_dep_path': _ValidateRepoToDepPathConfig,
+    'features': _ValidateFeaturesConfig,
 }
 
 
@@ -335,6 +383,7 @@ class CrashConfig(BaseHandler):
         'component_classifier': settings.component_classifier,
         'project_classifier': settings.project_classifier,
         'repo_to_dep_path': settings.repo_to_dep_path,
+        'features': settings.features,
     }
 
     return {'template': 'crash_config.html', 'data': data}
