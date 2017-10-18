@@ -16,6 +16,24 @@
       "revId": "a8b0738c156da5a8c2793d1b3273aa31c248c564",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a4cf4a_324b8e48",
+        "filename": "appengine/predator/app/frontend/handlers/crash_config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-10-18T20:34:09Z",
+      "side": 1,
+      "message": "Basically there is no format requirement except it should be a dict, but sure, added validation functions for that.",
+      "parentUuid": "5d4ad8b7_223c2b47",
+      "revId": "a8b0738c156da5a8c2793d1b3273aa31c248c564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
