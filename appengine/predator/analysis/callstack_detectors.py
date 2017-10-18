@@ -134,10 +134,13 @@ class TsanDetector(CallStackDetector):
 
 class UbsanDetector(CallStackDetector):
   """Detects the start of an undefined-behavior callstack."""
-  UBSAN_CALLSTACK_START_REGEX = re.compile(r'.*: runtime error: .*')
+  UBSAN_CALLSTACK_START_REGEX1 = re.compile(r'.*: runtime error: .*')
+  UBSAN_CALLSTACK_START_REGEX2 = re.compile(
+      r'.*(ERROR|WARNING): ?UndefinedBehaviorSanitizer')
 
   def __call__(self, line, flags=None):
-    if UbsanDetector.UBSAN_CALLSTACK_START_REGEX.match(line):
+    if (UbsanDetector.UBSAN_CALLSTACK_START_REGEX1.match(line) or
+        UbsanDetector.UBSAN_CALLSTACK_START_REGEX2.match(line)):
       if flags and flags.Get('is_first_stack_flag'):
         flags.TurnOff('is_first_stack_flag')
         return StartOfCallStack(0, CallStackFormatType.DEFAULT,
