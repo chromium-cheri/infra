@@ -8,6 +8,7 @@ from common import monitoring
 from common.findit_http_client import FinditHttpClient
 from common.waterfall import failure_type
 from gae_libs.pipeline_wrapper import BasePipeline
+from gae_libs.pipelines import CreateInputObjectInstance
 from waterfall import buildbot
 from waterfall import build_util
 from waterfall.create_revert_cl_pipeline import CreateRevertCLPipeline
@@ -17,6 +18,7 @@ from waterfall.send_notification_for_culprit_pipeline import (
 from waterfall.send_notification_to_irc_pipeline import (
     SendNotificationToIrcPipeline)
 from waterfall.submit_revert_cl_pipeline import SubmitRevertCLPipeline
+from waterfall.submit_revert_cl_pipeline import SubmitRevertCLPipelineInput
 
 
 def _AnyBuildSucceeded(master_name, builder_name, build_number):
@@ -65,7 +67,12 @@ class RevertAndNotifyCulpritPipeline(BasePipeline):
       revert_status = yield CreateRevertCLPipeline(
           CreateRevertCLPipelineInput(
               repo_name=repo_name, revision=revision, build_id=build_id))
-      yield SubmitRevertCLPipeline(repo_name, revision, revert_status)
+      submit_revert_pipeline_input = CreateInputObjectInstance(
+          SubmitRevertCLPipelineInput,
+          repo_name=repo_name,
+          revision=revision,
+          revert_status=revert_status)
+      yield SubmitRevertCLPipeline(submit_revert_pipeline_input)
       yield SendNotificationToIrcPipeline(repo_name, revision, revert_status)
       yield SendNotificationForCulpritPipeline(
           master_name, builder_name, build_number, repo_name, revision,
