@@ -13,7 +13,6 @@ import tensorflow as tf
 # Must be identical to settings.spam_feature_hashes.
 SPAM_FEATURE_HASHES = 500
 
-# Important: we assume this list mirrors the output of GenerateFeatures.
 INPUT_COLUMNS = [
   tf.feature_column.numeric_column(key='num_urls'),
   tf.feature_column.numeric_column(key='num_duplicate_urls'),
@@ -33,11 +32,11 @@ def build_estimator(config):
     config: tf.contrib.learn.RunConfig defining the runtime environment for the
       estimator (including model_dir).
   Returns:
-    A LinearClassifier
+    A DNNClassifier
   """
-  # TODO(jeffcarp): Experiment with other estimators
   return tf.contrib.learn.DNNClassifier(
     config=config,
+    n_classes=2,
     feature_columns=INPUT_COLUMNS,
     hidden_units=[1024, 512, 256]
   )
@@ -56,16 +55,17 @@ def feature_list_to_dict(X):
     shape (len(X),).
   """
   feature_dict = {}
+  column_names = [f.name for f in INPUT_COLUMNS]
 
-  for feature_column in INPUT_COLUMNS:
-    feature_dict[feature_column.name] = []
+  for column in column_names:
+    feature_dict[column] = []
 
   for instance in X:
-    for key in instance.keys():
-      feature_dict[key].append(instance[key])
+    for column in column_names:
+      feature_dict[column].append(instance[column])
 
-  for key in [f.name for f in INPUT_COLUMNS]:
-    feature_dict[key] = np.array(feature_dict[key])
+  for column in column_names:
+    feature_dict[column] = np.array(feature_dict[column])
 
   return feature_dict
 
