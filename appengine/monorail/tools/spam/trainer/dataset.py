@@ -90,11 +90,13 @@ def make_api_request(request):
 
 
 def transform_csv_to_features(csv_training_data):
+  """Transforms a 2D list of CSV rows into a 2D list of features."""
   X = []
   y = []
   for row in csv_training_data:
       verdict, subject, content, _ = row
-      X.append(GenerateFeaturesRaw(str(subject), str(content),
-        trainer.model.SPAM_FEATURE_HASHES))
+
+      features = GenerateFeaturesRaw(str(subject), str(content), trainer.model.SPAM_FEATURE_HASHES)
+      X.append(features)
       y.append(1 if verdict == 'spam' else 0)
   return X, y
