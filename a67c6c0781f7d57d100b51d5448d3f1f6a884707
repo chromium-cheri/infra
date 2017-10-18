@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3650819d_9975bbe7",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-18T22:50:58Z",
+      "side": 1,
+      "message": "nit: Guaranteed?\n\nAlso, is this true? What if it\u0027s exceeded the max iterations and still no convergence?",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 13
+      },
+      "revId": "a67c6c0781f7d57d100b51d5448d3f1f6a884707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43ca8ccc_e95e8ad9",
+        "filename": "appengine/findit/model/flake/test/master_flake_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-18T22:50:58Z",
+      "side": 1,
+      "message": "this seems a bit roundabout, why not just ensure it gives you the last one as you have in code? IMO unit tests should be able to tell you how a function behaves, this test to me reads as though \"GetSwarmingTaskID\" is really \"GetAnySwarmingTaskID\"",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 63
+      },
+      "revId": "a67c6c0781f7d57d100b51d5448d3f1f6a884707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aea69f6b_29ae01b4",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-18T22:50:58Z",
+      "side": 1,
+      "message": "how will this look on the UI?",
+      "range": {
+        "startLine": 240,
+        "startChar": 8,
+        "endLine": 240,
+        "endChar": 48
+      },
+      "revId": "a67c6c0781f7d57d100b51d5448d3f1f6a884707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
