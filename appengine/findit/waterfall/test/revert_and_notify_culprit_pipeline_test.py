@@ -11,6 +11,7 @@ from services import revert
 from waterfall import buildbot
 from waterfall import revert_and_notify_culprit_pipeline
 from waterfall.create_revert_cl_pipeline import CreateRevertCLPipeline
+from waterfall.create_revert_cl_pipeline import CreateRevertCLPipelineInput
 from waterfall.revert_and_notify_culprit_pipeline import (
     RevertAndNotifyCulpritPipeline)
 from waterfall.send_notification_for_culprit_pipeline import (
@@ -96,10 +97,12 @@ class RevertAndNotifyCulpritPipelineTest(wf_testcase.WaterfallTestCase):
     heuristic_cls = [[repo_name, revision]]
     try_job_type = failure_type.COMPILE
 
-    self.MockPipeline(
-        CreateRevertCLPipeline,
-        revert.CREATED_BY_SHERIFF,
-        expected_args=[repo_name, revision, build_id])
+    self.MockSynchronousPipeline(CreateRevertCLPipeline,
+                                 CreateRevertCLPipelineInput(
+                                     repo_name=repo_name.decode('utf-8'),
+                                     revision=revision.decode('utf-8'),
+                                     build_id=build_id.decode('utf-8')),
+                                 revert.CREATED_BY_SHERIFF)
     self.MockPipeline(
         SubmitRevertCLPipeline,
         True,
