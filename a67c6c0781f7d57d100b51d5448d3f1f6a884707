@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "272cd5cb_e9398703",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T17:32:57Z",
+      "side": 1,
+      "message": "Added clarification there. We don\u0027t have the means to do what you\u0027re suggesting with the current model. If the max iterations was exceeded, then it\u0027ll be close(ish).",
+      "parentUuid": "3650819d_9975bbe7",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 13
+      },
+      "revId": "a67c6c0781f7d57d100b51d5448d3f1f6a884707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43ca8ccc_e95e8ad9",
         "filename": "appengine/findit/model/flake/test/master_flake_analysis_test.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1c5257b1_702ae156",
+        "filename": "appengine/findit/model/flake/test/master_flake_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T17:32:57Z",
+      "side": 1,
+      "message": "Good point, hadn\u0027t updated the unit test when I changed the function behavior.",
+      "parentUuid": "43ca8ccc_e95e8ad9",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 63
+      },
+      "revId": "a67c6c0781f7d57d100b51d5448d3f1f6a884707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aea69f6b_29ae01b4",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "a67c6c0781f7d57d100b51d5448d3f1f6a884707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c19780c2_a8c34e61",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T17:32:57Z",
+      "side": 1,
+      "message": "Not quite sure, can\u0027t get a local run going. This will probably have to be deployed to test it because I investigated it and have no clue how to fix it.",
+      "parentUuid": "aea69f6b_29ae01b4",
+      "range": {
+        "startLine": 240,
+        "startChar": 8,
+        "endLine": 240,
+        "endChar": 48
+      },
+      "revId": "a67c6c0781f7d57d100b51d5448d3f1f6a884707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
