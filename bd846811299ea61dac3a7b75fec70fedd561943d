@@ -33,6 +33,29 @@
       "revId": "bd846811299ea61dac3a7b75fec70fedd561943d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b611392b_04ee70b2",
+        "filename": "appengine/predator/analysis/linear/changelist_features/touch_crashed_directory.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-19T23:39:53Z",
+      "side": 1,
+      "message": "since  directory \u003d os.path.dirname(frame.file_path), and I assume if not frame.file_path directory should be None, this check seems not necessary.",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "bd846811299ea61dac3a7b75fec70fedd561943d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
