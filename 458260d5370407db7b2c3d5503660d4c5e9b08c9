@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae55c274_7583c5c9",
+        "filename": "appengine/predator/app/common/predator_app.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-10-19T22:51:05Z",
+      "side": 0,
+      "message": "This line is what prevent Predator sending back message to clusterfuzz, after removing it, Predator will always send back message for request.",
+      "revId": "458260d5370407db7b2c3d5503660d4c5e9b08c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
