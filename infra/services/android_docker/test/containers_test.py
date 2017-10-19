@@ -148,34 +148,18 @@ class FakeContainerList(object):
     raise docker.errors.NotFound('omg container missing')
 
 
-class TestGetNames(unittest.TestCase):
-  def setUp(self):
-    self.device = FakeDevice('serial123', 1)
-
-  def test_container_name(self):
-    container_name = containers.get_container_name(self.device)
-    self.assertEqual(container_name, 'android_serial123')
-
-  @mock.patch('socket.gethostname')
-  def test_container_hostname_with_port(self, mock_gethostname):
-    mock_gethostname.return_value = 'build123-a4'
-    container_hostname = containers.get_container_hostname(self.device)
-    self.assertEqual(container_hostname, 'build123-a4--device1')
-
-  @mock.patch('socket.gethostname')
-  def test_container_hostname_with_serial(self, mock_gethostname):
-    mock_gethostname.return_value = 'build123-a4'
-    self.device.physical_port = None
-    container_hostname = containers.get_container_hostname(self.device)
-    self.assertEqual(container_hostname, 'build123-a4--serial123')
-
-
 class TestDockerClient(unittest.TestCase):
   def setUp(self):
     self.fake_client = FakeClient()
-    self.container_names = ['android_serial1', 'android_serial2']
+    self.container_names = ['5', '6']
     self.fake_client.containers = FakeContainerList(
         [FakeContainerBackend(name) for name in self.container_names])
+
+  @mock.patch('socket.gethostname')
+  def test_container_hostname(self, mock_gethostname):
+    mock_gethostname.return_value = 'build123-a4'
+    container_hostname = containers.DockerClient()._get_container_hostname('7')
+    self.assertEqual(container_hostname, 'build123-a4--7')
 
   @mock.patch('docker.from_env')
   @mock.patch('time.sleep')
@@ -258,27 +242,23 @@ class TestDockerClient(unittest.TestCase):
 
   @mock.patch('docker.from_env')
   def test_get_paused_containers(self, mock_from_env):
-    self.fake_client.containers.get('android_serial1').pause()
+    self.fake_client.containers.get('5').pause()
     mock_from_env.return_value = self.fake_client
 
     paused_containers = containers.DockerClient().get_paused_containers()
     self.assertEqual(len(paused_containers), 1)
-    self.assertEqual(paused_containers[0].name, 'android_serial1')
+    self.assertEqual(paused_containers[0].name, '5')
 
   @mock.patch('docker.from_env')
   def test_get_container(self, mock_from_env):
     mock_from_env.return_value = self.fake_client
-    fake_device = FakeDevice('serial2', 2)
-
-    container = containers.DockerClient().get_container(fake_device)
-    self.assertEqual(container.name, 'android_serial2')
+    container = containers.DockerClient().get_container('5')
+    self.assertEqual(container.name, '5')
 
   @mock.patch('docker.from_env')
   def test_get_missing_container(self, mock_from_env):
     mock_from_env.return_value = self.fake_client
-    fake_device = FakeDevice('missing_device', 1)
-
-    container = containers.DockerClient().get_container(fake_device)
+    container = containers.DockerClient().get_container('1')
     self.assertEqual(container, None)
 
   @mock.patch('docker.from_env')
@@ -328,13 +308,12 @@ class TestDockerClient(unittest.TestCase):
         FakeContainer('android_serial1'),
         FakeContainer('android_serial2'),
     ]
-    device = FakeDevice('serial3', 3)
     self.fake_client.containers = FakeContainerList(running_containers)
     mock_from_env.return_value = self.fake_client
 
     container = containers.DockerClient().create_container(
-        device, 'image', 'swarm-url.com', {})
-    self.assertEquals(container.name, containers.get_container_name(device))
+        '1', 'image', 'swarm-url.com', {})
+    self.assertEquals(container.name, '1')
     mock_chown.assert_called_with(mock_mkdir.call_args[0][0], 1, 2)
 
 
@@ -342,6 +321,10 @@ class TestContainer(unittest.TestCase):
   def setUp(self):
     self.container_backend = FakeContainerBackend('container1')
     self.container = containers.Container(self.container_backend)
+
+  def test_get_labels(self):
+    self.container_backend.attrs = {'Config': {'Labels': {'label1': 'val1'}}}
+    self.assertEquals(self.container.labels, {'label1': 'val1'})
 
   def test_get_state(self):
     self.container_backend.attrs = {'State': {'Status': 'running'}}
@@ -403,7 +386,6 @@ class TestContainer(unittest.TestCase):
         any('kill -15' in cmd for cmd in self.container_backend.exec_inputs))
     self.assertFalse(self.container_backend.was_stopped)
     self.assertTrue(self.container_backend.was_deleted)
-
   def test_kill_swarming_bot_cant_remove(self):
     def _raise_requests_timeout(**kwargs):
       raise requests.exceptions.ReadTimeout()
@@ -419,6 +401,81 @@ class TestContainer(unittest.TestCase):
         any('kill -15' in cmd for cmd in self.container_backend.exec_inputs))
     self.assertFalse(self.container_backend.was_stopped)
     self.assertFalse(self.container_backend.was_deleted)
+
+  def test_pause_unpause(self):
+    self.container.pause()
+    self.assertTrue(self.container_backend.is_paused)
+    self.container.unpause()
+    self.assertFalse(self.container_backend.is_paused)
+
+  def test_exec_run(self):
+    self.container_backend.exec_outputs = ['', '']
+    self.container.exec_run('ls')
+    self.container.exec_run('cd')
+    self.assertEquals(self.container_backend.exec_inputs, ['ls', 'cd'])
+
+  def test_attrs(self):
+    self.container_backend.attrs = {'Id': '123'}
+    self.assertEquals(self.container.attrs['Id'], '123')
+
+
+class TestAndroidDockerClient(unittest.TestCase):
+  def test_container_name(self):
+    device = FakeDevice('serial123', 1)
+    container_name = containers.AndroidDockerClient.get_container_name(device)
+    self.assertEqual(container_name, 'android_serial123')
+
+  @mock.patch('socket.gethostname')
+  def test_container_hostname_with_port(self, mock_gethostname):
+    mock_gethostname.return_value = 'build123-a4'
+    device = FakeDevice('serial123', 1)
+    client = containers.AndroidDockerClient([device])
+    container_hostname = client._get_container_hostname('android_serial123')
+    self.assertEqual(container_hostname, 'build123-a4--device1')
+
+  @mock.patch('socket.gethostname')
+  def test_container_hostname_with_serial(self, mock_gethostname):
+    mock_gethostname.return_value = 'build123-a4'
+    device = FakeDevice('serial123', None)
+    client = containers.AndroidDockerClient([device])
+    container_hostname = client._get_container_hostname('android_serial123')
+    self.assertEqual(container_hostname, 'build123-a4--serial123')
+
+  @mock.patch.object(containers.DockerClient, 'create_container')
+  @mock.patch.object(containers.AndroidDockerClient, 'add_device')
+  def test_create_container(self, mock_add_device, mock_create_container):
+    fake_container = FakeContainer('android_serial3')
+    mock_create_container.return_value = fake_container
+    device = FakeDevice('serial3', 3)
+    client = containers.AndroidDockerClient([device])
+    client.create_container('android_serial3', 'image', 'swarm-url.com', {})
+    mock_create_container.assert_called_once_with(
+        'android_serial3', 'image', 'swarm-url.com', {})
+    mock_add_device.assert_called_once_with(fake_container, device)
+
+  @mock.patch.object(containers.DockerClient, 'create_container')
+  def test_create_container_with_no_port(self, mock_create_container):
+    device = FakeDevice('serial3', None)
+    client = containers.AndroidDockerClient([device])
+    client.create_container('android_serial3', 'image', 'swarm-url.com', {})
+    mock_create_container.assert_not_called()
+
+  @mock.patch.object(containers, '_DOCKER_VOLUMES', {})
+  def test_get_volumes(self):
+    client = containers.AndroidDockerClient([])
+    volumes = client._get_volumes('/b/android_serial3')
+    self.assertEquals(volumes.get('/opt/infra-android'),
+                      {'bind': '/opt/infra-android', 'mode': 'ro'})
+
+  def test_get_env(self):
+    env = containers.AndroidDockerClient([])._get_env('')
+    self.assertEquals(env.get('ADB_LIBUSB'), '0')
+
+
+class TestAddDevice(unittest.TestCase):
+  def setUp(self):
+    self.container_backend = FakeContainerBackend('container1')
+    self.container = containers.Container(self.container_backend)
 
   @mock.patch('time.sleep')
   @mock.patch('os.open')
@@ -436,7 +493,7 @@ class TestContainer(unittest.TestCase):
     device.minor = 9
     device.bus = 1
     device.dev_file_path = '/dev/bus/usb/001/123'
-    self.container.add_device(device)
+    containers.AndroidDockerClient.add_device(self.container, device)
 
     self.assertTrue('abc123' in mock_open.call_args[0][0])
     # Ensure the device's major and minor numbers were written to the
@@ -456,7 +513,7 @@ class TestContainer(unittest.TestCase):
     self.container_backend.exec_outputs = ['']
     device = FakeDevice('serial1', 1)
 
-    self.container.add_device(device)
+    containers.AndroidDockerClient.add_device(self.container, device)
 
     self.assertFalse(mock_open.called)
     self.assertEquals(len(self.container_backend.exec_inputs), 1)
@@ -477,7 +534,7 @@ class TestContainer(unittest.TestCase):
     device = FakeDevice('serial1', 1)
     device.major = 111
     device.minor = 9
-    self.container.add_device(device)
+    containers.AndroidDockerClient.add_device(self.container, device)
 
     self.assertTrue('abc123' in mock_open.call_args[0][0])
     self.assertFalse(mock_write.called)
@@ -500,7 +557,7 @@ class TestContainer(unittest.TestCase):
     device = FakeDevice('serial1', 1)
     device.major = 111
     device.minor = 9
-    self.container.add_device(device)
+    containers.AndroidDockerClient.add_device(self.container, device)
 
     self.assertTrue('abc123' in mock_open.call_args[0][0])
     self.assertEquals(mock_write.call_args[0][1], 'c 111:9 rwm')
@@ -529,7 +586,7 @@ class TestContainer(unittest.TestCase):
     battor.minor = 0
     battor.syspath = '/devices/usb/1/2/3/pci123/'
     device.battor = battor
-    self.container.add_device(device)
+    containers.AndroidDockerClient.add_device(self.container, device)
 
     self.assertTrue('abc123' in mock_open.call_args[0][0])
     # Ensure the device's major and minor numbers were written to the
