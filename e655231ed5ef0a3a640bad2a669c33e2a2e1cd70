@@ -16,6 +16,24 @@
       "revId": "e655231ed5ef0a3a640bad2a669c33e2a2e1cd70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc3dcb65_1e047448",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-10-19T20:48:46Z",
+      "side": 1,
+      "message": "We can always have a blank detector(which always return a StartOfCallStack), if we don\u0027t detect any start of callstack, we can always just collect frames(without knowing what kind of calltack it is). We used to have a fallback like this in the old version.",
+      "parentUuid": "214ba5f0_c0241111",
+      "revId": "e655231ed5ef0a3a640bad2a669c33e2a2e1cd70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
