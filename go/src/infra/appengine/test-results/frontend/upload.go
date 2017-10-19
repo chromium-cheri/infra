@@ -322,7 +322,11 @@ func sendEventToBigQuery(c context.Context, tre *model.TestResultEvent) error {
 	if err != nil {
 		return err
 	}
-	up := eventupload.NewUploader(c, client, model.TestResultEventTable)
+	s, err := bigquery.InferSchema(model.TestResultEvent{})
+	if err != nil {
+		return err
+	}
+	up := eventupload.NewUploader(c, client, s, "raw_events", "test_results")
 	up.SkipInvalidRows = true
 	up.IgnoreUnknownValues = true
 	return up.Put(c, tre)
@@ -338,7 +342,11 @@ func sendEventsToBigQuery(c context.Context, tres []*TestResultEvent) error {
 	if err != nil {
 		return err
 	}
-	up := eventupload.NewUploader(c, client, TestResultEventTable)
+	s, err := bigquery.InferSchema(TestResultEvent{})
+	if err != nil {
+		return err
+	}
+	up := eventupload.NewUploader(c, client, s, "flakiness", "test_results")
 	up.SkipInvalidRows = true
 	up.IgnoreUnknownValues = true
 	return up.Put(c, tres)
