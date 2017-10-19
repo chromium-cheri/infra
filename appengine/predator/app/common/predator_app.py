@@ -210,7 +210,7 @@ class PredatorApp(object):
     model.put()
     return True
 
-  def ResultMessageToClient(self, analysis):
+  def ResultMessageToClient(self, crash_identifiers):
     """Converts culprit into publishable result to client.
 
     Args:
@@ -221,6 +221,22 @@ class PredatorApp(object):
       A dict of the given ``crash_identifiers``, this model's
       ``client_id``, and a publishable version of this model's ``result``.
     """
+    analysis = self.GetAnalysis(crash_identifiers)
+    if not analysis or analysis.failed:
+      logging.info('Publish error message to %s because analysis failed:\n%s',
+                   self.client_id, repr(crash_identifiers))
+      result = {'found': False}
+      if analysis:
+        result['feedback_url'] = analysis.feedback_url
+
+      result['error_message'] = ('Predator failed to analyze the crash %s' %
+                                 repr(crash_identifiers))
+      return {
+          'crash_identifiers': crash_identifiers,
+          'client_id': self.client_id,
+          'result': result
+      }
+
     result = copy.deepcopy(analysis.result)
     if result.get('found') and 'suspected_cls' in result:
       for cl in result['suspected_cls']:
@@ -233,24 +249,18 @@ class PredatorApp(object):
         'result': result
     }
 
-  def PublishResultToClient(self, analysis):
+  def PublishResultToClient(self, crash_identifiers):
     """Publishes result to client."""
-    message = self.ResultMessageToClient(analysis)
+    message = self.ResultMessageToClient(crash_identifiers)
     topic = self.client_config['analysis_result_pubsub_topic']
     pubsub_util.PublishMessagesToTopic([json.dumps(message)], topic)
     logging.info('Publish result for %s to %s:\n%s',
-                 repr(analysis.identifiers), self.client_id,
+                 repr(crash_identifiers), self.client_id,
                  json.dumps(message, indent=4, sort_keys=True))
 
   def PublishResult(self, crash_identifiers):
     """Publishes results to related pub/sub topics."""
-    analysis = self.GetAnalysis(crash_identifiers)
-    if not analysis or analysis.failed:
-      logging.info('Can\'t publish result to %s because analysis failed:\n%s',
-                   self.client_id, repr(crash_identifiers))
-      return
-
-    self.PublishResultToClient(analysis)
+    self.PublishResultToClient(crash_identifiers)
 
   # TODO(http://crbug.com/659346): coverage tests for this class, not
   # just for PredatorForFracas.
