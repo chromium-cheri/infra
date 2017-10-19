@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7219ee09_afc32042",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-19T15:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4828962_f284ff17",
+      "range": {
+        "startLine": 232,
+        "startChar": 10,
+        "endLine": 234,
+        "endChar": 32
+      },
+      "revId": "43fd0984cc72e56972a3c27b0713dc8c756ef058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f292c35e_250b8b2c",
         "filename": "infra/services/android_docker/__main__.py",
         "patchSetId": 28
@@ -45,6 +69,30 @@
       "revId": "43fd0984cc72e56972a3c27b0713dc8c756ef058",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc959a77_47b82380",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-19T15:05:09Z",
+      "side": 1,
+      "message": "Good question. I don\u0027t actually know, but will write some tests for it in follow-up CLs.",
+      "parentUuid": "f292c35e_250b8b2c",
+      "range": {
+        "startLine": 263,
+        "startChar": 63,
+        "endLine": 263,
+        "endChar": 65
+      },
+      "revId": "43fd0984cc72e56972a3c27b0713dc8c756ef058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
