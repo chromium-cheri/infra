@@ -15,3 +15,9 @@ class CreateRevertCLPipelineInput(StructuredObject):
   """Input for CreateRevertCLPipeline."""
   cl_key = CLKey
   build_id = unicode
+
+
+class SubmitRevertCLPipelineInput(StructuredObject):
+  """Input for SubmitRevertCLPipeline."""
+  cl_key = CLKey
+  revert_status = int
