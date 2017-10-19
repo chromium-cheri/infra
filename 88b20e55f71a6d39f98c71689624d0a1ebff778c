@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77cc2a4a_69910bfe",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T23:45:31Z",
+      "side": 1,
+      "message": "Separate requests with identical properties are possible here. It\u0027s unlikely because the triggering pipelines will (hopefully) be waiting for the response from taskqueue.",
+      "parentUuid": "a29405fd_91c77a3e",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae454a68_962bf0e2",
         "filename": "appengine/findit/model/swarming_task_request.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5356b012_51ba2fdc",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T23:45:31Z",
+      "side": 1,
+      "message": "I\u0027ve done a different approach with this, ptal.",
+      "parentUuid": "ae454a68_962bf0e2",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 16
+      },
+      "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "447723a4_82a3d3f1",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T23:45:31Z",
+      "side": 1,
+      "message": "I\u0027ve done a different approach with this, ptal.",
+      "parentUuid": "1dfd393f_caf59fc2",
+      "range": {
+        "startLine": 149,
+        "startChar": 25,
+        "endLine": 149,
+        "endChar": 40
+      },
+      "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0faf896c_8d8637b2",
         "filename": "appengine/findit/model/swarming_task_request.py",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cde89ac_c6d5431c",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T23:45:31Z",
+      "side": 1,
+      "message": "I\u0027ve done a different approach with this, ptal.",
+      "parentUuid": "0faf896c_8d8637b2",
+      "range": {
+        "startLine": 162,
+        "startChar": 6,
+        "endLine": 162,
+        "endChar": 12
+      },
+      "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a3e439db_49e6fd5c",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T23:45:31Z",
+      "side": 1,
+      "message": "I\u0027ve done a different approach with this, ptal.",
+      "parentUuid": "9a12f3db_144ab578",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 67
+      },
+      "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "292001f6_aba222a2",
         "filename": "appengine/findit/model/swarming_task_request.py",
         "patchSetId": 5
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "436be026_a2ced2c6",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T23:45:31Z",
+      "side": 1,
+      "message": "I\u0027ve done a different approach with this, ptal.",
+      "parentUuid": "292001f6_aba222a2",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 45
+      },
+      "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "919b520d_8f3a0609",
         "filename": "appengine/findit/model/swarming_task_request.py",
         "patchSetId": 5
@@ -160,6 +304,30 @@
       "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2454909_9ccc4ec1",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T23:45:31Z",
+      "side": 1,
+      "message": "I\u0027ve done a different approach with this, ptal.",
+      "parentUuid": "919b520d_8f3a0609",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 28
+      },
+      "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
