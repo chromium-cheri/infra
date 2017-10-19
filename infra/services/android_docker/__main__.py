@@ -235,6 +235,11 @@ def launch(docker_client, android_devices, args):
               # be restarted if version changes.
               if current_cipd_version is not None:
                 labels['cipd_version'] = current_cipd_version
+              if d.physical_port is None:
+                logging.warning(
+                    'Unable to assign physical port num to %s. No container '
+                    'will be created.', d.serial)
+                return
               docker_client.create_container(
                   d, image_url, args.swarming_server, labels)
               add_device(docker_client, d, args)
@@ -252,11 +257,7 @@ def launch(docker_client, android_devices, args):
 
       threads = []
       for d in android_devices:
-        if d.physical_port is None:
-          logging.warning(
-              'Unable to assign physical port num to %s. No container will be '
-              'created.', d.serial)
-        elif d not in draining_devices:
+        if d not in draining_devices:
           # Split this into threads so a blocking container doesn't block the
           # others (and also for speed!)
           t = threading.Thread(target=_create_container, args=(d,))
@@ -341,11 +342,6 @@ def main():
     logging.debug('Killing any host-side ADB processes.')
     kill_adb()
 
-  docker_client = containers.DockerClient()
-  if not docker_client.ping():
-    logging.error('Docker engine unresponsive. Quitting early.')
-    return 1
-
   user_id = os.geteuid()
   if user_id != 0:
     logging.warning(
@@ -362,6 +358,12 @@ def main():
   except FlockTimeoutError:
     logging.error('Unable to acquire usb bus lock in time.')
     return 1
+
+  docker_client = containers.DockerClient()
+  if not docker_client.ping():
+    logging.error('Docker engine unresponsive. Quitting early.')
+    return 1
+
 
   # Lock on each device individually so multiple devices can be worked on
   # simultaneously.
