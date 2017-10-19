@@ -33,6 +33,24 @@
       "revId": "1d5b4b8c953a9dc05a0cc19e0fec33f802d9ec72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ee006d8_e355753c",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-19T12:55:51Z",
+      "side": 1,
+      "message": "This change turned out to be unnecessary after refactoring in a follow-up CL.",
+      "parentUuid": "71bd935b_2716ce87",
+      "revId": "1d5b4b8c953a9dc05a0cc19e0fec33f802d9ec72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

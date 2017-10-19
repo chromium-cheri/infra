@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b97060b4_9996a50b",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-19T12:55:51Z",
+      "side": 1,
+      "message": "This change allows to move Android-specific logic out of a general loop and move it into DockerClient class instead in the follow-up CL.\n\n(duplicating this comment on the latest patchset for visibility)",
+      "revId": "6013e84965074acbc385a042c81973c98b2270a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
