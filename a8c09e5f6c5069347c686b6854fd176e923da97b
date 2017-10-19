@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "adf3404b_b03577e4",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-19T16:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c133e05f_a6a4ec6a",
+      "range": {
+        "startLine": 87,
+        "startChar": 9,
+        "endLine": 87,
+        "endChar": 11
+      },
+      "revId": "a8c09e5f6c5069347c686b6854fd176e923da97b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ceb1ee04_36c437ff",
         "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "a8c09e5f6c5069347c686b6854fd176e923da97b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6d243c5_c5e2e6ed",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-19T16:33:43Z",
+      "side": 1,
+      "message": "oops, this was automated refactoring by my IDE. Done",
+      "parentUuid": "ceb1ee04_36c437ff",
+      "range": {
+        "startLine": 239,
+        "startChar": 10,
+        "endLine": 239,
+        "endChar": 19
+      },
+      "revId": "a8c09e5f6c5069347c686b6854fd176e923da97b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
