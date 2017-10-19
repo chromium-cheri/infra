@@ -139,6 +139,52 @@
       "revId": "3b89e61b853661b07db19d2e1fa96575e19dfc28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f317995e_5953d059",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-19T17:34:46Z",
+      "side": 1,
+      "message": "nit: put this one with the other globals?",
+      "range": {
+        "startLine": 166,
+        "startChar": 9,
+        "endLine": 166,
+        "endChar": 24
+      },
+      "revId": "3b89e61b853661b07db19d2e1fa96575e19dfc28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fc316f4_16c1d0a4",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-19T17:34:46Z",
+      "side": 1,
+      "message": "nit: why does this need to wrap _InitializeTaskQueue()? the calling code above would read more easily as \"if not has_initialized: _InitializeTaskQue()\"",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 10
+      },
+      "revId": "3b89e61b853661b07db19d2e1fa96575e19dfc28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
