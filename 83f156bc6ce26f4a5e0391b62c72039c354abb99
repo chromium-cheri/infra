@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb9ae7ad_efdb6bd4",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-10-19T22:05:45Z",
+      "side": 1,
+      "message": "Ah, I see what you mean now. I had something in mind more like catching some of the very generic cases that we know might be interesting. For example, we could just catch anything with (ERROR|WARNING): .*Sanitizer here, assuming it\u0027s processed last. There will probably be some other cases we\u0027ll want to add later, but this is fine for now. My initial point was more than while we happen to be instrumented with UBSan for this case, we aren\u0027t really doing anything UBSan specific here.",
+      "revId": "83f156bc6ce26f4a5e0391b62c72039c354abb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
