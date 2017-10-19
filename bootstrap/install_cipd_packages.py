@@ -73,6 +73,9 @@ def get_platform_config():
 def get_platform():
   machine = platform.machine().lower()
   system = platform.system()
+  print 'MACHINE: %s' % machine
+  print 'SYSTEM: %s' % system
+  print 'sys.maxsize: %d' % sys.maxsize
   machine = ({
     'amd64': 'x86_64',
     'i686': 'x86',
@@ -192,6 +195,8 @@ def main(argv):
     os.remove(os.path.join(root, 'cipd'+EXE_SFX))
   except OSError:
     pass
+
+  subprocess.call(['which', cipd_binary()])
 
   platform_key, config = get_platform_config()
   if not config:
