@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "83468e1c_23744ade",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 23
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-19T13:01:16Z",
+      "side": 1,
+      "message": "Removed entire line after refactoring.",
+      "parentUuid": "dd9e2020_836c084e",
+      "range": {
+        "startLine": 139,
+        "startChar": 19,
+        "endLine": 139,
+        "endChar": 32
+      },
+      "revId": "7ba7aedaabc8a08a7b2c19a3d1ba887d15a62098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "327969cb_60367da9",
         "filename": "infra/services/android_docker/containers.py",
         "patchSetId": 23
@@ -45,6 +69,30 @@
       "revId": "7ba7aedaabc8a08a7b2c19a3d1ba887d15a62098",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9125efaf_f7596365",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 23
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-19T13:01:16Z",
+      "side": 1,
+      "message": "Not sure why I changed it. Changed back.",
+      "parentUuid": "327969cb_60367da9",
+      "range": {
+        "startLine": 135,
+        "startChar": 39,
+        "endLine": 135,
+        "endChar": 40
+      },
+      "revId": "7ba7aedaabc8a08a7b2c19a3d1ba887d15a62098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fb362849_70d983af",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 23
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-19T13:01:16Z",
+      "side": 1,
+      "message": "Done. Abstracted into a concept of ContainerDescriptors.",
+      "parentUuid": "8ac67413_9de2fcbd",
+      "range": {
+        "startLine": 279,
+        "startChar": 4,
+        "endLine": 280,
+        "endChar": 63
+      },
+      "revId": "7ba7aedaabc8a08a7b2c19a3d1ba887d15a62098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b992740d_33f56f1f",
         "filename": "infra/services/android_docker/containers.py",
         "patchSetId": 23
@@ -91,6 +163,30 @@
       "revId": "7ba7aedaabc8a08a7b2c19a3d1ba887d15a62098",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7614ce9_fb077fec",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 23
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-19T13:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b992740d_33f56f1f",
+      "range": {
+        "startLine": 297,
+        "startChar": 14,
+        "endLine": 297,
+        "endChar": 78
+      },
+      "revId": "7ba7aedaabc8a08a7b2c19a3d1ba887d15a62098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
