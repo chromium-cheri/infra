@@ -536,24 +536,7 @@ def console_handler(unquoted_localpath, remoteurl, page_data=None):
   content = content.decode('utf-8', 'replace')
 
   # Scrub in sheriff file content to console.
-  sheriff_files = [
-    'sheriff',
-    'sheriff_android',
-    'sheriff_angle',
-    'sheriff_cr_cros_gardeners',
-    'sheriff_cros_mtv',
-    'sheriff_cros_nonmtv',
-    'sheriff_gpu',
-    'sheriff_ios_europe',
-    'sheriff_ios_us',
-    'sheriff_memory',
-    'sheriff_nacl',
-    'sheriff_perf',
-    'sheriff_perfbot',
-    'sheriff_v8',
-    'sheriff_webkit',
-  ]
-  for sheriff_file in sheriff_files:
+  for sheriff_file in SHERIFF_FILES:
     sheriff_page_data = get_and_cache_pagedata('chromium/%s.js' % sheriff_file)
     sheriff_content = sheriff_page_data['content']
     console_re = (r'<script src=\'http://chromium-build.appspot.com/'
@@ -932,6 +915,24 @@ def fetch_page(localpath, remoteurl, maxage, postfetch=None, postsave=None,
       handler(unquoted_localpath, remoteurl, page_data)
 
 
+SHERIFF_FILES = [
+  'sheriff',
+  'sheriff_android',
+  'sheriff_angle',
+  'sheriff_cr_cros_gardeners',
+  'sheriff_cros_mtv',
+  'sheriff_cros_nonmtv',
+  'sheriff_gpu',
+  'sheriff_ios_europe',
+  'sheriff_ios_us',
+  'sheriff_memory',
+  'sheriff_nacl',
+  'sheriff_perf',
+  'sheriff_perfbot',
+  'sheriff_v8',
+  'sheriff_webkit',
+]
+
 # List of URLs to fetch.
 # localpath is relative to the http://build.chromium.org/p directory.
 URLS = [
@@ -1071,100 +1072,24 @@ URLS = [
   {
     'remoteurl': 'http://build.chromium.org/p/chromium/all_rotations.js',
     'localpath': 'chromium/all_rotations.js',
-    'maxage': 15*60,  # 15 mins
+    'maxage': 15*60,  # 10 mins
   },
   {
-    'remoteurl': 'http://build.chromium.org/p/chromium/trooper.js',
+    'remoteurl': 'http://build.chromium.org/p/chromium/trooper.json',
     'localpath': 'chromium/trooper.js',
-    'maxage': 15*60,  # 15 mins
+    'maxage': 15*60,  # 10 mins
+  },
+  {
+    'remoteurl': 'http://build.chromium.org/p/chromium/trooper.json',
+    'localpath': 'chromium/trooper.js',
+    'maxage': 15*60,  # 10 mins
   },
   {
     'remoteurl': 'http://build.chromium.org/p/chromium/current_trooper.txt',
     'localpath': 'chromium/current_trooper.txt',
-    'maxage': 15*60,  # 15 mins
+    'maxage': 15*60,  # 10 mins
   },
-  {
-    'remoteurl': 'http://build.chromium.org/p/chromium/sheriff.js',
-    'localpath': 'chromium/sheriff.js',
-    'maxage': 15*60,  # 15 mins
-  },
-  {
-    'remoteurl': 'http://build.chromium.org/p/chromium/sheriff_android.js',
-    'localpath': 'chromium/sheriff_android.js',
-    'maxage': 15*60,  # 15 mins
-  },
-  {
-    'remoteurl': (
-        'http://build.chromium.org/p/chromium/sheriff_android_gardeners.js'),
-    'localpath': 'chromium/sheriff_android_gardeners.js',
-    'maxage': 15*60,  # 15 mins
-  },
-  {
-    'remoteurl':
-        'http://build.chromium.org/p/chromium/sheriff_cr_cros_gardeners.js',
-    'localpath': 'chromium/sheriff_cr_cros_gardeners.js',
-    'maxage': 15*60,  # 15 mins
-  },
-  {
-    'remoteurl': 'http://build.chromium.org/p/chromium/sheriff_angle.js',
-    'localpath': 'chromium/sheriff_angle.js',
-    'maxage': 15*60,  # 15 mins
-  },
-  {
-    'remoteurl': 'http://build.chromium.org/p/chromium/sheriff_cros_mtv.js',
-    'localpath': 'chromium/sheriff_cros_mtv.js',
-    'maxage': 15*60,  # 15 mins
-  },
-  {
-    'remoteurl': 'http://build.chromium.org/p/chromium/sheriff_cros_nonmtv.js',
-    'localpath': 'chromium/sheriff_cros_nonmtv.js',
-    'maxage': 15*60,  # 15 mins
-  },
-  {
-    'remoteurl': 'http://build.chromium.org/p/chromium/sheriff_gpu.js',
-    'localpath': 'chromium/sheriff_gpu.js',
-    'maxage': 15*60,  # 15 mins
-  },
-  {
-    'remoteurl': 'http://build.chromium.org/p/chromium/sheriff_ios_europe.js',
-    'localpath': 'chromium/sheriff_ios_europe.js',
-    'maxage': 15*60,  # 15 mins
-  },
-  {
-    'remoteurl': 'http://build.chromium.org/p/chromium/sheriff_ios_us.js',
-    'localpath': 'chromium/sheriff_ios_us.js',
-    'maxage': 15*60,  # 15 mins
-  },
-  {
-    'remoteurl': 'http://build.chromium.org/p/chromium/sheriff_memory.js',
-    'localpath': 'chromium/sheriff_memory.js',
-    'maxage': 15*60,  # 15 mins
-  },
-  {
-    'remoteurl': 'http://build.chromium.org/p/chromium/sheriff_nacl.js',
-    'localpath': 'chromium/sheriff_nacl.js',
-    'maxage': 15*60,  # 15 mins
-  },
-  {
-    'remoteurl': 'http://build.chromium.org/p/chromium/sheriff_perf.js',
-    'localpath': 'chromium/sheriff_perf.js',
-    'maxage': 15*60,  # 15 mins
-  },
-  {
-    'remoteurl': 'http://build.chromium.org/p/chromium/sheriff_perfbot.js',
-    'localpath': 'chromium/sheriff_perfbot.js',
-    'maxage': 15*60,  # 15 mins
-  },
-  {
-    'remoteurl': 'http://build.chromium.org/p/chromium/sheriff_v8.js',
-    'localpath': 'chromium/sheriff_v8.js',
-    'maxage': 15*60,  # 15 mins
-  },
-  {
-    'remoteurl': 'http://build.chromium.org/p/chromium/sheriff_webkit.js',
-    'localpath': 'chromium/sheriff_webkit.js',
-    'maxage': 15*60,  # 15 mins
-  },
+  # See sheriff*.{js, json} added at the bottom.
 
   # Buildbot "One Boxes".
   {
@@ -1285,3 +1210,12 @@ URLS = [
 # {
 #     'remoteurl': 'http://chromium-build.appspot.com/backend/update'
 ]
+
+for sheriff in SHERIFF_FILES:
+  for extension in ['js', 'json']:
+    fname = '%s.%s' % (sheriff, extension)
+    URLS.append({
+      'remoteurl': 'http://build.chromium.org/p/chromium/' + fname,
+      'localpath': 'chromium/' + fname,
+      'maxage': 10*60,  # 10 mins
+    })
