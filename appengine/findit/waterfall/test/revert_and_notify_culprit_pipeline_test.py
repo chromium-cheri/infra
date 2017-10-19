@@ -6,6 +6,7 @@ import mock
 
 from common.constants import DEFAULT_QUEUE
 from common.waterfall import failure_type
+from gae_libs import pipelines
 from gae_libs.pipeline_wrapper import pipeline_handlers
 from services import revert
 from waterfall import buildbot
@@ -19,6 +20,7 @@ from waterfall.send_notification_for_culprit_pipeline import (
 from waterfall.send_notification_to_irc_pipeline import (
     SendNotificationToIrcPipeline)
 from waterfall.submit_revert_cl_pipeline import SubmitRevertCLPipeline
+from waterfall.submit_revert_cl_pipeline import SubmitRevertCLPipelineInput
 from waterfall.test import wf_testcase
 
 
@@ -103,10 +105,12 @@ class RevertAndNotifyCulpritPipelineTest(wf_testcase.WaterfallTestCase):
                                      revision=revision.decode('utf-8'),
                                      build_id=build_id.decode('utf-8')),
                                  revert.CREATED_BY_SHERIFF)
-    self.MockPipeline(
-        SubmitRevertCLPipeline,
-        True,
-        expected_args=[repo_name, revision, revert.CREATED_BY_SHERIFF])
+    self.MockSynchronousPipeline(SubmitRevertCLPipeline,
+                                 SubmitRevertCLPipelineInput(
+                                     repo_name=repo_name.decode('utf-8'),
+                                     revision=revision.decode('utf-8'),
+                                     revert_status=revert.CREATED_BY_SHERIFF),
+                                 True)
     self.MockPipeline(
         SendNotificationToIrcPipeline,
         None,
