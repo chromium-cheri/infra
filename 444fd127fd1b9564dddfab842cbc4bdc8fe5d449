@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "a0c06db2_72a0248b",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-19T20:37:18Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep it this way as the point of this function is to remove the if-else check for the existence of pass_fail_counts from the pipeline. If I\u0027m understanding your comment correctly pass_fail_counts[test_name] would be the input, but that brings the if-else out 1 level for when to return PASS_RATE_TEST_NOT_EXISTS which was the point of introducing this function",
+      "parentUuid": "fe1520c2_980aac7b",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 54
+      },
+      "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b13cace_f4d14878",
         "filename": "appengine/findit/services/flake_failure/flake_try_job_service.py",
         "patchSetId": 2
@@ -68,6 +92,30 @@
       "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "362b8ed9_342080a9",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-19T20:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b13cace_f4d14878",
+      "range": {
+        "startLine": 41,
+        "startChar": 31,
+        "endLine": 41,
+        "endChar": 37
+      },
+      "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "ed3fc94d_9549875b",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-19T20:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86421fa7_ff7e2403",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 5
+      },
+      "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a1a431e_31e9a9ef",
         "filename": "appengine/findit/services/flake_failure/flake_try_job_service.py",
         "patchSetId": 2
@@ -105,6 +177,30 @@
       "writtenOn": "2017-10-19T18:28:58Z",
       "side": 1,
       "message": "Since we\u0027re doing refactoring, you should consider wrapping this (what I assume is json) in an object. There\u0027s several ways to extract the info. I would suggest waiting for the resolution of the discussion: https://chromium-review.googlesource.com/c/infra/infra/+/722036/5/appengine/findit/model/swarming_task_request.py\n\nto figure out how to move forward.",
+      "range": {
+        "startLine": 49,
+        "startChar": 16,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8542c622_2be165ca",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-19T20:37:18Z",
+      "side": 1,
+      "message": "I\u0027d rather keep this code as-is as much as possible to reduce risk of introducing further regressions and this CL taking longer than it needs to for what is ultimately throw-away work. Most of these functions were directly migrated from process_flake_swarming_task_result_pipeline, and all functions here will be deprecated when we merge build and commit level analysis.\n\nflake_try_job_service will live on, but I imagine will only contain functions to help get the isolated sha from the try job that eventually only runs compile and is decoupled from performing the swarming rerun as well.\n\nprocess_flake_try_job_result_pipeline will have the much reduced role only of checking the result for errors",
+      "parentUuid": "0a1a431e_31e9a9ef",
       "range": {
         "startLine": 49,
         "startChar": 16,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "b0d87f42_548fa21f",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-19T20:37:18Z",
+      "side": 1,
+      "message": "Trying to add the same data point twice, which for try jobs is invalid since the data points are all or none (no benefits of merging that determine true pass rate offers)",
+      "parentUuid": "bb7c396a_978aa0e3",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 10
+      },
+      "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "69c28271_019bb83f",
         "filename": "appengine/findit/services/flake_failure/flake_try_job_service.py",
         "patchSetId": 2
@@ -151,6 +271,30 @@
       "writtenOn": "2017-10-19T18:28:58Z",
       "side": 1,
       "message": "Use append or merge here?",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 16
+      },
+      "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc55251c_2cf76bd3",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-19T20:37:18Z",
+      "side": 1,
+      "message": "try jobs data points don\u0027t have the benefit of determine_true_pass_rate\u0027s breaking down and retry when necessary logic, so merging would technically be incorrect, as try job data points are either all or none.",
+      "parentUuid": "69c28271_019bb83f",
       "range": {
         "startLine": 153,
         "startChar": 2,
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "c572907b_bf6335d0",
+        "filename": "appengine/findit/waterfall/flake/process_flake_try_job_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-19T20:37:18Z",
+      "side": 1,
+      "message": "This one checks for errors and creates a data point. Admittedly this is a bit of a band aid solution, but the full solution would be to remove recursive_flake_try_job_pipeline altogether and make this pipeline only check for errors. I want to keep existing functionality here intact as much as possible and avoid fixing things here because they will soon all be discarded",
+      "parentUuid": "f1f72445_273ce182",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 38
+      },
+      "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "abc26d96_8b3cc857",
         "filename": "appengine/findit/waterfall/flake/process_flake_try_job_result_pipeline.py",
         "patchSetId": 2
@@ -206,6 +374,30 @@
       "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26c7e85b_3888186d",
+        "filename": "appengine/findit/waterfall/flake/process_flake_try_job_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-19T20:37:18Z",
+      "side": 1,
+      "message": "Done, though I\u0027d much rather not make that refactoring change at the risk of introducing regressions to an otherwise soon-to-be-deprecated pipeline",
+      "parentUuid": "abc26d96_8b3cc857",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 24
+      },
+      "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
