@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "726f3bb1_70ae0e93",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-10-19T19:21:08Z",
+      "side": 1,
+      "message": "Change it back. We already have 10-20 of these files on bots and if the name changes, then the devices they were draining will start taking tests again. Also, the device_id -\u003e container name scheme may change, but a device\u0027s serial will always be its serial.",
+      "revId": "346de42e511f4f0ac38103bf6f31cc83eee6493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab104fa9_ec8e87ea",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-10-19T19:21:08Z",
+      "side": 1,
+      "message": "Please undo the s/device/container/g you\u0027ve done here.",
+      "revId": "346de42e511f4f0ac38103bf6f31cc83eee6493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e59afefe_ee31749b",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-10-19T19:21:08Z",
+      "side": 1,
+      "message": "Why such a trivial method? Surely you can just inline this somewhere else.",
+      "revId": "346de42e511f4f0ac38103bf6f31cc83eee6493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b843ff9b_61c94743",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-10-19T19:21:08Z",
+      "side": 1,
+      "message": "Rebase this line",
+      "revId": "346de42e511f4f0ac38103bf6f31cc83eee6493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0beb96ea_bba1de18",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-10-19T19:21:08Z",
+      "side": 1,
+      "message": "Rebase this line.",
+      "revId": "346de42e511f4f0ac38103bf6f31cc83eee6493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b2026f7_c92bceb6",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-10-19T19:21:08Z",
+      "side": 1,
+      "message": "Empty method?",
+      "revId": "346de42e511f4f0ac38103bf6f31cc83eee6493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
