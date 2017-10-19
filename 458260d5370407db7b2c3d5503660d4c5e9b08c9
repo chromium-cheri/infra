@@ -16,6 +16,24 @@
       "revId": "458260d5370407db7b2c3d5503660d4c5e9b08c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5e89c16_682a692a",
+        "filename": "appengine/predator/analysis/log.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-10-19T22:48:14Z",
+      "side": 1,
+      "message": "{\n  \u0027info\u0027: {\u0027info_name\u0027: \u0027some info...\u0027},\n  \u0027warning\u0027: {\u0027warning_name\u0027: \u0027some warning...\u0027},\n  \u0027error\u0027: {\u0027error_name1\u0027: \u0027exception...\u0027,\n            \u0027error_name2\u0027: \u0027exceptions...\u0027}\n}",
+      "parentUuid": "6658cefe_6ba55f0f",
+      "revId": "458260d5370407db7b2c3d5503660d4c5e9b08c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
