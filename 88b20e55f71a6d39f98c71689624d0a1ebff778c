@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "ae454a68_962bf0e2",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-19T00:16:45Z",
+      "side": 1,
+      "message": "unicodeErrors \u003d [validateUnicode(json_obj, x) for x in [\u0027unicode_prop1\u0027, \u0027unicode_prop2\u0027...]]\n\nif any(unicodeErrors): raise SomeException(...)\n\nnamespaceErrors \u003d [validateNamespace(json_obj, x) for x in [\u0027namespace_prop1\u0027, \u0027namespace_prop2\u0027, ...]]\n\nif any (...) raise ...\n\nintErrors...\n\ndef validateUnicode(o, attr):\n   if not hasattr(o, attr) or not isinstance(getattr(o, attr), unicode):\n     return True\n   return False",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 16
+      },
+      "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dfd393f_caf59fc2",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-19T00:16:45Z",
+      "side": 1,
+      "message": "if expiration_secs \u003d\u003d 0, this will fail. Don\u0027t you mean hasattr()?",
+      "range": {
+        "startLine": 149,
+        "startChar": 25,
+        "endLine": 149,
+        "endChar": 40
+      },
+      "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0faf896c_8d8637b2",
         "filename": "appengine/findit/model/swarming_task_request.py",
         "patchSetId": 5
@@ -41,6 +87,75 @@
         "startChar": 6,
         "endLine": 162,
         "endChar": 12
+      },
+      "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a12f3db_144ab578",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-19T00:16:45Z",
+      "side": 1,
+      "message": "This block is near identical to the one below.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 67
+      },
+      "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "292001f6_aba222a2",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-19T00:16:45Z",
+      "side": 1,
+      "message": "is an empty env valid?",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 45
+      },
+      "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "919b520d_8f3a0609",
+        "filename": "appengine/findit/model/swarming_task_request.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-19T00:16:45Z",
+      "side": 1,
+      "message": "the object_hook to a Namespace constructor is a neat trick, but I wonder if this makes the code below opaque.\n\nIs there any major advantage to doing this rather than loading stuff into a dict, and passing it to a FromDict method that uses string keys to get properties?",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 28
       },
       "revId": "88b20e55f71a6d39f98c71689624d0a1ebff778c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
