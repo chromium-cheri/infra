@@ -12,8 +12,6 @@ import (
 	"sync/atomic"
 	"time"
 
-	"infra/libs/bqschema/tabledef"
-
 	"cloud.google.com/go/bigquery"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -54,20 +52,23 @@ type Uploader struct {
 
 // NewUploader constructs a new Uploader struct.
 //
-// DatasetID and TableID are provided to the BigQuery client (via TableDef) to
+// DatasetID and TableID are provided to the BigQuery client to
 // gain access to a particular table.
+//
+// If s is nil, a schema will be inferred for upload. Create a bigquery.Schema
+// using bigquery.InferSchema(). See the bigquery docs for more info.
 //
 // You may want to change the default configuration of the bigquery.Uploader.
 // Check the documentation for more details.
 //
 // Set UploadsMetricName on the resulting Uploader to use the default counter
 // metric.
-func NewUploader(ctx context.Context, c *bigquery.Client, td *tabledef.TableDef) *Uploader {
+func NewUploader(ctx context.Context, c *bigquery.Client, s bigquery.Schema, datasetID, tableID string) *Uploader {
 	return &Uploader{
-		DatasetID: td.DatasetId,
-		TableID:   td.TableId,
-		Uploader:  c.Dataset(td.DatasetId).Table(td.TableId).Uploader(),
-		s:         tabledef.BQSchema(td.Fields),
+		DatasetID: datasetID,
+		TableID:   tableID,
+		Uploader:  c.Dataset(datasetID).Table(tableID).Uploader(),
+		s:         s,
 	}
 }
 
@@ -195,7 +196,7 @@ func prepareSrc(s bigquery.Schema, src interface{}) ([]*bigquery.StructSaver, er
 
 	prepared := make([]*bigquery.StructSaver, len(srcs))
 	for i, src := range srcs {
-		// If no schema is supplied explicitly via TableDef, infer it from each
+		// If no schema is supplied explicitly, infer it from each
 		// individual element. This inference is cached based on the type.
 		schema := s
 		if len(schema) == 0 {
