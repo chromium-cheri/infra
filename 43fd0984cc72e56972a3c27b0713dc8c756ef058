@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4828962_f284ff17",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-19T14:28:05Z",
+      "side": 1,
+      "message": "nit: You could keep it inlined. Seems you don\u0027t win any space by having a local var.",
+      "range": {
+        "startLine": 232,
+        "startChar": 10,
+        "endLine": 234,
+        "endChar": 32
+      },
+      "revId": "43fd0984cc72e56972a3c27b0713dc8c756ef058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f292c35e_250b8b2c",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-19T14:28:05Z",
+      "side": 1,
+      "message": "I assume this doesn\u0027t need to be serializable for being passed to a thread?",
+      "range": {
+        "startLine": 263,
+        "startChar": 63,
+        "endLine": 263,
+        "endChar": 65
+      },
+      "revId": "43fd0984cc72e56972a3c27b0713dc8c756ef058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
