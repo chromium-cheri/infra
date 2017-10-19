@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbfd83b2_b01ed2c5",
+        "filename": "docker/swarm/Dockerfile",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-10-19T20:53:52Z",
+      "side": 1,
+      "message": "FYI, the android_docker images is xenial for java/jvm reasons. Since most everything else in our infra runs trusty, it might be less headache to bump this down back to trusty. Your call though.",
+      "revId": "c38172c761869c1374f2ba9ac41244ab10af26a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0f85281_19df14b5",
+        "filename": "docker/swarm/Dockerfile",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-10-19T20:53:52Z",
+      "side": 1,
+      "message": "You should run chromium\u0027s install-build-deps.sh here as well. See https://chromium.googlesource.com/infra/infra/+/master/docker/android_devices/Dockerfile#21. \n\nThese might be all the packages you need for your use-case, but if some other user wants to use this image, there\u0027s a good chance they\u0027d need some other utilities, and the install-build-deps script dumps so many that there\u0027s good chance it would cover all their needs.",
+      "revId": "c38172c761869c1374f2ba9ac41244ab10af26a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bd690a8_2fb0a2ab",
+        "filename": "docker/swarm/start_swarm_bot.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2017-10-19T20:53:52Z",
+      "side": 1,
+      "message": "This seems dangerous. What if the swarming bot queries metadata for something other than its hostname? I know MP attaches service_account and cipd related info to the metadata. It would be better to add an option to swarming to skip the fetch-hostname-from-metadata step.\n\nThat said, you seem pretty set on getting this out there ASAP, so this hacks lgtm for now.",
+      "revId": "c38172c761869c1374f2ba9ac41244ab10af26a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
