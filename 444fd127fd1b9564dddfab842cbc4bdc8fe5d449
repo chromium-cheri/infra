@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df0659d5_c03edb97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T18:28:58Z",
+      "side": 1,
+      "message": "nit: Reuse? Or Copy over?",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe1520c2_980aac7b",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T18:28:58Z",
+      "side": 1,
+      "message": "Pass in the subdict test_name to this function and change the signature to `(pass_fail_counts):`",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 54
+      },
+      "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b13cace_f4d14878",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T18:28:58Z",
+      "side": 1,
+      "message": "nit: Add docstring for variables (I don\u0027t know what report is).",
+      "range": {
+        "startLine": 41,
+        "startChar": 31,
+        "endLine": 41,
+        "endChar": 37
+      },
+      "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86421fa7_ff7e2403",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T18:28:58Z",
+      "side": 1,
+      "message": "nit: Make this one line so the triple quotes fit.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 5
+      },
+      "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a1a431e_31e9a9ef",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T18:28:58Z",
+      "side": 1,
+      "message": "Since we\u0027re doing refactoring, you should consider wrapping this (what I assume is json) in an object. There\u0027s several ways to extract the info. I would suggest waiting for the resolution of the discussion: https://chromium-review.googlesource.com/c/infra/infra/+/722036/5/appengine/findit/model/swarming_task_request.py\n\nto figure out how to move forward.",
+      "range": {
+        "startLine": 49,
+        "startChar": 16,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb7c396a_978aa0e3",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T18:28:58Z",
+      "side": 1,
+      "message": "Why are you bailing? What\u0027s this specific situation?",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 10
+      },
+      "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69c28271_019bb83f",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T18:28:58Z",
+      "side": 1,
+      "message": "Use append or merge here?",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 16
+      },
+      "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1f72445_273ce182",
+        "filename": "appengine/findit/waterfall/flake/process_flake_try_job_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T18:28:58Z",
+      "side": 1,
+      "message": "What\u0027s the difference between the work you\u0027re doing in recursive_flake_try_job_pipeline and the work you\u0027re doing here?",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 38
+      },
+      "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abc26d96_8b3cc857",
+        "filename": "appengine/findit/waterfall/flake/process_flake_try_job_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-19T18:28:58Z",
+      "side": 1,
+      "message": "Why aren\u0027t you using UpdateAnalysisDataPointsWithTryJobResult here?",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 24
+      },
+      "revId": "444fd127fd1b9564dddfab842cbc4bdc8fe5d449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
