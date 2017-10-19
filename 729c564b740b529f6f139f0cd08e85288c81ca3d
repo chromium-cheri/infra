@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff33f3d0_5fdf1fe6",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-19T08:37:40Z",
+      "side": 1,
+      "message": "Why here and not a bit higher above? Does it need to hold the lock? It didn\u0027t before.",
+      "range": {
+        "startLine": 238,
+        "startChar": 14,
+        "endLine": 242,
+        "endChar": 22
+      },
+      "revId": "729c564b740b529f6f139f0cd08e85288c81ca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18949c19_ca95b6c1",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-19T08:37:40Z",
+      "side": 1,
+      "message": "Can you comment in the CL description why it moves exactly here? Are you going to depend on the code that is right above in a future CL? Like on android_devices?",
+      "range": {
+        "startLine": 362,
+        "startChar": 2,
+        "endLine": 365,
+        "endChar": 12
+      },
+      "revId": "729c564b740b529f6f139f0cd08e85288c81ca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
