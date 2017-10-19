@@ -93,6 +93,30 @@
       "revId": "43fd0984cc72e56972a3c27b0713dc8c756ef058",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e2ce6e0_5164600a",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-19T15:11:07Z",
+      "side": 1,
+      "message": "Tested it locally in interactive Python with a simple object. Seems to work just fine. I am not sure about various system handles that may be attached to the device, but this is hard to test in tests, so I guess we\u0027ll test it in canary.",
+      "parentUuid": "cc959a77_47b82380",
+      "range": {
+        "startLine": 263,
+        "startChar": 63,
+        "endLine": 263,
+        "endChar": 65
+      },
+      "revId": "43fd0984cc72e56972a3c27b0713dc8c756ef058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
