@@ -9,6 +9,7 @@ from common.waterfall import failure_type
 from gae_libs.pipeline_wrapper import pipeline_handlers
 from pipelines.pipeline_inputs_and_outputs import CLKey
 from pipelines.pipeline_inputs_and_outputs import CreateRevertCLPipelineInput
+from pipelines.pipeline_inputs_and_outputs import SubmitRevertCLPipelineInput
 from services import revert
 from waterfall import buildbot
 from waterfall import revert_and_notify_culprit_pipeline
@@ -105,10 +106,13 @@ class RevertAndNotifyCulpritPipelineTest(wf_testcase.WaterfallTestCase):
                                          revision=revision.decode('utf-8')),
                                      build_id=build_id.decode('utf-8')),
                                  revert.CREATED_BY_SHERIFF)
-    self.MockPipeline(
-        SubmitRevertCLPipeline,
-        True,
-        expected_args=[repo_name, revision, revert.CREATED_BY_SHERIFF])
+    self.MockSynchronousPipeline(SubmitRevertCLPipeline,
+                                 SubmitRevertCLPipelineInput(
+                                     cl_key=CLKey(
+                                         repo_name=repo_name.decode('utf-8'),
+                                         revision=revision.decode('utf-8')),
+                                     revert_status=revert.CREATED_BY_SHERIFF),
+                                 True)
     self.MockPipeline(
         SendNotificationToIrcPipeline,
         None,
