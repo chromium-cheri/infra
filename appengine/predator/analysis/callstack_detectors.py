@@ -134,10 +134,13 @@ class TsanDetector(CallStackDetector):
 
 class UbsanDetector(CallStackDetector):
   """Detects the start of an undefined-behavior callstack."""
-  UBSAN_CALLSTACK_START_REGEX = re.compile(r'.*: runtime error: .*')
+  UBSAN_CALLSTACK_START_REGEX1 = re.compile(r'.*: runtime error: .*')
+  UBSAN_CALLSTACK_START_REGEX2 = re.compile(
+      r'.*(ERROR|WARNING): ?UndefinedBehaviorSanitizer')
 
   def __call__(self, line, flags=None):
-    if UbsanDetector.UBSAN_CALLSTACK_START_REGEX.match(line):
+    if (UbsanDetector.UBSAN_CALLSTACK_START_REGEX1.match(line) or
+        UbsanDetector.UBSAN_CALLSTACK_START_REGEX2.match(line)):
       if flags and flags.Get('is_first_stack_flag'):
         flags.TurnOff('is_first_stack_flag')
         return StartOfCallStack(0, CallStackFormatType.DEFAULT,
@@ -258,3 +261,29 @@ class ChromeCrashStackDetector(CallStackDetector):
                               LanguageType.JAVA, {})
 
     return None
+
+
+class FallBackDetector(CallStackDetector):
+  """A fallback detector which always return StartOfCallStack.
+
+  Fallback detector when we failed to detect a certain kind of start of a
+  callstack. FallBackDetector always return StartOfCallStack, so we can still
+  parse a stack trace with random start line like below:
+
+  blabla...
+  #0 0x9feb4e in func0  media/filters/source_buffer_range.cc:129:43
+  #1 0xa0e702 in func1 media/filters/source_buffer_range_by_pts.cc:710:5
+  #2 0xa0d72b in func2  media/filters/source_buffer_range_by_pts.cc:225:3
+
+  blabla again...
+  #3 0xa0e702 in func1 media/filters/source_buffer_range_by_pts.cc:710:5
+  #4 0xa0d72b in func2  media/filters/source_buffer_range_by_pts.cc:225:3
+
+  Note, the drawback of FallBackDetector is that it is basically a frames
+  collection which may combine frames from different callstacks(which we failed
+  to detect by certain start patterns) together.
+  """
+
+  def __call__(self, line, flags=None):
+    return StartOfCallStack(2, CallStackFormatType.DEFAULT,
+                            LanguageType.CPP, {})
