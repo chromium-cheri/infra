@@ -22,6 +22,7 @@ from services import revert
 from waterfall import buildbot
 from waterfall import suspected_cl_util
 from waterfall import waterfall_config
+from waterfall.create_revert_cl_pipeline import CreateRevertCLPipelineInput
 from waterfall.test import wf_testcase
 
 _CODEREVIEW = Gerrit('chromium-review.googlesource.com')
@@ -90,7 +91,11 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
     }
     culprit.put()
 
-    revert_status = revert.RevertCulprit(repo_name, revision, 'm/b/1')
+    revert_status = revert.RevertCulprit(
+        CreateRevertCLPipelineInput(
+            repo_name=repo_name.decode('utf-8'),
+            revision=revision.decode('utf-8'),
+            build_id='m/b/1'.decode('utf-8')))
 
     self.assertEquals(revert_status, revert.CREATED_BY_FINDIT)
 
@@ -156,7 +161,11 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
 
     WfSuspectedCL.Create(repo_name, revision, 123).put()
 
-    revert_status = revert.RevertCulprit(repo_name, revision, 'm/b/1')
+    revert_status = revert.RevertCulprit(
+        CreateRevertCLPipelineInput(
+            repo_name=repo_name.decode('utf-8'),
+            revision=revision.decode('utf-8'),
+            build_id='m/b/1'.decode('utf-8')))
 
     self.assertEquals(revert_status, revert.CREATED_BY_SHERIFF)
 
@@ -192,7 +201,11 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
 
     WfSuspectedCL.Create(repo_name, revision, 123).put()
 
-    revert_status = revert.RevertCulprit(repo_name, revision, 'm/b/1')
+    revert_status = revert.RevertCulprit(
+        CreateRevertCLPipelineInput(
+            repo_name=repo_name.decode('utf-8'),
+            revision=revision.decode('utf-8'),
+            build_id='m/b/1'.decode('utf-8')))
 
     self.assertEquals(revert_status, revert.ERROR)
 
@@ -230,7 +243,11 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
     culprit.cr_notification_status = status.COMPLETED
     culprit.put()
 
-    revert_status = revert.RevertCulprit(repo_name, revision, 'm/b/1')
+    revert_status = revert.RevertCulprit(
+        CreateRevertCLPipelineInput(
+            repo_name=repo_name.decode('utf-8'),
+            revision=revision.decode('utf-8'),
+            build_id='m/b/1'.decode('utf-8')))
 
     self.assertEquals(revert_status, revert.CREATED_BY_FINDIT)
 
@@ -255,7 +272,11 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
     culprit = WfSuspectedCL.Create(repo_name, revision, 123)
     culprit.put()
 
-    revert_status = revert.RevertCulprit(repo_name, revision, 'm/b/1')
+    revert_status = revert.RevertCulprit(
+        CreateRevertCLPipelineInput(
+            repo_name=repo_name.decode('utf-8'),
+            revision=revision.decode('utf-8'),
+            build_id='m/b/1'.decode('utf-8')))
 
     self.assertEquals(revert_status, revert.SKIPPED)
 
@@ -280,7 +301,11 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
     culprit = WfSuspectedCL.Create(repo_name, revision, 123)
     culprit.put()
 
-    revert_status = revert.RevertCulprit(repo_name, revision, 'm/b/1')
+    revert_status = revert.RevertCulprit(
+        CreateRevertCLPipelineInput(
+            repo_name=repo_name.decode('utf-8'),
+            revision=revision.decode('utf-8'),
+            build_id='m/b/1'.decode('utf-8')))
 
     self.assertEquals(revert_status, revert.SKIPPED)
 

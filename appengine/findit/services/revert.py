@@ -214,18 +214,20 @@ def _IsCulpritARevert(cl_info):
   return bool(cl_info.revert_of)
 
 
-def RevertCulprit(repo_name, revision, build_id):
+def RevertCulprit(create_revert_input):
   """Creates a revert of a culprit and adds reviewers.
 
   Args:
-    repo_name (str): Name of the repo.
-    revision (str): revision of the culprit.
-    build_id (str): master_name/builder_name/build_number of the analysis that
-      triggers this revert.
+    create_revert_input (CreateRevertCLPipelineInput): Information needed to
+      create a revert.
 
   Returns:
     Status of this reverting.
   """
+  repo_name = create_revert_input.repo_name
+  revision = create_revert_input.revision
+  build_id = create_revert_input.build_id
+
   culprit = _UpdateCulprit(repo_name, revision)
   # 0. Gets information about this culprit.
   culprit_info = suspected_cl_util.GetCulpritInfo(repo_name, revision)
