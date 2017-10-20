@@ -86,7 +86,15 @@ func (c *installRun) Run(a subcommands.Application, args []string, env subcomman
 }
 
 func (c *uploadRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	// TODO(sergeyberezin): implement this.
+	ctx := cli.GetContext(a, c, env)
+	if c.xcodePath == "" {
+		errors.Log(ctx, errors.Reason("Path to Xcode.app is not specified (-xcode-path)").Err())
+		return 1
+	}
+	if err := packageXcode(ctx, c.xcodePath); err != nil {
+		errors.Log(ctx, err)
+		return 1
+	}
 	return 0
 }
 
