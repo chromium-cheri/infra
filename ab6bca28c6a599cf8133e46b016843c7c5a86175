@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58479f15_ccd7fba8",
+        "filename": "go/src/infra/tools/bqschemaupdater/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-20T16:21:00Z",
+      "side": 1,
+      "message": "creates or updates?",
+      "revId": "ab6bca28c6a599cf8133e46b016843c7c5a86175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfb049eb_0c033b86",
+        "filename": "go/src/infra/tools/bqschemaupdater/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-10-20T16:21:00Z",
+      "side": 1,
+      "message": "So bqschemaupdater should be run in the directory where the proto lives? Can we document that somewhere?",
+      "revId": "ab6bca28c6a599cf8133e46b016843c7c5a86175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
