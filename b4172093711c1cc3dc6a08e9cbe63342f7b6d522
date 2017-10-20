@@ -22,6 +22,30 @@
       "revId": "b4172093711c1cc3dc6a08e9cbe63342f7b6d522",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f8d8ab4_3c564a94",
+        "filename": "appengine/findit/model/swarming_task_queue_request.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-20T20:41:36Z",
+      "side": 1,
+      "message": "Those will be pending until we hear back from swarming.",
+      "parentUuid": "5654a1b8_b58b0d28",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "b4172093711c1cc3dc6a08e9cbe63342f7b6d522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
