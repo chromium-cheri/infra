@@ -22,6 +22,30 @@
       "revId": "dd85ead05e3cdeef2ad3ee5c4ba0bc5937e8fea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b69cf517_b6b36358",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-20T06:17:34Z",
+      "side": 1,
+      "message": "since this CL focuses on removing TableDef dependency, we can do items 2 and 3 in another CL. Please remove parameter/field s in this CL.",
+      "parentUuid": "ebbf1a87_d2fd9d4d",
+      "range": {
+        "startLine": 66,
+        "startChar": 58,
+        "endLine": 66,
+        "endChar": 88
+      },
+      "revId": "dd85ead05e3cdeef2ad3ee5c4ba0bc5937e8fea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
