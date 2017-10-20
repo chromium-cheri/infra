@@ -16,6 +16,24 @@
       "revId": "9ab0568f93153d20340c01432e60dcecef9a7be9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c924faf6_a6f2a290",
+        "filename": "appengine/predator/app/common/predator_app.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-10-20T00:51:51Z",
+      "side": 1,
+      "message": "I thought clusterfuzz want a log message from Predator even when Predator failed at the beginning(which means we failed to accept the request and to create a CrashAnalysis entry in datastore)?",
+      "parentUuid": "50c2fc4f_a226e7e4",
+      "revId": "9ab0568f93153d20340c01432e60dcecef9a7be9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
