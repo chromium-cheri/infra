@@ -286,8 +286,6 @@ def _build_source(system, wheel, src, universal=False):
       '--only-binary=:all:',
       '--wheel-dir', tdir,
     ]
-    for opt in bdist_wheel_opts:
-      cmd += ['--build-option=%s' % (opt,)]
     cmd.append('.')
 
     check_run(
@@ -316,7 +314,8 @@ def _build_cryptography(system, wheel, src, openssl_src):
     #
     # "Configure" must be run in the directory in which it builds, so we
     # `cd` into "openssl_dir" using dockcross "run_args".
-    prefix = dx.workpath('prefix')
+    local_prefix = os.path.join(tdir, 'prefix')
+    prefix = dx.workrel(tdir, local_prefix)
     check_run_script(
         system,
         dx,
@@ -636,6 +635,11 @@ SPECS = {s.spec.tag: s for s in (
         ]),
       },
       skip_plat=('linux-arm64',),
+  ),
+
+  BuildWheel('psutil', '1.2.1',
+      packaged=[],
+      only_plat=platform.ALL_LINUX + ['mac-x64'],
   ),
 
   BuildWheel('psutil', '5.2.2',
