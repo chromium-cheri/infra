@@ -462,8 +462,10 @@ class SomAlertView extends Polymer.mixinBehaviors(
         // is pretty low, so I think disabling this for now should be ok, and
         // fairly unnoticed.
         //this._mergeRegressionRanges(group.extension, alert.extension);
+        console.log(alert.extension.reason);
         group.extension.reason = this._mergeReason(group.extension,
                                                    alert.extension);
+        console.log(group.extension.reason);
       }
       group.alerts.push(alert);
       if (resolved) {
@@ -486,6 +488,8 @@ class SomAlertView extends Polymer.mixinBehaviors(
 
     if (alertExtension.reason.test_names.length != groupExtension.reason.test_names.length) {
       console.error(alertExtension.reason.test_names + " is not equal to " + groupExtension.reason.test_names + " but they were merged together. This should never happen, because merging is done server side by looking at the reason data.");
+    } else {
+      return groupExtension.reason;
     }
   }
 
