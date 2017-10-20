@@ -86,6 +86,24 @@
       "revId": "c38172c761869c1374f2ba9ac41244ab10af26a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7c2cf5a_9f78c76a",
+        "filename": "docker/swarm/start_swarm_bot.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-20T14:24:51Z",
+      "side": 1,
+      "message": "Fixing in https://crrev.com/c/731043 and https://crrev.com/i/485912. Will remove this block after that.",
+      "parentUuid": "5bd690a8_2fb0a2ab",
+      "revId": "c38172c761869c1374f2ba9ac41244ab10af26a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
