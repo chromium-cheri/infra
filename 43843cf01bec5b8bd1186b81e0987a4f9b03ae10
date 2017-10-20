@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "99a9deb3_d71996d7",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-20T20:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ba0a713_a00dfa1c",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 14
+      },
+      "revId": "43843cf01bec5b8bd1186b81e0987a4f9b03ae10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddfcff5b_794c0c32",
         "filename": "appengine/findit/services/swarming_task_queue.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-10-20T20:12:20Z",
       "side": 1,
       "message": "any way to rename this something other than \u0027tick method\u0027? It\u0027s not clear what it does, is it a polling model?",
+      "range": {
+        "startLine": 187,
+        "startChar": 5,
+        "endLine": 187,
+        "endChar": 9
+      },
+      "revId": "43843cf01bec5b8bd1186b81e0987a4f9b03ae10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e3e60b5_c4b87922",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-20T20:36:47Z",
+      "side": 1,
+      "message": "I adjusted the docstring, it\u0027s named Update(). This will be the \u0027cron job\u0027. I stubbed out the other functions that should be in this module. That should make it a bit more clear on what\u0027s happening.",
+      "parentUuid": "ddfcff5b_794c0c32",
       "range": {
         "startLine": 187,
         "startChar": 5,
