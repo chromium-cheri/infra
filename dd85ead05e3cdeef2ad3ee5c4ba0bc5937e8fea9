@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebbf1a87_d2fd9d4d",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-20T04:45:33Z",
+      "side": 1,
+      "message": "apparently bq lib does not really need schema to insert rows. If you look at the actual API that bqlib is calling https://cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/insertAll\nthe request does not contain schema, only data. So we should not be requiring schema either. StructSaver needs schema only to map struct fields to bq fields.\nProto messages have everything we need to map struct fields to bq field names. \nIdeally users only give us proto messages and we figure out how to turn them into data.\n\nAside, if s\u003d\u003dnil we call bigquery.InferSchema (default behavior), but at the same time all callers of NewUploader in this CL call bigquery.InferSchema too. They don\u0027t have to because that\u0027s the default.\n\nAside, bigquery.InferSchema doesn\u0027t do what we need for protobuf messages.\nhttps://chromium-review.googlesource.com/c/infra/infra/+/729053\ndefines that proto field name \u003d\u003d bq field name, i.e. snake_case, not CamelCase that Go field names use.\n\nThus I recommend;\n- remove parameter s\n- remove field s\n- add\n  type Row struct {\n     Values map[string]bigquery.Value\n     InsertID string\n  }\n  and implement biguery.ValueSaver\n- in prepareSrc, if event is proto.Message, use https://godoc.org/github.com/golang/protobuf/proto#GetProperties\n  to figure out how to map a Go field to a bq field name\n\nlater, when we complete transition to protos, we can delete code that calls bigquery.InferSchema because all our types are going to be protos.",
+      "range": {
+        "startLine": 66,
+        "startChar": 58,
+        "endLine": 66,
+        "endChar": 88
+      },
+      "revId": "dd85ead05e3cdeef2ad3ee5c4ba0bc5937e8fea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
