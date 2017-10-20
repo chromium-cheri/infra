@@ -1,0 +1,227 @@
+// Copyright 2016 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Command bqschemaupdater accepts location and schema of a BigQuery table and
+// updates the table.
+package main
+
+import (
+	"flag"
+	"fmt"
+	"io/ioutil"
+	"log"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"cloud.google.com/go/bigquery"
+	"github.com/golang/protobuf/proto"
+	"github.com/golang/protobuf/protoc-gen-go/descriptor"
+	"golang.org/x/net/context"
+	"google.golang.org/api/option"
+
+	"go.chromium.org/luci/common/auth"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/proto/google/descutil"
+
+	"infra/libs/infraenv"
+)
+
+type tableDef struct {
+	ProjectID              string
+	DataSetID              string
+	TableID                string
+	FriendlyName           string
+	PartitioningDisabled   bool
+	PartitioningExpiration time.Duration
+	Schema                 bigquery.Schema
+	Description            string
+}
+
+func updateFromTableDef(ctx context.Context, ts tableStore, td tableDef) error {
+	_, err := ts.getTableMetadata(ctx, td.DataSetID, td.TableID)
+	if errNotFound(err) {
+		var options []bigquery.CreateTableOption
+		if !td.PartitioningDisabled {
+			options = append(options, bigquery.TimePartitioning{Expiration: td.PartitioningExpiration})
+		}
+		if err = ts.createTable(ctx, td.DataSetID, td.TableID, options...); err != nil {
+			return err
+		}
+	}
+	return ts.updateTable(ctx, td.DataSetID, td.TableID, bigquery.TableMetadataToUpdate{
+		Name:        td.FriendlyName,
+		Description: td.Description,
+		Schema:      td.Schema,
+	})
+}
+
+type flags struct {
+	tableDef
+	messageName string
+	dryRun      bool
+}
+
+func parseFlags() (*flags, error) {
+	var f flags
+	flag.BoolVar(&f.dryRun, "dry-run", false, "Only performs non-mutating operations; logs what would happen otherwise")
+
+	flag.StringVar(&f.ProjectID, "project", infraenv.ChromeInfraEventsProject, "Cloud project that the table belongs to.")
+	flag.StringVar(&f.DataSetID, "dataset", "", "Dataset ID of the table")
+	flag.StringVar(&f.TableID, "table", "", "ID of the table")
+	flag.StringVar(&f.FriendlyName, "friendly-name", "", "Friendly name for the table")
+	flag.BoolVar(&f.PartitioningDisabled, "disable-partitioning", false, "Makes the project not time-partitioned")
+	flag.DurationVar(&f.PartitioningExpiration, "partition-expiration", 0, "Expiration for partitions. 0 for no expiration.")
+	flag.StringVar(&f.messageName,
+		"message",
+		"",
+		"Full name of the protobuf message that defines table schema. The name must contain proto package name. ")
+
+	flag.Parse()
+
+	switch {
+	case len(flag.Args()) > 0:
+		return nil, fmt.Errorf("unexpected arguments")
+	case f.ProjectID == "":
+		return nil, fmt.Errorf("-project is required")
+	case f.DataSetID == "":
+		return nil, fmt.Errorf("-dataset is required")
+	case f.TableID == "":
+		return nil, fmt.Errorf("-table is required")
+	case f.messageName == "":
+		return nil, fmt.Errorf("-message is required")
+	default:
+		return &f, nil
+	}
+}
+
+func run(ctx context.Context, dir string) error {
+	flags, err := parseFlags()
+	if err != nil {
+		return errors.Annotate(err, "failed to parse flags").Err()
+	}
+
+	td := flags.tableDef
+	td.Schema, td.Description, err = schemaFromMessage(dir, flags.messageName)
+	if err != nil {
+		return errors.Annotate(err, "could not derive schema").Err()
+	}
+
+	// Create an Authenticator and use it for BigQuery operations.
+	authOpts := infraenv.DefaultAuthOptions()
+	authOpts.Scopes = []string{bigquery.Scope}
+	authenticator := auth.NewAuthenticator(ctx, auth.InteractiveLogin, authOpts)
+
+	authTS, err := authenticator.TokenSource()
+	if err != nil {
+		return errors.Annotate(err, "could not get authentication credentials").Err()
+	}
+
+	c, err := bigquery.NewClient(ctx, td.ProjectID, option.WithTokenSource(authTS))
+	if err != nil {
+		return errors.Annotate(err, "could not create BigQuery client").Err()
+	}
+	var ts tableStore
+	ts = bqTableStore{c}
+	if flags.dryRun {
+		ts = dryRunTableStore{ts: ts, w: os.Stdout}
+	}
+
+	log.Printf("Updating table `%s.%s.%s`...", td.ProjectID, td.DataSetID, td.TableID)
+	if err = updateFromTableDef(ctx, ts, td); err != nil {
+		return errors.Annotate(err, "failed to update table").Err()
+	}
+	log.Println("Finished updating table.")
+	return nil
+}
+
+func main() {
+	cwd, err := os.Getwd()
+	if err != nil {
+		log.Fatalf("could not read CWD: %s", err)
+	}
+
+	if err := run(context.Background(), cwd); err != nil {
+		log.Fatal(err)
+	}
+}
+
+// schemaFromMessage loads a message by name from .proto files in dir
+// and converts the message to a bigquery schema.
+func schemaFromMessage(dir, messageName string) (schema bigquery.Schema, description string, err error) {
+	desc, err := loadProtoDescription(dir)
+	if err != nil {
+		return nil, "", errors.Annotate(err, "failed to load proto descriptor").Err()
+	}
+	conv := schemaConverter{
+		desc:           desc,
+		sourceCodeInfo: make(map[*descriptor.FileDescriptorProto]sourceCodeInfoMap, len(desc.File)),
+	}
+	for _, f := range desc.File {
+		conv.sourceCodeInfo[f], err = descutil.IndexSourceCodeInfo(f)
+		if err != nil {
+			return nil, "", errors.Annotate(err, "failed to index source code info in file %q", f.GetName()).Err()
+		}
+	}
+	return conv.schema(messageName)
+}
+
+func loadProtoDescription(dir string) (*descriptor.FileDescriptorSet, error) {
+	dir, err := filepath.Abs(dir)
+	if err != nil {
+		return nil, err
+	}
+
+	tempDir, err := ioutil.TempDir("", "")
+	if err != nil {
+		return nil, err
+	}
+	descFile := filepath.Join(tempDir, "desc")
+	args := []string{
+		"--descriptor_set_out=" + descFile,
+		"--include_imports",
+		"--include_source_info",
+	}
+
+	// Include all $GOPATH/src directories because we like
+	// go-style absolute import paths,
+	// e.g. "go.chromium.org/luci/logdog/api/logpb/log.proto"
+	for _, p := range strings.Split(os.Getenv("GOPATH"), string(filepath.ListSeparator)) {
+		src := filepath.Join(p, "src")
+		switch info, err := os.Stat(src); {
+		case os.IsNotExist(err):
+			continue
+		case err != nil:
+			return nil, err
+		case !info.IsDir():
+			continue
+		}
+		args = append(args, "--proto_path="+src)
+	}
+
+	files, err := filepath.Glob(filepath.Join(dir, "*.proto"))
+	if err != nil {
+		return nil, err
+	}
+	if len(files) == 0 {
+		return nil, fmt.Errorf("no .proto files found in directory %q", dir)
+	}
+	args = append(args, files...)
+
+	protoc := exec.Command("protoc", args...)
+	protoc.Stderr = os.Stderr
+	if err := protoc.Run(); err != nil {
+		return nil, errors.Annotate(err, "protoc run failed").Err()
+	}
+
+	descBytes, err := ioutil.ReadFile(descFile)
+	if err != nil {
+		return nil, err
+	}
+	var desc descriptor.FileDescriptorSet
+	err = proto.Unmarshal(descBytes, &desc)
+	return &desc, err
+}
