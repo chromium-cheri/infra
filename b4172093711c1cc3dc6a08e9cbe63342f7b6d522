@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5654a1b8_b58b0d28",
+        "filename": "appengine/findit/model/swarming_task_queue_request.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-20T20:38:44Z",
+      "side": 1,
+      "message": "how about tasks that are in progress/RUNNING?",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "b4172093711c1cc3dc6a08e9cbe63342f7b6d522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
