@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "448c7a13_f0205091",
+        "filename": "go/src/infra/appengine/shared/elements/bug-input.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-10-20T22:57:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12423f69_8ae4e105",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 50
+      },
+      "revId": "28131bde302b038b2016ca23ef412dd3791e8a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eda1946e_c989a858",
         "filename": "go/src/infra/appengine/shared/elements/bug-input.html",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9cbce941_d74380e5",
+        "filename": "go/src/infra/appengine/shared/elements/bug-input.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-10-20T22:57:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eda1946e_c989a858",
+      "range": {
+        "startLine": 16,
+        "startChar": 28,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "28131bde302b038b2016ca23ef412dd3791e8a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a678d81_a0555326",
         "filename": "go/src/infra/appengine/shared/elements/bug-input.html",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "28131bde302b038b2016ca23ef412dd3791e8a80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c2afeeb_119ecc7b",
+        "filename": "go/src/infra/appengine/shared/elements/bug-input.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-10-20T22:57:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a678d81_a0555326",
+      "range": {
+        "startLine": 55,
+        "startChar": 30,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "28131bde302b038b2016ca23ef412dd3791e8a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
