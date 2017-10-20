@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "243c710a_a912dbd1",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-20T20:00:23Z",
+      "side": 1,
+      "message": "This is pretty generic, where did you get it from?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "aa9a53d7ddc97cd38a30410b5b8582653e2fde2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1494956e_555b7ca8",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-20T20:00:23Z",
+      "side": 1,
+      "message": "GetIsolatedSha is probably more accurate? If you wrap this and provide one that just takes an anlysis, then ...ForAnalysis is appropriate.",
+      "range": {
+        "startLine": 403,
+        "startChar": 4,
+        "endLine": 403,
+        "endChar": 25
+      },
+      "revId": "aa9a53d7ddc97cd38a30410b5b8582653e2fde2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfc0bba2_9df99a58",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-20T20:00:23Z",
+      "side": 1,
+      "message": "Any potential duplicate \u0027data:\u0027 here?",
+      "range": {
+        "startLine": 424,
+        "startChar": 2,
+        "endLine": 427,
+        "endChar": 45
+      },
+      "revId": "aa9a53d7ddc97cd38a30410b5b8582653e2fde2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
