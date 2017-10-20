@@ -32,6 +32,8 @@ from model.wf_step import WfStep
 from waterfall import waterfall_config
 from waterfall.swarming_task_request import SwarmingTaskRequest
 
+ISOLATED_SHA_MARKER = 'data:'
+
 # Swarming task states.
 STATES_RUNNING = ('RUNNING', 'PENDING')
 STATE_COMPLETED = 'COMPLETED'
@@ -396,6 +398,25 @@ def GetIsolatedDataForStep(master_name,
       step_isolated_data.append(isolated_data)
 
   return step_isolated_data
+
+
+def GetIsolatedShaForStep(master_name, builder_name, build_number, step_name,
+                          http_client):
+  data = ListSwarmingTasksDataByTags(master_name, builder_name, build_number,
+                                     http_client, {'stepname': step_name})
+  if not data:
+    logging.error('Failed to get swarming task data for %s/%s/%s/%s',
+                  master_name, builder_name, build_number, step_name)
+    return None
+
+  for item in data:
+    for tag in item['tags']:
+      if ISOLATED_SHA_MARKER in tag:
+        return tag[len(ISOLATED_SHA_MARKER):]
+
+  logging.error('Isolated sha not found for %s/%s/%s/%s', master_name,
+                builder_name, build_number, step_name)
+  return None
 
 
 def _FetchOutputJsonInfoFromIsolatedServer(isolated_data, http_client):
