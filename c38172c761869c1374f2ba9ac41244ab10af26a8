@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e76537fc_3082ddc3",
+        "filename": "docker/swarm/Dockerfile",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-20T14:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbfd83b2_b01ed2c5",
+      "revId": "c38172c761869c1374f2ba9ac41244ab10af26a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0f85281_19df14b5",
         "filename": "docker/swarm/Dockerfile",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "c38172c761869c1374f2ba9ac41244ab10af26a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e796496_5a05157b",
+        "filename": "docker/swarm/Dockerfile",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-20T14:09:13Z",
+      "side": 1,
+      "message": "I\u0027d rather not install anything that is not strictly necessary for use cases that we know about. This increases the size of the image and the number of things that can break. Or do you have a specific use case for this where we need some of the tools installed by install_build_deps?",
+      "parentUuid": "e0f85281_19df14b5",
+      "revId": "c38172c761869c1374f2ba9ac41244ab10af26a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
