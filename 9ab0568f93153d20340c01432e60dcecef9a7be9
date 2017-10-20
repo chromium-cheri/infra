@@ -34,6 +34,24 @@
       "revId": "9ab0568f93153d20340c01432e60dcecef9a7be9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f65c992_9caf017b",
+        "filename": "appengine/predator/app/common/predator_app.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-10-20T18:08:29Z",
+      "side": 1,
+      "message": "Sorry, I wasn\u0027t very clear with my first comment. I was thinking that we\u0027d already know that analysis failed, right? More detailed reasons would be helpful, but is a reply that just generically says it failed actually worth it?",
+      "parentUuid": "c924faf6_a6f2a290",
+      "revId": "9ab0568f93153d20340c01432e60dcecef9a7be9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
