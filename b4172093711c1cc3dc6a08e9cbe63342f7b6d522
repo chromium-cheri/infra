@@ -46,6 +46,29 @@
       "revId": "b4172093711c1cc3dc6a08e9cbe63342f7b6d522",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3149b098_65f5c052",
+        "filename": "appengine/findit/model/swarming_task_queue_request.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-20T20:47:09Z",
+      "side": 1,
+      "message": "This can be larger than 1024, how do we make sure that this doesn\u0027t get indexed? (sorry not too familiar with this in python)",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "b4172093711c1cc3dc6a08e9cbe63342f7b6d522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
