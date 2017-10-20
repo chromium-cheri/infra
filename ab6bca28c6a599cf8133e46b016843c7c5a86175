@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3230a2c2_66ef64c9",
+        "filename": "go/src/infra/tools/bqschemaupdater/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-20T16:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58479f15_ccd7fba8",
+      "revId": "ab6bca28c6a599cf8133e46b016843c7c5a86175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfb049eb_0c033b86",
         "filename": "go/src/infra/tools/bqschemaupdater/main.go",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "ab6bca28c6a599cf8133e46b016843c7c5a86175",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7db596f0_37119f63",
+        "filename": "go/src/infra/tools/bqschemaupdater/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-20T16:45:20Z",
+      "side": 1,
+      "message": "it wasn\u0027t a good idea\n\nit was a good enough idea for cproto because ultimately all cproto calls are in go:generate statements in the dir with .protos.\nin contrast, bqschemaupdater is likely to be called from a Makefile that is likely to be in a different dir than .proto files\n\nI\u0027ve added -proto-dir flag that defaults to cwd\n\ni\u0027ve also added proto dir to error messages so if bqschemaupdater doesn\u0027t find a message, it will be obvious why",
+      "parentUuid": "dfb049eb_0c033b86",
+      "revId": "ab6bca28c6a599cf8133e46b016843c7c5a86175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
