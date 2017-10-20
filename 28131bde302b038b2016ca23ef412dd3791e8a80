@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12423f69_8ae4e105",
+        "filename": "go/src/infra/appengine/shared/elements/bug-input.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-10-20T18:22:43Z",
+      "side": 1,
+      "message": "I\u0027ve noticed this is in a lot of ChOpsUI elements so far but have mixed feelings. Perhaps we should leave elements to use the font of the parent application instead of specifying one? \n\n(We could recommend \u0027Roboto\u0027, \u0027Noto\u0027, sans-serif as a font for services using ChOpsUI and have the demo site use this font.)",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 50
+      },
+      "revId": "28131bde302b038b2016ca23ef412dd3791e8a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eda1946e_c989a858",
+        "filename": "go/src/infra/appengine/shared/elements/bug-input.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-10-20T18:22:43Z",
+      "side": 1,
+      "message": "Nit: Perhaps enter instead of give?",
+      "range": {
+        "startLine": 16,
+        "startChar": 28,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "28131bde302b038b2016ca23ef412dd3791e8a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a678d81_a0555326",
+        "filename": "go/src/infra/appengine/shared/elements/bug-input.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-10-20T18:22:43Z",
+      "side": 1,
+      "message": "Nit: Space before here.",
+      "range": {
+        "startLine": 55,
+        "startChar": 30,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "28131bde302b038b2016ca23ef412dd3791e8a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
