@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dee65e9_5d15fa01",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-20T05:06:59Z",
+      "side": 1,
+      "message": "why not declare args before L290 and delete L305",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 25
+      },
+      "revId": "02c6d54ca11899590ce63ed210f2bf9d50201a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fdd6cc8_01410524",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-20T05:06:59Z",
+      "side": 1,
+      "message": "nit: consider moving this closer to L310",
+      "range": {
+        "startLine": 316,
+        "startChar": 6,
+        "endLine": 317,
+        "endChar": 20
+      },
+      "revId": "02c6d54ca11899590ce63ed210f2bf9d50201a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5dc6580_8c36c3bb",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-20T05:06:59Z",
+      "side": 1,
+      "message": "is this equivalent to\n\nprefix \u003d dx.workrel(tdir, tdir, \u0027prefix\u0027)\n\n?",
+      "revId": "02c6d54ca11899590ce63ed210f2bf9d50201a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
