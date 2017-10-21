@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50009779_110d8b01",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-21T00:08:15Z",
+      "side": 1,
+      "message": "the local_id field on the issue is currently set to a negative number when it\u0027s determined to be spam at creation time. \n\nI\u0027m not convinced this is a useful property to preserve; jrobbins may have stronger opinions about this but I think the extra complexity isn\u0027t worth the benefit (of keeping local_id\u0027s from growing too fast due to spam).\n\nIt\u0027s also a pretty huge tell (that we\u0027re on to them) when a spammer posts an issue and sees a negative number in the URL/issue page.",
+      "revId": "62ae1d653facd7382c3ff0f22abfbf1d3f9fd6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a0162ae_ee7e8b01",
+        "filename": "appengine/monorail/services/spam_svc.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-21T00:08:15Z",
+      "side": 1,
+      "message": "nah, these just show up once you start reporting them. However you will have to change some things in viceroy to see this as a graph there. That\u0027s a separate cl (and repo) though.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 61
+      },
+      "revId": "62ae1d653facd7382c3ff0f22abfbf1d3f9fd6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1845a649_92c19e90",
+        "filename": "appengine/monorail/services/spam_svc.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-21T00:08:15Z",
+      "side": 1,
+      "message": "is this still a single-return-value method? There was some discussion about changing that IIRC [yay python type system for leaving us with questions like this]",
+      "range": {
+        "startLine": 402,
+        "startChar": 4,
+        "endLine": 402,
+        "endChar": 12
+      },
+      "revId": "62ae1d653facd7382c3ff0f22abfbf1d3f9fd6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
