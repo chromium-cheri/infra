@@ -25,8 +25,8 @@ subcommand. This list represents the current set of configured
 * **%(name)s** %(version)s
     ```protobuf
     wheel: <
-      name: %(package_name)s
-      version: %(package_tag)s
+      name: "%(package_name)s"
+      version: "%(package_tag)s"
     >
     ```
 %(supported)s
