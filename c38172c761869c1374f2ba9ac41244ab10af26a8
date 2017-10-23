@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "011c47bb_3f650632",
+        "filename": "docker/swarm/Dockerfile",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-23T08:14:25Z",
+      "side": 1,
+      "message": "+1 on not installing the build-deps. We\u0027re explicitly not supporting building on those hosts. They\u0027re intended to be used for swarming trigger/collect only.\n\nIf users indeed need images for other purposes, we should make it easy for them to create another container type, while reusing most of our code.",
+      "parentUuid": "6e796496_5a05157b",
+      "revId": "c38172c761869c1374f2ba9ac41244ab10af26a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bd690a8_2fb0a2ab",
         "filename": "docker/swarm/start_swarm_bot.sh",
         "patchSetId": 7
