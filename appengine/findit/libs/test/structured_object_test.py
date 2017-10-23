@@ -22,7 +22,13 @@ class _ObjectA(structured_object.StructuredObject):  # pragma: no cover.
 
 class _ObjectB(structured_object.StructuredObject):
   v = dict
+  l = list
   a = _ObjectA
+
+
+class _ObjectC(structured_object.StructuredObject):
+  d = dict
+  l = list
 
 
 class _Future(object):
@@ -47,19 +53,35 @@ class SerilizableObjectTest(unittest.TestCase):
     obj_a.v = 1
     obj_b = _ObjectB()
     obj_b.v = {'key': 'value'}
+    obj_b.l = [1, 2]
     obj_b.a = obj_a
     data = obj_b.ToDict()
-    expected_data = {'a': {'v': 1}, 'v': {'key': 'value'}}
+    expected_data = {'a': {'v': 1}, 'v': {'key': 'value'}, 'l': [1, 2]}
     self.assertDictEqual(expected_data, data)
 
   def testToDictForNoneValue(self):
     obj_a = _ObjectA(v=None)
     self.assertDictEqual({'v': None}, obj_a.ToDict())
 
+  def testToDictForDictOfStructuredObjects(self):
+    obj_a1 = _ObjectA()
+    obj_a1.v = 1
+    obj_a2 = _ObjectA()
+    obj_a2.v = 2
+    obj_c = _ObjectC()
+    obj_c.d = {'a1': obj_a1,
+               'a2': obj_a2}
+    obj_c.l = [obj_a1, obj_a2]
+    data = obj_c.ToDict()
+    expected_data = {'d': {'a1': {'v': 1}, 'a2': {'v': 2}},
+                     'l': [{'v': 1}, {'v': 2}]}
+    self.assertDictEqual(expected_data, data)
+
   def testFromDict(self):
-    data = {'a': {'v': 1}, 'v': {'key': 'value'}}
+    data = {'a': {'v': 1}, 'v': {'key': 'value'}, 'l': [1, 2]}
     obj_b = _ObjectB.FromDict(data)
     self.assertDictEqual({'key': 'value'}, obj_b.v)
+    self.assertListEqual([1, 2], obj_b.l)
     self.assertEqual(1, obj_b.a.v)
 
   def testFromDictAssertionOnList(self):
@@ -84,9 +106,9 @@ class SerilizableObjectTest(unittest.TestCase):
     self.assertNotEqual(obj_a1, obj_a2)
 
   def testEqualForSameValues(self):
-    data = {'a': {'v': 1}, 'v': {'key': 'value'}}
+    data = {'a': {'v': 1}, 'v': {'key': 'value'}, 'l': [1, 2]}
     obj_b1 = _ObjectB.FromDict(data)
-    obj_b2 = _ObjectB(v={'key': 'value'}, a=_ObjectA(v=1))
+    obj_b2 = _ObjectB(v={'key': 'value'}, a=_ObjectA(v=1), l=[1, 2])
     self.assertEqual(obj_b1, obj_b2)
 
   def testMultipeInstanceOfTheSameClass(self):
@@ -136,7 +158,8 @@ class SerilizableObjectTest(unittest.TestCase):
     obj_b = _ObjectB(
         type_validation_func=lambda _, x: isinstance(x, _Future),
         v={'a': 'b'},
-        a=f)
+        a=f,
+        l=[1, 2])
     d = obj_b.ToDict()
     self.assertDictEqual({'a': 'b'}, d['v'])
     self.assertTrue(d['a'] is f)
