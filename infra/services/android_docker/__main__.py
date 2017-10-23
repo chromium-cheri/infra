@@ -235,6 +235,11 @@ def launch(docker_client, android_devices, args):
               # be restarted if version changes.
               if current_cipd_version is not None:
                 labels['cipd_version'] = current_cipd_version
+              if d.physical_port is None:
+                logging.warning(
+                    'Unable to assign physical port num to %s. No container '
+                    'will be created.', d.serial)
+                return
               docker_client.create_container(
                   d, image_url, args.swarming_server, labels)
               add_device(docker_client, d, args)
@@ -252,11 +257,7 @@ def launch(docker_client, android_devices, args):
 
       threads = []
       for d in android_devices:
-        if d.physical_port is None:
-          logging.warning(
-              'Unable to assign physical port num to %s. No container will be '
-              'created.', d.serial)
-        elif d not in draining_devices:
+        if d not in draining_devices:
           # Split this into threads so a blocking container doesn't block the
           # others (and also for speed!)
           t = threading.Thread(target=_create_container, args=(d,))
