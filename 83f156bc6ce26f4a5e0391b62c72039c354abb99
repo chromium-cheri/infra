@@ -34,6 +34,24 @@
       "revId": "83f156bc6ce26f4a5e0391b62c72039c354abb99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a53458f_28a5da7e",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-10-23T21:19:23Z",
+      "side": 1,
+      "message": "I still have a concern about whether this should be truly generic, or just catch things we think might be interesting (see the point about looking for \"(ERROR|WARNING): .*Sanitizer\" in my previous comment).\n\nWill this increase false positives too much? Why not start by just doing something like the simple error case here (without the UndefinedBehaviorSanitizer part), and we can expand on it as we find more generic cases?\n\nAlso, sorry for all of the confusion. My thoughts weren\u0027t too well formulated in the previous comments.",
+      "parentUuid": "28cc8cb0_e6c382ef",
+      "revId": "83f156bc6ce26f4a5e0391b62c72039c354abb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
