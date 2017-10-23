@@ -19,6 +19,7 @@ from libs.gitiles.diff import ChangeType
 from model import result_status
 from model.wf_analysis import WfAnalysis
 from model.wf_suspected_cl import WfSuspectedCL
+from pipelines.pipeline_inputs_and_outputs import CLKey
 from services import build_failure_analysis
 from waterfall import waterfall_config
 from waterfall.failure_signal import FailureSignal
@@ -1298,7 +1299,8 @@ class BuildFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     }]
     analysis.put()
 
-    suspected_cls = [['chromium', 'r123_2']]
+    suspected_cls = [CLKey(repo_name='chromium'.decode('utf-8'),
+                           revision='r123_2'.decode('utf-8'))]
 
     self.assertEqual(suspected_cls,
                      build_failure_analysis.GetHeuristicSuspectedCLs(analysis))

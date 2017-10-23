@@ -188,14 +188,33 @@ class StructuredObject(object):
       assert name in self._data, '%s.%s is not set' % (self.__class__.__name__,
                                                        name)
       value = self._data[name]
-      if (value is not None and issubclass(value_type, StructuredObject) and
-          not (self._type_validation_func and
-               self._type_validation_func(name, value))):
-        # Only encode the value if its defined type is StructuredObject AND
-        # The customized type validation function doesn't accept its value.
+      if not (self._type_validation_func and
+              self._type_validation_func(name, value)):
+        # Encode the value if the customized type validation function doesn't
+        # accept its value.
         # If the validation function accepts the value, keep the value as is for
         # the caller code to do some customized processing later.
-        value = value.ToDict()
+        if isinstance(value, dict):
+          for key, sub_value in value.iteritems():
+            if (sub_value is not None and
+                issubclass(type(sub_value), StructuredObject)):
+              # Only encode the value if its defined type is StructuredObject.
+              sub_value = sub_value.ToDict()
+            value[key] = sub_value
+
+        if isinstance(value, list):
+          for i in xrange(len(value)):
+            sub_value = value[i]
+            if (sub_value is not None and
+                issubclass(type(sub_value), StructuredObject)):
+              # Only encode the value if its defined type is StructuredObject.
+              sub_value = sub_value.ToDict()
+            value[i] = sub_value
+
+
+        if value is not None and issubclass(value_type, StructuredObject):
+          # Only encode the value if its defined type is StructuredObject.
+          value = value.ToDict()
       data[name] = value
     return data
 

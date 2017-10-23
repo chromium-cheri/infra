@@ -15,6 +15,10 @@ from pipelines.compile_failure import (identify_compile_try_job_culprit_pipeline
                                        as culprit_pipeline)
 from pipelines.compile_failure import (
     revert_and_notify_compile_culprit_pipeline as revert_pipeline)
+from pipelines.pipeline_inputs_and_outputs import BuildKey
+from pipelines.pipeline_inputs_and_outputs import CLKey
+from pipelines.pipeline_inputs_and_outputs import (
+    RevertAndNotifyCulpritPipelineInput)
 from waterfall.test import wf_testcase
 
 
@@ -143,14 +147,16 @@ class IdentifyCompileTryJobCulpritPipelineTest(wf_testcase.WaterfallTestCase):
         'top_score': None
     }]
 
-    self.MockPipeline(
+    self.MockGeneratorPipeline(
         revert_pipeline.RevertAndNotifyCompileCulpritPipeline,
-        None,
-        expected_args=[
-            master_name, builder_name, build_number, {
-                expected_culprit: expected_suspected_cl
-            }, []
-        ])
+        RevertAndNotifyCulpritPipelineInput(
+            build_key=BuildKey(master_name=master_name.decode('utf-8'),
+                               builder_name=builder_name.decode('utf-8'),
+                               build_number=build_number),
+            culprits={expected_culprit: CLKey(
+                repo_name='chromium'.decode('utf-8'),
+                revision=expected_culprit.decode('utf-8'))},
+            heuristic_cls=[]), False)
     pipeline = culprit_pipeline.IdentifyCompileTryJobCulpritPipeline(
         master_name, builder_name, build_number, '1', compile_result)
     pipeline.start()
@@ -188,10 +194,14 @@ class IdentifyCompileTryJobCulpritPipelineTest(wf_testcase.WaterfallTestCase):
     analysis = WfAnalysis.Create(master_name, builder_name, build_number)
     analysis.put()
 
-    self.MockPipeline(
+    self.MockGeneratorPipeline(
         revert_pipeline.RevertAndNotifyCompileCulpritPipeline,
-        None,
-        expected_args=[master_name, builder_name, build_number, {}, []])
+        RevertAndNotifyCulpritPipelineInput(
+            build_key=BuildKey(master_name=master_name.decode('utf-8'),
+                               builder_name=builder_name.decode('utf-8'),
+                               build_number=build_number),
+            culprits={},
+            heuristic_cls=[]), False)
     pipeline = culprit_pipeline.IdentifyCompileTryJobCulpritPipeline(
         master_name, builder_name, build_number, '1', compile_result)
     pipeline.start()
@@ -238,10 +248,14 @@ class IdentifyCompileTryJobCulpritPipelineTest(wf_testcase.WaterfallTestCase):
     }
     analysis.put()
 
-    self.MockPipeline(
+    self.MockGeneratorPipeline(
         revert_pipeline.RevertAndNotifyCompileCulpritPipeline,
-        None,
-        expected_args=[master_name, builder_name, build_number, {}, []])
+        RevertAndNotifyCulpritPipelineInput(
+            build_key=BuildKey(master_name=master_name.decode('utf-8'),
+                               builder_name=builder_name.decode('utf-8'),
+                               build_number=build_number),
+            culprits={},
+            heuristic_cls=[]), False)
     pipeline = culprit_pipeline.IdentifyCompileTryJobCulpritPipeline(
         master_name, builder_name, build_number, '1', compile_result)
     pipeline.start()
