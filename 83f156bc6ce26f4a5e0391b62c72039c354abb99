@@ -16,6 +16,24 @@
       "revId": "83f156bc6ce26f4a5e0391b62c72039c354abb99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28cc8cb0_e6c382ef",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-10-23T21:13:21Z",
+      "side": 1,
+      "message": "Ok, I will delete the r\u0027.*(ERROR|WARNING): ?UndefinedBehaviorSanitizer\u0027 in UbsanDetector and use this fallback instead, does that sound ok to you?",
+      "parentUuid": "fb9ae7ad_efdb6bd4",
+      "revId": "83f156bc6ce26f4a5e0391b62c72039c354abb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
