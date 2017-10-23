@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6a6a5d6a_7cd8c412",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-23T15:41:42Z",
+      "side": 1,
+      "message": "Done, except the min size is the O(number of build groups we expect to fetch + number of goroutines fetching groups)",
+      "parentUuid": "3294f92e_714bc613",
+      "range": {
+        "startLine": 230,
+        "startChar": 9,
+        "endLine": 230,
+        "endChar": 30
+      },
+      "revId": "c44e79782fb16295388b79ce6e6d262df89fd179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0edb6044_0832e9ad",
         "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "c44e79782fb16295388b79ce6e6d262df89fd179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87c14f1e_413aa916",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-23T15:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0edb6044_0832e9ad",
+      "range": {
+        "startLine": 246,
+        "startChar": 2,
+        "endLine": 250,
+        "endChar": 24
+      },
+      "revId": "c44e79782fb16295388b79ce6e6d262df89fd179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
