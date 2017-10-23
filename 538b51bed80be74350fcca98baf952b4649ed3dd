@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0593115f_008ba93e",
+        "filename": "docker/swarm/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-23T14:02:29Z",
+      "side": 1,
+      "message": "I\u0027d not restrict these bots to just trigger/collect, but I\u0027ve added a sentence mentioning that trigger/collect bots is the recommended purpose.",
+      "parentUuid": "1ee02bf7_f03e057e",
+      "range": {
+        "startLine": 1,
+        "startChar": 48,
+        "endLine": 1,
+        "endChar": 69
+      },
+      "revId": "538b51bed80be74350fcca98baf952b4649ed3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ceb52f3_dc752541",
         "filename": "docker/swarm/README.md",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "538b51bed80be74350fcca98baf952b4649ed3dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e495843_c10a42b4",
+        "filename": "docker/swarm/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-23T14:02:29Z",
+      "side": 1,
+      "message": "Currently, there are no entries in puppet config since adding them depends on this and other CLs that are not landed yet. I\u0027ll remove ??? and instead add it to my TODO list to update these links after puppet config is added.",
+      "parentUuid": "5ceb52f3_dc752541",
+      "range": {
+        "startLine": 47,
+        "startChar": 171,
+        "endLine": 47,
+        "endChar": 174
+      },
+      "revId": "538b51bed80be74350fcca98baf952b4649ed3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a3460fcb_6595445f",
+        "filename": "docker/swarm/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-23T14:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f36e638_47558e0b",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 131
+      },
+      "revId": "538b51bed80be74350fcca98baf952b4649ed3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02affc59_622a8709",
         "filename": "docker/swarm/build.sh",
         "patchSetId": 10
@@ -91,6 +163,30 @@
       "revId": "538b51bed80be74350fcca98baf952b4649ed3dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9ec1d26_ddbb551f",
+        "filename": "docker/swarm/build.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-23T14:02:29Z",
+      "side": 1,
+      "message": "It\u0027s not used by the https://cs.chromium.org/chromium/infra/recipes/recipes/android_docker_image_builder.py?l\u003d74\u0026rcl\u003d8b0919365369d73ab3fe4c002adb51bee8cb6f80, but I guess it could be useful for local debugging when you want to fully rebuild the image locally.",
+      "parentUuid": "02affc59_622a8709",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 2
+      },
+      "revId": "538b51bed80be74350fcca98baf952b4649ed3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
