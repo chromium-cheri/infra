@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfcbd558_992325e5",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-23T23:20:42Z",
+      "side": 1,
+      "message": "nit: has_been_initialized?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 15
+      },
+      "revId": "d6bddc0dbadfa4550dbe823aad36735ec618cf5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95cf8afb_dc777095",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-23T23:20:42Z",
+      "side": 1,
+      "message": "is this necessary?\n\nWhy not just queue.Enqueue directly?",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 11
+      },
+      "revId": "d6bddc0dbadfa4550dbe823aad36735ec618cf5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a9ad13_a07f48c4",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-23T23:20:42Z",
+      "side": 1,
+      "message": "instead of adding #pragma no cover, why not just keep this a TODO and not implement a stubbed-out _DispatchToSwarming() and put the todo at line 197?",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 6
+      },
+      "revId": "d6bddc0dbadfa4550dbe823aad36735ec618cf5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
