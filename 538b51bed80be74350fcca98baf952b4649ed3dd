@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ee02bf7_f03e057e",
+        "filename": "docker/swarm/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-23T13:42:07Z",
+      "side": 1,
+      "message": "nit: \"suitable for Swarming\" is a bit vague. How about \"for lightweight bots running mainly swarming trigger/collect\"",
+      "range": {
+        "startLine": 1,
+        "startChar": 48,
+        "endLine": 1,
+        "endChar": 69
+      },
+      "revId": "538b51bed80be74350fcca98baf952b4649ed3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ceb52f3_dc752541",
+        "filename": "docker/swarm/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-23T13:42:07Z",
+      "side": 1,
+      "message": "nit: ???",
+      "range": {
+        "startLine": 47,
+        "startChar": 171,
+        "endLine": 47,
+        "endChar": 174
+      },
+      "revId": "538b51bed80be74350fcca98baf952b4649ed3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f36e638_47558e0b",
+        "filename": "docker/swarm/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-23T13:42:07Z",
+      "side": 1,
+      "message": "nit: Does this exist yet? Maybe first add the line in the CL where you add the file?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 131
+      },
+      "revId": "538b51bed80be74350fcca98baf952b4649ed3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02affc59_622a8709",
+        "filename": "docker/swarm/build.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-23T13:42:07Z",
+      "side": 1,
+      "message": "Do we need this distinction on multibots?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 2
+      },
+      "revId": "538b51bed80be74350fcca98baf952b4649ed3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
