@@ -46,6 +46,30 @@
       "revId": "c08b9baad58c87fc2453f7ee936bcdb20a8b6794",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d45f959_8019e068",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 34
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-23T14:15:53Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "0314f09a_45111878",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "c08b9baad58c87fc2453f7ee936bcdb20a8b6794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

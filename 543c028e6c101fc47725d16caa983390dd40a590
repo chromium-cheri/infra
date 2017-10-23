@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3f90b9e4_45146809",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 34
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-23T14:15:53Z",
+      "side": 1,
+      "message": "But does it make sense? Maybe I misunderstood something then. I thought the existence of the device\u0027s shutdown file means that this container is drained in order to be restarted. Now the comment says that exactly this containers will _not_ be restarted.",
+      "parentUuid": "01361fcd_e206ea75",
+      "range": {
+        "startLine": 156,
+        "startChar": 12,
+        "endLine": 156,
+        "endChar": 21
+      },
+      "revId": "543c028e6c101fc47725d16caa983390dd40a590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84b709df_c0ae47bb",
         "filename": "infra/services/android_docker/__main__.py",
         "patchSetId": 34
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "70628014_2b0b8e9d",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 34
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-23T14:15:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3666395d_b73baac0",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 33
+      },
+      "revId": "543c028e6c101fc47725d16caa983390dd40a590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35d9e413_4047e4cf",
         "filename": "infra/services/android_docker/__main__.py",
         "patchSetId": 34
@@ -131,6 +179,30 @@
       "side": 1,
       "message": "Function main_wrapper will be moved to swarm_docker/main_helpers.py, so I\u0027ve extracted this common code already in this CL.",
       "parentUuid": "35d9e413_4047e4cf",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 20
+      },
+      "revId": "543c028e6c101fc47725d16caa983390dd40a590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8011d02f_98781523",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 34
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-23T14:15:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1c623c5f_66ea2e5a",
       "range": {
         "startLine": 404,
         "startChar": 0,
@@ -237,6 +309,30 @@
     },
     {
       "key": {
+        "uuid": "1580ec1c_eba3fc90",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 34
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-23T14:15:53Z",
+      "side": 1,
+      "message": "Right! Never mind, seeing it now.",
+      "parentUuid": "b545230a_fc8c7700",
+      "range": {
+        "startLine": 388,
+        "startChar": 4,
+        "endLine": 388,
+        "endChar": 57
+      },
+      "revId": "543c028e6c101fc47725d16caa983390dd40a590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71782336_17acd7fc",
         "filename": "infra/services/android_docker/containers.py",
         "patchSetId": 34
@@ -284,6 +380,30 @@
     },
     {
       "key": {
+        "uuid": "3714e187_276867d2",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 34
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-23T14:15:53Z",
+      "side": 1,
+      "message": "Ack. Guess it\u0027s a matter of style. My reasoning is: When I see ClassName.foo, I immediately know that foo is static, while when seeing self.foo, I need to look into the code of foo to be sure. Hence I think the first is more expressive for readability, while technically there\u0027s no real difference.",
+      "parentUuid": "0bce1393_1b87ba01",
+      "range": {
+        "startLine": 456,
+        "startChar": 25,
+        "endLine": 456,
+        "endChar": 29
+      },
+      "revId": "543c028e6c101fc47725d16caa983390dd40a590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c49670b_115f9550",
         "filename": "infra/services/android_docker/test/containers_test.py",
         "patchSetId": 34
@@ -319,6 +439,30 @@
       "side": 1,
       "message": "1) These tests are actually not run by CQ because there is no __init__.py in the android_docker/test directory. I guess this is because infra\u0027s test.py tries to run tests inside third_party and reports missing coverage there. Locally I have added this file, made sure everything passes and ignored the missing coverage. Would be nice to somehow run them in CQ, but I am not sure how to fix the issue with coverage yet.\n\n2) This particular test was there before - see https://chromium-review.googlesource.com/c/infra/infra/+/718896/34/infra/services/android_docker/test/containers_test.py#b166, but was moved here since the code under test has been moved inside the AndroidContainerDescriptor class.\n\n3) Refactoring new tests out of this CL will make the mess with dependent CLs even messier. I\u0027d prefer not to do this. Also there are not that many tests for previously uncovered code. Much of the logic lives in launch_containers, which is still untested.",
       "parentUuid": "4c49670b_115f9550",
+      "range": {
+        "startLine": 452,
+        "startChar": 2,
+        "endLine": 456,
+        "endChar": 67
+      },
+      "revId": "543c028e6c101fc47725d16caa983390dd40a590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04f068d5_6db1c08f",
+        "filename": "infra/services/android_docker/test/containers_test.py",
+        "patchSetId": 34
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-23T14:15:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "29676abb_b358964a",
       "range": {
         "startLine": 452,
         "startChar": 2,
