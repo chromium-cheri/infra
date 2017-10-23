@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95dbd911_a16ed40d",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-23T23:02:35Z",
+      "side": 1,
+      "message": "are you sure this won\u0027t result in duplicates? My understanding is only a single task ID should have been responsible for generating data_point\u0027s fields, which should only have 1 task id associated with it?\n\nIn this case, shouldn\u0027t it be self.task_ids.append(data_point.task_ids[0])? I haven\u0027t checked the details on exactly when Merge is being called and specifically with what though, but this to me seems suspicious",
+      "range": {
+        "startLine": 165,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 45
+      },
+      "revId": "02dac0367519a1c135fea8b672e309747ad9d1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
