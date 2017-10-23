@@ -22,6 +22,30 @@
       "revId": "e25abde8e21f5e3446dc1afd4bab977921bfa730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d034a12b_3395c8c0",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-23T20:42:32Z",
+      "side": 1,
+      "message": "it would increase out expenses which may result in hitting daily quota\n\nthe OOM rate is low, it increased from 0.00000064% of total requests to 0.01191087%, so it does affect users much. It is just the error reports annoy me.",
+      "parentUuid": "27e329d7_35ebdee8",
+      "range": {
+        "startLine": 746,
+        "startChar": 21,
+        "endLine": 746,
+        "endChar": 29
+      },
+      "revId": "e25abde8e21f5e3446dc1afd4bab977921bfa730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
