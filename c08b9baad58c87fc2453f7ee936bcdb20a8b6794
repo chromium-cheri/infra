@@ -22,6 +22,30 @@
       "revId": "c08b9baad58c87fc2453f7ee936bcdb20a8b6794",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0314f09a_45111878",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 34
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-23T13:47:58Z",
+      "side": 0,
+      "message": "Yeah, but I\u0027ve already done it, so meh. If you feel strongly about it, I can revert these changes.",
+      "parentUuid": "3ae57bce_8177a3d8",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "c08b9baad58c87fc2453f7ee936bcdb20a8b6794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
