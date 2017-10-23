@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b665c5bd_cc74cd55",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-10-23T19:35:25Z",
+      "side": 1,
+      "message": "Negative ID numbers were removed back in February.\nhttps://chromium.googlesource.com/infra/infra/+/ab33e18dede59c426079d6477b521f3b5f0da12b",
+      "parentUuid": "50009779_110d8b01",
+      "revId": "62ae1d653facd7382c3ff0f22abfbf1d3f9fd6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a0162ae_ee7e8b01",
         "filename": "appengine/monorail/services/spam_svc.py",
         "patchSetId": 9
