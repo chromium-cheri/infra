@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3294f92e_714bc613",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-10-23T06:55:04Z",
+      "side": 1,
+      "message": "stringsset.New(1) fits really well here.",
+      "range": {
+        "startLine": 230,
+        "startChar": 9,
+        "endLine": 230,
+        "endChar": 30
+      },
+      "revId": "c44e79782fb16295388b79ce6e6d262df89fd179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0edb6044_0832e9ad",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-10-23T06:55:04Z",
+      "side": 1,
+      "message": "if !seen.Add(b.BuildSets[0].String()){\n  continue; // dup\n}",
+      "range": {
+        "startLine": 246,
+        "startChar": 2,
+        "endLine": 250,
+        "endChar": 24
+      },
+      "revId": "c44e79782fb16295388b79ce6e6d262df89fd179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
