@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "71129632_542004f2",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-23T23:36:03Z",
+      "side": 1,
+      "message": "This was based on observation of several build pages\u0027 step_name\u0027s swarming.summary, e.g. https://logs.chromium.org/v/?s\u003dchromium%2Fbb%2Fchromium.memory%2FLinux_Chromium_OS_ASan_LSan_Tests__1_%2F24306%2F%2B%2Frecipes%2Fsteps%2Fbrowser_tests%2F0%2Flogs%2Fswarming.summary%2F0\n\nBased on those data: is the thing that precedes the hash that ultimately gets run in the swarming task",
+      "parentUuid": "243c710a_a912dbd1",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "aa9a53d7ddc97cd38a30410b5b8582653e2fde2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1494956e_555b7ca8",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "667fb8bc_f3839e37",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-23T23:36:03Z",
+      "side": 1,
+      "message": "This actually takes the step_name into consideration too. I believe each step\u0027s sha is unique",
+      "parentUuid": "1494956e_555b7ca8",
+      "range": {
+        "startLine": 403,
+        "startChar": 4,
+        "endLine": 403,
+        "endChar": 25
+      },
+      "revId": "aa9a53d7ddc97cd38a30410b5b8582653e2fde2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bfc0bba2_9df99a58",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2017-10-20T20:00:23Z",
       "side": 1,
       "message": "Any potential duplicate \u0027data:\u0027 here?",
+      "range": {
+        "startLine": 424,
+        "startChar": 2,
+        "endLine": 427,
+        "endChar": 45
+      },
+      "revId": "aa9a53d7ddc97cd38a30410b5b8582653e2fde2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beaa9b40_ddf01f1d",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-23T23:36:03Z",
+      "side": 1,
+      "message": "Not as far as I can tell, it seems each tag is supposed to be unique",
+      "parentUuid": "bfc0bba2_9df99a58",
       "range": {
         "startLine": 424,
         "startChar": 2,
