@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ae57bce_8177a3d8",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 34
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-23T13:27:46Z",
+      "side": 0,
+      "message": "nit: I\u0027d not clean up unused imports in this CL. Rather a separate refactoring/clean up.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "c08b9baad58c87fc2453f7ee936bcdb20a8b6794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
