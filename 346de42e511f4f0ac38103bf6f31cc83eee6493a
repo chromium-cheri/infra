@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "19b32890_97648b40",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-23T10:27:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "726f3bb1_70ae0e93",
+      "revId": "346de42e511f4f0ac38103bf6f31cc83eee6493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab104fa9_ec8e87ea",
         "filename": "infra/services/android_docker/__main__.py",
         "patchSetId": 29
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "ffc4b755_6ef01e38",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-23T10:27:52Z",
+      "side": 1,
+      "message": "The renaming was needed to make it non-Android-specific and move to another module in a follow-up CL.\n\nI\u0027ve indeed missed the difference in the name of the shutdown file and now moved the logic into the descriptor class, where it can be customized for each container type. For Android-containers it will remain unchanged.\n\nAfter self-reviewing the code, I\u0027ve further noticed that _CONTAINER_LOCK_FILE and _DEVICE_LOCK_FILE are now pointing to different files, which breaks the locking mechanism should the tool be launched in \u0027add_device\u0027 and \u0027launch\u0027 modes simultaneously. I\u0027ve also integrated this logic into descriptor and rewrote add_device method to use container descriptors instead, thereby encapsulating more logic inside the AndroidDockerClient class.\n\nPlease let me know if you spot any other differences.",
+      "parentUuid": "31119181_90e616a4",
+      "revId": "346de42e511f4f0ac38103bf6f31cc83eee6493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e59afefe_ee31749b",
         "filename": "infra/services/android_docker/containers.py",
         "patchSetId": 29
@@ -68,6 +104,24 @@
       "revId": "346de42e511f4f0ac38103bf6f31cc83eee6493a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8148837_801009fa",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-23T10:27:52Z",
+      "side": 1,
+      "message": "The log line for Android containers also includes the device object (see line 321 below), whereas we can only log name of the container in general case. If we can drop logging the device from the AndroidContainerDescriptor, I\u0027d be happy to inline this method.",
+      "parentUuid": "e59afefe_ee31749b",
+      "revId": "346de42e511f4f0ac38103bf6f31cc83eee6493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "cbc69a51_f2cbda56",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-23T10:27:52Z",
+      "side": 1,
+      "message": "Thanks for pointing this out. Looks like I\u0027ve messed up during last rebase.",
+      "parentUuid": "b843ff9b_61c94743",
+      "revId": "346de42e511f4f0ac38103bf6f31cc83eee6493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0beb96ea_bba1de18",
         "filename": "infra/services/android_docker/containers.py",
         "patchSetId": 29
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "1a94f9ac_c4835022",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-23T10:27:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0beb96ea_bba1de18",
+      "revId": "346de42e511f4f0ac38103bf6f31cc83eee6493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b2026f7_c92bceb6",
         "filename": "infra/services/android_docker/containers.py",
         "patchSetId": 29
@@ -119,6 +209,24 @@
       "revId": "346de42e511f4f0ac38103bf6f31cc83eee6493a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4efadce6_52b80b48",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-23T10:27:52Z",
+      "side": 1,
+      "message": "Oops. Leftover...",
+      "parentUuid": "7b2026f7_c92bceb6",
+      "revId": "346de42e511f4f0ac38103bf6f31cc83eee6493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
