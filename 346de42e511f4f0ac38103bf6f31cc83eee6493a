@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "31119181_90e616a4",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-23T07:37:22Z",
+      "side": 1,
+      "message": "There\u0027s indeed a functional change here. Before, d.serial serial was used, and now it\u0027s \u0027android_%s\u0027 % d.serial.\n\nBut instead of undoing this code, I suggest to provide a method in device_descriptor that returns the descriptor-specific \"shutdown file\": _DEVICE_SHUTDOWN_FILE % {\u0027device_id\u0027: d.serial} in case of android.",
+      "parentUuid": "ab104fa9_ec8e87ea",
+      "revId": "346de42e511f4f0ac38103bf6f31cc83eee6493a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e59afefe_ee31749b",
         "filename": "infra/services/android_docker/containers.py",
         "patchSetId": 29
