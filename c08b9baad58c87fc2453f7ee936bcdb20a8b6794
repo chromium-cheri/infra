@@ -22,6 +22,30 @@
       "revId": "c08b9baad58c87fc2453f7ee936bcdb20a8b6794",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8f8e812_b2f01a0b",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-24T13:55:19Z",
+      "side": 1,
+      "message": "Because we will have an dependency-injection-point via create_container here and I was reluctant to add another injection point just for this. IMHO, moving it here won\u0027t hurt since operations prior to this if-statement should not have side-effects and code in the elif statement should not be triggered for devices that have no physical port, because their VM will not be started in the first place. OTH, I am not fully confident, therefore I\u0027ve separate this into a separate CL and asked Ben to review.\n\nBut given that I don\u0027t want to get blocked on this and Ben said he won\u0027t have time until end of the week, I\u0027ll probably just add that dependency injection point with a TODO to simplify this later.",
+      "parentUuid": "dd88798e_bd31fb33",
+      "range": {
+        "startLine": 238,
+        "startChar": 14,
+        "endLine": 242,
+        "endChar": 22
+      },
+      "revId": "c08b9baad58c87fc2453f7ee936bcdb20a8b6794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
