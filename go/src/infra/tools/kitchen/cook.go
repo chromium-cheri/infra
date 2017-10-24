@@ -619,7 +619,7 @@ func (c *cookRun) setupAuth(ctx context.Context, enableGitAuth bool) error {
 			}
 		}
 		if systemAuth.LocalAuth == nil {
-			return errors.New(fmt.Sprintf("can't change system account, no such logical account %q in LUCI_CONTEXT", c.SystemAccount))
+			return errors.Reason("can't change system account, no such logical account %q in LUCI_CONTEXT", c.SystemAccount).Err()
 		}
 	default:
 		systemAuth.LocalAuth = lucictx.GetLocalAuth(ctx)
@@ -675,10 +675,14 @@ func parseProperties(properties map[string]interface{}, propertiesFile string) (
 func setAnnotationText(s *milo.Step) {
 	// TODO(nodir,iaanucci): clean this up when we define a new UI proto
 	s.Text = nil
+	var failedSteps []string
 	for _, substep := range s.Substep {
 		ss := substep.GetStep()
 		if ss != nil && ss.Status == milo.Status_FAILURE && ss.Name != "Failure reason" {
-			s.Text = append(s.Text, fmt.Sprintf("Failure %s", ss.Name))
+			failedSteps = append(failedSteps, ss.Name)
 		}
+	}
+	if len(failedSteps) > 0 {
+		s.Text = []string{"Steps failed: " + strings.Join(failedSteps, ", ")}
 	}
 }
