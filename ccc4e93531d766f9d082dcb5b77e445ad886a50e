@@ -16,6 +16,24 @@
       "revId": "ccc4e93531d766f9d082dcb5b77e445ad886a50e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad095a08_b26a9f19",
+        "filename": "docker/swarm/README.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-24T10:27:21Z",
+      "side": 1,
+      "message": "I do plan to set up such a bot. Or is there a reason I shouldn\u0027t?",
+      "parentUuid": "4d6436f8_694fb85c",
+      "revId": "ccc4e93531d766f9d082dcb5b77e445ad886a50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
