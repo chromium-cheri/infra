@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "817b61c8_041849b8",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-24T05:18:22Z",
+      "side": 1,
+      "message": "hm, this still seems like a hack. Looking at the code the true root cause is in update_flake_analysis_data_points.py. _CreateDataPoint() then calling data_point.Merge(). Rather, I think the proper way to do this now is to make .AppendOrMergeDataPoint() consume a flake swarming task and fold the logic of _CreateDataPoint into it which will also take care of appending the task id. Note in _CreateDataPoint the build info is also gathered, which is subject to failure due to network etc, which is unnecessary to make when the build info has already been populated by a previous generation of a data point.",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 5
+      },
+      "revId": "dbabf692031dee45c356394ab65f7e6f0dd7d3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
