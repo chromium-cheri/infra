@@ -22,6 +22,30 @@
       "revId": "02dac0367519a1c135fea8b672e309747ad9d1a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c0def27_90653426",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-24T00:30:03Z",
+      "side": 1,
+      "message": "That would work. I went a different approach and just combined the lists, and removed the duplicates (while keeping order). Also added a test for this.",
+      "parentUuid": "95dbd911_a16ed40d",
+      "range": {
+        "startLine": 165,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 45
+      },
+      "revId": "02dac0367519a1c135fea8b672e309747ad9d1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
