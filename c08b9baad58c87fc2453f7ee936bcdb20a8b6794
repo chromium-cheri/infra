@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd88798e_bd31fb33",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-24T11:07:44Z",
+      "side": 1,
+      "message": "I have the feeling I commented on this before. Why don\u0027t you move this bail-out to the beginning of the method, to line 229?",
+      "range": {
+        "startLine": 238,
+        "startChar": 14,
+        "endLine": 242,
+        "endChar": 22
+      },
+      "revId": "c08b9baad58c87fc2453f7ee936bcdb20a8b6794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
