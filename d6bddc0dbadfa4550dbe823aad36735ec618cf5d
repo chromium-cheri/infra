@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ed113390_be1ae6ff",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-24T00:03:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfcbd558_992325e5",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 15
+      },
+      "revId": "d6bddc0dbadfa4550dbe823aad36735ec618cf5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95cf8afb_dc777095",
         "filename": "appengine/findit/services/swarming_task_queue.py",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2a6a4a49_dd8483b4",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-24T00:03:19Z",
+      "side": 1,
+      "message": "I am enqueuing these directly, just doing it with list comprehension. _ \u003d [...] is just to appease pylint.",
+      "parentUuid": "95cf8afb_dc777095",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 11
+      },
+      "revId": "d6bddc0dbadfa4550dbe823aad36735ec618cf5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02a9ad13_a07f48c4",
         "filename": "appengine/findit/services/swarming_task_queue.py",
         "patchSetId": 7
@@ -68,6 +116,30 @@
       "revId": "d6bddc0dbadfa4550dbe823aad36735ec618cf5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96be217c_648d087f",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-24T00:03:19Z",
+      "side": 1,
+      "message": "Fair point",
+      "parentUuid": "02a9ad13_a07f48c4",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 6
+      },
+      "revId": "d6bddc0dbadfa4550dbe823aad36735ec618cf5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
