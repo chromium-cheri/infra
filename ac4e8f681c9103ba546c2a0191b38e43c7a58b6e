@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d05ed0bb_5cb38c11",
+        "filename": "appengine/experimental/crbadge/app.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-10-24T23:12:02Z",
+      "side": 1,
+      "message": "(as discussed) default domain to @chromium.org",
+      "range": {
+        "startLine": 53,
+        "startChar": 17,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "ac4e8f681c9103ba546c2a0191b38e43c7a58b6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
