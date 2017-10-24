@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "aeaae4fd_16f82910",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 34
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-24T14:45:05Z",
+      "side": 1,
+      "message": "I am not quite sure what\u0027s the purpose of draining individual containers other than debugging on the host. At some point the developer should restart the container by manually removing shutdown file. Otherwise the container will continue to remain in this list and will not be re-started due to a check in the loop on line 252 below. I\u0027ll change the message to underline that they won\u0027t be restarted automatically (but still can be restarted manually).",
+      "parentUuid": "3f90b9e4_45146809",
+      "range": {
+        "startLine": 156,
+        "startChar": 12,
+        "endLine": 156,
+        "endChar": 21
+      },
+      "revId": "543c028e6c101fc47725d16caa983390dd40a590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84b709df_c0ae47bb",
         "filename": "infra/services/android_docker/__main__.py",
         "patchSetId": 34
@@ -392,6 +416,30 @@
       "side": 1,
       "message": "Ack. Guess it\u0027s a matter of style. My reasoning is: When I see ClassName.foo, I immediately know that foo is static, while when seeing self.foo, I need to look into the code of foo to be sure. Hence I think the first is more expressive for readability, while technically there\u0027s no real difference.",
       "parentUuid": "0bce1393_1b87ba01",
+      "range": {
+        "startLine": 456,
+        "startChar": 25,
+        "endLine": 456,
+        "endChar": 29
+      },
+      "revId": "543c028e6c101fc47725d16caa983390dd40a590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9dd78ef_1f5a82f5",
+        "filename": "infra/services/android_docker/containers.py",
+        "patchSetId": 34
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-24T14:45:05Z",
+      "side": 1,
+      "message": "I see. That\u0027s a good point for reading code. The are cons for writing though:\n a) one needs to keep in mind (or look up) which methods are static\n b) invocation needs to be changed when class is renamed\n\nBut given that code is more frequently read than written and that b) is quite uncommon, I am going to change it like you suggested.",
+      "parentUuid": "3714e187_276867d2",
       "range": {
         "startLine": 456,
         "startChar": 25,
