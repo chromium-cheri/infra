@@ -162,6 +162,12 @@ class DataPoint(ndb.Model):
     old_passed_tests = self.pass_rate * self.iterations
     merge_passed_tests = data_point.pass_rate * data_point.iterations
     new_pass_rate = (old_passed_tests + merge_passed_tests) / new_iterations
+
+    self.task_ids.extend(data_point.task_ids)
+    self.task_ids = [
+        task_ids for index, task_ids in enumerate(self.task_ids)
+        if task_ids not in self.task_ids[:index]
+    ]
     self.pass_rate = new_pass_rate
     self.iterations = new_iterations
     self.elapsed_seconds += data_point.elapsed_seconds
