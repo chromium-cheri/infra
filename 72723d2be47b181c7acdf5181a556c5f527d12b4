@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89f238c5_a76df3c5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-24T00:37:15Z",
+      "side": 1,
+      "message": "rm? here and below?",
+      "revId": "72723d2be47b181c7acdf5181a556c5f527d12b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39093931_6a8c9762",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/test/som-alert-view-test.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-24T00:37:15Z",
+      "side": 1,
+      "message": "combine this line and the one below it? Did clang format do this?",
+      "revId": "72723d2be47b181c7acdf5181a556c5f527d12b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
