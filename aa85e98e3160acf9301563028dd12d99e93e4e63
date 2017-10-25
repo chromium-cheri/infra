@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa2a94f9_24a14270",
+        "filename": "appengine/experimental/crbadge/templates/badge.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-10-25T17:10:08Z",
+      "side": 1,
+      "message": "This should probably be a part of the table above, so it\u0027s like\n\nLevel | Threshold | Rarity\n--------------------------\n   1  |   10      |  3500\n   2  |   100 .   |   500\n   3 .| .  1000 . |    50",
+      "revId": "aa85e98e3160acf9301563028dd12d99e93e4e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
