@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "385c83fb_f9b6309b",
+        "filename": "appengine/experimental/crbadge/templates/badge.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-10-25T21:52:07Z",
+      "side": 1,
+      "message": "Missing closing \u003c/td\u003e.",
+      "revId": "b2d2220165fd01253aab1da7b50f1a4a9f7ca2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
