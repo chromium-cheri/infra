@@ -22,6 +22,30 @@
       "revId": "dbabf692031dee45c356394ab65f7e6f0dd7d3a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3040fa3_e7dbb3d4",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-25T21:07:34Z",
+      "side": 1,
+      "message": "I\u0027m against rolling the swarming_task -\u003e data point logic into MasterFlakeAnalysis. The model should only really know about itself and primitives that it needs to create itself. This merge is valid, but I agree the code looks bad. I think it\u0027s a fair assumption (that we can document) that the incoming data point should only have one task id associated with it.\n\nwdyt?",
+      "parentUuid": "817b61c8_041849b8",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 5
+      },
+      "revId": "dbabf692031dee45c356394ab65f7e6f0dd7d3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
