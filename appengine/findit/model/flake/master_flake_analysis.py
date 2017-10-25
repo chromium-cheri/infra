@@ -143,7 +143,9 @@ class DataPoint(ndb.Model):
     """Merge a data point into this. Recalculates iterations and pass rate.
 
     Args:
-      data_point (DataPoint): Data point that will be merged into this.
+      data_point (DataPoint): Data point that will be merged into this. Required
+          to contain data from only one swarming task. Any other swarming task
+          ids will be ignored.
     """
     # Defensive - If the arguments given are malformed request log and do
     # nothing. Make sure the properties we need to inspect exist. There's
@@ -162,6 +164,8 @@ class DataPoint(ndb.Model):
     old_passed_tests = self.pass_rate * self.iterations
     merge_passed_tests = data_point.pass_rate * data_point.iterations
     new_pass_rate = (old_passed_tests + merge_passed_tests) / new_iterations
+
+    self.task_ids.append(data_point.task_ids[0])
     self.pass_rate = new_pass_rate
     self.iterations = new_iterations
     self.elapsed_seconds += data_point.elapsed_seconds

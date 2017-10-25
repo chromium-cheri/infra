@@ -372,13 +372,16 @@ class MasterFlakeAnalysisTest(TestCase):
 
   def testDataPointMerge(self):
     data_point_1 = DataPoint.Create(
-        commit_position=1, pass_rate=1.0, iterations=10)
+        commit_position=1, pass_rate=1.0, iterations=10, task_ids=['a', 'b'])
     data_point_2 = DataPoint.Create(
-        commit_position=1, pass_rate=.5, iterations=10)
+        commit_position=1, pass_rate=.5, iterations=10, task_ids=['c'])
     data_point_1.Merge(data_point_2)
 
     expected = DataPoint.Create(
-        commit_position=1, pass_rate=0.75, iterations=20)
+        commit_position=1,
+        pass_rate=0.75,
+        iterations=20,
+        task_ids=['a', 'b', 'c'])
     self.assertEqual(data_point_1, expected)
 
   def testDataPointMergeWithZeroIterations(self):
@@ -403,13 +406,15 @@ class MasterFlakeAnalysisTest(TestCase):
             commit_position=1,
             pass_rate=1.0,
             iterations=10,
-            blame_list=["aa", "bb"])
+            blame_list=["aa", "bb"],
+            task_ids=['foo'])
     ]
     new_data_point = DataPoint.Create(
         commit_position=1,
         pass_rate=0.5,
         iterations=10,
-        blame_list=["aa", "bb"])
+        blame_list=["aa", "bb"],
+        task_ids=['bar'])
 
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.data_points = data_points
@@ -420,7 +425,8 @@ class MasterFlakeAnalysisTest(TestCase):
             commit_position=1,
             pass_rate=0.75,
             iterations=20,
-            blame_list=["aa", "bb"])
+            blame_list=["aa", "bb"],
+            task_ids=['foo', 'bar'])
     ]
     self.assertEqual(analysis.data_points, expected)
 
