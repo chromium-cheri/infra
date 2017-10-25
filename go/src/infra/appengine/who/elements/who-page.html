@@ -119,7 +119,7 @@ class WhoPage extends ReduxMixin(Polymer.Element) {
     console.log(activities);
     this.$.table.style.display = activities ? 'block' : 'none';
     if (activities) {
-      this.$.table.activities = activities;
+      this.$.table.weeks = activities;
     }
 
     const detailKey = this.getState().username + ' ' + this.getState().day;
