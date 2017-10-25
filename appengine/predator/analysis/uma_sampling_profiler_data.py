@@ -12,6 +12,9 @@ from decorators import cached_property
 # TODO(cweakliam): Rename CrashData to something more generic now that Predator
 # deals with regressions as well as crashes
 
+# Maximum length for StringProperties in a AppEngine NDB.
+_NDB_STRINGPROPERTY_MAX_LENGTH = 1500
+
 
 class UMASamplingProfilerData(CrashData):
   """Data about a performance regression/improvement from UMA Sampling Profiler.
@@ -137,4 +140,5 @@ class UMASamplingProfilerData(CrashData):
   @property
   def signature(self):
     subtree_root = self.subtree_stacks[0]['frames'][self.subtree_root_depth]
-    return subtree_root['function_name']
+    # Truncate to the max acceptable length.
+    return subtree_root['function_name'][:_NDB_STRINGPROPERTY_MAX_LENGTH]
