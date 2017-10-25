@@ -1,6 +1,7 @@
 <link rel="import" href="elements/activity-table.html">
 <link rel="import" href="elements/user-input.html">
 <link rel="import" href="elements/day-details.html">
+<script src="scripts/reducers.js">
 
 <dom-module id="who-page">
   <template>
@@ -11,14 +12,15 @@
     </style>
 
     <user-input id="user"></user-input>
-    <activity-table id="table"></activity-table>
+    <activity-table id="table">
+    </activity-table>
     <day-details id="details"></day-details>
   </template>
 </dom-module>
 
 <script>
 (function() {
-const store = Redux.createStore((state = {}, action) => state)
+const store = Redux.createStore(rootReducer)
 const ReduxMixin = PolymerRedux(store)
 
 class WhoPage extends ReduxMixin(Polymer.Element) {
