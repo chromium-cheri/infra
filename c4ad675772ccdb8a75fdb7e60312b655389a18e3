@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70b496a5_b2ffdbe0",
+        "filename": "appengine/experimental/crbadge/backend/badgescripts/commit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-25T05:20:32Z",
+      "side": 1,
+      "message": "comma before lock",
+      "range": {
+        "startLine": 88,
+        "startChar": 47,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "c4ad675772ccdb8a75fdb7e60312b655389a18e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
