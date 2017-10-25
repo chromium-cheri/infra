@@ -17,8 +17,8 @@ h1 {
 }
 
 .badge {
-  width: 80px;
-  height: 90px;
+  width: 140px;
+  height: 160px;
   float: left;
   background: #eec;
   margin: .5em;
@@ -30,20 +30,25 @@ h1 {
   text-align: center;
   top: 5px;
   left: 5px;
-  width: 60px;
-  height: 60px;
+  width: 120px;
+  height: 120px;
   background: #efe;
+}
+
+.icon img {
+  width: 120px;
+  height: 120px;
 }
 
 .level {
   position: absolute;
-  font-size: 80%;
-  bottom: -5px;
-  right: -5px;
+  bottom: -2px;
+  right: -2px;
   background: #448;
   color: white;
-  border-radius: 3px;
-  padding: 2px 5px;
+  border: 1px solid white;
+  border-radius: 16px;
+  padding: 2px 8px;
 }
 
 .caption {
