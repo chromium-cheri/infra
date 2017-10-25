@@ -1,31 +1,86 @@
-<link rel="import" href="elements/activity-table.html">
-<link rel="import" href="elements/user-input.html">
-<link rel="import" href="elements/day-details.html">
+<link rel="import" href="/elements/activity-table.html">
+<link rel="import" href="/elements/user-input.html">
+<link rel="import" href="/elements/day-details.html">
 
 <dom-module id="who-page">
   <template>
     <style>
-    #table, #details {
+    #table_spinner, #table, #details_spinner, #details {
       display: none;
     }
     </style>
 
     <user-input id="user"></user-input>
-    <activity-table id="table"></activity-table>
+
+    <paper-spinner id="table_spinner" active>
+    </paper-spinner>
+    <activity-table id="table">
+    </activity-table>
+
+    <paper-spinner id="details_spinner" active>
+    </paper-spinner>
     <day-details id="details"></day-details>
   </template>
 </dom-module>
 
 <script>
-(function() {
-const store = Redux.createStore((state = {}, action) => state)
-const ReduxMixin = PolymerRedux(store)
-
 class WhoPage extends ReduxMixin(Polymer.Element) {
   static get is() {
     return 'who-page';
   }
+
+  static get listeners() {
+    return {
+      'state-changed': 'onStateChanged_',
+    }
+  }
+
+  static get actions() {
+    return {
+      selectUser(username) {
+        return reduxAjax({
+          path: '/_/history',
+          body: {username},
+          requestAction: ACTIVITY_TABLE_REQUEST,
+          successType: ACTIVITY_TABLE_RESPONSE_SUCCESS,
+          errorType: ACTIVITY_TABLE_RESPONSE_ERROR,
+        });
+      },
+    };
+  }
+
+  ready() {
+    this.$.user.addEventListener('selected-users-changed',
+        this.onSelectedUsersChanged_.bind(this));
+  }
+
+  onSelectedUsersChanged_() {
+    this.dispatch('selectUser', this.$.user.selectedUsers[0].email);
+  }
+
+  onStateChanged_() {
+    this.$.user.selectedUsers = [this.getState().username];
+    this.$.table_spinner.style.display = this.getState().isFetchingActivityTable
+      ? 'block' : 'none';
+    this.$.details_spinner.style.display = this.getState().isFetchingDayDetail
+      ? 'block' : 'none';
+
+    // Update this.$.table when state.activityTables changes.
+    if (this.getState().date !== undefined) {
+      const activityTable =
+        this.getState().activityTables[this.getState().username];
+      if (activityTable) {
+        const detailGuid = activityTable[this.getState().date];
+        if (detailGuid) {
+          // Update this.$.details when state.dayDetails changes.
+          const detail = this.getState().dayDetails[detailGuid];
+          if (detail) {
+            Object.assign(this.$.details, detail);
+          }
+        }
+      }
+    }
+  }
 }
 customElements.define(WhoPage.is, WhoPage);
-})();
 </script>
