@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "41cefd4b_52326aaa",
+        "filename": "infra/services/android_docker/test/containers_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-25T12:56:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c702ffa_dbb68d98",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 26
+      },
+      "revId": "e122b6a340b62119448dbc562fd3901249383958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cbb5b44_ab23a3b0",
         "filename": "infra/services/swarm_docker/__main__.py",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "e122b6a340b62119448dbc562fd3901249383958",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f985bda_17b7c01e",
+        "filename": "infra/services/swarm_docker/__main__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-25T12:56:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cbb5b44_ab23a3b0",
+      "range": {
+        "startLine": 37,
+        "startChar": 65,
+        "endLine": 37,
+        "endChar": 73
+      },
+      "revId": "e122b6a340b62119448dbc562fd3901249383958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
