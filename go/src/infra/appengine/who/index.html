@@ -2,12 +2,16 @@
 <title>who</title>
 <script src="bower_components/webcomponentsjs/webcomponents-loader.js"></script>
 <script src="node_modules/redux/dist/redux.js"></script>
-<div>
-{{.User}}
-</div>
-<div>
-<a href="{{.LogoutUrl}}">log out</a>
 <link rel="import" href="bower_components/polymer-redux/polymer-redux.html">
+<script src="scripts/reducers.js">
+<script>
+'use strict';
+// This needs to be defined before importing who-page.html
+const ReduxMixin = PolymerRedux(Redux.createStore(
+    rootReducer, Object.assign(DEFAULT_STATE, {username: {{.User}}})));
+</script>
 <link rel="import" href="elements/who-page.html">
+
+<a href="{{.LogoutUrl}}">log out</a>
 
 <who-page></who-page>
