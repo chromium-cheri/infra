@@ -7,6 +7,7 @@ package main
 import (
 	"flag"
 	"os"
+	"strings"
 
 	"golang.org/x/net/context"
 
@@ -18,8 +19,8 @@ import (
 	"go.chromium.org/luci/common/logging/gologger"
 )
 
-// DefaultCipdPackage is a package prefix for all the xcode packages.
-const DefaultCipdPackage = "infra_internal/ios/xcode"
+// DefaultCipdPackagePrefix is a package prefix for all the xcode packages.
+const DefaultCipdPackagePrefix = "infra_internal/ios/xcode"
 
 // KindType is the type for enum values for the -kind argument.
 type KindType string
@@ -55,7 +56,7 @@ func (t *KindType) Set(v string) error {
 
 type commonFlags struct {
 	subcommands.CommandRunBase
-	cipdPackage string
+	cipdPackagePrefix string
 }
 
 type installRun struct {
@@ -86,12 +87,24 @@ func (c *installRun) Run(a subcommands.Application, args []string, env subcomman
 }
 
 func (c *uploadRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	// TODO(sergeyberezin): implement this.
+	ctx := cli.GetContext(a, c, env)
+	if c.xcodePath == "" {
+		errors.Log(ctx, errors.Reason("Path to Xcode.app is not specified (-xcode-path)").Err())
+		return 1
+	}
+	// Strip the trailing /.
+	for strings.HasSuffix(c.cipdPackagePrefix, "/") {
+		c.cipdPackagePrefix = c.cipdPackagePrefix[:len(c.cipdPackagePrefix)-1]
+	}
+	if err := packageXcode(ctx, c.xcodePath, c.cipdPackagePrefix); err != nil {
+		errors.Log(ctx, err)
+		return 1
+	}
 	return 0
 }
 
 func commonFlagVars(c *commonFlags) {
-	c.Flags.StringVar(&c.cipdPackage, "cipd-package", DefaultCipdPackage, "CIPD package prefix.")
+	c.Flags.StringVar(&c.cipdPackagePrefix, "cipd-package-prefix", DefaultCipdPackagePrefix, "CIPD package prefix.")
 }
 
 func installFlagVars(c *installRun) {
