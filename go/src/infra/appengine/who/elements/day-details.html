@@ -14,9 +14,11 @@
           <th>Time</th>
           <th>Bug</th>
         </tr>
-        <template is="dom-repeat" for="[[bugs]]">
-          <td>[[item.time]]</td>
+        <template is="dom-repeat" items="[[bugs]]">
+          <tr>
+          <td>[[item.updated]]</td>
           <td><a href="[[item.link]]">[[item.id]]</a></td>
+          </tr>
         </template>
       </table>
     </template>
@@ -27,9 +29,11 @@
           <th>Time</th>
           <th>CLs</th>
         </tr>
-        <template is="dom-repeat" for="[[changes]]">
-          <td>[[item.time]]</td>
+        <template is="dom-repeat" items="[[changes]]">
+          <tr>
+          <td>[[item.updated]]</td>
           <td><a href="https://chromium-review.googlesource.com/[[item._number]]">[[item.subject]]</a></td>
+          </tr>
         </template>
       </table>
     </template>
