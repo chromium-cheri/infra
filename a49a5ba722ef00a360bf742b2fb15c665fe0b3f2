@@ -22,6 +22,30 @@
       "revId": "a49a5ba722ef00a360bf742b2fb15c665fe0b3f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bcf1a0d_073bebed",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-10-25T13:00:52Z",
+      "side": 1,
+      "message": "No, because udev-triggering is not needed for general swarming containers and thus all log files will be created by non-root.",
+      "parentUuid": "b6c168f9_dfedbacb",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 17
+      },
+      "revId": "a49a5ba722ef00a360bf742b2fb15c665fe0b3f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
