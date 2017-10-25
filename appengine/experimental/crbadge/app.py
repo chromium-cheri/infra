@@ -48,10 +48,93 @@ class BadgePage(BaseHandler):
     context = {'title': 'Badge Details' }
     self.render_response('badge.html', **context)
 
+class Update(BaseHandler)
+  """Update badge data.
+
+  The expected format is:
+  [
+    {
+      "badge_name": <str>,
+      "level_1": <int>,     # Optional
+      "level_2": <int>,     # Optional
+      "level_3": <int>,     # Optional
+      "ascending": <bool>,  # Optional
+      "title": <str>,       # Optional
+      "description": <str>, # Optional
+      "icon": <str>,        # URI, Optional
+      "data": {
+        {
+          "email": <str>,
+          "value": <int>,
+        }
+      }
+    }
+  ]
+  """
+  def post(self):
+    data = self.request.POST.getone('data')
+    if not data:
+      self.response.set_status(400)
+      self.response.write('no data given')
+      return
+    o = json.loads(data)
+    for badge in o:
+      process_badge(badge)
+
+  @staticmethod
+  def update_badge_entity(badge):
+    name = badge['name']
+    level_1 = badge.get('level_1', None)
+    level_2 = badge.get('level_2', None)
+    level_3 = badge.get('level_3', None)
+    ascending = badge.get('ascending', None)
+    title = badge.get('title', None)
+    description = badge.get('description', None)
+    icon = badge.get('icon', None)
+    b = Badge.get_by_id(id=name)
+    if not b:
+      b = Badge(id=name, badge_name=name)
+    if level_1 is not None:
+      b.level_1 = level_1
+    if level_2 is not None:
+      b.level_2 = level_2
+    if level_3 is not None:
+      b.level_3 = level_3
+    if ascending is not None:
+      b.ascending = ascending
+    if title is not None:
+      b.title = title
+    if description is not None:
+      b.description = description
+    if b.icon is not None:
+      b.icon = icon
+    b.put()
+    return b
+
+  @staticmethod
+  def update_user_data(badge, b):
+    data = badge.get('data', [])
+    for item in data:
+      email = data['email']
+      value = int(data['value'])  # JSON might turn it into a float.
+      uid = '%s:%s' % (badge_name, email)
+      d = UserData(id=uid).get()
+      if not d.visible:
+        continue
+      d = UserData(
+          badge_name=b.badge_name, email=email, value=value,
+          visible=True, id=uid)
+      d.put()
+
+  @staticmethod
+  def update_badge(badge):
+    b = update_badge_entity(badge)
+    update_user_data(badge, b)
 
 app = webapp2.WSGIApplication([
     (r'/([a-z0-9]+@[.a-z]+)', UserPage),
     (r'/b/([a-z0-9]+)', BadgePage),
+    (r'/admin/update', Update),
     ('/', MainPage),
 ])
 
