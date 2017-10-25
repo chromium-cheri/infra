@@ -1,9 +1,11 @@
 package who
 
 import (
+	"encoding/json"
 	"fmt"
 	"html/template"
 	"net/http"
+	"time"
 
 	"golang.org/x/net/context"
 
@@ -105,14 +107,55 @@ func indexPage(ctx *router.Context) {
 	}
 }
 
+// Bug is a dummy struct. Put whatever you want in here, I'll hook it up
+// to the actual api in a follow-up CL.
+type Bug struct {
+	ID, Title, Status string
+	LastUpdate        time.Time
+}
+
+// Change is a dummy struct. Put whatever you want in here, I'll hook it up
+// to the actual api in a follow-up CL.
+type Change struct {
+	ID, Title, Status string
+	LastUpdate        time.Time
+}
+
+func bugsHandler(ctx *router.Context) {
+	c, w, _, _ := ctx.Context, ctx.Writer, ctx.Request, ctx.Params
+	encoder := json.NewEncoder(w)
+
+	if err := encoder.Encode([]Bug{
+		{"1", "dummy bug", "Open", time.Now()},
+		{"2", "another dummy bug", "Open", time.Now()},
+	}); err != nil {
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error json encoding: %v", err))
+	}
+}
+
+func changesHandler(ctx *router.Context) {
+	c, w, _, _ := ctx.Context, ctx.Writer, ctx.Request, ctx.Params
+	encoder := json.NewEncoder(w)
+
+	if err := encoder.Encode([]Change{
+		{"1", "dummy change", "Open", time.Now()},
+		{"2", "another dummy change", "Open", time.Now()},
+	}); err != nil {
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error json encoding: %v", err))
+	}
+}
+
 func init() {
 	r := router.New()
 	basemw := base(true)
-	_ = basemw.Extend(requireGoogler)
+	protected := basemw.Extend(requireGoogler)
 	standard.InstallHandlers(r)
 
 	r.GET("/", basemw, indexPage)
+	r.GET("/_/bugs", protected, bugsHandler)
+	r.GET("/_/changes", protected, changesHandler)
 
+	http.DefaultServeMux.Handle("/_/", r)
 	http.DefaultServeMux.Handle("/_ah/", r)
 	http.DefaultServeMux.Handle("/auth/", r)
 	http.DefaultServeMux.Handle("/admin/", r)
