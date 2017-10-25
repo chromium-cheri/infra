@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c702ffa_dbb68d98",
+        "filename": "infra/services/android_docker/test/containers_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-25T09:23:27Z",
+      "side": 1,
+      "message": "Could we not reuse FakeContainer and FakeContainerBackend from swarm_docker/test? It seems to contain all required methods and more.",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 26
+      },
+      "revId": "e122b6a340b62119448dbc562fd3901249383958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cbb5b44_ab23a3b0",
+        "filename": "infra/services/swarm_docker/__main__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-10-25T09:23:27Z",
+      "side": 1,
+      "message": "nit: Prepend one or two zeros for better string sorting of these names.",
+      "range": {
+        "startLine": 37,
+        "startChar": 65,
+        "endLine": 37,
+        "endChar": 73
+      },
+      "revId": "e122b6a340b62119448dbc562fd3901249383958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
