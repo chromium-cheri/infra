@@ -87,7 +87,16 @@ function transformActivities(input) {
     weeks[topOfWeek.toString()].push(item);
   }
 
-  return weeks;
+  const ar = [];
+  for (const [topW, items] of Object.entries(weeks)) {
+    const topDate = new Date(topW);
+    ar.push({
+      weekLabel: 'Oct ' + topDate.getDate(),
+      days: items,
+    });
+  }
+
+  return ar.slice(0, 4);
 }
 
 function activityTableResponseSuccess(state, action) {
