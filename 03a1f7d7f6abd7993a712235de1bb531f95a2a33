@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb97af15_718b89a4",
+        "filename": "go/src/infra/appengine/who/elements/who-page.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-25T16:43:53Z",
+      "side": 1,
+      "message": "FYI For the server action, I\u0027m using YYYY-mm-dd format - so you can only get *detail* for one particular day, not for an entire month.",
+      "range": {
+        "startLine": 18,
+        "startChar": 53,
+        "endLine": 18,
+        "endChar": 64
+      },
+      "revId": "03a1f7d7f6abd7993a712235de1bb531f95a2a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
