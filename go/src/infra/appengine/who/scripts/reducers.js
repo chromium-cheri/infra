@@ -29,18 +29,27 @@ const DEFAULT_STATE = {
   dayDetails: {},
 };
 
-const USE_DUMMY_DATA = true;
+const USE_DUMMY_DATA = false;
 
 function reduxAjax({path, body, requestType, successType, errorType, dispatch}) {
-  if (!USE_DUMMY_DATA) {
+  if (!USE_DUMMY_DATA && successType != DAY_DETAILS_RESPONSE_SUCCESS ) {
     fetch(path, {
-      method: 'POST',
+      method: 'GET',
       body: JSON.stringify(body),
+      mode: 'same-origin',
+      credentials: 'same-origin'
     }).then(response => {
-      dispatch({
-        type: successType,
-        response,
-      });
+    	console.log(successType, response);
+			// parse response json.
+			response.json().then(responseJson => {
+      	dispatch({
+        	type: successType,
+        	response: responseJson,
+      	});
+			}
+			).catch(error => {
+				console.log.error;
+			});
     }).catch(error => {
       dispatch({
         type: errorType,
@@ -119,10 +128,22 @@ function transformActivities(input) {
 function activityTableResponseSuccess(state, action) {
   const activityTables = {};
   if (action.response) {
-    var weeklyActivities = transformActivities(action.response.Activities);
-    activityTables[action.response.Username] = weeklyActivities;
+    // TODO post-process action.response.Activities into the grid of weeks for
+    // activity-tablea
+		//if (USE_DUMMY_DATA) {
+	    var weeklyActivities = transformActivities(action.response.Activities);
+    activityTables[action.response.Username] = weeklyActivities;	
+		/*} else {
+   action.response.json().then(function(json) { 
+    var weeklyActivities = transformActivities(json.Activities);
+    activityTables[json.Username] = weeklyActivities;
+	 })
+   .catch(function(error) { console.log(error); });
+		}
+*/
   }
   return Object.assign({}, state, {
+		username: action.response.Username,
     isFetchingActivityTable: false,
     activityTableError: undefined,
     activityTables: Object.assign(
@@ -154,7 +175,7 @@ function dayDetailsResponseSuccess(state, action) {
   return Object.assign({}, state, {
     isFetchingDayDetail: false,
     dayDetailError: undefined,
-    day: USE_DUMMY_DATA ? '2017-10-18T00:00:00Z' : state.day,
+    day: USE_DUMMY_DATA ? '2017-10-18T00:00:00Z' : action.response.Day,
     dayDetails: Object.assign(
       {}, state.dayDetails, dayDetails),
   });

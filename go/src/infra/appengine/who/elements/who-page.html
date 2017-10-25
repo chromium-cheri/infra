@@ -64,14 +64,20 @@ class WhoPage extends ReduxMixin(Polymer.Element) {
   static get actions() {
     return {
       selectUser(username, whoPage) {
+				if (!username) {
+					console.log('undefined usernanme');
+         	return {
+         		 type: ACTIVITY_TABLE_RESPONSE_SUCCESS,
+         	};
+				}
         if (whoPage.getState().activityTables[whoPage.getState().username]) {
           return {
             type: ACTIVITY_TABLE_RESPONSE_SUCCESS,
           };
         }
         return reduxAjax({
-          path: '/_/history',
-          body: {username},
+          path: '/_/history/' + username,
+          //body: {username},
           requestType: ACTIVITY_TABLE_REQUEST,
           successType: ACTIVITY_TABLE_RESPONSE_SUCCESS,
           errorType: ACTIVITY_TABLE_RESPONSE_ERROR,

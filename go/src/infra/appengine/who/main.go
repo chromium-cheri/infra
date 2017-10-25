@@ -143,6 +143,7 @@ type ActivityCounts struct {
 
 // ActivityHistory holds daily activity counts for a user over some data range.
 type ActivityHistory struct {
+	Username   string
 	Activities []ActivityCounts
 }
 
@@ -156,6 +157,7 @@ func historyHandler(ctx *router.Context) {
 
 	user := p.ByName("user") //auth.CurrentIdentity(c)
 	email := getAlternateEmail(user)
+	h.Username = user
 	q := fmt.Sprintf("owner:%s OR owner:%s", user, email)
 	logging.Errorf(c, "query: %v", q)
 
