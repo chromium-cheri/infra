@@ -46,6 +46,30 @@
       "revId": "dbabf692031dee45c356394ab65f7e6f0dd7d3a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b082dea_09f6359a",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-26T04:37:44Z",
+      "side": 1,
+      "message": "I agree MasterFlakeAnalysis shouldn\u0027t have to know about other stuff coming in, in that case how about move this entire function into update_flake_analysis_data_points.py, since that\u0027s clearly exactly what this function is for?\n\n_CreateDataPoint() I still think should be merged into this function, since it\u0027s not always necessary to create a new data point each time then find a way to merge it, when really all we care about is the pass rate/delta/iterations and swarming task ID. _CreateDataPoint() also does other stuff that is not necessary after the first data point is generated such as get build info/blame list etc which is prone to failure if there\u0027s a network error",
+      "parentUuid": "f3040fa3_e7dbb3d4",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 5
+      },
+      "revId": "dbabf692031dee45c356394ab65f7e6f0dd7d3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
