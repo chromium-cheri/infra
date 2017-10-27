@@ -70,10 +70,15 @@ class Gerrit(object):
       AccessViolationException.
     timeout (float or tuple of floats): passed as is to requests library.
       None by default, which means block forever.
+    instrumentation_hooks (dict): if given, passed to requests library.
+      By default (None), monitoring hook is installed with 'gerrit' as a name.
+      See
+        http://docs.python-requests.org/en/master/user/advanced/#event-hooks
+      and infra_libs.instrumented_requests library.
   """
 
   def __init__(self, host, creds, throttle_delay_sec=0, read_only=False,
-               timeout=None):
+               timeout=None, instrumentation_hooks=None):
     self._auth_header = 'Basic %s' % (
         base64.b64encode('%s:%s' % creds[host]))
     self._url_base = 'https://%s/a' % host.rstrip('/')
@@ -93,6 +98,8 @@ class Gerrit(object):
     self._instrumentation_hooks = {
       'response': instrumented_requests.instrumentation_hook('gerrit')
     }
+    if instrumentation_hooks:
+      self._instrumentation_hooks.update(instrumentation_hooks)
 
   def _sleep(self, time_since_last_call):
     time.sleep(self._throttle - time_since_last_call) # pragma: no cover

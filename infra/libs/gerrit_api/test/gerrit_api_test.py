@@ -129,6 +129,24 @@ class GerritAgentTestCase(unittest.TestCase):
         timeout=(1, 2))
 
   @mock.patch.object(requests.Session, 'request')
+  def test_with_instrumentation_hooks(self, mock_request):
+    mock_request.return_value = _create_mock_return(
+        '%s[]' % GERRIT_JSON_HEADER, 200)
+    my_hooks = {'response': mock.MagicMock()}
+    g = gerrit_api.Gerrit('chromium-review.googlesource.com',
+                          gerrit_api.Credentials(auth=MOCK_AUTH),
+                          instrumentation_hooks=my_hooks)
+    g._request(method='GET', request_path='/self')
+    mock_request.assert_called_once_with(
+        data=None,
+        method='GET',
+        params=None,
+        url='https://chromium-review.googlesource.com/a/self',
+        headers=HEADERS,
+        hooks=my_hooks,
+        timeout=None)
+
+  @mock.patch.object(requests.Session, 'request')
   def test_request_no_leading_slash(self, mock_method):
     mock_method.return_value = _create_mock_return(
         '%s[]' % GERRIT_JSON_HEADER, 200)
