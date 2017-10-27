@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "979e0e1e_bbdae149",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-27T20:16:41Z",
+      "side": 1,
+      "message": "the step name should be included as well.",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "e817a2408db3693fb1924efd6d02171bc21cda95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88ceb9e0_ed31f38a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-27T20:16:41Z",
+      "side": 1,
+      "message": "Wrong bug?",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "e817a2408db3693fb1924efd6d02171bc21cda95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "802f2e66_ee8d0724",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-27T20:16:41Z",
+      "side": 1,
+      "message": "step as well",
+      "range": {
+        "startLine": 403,
+        "startChar": 32,
+        "endLine": 403,
+        "endChar": 52
+      },
+      "revId": "e817a2408db3693fb1924efd6d02171bc21cda95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b28c0c53_7f83ff36",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-27T20:16:41Z",
+      "side": 1,
+      "message": "IMO, this could be simplified, because each Swarming task is expected to include the sha.",
+      "range": {
+        "startLine": 422,
+        "startChar": 2,
+        "endLine": 426,
+        "endChar": 16
+      },
+      "revId": "e817a2408db3693fb1924efd6d02171bc21cda95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
