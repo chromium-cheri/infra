@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ac4be5c_f6ddf352",
+        "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-27T21:06:12Z",
+      "side": 1,
+      "message": "This ref_task_id is pointing to the existing Swarming task whose isolated sha is reused for the new task to be scheduled.\n\nIf a specific sha is given instead, this becomes an invalid field. Renaming it to \"override_task_id\" might be better.",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 59
+      },
+      "revId": "0c9e6dd607256e1dd81987a3f8bf8c89f1fb4b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
