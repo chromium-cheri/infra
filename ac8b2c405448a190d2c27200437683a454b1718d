@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15e0c3ae_822cb001",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-27T20:23:15Z",
+      "side": 1,
+      "message": "What if it is an empty list?",
+      "range": {
+        "startLine": 98,
+        "startChar": 9,
+        "endLine": 98,
+        "endChar": 25
+      },
+      "revId": "ac8b2c405448a190d2c27200437683a454b1718d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96e2e348_05277245",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-27T20:23:15Z",
+      "side": 1,
+      "message": "What if the returned value is None?",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 28
+      },
+      "revId": "ac8b2c405448a190d2c27200437683a454b1718d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
