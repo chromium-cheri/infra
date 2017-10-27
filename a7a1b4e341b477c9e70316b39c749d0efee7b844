@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "689ed760_4824b2e2",
+        "filename": "appengine/chromium_rietveld/codereview/models.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-10-27T21:50:28Z",
+      "side": 0,
+      "message": "looks like perfect use-case for memcache, but per description i don\u0027t care any more.",
+      "range": {
+        "startLine": 1029,
+        "startChar": 4,
+        "endLine": 1029,
+        "endChar": 17
+      },
+      "revId": "a7a1b4e341b477c9e70316b39c749d0efee7b844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
