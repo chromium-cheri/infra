@@ -52,6 +52,24 @@
       "revId": "9ab0568f93153d20340c01432e60dcecef9a7be9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a18af095_3b156fc9",
+        "filename": "appengine/predator/app/common/predator_app.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-10-30T18:46:17Z",
+      "side": 1,
+      "message": "Sorry for the late response, was busy on Opstoberfest last week.\n\nThis message maynot be very helpful, but it is a very special case, because we store specific reason in CrashAnalysis, but if the crash analysis is not even created, we may not know what to send here...",
+      "parentUuid": "3f65c992_9caf017b",
+      "revId": "9ab0568f93153d20340c01432e60dcecef9a7be9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
