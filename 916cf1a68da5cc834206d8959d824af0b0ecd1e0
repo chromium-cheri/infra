@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4951d5eb_e8205c62",
+        "filename": "go/src/infra/tools/bugtemplate/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-30T18:43:38Z",
+      "side": 1,
+      "message": "i don\u0027t understand. Build infrastructure refers to an entirely different template (different summary, comment, cc, etc). Aside, I prefer my bug templates not to have this.\n\nWhat problem this CL is trying to solve?",
+      "range": {
+        "startLine": 75,
+        "startChar": 24,
+        "endLine": 75,
+        "endChar": 46
+      },
+      "revId": "916cf1a68da5cc834206d8959d824af0b0ecd1e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
