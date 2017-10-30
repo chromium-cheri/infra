@@ -46,6 +46,30 @@
       "revId": "916cf1a68da5cc834206d8959d824af0b0ecd1e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc29712d_6ec297ce",
+        "filename": "go/src/infra/tools/bugtemplate/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-30T21:00:06Z",
+      "side": 1,
+      "message": "now I understand the problem.\nplease explain why we are doing this in a comment here",
+      "parentUuid": "7fee9ed7_19113b54",
+      "range": {
+        "startLine": 75,
+        "startChar": 24,
+        "endLine": 75,
+        "endChar": 46
+      },
+      "revId": "916cf1a68da5cc834206d8959d824af0b0ecd1e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
