@@ -42,6 +42,8 @@ _DEFAULT_AUTO_REVERT_DAILY_THRESHOLD = 10
 _DEFAULT_AUTO_COMMIT_DAILY_THRESHOLD = 4
 _DEFAULT_CULPRIT_COMMIT_LIMIT_HOURS = 24
 
+_PLAY_BOOK_LINK = 'https://goo.gl/85yhF5'
+
 
 @ndb.transactional
 def _UpdateCulprit(repo_name,
@@ -125,7 +127,9 @@ def _AddReviewers(revision, culprit_key, codereview, revert_change_id,
         If it is a false positive, please abandon and report it
         at %s.
         If failed to submit the revert, please abandon it and report the failure
-        at %s.""") % (false_positive_bug_link, auto_revert_bug_link)
+        at %s.
+        If Findit is on fire: %s.""") % (false_positive_bug_link,
+                                         auto_revert_bug_link, _PLAY_BOOK_LINK)
   else:
     # Findit submits the revert successfully. Add sheriffs to confirm the
     # revert is correct.
@@ -133,7 +137,14 @@ def _AddReviewers(revision, culprit_key, codereview, revert_change_id,
         Sheriffs, CL owner or CL reviewers:
         Please confirm this revert if it is correct.
         If it is a false positive, please revert and report it
-        at %s.""") % false_positive_bug_link
+        at %s.
+        If Findit is on fire: %s.
+
+        CL owner:
+        If you prefer to revive the original change with a fix, please reland
+        the original change and add 'NOAUTOREVERT=true' in the CL description.
+        Findit will not revert changes with that flag.""") % (
+        false_positive_bug_link, _PLAY_BOOK_LINK)
 
   # Original CL owner and reviewers are already reviewers when creating the
   # revert, add sheriffs or Findit members to reviewers as well.
