@@ -52,6 +52,24 @@
       "revId": "83f156bc6ce26f4a5e0391b62c72039c354abb99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10647155_42b26c95",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-10-30T21:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a53458f_28a5da7e",
+      "revId": "83f156bc6ce26f4a5e0391b62c72039c354abb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
