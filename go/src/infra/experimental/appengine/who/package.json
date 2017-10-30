@@ -2,6 +2,7 @@
   "name": "who",
   "description": "opstoberfest hackathon to learn redux",
   "dependencies": {
-    "redux": "^3.7.2"
+    "redux": "^3.7.2",
+    "vulcanize": "^1.16.0"
   }
 }
