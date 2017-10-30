@@ -329,7 +329,12 @@ class GitChangeLogsParser(GitParser):
         if not changelog_str:
           continue
 
-        change_log = git_changelog_parser(changelog_str, repo_url)
+        try:
+          change_log = git_changelog_parser(changelog_str, repo_url)
+        except Exception:
+          # Skip those mal-formatted changelogs.
+          change_log = None
+
         if change_log:
           changelogs.append(change_log)
         changelog_str = ''
