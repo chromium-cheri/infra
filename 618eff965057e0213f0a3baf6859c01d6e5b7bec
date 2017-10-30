@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5beb9040_4f28a91f",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-30T23:25:29Z",
+      "side": 1,
+      "message": "nit: make all error messages and annotations lowercase, see https://github.com/golang/go/wiki/CodeReviewComments#error-strings\n\n(this applies to annotations in luci-go/common/errors for same reason)",
+      "range": {
+        "startLine": 92,
+        "startChar": 33,
+        "endLine": 92,
+        "endChar": 34
+      },
+      "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff192e89_882e650c",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-30T23:25:29Z",
+      "side": 1,
+      "message": "I think it might be safer to use \u0027copy\u0027... \u0027symlink\u0027 install mode by default was a mistake.",
+      "range": {
+        "startLine": 70,
+        "startChar": 15,
+        "endLine": 70,
+        "endChar": 24
+      },
+      "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8b08254_98cf4196",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-30T23:25:29Z",
+      "side": 1,
+      "message": "there\u0027s no established convention for where to put this in huge packages, but one precedent is just to use CIPD_VERSION.json in the root of the package (like here https://chromium.googlesource.com/infra/infra/+/master/build/packages/android_docker.yaml#49)\n\nIn particular, I see no value in having different file names for different packages. It will just make the discovery of this file harder.",
+      "range": {
+        "startLine": 75,
+        "startChar": 16,
+        "endLine": 75,
+        "endChar": 50
+      },
+      "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8dabb94_e758b0f9",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-30T23:25:29Z",
+      "side": 1,
+      "message": "you can also just use \u0027Exclude\u0027 field in PackageChunkDef...\n\ne.g it would be \n\nPackageChunkDef{\n  Dir: \".\",\n  Exclude: []string{\n    \"Contents/Developer/Platforms/AppleTVOS\\.platform/.*\",\n    ...\n  },\n}\n\n(the list of regexps can also be made from defaultExcludePrefixes using regexp.QuoteMeta(path) + \"/.*\")\n\nIf done this way, we won\u0027t need to test file system walking and fixing it on Windows ;) CIPD implements this code already.",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 93,
+        "endChar": 16
+      },
+      "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bb03a23_c997e8cc",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-30T23:25:29Z",
+      "side": 1,
+      "message": "nit: p \u003d Packages{\"mac\": mac, \"ios\": ios} \n\n(and remove line 67)",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75acc3d8_4e6e3f4c",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-30T23:25:29Z",
+      "side": 1,
+      "message": "please check the error",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 18
+      },
+      "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3745ff61_284a4866",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-30T23:25:29Z",
+      "side": 1,
+      "message": "you may want to have a dry run mode (or something) that creates the package file locally, but doesn\u0027t actually upload it.\n\nSee \u0027cipd help pkg-build\u0027. It would look like: \u0027cipd pkg-build -pkg-def \u003cyaml\u003e -out pkg.cipd\u0027\n\nThis package file then can be installed locally (via \u0027cipd pkg-deploy -root \u003cdirectory\u003e pkg.cipd\u0027) or uploaded to the server (via \u0027cipd pkg-register -tag ... -tag ... -ref ... pkg.cipd\u0027).\n\nIt can also be inspected manually via \u0027cipd pkg-inspect pkg.cipd\u0027 or via any zip archive viewer.",
+      "range": {
+        "startLine": 169,
+        "startChar": 13,
+        "endLine": 169,
+        "endChar": 27
+      },
+      "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5725a099_e4ed90fd",
+        "filename": "go/src/infra/cmd/mac_toolchain/plist.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-10-30T23:25:29Z",
+      "side": 1,
+      "message": "nit: \"Xcode.app plist file\"?",
+      "range": {
+        "startLine": 20,
+        "startChar": 41,
+        "endLine": 20,
+        "endChar": 57
+      },
+      "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
