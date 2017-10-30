@@ -743,6 +743,7 @@ func (a *Analyzer) stepFailureAlerts(ctx context.Context, tree string, failures 
 	rs := make(chan res, len(filteredFailures))
 	reasons := a.reasonFinder(ctx, filteredFailures)
 
+	wg := sync.WaitGroup{}
 	scannedFailures := []*messages.BuildStep{}
 	for i, failure := range filteredFailures {
 		if len(failure.Step.Results) > 0 {
@@ -791,7 +792,9 @@ func (a *Analyzer) stepFailureAlerts(ctx context.Context, tree string, failures 
 		scannedFailures = append(scannedFailures, failure)
 		i := i
 		f := failure
+		wg.Add(1)
 		go func() {
+			defer wg.Done()
 			expvars.Add("StepFailures", 1)
 			defer expvars.Add("StepFailures", -1)
 
@@ -892,30 +895,95 @@ func (a *Analyzer) stepFailureAlerts(ctx context.Context, tree string, failures 
 				alr.Severity = messages.TreeCloser
 			}
 			bf.Reason = &messages.Reason{Raw: reasons[i]}
+			tr, ok := reasons[i].(*step.TestFailure)
+			if ok && len(tr.Tests) > 0 {
+				for _, test := range tr.Tests {
+					alr := alr
+					alr.Title = fmt.Sprintf("%s in %s failing on %s", test.TestName, tr.StepName, f.Build.BuilderName)
 
-			alr.Title = reasons[i].Title([]*messages.BuildStep{f})
-			reasonSeverity := reasons[i].Severity()
-			if reasonSeverity != messages.NoSeverity {
-				alr.Severity = reasonSeverity
-			}
+					alr.Type = messages.AlertBuildFailure
+					alr.Key = alertKey(f.Master.Name(), f.Build.BuilderName, step.GetTestSuite(f), test.TestName)
 
-			alr.Type = messages.AlertBuildFailure
-			alr.Key = alertKey(f.Master.Name(), f.Build.BuilderName, step.GetTestSuite(f), "")
-			alr.Extension = bf
+					bf.Builders = []messages.AlertedBuilder{
+						{
+							Name:          f.Build.BuilderName,
+							URL:           client.BuilderURL(f.Master, f.Build.BuilderName).String(),
+							StartTime:     f.Build.Times[0],
+							FirstFailure:  f.Build.Number,
+							LatestFailure: f.Build.Number,
+							Master:        f.Build.Master,
+							Count:         1,
+						},
+					}
+					bf.Reason = &messages.Reason{
+						Raw: &step.TestFailure{
+							TestNames: []string{test.TestName},
+							StepName:  tr.StepName,
+							Tests:     []step.TestWithResult{test},
+						},
+					}
+					alr.Extension = bf
+					rs <- res{
+						f:   f,
+						a:   &alr,
+						err: nil,
+					}
 
-			rs <- res{
-				f:   f,
-				a:   &alr,
-				err: nil,
+				}
+			} else {
+
+				alr.Title = reasons[i].Title([]*messages.BuildStep{f})
+				reasonSeverity := reasons[i].Severity()
+				if reasonSeverity != messages.NoSeverity {
+					alr.Severity = reasonSeverity
+				}
+
+				alr.Type = messages.AlertBuildFailure
+				alr.Key = alertKey(f.Master.Name(), f.Build.BuilderName, step.GetTestSuite(f), "")
+				alr.Extension = bf
+
+				rs <- res{
+					f:   f,
+					a:   &alr,
+					err: nil,
+				}
 			}
 		}()
 	}
 
-	for range filteredFailures {
-		r := <-rs
+	doneProcessing := make(chan bool)
+	go func() {
+		wg.Wait()
+		close(rs)
+		doneProcessing <- true
+	}()
+
+	// This is a 2 phase result collection process. In this phase, we collect
+	// results from the channel, until we receive a value from the t channel.
+	// When we receieve a value from that, all the alerts have been created,
+	// and the rs channel is closed, so we just read everything left over from
+	// that.
+	//
+	// We can't start out doing that because it's possible that there will be
+	// more alerts than the number of failed steps, since we can potentially
+	// split up steps into multiple alerts. So, we read some of the alerts
+	// out of the channel, until all the alerts have been created.
+Loop:
+	for {
+		select {
+		case r := <-rs:
+			if r.a != nil {
+				ret = append(ret, *r.a)
+			}
+		case <-doneProcessing:
+			break Loop
+		}
+	}
+	for r := range rs {
 		if r.a != nil {
 			ret = append(ret, *r.a)
 		}
+
 	}
 
 	return ret, nil
