@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "28605a5c_e3560e44",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-30T22:36:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b665c5bd_cc74cd55",
+      "revId": "62ae1d653facd7382c3ff0f22abfbf1d3f9fd6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a0162ae_ee7e8b01",
         "filename": "appengine/monorail/services/spam_svc.py",
         "patchSetId": 9
@@ -60,6 +78,30 @@
     },
     {
       "key": {
+        "uuid": "d2c8f85a_bcec3ea7",
+        "filename": "appengine/monorail/services/spam_svc.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-30T22:36:55Z",
+      "side": 1,
+      "message": "Ack, made a bug: crbug.com/monorail/3165\n\nAlso I just realized monorail is misspelled in this. I\u0027ll fix that.",
+      "parentUuid": "6a0162ae_ee7e8b01",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 61
+      },
+      "revId": "62ae1d653facd7382c3ff0f22abfbf1d3f9fd6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1845a649_92c19e90",
         "filename": "appengine/monorail/services/spam_svc.py",
         "patchSetId": 9
@@ -71,6 +113,30 @@
       "writtenOn": "2017-10-21T00:08:15Z",
       "side": 1,
       "message": "is this still a single-return-value method? There was some discussion about changing that IIRC [yay python type system for leaving us with questions like this]",
+      "range": {
+        "startLine": 402,
+        "startChar": 4,
+        "endLine": 402,
+        "endChar": 12
+      },
+      "revId": "62ae1d653facd7382c3ff0f22abfbf1d3f9fd6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25ce44ef_bb3ad7f1",
+        "filename": "appengine/monorail/services/spam_svc.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-10-30T22:36:55Z",
+      "side": 1,
+      "message": "Yes, GenerateFeaturesRaw now returns a dict (where key\u003dfeature name and value\u003dscalar or vector of that feature). I figured since the only consumer of GenerateFeaturesRaw is the model, which expects a dict, it made sense for it to return a dict.",
+      "parentUuid": "1845a649_92c19e90",
       "range": {
         "startLine": 402,
         "startChar": 4,
