@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "396eb00d_68edec1a",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-30T23:29:42Z",
+      "side": 1,
+      "message": "To be safe, add .lower() here?",
+      "range": {
+        "startLine": 40,
+        "startChar": 33,
+        "endLine": 41,
+        "endChar": 54
+      },
+      "revId": "768fa1b9eeab8f824bf6c3441383906ec2638b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a36e19_c213823d",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-30T23:29:42Z",
+      "side": 1,
+      "message": "Per discussion earlier, we should display reason here?",
+      "revId": "768fa1b9eeab8f824bf6c3441383906ec2638b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e87c42f_52f267d2",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-30T23:29:42Z",
+      "side": 1,
+      "message": "Update this and below.",
+      "range": {
+        "startLine": 31,
+        "startChar": 88,
+        "endLine": 31,
+        "endChar": 99
+      },
+      "revId": "768fa1b9eeab8f824bf6c3441383906ec2638b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
