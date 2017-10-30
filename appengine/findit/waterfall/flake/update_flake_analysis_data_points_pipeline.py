@@ -42,16 +42,36 @@ def _GetPassRate(flake_swarming_task):
   return flake_constants.PASS_RATE_TEST_NOT_FOUND
 
 
-def _CreateDataPoint(flake_swarming_task):
+def _CreateOrMergeDataPoint(flake_swarming_task, flake_analysis):
   """Creates a DataPoint object with the fields from a flake swarming task.
 
   Args:
     flake_swarming_task (FlakeSwarmingTask): A completed flake swarming task
         from which to craft a DataPoint.
-
-  Returns:
-    DataPoint: A data point populated with the results of flake_swarming_task.
+    flake_analysis (MasterFlakeAnalysis): The analysis to add the data point to.
   """
+
+  def Merge(data_point_a, data_point_b):
+    """Merge a data point into this. Recalculates iterations and pass rate.
+
+    Args:
+      data_point_a (DataPoint): Data point that will be merged into.
+      data_point_b (DataPoint): Data point to be merged. Required to contain
+          data from only one swarming task. Any other swarming task ids will be
+          ignored.
+    Returns:
+      (DataPoint) data_point_a with data_point_b merged into it.
+    """
+    new_iterations = data_point_a.iterations + data_point_b.iterations
+    old_passed_tests = data_point_a.pass_rate * data_point_a.iterations
+    merge_passed_tests = data_point_b.pass_rate * data_point_b.iterations
+    new_pass_rate = (old_passed_tests + merge_passed_tests) / new_iterations
+
+    data_point_a.task_ids.append(data_point_b.task_ids[0])
+    data_point_a.pass_rate = new_pass_rate
+    data_point_a.iterations = new_iterations
+    data_point_a.elapsed_seconds += data_point_b.elapsed_seconds
+
   master_name = flake_swarming_task.master_name
   builder_name = flake_swarming_task.builder_name
   build_number = flake_swarming_task.build_number
@@ -80,6 +100,7 @@ def _CreateDataPoint(flake_swarming_task):
 
   data_point.commit_position = build_info.commit_position
   data_point.git_hash = build_info.chromium_revision
+  print build_info.chromium_revision
 
   if build_number > 0:
     previous_build_info = build_util.GetBuildInfo(master_name, builder_name,
@@ -96,7 +117,15 @@ def _CreateDataPoint(flake_swarming_task):
   else:
     data_point.blame_list = build_info.blame_list
 
-  return data_point
+  existing_data_point = flake_analysis.FindMatchingDataPointWithCommitPosition(
+      data_point.commit_position)
+
+  # If a data point already exists for this build, merge.
+  if existing_data_point:
+    Merge(existing_data_point, data_point)
+  else:
+    flake_analysis.data_points.append(data_point)
+  flake_analysis.put()
 
 
 class UpdateFlakeAnalysisDataPointsPipeline(BasePipeline):
@@ -135,8 +164,7 @@ class UpdateFlakeAnalysisDataPointsPipeline(BasePipeline):
         'Updating MasterFlakeAnalysis swarming task data %s/%s/%s/%s/%s',
         master_name, builder_name, master_build_number, step_name, test_name)
 
-    data_point = _CreateDataPoint(flake_swarming_task)
-    flake_analysis.AppendOrMergeDataPoint(data_point)
+    _CreateOrMergeDataPoint(flake_swarming_task, flake_analysis)
 
     results = flake_swarming_task.GetFlakeSwarmingTaskData()
     flake_analysis.swarming_rerun_results.append(results)
