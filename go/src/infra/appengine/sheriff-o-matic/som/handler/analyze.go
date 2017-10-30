@@ -192,6 +192,7 @@ func mergeAlertsByReason(ctx context.Context, alerts []messages.Alert) error {
 		r := bf.Reason
 		k := r.Kind() + "|" + r.Signature()
 		byReason[k] = append(byReason[k], alert)
+		logging.Debugf(ctx, "alert %s", alert.Key)
 	}
 
 	sortedReasons := []string{}
@@ -207,6 +208,7 @@ func mergeAlertsByReason(ctx context.Context, alerts []messages.Alert) error {
 			if len(stepAlerts) == 1 {
 				continue
 			}
+			logging.Debugf(ctx, "reason is %s, alerts %v", reason, len(stepAlerts))
 
 			workC <- func() error {
 				sort.Sort(messages.Alerts(stepAlerts))
