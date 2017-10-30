@@ -381,4 +381,3 @@ class SpamServiceTest(unittest.TestCase):
     commenter.ignore_action_limits = True
     res = self.spam_service.ClassifyComment('this is spam', commenter, False)
     self.assertEqual('ham', res['outputLabel'])
-
