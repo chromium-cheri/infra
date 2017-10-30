@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f6269e7_f3715f1d",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-30T22:02:58Z",
+      "side": 1,
+      "message": "nit: returns",
+      "range": {
+        "startLine": 264,
+        "startChar": 31,
+        "endLine": 264,
+        "endChar": 37
+      },
+      "revId": "63a56cdf40bacaff52f4961e7fae2241472b0e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "981e39fc_e5ff01b6",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-30T22:02:58Z",
+      "side": 1,
+      "message": "nit: self.GENERAL_SANITIZER_REGEX also works.",
+      "range": {
+        "startLine": 274,
+        "startChar": 7,
+        "endLine": 274,
+        "endChar": 31
+      },
+      "revId": "63a56cdf40bacaff52f4961e7fae2241472b0e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
