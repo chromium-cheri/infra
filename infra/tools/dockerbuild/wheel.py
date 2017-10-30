@@ -18,6 +18,16 @@ from . import platform
 from . import util
 
 
+# BINARY_VERSION_SUFFIX is a string added to the end of each version tag. This
+# can be used to distinguish one build of a given package from another.
+#
+# Incrementing BINARY_VERSION only affects binary wheels; it is not applied to
+# universal wheels. Changing this is a heavy operation, requiring the user to
+# regenerate all wheels for all platforms so that they become available with the
+# new suffix.
+BINARY_VERSION_SUFFIX = '_1'
+
+
 UniversalSpec = collections.namedtuple('UniversalSpec', (
     'pyversions'))
 
@@ -96,8 +106,11 @@ class Wheel(_Wheel):
       else:
         base_path += ['${vpython_platform}']
 
+    version_tag = 'version:%s' % (self.spec.version,)
+    if not self.spec.universal and BINARY_VERSION_SUFFIX:
+      version_tag += BINARY_VERSION_SUFFIX
     tags = [
-      'version:%s' % (self.spec.version,),
+        version_tag,
     ]
     return cipd.Package(
       name=('/'.join(p.replace('.', '_') for p in base_path)).lower(),

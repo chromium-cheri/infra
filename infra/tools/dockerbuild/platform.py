@@ -33,23 +33,10 @@ ALL = {p.name: p for p in (
         name='linux-armv6',
         manylinux_name=None,
         wheel_abi='cp27mu',
-        wheel_plat=('linux_armv6l',),
+        wheel_plat=('linux_armv6l', 'linux_armv7l'),
         dockcross_base='linux-armv6',
         openssl_target='linux-armv4',
         packaged=False,
-        cipd_platform='linux-armv6l',
-    ),
-
-    Platform(
-        name='linux-armv7',
-        manylinux_name=None,
-        wheel_abi='cp27mu',
-        wheel_plat=('linux_armv7l',),
-        dockcross_base='linux-armv7',
-        openssl_target='linux-armv4',
-        packaged=False,
-
-        # NOTE: CIPD categorizes all 32-bit ARM as "armv6l".
         cipd_platform='linux-armv6l',
     ),
 
