@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "955b0628_eafeaa7e",
+        "filename": "appengine/findit/services/revert.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-30T23:58:59Z",
+      "side": 1,
+      "message": "add an empty line before this? Same for the if branch.",
+      "range": {
+        "startLine": 141,
+        "startChar": 8,
+        "endLine": 141,
+        "endChar": 58
+      },
+      "revId": "0db287771e57a6a05a02f5092fd92f07e33c5947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
