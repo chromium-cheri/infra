@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13fab177_67ce8cc2",
+        "filename": "appengine/predator/analysis/callstack_detectors.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-10-30T21:23:10Z",
+      "side": 1,
+      "message": "This isn\u0027t needed with the general detector.",
+      "revId": "060ad6eaa66352ec73173f910d72c37e983db1da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
