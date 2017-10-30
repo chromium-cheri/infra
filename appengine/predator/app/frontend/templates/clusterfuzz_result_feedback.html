@@ -327,7 +327,7 @@
         {% for log_level, log_dict in log.iteritems() %}
           {% if log_level == 'warning' or log_level == 'error' %}
             {{log_level}}:<br>
-            {% for log_msg in log_dict.itervalue() %}
+            {% for log_msg in log_dict.itervalues() %}
               {{ log_msg }} <br>
             {% endfor %}
           {% endif %}
