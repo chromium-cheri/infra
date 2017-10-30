@@ -142,7 +142,10 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
         If it is a false positive, please abandon and report it
         at %s.
         If failed to submit the revert, please abandon it and report the failure
-        at %s.""") % (false_positive_bug_link, auto_revert_bug_link)
+        at %s.
+        If Findit is on fire: %s.""") % (
+            false_positive_bug_link, auto_revert_bug_link,
+            revert._PLAY_BOOK_LINK)
     mock_add.assert_called_once_with('54321', ['a@b.com'], message)
 
   @mock.patch.object(
@@ -537,7 +540,10 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
         If it is a false positive, please abandon and report it
         at %s.
         If failed to submit the revert, please abandon it and report the failure
-        at %s.""") % (false_positive_bug_link, auto_revert_bug_link)
+        at %s.
+        If Findit is on fire: %s.""") % (
+            false_positive_bug_link, auto_revert_bug_link,
+            revert._PLAY_BOOK_LINK)
     mock_add.assert_called_once_with('54321', ['a@b.com'], message)
 
   @mock.patch.object(
@@ -629,7 +635,14 @@ class RevertUtilTest(wf_testcase.WaterfallTestCase):
         Sheriffs, CL owner or CL reviewers:
         Please confirm this revert if it is correct.
         If it is a false positive, please revert and report it
-        at %s.""") % bug_link
+        at %s.
+        If Findit is on fire: %s.
+
+        CL owner:
+        If you prefer to revive the original change with a fix, please reland
+        the original change and add 'NOAUTOREVERT=true' in the CL description.
+        Findit will not revert changes with that flag.""") % (
+            bug_link, revert._PLAY_BOOK_LINK)
     mock_add.assert_called_once_with(revert_change_id, ['a@b.com'], message)
 
   def testUpdateCulprit(self):
