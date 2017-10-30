@@ -34,6 +34,24 @@
       "revId": "a8b0738c156da5a8c2793d1b3273aa31c248c564",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84e78e4a_c2dc7457",
+        "filename": "appengine/predator/app/frontend/handlers/crash_config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-30T21:04:53Z",
+      "side": 1,
+      "message": "In that case you can just add one function and map to both fields.",
+      "parentUuid": "d4a4cf4a_324b8e48",
+      "revId": "a8b0738c156da5a8c2793d1b3273aa31c248c564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
