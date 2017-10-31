@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d06415c5_e9ca97b8",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-31T18:38:20Z",
+      "side": 1,
+      "message": "According to the coding style, Within each grouping, imports should be sorted lexicographically, ignoring case, according to each module\u0027s full package path.",
+      "parentUuid": "561d01eb_e82ab56e",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 38
+      },
+      "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d3199ce_8f48f1e1",
         "filename": "appengine/findit/libs/structured_object.py",
         "patchSetId": 1
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "c13bd12a_86d02637",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-31T18:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d3199ce_8f48f1e1",
+      "range": {
+        "startLine": 253,
+        "startChar": 6,
+        "endLine": 253,
+        "endChar": 31
+      },
+      "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d5617c6_d220ce2d",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-31T18:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abdea962_e5c46add",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 5
+      },
+      "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50cc2338_110c7d70",
         "filename": "appengine/findit/libs/structured_object.py",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "784a19ba_341c3534",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-31T18:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50cc2338_110c7d70",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 45
+      },
+      "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98bdeeb8_ce6e8de9",
         "filename": "appengine/findit/libs/structured_object.py",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b150497c_6ed2298f",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-31T18:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98bdeeb8_ce6e8de9",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 45
+      },
+      "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +283,54 @@
     },
     {
       "key": {
+        "uuid": "0df42dbb_a14e08b9",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-31T18:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "221f09ec_4f7879e2",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 5
+      },
+      "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68506d4e_d9b848ec",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-31T18:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6ba48f4_041ea8e4",
+      "range": {
+        "startLine": 279,
+        "startChar": 6,
+        "endLine": 279,
+        "endChar": 31
+      },
+      "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9ba3bea_e05c5784",
         "filename": "appengine/findit/libs/test/structured_object_test.py",
         "patchSetId": 1
@@ -183,6 +351,30 @@
       "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd482c87_6c470c00",
+        "filename": "appengine/findit/libs/test/structured_object_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-10-31T18:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9ba3bea_e05c5784",
+      "range": {
+        "startLine": 156,
+        "startChar": 52,
+        "endLine": 156,
+        "endChar": 60
+      },
+      "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
