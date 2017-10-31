@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6f5d8d2f_989562c5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T20:58:39Z",
+      "side": 1,
+      "message": "Officially? no: https://developers.google.com/protocol-buffers/docs/style \nInternally? 80col, but just as the default for any source code in general: https://sites.google.com/a/google.com/protocol-buffers/user-docs/style-guide",
+      "parentUuid": "60dc8655_f3134b3b",
+      "revId": "2566c9aa697d65de7cb0e78d13bf9fd6f5ce62a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "126b65a5_598c69db",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "2566c9aa697d65de7cb0e78d13bf9fd6f5ce62a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "783f2594_c12e305d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T20:58:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "126b65a5_598c69db",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 20
+      },
+      "revId": "2566c9aa697d65de7cb0e78d13bf9fd6f5ce62a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
