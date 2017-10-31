@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9db5d980_b36576c6",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-31T18:41:11Z",
+      "side": 1,
+      "message": "Was it your intention to have this typed dict only control the type of the value?",
+      "range": {
+        "startLine": 259,
+        "startChar": 6,
+        "endLine": 259,
+        "endChar": 15
+      },
+      "revId": "693bc296564ce0dd39a95a86187d13e037a32bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
