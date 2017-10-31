@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50cc2338_110c7d70",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-10-31T01:17:31Z",
+      "side": 1,
+      "message": "The _CheckType in the class below can be reused.",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 45
+      },
+      "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
