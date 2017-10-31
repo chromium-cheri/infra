@@ -9,12 +9,14 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/golang/protobuf/ptypes"
 	"golang.org/x/net/context"
 	"google.golang.org/appengine"
 
 	"infra/appengine/sheriff-o-matic/som/analyzer"
 	"infra/appengine/sheriff-o-matic/som/client"
 	"infra/appengine/sheriff-o-matic/som/model"
+	"infra/appengine/sheriff-o-matic/som/model/gen"
 	"infra/libs/eventupload"
 	"infra/monitoring/messages"
 
@@ -338,13 +340,19 @@ func putAlertsBigQuery(c context.Context, tree string, alertsSummary *messages.A
 	up.SkipInvalidRows = true
 	up.IgnoreUnknownValues = true
 
-	row := model.SOMAlertsEvent{
-		Timestamp: alertsSummary.Timestamp.Time(),
-		Tree:      tree,
-		RequestID: appengine.RequestID(c),
+	ts, err := ptypes.TimestampProto(alertsSummary.Timestamp.Time())
+	if err != nil {
+		return err
 	}
+
+	row := gen.SOMAlertsEvent{
+		Timestamp: ts,
+		Tree:      tree,
+		RequestId: appengine.RequestID(c),
+	}
+
 	for _, a := range alertsSummary.Alerts {
-		alertEvt := &model.SOMAlertsEvent_Alerts{
+		alertEvt := &gen.SOMAlertsEvent_Alert{
 			Key:   a.Key,
 			Title: a.Title,
 			Body:  a.Body,
@@ -353,7 +361,7 @@ func putAlertsBigQuery(c context.Context, tree string, alertsSummary *messages.A
 
 		if bf, ok := a.Extension.(messages.BuildFailure); ok {
 			for _, builder := range bf.Builders {
-				newBF := &model.SOMAlertsEvent_BuildFailures{
+				newBF := &gen.SOMAlertsEvent_Alert_BuildFailure{
 					Master:        builder.Master,
 					Builder:       builder.Name,
 					Step:          bf.StepAtFault.Step.Name,
