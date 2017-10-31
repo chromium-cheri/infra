@@ -46,6 +46,30 @@
       "revId": "693bc296564ce0dd39a95a86187d13e037a32bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "109ac054_f507e966",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-10-31T23:22:33Z",
+      "side": 1,
+      "message": "Maybe add the purpose of adding these to the description?",
+      "parentUuid": "261f93ca_8bca8ab4",
+      "range": {
+        "startLine": 259,
+        "startChar": 6,
+        "endLine": 259,
+        "endChar": 15
+      },
+      "revId": "693bc296564ce0dd39a95a86187d13e037a32bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
