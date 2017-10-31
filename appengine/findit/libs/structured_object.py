@@ -94,6 +94,8 @@ Examples:
   assert isinstance(obj_c.v2, Future2), 'this should pass'
 """
 
+from collections import MutableMapping
+from collections import MutableSequence
 import logging
 import types
 
@@ -246,3 +248,59 @@ class StructuredObject(object):
           value = defined_attributes[name].FromDict(value)
         setattr(instance, name, value)
     return instance
+
+
+class DictWithFixedTypeElements(MutableMapping):
+
+  def __init__(self, value_type):
+    self._dict = {}
+    self.value_type = value_type
+
+  def __getitem__(self, key):
+    return self._dict[key]
+
+  def __setitem__(self, key, value):
+    if not isinstance(value, self.value_type):
+      raise Exception('%s only accepts type %s as values, but got %s.' %
+                      (self.__class__.__name__, self.value_type.__name__,
+                       type(value).__name__))
+    self._dict[key] = value
+
+  def __delitem__(self, key):
+    del self._dict[key]
+
+  def __iter__(self):
+    return iter(self._dict)
+
+  def __len__(self):
+    return len(self._dict)
+
+
+class ListWithFixedTypeElements(MutableSequence):
+
+  def __init__(self, element_type):
+    self._list = []
+    self.element_type = element_type
+
+  def _CheckType(self, value):
+    if not isinstance(value, self.element_type):
+      raise Exception('%s only accepts type %s as values, but got %s.' %
+                      (self.__class__.__name__, self.element_type.__name__,
+                       type(value).__name__))
+
+  def __getitem__(self, index):
+    return self._list[index]
+
+  def __setitem__(self, index, value):
+    self._CheckType(value)
+    self._list[index] = value
+
+  def __delitem__(self, index):
+    del self._list[index]
+
+  def __len__(self):
+    return len(self._list)
+
+  def insert(self, index, value):
+    self._CheckType(value)
+    self._list.insert(index, value)

@@ -151,3 +151,65 @@ class SerilizableObjectTest(unittest.TestCase):
   def testAccessingPrivateAttribute(self):
     obj_a = _ObjectA()
     self.assertEqual(10, obj_a._private_attribute)
+
+  def testDictWithFixedTypeElements(self):
+    d = structured_object.DictWithFixedTypeElements(_ObjectA)
+    obj_a = _ObjectA()
+    obj_a.v = 3
+    d['a'] = obj_a
+    self.assertEqual(obj_a, d['a'])
+
+  def testDictWithFixedTypeElementsOtherType(self):
+    with self.assertRaises(Exception):
+      d = structured_object.DictWithFixedTypeElements(_ObjectA)
+      d[1] = 'a'
+
+  def testDictWithFixedTypeElementsDel(self):
+    d = structured_object.DictWithFixedTypeElements(_ObjectA)
+    obj_a = _ObjectA()
+    obj_a.v = 3
+    d['a'] = obj_a
+    del d['a']
+    self.assertIsNone(d.get('a'))
+
+  def testDictWithFixedTypeElementsIter(self):
+    d = structured_object.DictWithFixedTypeElements(_ObjectA)
+    obj_a = _ObjectA()
+    obj_a.v = 3
+    d['a'] = obj_a
+    for value in d.values():
+      self.assertTrue(isinstance(value, _ObjectA))
+
+  def testDictWithFixedTypeElementsLen(self):
+    d = structured_object.DictWithFixedTypeElements(_ObjectA)
+    self.assertEqual(0, len(d))
+
+  def testListWithFixedTypeElements(self):
+    l = structured_object.ListWithFixedTypeElements(_ObjectA)
+    obj_a = _ObjectA()
+    obj_a.v = 3
+    l.append(obj_a)
+    obj_a2 = _ObjectA()
+    obj_a2.v = 1
+    l[0] = obj_a2
+    self.assertEqual(1, l[0].v)
+
+  def testListWithFixedTypeElementsDel(self):
+    l = structured_object.ListWithFixedTypeElements(_ObjectA)
+    obj_a = _ObjectA()
+    obj_a.v = 3
+    l.extend([obj_a])
+    del l[0]
+    self.assertEquals(0, len(l))
+
+  def testListWithFixedTypeElementsInsert(self):
+    l = structured_object.ListWithFixedTypeElements(_ObjectA)
+    obj_a = _ObjectA()
+    obj_a.v = 3
+    l.insert(0, obj_a)
+    self.assertEqual(l[0], obj_a)
+
+  def testListWithFixedTypeElementsInsertOtherType(self):
+    with self.assertRaises(Exception):
+      l = structured_object.ListWithFixedTypeElements(_ObjectA)
+      l.insert(0, 'b')
