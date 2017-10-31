@@ -42,61 +42,82 @@ def _GetPassRate(flake_swarming_task):
   return flake_constants.PASS_RATE_TEST_NOT_FOUND
 
 
-def _CreateDataPoint(flake_swarming_task):
-  """Creates a DataPoint object with the fields from a flake swarming task.
+def _UpdateAnalysisDataPointsWithSwarmingTask(flake_swarming_task,
+                                              flake_analysis):
+  """Creates or updates a DataPoint in MasterFlakeAnalysis.
 
   Args:
     flake_swarming_task (FlakeSwarmingTask): A completed flake swarming task
         from which to craft a DataPoint.
-
-  Returns:
-    DataPoint: A data point populated with the results of flake_swarming_task.
+    flake_analysis (MasterFlakeAnalysis): The analysis to add the data point to.
   """
-  master_name = flake_swarming_task.master_name
-  builder_name = flake_swarming_task.builder_name
-  build_number = flake_swarming_task.build_number
+  existing_data_point = flake_analysis.FindMatchingDataPointWithBuildNumber(
+      flake_swarming_task.build_number)
 
-  assert flake_swarming_task.completed_time
-  assert flake_swarming_task.started_time
-  assert flake_swarming_task.tries is not None
+  if existing_data_point:
+    old_iterations = existing_data_point.iterations
+    new_iterations = flake_swarming_task.tries
+    old_pass_rate = existing_data_point.pass_rate
+    new_pass_rate = _GetPassRate(flake_swarming_task)
+    old_elapsed_seconds = existing_data_point.elapsed_seconds
+    new_elapsed_seconds = int(
+        (flake_swarming_task.completed_time -
+         flake_swarming_task.started_time).total_seconds())
 
-  data_point = DataPoint()
-  data_point.build_number = build_number
-  data_point.pass_rate = _GetPassRate(flake_swarming_task)
-  data_point.task_ids.append(flake_swarming_task.task_id)
-  data_point.has_valid_artifact = flake_swarming_task.has_valid_artifact
-  data_point.iterations = flake_swarming_task.tries
-
-  data_point.elapsed_seconds = int(
-      (flake_swarming_task.completed_time -
-       flake_swarming_task.started_time).total_seconds())
-
-  # Include git information about each build that was run.
-  build_info = build_util.GetBuildInfo(master_name, builder_name, build_number)
-
-  if not build_info:
-    raise pipeline.Retry('Failed to get build info for %s/%s/%s' %
-                         (master_name, builder_name, build_number))
-
-  data_point.commit_position = build_info.commit_position
-  data_point.git_hash = build_info.chromium_revision
-
-  if build_number > 0:
-    previous_build_info = build_util.GetBuildInfo(master_name, builder_name,
-                                                  build_number - 1)
-    if not previous_build_info:
-      raise pipeline.Retry('Failed to get build info for %s/%s/%s' %
-                           (master_name, builder_name, build_number - 1))
-
-    data_point.previous_build_commit_position = (
-        previous_build_info.commit_position)
-    data_point.previous_build_git_hash = previous_build_info.chromium_revision
-    data_point.blame_list = _GetCommitsBetweenRevisions(
-        previous_build_info.chromium_revision, build_info.chromium_revision)
+    existing_data_point.task_ids.extend(flake_swarming_task.task_id)
+    existing_data_point.pass_rate = (
+        old_pass_rate * old_iterations + new_pass_rate * new_iterations) / (
+            old_iterations + new_iterations)
+    existing_data_point.iterations = old_iterations * new_iterations
+    existing_data_point.elapsed_seconds = (
+        old_elapsed_seconds + new_elapsed_seconds)
   else:
-    data_point.blame_list = build_info.blame_list
+    master_name = flake_swarming_task.master_name
+    builder_name = flake_swarming_task.builder_name
+    build_number = flake_swarming_task.build_number
 
-  return data_point
+    assert flake_swarming_task.completed_time
+    assert flake_swarming_task.started_time
+    assert flake_swarming_task.tries is not None
+
+    data_point = DataPoint.Create(
+        build_number=build_number,
+        pass_rate=_GetPassRate(flake_swarming_task),
+        task_ids=[flake_swarming_task.task_id],
+        has_valid_artifact=flake_swarming_task.has_valid_artifact,
+        iterations=flake_swarming_task.tries,
+        elapsed_seconds=int((flake_swarming_task.completed_time -
+                             flake_swarming_task.started_time).total_seconds()))
+
+    # Include git information about each build that was run.
+    build_info = build_util.GetBuildInfo(master_name, builder_name,
+                                         build_number)
+
+    if not build_info:
+      raise pipeline.Retry('Failed to get build info for %s/%s/%s' %
+                           (master_name, builder_name, build_number))
+
+    data_point.commit_position = build_info.commit_position
+    data_point.git_hash = build_info.chromium_revision
+
+    if build_number > 0:
+      previous_build_info = build_util.GetBuildInfo(master_name, builder_name,
+                                                    build_number - 1)
+      if not previous_build_info:
+        raise pipeline.Retry('Failed to get build info for %s/%s/%s' %
+                             (master_name, builder_name, build_number - 1))
+
+      data_point.previous_build_commit_position = (
+          previous_build_info.commit_position)
+      data_point.previous_build_git_hash = previous_build_info.chromium_revision
+      data_point.blame_list = _GetCommitsBetweenRevisions(
+          previous_build_info.chromium_revision, build_info.chromium_revision)
+    else:
+      data_point.blame_list = build_info.blame_list
+    flake_analysis.data_points.append(data_point)
+
+  # After the point has been merged or created
+  flake_analysis.put()
 
 
 class UpdateFlakeAnalysisDataPointsPipeline(BasePipeline):
@@ -135,8 +156,8 @@ class UpdateFlakeAnalysisDataPointsPipeline(BasePipeline):
         'Updating MasterFlakeAnalysis swarming task data %s/%s/%s/%s/%s',
         master_name, builder_name, master_build_number, step_name, test_name)
 
-    data_point = _CreateDataPoint(flake_swarming_task)
-    flake_analysis.AppendOrMergeDataPoint(data_point)
+    _UpdateAnalysisDataPointsWithSwarmingTask(flake_swarming_task,
+                                              flake_analysis)
 
     results = flake_swarming_task.GetFlakeSwarmingTaskData()
     flake_analysis.swarming_rerun_results.append(results)
