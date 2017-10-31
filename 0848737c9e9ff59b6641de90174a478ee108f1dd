@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4423a681_6829875b",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-31T04:43:41Z",
+      "side": 1,
+      "message": "nit: this docstring is now slightly out of date",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "0848737c9e9ff59b6641de90174a478ee108f1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b35cc8be_5bf8f484",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-31T04:43:41Z",
+      "side": 1,
+      "message": "it looks like this code is still generating a full data point with each swarming task. How about move the code for getting existing_data_point up here and get rid of Merge() altogether? Rather, this function now merges swarming task data into data points, rather than data points into data points. This function can then be renamed _UpdateAnalysisDataPointsWithSwarmingTask or something\n\ne.g.\n\nexisting_data_point \u003d analysis.FindMatchingDataPointWithCommitPosition(...)\n\nif existing_data_point:\n  new_iterations \u003d ... # logic from Merge(), but use flame_swarming_task directly\n  existing_data_point.task_ids.append(flake_swarming_task.task_id)  # Much cleaner IMO\nelse:\n  previous_build_info \u003d ...\n  blame_list \u003d ...\n  ...\n  data_point \u003d DataPoint.Create(\n      pass_rate\u003dpass_rate,\n      previous_build_info\u003dprevious_build_info,\n      blame_list\u003dblame_list,\n      ...)\n\n  analysis.data_points.append(data_point)\n\nThis should have a much cleaner structure IMO",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "0848737c9e9ff59b6641de90174a478ee108f1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8fb17b5_9c62d50e",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-10-31T04:43:41Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 36
+      },
+      "revId": "0848737c9e9ff59b6641de90174a478ee108f1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
