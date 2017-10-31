@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ba115e0_067153f8",
+        "filename": "appengine/predator/app/frontend/templates/clusterfuzz_result_feedback.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-10-31T18:22:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f151ec9e_0ec5c509",
+      "range": {
+        "startLine": 330,
+        "startChar": 39,
+        "endLine": 330,
+        "endChar": 51
+      },
+      "revId": "11554cdd72acbfefdc341305ff91f1728974c081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bea515e_e79ab700",
         "filename": "appengine/predator/app/frontend/templates/clusterfuzz_result_feedback.html",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2017-10-31T03:43:04Z",
       "side": 1,
       "message": "Just to make sure, this is just for formatting, right?",
+      "revId": "11554cdd72acbfefdc341305ff91f1728974c081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a405820f_0dd1a61a",
+        "filename": "appengine/predator/app/frontend/templates/clusterfuzz_result_feedback.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-10-31T18:22:54Z",
+      "side": 1,
+      "message": "Yes, there are newlines in it, \u003cpre\u003e can show those new lines.",
+      "parentUuid": "2bea515e_e79ab700",
       "revId": "11554cdd72acbfefdc341305ff91f1728974c081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
