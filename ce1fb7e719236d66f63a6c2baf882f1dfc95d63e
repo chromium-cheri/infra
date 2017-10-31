@@ -1,0 +1,412 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6631170_300daa47",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "this looks like something eventupload.NewUploader should do. consider moving it there",
+      "range": {
+        "startLine": 340,
+        "startChar": 1,
+        "endLine": 341,
+        "endChar": 30
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4b7e56c_a1f43eb7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "not sure this name package name is ideal. If your goal is to keep go package name \"gen\", consider using go_package file option",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17883298_23f2a044",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 25,
+        "startChar": 27,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fec2d745_da5cc862",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "plain text? html? maybe specify explicitly",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 11
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8da1d576_28f9f4b9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "is it feasable to use enums in the proto and update go code to use the proto enum?",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "671595bd_cf4a5727",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "what prevents us from using\n\"buildbot/\u003cmaster\u003e/\u003cbuilder\u003e/\u003cnumber\u003e\" as the build id  today?\n\nnote that it is not possible to remove fields without deleting tables, so better to use the final schema early on",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a633847_169723c7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "this could be build id today, i think",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "952961ad_5356b421",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 58,
+        "startChar": 30,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de3b3232_05b5c197",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "not a cron handler",
+      "range": {
+        "startLine": 77,
+        "startChar": 61,
+        "endLine": 77,
+        "endChar": 67
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6afcb33e_d01842e1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "why not enum\n\nmoreover, the code that generates these events uses lowercase values. This bug could be avoided if we used enums",
+      "range": {
+        "startLine": 91,
+        "startChar": 43,
+        "endLine": 91,
+        "endChar": 68
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adc20372_79d8af94",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "so far I didn\u0027t see that a user may be different in different comments of the same SOMAnnotationEvent. Also, given the way SOMAnnotationEvent is structured (it has user), I am not sure it is possible to have different users.\n\nGiven it is very hard to remove fields from BQ tables, consider omitting this field",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 20
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5caae8c_c2459153",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 118,
+        "startChar": 38,
+        "endLine": 118,
+        "endChar": 48
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e17a647a_ca9505e8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "IIUC snooze time may be 0. If this case is common, it will cause a lot of errors in the log. consider checking it is not zero",
+      "range": {
+        "startLine": 209,
+        "startChar": 53,
+        "endLine": 209,
+        "endChar": 70
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba11adee_66ee331a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "can be computed outside of the loop",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 50
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b171c64b_a98b8238",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "we don\u0027t have to skip entire comment because its time is wrong. Why not log a comment without time in this case?",
+      "range": {
+        "startLine": 224,
+        "startChar": 3,
+        "endLine": 224,
+        "endChar": 62
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b60f87_af6e7b2f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "SnoozeTime format is not documented. Is it seconds or milliseconds? Code above divides with by 1000, this one does not.\n\nConsider adding a function to a that returns time.Time so you have less copy pasta and less likelihood of such a bug",
+      "range": {
+        "startLine": 286,
+        "startChar": 53,
+        "endLine": 286,
+        "endChar": 65
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fed49f8_fa5a4cc1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ddcb571_9355e4f2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T22:11:09Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 349,
+        "endChar": 30
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
