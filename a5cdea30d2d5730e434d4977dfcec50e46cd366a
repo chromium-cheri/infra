@@ -160,6 +160,29 @@
       "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9ba3bea_e05c5784",
+        "filename": "appengine/findit/libs/test/structured_object_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-10-31T18:05:50Z",
+      "side": 1,
+      "message": "I would also make this tests check that the dict and list work with primitive types (int for example)",
+      "range": {
+        "startLine": 156,
+        "startChar": 52,
+        "endLine": 156,
+        "endChar": 60
+      },
+      "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
