@@ -22,6 +22,30 @@
       "revId": "6c205596776e1cbd7891a8bd9ce30ede4da72b2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da0d6761_50776a7b",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-31T17:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4ec6d9f_72b65fd7",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 47
+      },
+      "revId": "6c205596776e1cbd7891a8bd9ce30ede4da72b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
