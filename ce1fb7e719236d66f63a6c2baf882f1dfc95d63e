@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a6fa8af9_c69ea271",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "good idea, but out of scope for this cl",
+      "parentUuid": "c6631170_300daa47",
+      "range": {
+        "startLine": 340,
+        "startChar": 1,
+        "endLine": 341,
+        "endChar": 30
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4b7e56c_a1f43eb7",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eaee510_26aa61fe",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4b7e56c_a1f43eb7",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "68d5f931_199092e3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17883298_23f2a044",
+      "range": {
+        "startLine": 25,
+        "startChar": 27,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fec2d745_da5cc862",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a239a530_34a03f2c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fec2d745_da5cc862",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 11
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "975b4ced_5487fb0e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "Done. Yeah we can do that here, at a cost. The original message in the analyzer code doesn\u0027t use proto (just regular structs) so this introduces some extra complexity in the logging event-generating code: translating between arbitrary strings and proto enum values.",
+      "parentUuid": "8da1d576_28f9f4b9",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "671595bd_cf4a5727",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
         "patchSetId": 4
@@ -128,6 +248,30 @@
       "writtenOn": "2017-10-31T22:11:09Z",
       "side": 1,
       "message": "what prevents us from using\n\"buildbot/\u003cmaster\u003e/\u003cbuilder\u003e/\u003cnumber\u003e\" as the build id  today?\n\nnote that it is not possible to remove fields without deleting tables, so better to use the final schema early on",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d19fd6f_02495db9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "Structured values inside free-form strings is how we ended up with User-Agent. :/\n\nI\u0027m thinking in terms of analysis questions like \"which builder is causing the most XXX type of alerts?\" and \"how many builds in a row are failing due to YYY for builder foo?\" - stuffing all of these into a single string means we have to tease them back out later at query time with regexp etc. I *could* rename this to BuildbotBuildFailure/buildbot_build_failures, and simply stop using tag number 6 on message Alert (just stop populating buildbot_build_failures) once we switch over to buildbucket/build_id completely.",
+      "parentUuid": "671595bd_cf4a5727",
       "range": {
         "startLine": 41,
         "startChar": 8,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "fb0d42d7_c4294e00",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "Ack. Same comments as above, re: analysis questions",
+      "parentUuid": "5a633847_169723c7",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "952961ad_5356b421",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
         "patchSetId": 4
@@ -183,6 +351,30 @@
       "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15793728_06be8f4d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "952961ad_5356b421",
+      "range": {
+        "startLine": 58,
+        "startChar": 30,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "1c689bb6_c98966ee",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de3b3232_05b5c197",
+      "range": {
+        "startLine": 77,
+        "startChar": 61,
+        "endLine": 77,
+        "endChar": 67
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6afcb33e_d01842e1",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
         "patchSetId": 4
@@ -229,6 +445,30 @@
       "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b47344b7_26028c69",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6afcb33e_d01842e1",
+      "range": {
+        "startLine": 91,
+        "startChar": 43,
+        "endLine": 91,
+        "endChar": 68
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "b27a88a5_e59ebfb0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "I think this was for cases where someone other than the original comment author deletes the comment. I\u0027ll remove it for now since testing out that scenario is a pain and I\u0027m not sure it\u0027s a very good use case.",
+      "parentUuid": "adc20372_79d8af94",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 20
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5caae8c_c2459153",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
         "patchSetId": 4
@@ -275,6 +539,30 @@
       "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baf637a1_9c0fb7b5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5caae8c_c2459153",
+      "range": {
+        "startLine": 118,
+        "startChar": 38,
+        "endLine": 118,
+        "endChar": 48
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "39779c8a_6f8d260a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17a647a_ca9505e8",
+      "range": {
+        "startLine": 209,
+        "startChar": 53,
+        "endLine": 209,
+        "endChar": 70
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba11adee_66ee331a",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
         "patchSetId": 4
@@ -321,6 +633,30 @@
       "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6c38bf0_01439c43",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba11adee_66ee331a",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 50
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "591485b0_5f133d2a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b171c64b_a98b8238",
+      "range": {
+        "startLine": 224,
+        "startChar": 3,
+        "endLine": 224,
+        "endChar": 62
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52b60f87_af6e7b2f",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
         "patchSetId": 4
@@ -370,6 +730,30 @@
     },
     {
       "key": {
+        "uuid": "28d69c1a_377452d9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52b60f87_af6e7b2f",
+      "range": {
+        "startLine": 286,
+        "startChar": 53,
+        "endLine": 286,
+        "endChar": 65
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fed49f8_fa5a4cc1",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
         "patchSetId": 4
@@ -384,6 +768,24 @@
       "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae7a3873_967c6915",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fed49f8_fa5a4cc1",
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -407,6 +809,30 @@
       "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "717b1587_a5ec0d07",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T23:25:56Z",
+      "side": 1,
+      "message": "out of scope",
+      "parentUuid": "9ddcb571_9355e4f2",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 349,
+        "endChar": 30
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
