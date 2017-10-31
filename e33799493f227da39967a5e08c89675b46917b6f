@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a6ef147_692c7c8c",
+        "filename": "appengine/findit/model/swarming_task_queue_request.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T08:21:54Z",
+      "side": 1,
+      "message": "On Swarming server side, lower value means high priority. IMHO, we\u0027d better do the same instead reverse to avoid confusion.",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 31
+      },
+      "revId": "e33799493f227da39967a5e08c89675b46917b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f64e083b_ace1a7e0",
+        "filename": "appengine/findit/model/swarming_task_queue_request.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T08:21:54Z",
+      "side": 1,
+      "message": "Nice! I like it.",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 40
+      },
+      "revId": "e33799493f227da39967a5e08c89675b46917b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a78ed6d2_3908ddd7",
+        "filename": "appengine/findit/model/swarming_task_queue_request.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T08:21:54Z",
+      "side": 1,
+      "message": "Have we considered JsonProperty instead?",
+      "range": {
+        "startLine": 50,
+        "startChar": 30,
+        "endLine": 50,
+        "endChar": 44
+      },
+      "revId": "e33799493f227da39967a5e08c89675b46917b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97d6df5d_74093cf2",
+        "filename": "appengine/findit/model/swarming_task_queue_request.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T08:21:54Z",
+      "side": 1,
+      "message": "This might be cause undesired issue. IIUC, default value is evaluated once, and it is never changed again. However, here we want the request time to be set each time this function is called.\n\n-------------------------\nstgao-macbookair:findit stgao$ cat /tmp/test.py\nimport time\ndef f(t\u003dtime.time()):\n  print t\nf()\ntime.sleep(1)\nf()\ntime.sleep(1)\nf()\nstgao-macbookair:findit stgao$ python /tmp/test.py\n1509437730.02\n1509437730.02\n1509437730.02",
+      "range": {
+        "startLine": 55,
+        "startChar": 36,
+        "endLine": 55,
+        "endChar": 55
+      },
+      "revId": "e33799493f227da39967a5e08c89675b46917b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
