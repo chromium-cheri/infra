@@ -192,6 +192,7 @@ func mergeAlertsByReason(ctx context.Context, alerts []messages.Alert) error {
 		r := bf.Reason
 		k := r.Kind() + "|" + r.Signature()
 		byReason[k] = append(byReason[k], alert)
+		logging.Debugf(ctx, "alert %s", alert.Key)
 	}
 
 	sortedReasons := []string{}
