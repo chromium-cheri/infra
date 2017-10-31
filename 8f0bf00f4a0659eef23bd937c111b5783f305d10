@@ -46,6 +46,30 @@
       "revId": "8f0bf00f4a0659eef23bd937c111b5783f305d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddf4e7f2_98c0f000",
+        "filename": "go/src/infra/appengine/shared/elements/bug-link.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-10-31T17:44:14Z",
+      "side": 1,
+      "message": "The logic holds for the current contents of those REs, but this logic could be more robust. This is fine here since it\u0027s relatively self-contained, but in principle it\u0027s better to handle cases where someone else is able to change the RE (to fix some other bug, e.g.) in ways that break your assumptions.",
+      "parentUuid": "424c1654_129acd83",
+      "range": {
+        "startLine": 86,
+        "startChar": 31,
+        "endLine": 86,
+        "endChar": 69
+      },
+      "revId": "8f0bf00f4a0659eef23bd937c111b5783f305d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
