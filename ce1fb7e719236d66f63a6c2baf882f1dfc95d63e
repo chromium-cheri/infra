@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "e00988d8_0cc2dec9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-10-31T23:42:16Z",
+      "side": 1,
+      "message": "i see your point\n\nthe builder concept is not going away. the build number concept was ported to LUCI because chromium developers like short monotonically increasing contiguous numbers so much. builder names are unique within a project across waterfall masters, e.g. Chromium cannot have two builders with same name of different waterfall masters (it would confuse users).\n\nLUCI has \"project\" concept. It is where the buckets and builders are defined. Whatever API SOM will use, project will be there (otherwise it is a bug) because from the inception of buildbucket, any build belongs to a project. Other projects are V8, WebRTC, etc.\n\nI believe we can replace master with a project and still have the same functionality. E.g. we may still find all alerts with project\u003dchromium and builder\u003dlinux_chromium_rel_ng.\n\nI believe recent Tiffany\u0027s work related to integration with luci-config made it so that SOM loads its configs from projects config sets, e.g. each project may have its configs, so I think SOM should have a project at the time of recording this event. Is this true? If it is hard, given that SOM is used only for Chromium now, would you find it acceptable to hardcode project\u003dchromium for now?",
+      "parentUuid": "4d19fd6f_02495db9",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a633847_169723c7",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
         "patchSetId": 4
