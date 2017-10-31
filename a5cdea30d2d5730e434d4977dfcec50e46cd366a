@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "561d01eb_e82ab56e",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-31T16:52:23Z",
+      "side": 1,
+      "message": "nit: import ordering\nimport logging\nimport types\nfrom ... import ...\nfrom ... import ...",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 38
+      },
+      "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d3199ce_8f48f1e1",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-31T16:52:23Z",
+      "side": 1,
+      "message": "Quick docstring summarizing this type.",
+      "range": {
+        "startLine": 253,
+        "startChar": 6,
+        "endLine": 253,
+        "endChar": 31
+      },
+      "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abdea962_e5c46add",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-31T16:52:23Z",
+      "side": 1,
+      "message": "nit: think of a different name? Maybe TypedDictionary.",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 5
+      },
+      "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50cc2338_110c7d70",
         "filename": "appengine/findit/libs/structured_object.py",
         "patchSetId": 1
@@ -18,6 +87,75 @@
         "startChar": 4,
         "endLine": 263,
         "endChar": 45
+      },
+      "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98bdeeb8_ce6e8de9",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-31T16:52:23Z",
+      "side": 1,
+      "message": "Put this in a _CheckType method or create a module level function to share this behavior with ListWithFixedTypeElement.",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 45
+      },
+      "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6ba48f4_041ea8e4",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-31T16:52:23Z",
+      "side": 1,
+      "message": "Quick docstring summarizing the type.",
+      "range": {
+        "startLine": 279,
+        "startChar": 6,
+        "endLine": 279,
+        "endChar": 31
+      },
+      "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "221f09ec_4f7879e2",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-10-31T16:52:23Z",
+      "side": 1,
+      "message": "nit: Can you think of a different name? Maybe TypedList?",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 5
       },
       "revId": "a5cdea30d2d5730e434d4977dfcec50e46cd366a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
