@@ -46,6 +46,30 @@
       "revId": "010ccb748b968dd37637334be8c98349e1921693",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af5943f2_ee32142f",
+        "filename": "appengine/findit/local_libs/git_checkout/local_git_parsers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T07:41:38Z",
+      "side": 1,
+      "message": "hm, can you add the detail here? But an example is still more desired, especially the reason behind it.",
+      "parentUuid": "0f33ae83_879771b6",
+      "range": {
+        "startLine": 335,
+        "startChar": 22,
+        "endLine": 335,
+        "endChar": 47
+      },
+      "revId": "010ccb748b968dd37637334be8c98349e1921693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
