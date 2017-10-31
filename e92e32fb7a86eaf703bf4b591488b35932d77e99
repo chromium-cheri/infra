@@ -68,6 +68,52 @@
       "revId": "e92e32fb7a86eaf703bf4b591488b35932d77e99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b8fd5a2_3fd92ab2",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T07:57:15Z",
+      "side": 1,
+      "message": "You may use this function instead.\nhttps://cs.chromium.org/chromium/infra/appengine/findit/gae_libs/appengine_util.py?q\u003dIsStaging",
+      "range": {
+        "startLine": 89,
+        "startChar": 50,
+        "endLine": 89,
+        "endChar": 67
+      },
+      "revId": "e92e32fb7a86eaf703bf4b591488b35932d77e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b5d13d2_d79965f8",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T07:57:15Z",
+      "side": 1,
+      "message": "Unrelated to this CL: When do we plan to use a customized field? What\u0027s the plan? Mind a bug to track this?",
+      "range": {
+        "startLine": 129,
+        "startChar": 17,
+        "endLine": 129,
+        "endChar": 27
+      },
+      "revId": "e92e32fb7a86eaf703bf4b591488b35932d77e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
