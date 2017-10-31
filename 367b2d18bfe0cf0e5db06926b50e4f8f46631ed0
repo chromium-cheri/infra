@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e648f096_d1d713a5",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T19:54:00Z",
+      "side": 1,
+      "message": "same problem here.",
+      "range": {
+        "startLine": 50,
+        "startChar": 49,
+        "endLine": 50,
+        "endChar": 70
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f1f12f7_b816d77c",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T19:54:00Z",
+      "side": 1,
+      "message": "This seems effect-less because it is the same value for all tasks. We should use request_time per task instead.",
+      "range": {
+        "startLine": 53,
+        "startChar": 41,
+        "endLine": 53,
+        "endChar": 53
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b15c8ef_40912b3c",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T19:54:00Z",
+      "side": 1,
+      "message": "Why we bump the priority? Will 2X be too fast to bump up? Mind a comment?",
+      "range": {
+        "startLine": 59,
+        "startChar": 41,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0031761c_5f1707ff",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T19:54:00Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 75,
+        "startChar": 54,
+        "endLine": 75,
+        "endChar": 75
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba3e574c_53df2c35",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T19:54:00Z",
+      "side": 1,
+      "message": "You may use collections.defaultdict to avoid this.",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 45
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a17418d5_c9f705db",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T19:54:00Z",
+      "side": 1,
+      "message": "Mind adding docstrings for all these public methods?",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c887bc6c_1515469a",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T19:54:00Z",
+      "side": 1,
+      "message": "Why it is a % ?",
+      "range": {
+        "startLine": 90,
+        "startChar": 23,
+        "endLine": 90,
+        "endChar": 52
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5afd41d2_4184a212",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T19:54:00Z",
+      "side": 1,
+      "message": "Why increase by 1? Mind a comment?",
+      "range": {
+        "startLine": 91,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e49c774f_39591c07",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T19:54:00Z",
+      "side": 1,
+      "message": "Usually we\u0027d better avoid global variable like this. Global constants are OK, but this is not constant. Same for below.\n\nKeep in mind that it is possible for the same handler to run concurrently by two http requests (one by cron job, one by an admin).",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 42
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c3d31e4_31dcf458",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T19:54:00Z",
+      "side": 1,
+      "message": "convert it into a normal for loop? Haven\u0027t seen such style in the codebase.",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 7
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dba54f55_f413df0f",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T19:54:00Z",
+      "side": 1,
+      "message": "See comment above.",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 29
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a6e1498_bad39435",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T19:54:00Z",
+      "side": 1,
+      "message": "Why we still need to load this? If this feature lands and runs for a month, this list will be huge I guess.",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 39
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8bdd362_df760a7e",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-10-31T19:54:00Z",
+      "side": 1,
+      "message": "I guess this won\u0027t work, because a http request will have a limited time to run. (10 minutes usually)\n\nWe\u0027d better switch to a cron-job-based approach. When it is run, load the data, and send requests to Swarming if allowed.",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 45
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
