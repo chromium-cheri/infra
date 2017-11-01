@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "15d5fdbd_b520d835",
+        "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-01T19:33:52Z",
+      "side": 1,
+      "message": "\u003cspan\u003e?",
+      "parentUuid": "a917802e_ba50e421",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "62b9a0c3f123f9813f7dc6be2071944fd2eea56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b0d86bd_23f7746d",
         "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "62b9a0c3f123f9813f7dc6be2071944fd2eea56e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b77826e_8bb6905c",
+        "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-01T19:33:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b0d86bd_23f7746d",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "62b9a0c3f123f9813f7dc6be2071944fd2eea56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7fa0546d_cd81bda4",
+        "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-01T19:33:52Z",
+      "side": 1,
+      "message": "ok, the short version is just the relative time with more info on hover, for now.",
+      "parentUuid": "f83c53f5_338640f2",
+      "range": {
+        "startLine": 30,
+        "startChar": 28,
+        "endLine": 30,
+        "endChar": 52
+      },
+      "revId": "62b9a0c3f123f9813f7dc6be2071944fd2eea56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91e5eddd_f6fb00a6",
         "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "abc9c496_c3cb0485",
+        "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-01T19:33:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91e5eddd_f6fb00a6",
+      "range": {
+        "startLine": 39,
+        "startChar": 42,
+        "endLine": 39,
+        "endChar": 47
+      },
+      "revId": "62b9a0c3f123f9813f7dc6be2071944fd2eea56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7b322b9_e055ae70",
         "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2017-11-01T18:02:56Z",
       "side": 1,
       "message": "Check carefully to make sure this converts the timezone properly. If I rememebr correctly, when I did timezone conversations, I had to start off setting the timestamp to \u0027Atlantic/Reykjavik\u0027 (UTC) then convert the timezone to \u0027America/Los_Angeles\u0027. \n\nI believe this is because JavaScript timestamps are technically timezone-agnostic, so if you set a timezone to something other than UTC, by default, Moment assumes you meant that the date object was already in the timezone you specified. If you did want to accept date objects that are already in Pacific Time, converting directly to \u0027America/Los_Angeles\u0027 works, but I think it makes sense to accept timestamps in UTC and display in PDT/ST. \n\nTimezones can be a bit of a mess to deal with haha.",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 69
+      },
+      "revId": "62b9a0c3f123f9813f7dc6be2071944fd2eea56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "533a69b2_0ffc9097",
+        "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-01T19:33:52Z",
+      "side": 1,
+      "message": "How do you set a javascript Date Object\u0027s timezone? I thought it was always stored in UTC and converted to the local time zone whenever it needs to be printed/displayed?",
+      "parentUuid": "d7b322b9_e055ae70",
       "range": {
         "startLine": 50,
         "startChar": 15,
