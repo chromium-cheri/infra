@@ -70,6 +70,52 @@
       "revId": "693bc296564ce0dd39a95a86187d13e037a32bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cb1982e_56d7d154",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-01T00:19:51Z",
+      "side": 1,
+      "message": "How about inheriting dict directly so that we could just keep __setitem__?",
+      "range": {
+        "startLine": 259,
+        "startChar": 16,
+        "endLine": 259,
+        "endChar": 30
+      },
+      "revId": "693bc296564ce0dd39a95a86187d13e037a32bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "533469f7_4cf1b48e",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-01T00:19:51Z",
+      "side": 1,
+      "message": "Same here for list?",
+      "range": {
+        "startLine": 283,
+        "startChar": 16,
+        "endLine": 283,
+        "endChar": 31
+      },
+      "revId": "693bc296564ce0dd39a95a86187d13e037a32bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
