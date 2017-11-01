@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "2aeb0de5_cfe79517",
+        "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-01T20:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd92078_864c07d5",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "62b9a0c3f123f9813f7dc6be2071944fd2eea56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b0d86bd_23f7746d",
         "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
         "patchSetId": 2
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "JavaScript Date objects don\u0027t have timezones. Moment is a separate library which has its own notion of a time object, separate from JavaScript\u0027s native Date object, and moment-timezone allows you to attach timezone data to a Moment time object. \n\nBut by default Moment assumes that the Date object you input is in the timezone that you want the Moment object to be in since the native JavaScript Date objects don\u0027t have timezones themselves. So for example, if you were to convert timezones in JavaScript without using moment/moment-timezone, then you\u0027d actually increment the hours on the Date object. Technically, the Date object would still be in \"UTC\", but since JavaScript dates don\u0027t have the concept of timezones within its own Date objects, you would have to actually change the itme itself to represent a different time. \n\nSo, when you convert a JavaScript Date object ot a Moment time object, basically, Moment doesn\u0027t know if your timestamp is in UTC or if it\u0027s one where you already changed the time to be a specific timezone. So it assumes that the timezone you first enter is the timezone you imagined your Date object represented. So, you have to explicitly tell Moment \"my date object is in this timezone\" before you tell it \"change it to this timezone\". Which would look something like: \n\nlet date \u003d new Date();\nlet time \u003d moment.tz(date, \u0027Atlantic/Reykjavik\u0027);\nlet convertedTime \u003d time.tz(\u0027America/Los_Angeles\u0027);\n\nThis is one of the reasons we use moment and moment-timezone. Because timezones are hard haha.",
       "parentUuid": "533a69b2_0ffc9097",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 69
+      },
+      "revId": "62b9a0c3f123f9813f7dc6be2071944fd2eea56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "155b1528_f2f623c1",
+        "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-01T20:46:33Z",
+      "side": 1,
+      "message": "\u003e\u003eSo it assumes that the timezone you first enter is the timezone you imagined your Date object represented.\nIt sounds like this means, that when we do this \n\nlet date \u003d new Date();\nlet convertedTime \u003d moment(date).tz(\u0027America/Los_Angeles\u0027)\n\nthe part \u0027moment(date).tz(\u0027America/Los_Angeles\u0027)\u0027 is telling Moment that \u0027date\u0027 is in LA time rather than returning the LA version of \u0027date\u0027.\n\nHowever, I\u0027ve checked what this returns, and it correctly returned the LA version of the \u0027date\u0027. I\u0027ve checked by replacing Los_Angeles with New_York and it was also correct. So I think that Moment will always just assume that \u0027date\u0027 is in UTC.\n\nDid I understand your comment correctly? \n\nI know this is a lot of communicating for one line and it\u0027s not at all because I\u0027m opposed to adding that extra (date, \u0027Atlantic/Reykjavik\u0027) line. I just want to make sure I understand exactly what you\u0027re recommending and why (mostly because I\u0027d like to learn from you).",
+      "parentUuid": "e3952b7d_00f4e57f",
       "range": {
         "startLine": 50,
         "startChar": 15,
