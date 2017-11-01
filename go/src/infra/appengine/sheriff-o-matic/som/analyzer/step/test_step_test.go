@@ -120,10 +120,10 @@ func TestTestStepFailureAlerts(t *testing.T) {
 						},
 					},
 					wantResult: []messages.ReasonRaw{
-						&testFailure{
+						&TestFailure{
 							TestNames: []string{"test_a"},
 							StepName:  "something_tests",
-							Tests: []testWithResult{
+							Tests: []TestWithResult{
 								{
 									TestName: "test_a",
 									IsFlaky:  false,
@@ -200,10 +200,10 @@ func TestTestStepFailureAlerts(t *testing.T) {
 						},
 					},
 					wantResult: []messages.ReasonRaw{
-						&testFailure{
+						&TestFailure{
 							TestNames: []string{tooManyFailuresText, "test_a", "test_b"},
 							StepName:  "something_tests",
-							Tests: []testWithResult{
+							Tests: []TestWithResult{
 								{
 									TestName: "test_a",
 									IsFlaky:  false,
@@ -274,10 +274,10 @@ func TestTestStepFailureAlerts(t *testing.T) {
 						},
 					},
 					wantResult: []messages.ReasonRaw{
-						&testFailure{
+						&TestFailure{
 							TestNames: []string{"test_a"},
 							StepName:  "something_tests",
-							Tests: []testWithResult{
+							Tests: []TestWithResult{
 								{
 									TestName: "test_a",
 									IsFlaky:  false,
@@ -317,7 +317,7 @@ func TestTestStepFailureAlerts(t *testing.T) {
 						},
 					},
 					wantResult: []messages.ReasonRaw{
-						&testFailure{
+						&TestFailure{
 							TestNames: []string{},
 							StepName:  "something_tests",
 						},
@@ -350,7 +350,7 @@ func TestTestStepFailureAlerts(t *testing.T) {
 						},
 					},
 					wantResult: []messages.ReasonRaw{
-						&testFailure{
+						&TestFailure{
 							TestNames: []string{},
 							StepName:  "something_tests",
 						},
@@ -390,10 +390,10 @@ func TestTestStepFailureAlerts(t *testing.T) {
 						},
 					},
 					wantResult: []messages.ReasonRaw{
-						&testFailure{
+						&TestFailure{
 							TestNames: []string{"test_a"},
 							StepName:  "something_tests",
-							Tests: []testWithResult{
+							Tests: []TestWithResult{
 								{
 									TestName:     "test_a",
 									IsFlaky:      true,
