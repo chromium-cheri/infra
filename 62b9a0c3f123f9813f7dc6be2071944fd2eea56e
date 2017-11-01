@@ -330,6 +330,30 @@
       "revId": "62b9a0c3f123f9813f7dc6be2071944fd2eea56e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c089852d_cf98b3af",
+        "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-11-01T21:11:20Z",
+      "side": 1,
+      "message": "Ahh, okay, it looks like you\u0027re right! So it\u0027s the difference between using \n\nmoment(date).tz(\u0027America/Los_Angeles\u0027)\n\nWhich tells moment to make a date (which it assumes is UTC) then converts that date to the later specified timezone. \n\nand \n\nmoment.tz(date, \u0027America/Los_Angeles\u0027)\n\nWhich tells moment to make a date, which it assumes is supposed to already be in the specified timezone. \n\nSorry for the confusion and for misreading. Thanks for being patient and for asking questions! I\u0027m happy to ramble as long as it\u0027s okay with you haha.",
+      "parentUuid": "155b1528_f2f623c1",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 69
+      },
+      "revId": "62b9a0c3f123f9813f7dc6be2071944fd2eea56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
