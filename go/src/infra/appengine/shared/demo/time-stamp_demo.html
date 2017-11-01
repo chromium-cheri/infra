@@ -1,0 +1,23 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+<link rel="import" href="/bower_components/iron-demo-helpers/demo-snippet.html">
+<link rel="import" href="/elements/time-stamp.html">
+
+<demo-snippet>
+  <template>
+    <script>
+      // Set first time-stamp element properties.
+      let date = new Date();
+      let ts1 = document.getElementById('js-ts1');
+      ts1.date = date;
+
+      // Set second time-stamp element properties.
+      let date2 = date;
+      date2.setDate(date2.getDate() - 3);
+      let ts2 = document.getElementById('js-ts2')
+      ts2.date = date2;
+      ts2.dateFormat = 'D MMM YYYY';
+    </script>
+    <time-stamp id="js-ts1"></time-stamp>
+    <time-stamp id="js-ts2"></time-stamp>
+  </template>
+</demo-snippet>
