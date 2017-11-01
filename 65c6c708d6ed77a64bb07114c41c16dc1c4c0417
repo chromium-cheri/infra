@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35482ab5_70875bf3",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-01T00:51:12Z",
+      "side": 1,
+      "message": "use enumerate?\n\nfor i, sub_value in enumerate(value):",
+      "range": {
+        "startLine": 206,
+        "startChar": 10,
+        "endLine": 206,
+        "endChar": 37
+      },
+      "revId": "65c6c708d6ed77a64bb07114c41c16dc1c4c0417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf9a686c_5c4a4d32",
+        "filename": "appengine/findit/pipelines/pipeline_inputs_and_outputs.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-01T00:51:12Z",
+      "side": 1,
+      "message": "How will we know that this file is too large, and how will we partition it?",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 64
+      },
+      "revId": "65c6c708d6ed77a64bb07114c41c16dc1c4c0417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ac6db87_bc9f9e53",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-01T00:51:12Z",
+      "side": 1,
+      "message": "git cl format?\nI thought yapf likes keyword args in their own line.",
+      "revId": "65c6c708d6ed77a64bb07114c41c16dc1c4c0417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2530ba77_2663dacd",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-01T00:51:12Z",
+      "side": 1,
+      "message": "why not ```\n\u0027repo_name\u0027: u\u0027chromium\u0027\n``` ?",
+      "range": {
+        "startLine": 26,
+        "startChar": 32,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "65c6c708d6ed77a64bb07114c41c16dc1c4c0417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5700087f_0198a6fe",
+        "filename": "appengine/findit/services/test/build_failure_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-01T00:51:12Z",
+      "side": 1,
+      "message": "git cl format?\n\nalso use unicode strings as above: u\u0027chromium\u0027, u\u0027r123_2\u0027 if possible.",
+      "range": {
+        "startLine": 1302,
+        "startChar": 21,
+        "endLine": 1303,
+        "endChar": 61
+      },
+      "revId": "65c6c708d6ed77a64bb07114c41c16dc1c4c0417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
