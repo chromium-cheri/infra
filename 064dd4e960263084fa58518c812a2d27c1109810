@@ -46,6 +46,30 @@
       "revId": "064dd4e960263084fa58518c812a2d27c1109810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3b013b0_b9eef9ac",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-11-01T21:14:44Z",
+      "side": 1,
+      "message": "After checking the demo, it occurs to me that if we change self._dict to something like self.dict (a non-private attribute) and add a \"_type_validation_func\" for the self.dict, This type can fall into a subclass of StructureObject.",
+      "parentUuid": "83db9d88_ad06e0ed",
+      "range": {
+        "startLine": 264,
+        "startChar": 6,
+        "endLine": 264,
+        "endChar": 13
+      },
+      "revId": "064dd4e960263084fa58518c812a2d27c1109810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
