@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a53f1536_806ac132",
+        "filename": "appengine/findit/services/irc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-01T19:42:41Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this unpacking happen in the pipeline?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 38
+      },
+      "revId": "0c64b9af02cb832fc1b824e0c7d45f270d42fc5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
