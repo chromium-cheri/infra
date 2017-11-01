@@ -96,6 +96,54 @@
     },
     {
       "key": {
+        "uuid": "52185a0e_212a451f",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-01T03:08:40Z",
+      "side": 1,
+      "message": "I did a little research online and it seems that implementation would actually be easier to use Abstract Base Classes (MutableMapping and MutableSequence). \n\nref: https://stackoverflow.com/questions/7148419/subclass-dict-userdict-dict-or-abc\nhttp://www.kr41.net/2016/03-23-dont_inherit_python_builtin_dict_type.html",
+      "parentUuid": "8cb1982e_56d7d154",
+      "range": {
+        "startLine": 259,
+        "startChar": 16,
+        "endLine": 259,
+        "endChar": 30
+      },
+      "revId": "693bc296564ce0dd39a95a86187d13e037a32bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3630091_aeb09e4d",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-01T03:08:40Z",
+      "side": 1,
+      "message": "I\u0027ll have a follow up cl using these classes.",
+      "parentUuid": "109ac054_f507e966",
+      "range": {
+        "startLine": 259,
+        "startChar": 6,
+        "endLine": 259,
+        "endChar": 15
+      },
+      "revId": "693bc296564ce0dd39a95a86187d13e037a32bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "533469f7_4cf1b48e",
         "filename": "appengine/findit/libs/structured_object.py",
         "patchSetId": 2
@@ -116,6 +164,30 @@
       "revId": "693bc296564ce0dd39a95a86187d13e037a32bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6bd5ca1_8ebc8db4",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-01T03:08:40Z",
+      "side": 1,
+      "message": "same reason as above",
+      "parentUuid": "533469f7_4cf1b48e",
+      "range": {
+        "startLine": 283,
+        "startChar": 16,
+        "endLine": 283,
+        "endChar": 31
+      },
+      "revId": "693bc296564ce0dd39a95a86187d13e037a32bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
