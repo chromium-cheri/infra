@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0cb097d_9da6044f",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-01T15:40:04Z",
+      "side": 1,
+      "message": "Still effectless I guess. All tasks in the self._queue use the same value for request_time as of the one just being added to the list.",
+      "range": {
+        "startLine": 57,
+        "startChar": 41,
+        "endLine": 57,
+        "endChar": 53
+      },
+      "revId": "86f127f27b6c26daccaa803c9aebafc255b02801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "693ae9a8_00302c5d",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-01T15:40:04Z",
+      "side": 1,
+      "message": "It depends on how frequently we are pulling tasks from the queue to trigger on Swarming. If it is too frequently, 2X seems too fast to bump up the priority.",
+      "range": {
+        "startLine": 65,
+        "startChar": 41,
+        "endLine": 65,
+        "endChar": 58
+      },
+      "revId": "86f127f27b6c26daccaa803c9aebafc255b02801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cb43634_0dcdcca4",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-01T15:40:04Z",
+      "side": 1,
+      "message": "What\u0027s the key here?",
+      "range": {
+        "startLine": 81,
+        "startChar": 13,
+        "endLine": 81,
+        "endChar": 16
+      },
+      "revId": "86f127f27b6c26daccaa803c9aebafc255b02801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c7c8b71_4a3afa6c",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-01T15:40:04Z",
+      "side": 1,
+      "message": "nit: Enqueues",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 14
+      },
+      "revId": "86f127f27b6c26daccaa803c9aebafc255b02801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "797ff588_4fa95aad",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-01T15:40:04Z",
+      "side": 1,
+      "message": "How about assertion instead?",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 59
+      },
+      "revId": "86f127f27b6c26daccaa803c9aebafc255b02801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77554ce9_49750ef2",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-01T15:40:04Z",
+      "side": 1,
+      "message": "I thought a value in self._queues is a queue instead. I might misunderstand.",
+      "range": {
+        "startLine": 122,
+        "startChar": 43,
+        "endLine": 122,
+        "endChar": 60
+      },
+      "revId": "86f127f27b6c26daccaa803c9aebafc255b02801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09476158_607a5053",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-01T15:40:04Z",
+      "side": 1,
+      "message": "Do you mind a comment what does it mean? The next priority to check? But why we go to next priority after one dequeue?",
+      "range": {
+        "startLine": 127,
+        "startChar": 9,
+        "endLine": 127,
+        "endChar": 21
+      },
+      "revId": "86f127f27b6c26daccaa803c9aebafc255b02801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "693de684_b7532704",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-01T15:40:04Z",
+      "side": 1,
+      "message": "nit: rename?",
+      "range": {
+        "startLine": 161,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 24
+      },
+      "revId": "86f127f27b6c26daccaa803c9aebafc255b02801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10f293ef_eca6894e",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-01T15:40:04Z",
+      "side": 1,
+      "message": "If we expect the pipeline code to know about the model, the priority could be folded into this as the model already has that field.",
+      "range": {
+        "startLine": 212,
+        "startChar": 13,
+        "endLine": 212,
+        "endChar": 37
+      },
+      "revId": "86f127f27b6c26daccaa803c9aebafc255b02801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
