@@ -93,6 +93,30 @@
       "revId": "b190578b9f4fae161a746fc04a1a0122e2099eb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66bca2a8_172b135b",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-01T00:38:08Z",
+      "side": 1,
+      "message": "ah, nvm, i didn\u0027t realize that errors.New() doesn\u0027t return an annotator.",
+      "parentUuid": "4d0d3f14_534be2b9",
+      "range": {
+        "startLine": 235,
+        "startChar": 2,
+        "endLine": 235,
+        "endChar": 60
+      },
+      "revId": "b190578b9f4fae161a746fc04a1a0122e2099eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
