@@ -308,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "592c4262_120475ff",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-01T17:28:57Z",
+      "side": 1,
+      "message": "Is LUCI \"project\" an arbitrary string value? If so I can just rename \"master\" to \"project\" and mention in the comment that it\u0027s overloaded in the interim for BuildBot (until everything is LUCI).\n\nIf master and project are not 1-1 I can add a project field and hard code it to \"chromium\" in SoM for now.",
+      "parentUuid": "e00988d8_0cc2dec9",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a633847_169723c7",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
         "patchSetId": 4
