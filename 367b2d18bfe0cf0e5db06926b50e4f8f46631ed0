@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "89a7d672_c7be8af7",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-01T00:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e648f096_d1d713a5",
+      "range": {
+        "startLine": 50,
+        "startChar": 49,
+        "endLine": 50,
+        "endChar": 70
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f1f12f7_b816d77c",
         "filename": "appengine/findit/services/swarming_task_queue.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c8ad011_cb4fa4b4",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-01T00:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f1f12f7_b816d77c",
+      "range": {
+        "startLine": 53,
+        "startChar": 41,
+        "endLine": 53,
+        "endChar": 53
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3494b03a_dfc048e2",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-01T00:16:49Z",
+      "side": 1,
+      "message": "Not sure about the exact number, but this is to avoid task starvation.",
+      "parentUuid": "9b15c8ef_40912b3c",
+      "range": {
+        "startLine": 59,
+        "startChar": 41,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0031761c_5f1707ff",
         "filename": "appengine/findit/services/swarming_task_queue.py",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ddce0e8_a02be9b5",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-01T00:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0031761c_5f1707ff",
+      "range": {
+        "startLine": 75,
+        "startChar": 54,
+        "endLine": 75,
+        "endChar": 75
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "bc043c53_82162e61",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-01T00:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba3e574c_53df2c35",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 45
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a17418d5_c9f705db",
         "filename": "appengine/findit/services/swarming_task_queue.py",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5427fa06_f8c8cf1b",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-01T00:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a17418d5_c9f705db",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "0b8751d6_3e21f254",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-01T00:16:49Z",
+      "side": 1,
+      "message": "self._dequeue_ptr is always increasing. This modulo operator constrains it to (0, len].",
+      "parentUuid": "c887bc6c_1515469a",
+      "range": {
+        "startLine": 90,
+        "startChar": 23,
+        "endLine": 90,
+        "endChar": 52
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5afd41d2_4184a212",
         "filename": "appengine/findit/services/swarming_task_queue.py",
         "patchSetId": 3
@@ -183,6 +351,30 @@
       "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b5e48b5_2f35eaeb",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-01T00:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5afd41d2_4184a212",
+      "range": {
+        "startLine": 91,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "128a1370_6e438b38",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-01T00:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e49c774f_39591c07",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 42
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c3d31e4_31dcf458",
         "filename": "appengine/findit/services/swarming_task_queue.py",
         "patchSetId": 3
@@ -229,6 +445,30 @@
       "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8098916e_130818a0",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-01T00:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c3d31e4_31dcf458",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 7
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "59954f53_4e1a2621",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-01T00:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dba54f55_f413df0f",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 29
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a6e1498_bad39435",
         "filename": "appengine/findit/services/swarming_task_queue.py",
         "patchSetId": 3
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "fcb15ddf_5d1a00d6",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-01T00:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a6e1498_bad39435",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 39
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8bdd362_df760a7e",
         "filename": "appengine/findit/services/swarming_task_queue.py",
         "patchSetId": 3
@@ -298,6 +586,30 @@
       "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36ee2782_647ce01a",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-01T00:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8bdd362_df760a7e",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 45
+      },
+      "revId": "367b2d18bfe0cf0e5db06926b50e4f8f46631ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
