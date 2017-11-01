@@ -70,6 +70,24 @@
       "revId": "9ab0568f93153d20340c01432e60dcecef9a7be9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8008277_7a48edb3",
+        "filename": "appengine/predator/app/common/predator_app.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-11-01T19:09:36Z",
+      "side": 1,
+      "message": "That makes sense, sgtm then.",
+      "parentUuid": "a18af095_3b156fc9",
+      "revId": "9ab0568f93153d20340c01432e60dcecef9a7be9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
