@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71063452_1db58297",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-01T02:22:29Z",
+      "side": 0,
+      "message": "this one is just moved above, to ensure all recipe rollers are in the same group.",
+      "range": {
+        "startLine": 465,
+        "startChar": 4,
+        "endLine": 475,
+        "endChar": 5
+      },
+      "revId": "ad9811e65091f9cd5113e93976d3bc8a72f02d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ed80f7d_4260374f",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-01T02:22:29Z",
+      "side": 0,
+      "message": "i\u0027m moving this builder.",
+      "range": {
+        "startLine": 626,
+        "startChar": 6,
+        "endLine": 626,
+        "endChar": 31
+      },
+      "revId": "ad9811e65091f9cd5113e93976d3bc8a72f02d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
