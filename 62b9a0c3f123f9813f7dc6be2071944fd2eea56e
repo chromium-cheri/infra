@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a917802e_ba50e421",
+        "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-11-01T18:02:56Z",
+      "side": 1,
+      "message": "I think it\u0027s probably best to avoid using p tags to wrap this element since the client application might want to keep the timestamps on the same line as other data.",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "62b9a0c3f123f9813f7dc6be2071944fd2eea56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b0d86bd_23f7746d",
+        "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-11-01T18:02:56Z",
+      "side": 1,
+      "message": "We should probably document the input timezone expected. It looks like clients should send a date object in UTC time, which will be converted to Pacific time as necessary.",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "62b9a0c3f123f9813f7dc6be2071944fd2eea56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f83c53f5_338640f2",
+        "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-11-01T18:02:56Z",
+      "side": 1,
+      "message": "Sheriff-o-Matic\u0027s short version is just the relative time with the expanded time available if you hover over it. I think relative time is a reasonable solution since a more specific time format would have to include the date and timestamp to avoid being ambiguous. But it\u0027s not perfect since having more precise time easily visible is also nice. \n\nThis should be easy to change in the future if needed, so I think it\u0027s fine to pick something and adjust later if needed.",
+      "range": {
+        "startLine": 30,
+        "startChar": 28,
+        "endLine": 30,
+        "endChar": 52
+      },
+      "revId": "62b9a0c3f123f9813f7dc6be2071944fd2eea56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91e5eddd_f6fb00a6",
+        "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-11-01T18:02:56Z",
+      "side": 1,
+      "message": "You can use \u0027z\u0027 from moment-timezone to output the timezone. That way it would automatically swithc between PDT/PST as needed.",
+      "range": {
+        "startLine": 39,
+        "startChar": 42,
+        "endLine": 39,
+        "endChar": 47
+      },
+      "revId": "62b9a0c3f123f9813f7dc6be2071944fd2eea56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7b322b9_e055ae70",
+        "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-11-01T18:02:56Z",
+      "side": 1,
+      "message": "Check carefully to make sure this converts the timezone properly. If I rememebr correctly, when I did timezone conversations, I had to start off setting the timestamp to \u0027Atlantic/Reykjavik\u0027 (UTC) then convert the timezone to \u0027America/Los_Angeles\u0027. \n\nI believe this is because JavaScript timestamps are technically timezone-agnostic, so if you set a timezone to something other than UTC, by default, Moment assumes you meant that the date object was already in the timezone you specified. If you did want to accept date objects that are already in Pacific Time, converting directly to \u0027America/Los_Angeles\u0027 works, but I think it makes sense to accept timestamps in UTC and display in PDT/ST. \n\nTimezones can be a bit of a mess to deal with haha.",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 69
+      },
+      "revId": "62b9a0c3f123f9813f7dc6be2071944fd2eea56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
