@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "952211f6_d43dc615",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/test/som-annotations-test.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-11-01T21:01:59Z",
+      "side": 1,
+      "message": "Thanks for fixing the style here! :)",
+      "range": {
+        "startLine": 66,
+        "startChar": 43,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "revId": "f1bbf60beb2bba8202ef9784aad4068f01aff0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
