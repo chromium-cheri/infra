@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "af06ef07_f4678e7c",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-11-01T00:42:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5beb9040_4f28a91f",
+      "range": {
+        "startLine": 92,
+        "startChar": 33,
+        "endLine": 92,
+        "endChar": 34
+      },
+      "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff192e89_882e650c",
         "filename": "go/src/infra/cmd/mac_toolchain/package.go",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "021fc455_724016a0",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-11-01T00:42:36Z",
+      "side": 1,
+      "message": "Done. I agree it\u0027s safer, though I\u0027m slightly worried that with 10+GB packages this may be wasting disk space on the already small Mac Minis... I suppose we\u0027ll find out if it\u0027s a problem in practice soon enough.",
+      "parentUuid": "ff192e89_882e650c",
+      "range": {
+        "startLine": 70,
+        "startChar": 15,
+        "endLine": 70,
+        "endChar": 24
+      },
+      "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8b08254_98cf4196",
         "filename": "go/src/infra/cmd/mac_toolchain/package.go",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2017-10-30T23:25:29Z",
       "side": 1,
       "message": "there\u0027s no established convention for where to put this in huge packages, but one precedent is just to use CIPD_VERSION.json in the root of the package (like here https://chromium.googlesource.com/infra/infra/+/master/build/packages/android_docker.yaml#49)\n\nIn particular, I see no value in having different file names for different packages. It will just make the discovery of this file harder.",
+      "range": {
+        "startLine": 75,
+        "startChar": 16,
+        "endLine": 75,
+        "endChar": 50
+      },
+      "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d82e44e_cf23f940",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-11-01T00:42:36Z",
+      "side": 1,
+      "message": "In this case, I\u0027m planning to install two packages in the same root, and would like to have their version info separately from each other for debugging. CIPD_VERSION.json in both would cause a clash. Is there another convention for this use case?\nI modeled this after most infra/build/packages/*.yaml packages (only a couple of them seem to use CIPD_VERSION.json). I don\u0027t have any strong opinions one way or another, I just don\u0027t want files to clash :-)",
+      "parentUuid": "d8b08254_98cf4196",
       "range": {
         "startLine": 75,
         "startChar": 16,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "839df5f7_16ce423c",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-11-01T00:42:36Z",
+      "side": 1,
+      "message": "I considered that, but I need to split a single Xcode.app into several disjoint packages (currently 2, but may be more in the future). I find it easier to create disjoint sets of files explicitly, rather than trying to invert regexps. Also, I can\u0027t say IncludeOnly: []string{\u003cregexps\u003e}, so I\u0027d still need to list the files / directories to find out what to include in the \".../ios\" package.\nBut please let me know if I\u0027m missing something obvious :-)",
+      "parentUuid": "a8dabb94_e758b0f9",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 93,
+        "endChar": 16
+      },
+      "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bb03a23_c997e8cc",
         "filename": "go/src/infra/cmd/mac_toolchain/package.go",
         "patchSetId": 8
@@ -114,6 +210,30 @@
       "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0090ba33_4c8007bd",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-11-01T00:42:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bb03a23_c997e8cc",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "d4779cfb_7a503693",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-11-01T00:42:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75acc3d8_4e6e3f4c",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 18
+      },
+      "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3745ff61_284a4866",
         "filename": "go/src/infra/cmd/mac_toolchain/package.go",
         "patchSetId": 8
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "8a8e4336_befa2f23",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-11-01T00:42:36Z",
+      "side": 1,
+      "message": "I\u0027d rather postpone this to a later CL, if we feel it\u0027s actually needed. Filed https://crbug.com/780328 to track this.\n\nThis script is intended for Mac/iOS Chrome developers who know little to nothing about CIPD or other underlying services, and they\u0027d just expect things to work. So I don\u0027t expect the dry run mode to be used often.",
+      "parentUuid": "3745ff61_284a4866",
+      "range": {
+        "startLine": 169,
+        "startChar": 13,
+        "endLine": 169,
+        "endChar": 27
+      },
+      "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5725a099_e4ed90fd",
         "filename": "go/src/infra/cmd/mac_toolchain/plist.go",
         "patchSetId": 8
@@ -183,6 +351,30 @@
       "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1215d3b3_b420940f",
+        "filename": "go/src/infra/cmd/mac_toolchain/plist.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-11-01T00:42:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5725a099_e4ed90fd",
+      "range": {
+        "startLine": 20,
+        "startChar": 41,
+        "endLine": 20,
+        "endChar": 57
+      },
+      "revId": "618eff965057e0213f0a3baf6859c01d6e5b7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
