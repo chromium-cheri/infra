@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21e46dc7_23f9e6c9",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-01T21:21:51Z",
+      "side": 1,
+      "message": "nit: you can use existing_data_point.elapsed_seconds +\u003d incoming_elapsed_seconds to save space and get rid of old_elapsed_seconds entirely",
+      "range": {
+        "startLine": 78,
+        "startChar": 42,
+        "endLine": 79,
+        "endChar": 55
+      },
+      "revId": "444bb8e47f221adaf9412df8700e4a348a0ebb7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
