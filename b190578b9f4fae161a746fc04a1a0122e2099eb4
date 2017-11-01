@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0a40b2e6_a24d2846",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-01T00:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "608285e0_b86e4041",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 11
+      },
+      "revId": "b190578b9f4fae161a746fc04a1a0122e2099eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5214067_c1c01154",
         "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-01T00:20:21Z",
       "side": 1,
       "message": "why not add tag to err itself? and then you don\u0027t need new bool var. And the same for line 242.\nI hope errors.Anotate(err, ..) doesn\u0027t drop err tags, but I haven\u0027t checked.",
+      "range": {
+        "startLine": 235,
+        "startChar": 2,
+        "endLine": 235,
+        "endChar": 60
+      },
+      "revId": "b190578b9f4fae161a746fc04a1a0122e2099eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d0d3f14_534be2b9",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-01T00:25:46Z",
+      "side": 1,
+      "message": "it seems to result in more code overall?\nwhat code exactly do you have in mind?",
+      "parentUuid": "f5214067_c1c01154",
       "range": {
         "startLine": 235,
         "startChar": 2,
