@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04dbb107_d5eb9004",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-01T18:40:17Z",
+      "side": 1,
+      "message": "super (optional) nit: new_* sounds like the final result instead of the result to combine with, I\u0027d name this incoming_iterations or something, but really not a big deal at all",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "5e6f1f45af6f97f43b87fa032d63ae2d1fd0ece0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d1e482f_c34fe916",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-01T18:40:17Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be append? flake_swarming_task.task_id is only a single string and not a list AFAIK, this would break otherwise",
+      "range": {
+        "startLine": 67,
+        "startChar": 33,
+        "endLine": 67,
+        "endChar": 39
+      },
+      "revId": "5e6f1f45af6f97f43b87fa032d63ae2d1fd0ece0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa5a7d5_daf63bba",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-01T18:40:17Z",
+      "side": 1,
+      "message": "shouldn\u0027t these asserts be outside the if/else since the if branch uses completed/start/tries too?",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 48
+      },
+      "revId": "5e6f1f45af6f97f43b87fa032d63ae2d1fd0ece0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfcc9f97_78d82ce7",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-01T18:40:17Z",
+      "side": 1,
+      "message": "also assert task_id?",
+      "range": {
+        "startLine": 86,
+        "startChar": 18,
+        "endLine": 86,
+        "endChar": 45
+      },
+      "revId": "5e6f1f45af6f97f43b87fa032d63ae2d1fd0ece0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f135148d_c1606207",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-01T18:40:17Z",
+      "side": 1,
+      "message": "Optional for this CL since it was already here before your changes, but I\u0027d make a separate function that wraps build_util.GetBuildInfo that does the pipeline.retry thing so the code here doesn\u0027t have to have multiple \"if not build_info\" branches\n\ndef _GetBuildInfoWithRetry(master_name, builder_name, build_number):\n  build_info \u003d build_util.GetBuildInfo(master_name, builder_name, build_number)\n  if not build_info:\n    raise pipeline.Retry(...)\n  return build_info\n\nThis I think should also simplify the unit tests so only 2 tests are needed for _GetBuildInfoWithRetry and the unit tests for _UpdateAnalysisDataPointsWithSwarmingTask doesn\u0027t need to worry about the retry cases",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 108,
+        "endChar": 75
+      },
+      "revId": "5e6f1f45af6f97f43b87fa032d63ae2d1fd0ece0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca8526f4_f781b5b8",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-01T18:40:17Z",
+      "side": 1,
+      "message": "instead of modifying the data point at each step here, how about save each of these in a variable then make 1 call to Create() and populate each one in 1 go?",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 51
+      },
+      "revId": "5e6f1f45af6f97f43b87fa032d63ae2d1fd0ece0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5204a72_4dacd84d",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-01T18:40:17Z",
+      "side": 1,
+      "message": "nit: this comment\u0027s not necesssary",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "5e6f1f45af6f97f43b87fa032d63ae2d1fd0ece0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
