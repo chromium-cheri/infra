@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cdd92078_864c07d5",
+        "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-11-01T19:47:00Z",
+      "side": 1,
+      "message": "span would display inline properly though I believe it\u0027s not necessary to wrap elements in tags? If possible, I think it\u0027s best to avoid extra HTML tags.",
+      "parentUuid": "15d5fdbd_b520d835",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "62b9a0c3f123f9813f7dc6be2071944fd2eea56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b0d86bd_23f7746d",
         "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
         "patchSetId": 2
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "How do you set a javascript Date Object\u0027s timezone? I thought it was always stored in UTC and converted to the local time zone whenever it needs to be printed/displayed?",
       "parentUuid": "d7b322b9_e055ae70",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 69
+      },
+      "revId": "62b9a0c3f123f9813f7dc6be2071944fd2eea56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3952b7d_00f4e57f",
+        "filename": "go/src/infra/appengine/shared/elements/time-stamp.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-11-01T19:47:00Z",
+      "side": 1,
+      "message": "JavaScript Date objects don\u0027t have timezones. Moment is a separate library which has its own notion of a time object, separate from JavaScript\u0027s native Date object, and moment-timezone allows you to attach timezone data to a Moment time object. \n\nBut by default Moment assumes that the Date object you input is in the timezone that you want the Moment object to be in since the native JavaScript Date objects don\u0027t have timezones themselves. So for example, if you were to convert timezones in JavaScript without using moment/moment-timezone, then you\u0027d actually increment the hours on the Date object. Technically, the Date object would still be in \"UTC\", but since JavaScript dates don\u0027t have the concept of timezones within its own Date objects, you would have to actually change the itme itself to represent a different time. \n\nSo, when you convert a JavaScript Date object ot a Moment time object, basically, Moment doesn\u0027t know if your timestamp is in UTC or if it\u0027s one where you already changed the time to be a specific timezone. So it assumes that the timezone you first enter is the timezone you imagined your Date object represented. So, you have to explicitly tell Moment \"my date object is in this timezone\" before you tell it \"change it to this timezone\". Which would look something like: \n\nlet date \u003d new Date();\nlet time \u003d moment.tz(date, \u0027Atlantic/Reykjavik\u0027);\nlet convertedTime \u003d time.tz(\u0027America/Los_Angeles\u0027);\n\nThis is one of the reasons we use moment and moment-timezone. Because timezones are hard haha.",
+      "parentUuid": "533a69b2_0ffc9097",
       "range": {
         "startLine": 50,
         "startChar": 15,
