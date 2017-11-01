@@ -70,6 +70,30 @@
       "revId": "010ccb748b968dd37637334be8c98349e1921693",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52474ba4_e118df57",
+        "filename": "appengine/findit/local_libs/git_checkout/local_git_parsers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-11-01T22:14:14Z",
+      "side": 1,
+      "message": "Came across several cases when going through the entire git history of infra... not a trivial task. Will do this investigation when I have time...\n\nAdded a TODO here.",
+      "parentUuid": "af5943f2_ee32142f",
+      "range": {
+        "startLine": 335,
+        "startChar": 22,
+        "endLine": 335,
+        "endChar": 47
+      },
+      "revId": "010ccb748b968dd37637334be8c98349e1921693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
