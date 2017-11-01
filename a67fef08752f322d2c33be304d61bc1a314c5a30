@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d70b644b_6b283a17",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-11-01T22:34:03Z",
+      "side": 1,
+      "message": "Fair point, so we shouldn\u0027t use extend either?",
+      "parentUuid": "d5e98191_7982991b",
+      "range": {
+        "startLine": 297,
+        "startChar": 12,
+        "endLine": 297,
+        "endChar": 28
+      },
+      "revId": "a67fef08752f322d2c33be304d61bc1a314c5a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17a65295_0348b20c",
         "filename": "appengine/findit/libs/structured_object.py",
         "patchSetId": 1
