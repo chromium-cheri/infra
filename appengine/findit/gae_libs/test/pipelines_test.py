@@ -152,7 +152,7 @@ class PipelinesTest(TestCase):
   def testModuleCreateInputObjectInstanceWithFuture(self):
     future = pipelines.pipeline.PipelineFuture([1])
     input_obj = pipelines.CreateInputObjectInstance(_SimpleInfo, param=future)
-    input_obj_dict = input_obj.ToDict()
+    input_obj_dict = input_obj.Serialize()
     self.assertTrue('param' in input_obj_dict)
     self.assertEqual(input_obj_dict['param'], future)
 

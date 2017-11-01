@@ -43,6 +43,13 @@ class _ListOfStr(structured_object.TypedList):
   element_type = str
 
 
+class _ObjectC(structured_object.StructuredObject):
+  da = _DictOfObjectA
+  la = _ListOfObjectA
+  d = _DictOfInt
+  l = _ListOfStr
+
+
 class _Future(object):
   pass
 
@@ -60,36 +67,36 @@ class SerilizableObjectTest(unittest.TestCase):
     attributes = _ObjectA._GetDefinedAttributes()
     self.assertTrue(attributes is cached_attributes)
 
-  def testToDict(self):
+  def testSerialize(self):
     obj_a = _ObjectA()
     obj_a.v = 1
     obj_b = _ObjectB()
     obj_b.v = {'key': 'value'}
     obj_b.a = obj_a
-    data = obj_b.ToDict()
+    data = obj_b.Serialize()
     expected_data = {'a': {'v': 1}, 'v': {'key': 'value'}}
     self.assertDictEqual(expected_data, data)
 
-  def testToDictForNoneValue(self):
+  def testSerializeForNoneValue(self):
     obj_a = _ObjectA(v=None)
-    self.assertDictEqual({'v': None}, obj_a.ToDict())
+    self.assertDictEqual({'v': None}, obj_a.Serialize())
 
-  def testFromDict(self):
+  def testDeserialize(self):
     data = {'a': {'v': 1}, 'v': {'key': 'value'}}
-    obj_b = _ObjectB.FromDict(data)
+    obj_b = _ObjectB.Deserialize(data)
     self.assertDictEqual({'key': 'value'}, obj_b.v)
     self.assertEqual(1, obj_b.a.v)
 
-  def testFromDictAssertionOnList(self):
+  def testDeserializeAssertionOnList(self):
     with self.assertRaises(AssertionError):
-      _ObjectA.FromDict(['v'])
+      _ObjectA.Deserialize(['v'])
 
-  def testFromDictAssertionOnUndefinedAttribute(self):
+  def testDeserializeAssertionOnUndefinedAttribute(self):
     with self.assertRaises(AssertionError):
-      _ObjectA.FromDict({'undefined': 1})
+      _ObjectA.Deserialize({'undefined': 1})
 
-  def testFromDictAssertionOnMissingAttributeValue(self):
-    obj_a = _ObjectA.FromDict({})
+  def testDeserializeAssertionOnMissingAttributeValue(self):
+    obj_a = _ObjectA.Deserialize({})
     self.assertIsNone(obj_a.v)
 
   def testNotEqualForDifferentObjectType(self):
@@ -103,7 +110,7 @@ class SerilizableObjectTest(unittest.TestCase):
 
   def testEqualForSameValues(self):
     data = {'a': {'v': 1}, 'v': {'key': 'value'}}
-    obj_b1 = _ObjectB.FromDict(data)
+    obj_b1 = _ObjectB.Deserialize(data)
     obj_b2 = _ObjectB(v={'key': 'value'}, a=_ObjectA(v=1))
     self.assertEqual(obj_b1, obj_b2)
 
@@ -139,11 +146,11 @@ class SerilizableObjectTest(unittest.TestCase):
     f = _Future()
     obj_a = _ObjectA(
         type_validation_func=lambda _, x: isinstance(x, _Future), v=f)
-    d = obj_a.ToDict()
+    d = obj_a.Serialize()
     self.assertTrue(d['v'] is f)
 
     obj_a.v = 10
-    d = obj_a.ToDict()
+    d = obj_a.Serialize()
     self.assertEqual(10, d['v'])
 
     with self.assertRaises(AssertionError):
@@ -155,12 +162,12 @@ class SerilizableObjectTest(unittest.TestCase):
         type_validation_func=lambda _, x: isinstance(x, _Future),
         v={'a': 'b'},
         a=f)
-    d = obj_b.ToDict()
+    d = obj_b.Serialize()
     self.assertDictEqual({'a': 'b'}, d['v'])
     self.assertTrue(d['a'] is f)
 
     obj_b.a = _ObjectA(v=1)
-    d = obj_b.ToDict()
+    d = obj_b.Serialize()
     self.assertDictEqual({'v': 1}, d['a'])
 
     with self.assertRaises(AssertionError):
@@ -242,3 +249,75 @@ class SerilizableObjectTest(unittest.TestCase):
     with self.assertRaises(Exception):
       l = _ListOfObjectA()
       l.insert(0, 'b')
+
+  def testComplexTypesSerialize(self):
+    obj_a1 = _ObjectA()
+    obj_a1.v = 1
+    obj_a2 = _ObjectA()
+    obj_a2.v = 2
+
+    obj_c = _ObjectC()
+    obj_c.da = _DictOfObjectA()
+    obj_c.da['a1'] = obj_a1
+    obj_c.da['a2'] = obj_a2
+    obj_c.la = _ListOfObjectA()
+    obj_c.la.append(obj_a2)
+    obj_c.la.insert(0, obj_a1)
+    obj_c.d = _DictOfInt()
+    obj_c.d['a1'] = 1
+    obj_c.d['a2'] = 2
+    obj_c.l = _ListOfStr()
+    obj_c.l.extend(['a', 'b'])
+
+    expected_dict = {
+        'da': {
+            'a1': {
+              'v': 1
+            },
+            'a2': {
+              'v': 2
+            }
+        },
+        'la': [
+            {
+              'v': 1
+            },
+            {
+              'v': 2
+            }
+        ],
+        'd': {
+            'a1': 1,
+            'a2': 2
+        },
+        'l': ['a', 'b']
+    }
+    self.assertEqual(expected_dict, obj_c.Serialize())
+
+  def testComplexTypesDeserialize(self):
+    data_dict = {
+        'da': {
+            'a1': {
+              'v': 1
+            },
+            'a2': {
+              'v': 2
+            }
+        },
+        'la': [
+            {
+              'v': 1
+            },
+            {
+              'v': 2
+            }
+        ],
+        'd': {
+            'a1': 1,
+            'a2': 2
+        },
+        'l': ['a', 'b']
+    }
+
+    obj_c = _ObjectC.Deserialize(data_dict)
+    self.assertEqual(data_dict, obj_c.Serialize())
