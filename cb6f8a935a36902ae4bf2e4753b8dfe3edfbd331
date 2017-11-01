@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34e74ffa_41c018c6",
+        "filename": "recipes/recipe_modules/third_party_packages/resources/git/patches/0001-exec_cmd-self-resolution-and-relative-pathing.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-01T19:47:40Z",
+      "side": 1,
+      "message": "This patch is intended to actually be upstream-able (was thinking about kicking that off just this past weekend, actually, but ended up too busy), so this comment is not appropriate. Maybe \"Called from common-main.c\"? But I don\u0027t even think that\u0027s necessary; I\u0027d just kill this comment.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 50
+      },
+      "revId": "cb6f8a935a36902ae4bf2e4753b8dfe3edfbd331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
