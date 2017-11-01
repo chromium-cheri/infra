@@ -1,0 +1,60 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+<script src="/bower_components/moment/min/moment.min.js"></script>
+<script src="/bower_components/moment-timezone/builds/moment-timezone-with-data.min.js"></script>
+
+<dom-module id="time-stamp">
+  <template>
+    <style>
+    </style>
+    <p>[[_fmtDate]] ([[_computeRelativeTime(date)]])</p>
+  </template>
+  <script>
+    'use strict';
+
+    /**
+     * `<time-stamp>` displays a formatted time string in PDT and the relative time.
+     *
+     * This element shows a time in a human readable form.
+     *
+     * @customElement
+     * @polymer
+     * @demo /demo/time-stamp_demo.html
+     */
+    class TimeStamp extends Polymer.Element {
+      static get is() { return 'time-stamp'; }
+
+      static get properties() {
+        return {
+          /** The javascript Date object to be processed. */
+          date: Object,
+          // TODO(jojwang): decide on a short version and implement it when short=true.
+          /** When true, a shorter version of the date will be displayed. */
+          short: {
+            type: Boolean,
+            value: false,
+          },
+          /** The format of the date. */
+          dateFormat: {
+            type: String,
+            value: "ddd D MMM 'YY, h:mm a [PDT]",
+          },
+          /** The formatted date. */
+          _fmtDate: {
+            type: String,
+            computed: '_computeDisplayedTime(date, dateFormat)',
+          },
+        }
+      }
+
+      _computeDisplayedTime(date, format) {
+        return moment(date).tz('America/Los_Angeles').format(format);
+      }
+
+      _computeRelativeTime(date) {
+        return moment(date).fromNow();
+      }
+
+    }
+    customElements.define(TimeStamp.is, TimeStamp);
+  </script>
+<dom-module>
