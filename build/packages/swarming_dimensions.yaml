@@ -1,0 +1,20 @@
+# TODO(crbug.com/781065): Remove this file after migrating to luci-lite.
+package: infra/swarming-dimensions/${platform}
+description: contents of luci-py
+builders:
+  - infra-continuous-mac-10.9-64
+  - infra-continuous-precise-32
+  - infra-continuous-precise-64
+  - infra-continuous-trusty-32
+  - infra-continuous-trusty-64
+  - infra-continuous-win-32
+  - infra-continuous-win-64
+root: ../../
+
+data:
+  - dir: "luci"
+    exclude:
+      - .*\.pyc
+
+  # Where to put info about installed package version.
+  - version_file: CIPD_VERSION.json
