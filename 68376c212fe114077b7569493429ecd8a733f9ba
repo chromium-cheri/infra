@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92b62cd0_0d3fa44b",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-11-02T16:38:51Z",
+      "side": 1,
+      "message": "Is it necessary to use the temporary variable `r`? It looks like it should behave the same if runID is assigned to immediately here -- or can than not be done because runID is already declared and this uses the shorthand declare-and-initialize `:\u003d` notation?",
+      "revId": "68376c212fe114077b7569493429ecd8a733f9ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
