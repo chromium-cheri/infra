@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a352f3c6_01d0ed4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-11-02T22:26:06Z",
+      "side": 1,
+      "message": "definitely want to tweak this",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 53
+      },
+      "revId": "50114af932b20ec8e8d3d6725a226dac9d224f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbf49e0a_96e3b7d9",
+        "filename": "infra/tools/dockerbuild/platform.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-11-02T22:26:06Z",
+      "side": 1,
+      "message": "this list is silly... I suppose it just keeps getting longer each time?",
+      "range": {
+        "startLine": 56,
+        "startChar": 59,
+        "endLine": 56,
+        "endChar": 71
+      },
+      "revId": "50114af932b20ec8e8d3d6725a226dac9d224f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "599b6b11_6689ebc0",
+        "filename": "infra/tools/dockerbuild/platform.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-11-02T22:26:06Z",
+      "side": 1,
+      "message": "? why? I don\u0027t believe we have any fleet bots \u003c 10, and apple hasn\u0027t supported it for years.",
+      "range": {
+        "startLine": 160,
+        "startChar": 21,
+        "endLine": 160,
+        "endChar": 38
+      },
+      "revId": "50114af932b20ec8e8d3d6725a226dac9d224f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
