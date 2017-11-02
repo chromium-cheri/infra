@@ -159,7 +159,8 @@ class RerunPipelineTest(AppengineTestCase):
     client = CrashClient.FRACAS
     crash_keys = [self.crash_analyses[0].key.urlsafe()]
     self.MockPipeline(crash_pipeline.CrashWrapperPipeline, None,
-                      [client, self.crash_analyses[0].identifiers])
+                      [client, self.crash_analyses[0].identifiers],
+                      {'log': None})
     pipeline = crash_pipeline.RerunPipeline(client, crash_keys,
                                             publish_to_client=True)
     pipeline.start()
