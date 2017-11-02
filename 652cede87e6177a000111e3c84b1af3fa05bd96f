@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5236597f_27b0d872",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-02T20:18:20Z",
+      "side": 1,
+      "message": "What if the value is rejected by the validation function and it is also not a StructuredObject?\n\nThis code, (and the code before this patch as well) would still add the value to the response as-is, defeating (apparently) the purpose of the validaton.\n\nstgao@ WDYT?",
+      "revId": "652cede87e6177a000111e3c84b1af3fa05bd96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3141560_3d369ffa",
         "filename": "appengine/findit/libs/structured_object.py",
         "patchSetId": 4
