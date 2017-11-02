@@ -1,0 +1,18 @@
+package: infra/luci_python/${platform}
+description: contents of luci-py
+builders:
+  - infra-continuous-mac-10.9-64
+  - infra-continuous-precise-32
+  - infra-continuous-precise-64
+  - infra-continuous-win-32
+  - infra-continuous-win-64
+root: ../../
+uses_python_env: true
+
+data:
+  - dir: "luci"
+    exclude:
+      - .*\.pyc
+
+  # Where to put info about installed package version.
+  - version_file: CIPD_VERSION.json
