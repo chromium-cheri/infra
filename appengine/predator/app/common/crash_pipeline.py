@@ -8,6 +8,7 @@ import traceback
 
 from google.appengine.ext import ndb
 
+from analysis import log_util
 from analysis.exceptions import PredatorError
 from analysis.type_enums import CrashClient
 from common import predator_for_chromecrash
@@ -19,6 +20,7 @@ from common.model.cracas_crash_analysis import CracasCrashAnalysis
 from common.model.crash_analysis import CrashAnalysis
 from common.model.crash_config import CrashConfig
 from common.model.fracas_crash_analysis import FracasCrashAnalysis
+from common.model.log import Log
 from gae_libs import appengine_util
 from gae_libs import pubsub_util
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
@@ -37,7 +39,8 @@ CLIENT_ID_TO_CRASH_ANALYSIS = {
 
 
 # TODO(http://crbug.com/659346): write complete coverage tests for this.
-def PredatorForClientID(client_id, get_repository, config): # pragma: no cover
+def PredatorForClientID(client_id, get_repository, config,
+                        log=None): # pragma: no cover
   """Construct a ``PredatorApp`` from a client id string specifying the class.
 
   We cannot pass PredatorApp objects to the various methods in
@@ -68,7 +71,7 @@ def PredatorForClientID(client_id, get_repository, config): # pragma: no cover
     raise ValueError('PredatorForClientID: '
         'unknown or unsupported client %s' % client_id)
 
-  return cls(get_repository, config)
+  return cls(get_repository, config, log=log)
 
 
 # Some notes about the classes below, for people who are not familiar
@@ -104,13 +107,14 @@ def PredatorForClientID(client_id, get_repository, config): # pragma: no cover
 # object and expect it to still be available in the ``finalized`` method.
 
 class CrashBasePipeline(BasePipeline):
-  def __init__(self, client_id, crash_identifiers):
+  def __init__(self, client_id, crash_identifiers, log=None):
     super(CrashBasePipeline, self).__init__(client_id, crash_identifiers)
     self._crash_identifiers = crash_identifiers
+    self._log = log
     self._predator = PredatorForClientID(
         client_id,
         CachedGitilesRepository.Factory(HttpClientAppengine()),
-        CrashConfig.Get())
+        CrashConfig.Get(), log=self._log)
 
   @property
   def client_id(self): # pragma: no cover
@@ -133,7 +137,8 @@ class CrashAnalysisPipeline(CrashBasePipeline):
   # ``was_aborted`` can't be altered directly.
   def _PutAbortedError(self):
     """Update the ndb.Model to indicate that this pipeline was aborted."""
-    logging.error('Aborted analysis for %s', repr(self._crash_identifiers))
+    log_util.error(self._log, 'PipelineAborted',
+                   'Aborted analysis for %s' % repr(self._crash_identifiers))
     analysis = self._predator.GetAnalysis(self._crash_identifiers)
     analysis.status = analysis_status.ERROR
     analysis.put()
@@ -221,8 +226,9 @@ class CrashWrapperPipeline(BasePipeline):
   because the ``run`` and ``finalized`` methods are executed in different
   processes.
   """
-  def __init__(self, client_id, crash_identifiers):
-    super(CrashWrapperPipeline, self).__init__(client_id, crash_identifiers)
+  def __init__(self, client_id, crash_identifiers, log=None):
+    super(CrashWrapperPipeline, self).__init__(
+        client_id, crash_identifiers, log=log)
     self._crash_identifiers = crash_identifiers
     self._client_id = client_id
 
