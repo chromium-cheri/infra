@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd5bcea9_3011f205",
+        "filename": "appengine/findit/model/swarming_task_queue_request.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-02T21:01:03Z",
+      "side": 1,
+      "message": "nit: add an empty line between each of these so it\u0027s easier to read which comment is for which field like you have in SwarmingTaskQueueState",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 15
+      },
+      "revId": "264d6a1592922df28054fefacdb46c75ede75cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39aac931_5adfe544",
+        "filename": "appengine/findit/services/swarming_task_queue.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-02T21:01:03Z",
+      "side": 1,
+      "message": "nit: remove 2 extra spaces",
+      "range": {
+        "startLine": 284,
+        "startChar": 2,
+        "endLine": 284,
+        "endChar": 4
+      },
+      "revId": "264d6a1592922df28054fefacdb46c75ede75cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
