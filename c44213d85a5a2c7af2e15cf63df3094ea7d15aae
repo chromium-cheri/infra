@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b34fd97_b97baed4",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-02T23:02:26Z",
+      "side": 1,
+      "message": "why not https://godoc.org/go.chromium.org/luci/common/auth#OAuthScopeEmail",
+      "revId": "c44213d85a5a2c7af2e15cf63df3094ea7d15aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
