@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72038157_4ab6bf6b",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-02T19:45:46Z",
+      "side": 1,
+      "message": "move this to flake_constants as DEFAULT_MAXIMUM_BUGS_TO_LOG_PER_DAY",
+      "range": {
+        "startLine": 26,
+        "startChar": 76,
+        "endLine": 26,
+        "endChar": 77
+      },
+      "revId": "eb43b089f93ca4bf01cde8083c7adc78523f6230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77362e4c_d821fa61",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-02T19:45:46Z",
+      "side": 1,
+      "message": "nit: this isn\u0027t clear if it\u0027s 2 bugs per day that get logged or updated or both, rename it something more informative",
+      "range": {
+        "startLine": 26,
+        "startChar": 55,
+        "endLine": 26,
+        "endChar": 73
+      },
+      "revId": "eb43b089f93ca4bf01cde8083c7adc78523f6230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6895c451_2b0d20d4",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-02T19:45:46Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 44
+      },
+      "revId": "eb43b089f93ca4bf01cde8083c7adc78523f6230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b9955d8_f0438ad0",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-02T19:45:46Z",
+      "side": 1,
+      "message": "This should be last IMO, since it\u0027ll also bail out if there\u0027s an existing bug already too",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 16
+      },
+      "revId": "eb43b089f93ca4bf01cde8083c7adc78523f6230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
