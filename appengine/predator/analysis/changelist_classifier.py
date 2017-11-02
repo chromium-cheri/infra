@@ -4,8 +4,8 @@
 
 import logging
 
+from analysis import log_util
 from analysis.linear.model import UnnormalizedLogLinearModel
-from analysis.log import Log
 from analysis.suspect import Suspect
 from analysis.suspect_filters import FilterIgnoredRevisions
 from analysis.suspect_filters import FilterLessLikelySuspects
@@ -58,8 +58,9 @@ class ChangelistClassifier(object):
       List of ``Suspect``s, sorted by probability from highest to lowest.
     """
     if not report.regression_range:
-      self.Log('warning', 'NoRegressionRange',
-               'Can\'t find culprits due to unavailable regression range.')
+      log_util.warning(
+          self.log, 'NoRegressionRange',
+          'Can\'t find culprits due to unavailable regression range.')
       return []
 
     suspects = self.GenerateSuspects(report)
@@ -76,8 +77,8 @@ class ChangelistClassifier(object):
       return [suspect]
 
     if not report.stacktrace:
-      self.Log(
-          'error', 'FailedToParseStacktrace',
+      log_util.error(
+          self.log, 'FailedToParseStacktrace',
           'Can\'t find culprits because Predator failed to parse stacktrace.')
       return []
 
@@ -85,14 +86,6 @@ class ChangelistClassifier(object):
 
   def SetLog(self, log):
     self.log = log
-
-  def Log(self, level, name, message):
-    """Logs into self.log if possible."""
-    if not self.log:
-      return
-
-    log_func = getattr(self.log, level)
-    log_func(name, message)
 
   def GenerateSuspects(self, report):
     """Generate all possible suspects for the reported crash.

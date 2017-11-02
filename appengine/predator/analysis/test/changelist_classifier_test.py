@@ -21,7 +21,6 @@ from analysis.linear.feature import MetaFeatureValue
 from analysis.linear.feature import WrapperMetaFeature
 from analysis.linear.weight import Weight
 from analysis.linear.weight import MetaWeight
-from analysis.log import Log
 from analysis.suspect import Suspect
 from analysis.stacktrace import CallStack
 from analysis.stacktrace import StackFrame
@@ -202,7 +201,7 @@ class ChangelistClassifierTest(AppengineTestCase):
     self.changelist_classifier(report)
     self.assertIsNone(self.changelist_classifier.log)
 
-    self.changelist_classifier.SetLog(Log())
+    self.changelist_classifier.SetLog(self.GetMockLog())
     self.changelist_classifier(report)
     self.assertEqual(self.changelist_classifier.log.ToDict(),
                      {
@@ -219,7 +218,7 @@ class ChangelistClassifierTest(AppengineTestCase):
     self.changelist_classifier(report)
     self.assertIsNone(self.changelist_classifier.log)
 
-    self.changelist_classifier.SetLog(Log())
+    self.changelist_classifier.SetLog(self.GetMockLog())
     self.changelist_classifier(report)
     self.assertEqual(self.changelist_classifier.log.ToDict(),
                      {
