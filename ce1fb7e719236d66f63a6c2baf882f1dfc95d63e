@@ -428,6 +428,30 @@
     },
     {
       "key": {
+        "uuid": "836fb9fc_20ba03bf",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-02T19:31:02Z",
+      "side": 1,
+      "message": "Yes, we\u0027ve owned switching SoM from using buildbot + CBE to Milo, logdog etc so far (with occasional help and code reviews from foundation team).",
+      "parentUuid": "d87566d9_2cad32c3",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a633847_169723c7",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
         "patchSetId": 4
