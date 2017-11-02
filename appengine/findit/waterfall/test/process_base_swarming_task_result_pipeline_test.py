@@ -13,6 +13,7 @@ from libs import analysis_status
 from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from model.wf_swarming_task import WfSwarmingTask
+from services import process_swarming_task_results
 from waterfall import swarming_util
 from waterfall.process_base_swarming_task_result_pipeline import (
     ProcessBaseSwarmingTaskResultPipeline)
@@ -179,6 +180,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
 
   def testMonitorSwarmingTaskTimeOut(self):
     # Override swarming config settings to force a timeout.
+    requested_iterations = 50
     override_swarming_settings = {'task_timeout_hours': -1}
     self.UpdateUnitTestConfigSettings('swarming_settings',
                                       override_swarming_settings)
@@ -199,14 +201,15 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
         self.builder_name,
         self.build_number,
         self.step_name,
+        requested_iterations,
         self.build_number,
         self.test_name,
         1,
         task_id='task_id1')
     pipeline.start_test()
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name, 'task_id1', self.build_number, self.test_name,
-                 1)
+                 self.step_name, requested_iterations, 'task_id1',
+                 self.build_number, self.test_name, 1)
     pipeline.callback(callback_params=pipeline.last_params)
     # Reload from ID to get all internal properties in sync.
     pipeline = ProcessFlakeSwarmingTaskResultPipeline.from_id(
@@ -223,6 +226,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     self.assertIsNone(task.tests_statuses)
 
   def testMonitorSwarmingTaskNotRunning(self):
+    requested_iterations = 10
     task = WfSwarmingTask.Create(self.master_name, self.builder_name,
                                  self.build_number, self.step_name)
     task.task_id = 'task_id2'
@@ -231,7 +235,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline = ProcessSwarmingTaskResultPipeline()
     pipeline.start_test()
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name)
+                 self.step_name, requested_iterations)
     # Reload from ID to get all internal properties in sync.
     pipeline = ProcessSwarmingTaskResultPipeline.from_id(pipeline.pipeline_id)
     pipeline.finalized()
@@ -255,6 +259,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
           'message': 'error'
       }))
   def testMonitorSwarmingTaskGetSwarmingTaskResultIdError(self, _):
+    requested_iterations = 10
     task = WfSwarmingTask.Create(self.master_name, self.builder_name,
                                  self.build_number, self.step_name)
     task.task_id = 'task_id2'
@@ -263,7 +268,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline = ProcessSwarmingTaskResultPipeline()
     pipeline.start_test()
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name)
+                 self.step_name, requested_iterations)
 
     self.assertEqual(analysis_status.ERROR, task.status)
     self.assertEqual(task.error, {'code': 1, 'message': 'error'})
@@ -280,6 +285,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
       'GetSwarmingTaskFailureLog',
       return_value=(_SAMPLE_FAILURE_LOG, None))
   def testMonitorSwarmingTaskGetSwarmingTaskResultIdErrorRecovered(self, *_):
+    requested_iterations = 10
     task = WfSwarmingTask.Create(self.master_name, self.builder_name,
                                  self.build_number, self.step_name)
     task.task_id = 'task_id1'
@@ -288,7 +294,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline = ProcessSwarmingTaskResultPipeline()
     pipeline.start_test()
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name)
+                 self.step_name, requested_iterations)
 
     self.assertEqual(analysis_status.COMPLETED, task.status)
     self.assertEqual(task.error, {'code': 1, 'message': 'error'})
@@ -301,6 +307,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
           'message': 'error'
       }))
   def testMonitorSwarmingTaskGetSwarmingTaskFailureLogError(self, _):
+    requested_iterations = 10
     task = WfSwarmingTask.Create(self.master_name, self.builder_name,
                                  self.build_number, self.step_name)
     task.task_id = 'task_id1'
@@ -309,7 +316,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline = ProcessSwarmingTaskResultPipeline()
     pipeline.start_test()
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name)
+                 self.step_name, requested_iterations)
 
     self.assertEqual(analysis_status.ERROR, task.status)
     self.assertEqual(task.error, {'code': 1, 'message': 'error'})
@@ -319,11 +326,12 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
                                  self.build_number, self.step_name)
     task.task_id = 'task_id3'
     task.put()
+    requested_iterations = 10
 
     pipeline = ProcessSwarmingTaskResultPipeline()
     pipeline.start_test()
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name)
+                 self.step_name, requested_iterations)
 
     self.assertEqual(analysis_status.ERROR, task.status)
     self.assertIsNotNone(task.error)
@@ -333,11 +341,12 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
                                  self.build_number, self.step_name)
     task.task_id = 'task_id3'
     task.put()
+    requested_iterations = 10
 
     pipeline = ProcessSwarmingTaskResultPipeline()
     pipeline.start_test()
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name)
+                 self.step_name, requested_iterations)
 
     self.assertEqual(analysis_status.ERROR, task.status)
     self.assertEqual(task.error, {
@@ -345,30 +354,8 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
         'message': 'outputs_ref is None'
     })
 
-  @mock.patch.object(
-      swarming_util,
-      'GetSwarmingTaskFailureLog',
-      return_value=({
-          'per_iteration_data': []
-      }, None))
-  def testMonitorSwarmingTaskWhereNoPerIterationData(self, _):
-    task = WfSwarmingTask.Create(self.master_name, self.builder_name,
-                                 self.build_number, self.step_name)
-    task.task_id = 'task_id5'
-    task.put()
-
-    pipeline = ProcessSwarmingTaskResultPipeline()
-    pipeline.start_test()
-    pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name)
-
-    self.assertEqual(analysis_status.ERROR, task.status)
-    self.assertEqual(task.error, {
-        'code': swarming_util.NO_PER_ITERATION_DATA,
-        'message': 'per_iteration_data is empty or missing'
-    })
-
   def testMonitorSwarmingTaskNotCompletedWithExitCode(self):
+    requested_iterations = 10
     task = WfSwarmingTask.Create(self.master_name, self.builder_name,
                                  self.build_number, self.step_name)
     task.task_id = 'task_id6'
@@ -377,7 +364,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline = ProcessSwarmingTaskResultPipeline()
     pipeline.start_test()
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name)
+                 self.step_name, requested_iterations)
 
     self.assertEqual(analysis_status.ERROR, task.status)
     self.assertEqual(task.error,
@@ -390,6 +377,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
       return_value=(_SAMPLE_FAILURE_LOG, None))
   def testProcessSwarmingTaskResultPipeline(self, _):
     # End to end test.
+    requested_iterations = 10
     task = WfSwarmingTask.Create(self.master_name, self.builder_name,
                                  self.build_number, self.step_name)
     task.task_id = 'task_id1'
@@ -398,7 +386,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline = ProcessSwarmingTaskResultPipeline()
     pipeline.start_test()
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name)
+                 self.step_name, requested_iterations)
     pipeline.callback(callback_params=pipeline.last_params)
     # Reload from ID to get all internal properties in sync.
     pipeline = ProcessSwarmingTaskResultPipeline.from_id(pipeline.pipeline_id)
@@ -428,6 +416,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
       return_value=(_SAMPLE_FAILURE_LOG, None))
   def testProcessSwarmingTaskResultPipelineSerializedCallback(self, _):
     # End to end test.
+    iterations = 7
     task = WfSwarmingTask.Create(self.master_name, self.builder_name,
                                  self.build_number, self.step_name)
     task.task_id = 'task_id1'
@@ -436,7 +425,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline = ProcessSwarmingTaskResultPipeline()
     pipeline.start_test()
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name)
+                 self.step_name, iterations)
     pipeline.callback(callback_params=json.dumps(pipeline.last_params))
     # Reload from ID to get all internal properties in sync.
     pipeline = ProcessSwarmingTaskResultPipeline.from_id(pipeline.pipeline_id)
@@ -462,6 +451,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
 
   def testMonitorSwarmingTaskStepNotExist(self):
     task_id = NO_TASK
+    requested_iterations = 10
 
     task = FlakeSwarmingTask.Create(self.master_name, self.builder_name,
                                     self.build_number, self.step_name,
@@ -475,10 +465,11 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
 
     pipeline = ProcessFlakeSwarmingTaskResultPipeline(
         self.master_name, self.builder_name, self.build_number, self.step_name,
-        task_id, self.build_number, self.test_name, 1)
+        requested_iterations, task_id, self.build_number, self.test_name, 1)
     pipeline.start_test()
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name, task_id, self.build_number, self.test_name, 1)
+                 self.step_name, requested_iterations, task_id,
+                 self.build_number, self.test_name, 1)
     # Reload from ID to get all internal properties in sync.
     pipeline = ProcessFlakeSwarmingTaskResultPipeline.from_id(
         pipeline.pipeline_id)
@@ -491,6 +482,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     self.assertIsNone(step_name_no_platform)
 
   def testMonitorSwarmingTaskBuildException(self):
+    requested_iterations = 10
     task_id = NO_TASK_EXCEPTION
 
     task = FlakeSwarmingTask.Create(self.master_name, self.builder_name,
@@ -507,12 +499,14 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline = ProcessFlakeSwarmingTaskResultPipeline()
     pipeline.start_test()
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name, task_id, self.build_number, self.test_name, 1)
+                 self.step_name, requested_iterations, task_id,
+                 self.build_number, self.test_name, 1)
 
     self.assertIsNone(task.task_id)
     self.assertFalse(task.has_valid_artifact)
 
   def testMonitorSwarmingTaskFailedToTriggerUndetectedError(self):
+    requested_iterations = 10
     task = FlakeSwarmingTask.Create(self.master_name, self.builder_name,
                                     self.build_number, self.step_name,
                                     self.test_name)
@@ -526,7 +520,8 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline = ProcessFlakeSwarmingTaskResultPipeline()
     pipeline.start_test()
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name, None, self.build_number, self.test_name, 1)
+                 self.step_name, requested_iterations, None, self.build_number,
+                 self.test_name, 1)
 
     self.assertIsNone(task.task_id)
     self.assertIsNotNone(task.error)
@@ -535,8 +530,13 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
       swarming_util,
       'GetSwarmingTaskFailureLog',
       return_value=(_SAMPLE_FAILURE_LOG, None))
-  def testProcessSwarmingTaskResultPipelineIdempotency(self, _):
+  @mock.patch.object(
+      process_swarming_task_results,
+      'CheckSwarmingTaskFailureLogForError',
+      return_value=None)
+  def testProcessSwarmingTaskResultPipelineIdempotency(self, *_):
     # End to end test.
+    iterations = 7
     task = WfSwarmingTask.Create(self.master_name, self.builder_name,
                                  self.build_number, self.step_name)
     task.task_id = 'task_id1'
@@ -546,9 +546,9 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline.start_test()
     # NB, run is called twice.
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name)
+                 self.step_name, iterations)
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name)
+                 self.step_name, iterations)
     pipeline.callback(callback_params=pipeline.last_params)
     # Reload from ID to get all internal properties in sync.
     pipeline = ProcessSwarmingTaskResultPipeline.from_id(pipeline.pipeline_id)
@@ -589,6 +589,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
       return_value=(_SAMPLE_FAILURE_LOG, None))
   def testProcessSwarmingTaskResultPipelineBackwardCompatibleCallback(self, _):
     # End to end test.
+    requested_iterations = 10
     task = WfSwarmingTask.Create(self.master_name, self.builder_name,
                                  self.build_number, self.step_name)
     task.task_id = 'task_id1'
@@ -597,7 +598,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline = ProcessSwarmingTaskResultPipeline()
     pipeline.start_test()
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name)
+                 self.step_name, requested_iterations)
     pipeline.callback(**pipeline.last_params)
     # Reload from ID to get all internal properties in sync.
     pipeline = ProcessSwarmingTaskResultPipeline.from_id(pipeline.pipeline_id)
