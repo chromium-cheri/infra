@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa6747a5_82722e55",
+        "filename": "recipes/recipes/gsutil_hello_world.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-11-02T00:10:36Z",
+      "side": 1,
+      "message": "I dunno what the name of the bucket should be.",
+      "range": {
+        "startLine": 25,
+        "startChar": 42,
+        "endLine": 25,
+        "endChar": 46
+      },
+      "revId": "1f7b90316a18a4b8283c1db875a8373218016d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
