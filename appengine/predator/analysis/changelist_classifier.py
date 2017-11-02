@@ -45,7 +45,7 @@ class ChangelistClassifier(object):
     # scores, which need to use information got from features like
     # ``confidence``.
     self._after_ranking_filters = [FilterLessLikelySuspects(_PROBABILITY_RATIO)]
-    self.log = None
+    self._log = None
 
   def __call__(self, report):
     """Finds changelists suspected of being responsible for the crash report.
@@ -59,7 +59,7 @@ class ChangelistClassifier(object):
     """
     if not report.regression_range:
       log_util.warning(
-          self.log, 'NoRegressionRange',
+          self._log, 'NoRegressionRange',
           'Can\'t find culprits due to unavailable regression range.')
       return []
 
@@ -78,14 +78,14 @@ class ChangelistClassifier(object):
 
     if not report.stacktrace:
       log_util.error(
-          self.log, 'FailedToParseStacktrace',
+          self._log, 'FailedToParseStacktrace',
           'Can\'t find culprits because Predator failed to parse stacktrace.')
       return []
 
     return self.FindSuspects(report, suspects)
 
   def SetLog(self, log):
-    self.log = log
+    self._log = log
 
   def GenerateSuspects(self, report):
     """Generate all possible suspects for the reported crash.

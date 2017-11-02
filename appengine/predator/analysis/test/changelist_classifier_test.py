@@ -199,11 +199,11 @@ class ChangelistClassifierTest(AppengineTestCase):
     mock_generate_suspects.return_value = [suspect, suspect]
     report = CrashReport(None, None, None, None, (None, None), None, None)
     self.changelist_classifier(report)
-    self.assertIsNone(self.changelist_classifier.log)
+    self.assertIsNone(self.changelist_classifier._log)
 
     self.changelist_classifier.SetLog(self.GetMockLog())
     self.changelist_classifier(report)
-    self.assertEqual(self.changelist_classifier.log.ToDict(),
+    self.assertEqual(self.changelist_classifier._log.ToDict(),
                      {
                          'error': {
                              'FailedToParseStacktrace':
@@ -216,11 +216,11 @@ class ChangelistClassifierTest(AppengineTestCase):
     """Tests that ``__call__`` log messages if regression range is None."""
     report = CrashReport(None, None, None, None, None, None, None)
     self.changelist_classifier(report)
-    self.assertIsNone(self.changelist_classifier.log)
+    self.assertIsNone(self.changelist_classifier._log)
 
     self.changelist_classifier.SetLog(self.GetMockLog())
     self.changelist_classifier(report)
-    self.assertEqual(self.changelist_classifier.log.ToDict(),
+    self.assertEqual(self.changelist_classifier._log.ToDict(),
                      {
                          'warning': {
                              'NoRegressionRange':

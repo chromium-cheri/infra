@@ -89,27 +89,24 @@ class PredatorForClusterfuzz(PredatorApp):
     return ClusterfuzzData(raw_crash_data, self._get_repository,
                            top_n_frames=self.client_config['top_n'])
 
-  def ResultMessageToClient(self, analysis):
+  def ResultMessageToClient(self, crash_identifiers):
     """Converts culprit into publishable result to client.
 
     Args:
-      analysis (ClusterfuzzAnalysis): The ClusterfuzzAnalysis entity which
-          contains the result.
+      crash_identifiers (dict): Dict containing identifiers that can uniquely
+        identify CrashAnalysis entity.
 
     Returns:
       A dict of the given ``crash_identifiers``, this model's
       ``client_id``, and a publishable version of this model's ``result``.
     """
-    result = copy.deepcopy(analysis.result)
-    result['feedback_url'] = analysis.feedback_url
+    message = super(PredatorForClusterfuzz, self).ResultMessageToClient(
+        crash_identifiers)
+    result = message['result']
     if 'regression_range' in result:
       del result['regression_range']
 
-    return {
-        'crash_identifiers': analysis.identifiers,
-        'client_id': self.client_id,
-        'result': result
-    }
+    return message
 
   def MessageToTryBot(self, analysis):
     """Gets log to push to try bot topic."""
@@ -145,14 +142,9 @@ class PredatorForClusterfuzz(PredatorApp):
 
   def PublishResult(self, crash_identifiers):
     """Publish results to clusterfuzz and try bot."""
+    self.PublishResultToClient(crash_identifiers)
+
     analysis = self.GetAnalysis(crash_identifiers)
-    if not analysis or analysis.failed:
-      logging.info('Can\'t publish results because analysis failed: %s',
-                   repr(crash_identifiers))
-      return
-
-    self.PublishResultToClient(analysis)
-
     supported_platforms = self.client_config['try_bot_supported_platforms']
     if not analysis.platform in supported_platforms:
       logging.info('Skipping testcase because %s is not a supported platform.'
