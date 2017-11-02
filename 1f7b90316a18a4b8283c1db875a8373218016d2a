@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0041fac7_8d2e0945",
+        "filename": "recipes/recipes/gsutil_hello_world.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-11-02T00:20:41Z",
+      "side": 1,
+      "message": "trailing whitespace, bad :)",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "1f7b90316a18a4b8283c1db875a8373218016d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa6747a5_82722e55",
         "filename": "recipes/recipes/gsutil_hello_world.py",
         "patchSetId": 1
@@ -13,6 +36,30 @@
       "writtenOn": "2017-11-02T00:10:36Z",
       "side": 1,
       "message": "I dunno what the name of the bucket should be.",
+      "range": {
+        "startLine": 25,
+        "startChar": 42,
+        "endLine": 25,
+        "endChar": 46
+      },
+      "revId": "1f7b90316a18a4b8283c1db875a8373218016d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8518b11e_c322444a",
+        "filename": "recipes/recipes/gsutil_hello_world.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-11-02T00:20:41Z",
+      "side": 1,
+      "message": "\u0027luci-playground\u0027\n\n(just created it in \u0027chromium-archive\u0027 project, which is a dump of our buckets).\n\nOur goal is:\n1. Run this recipes without a service account and observe \"Need to login\" error (or something), to confirm it doesn\u0027t pick up predeployed .boto\n2. Run it with some service account and observe it failing with \"Access denied\"\n3. Add the account to the bucket ACL, and observer the recipe succeeding.",
+      "parentUuid": "fa6747a5_82722e55",
       "range": {
         "startLine": 25,
         "startChar": 42,
