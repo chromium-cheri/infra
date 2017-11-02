@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3141560_3d369ffa",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-02T19:49:19Z",
+      "side": 1,
+      "message": "nit: how about \"Serialize sub objects as well\" or something?",
+      "range": {
+        "startLine": 291,
+        "startChar": 6,
+        "endLine": 291,
+        "endChar": 36
+      },
+      "revId": "652cede87e6177a000111e3c84b1af3fa05bd96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
