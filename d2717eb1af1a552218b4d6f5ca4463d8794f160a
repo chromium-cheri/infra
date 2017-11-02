@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfc334a3_17e706a9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-02T19:02:04Z",
+      "side": 1,
+      "message": "i think it should be \"buildbot\" not \"build_bot\"",
+      "range": {
+        "startLine": 90,
+        "startChar": 29,
+        "endLine": 90,
+        "endChar": 38
+      },
+      "revId": "d2717eb1af1a552218b4d6f5ca4463d8794f160a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

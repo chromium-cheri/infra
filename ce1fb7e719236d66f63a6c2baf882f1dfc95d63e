@@ -356,6 +356,30 @@
     },
     {
       "key": {
+        "uuid": "4738be09_c0eee464",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-02T19:02:04Z",
+      "side": 1,
+      "message": "no, project is a project id. Project ids are defined in https://chrome-internal.googlesource.com/infradata/config/+/master/configs/luci-config/projects.cfg\nand pretty much never change.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/688479\nadded a proto for a luci-config config file. I assume this work will be continued.\nThe way to fetch them is to call https://godoc.org/go.chromium.org/luci/common/config#Interface.GetProjectConfigs\nwhich returns Config structs where each has ConfigSet field which will have format \"projects/\u003cproject id\u003e\", so SOM will have project id.\n\nmaster and project are not 1:1. They are M:1. I am not sure why would you want to have master field if you have project field. A tuple (project, builder) uniquely identifies a builder.\n\nMaking the field specific to Buildbot is better than before, but it also implies that a migration would need to be done later when we actually switch to LUCI. Usually migrating clients to LUCI ends up a responsibility for the foundation team and we have LOT of such tasks on our plate, so I\u0027d really appreciate if this schema is compatible wit LUCI from the start. FWIU, just replacing master field with project would make it compatible enough so that we won\u0027t have to migrate later.",
+      "parentUuid": "4d40e64d_a06fa66e",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "ce1fb7e719236d66f63a6c2baf882f1dfc95d63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a633847_169723c7",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
         "patchSetId": 4
