@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "987f8a52_0933d8b9",
+        "filename": "appengine/findit/services/process_swarming_task_results.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-02T20:57:48Z",
+      "side": 1,
+      "message": "If it\u0027s alright with you I would actually prefer you base yours off this one, which takes care of some of the comments I left on your CL and should be reusable for both process_base_swarming_task_result_pipeline and your taskqueue. There shouldn\u0027t be conflicts for now, since I named this file process_swarming_task_results.py instead of process_swarming_results.py",
+      "parentUuid": "16e6a832_03471d62",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 39
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d39e03d_ac620b00",
         "filename": "appengine/findit/services/process_swarming_task_results.py",
         "patchSetId": 4
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "d577dd54_ccf64ba4",
+        "filename": "appengine/findit/services/process_swarming_task_results.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-02T20:57:48Z",
+      "side": 1,
+      "message": "This function is to deduce an error which is passed to the pipeline to handle. The whole point of moving this here was exactly to move the logic outside of the pipeline itself, which should only check for any error at all. This module is in fact meant to do json response \u003c--\u003e swarming task which the pipeline should not need to know about, so I will leave this as is.",
+      "parentUuid": "f16ad22d_6b72efaa",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 5
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a24ca23_cc62ff2c",
         "filename": "appengine/findit/services/test/process_swarming_task_results_test.py",
         "patchSetId": 4
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "1f122744_efb49a3e",
+        "filename": "appengine/findit/services/test/process_swarming_task_results_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-02T20:57:48Z",
+      "side": 1,
+      "message": "See my other comment, I would actually prefer you base your CL off this one due to it\u0027s already addressing the comments I left on your CL. There shouldn\u0027t be merge conflicts since I purposely named the file pair slightly differently",
+      "parentUuid": "7a24ca23_cc62ff2c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 68
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f17f95e_9c14f5b6",
         "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
         "patchSetId": 4
@@ -105,6 +177,30 @@
       "writtenOn": "2017-11-02T20:15:14Z",
       "side": 1,
       "message": "I would say this is fundamentally something we should do in the calling layers. If we have enough data to create the task, we shouldn\u0027t really care about the context from which it was called from.",
+      "range": {
+        "startLine": 243,
+        "startChar": 8,
+        "endLine": 243,
+        "endChar": 71
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "811c6a7b_1dbc8de1",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-02T20:57:48Z",
+      "side": 1,
+      "message": "The problem here is wf_swarming_task doesn\u0027t have test_name, as wf swarming tasks run several tests depending on what failed. The alternative is to create this callback in process_flake_swarming_task_result_pipeline as well, but with this 1-line difference I think it\u0027s better just to leave this here. I agree this is nonideal but the cost of doing it right for this 1 variable I think would lead to a lot more headache than it accomplishes",
+      "parentUuid": "4f17f95e_9c14f5b6",
       "range": {
         "startLine": 243,
         "startChar": 8,
