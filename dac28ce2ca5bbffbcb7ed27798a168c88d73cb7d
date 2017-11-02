@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16e6a832_03471d62",
+        "filename": "appengine/findit/services/process_swarming_task_results.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-02T20:15:14Z",
+      "side": 1,
+      "message": "Can you set your upstream to this cl: https://chromium-review.googlesource.com/c/infra/infra/+/745401 and match the naming there so we don\u0027t have merge conflicts from creating the same files?",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 39
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d39e03d_ac620b00",
+        "filename": "appengine/findit/services/process_swarming_task_results.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-02T20:15:14Z",
+      "side": 1,
+      "message": "I have already implemented this function for taskqueue, might want to set your upstream if you need something like that.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f16ad22d_6b72efaa",
+        "filename": "appengine/findit/services/process_swarming_task_results.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-02T20:15:14Z",
+      "side": 1,
+      "message": "This seems like it could be handled differently. When we get the raw data back we should just populate a flake swarming task with the data we get back. If there\u0027s critical information missing from the swarming task, then that\u0027s an error that should be handled by the service that\u0027s converting from json response \u003c--\u003e swarming task. If there\u0027s an iteration mismatch, it should be handled by the calling pipelines.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 5
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a24ca23_cc62ff2c",
+        "filename": "appengine/findit/services/test/process_swarming_task_results_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-02T20:15:14Z",
+      "side": 1,
+      "message": "I just created this pair of files (I think it was process_swarming_results.py) we should use that. I have this functionality written as well, but I\u0027d need to split the function up.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 68
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f17f95e_9c14f5b6",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-02T20:15:14Z",
+      "side": 1,
+      "message": "I would say this is fundamentally something we should do in the calling layers. If we have enough data to create the task, we shouldn\u0027t really care about the context from which it was called from.",
+      "range": {
+        "startLine": 243,
+        "startChar": 8,
+        "endLine": 243,
+        "endChar": 71
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
