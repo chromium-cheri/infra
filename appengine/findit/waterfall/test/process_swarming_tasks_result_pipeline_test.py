@@ -2,12 +2,9 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import mock
-
 from common import constants
 from common.waterfall import failure_type
 from gae_libs.pipeline_wrapper import pipeline_handlers
-from waterfall import process_swarming_tasks_result_pipeline
 from waterfall.process_swarming_task_result_pipeline import (
     ProcessSwarmingTaskResultPipeline)
 from waterfall.process_swarming_tasks_result_pipeline import (
@@ -25,6 +22,8 @@ class ProcessSwarmingTasksResultPipelineTest(wf_testcase.WaterfallTestCase):
     builder_name = 'b'
     build_number = 1
     step_name = 'a on platform'
+    requested_iterations = wf_testcase._DEFAULT_SWARMING_SETTINGS[
+        'iterations_to_rerun']
     failure_info = {
         'parent_mastername': None,
         'parent_buildername': None,
@@ -65,7 +64,10 @@ class ProcessSwarmingTasksResultPipelineTest(wf_testcase.WaterfallTestCase):
 
     self.MockPipeline(
         ProcessSwarmingTaskResultPipeline, [],
-        expected_args=[master_name, builder_name, build_number, step_name],
+        expected_args=[
+            master_name, builder_name, build_number, step_name,
+            requested_iterations
+        ],
         expected_kwargs={})
 
     self.MockPipeline(

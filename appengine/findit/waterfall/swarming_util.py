@@ -65,6 +65,9 @@ NO_PER_ITERATION_DATA = 310
 # Unable to retrieve output json.
 NO_OUTPUT_JSON = 320
 
+# Mismatch between iterations ran and results
+PER_ITERATION_DATA_MISMATCH = 330
+
 # Other/miscellaneous error codes.
 UNKNOWN = 1000
 
