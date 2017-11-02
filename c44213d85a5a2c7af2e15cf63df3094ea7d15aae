@@ -16,6 +16,24 @@
       "revId": "c44213d85a5a2c7af2e15cf63df3094ea7d15aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a37d043f_75557d8d",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-11-02T23:04:09Z",
+      "side": 1,
+      "message": "For uniformity. It looks odd to reference once scope using full string and another via a constant in some distant package.",
+      "parentUuid": "7b34fd97_b97baed4",
+      "revId": "c44213d85a5a2c7af2e15cf63df3094ea7d15aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
