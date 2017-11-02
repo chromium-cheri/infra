@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5e1df86f_4007198d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-02T22:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a352f3c6_01d0ed4c",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 53
+      },
+      "revId": "50114af932b20ec8e8d3d6725a226dac9d224f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbf49e0a_96e3b7d9",
         "filename": "infra/tools/dockerbuild/platform.py",
         "patchSetId": 3
@@ -48,6 +72,54 @@
     },
     {
       "key": {
+        "uuid": "a4a76f93_ef7a79a4",
+        "filename": "infra/tools/dockerbuild/platform.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-02T22:31:45Z",
+      "side": 1,
+      "message": "Well, it\u0027s just cosmetic now. This will let us generate wheels and copy them onto \"armv9l\" platforms without having to do anything. We need to update this list when BOTH of the following are true:\n- We\u0027re using \"dockerbuild\" to generate wheels for non-CIPD/vpython purposes.\n- We\u0027re generating for a new architecture that is compatible with an existing architecture.\n\nThis seems rare to me, so I think we don\u0027t have to update this ever again if we don\u0027t want to. TBH I suspect the only time it will be updated is if a user encounters the above situation and is actively doing stuff, in which case adding a new platform is pretty easy and much less confusing than having to universalize a generated wheel. *shrug*",
+      "parentUuid": "cbf49e0a_96e3b7d9",
+      "range": {
+        "startLine": 56,
+        "startChar": 59,
+        "endLine": 56,
+        "endChar": 71
+      },
+      "revId": "50114af932b20ec8e8d3d6725a226dac9d224f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f533152_d8b4303f",
+        "filename": "infra/tools/dockerbuild/platform.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-02T22:31:45Z",
+      "side": 1,
+      "message": "Well, it\u0027s just cosmetic now. This will let us generate wheels and copy them onto \"armv9l\" platforms without having to do anything. We need to update this list when BOTH of the following are true:\n- We\u0027re using \"dockerbuild\" to generate wheels for non-CIPD/vpython purposes.\n- We\u0027re generating for a new architecture that is compatible with an existing architecture.\n\nThis seems rare to me, so I think we don\u0027t have to update this ever again if we don\u0027t want to. TBH I suspect the only time it will be updated is if a user encounters the above situation and is actively doing stuff, in which case adding a new platform is pretty easy and much less confusing than having to universalize a generated wheel. *shrug*",
+      "parentUuid": "cbf49e0a_96e3b7d9",
+      "range": {
+        "startLine": 56,
+        "startChar": 59,
+        "endLine": 56,
+        "endChar": 71
+      },
+      "revId": "50114af932b20ec8e8d3d6725a226dac9d224f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "599b6b11_6689ebc0",
         "filename": "infra/tools/dockerbuild/platform.py",
         "patchSetId": 3
@@ -59,6 +131,54 @@
       "writtenOn": "2017-11-02T22:26:06Z",
       "side": 1,
       "message": "? why? I don\u0027t believe we have any fleet bots \u003c 10, and apple hasn\u0027t supported it for years.",
+      "range": {
+        "startLine": 160,
+        "startChar": 21,
+        "endLine": 160,
+        "endChar": 38
+      },
+      "revId": "50114af932b20ec8e8d3d6725a226dac9d224f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2d1bee9_faa12255",
+        "filename": "infra/tools/dockerbuild/platform.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-02T22:31:45Z",
+      "side": 1,
+      "message": "b/c it\u0027s as close to \"universal\" as I can get while still declaring \"macosx\" :) Only relevant when above comment applies, but when/if it ever does, it\u0027s one fewer thing to have to care about.",
+      "parentUuid": "599b6b11_6689ebc0",
+      "range": {
+        "startLine": 160,
+        "startChar": 21,
+        "endLine": 160,
+        "endChar": 38
+      },
+      "revId": "50114af932b20ec8e8d3d6725a226dac9d224f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32b2b3fe_ec1d2390",
+        "filename": "infra/tools/dockerbuild/platform.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-02T22:31:45Z",
+      "side": 1,
+      "message": "b/c it\u0027s as close to \"universal\" as I can get while still declaring \"macosx\" :) Only relevant when above comment applies, but when/if it ever does, it\u0027s one fewer thing to have to care about.",
+      "parentUuid": "599b6b11_6689ebc0",
       "range": {
         "startLine": 160,
         "startChar": 21,
