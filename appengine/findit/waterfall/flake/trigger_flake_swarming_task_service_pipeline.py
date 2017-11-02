@@ -2,8 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import logging
-
 from common.findit_http_client import FinditHttpClient
 from common import constants
 from gae_libs import appengine_util
@@ -57,5 +55,5 @@ class TriggerFlakeSwarmingTaskServicePipeline(BasePipeline):
           master_name, builder_name, build_number, step_name, [test_name],
           iterations_to_rerun)
       yield ProcessFlakeSwarmingTaskResultPipeline(
-          master_name, builder_name, build_number, step_name, task_id, None,
-          test_name, None)
+          master_name, builder_name, build_number, step_name,
+          iterations_to_rerun, task_id, None, test_name, None)

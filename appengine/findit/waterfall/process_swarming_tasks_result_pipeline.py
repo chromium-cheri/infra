@@ -6,6 +6,7 @@ from gae_libs.pipeline_wrapper import BasePipeline
 
 from common.waterfall import failure_type
 from services.test_failure import ci_test_failure
+from waterfall import waterfall_config
 from waterfall.process_swarming_task_result_pipeline import (
     ProcessSwarmingTaskResultPipeline)
 from waterfall.update_analysis_with_flake_info_pipeline import (
@@ -24,13 +25,16 @@ class ProcessSwarmingTasksResultPipeline(BasePipeline):
     if not build_completed or failure_info['failure_type'] != failure_type.TEST:
       return
 
+    iterations = waterfall_config.GetSwarmingSettings().get(
+        'iterations_to_rerun')
+
     for step_name, step_failure in failure_info['failed_steps'].iteritems():
       step_has_first_time_failure = ci_test_failure.AnyTestHasFirstTimeFailure(
           step_failure.get('tests', {}), build_number)
       if not step_has_first_time_failure:
         continue
       task_result = yield ProcessSwarmingTaskResultPipeline(
-          master_name, builder_name, build_number, step_name)
+          master_name, builder_name, build_number, step_name, iterations)
       task_results.append(task_result)
 
     yield UpdateAnalysisWithFlakeInfoPipeline(master_name, builder_name,
