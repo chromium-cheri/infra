@@ -8,12 +8,26 @@ import logging
 
 from common import constants
 from common import crash_pipeline
+from common.model.log import Log
 from common.model.crash_config import CrashConfig
 from gae_libs import appengine_util
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from gae_libs.handlers.base_handler import BaseHandler
 from gae_libs.handlers.base_handler import Permission
 from gae_libs.http.http_client_appengine import HttpClientAppengine
+
+
+def GetLog(identifiers):
+  """Get Log entity for identifiers."""
+  log = Log.Get(identifiers)
+  if log:
+    # If this is a redo, clean up previous logs.
+    log.Reset()
+    return log
+
+  log = Log.Create(identifiers)
+  log.put()
+  return log
 
 
 class CrashHandler(BaseHandler):
@@ -99,7 +113,8 @@ def NeedNewAnalysis(json_crash_data):
   predator_client = crash_pipeline.PredatorForClientID(
       json_crash_data['client_id'],
       CachedGitilesRepository.Factory(HttpClientAppengine()),
-      CrashConfig.Get())
+      CrashConfig.Get(),
+      log=GetLog(json_crash_data['crash_identifiers']))
   crash_data = predator_client.GetCrashData(json_crash_data)
   return predator_client.NeedsNewAnalysis(crash_data), crash_data
 
@@ -120,7 +135,8 @@ def StartNewAnalysis(client_id, identifiers):
   # because it is not JSON-serializable (and there's no way to make it such,
   # since JSON-serializability is defined by JSON-encoders rather than
   # as methods on the objects being encoded).
-  pipeline = crash_pipeline.CrashWrapperPipeline(client_id, identifiers)
+  pipeline = crash_pipeline.CrashWrapperPipeline(
+      client_id, identifiers, log=GetLog(identifiers))
   # Attribute defined outside __init__ - pylint: disable=W0201
   pipeline.target = appengine_util.GetTargetNameForModule(
       constants.CRASH_BACKEND[client_id])

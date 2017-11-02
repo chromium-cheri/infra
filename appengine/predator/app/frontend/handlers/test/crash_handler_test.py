@@ -21,6 +21,7 @@ from common.predator_app import PredatorApp
 from common.predator_for_chromecrash import PredatorForFracas
 from common.model.crash_analysis import CrashAnalysis
 from common.model.crash_config import CrashConfig
+from common.model.log import Log
 from frontend.handlers import crash_handler
 from libs import analysis_status
 from libs.gitiles import gitiles_repository
@@ -118,3 +119,20 @@ class CrashHandlerTest(AppengineTestCase):
 
       self.test_app.post_json('/_ah/push-handlers/crash/clusterfuzz',
                               request_json_data)
+
+  def testGetLogCreateLog(self):
+    """Tests ``GetLog`` function create log for crash if necessary."""
+    identifiers = {'id': '123'}
+    crash_handler.GetLog(identifiers)
+    self.assertIsNotNone(Log.Get(identifiers))
+
+  def testGetLogResetLog(self):
+    """Tests ``GetLog`` function reset log for crash."""
+    identifiers = {'id': '123'}
+    log = Log.Create(identifiers)
+    log.info('info_name', 'This is a dummy info.')
+
+    result = crash_handler.GetLog(identifiers)
+    self.assertEqual(result.info_logs, {})
+    self.assertEqual(result.warning_logs, {})
+    self.assertEqual(result.error_logs, {})

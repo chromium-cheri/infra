@@ -41,7 +41,37 @@ DUMMY_CHANGELOG = ChangeLog.FromDict({
 })
 
 
-class AnalysisTestCase(BaseTestCase):  #pragma: no cover.
+class MockLog(object):  # pragma: no cover
+
+  def __init__(self):
+    self.info_logs = {}
+    self.warning_logs = {}
+    self.error_logs = {}
+
+  def info(self, name, message):
+    self.info_logs.update({name: message})
+
+  def warning(self, name, message):
+    self.warning_logs.update({name: message})
+
+  def error(self, name, message):
+    self.error_logs.update({name: message})
+
+  def ToDict(self):
+    log = {}
+    if self.info_logs:
+      log['info'] = self.info_logs
+
+    if self.warning_logs:
+      log['warning'] = self.warning_logs
+
+    if self.error_logs:
+      log['error'] = self.error_logs
+
+    return log
+
+
+class AnalysisTestCase(BaseTestCase):  # pragma: no cover.
 
   def _VerifyTwoStackFramesEqual(self, frame1, frame2):
     self.assertIsNotNone(frame1, "the first frame is unexpectedly missing")
@@ -142,3 +172,6 @@ class AnalysisTestCase(BaseTestCase):  #pragma: no cover.
     if client_id is not None: # pragma: no cover
       crash_data['client_id'] = client_id
     return crash_data
+
+  def GetMockLog(self):
+    return MockLog()
