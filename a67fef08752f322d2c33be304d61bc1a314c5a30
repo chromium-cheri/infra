@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4db23f81_13bfb552",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-02T00:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27fcbc05_7578306d",
+      "range": {
+        "startLine": 292,
+        "startChar": 35,
+        "endLine": 292,
+        "endChar": 51
+      },
+      "revId": "a67fef08752f322d2c33be304d61bc1a314c5a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5372b143_8b4dbbb1",
         "filename": "appengine/findit/libs/structured_object.py",
         "patchSetId": 1
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "1d0f3f69_3c8a8754",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-02T00:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5372b143_8b4dbbb1",
+      "range": {
+        "startLine": 297,
+        "startChar": 12,
+        "endLine": 297,
+        "endChar": 28
+      },
+      "revId": "a67fef08752f322d2c33be304d61bc1a314c5a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17a65295_0348b20c",
         "filename": "appengine/findit/libs/structured_object.py",
         "patchSetId": 1
@@ -116,6 +164,30 @@
       "revId": "a67fef08752f322d2c33be304d61bc1a314c5a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "735f305b_245c7333",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-02T00:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17a65295_0348b20c",
+      "range": {
+        "startLine": 309,
+        "startChar": 20,
+        "endLine": 309,
+        "endChar": 36
+      },
+      "revId": "a67fef08752f322d2c33be304d61bc1a314c5a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
