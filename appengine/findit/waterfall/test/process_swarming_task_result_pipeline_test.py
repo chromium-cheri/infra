@@ -37,6 +37,8 @@ class ProcessSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     self.mock(swarming_util, 'GetSwarmingTaskFailureLog',
               self._MockedGetSwarmingTaskFailureLog)
 
+    requested_iterations = 10
+
     task = WfSwarmingTask.Create(self.master_name, self.builder_name,
                                  self.build_number, self.step_name)
     task.task_id = 'task_id1'
@@ -83,7 +85,7 @@ class ProcessSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline = ProcessSwarmingTaskResultPipeline()
     pipeline.start_test()
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name)
+                 self.step_name, requested_iterations)
     pipeline.callback(callback_params=pipeline.last_params)
     # Reload from ID to get all internal properties in sync.
     pipeline = ProcessSwarmingTaskResultPipeline.from_id(pipeline.pipeline_id)
@@ -108,7 +110,7 @@ class ProcessSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual('abc_tests', task.canonical_step_name)
 
   def testProcessSwarmingTaskResultPipelineTaskNotRunning(self):
-
+    requested_iterations = 10
     task = WfSwarmingTask.Create(self.master_name, self.builder_name,
                                  self.build_number, self.step_name)
     task.task_id = 'task_id2'
@@ -117,7 +119,7 @@ class ProcessSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline = ProcessSwarmingTaskResultPipeline()
     pipeline.start_test()
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name)
+                 self.step_name, requested_iterations)
     pipeline.callback(callback_params=pipeline.last_params)
     # Reload from ID to get all internal properties in sync.
     pipeline = ProcessSwarmingTaskResultPipeline.from_id(pipeline.pipeline_id)

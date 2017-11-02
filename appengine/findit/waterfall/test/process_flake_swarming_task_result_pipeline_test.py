@@ -5,7 +5,6 @@
 import datetime
 import mock
 
-from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from libs import analysis_status
 from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
@@ -64,6 +63,7 @@ class ProcessFlakeSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
       build_util, 'GetBuildInfo', return_value=BuildInfo('m', 'b', 123))
   def testProcessFlakeSwarmingTaskResultPipeline(self, *_):
     # End to end test.
+    requested_iterations = 10
     task = FlakeSwarmingTask.Create(self.master_name, self.builder_name,
                                     self.build_number, self.step_name,
                                     self.test_name)
@@ -78,8 +78,8 @@ class ProcessFlakeSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline = ProcessFlakeSwarmingTaskResultPipeline()
     pipeline.start_test()
     pipeline.run(self.master_name, self.builder_name, self.build_number,
-                 self.step_name, 'task_id1', self.build_number, self.test_name,
-                 analysis.version_number)
+                 self.step_name, requested_iterations, 'task_id1',
+                 self.build_number, self.test_name, analysis.version_number)
     pipeline.callback(callback_params=pipeline.last_params)
     # Reload from ID to get all internal properties in sync.
     pipeline = ProcessFlakeSwarmingTaskResultPipeline.from_id(

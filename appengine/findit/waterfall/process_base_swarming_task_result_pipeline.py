@@ -15,6 +15,8 @@ from common.findit_http_client import FinditHttpClient
 from gae_libs import appengine_util
 from gae_libs.pipeline_wrapper import BasePipeline
 from libs import analysis_status
+from model.flake.flake_swarming_task import FlakeSwarmingTask
+from services import process_swarming_task_results
 from waterfall import swarming_util
 from waterfall import waterfall_config
 from waterfall.trigger_base_swarming_task_pipeline import NO_TASK
@@ -100,8 +102,9 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
   def finalized(self, *args, **kwargs):
     try:
       task_id = self.kwargs.get('task_id')
-      if not task_id and len(self.args) > 4:
-        task_id = self.args[4]
+      print self.args
+      if not task_id and len(self.args) > 5:
+        task_id = self.args[5]
       if task_id and task_id.lower() not in (NO_TASK, NO_TASK_EXCEPTION):
         taskqueue.Queue(
             constants.WATERFALL_ANALYSIS_QUEUE).delete_tasks_by_name(
@@ -140,6 +143,7 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
 
     step_name = callback_params['step_name']
     call_args = callback_params['call_args']
+    requested_iterations = callback_params['requested_iterations']
     deadline = callback_params['deadline']
     server_query_interval_seconds = callback_params[
         'server_query_interval_seconds']
@@ -179,6 +183,7 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
         self.last_params = {
             'task_id': task_id,
             'step_name': step_name,
+            'requested_iterations': requested_iterations,
             'call_args': call_args,
             'deadline': deadline,
             'server_query_interval_seconds': server_query_interval_seconds,
@@ -236,22 +241,14 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
         output_json, error = swarming_util.GetSwarmingTaskFailureLog(
             outputs_ref, self.HTTP_CLIENT)
 
-        if error or not output_json:
-          task.status = analysis_status.ERROR
-          task.error = error or {
-              'code': swarming_util.NO_OUTPUT_JSON,
-              'message': 'output_json is None',
-          }
-          task.put()
-          check_task_completion()
-          return
+        test_name = task.test_name if type(task) is FlakeSwarmingTask else None
+        error = error or (
+            process_swarming_task_results.CheckSwarmingTaskFailureLogForError(
+                output_json, test_name, requested_iterations))
 
-        if not output_json.get('per_iteration_data'):
+        if error:
           task.status = analysis_status.ERROR
-          task.error = {
-              'code': swarming_util.NO_PER_ITERATION_DATA,
-              'message': 'per_iteration_data is empty or missing'
-          }
+          task.error = error
           task.put()
           check_task_completion()
           return
@@ -270,7 +267,7 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
         task.error = {'code': code, 'message': message}
         task.put()
 
-        logging.error('Swarming task stopped with status: %s' % task_state)
+        logging.error('Swarming task stopped with status: %s', task_state)
 
       tags = data.get('tags', {})
       priority_str = swarming_util.GetTagValue(tags, 'priority')
@@ -292,6 +289,7 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
           builder_name,
           build_number,
           step_name,
+          requested_iterations,
           task_id=None,
           *args):
     """Monitors a swarming task.
@@ -301,6 +299,8 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
       builder_name (str): The builder name.
       build_number (str): The build number.
       step_name (str): The failed test step name.
+      requested_iterations (int): The number of iterations the task is expected
+          to perform.
       task_id (str): The task id to query the swarming server on the progresss
         of a swarming task.
     """
@@ -350,6 +350,7 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
     self.last_params = {
         'task_id': task_id,
         'step_name': step_name,
+        'requested_iterations': requested_iterations,
         'call_args': call_args,
         'deadline': deadline,
         'server_query_interval_seconds': server_query_interval_seconds,
