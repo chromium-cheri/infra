@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1be14a5d_dd9efe79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-02T23:29:45Z",
+      "side": 1,
+      "message": "buildbot slaves\nbecause on swarmbots we definitely don\u0027t need this package.",
+      "range": {
+        "startLine": 10,
+        "startChar": 61,
+        "endLine": 10,
+        "endChar": 65
+      },
+      "revId": "171f280e24ad3600fe5fe9f07516e2a66a97dc07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1085b4b_009195af",
+        "filename": "build/packages/luci_python.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-02T23:29:45Z",
+      "side": 1,
+      "message": "can you add a TODO to delete this file once chromium migrates to LUCI?\nand also explanation from your description why this file is necessary.",
+      "revId": "171f280e24ad3600fe5fe9f07516e2a66a97dc07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2aaf27e_2bfc6158",
+        "filename": "build/packages/luci_python.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-02T23:29:45Z",
+      "side": 1,
+      "message": "how about swarming-dimensions?",
+      "range": {
+        "startLine": 1,
+        "startChar": 15,
+        "endLine": 1,
+        "endChar": 26
+      },
+      "revId": "171f280e24ad3600fe5fe9f07516e2a66a97dc07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4119c4c_979fedee",
+        "filename": "build/packages/luci_python.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-02T23:29:45Z",
+      "side": 1,
+      "message": "I think you want trusty as well.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 31
+      },
+      "revId": "171f280e24ad3600fe5fe9f07516e2a66a97dc07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3187638a_9e55375e",
+        "filename": "build/packages/luci_python.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-02T23:29:45Z",
+      "side": 1,
+      "message": "this is wasteful, but I personally don\u0027t not care :)",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "171f280e24ad3600fe5fe9f07516e2a66a97dc07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
