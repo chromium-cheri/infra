@@ -15,6 +15,7 @@ from common import crash_pipeline
 from common.appengine_testcase import AppengineTestCase
 from common.predator_for_chromecrash import PredatorForFracas
 from common.model.fracas_crash_analysis import FracasCrashAnalysis
+from common.model.log import Log
 from gae_libs.pipeline_wrapper import pipeline_handlers
 from libs import analysis_status
 from libs.gitiles.change_log import ChangeLog
@@ -36,6 +37,23 @@ class CrashAnalysisPipelineTest(AppengineTestCase):
     pipeline._PutAbortedError()
     analysis = FracasCrashAnalysis.Get(crash_identifiers)
     self.assertEqual(analysis_status.ERROR, analysis.status)
+
+  def testGetLogCreateLog(self):
+    """Tests ``GetLog`` function create log for crash if necessary."""
+    identifiers = {'id': '123'}
+    crash_pipeline.GetLog(identifiers)
+    self.assertIsNotNone(Log.Get(identifiers))
+
+  def testGetLogResetLog(self):
+    """Tests ``GetLog`` function reset log for crash."""
+    identifiers = {'id': '123'}
+    log = Log.Create(identifiers)
+    log.info('info_name', 'This is a dummy info.')
+
+    result = crash_pipeline.GetLog(identifiers)
+    self.assertEqual(result.info_logs, {})
+    self.assertEqual(result.warning_logs, {})
+    self.assertEqual(result.error_logs, {})
 
   @mock.patch('analysis.predator.Predator._FindCulprit')
   def testFindCulpritFails(self, mock_find_culprit):
