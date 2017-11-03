@@ -34,6 +34,24 @@
       "revId": "033313d3730a45204717dcc8e8b02d0781334883",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8261d6b4_2137e763",
+        "filename": "appengine/findit/pipelines/test_failure/revert_and_notify_test_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-03T00:40:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1806cf9d_9b497fa6",
+      "revId": "033313d3730a45204717dcc8e8b02d0781334883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
