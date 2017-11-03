@@ -142,6 +142,30 @@
       "revId": "dd85ead05e3cdeef2ad3ee5c4ba0bc5937e8fea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f332784e_52335146",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-03T16:33:45Z",
+      "side": 1,
+      "message": "Is anyone already working on inferring schema from proto? I\u0027m getting errors trying to upload event protos that have snake_case fields because biqquery.InferSchema is converting them to \"snakecase\". I started to implement an inferSchemaFromProto(msg) func this morning since it\u0027s blocking me, but just occurred to me someone else might already be on it.",
+      "parentUuid": "bf3efec6_6014e7c3",
+      "range": {
+        "startLine": 66,
+        "startChar": 58,
+        "endLine": 66,
+        "endChar": 88
+      },
+      "revId": "dd85ead05e3cdeef2ad3ee5c4ba0bc5937e8fea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
