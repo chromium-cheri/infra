@@ -52,6 +52,24 @@
       "revId": "68376c212fe114077b7569493429ecd8a733f9ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6e8b119_0d5e8c4e",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-11-03T17:33:42Z",
+      "side": 1,
+      "message": "Got it -- the current way seems good to me.",
+      "parentUuid": "27e33907_9c03baec",
+      "revId": "68376c212fe114077b7569493429ecd8a733f9ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
