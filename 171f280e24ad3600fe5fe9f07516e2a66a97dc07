@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "2fb011ef_a32f443d",
+        "filename": "build/packages/luci_python.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-03T00:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1085b4b_009195af",
+      "revId": "171f280e24ad3600fe5fe9f07516e2a66a97dc07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2aaf27e_2bfc6158",
         "filename": "build/packages/luci_python.yaml",
         "patchSetId": 1
@@ -62,6 +80,30 @@
       "revId": "171f280e24ad3600fe5fe9f07516e2a66a97dc07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a11051_33760a94",
+        "filename": "build/packages/luci_python.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-03T00:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2aaf27e_2bfc6158",
+      "range": {
+        "startLine": 1,
+        "startChar": 15,
+        "endLine": 1,
+        "endChar": 26
+      },
+      "revId": "171f280e24ad3600fe5fe9f07516e2a66a97dc07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "dc7b0570_20407d1f",
+        "filename": "build/packages/luci_python.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-03T00:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4119c4c_979fedee",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 31
+      },
+      "revId": "171f280e24ad3600fe5fe9f07516e2a66a97dc07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3187638a_9e55375e",
         "filename": "build/packages/luci_python.yaml",
         "patchSetId": 1
@@ -108,6 +174,30 @@
       "revId": "171f280e24ad3600fe5fe9f07516e2a66a97dc07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33d05a4f_d7c335d7",
+        "filename": "build/packages/luci_python.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-03T00:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3187638a_9e55375e",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "171f280e24ad3600fe5fe9f07516e2a66a97dc07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
