@@ -215,12 +215,12 @@ func TestBatch(t *testing.T) {
 
 	Convey("Test batch", t, func() {
 		rowLimit := 2
-		sss := make([]*bigquery.StructSaver, 3)
+		sss := make([]bigquery.ValueSaver, 3)
 		for i := 0; i < 3; i++ {
 			sss[i] = &bigquery.StructSaver{}
 		}
 
-		want := [][]*bigquery.StructSaver{
+		want := [][]bigquery.ValueSaver{
 			{
 				&bigquery.StructSaver{},
 				&bigquery.StructSaver{},
