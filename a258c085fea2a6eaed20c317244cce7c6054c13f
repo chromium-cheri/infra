@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68819d7d_6abdd22a",
+        "filename": "build/packages/swarming_dimensions.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-11-03T01:58:33Z",
+      "side": 1,
+      "message": "Hm... why not \"infra/luci-py\", since this is basically luci-py git checkout? The intent of using it to run os_utilities.py is irrelevant.\n\nAlso ${platform} is not needed. It is python code, it\u0027s the same on all platforms.\n\nPlease also rename the yaml to luci-py.yaml to be consistent with package name.",
+      "range": {
+        "startLine": 2,
+        "startChar": 9,
+        "endLine": 2,
+        "endChar": 34
+      },
+      "revId": "a258c085fea2a6eaed20c317244cce7c6054c13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ab61ba3_d62066dc",
+        "filename": "build/packages/swarming_dimensions.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-11-03T01:58:33Z",
+      "side": 1,
+      "message": "this package is platform-agnostic, it\u0027s not necessary to build it on 7 different builders. Please pick only one (e.g. \"infra-continuous-precise-64\" is our default choice for cross-platform packages).\n\nSee comment for \u0027builders\u0027 in https://chromium.googlesource.com/infra/infra/+/master/build/#package-definition",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "a258c085fea2a6eaed20c317244cce7c6054c13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0969b261_1f5c6fc4",
+        "filename": "build/packages/swarming_dimensions.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-11-03T01:58:33Z",
+      "side": 1,
+      "message": "also \n - \\.git/.*",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "a258c085fea2a6eaed20c317244cce7c6054c13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
