@@ -19,6 +19,93 @@
     },
     {
       "key": {
+        "uuid": "6e11bb40_1fe8f487",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-03T17:30:23Z",
+      "side": 1,
+      "message": "What if it is a TypedDict or TypedList?",
+      "range": {
+        "startLine": 200,
+        "startChar": 56,
+        "endLine": 200,
+        "endChar": 72
+      },
+      "revId": "652cede87e6177a000111e3c84b1af3fa05bd96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bde2da48_8de321f7",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-03T17:30:23Z",
+      "side": 1,
+      "message": "After this change, do we still accept None as value by default? If yes, then look good.",
+      "range": {
+        "startLine": 200,
+        "startChar": 8,
+        "endLine": 200,
+        "endChar": 28
+      },
+      "revId": "652cede87e6177a000111e3c84b1af3fa05bd96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5fce44e_566a971b",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-03T17:30:23Z",
+      "side": 1,
+      "message": "We validate the value type upon setting above at line #121, so here we could assume all values are in valid types.",
+      "parentUuid": "5236597f_27b0d872",
+      "revId": "652cede87e6177a000111e3c84b1af3fa05bd96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87804536_6391d022",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-03T17:30:23Z",
+      "side": 1,
+      "message": "I would not extend this class, because a list is not like a structured object as of type StructuredObject. If the goal is for ToSerializable and FromSerializable, you may create another base class for it.",
+      "range": {
+        "startLine": 264,
+        "startChar": 32,
+        "endLine": 264,
+        "endChar": 48
+      },
+      "revId": "652cede87e6177a000111e3c84b1af3fa05bd96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3141560_3d369ffa",
         "filename": "appengine/findit/libs/structured_object.py",
         "patchSetId": 4
