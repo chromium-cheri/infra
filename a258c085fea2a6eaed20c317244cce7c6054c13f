@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6014d9d8_e8284617",
+        "filename": "build/packages/swarming_dimensions.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-03T20:57:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68819d7d_6abdd22a",
+      "range": {
+        "startLine": 2,
+        "startChar": 9,
+        "endLine": 2,
+        "endChar": 34
+      },
+      "revId": "a258c085fea2a6eaed20c317244cce7c6054c13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ab61ba3_d62066dc",
         "filename": "build/packages/swarming_dimensions.yaml",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f23010dd_c5367c63",
+        "filename": "build/packages/swarming_dimensions.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-03T20:57:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ab61ba3_d62066dc",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "a258c085fea2a6eaed20c317244cce7c6054c13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0969b261_1f5c6fc4",
         "filename": "build/packages/swarming_dimensions.yaml",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "a258c085fea2a6eaed20c317244cce7c6054c13f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5dca4da_cf17298b",
+        "filename": "build/packages/swarming_dimensions.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-03T20:57:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0969b261_1f5c6fc4",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "a258c085fea2a6eaed20c317244cce7c6054c13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
