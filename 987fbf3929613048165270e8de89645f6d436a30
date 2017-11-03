@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5117bb4d_d88cd257",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-03T20:30:15Z",
+      "side": 1,
+      "message": "Can we make it more clear that this class is for serializable with the defined functions that subclasses should implemented?",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 16
+      },
+      "revId": "987fbf3929613048165270e8de89645f6d436a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6f02c46_6a6c1727",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-03T20:30:15Z",
+      "side": 1,
+      "message": "This is not as useful as the serilize \u0026 deserilize functions IMHO.",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 29
+      },
+      "revId": "987fbf3929613048165270e8de89645f6d436a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
