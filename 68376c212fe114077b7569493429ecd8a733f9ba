@@ -16,6 +16,24 @@
       "revId": "68376c212fe114077b7569493429ecd8a733f9ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e27e7a8_cdec04df",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-11-03T07:01:24Z",
+      "side": 1,
+      "message": "I started out with a new assignment to runID but then resorted to the temp variable. The declaration in \u0027r,err :\u003d\u0027 declares a new variable, which means if I put runID there it declares a local variable and it thinks it is unused. I can use just \u0027runID, err \u003d\u0027 because then err is not declared.",
+      "parentUuid": "92b62cd0_0d3fa44b",
+      "revId": "68376c212fe114077b7569493429ecd8a733f9ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
