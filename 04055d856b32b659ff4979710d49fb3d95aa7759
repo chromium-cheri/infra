@@ -133,6 +133,29 @@
     },
     {
       "key": {
+        "uuid": "9440d251_b13b46d2",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-06T19:21:16Z",
+      "side": 1,
+      "message": "also, it might implement proto.Message",
+      "range": {
+        "startLine": 252,
+        "startChar": 18,
+        "endLine": 252,
+        "endChar": 40
+      },
+      "revId": "04055d856b32b659ff4979710d49fb3d95aa7759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a46686e2_4cd09b1b",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 2
