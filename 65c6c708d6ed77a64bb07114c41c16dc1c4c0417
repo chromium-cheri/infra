@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "597a50b6_60695237",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-06T19:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35482ab5_70875bf3",
+      "range": {
+        "startLine": 206,
+        "startChar": 10,
+        "endLine": 206,
+        "endChar": 37
+      },
+      "revId": "65c6c708d6ed77a64bb07114c41c16dc1c4c0417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf9a686c_5c4a4d32",
         "filename": "appengine/findit/pipelines/pipeline_inputs_and_outputs.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-01T00:51:12Z",
       "side": 1,
       "message": "How will we know that this file is too large, and how will we partition it?",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 64
+      },
+      "revId": "65c6c708d6ed77a64bb07114c41c16dc1c4c0417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d0b70ce_3b9c7d45",
+        "filename": "appengine/findit/pipelines/pipeline_inputs_and_outputs.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-06T19:10:18Z",
+      "side": 1,
+      "message": "This file is just for pipeline inputs and outputs, so I don\u0027t expect it can be too large. Or do I misunderstand what you mean?",
+      "parentUuid": "cf9a686c_5c4a4d32",
       "range": {
         "startLine": 4,
         "startChar": 3,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "24a748a5_7ac16f2e",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-06T19:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ac6db87_bc9f9e53",
+      "revId": "65c6c708d6ed77a64bb07114c41c16dc1c4c0417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2530ba77_2663dacd",
         "filename": "appengine/findit/services/git.py",
         "patchSetId": 2
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "6c6643a3_a267449a",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-06T19:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2530ba77_2663dacd",
+      "range": {
+        "startLine": 26,
+        "startChar": 32,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "65c6c708d6ed77a64bb07114c41c16dc1c4c0417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5700087f_0198a6fe",
         "filename": "appengine/findit/services/test/build_failure_analysis_test.py",
         "patchSetId": 2
@@ -108,6 +198,30 @@
       "revId": "65c6c708d6ed77a64bb07114c41c16dc1c4c0417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11c39e89_ec9dfdc0",
+        "filename": "appengine/findit/services/test/build_failure_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-06T19:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5700087f_0198a6fe",
+      "range": {
+        "startLine": 1302,
+        "startChar": 21,
+        "endLine": 1303,
+        "endChar": 61
+      },
+      "revId": "65c6c708d6ed77a64bb07114c41c16dc1c4c0417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
