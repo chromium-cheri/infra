@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f7a5e00f_0f4ab3c2",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-11-06T18:05:07Z",
+      "side": 1,
+      "message": "Yes, I\u0027m pretty sure it is. This command worked on my laptop before I ever installed Xcode, and it certainly exists on all bots as of now. \nI couldn\u0027t find direct confirmation online, but indirect references mention installing xcode command line tools with xcode-select --install, so this indicates it should always exist.",
+      "parentUuid": "a1cf1b92_52f28da5",
+      "range": {
+        "startLine": 59,
+        "startChar": 47,
+        "endLine": 59,
+        "endChar": 59
+      },
+      "revId": "6d7164d2759235705cec9fa2d4df346031aba56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d665372_e1511597",
         "filename": "go/src/infra/cmd/mac_toolchain/plist.go",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "6d7164d2759235705cec9fa2d4df346031aba56c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f6c0903_8c1184e9",
+        "filename": "go/src/infra/cmd/mac_toolchain/plist.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2017-11-06T18:05:07Z",
+      "side": 1,
+      "message": "D\u0027oh... Thanks! Done.",
+      "parentUuid": "7d665372_e1511597",
+      "range": {
+        "startLine": 79,
+        "startChar": 30,
+        "endLine": 79,
+        "endChar": 31
+      },
+      "revId": "6d7164d2759235705cec9fa2d4df346031aba56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
