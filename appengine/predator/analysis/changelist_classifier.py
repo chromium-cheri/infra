@@ -4,8 +4,8 @@
 
 import logging
 
+from analysis import log_util
 from analysis.linear.model import UnnormalizedLogLinearModel
-from analysis.log import Log
 from analysis.suspect import Suspect
 from analysis.suspect_filters import FilterIgnoredRevisions
 from analysis.suspect_filters import FilterLessLikelySuspects
@@ -45,7 +45,7 @@ class ChangelistClassifier(object):
     # scores, which need to use information got from features like
     # ``confidence``.
     self._after_ranking_filters = [FilterLessLikelySuspects(_PROBABILITY_RATIO)]
-    self.log = None
+    self._log = None
 
   def __call__(self, report):
     """Finds changelists suspected of being responsible for the crash report.
@@ -58,8 +58,9 @@ class ChangelistClassifier(object):
       List of ``Suspect``s, sorted by probability from highest to lowest.
     """
     if not report.regression_range:
-      self.Log('warning', 'NoRegressionRange',
-               'Can\'t find culprits due to unavailable regression range.')
+      log_util.warning(
+          self._log, 'NoRegressionRange',
+          'Can\'t find culprits due to unavailable regression range.')
       return []
 
     suspects = self.GenerateSuspects(report)
@@ -76,23 +77,15 @@ class ChangelistClassifier(object):
       return [suspect]
 
     if not report.stacktrace:
-      self.Log(
-          'error', 'FailedToParseStacktrace',
+      log_util.error(
+          self._log, 'FailedToParseStacktrace',
           'Can\'t find culprits because Predator failed to parse stacktrace.')
       return []
 
     return self.FindSuspects(report, suspects)
 
   def SetLog(self, log):
-    self.log = log
-
-  def Log(self, level, name, message):
-    """Logs into self.log if possible."""
-    if not self.log:
-      return
-
-    log_func = getattr(self.log, level)
-    log_func(name, message)
+    self._log = log
 
   def GenerateSuspects(self, report):
     """Generate all possible suspects for the reported crash.
