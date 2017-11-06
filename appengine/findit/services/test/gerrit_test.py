@@ -100,7 +100,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
             cl_key=CLKey(
                 repo_name=repo_name.decode('utf-8'),
                 revision=revision.decode('utf-8')),
-            build_id='m/b/1'.decode('utf-8')))
+            build_id=u'm/b/1'))
 
     self.assertEquals(revert_status, gerrit.CREATED_BY_FINDIT)
 
@@ -174,7 +174,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
             cl_key=CLKey(
                 repo_name=repo_name.decode('utf-8'),
                 revision=revision.decode('utf-8')),
-            build_id='m/b/1'.decode('utf-8')))
+            build_id=u'm/b/1'))
 
     self.assertEquals(revert_status, gerrit.CREATED_BY_SHERIFF)
 
@@ -220,7 +220,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
             cl_key=CLKey(
                 repo_name=repo_name.decode('utf-8'),
                 revision=revision.decode('utf-8')),
-            build_id='m/b/1'.decode('utf-8')))
+            build_id=u'm/b/1'))
 
     self.assertEquals(revert_status, gerrit.ERROR)
 
@@ -268,7 +268,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
             cl_key=CLKey(
                 repo_name=repo_name.decode('utf-8'),
                 revision=revision.decode('utf-8')),
-            build_id='m/b/1'.decode('utf-8')))
+            build_id=u'm/b/1'))
 
     self.assertEquals(revert_status, gerrit.CREATED_BY_FINDIT)
 
@@ -298,7 +298,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
             cl_key=CLKey(
                 repo_name=repo_name.decode('utf-8'),
                 revision=revision.decode('utf-8')),
-            build_id='m/b/1'.decode('utf-8')))
+            build_id=u'm/b/1'))
 
     self.assertEquals(revert_status, gerrit.SKIPPED)
 
@@ -328,7 +328,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
             cl_key=CLKey(
                 repo_name=repo_name.decode('utf-8'),
                 revision=revision.decode('utf-8')),
-            build_id='m/b/1'.decode('utf-8')))
+            build_id=u'm/b/1'))
 
     self.assertEquals(revert_status, gerrit.SKIPPED)
 
@@ -370,7 +370,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
         cl_key=CLKey(
             repo_name=repo_name.decode('utf-8'),
             revision=revision.decode('utf-8')),
-        build_id='m/b/1'.decode('utf-8'))
+        build_id=u'm/b/1')
     self.assertFalse(gerrit.ShouldRevert(pipeline_input, None))
 
   def testShouldNotRevertIfRevertIsSkipped(self):
@@ -383,7 +383,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
         cl_key=CLKey(
             repo_name=repo_name.decode('utf-8'),
             revision=revision.decode('utf-8')),
-        build_id='m/b/1'.decode('utf-8'))
+        build_id=u'm/b/1')
     self.assertFalse(gerrit.ShouldRevert(pipeline_input, None))
 
   @mock.patch.object(
@@ -399,7 +399,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
         cl_key=CLKey(
             repo_name=repo_name.decode('utf-8'),
             revision=revision.decode('utf-8')),
-        build_id='m/b/1'.decode('utf-8'))
+        build_id=u'm/b/1')
     self.assertFalse(gerrit.ShouldRevert(pipeline_input, None))
 
   @mock.patch.object(gerrit, '_CanRevert', return_value=True)
@@ -411,7 +411,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
         cl_key=CLKey(
             repo_name=repo_name.decode('utf-8'),
             revision=revision.decode('utf-8')),
-        build_id='m/b/1'.decode('utf-8'))
+        build_id=u'm/b/1')
     self.assertTrue(gerrit.ShouldRevert(pipeline_input, pipeline_id))
 
   @mock.patch.object(
@@ -718,61 +718,66 @@ class GerritTest(wf_testcase.WaterfallTestCase):
         gerrit._ShouldCommitRevert(repo_name, revision, revert_status,
                                    pipeline_id))
 
-  @mock.patch.object(waterfall_config, 'GetActionSettings',
-                     return_value={'cr_notification_build_threshold': 2})
+  @mock.patch.object(
+      waterfall_config,
+      'GetActionSettings',
+      return_value={'cr_notification_build_threshold': 2})
   def testShouldNotSendNotificationForSingleFailedBuild(self, _):
     culprit = WfSuspectedCL.Create('chromium', 'r1', 1)
     culprit.builds['m/b1/1'] = {}
     culprit.put()
 
     self.assertFalse(
-        gerrit._ShouldSendNotification(
-            'chromium', 'r1', False, None))
+        gerrit._ShouldSendNotification('chromium', 'r1', False, None))
     self.assertFalse(culprit.cr_notification_processed)
 
-  @mock.patch.object(waterfall_config, 'GetActionSettings',
-                     return_value={'cr_notification_build_threshold': 2})
+  @mock.patch.object(
+      waterfall_config,
+      'GetActionSettings',
+      return_value={'cr_notification_build_threshold': 2})
   def testShouldNotSendNotificationForSameFailedBuild(self, _):
     culprit = WfSuspectedCL.Create('chromium', 'r2', 1)
     culprit.builds['m/b2/2'] = {}
     culprit.put()
     self.assertTrue(
-        gerrit._ShouldSendNotification(
-            'chromium', 'r2', True, gerrit.CREATED_BY_SHERIFF))
+        gerrit._ShouldSendNotification('chromium', 'r2', True,
+                                       gerrit.CREATED_BY_SHERIFF))
     self.assertFalse(
-        gerrit._ShouldSendNotification(
-            'chromium', 'r2', True, gerrit.CREATED_BY_SHERIFF))
+        gerrit._ShouldSendNotification('chromium', 'r2', True,
+                                       gerrit.CREATED_BY_SHERIFF))
     culprit = WfSuspectedCL.Get('chromium', 'r2')
     self.assertEqual(status.RUNNING, culprit.cr_notification_status)
 
-  @mock.patch.object(waterfall_config, 'GetActionSettings',
-                     return_value={'cr_notification_build_threshold': 2})
+  @mock.patch.object(
+      waterfall_config,
+      'GetActionSettings',
+      return_value={'cr_notification_build_threshold': 2})
   def testShouldSendNotificationForSecondFailedBuild(self, _):
     culprit = WfSuspectedCL.Create('chromium', 'r3', 1)
     culprit.builds['m/b31/31'] = {}
     culprit.put()
     self.assertFalse(
-        gerrit._ShouldSendNotification(
-            'chromium', 'r3', False, None))
+        gerrit._ShouldSendNotification('chromium', 'r3', False, None))
     culprit = WfSuspectedCL.Get('chromium', 'r3')
     culprit.builds['m/b32/32'] = {}
     culprit.put()
     self.assertTrue(
-        gerrit._ShouldSendNotification(
-            'chromium', 'r3', False, None))
+        gerrit._ShouldSendNotification('chromium', 'r3', False, None))
     culprit = WfSuspectedCL.Get('chromium', 'r3')
     self.assertEqual(status.RUNNING, culprit.cr_notification_status)
 
-  @mock.patch.object(waterfall_config, 'GetActionSettings',
-                     return_value={'cr_notification_build_threshold': 2})
+  @mock.patch.object(
+      waterfall_config,
+      'GetActionSettings',
+      return_value={'cr_notification_build_threshold': 2})
   def testShouldNotSendNotificationIfRevertedByFindit(self, _):
     culprit = WfSuspectedCL.Create('chromium', 'r1', 1)
     culprit.builds['m/b1/1'] = {}
     culprit.put()
 
     self.assertFalse(
-      gerrit._ShouldSendNotification(
-        'chromium', 'r1', True, gerrit.CREATED_BY_FINDIT))
+        gerrit._ShouldSendNotification('chromium', 'r1', True,
+                                       gerrit.CREATED_BY_FINDIT))
     self.assertFalse(culprit.cr_notification_processed)
 
   @mock.patch.object(gerrit, '_ShouldSendNotification', return_value=False)
@@ -783,8 +788,9 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     revert_status = gerrit.CREATED_BY_SHERIFF
 
     pipeline_input = SendNotificationForCulpritPipelineInput(
-        cl_key=CLKey(repo_name=repo_name.decode('utf-8'),
-                     revision=revision.decode('utf-8')),
+        cl_key=CLKey(
+            repo_name=repo_name.decode('utf-8'),
+            revision=revision.decode('utf-8')),
         force_notify=force_notify,
         revert_status=revert_status)
     self.assertFalse(gerrit.SendNotificationForCulprit(pipeline_input))
@@ -799,8 +805,9 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     revert_status = gerrit.CREATED_BY_SHERIFF
 
     pipeline_input = SendNotificationForCulpritPipelineInput(
-        cl_key=CLKey(repo_name=repo_name.decode('utf-8'),
-                     revision=revision.decode('utf-8')),
+        cl_key=CLKey(
+            repo_name=repo_name.decode('utf-8'),
+            revision=revision.decode('utf-8')),
         force_notify=force_notify,
         revert_status=revert_status)
 
@@ -820,8 +827,9 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     revert_status = gerrit.CREATED_BY_SHERIFF
 
     pipeline_input = SendNotificationForCulpritPipelineInput(
-        cl_key=CLKey(repo_name=repo_name.decode('utf-8'),
-                     revision=revision.decode('utf-8')),
+        cl_key=CLKey(
+            repo_name=repo_name.decode('utf-8'),
+            revision=revision.decode('utf-8')),
         force_notify=force_notify,
         revert_status=revert_status)
 
@@ -847,8 +855,9 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     revert_status = None
 
     pipeline_input = SendNotificationForCulpritPipelineInput(
-        cl_key=CLKey(repo_name=repo_name.decode('utf-8'),
-                     revision=revision.decode('utf-8')),
+        cl_key=CLKey(
+            repo_name=repo_name.decode('utf-8'),
+            revision=revision.decode('utf-8')),
         force_notify=force_notify,
         revert_status=revert_status)
 
