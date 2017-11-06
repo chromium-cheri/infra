@@ -89,8 +89,8 @@ class CrashHandler(BaseHandler):
       logging.info('Crash data is %s', json.dumps(json_crash_data))
 
       need_analysis, crash_data = NeedNewAnalysis(json_crash_data)
-      if need_analysis:
-        StartNewAnalysis(json_crash_data['client_id'], crash_data.identifiers)
+      StartPipeline(json_crash_data['client_id'], crash_data.identifiers,
+                    need_analysis=need_analysis)
 
     except (KeyError, ValueError):  # pragma: no cover.
       # TODO: save exception in datastore and create a page to show them.
@@ -121,13 +121,15 @@ def NeedNewAnalysis(json_crash_data):
 
 # TODO(http://crbug.com/659346): we don't cover anything after the
 # call to _NeedsNewAnalysis.
-def StartNewAnalysis(client_id, identifiers):
+def StartPipeline(client_id, identifiers, need_analysis=True):
   """Creates a pipeline object to perform the analysis, and start it.
 
   Args:
     client_id (CrashClient): Can be CrashClient.FRACAS, CrashClient.CRACAS or
       CrashClient.CLUSTERFUZZ.
     identifiers (dict): key value pairs to uniquely identify a crash.
+    need_analysis (bool): Whether or not we should schedule
+      CrashAnalysisPipeline.
   """
   logging.info('New %s analysis is scheduled for %s',
                client_id, repr(identifiers))
@@ -135,8 +137,14 @@ def StartNewAnalysis(client_id, identifiers):
   # because it is not JSON-serializable (and there's no way to make it such,
   # since JSON-serializability is defined by JSON-encoders rather than
   # as methods on the objects being encoded).
-  pipeline = crash_pipeline.CrashWrapperPipeline(
-      client_id, identifiers, log=GetLog(identifiers))
+  if need_analysis:
+    pipeline = crash_pipeline.CrashWrapperPipeline(client_id, identifiers)
+  else:
+    # If the analysis is already successfully done before and it's not a redo
+    # crash, send back the result from the last success run.
+    # If the analysis of this crash is not supported, publish the logs to
+    # inform clients.
+    pipeline = crash_pipeline.PublishResultPipeline(client_id, identifiers)
   # Attribute defined outside __init__ - pylint: disable=W0201
   pipeline.target = appengine_util.GetTargetNameForModule(
       constants.CRASH_BACKEND[client_id])

@@ -78,7 +78,7 @@ class PredatorForClusterfuzzTest(AppengineTestCase):
     analysis.put()
 
     self.assertIsNone(self._client.PublishResult(identifiers))
-    mock_publish_to_client.assert_called_with(analysis)
+    mock_publish_to_client.assert_called_with(identifiers)
     mock_publish_to_try_bot.assert_not_called()
 
   @mock.patch('libs.gitiles.gitiles_repository.GitilesRepository.'
@@ -181,7 +181,7 @@ class PredatorForClusterfuzzTest(AppengineTestCase):
     analysis.platform = 'linux'
     analysis.put()
     self._client.PublishResult(identifiers)
-    publish_to_client.assert_called_with(analysis)
+    publish_to_client.assert_called_with(identifiers)
     publish_to_try_bot.assert_called_with(analysis)
 
   def testResultMessageToClientFoundTrue(self):
@@ -207,6 +207,8 @@ class PredatorForClusterfuzzTest(AppengineTestCase):
     analysis.put()
 
     processed_analysis_result = copy.deepcopy(analysis_result)
+    for cl in processed_analysis_result['suspected_cls']:
+      cl['confidence'] = round(cl['confidence'], 2)
     processed_analysis_result['feedback_url'] = analysis.feedback_url
     del processed_analysis_result['regression_range']
 
@@ -215,7 +217,7 @@ class PredatorForClusterfuzzTest(AppengineTestCase):
         'client_id': self._client.client_id,
         'result': processed_analysis_result,
     }
-    self.assertDictEqual(self._client.ResultMessageToClient(analysis),
+    self.assertDictEqual(self._client.ResultMessageToClient(crash_identifiers),
                          expected_processed_result)
 
   def testResultMessageToClientFoundFalse(self):
@@ -241,5 +243,5 @@ class PredatorForClusterfuzzTest(AppengineTestCase):
         'result': processed_analysis_result,
     }
 
-    self.assertDictEqual(self._client.ResultMessageToClient(analysis),
+    self.assertDictEqual(self._client.ResultMessageToClient(crash_identifiers),
                          expected_processed_result)

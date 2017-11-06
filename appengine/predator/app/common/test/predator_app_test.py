@@ -142,12 +142,13 @@ class PredatorTest(AppengineTestCase):
         'client_id': self.predator.client_id,
         'result': processed_analysis_result,
     }
-    self.assertDictEqual(self.predator.ResultMessageToClient(analysis),
+    self.assertDictEqual(self.predator.ResultMessageToClient(crash_identifiers),
                          expected_processed_result)
 
   def testResultMessageToClientFoundFalse(self):
     analysis_result = {
         'found': False,
+        'log': 'Failed to parse stacktrace',
     }
     crash_identifiers = {'signature': 'sig'}
     analysis = self.predator.CreateAnalysis(crash_identifiers)
@@ -164,7 +165,7 @@ class PredatorTest(AppengineTestCase):
         'result': result,
     }
 
-    self.assertDictEqual(self.predator.ResultMessageToClient(analysis),
+    self.assertDictEqual(self.predator.ResultMessageToClient(crash_identifiers),
                          expected_processed_result)
 
   @mock.patch('gae_libs.pubsub_util.PublishMessagesToTopic')
@@ -183,3 +184,53 @@ class PredatorTest(AppengineTestCase):
     publish_to_topic.assert_called_with(
         [json.dumps(message)],
         self.predator.client_config['analysis_result_pubsub_topic'])
+
+  def testResultMessageToClientWhenFailedToAnalysis(self):
+    """Tests ``ResultMessageToClient`` when the analysis failed."""
+    crash_identifiers = {'testcase_id': '123'}
+    analysis = self.predator.CreateAnalysis(crash_identifiers)
+    analysis.identifiers = crash_identifiers
+    analysis.status = analysis_status.ERROR
+    analysis.result = {'found': False,
+                       'log': 'Failed to parse stacktrace.'}
+    analysis.put()
+
+    processed_analysis_result = {'found': False,
+                                 'log': 'Failed to parse stacktrace.'}
+    processed_analysis_result['feedback_url'] = analysis.feedback_url
+
+    expected_processed_result = {
+        'crash_identifiers': crash_identifiers,
+        'client_id': self.predator.client_id,
+        'result': processed_analysis_result,
+    }
+
+    self.assertDictEqual(self.predator.ResultMessageToClient(crash_identifiers),
+                         expected_processed_result)
+
+  def testResultMessageToClientWhenFailedToCreateAnalysis(self):
+    """Tests ``ResultMessageToClient`` when failed to create analyiss."""
+    crash_identifiers = {'testcase_id': '123'}
+    result = self.predator.ResultMessageToClient(crash_identifiers)
+    analysis = self.predator.GetAnalysis(crash_identifiers)
+    self.assertIsNotNone(analysis)
+
+    processed_analysis_result = {
+        'found': False,
+        'feedback_url': analysis.feedback_url,
+        'log': {
+            'error': {
+                'UnknownError': ('Predator failed to identify the error for'
+                                 ' {\'testcase_id\': \'123\'}')
+            }
+        }
+    }
+
+    expected_processed_result = {
+        'crash_identifiers': crash_identifiers,
+        'client_id': self.predator.client_id,
+        'result': processed_analysis_result,
+    }
+
+    self.assertDictEqual(result,
+                         expected_processed_result)
