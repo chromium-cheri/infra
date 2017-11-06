@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c37a3a6_3cfc7e11",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-06T19:24:00Z",
+      "side": 1,
+      "message": "nit: inline?",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 3
+      },
+      "revId": "253bcc42b333855507a1a0a3d841a24cfcf8d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70ec5ec9_7c1e87ef",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-06T19:24:00Z",
+      "side": 1,
+      "message": "field value might implement google.Timestamp or proto.Message (recursive)",
+      "range": {
+        "startLine": 65,
+        "startChar": 31,
+        "endLine": 65,
+        "endChar": 44
+      },
+      "revId": "253bcc42b333855507a1a0a3d841a24cfcf8d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0c32815_45d9f34e",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-06T19:24:00Z",
+      "side": 1,
+      "message": "OrigName",
+      "range": {
+        "startLine": 65,
+        "startChar": 47,
+        "endLine": 65,
+        "endChar": 51
+      },
+      "revId": "253bcc42b333855507a1a0a3d841a24cfcf8d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f989ec90_49e21308",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-06T19:24:00Z",
+      "side": 1,
+      "message": "please don\u0027t tie generic Row to this global, but add InsertID field like Sean did",
+      "revId": "253bcc42b333855507a1a0a3d841a24cfcf8d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23f0b559_b480d7e7",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-06T19:24:00Z",
+      "side": 1,
+      "message": "cast",
+      "range": {
+        "startLine": 183,
+        "startChar": 40,
+        "endLine": 183,
+        "endChar": 47
+      },
+      "revId": "253bcc42b333855507a1a0a3d841a24cfcf8d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e21dc569_d8d67653",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-06T19:24:00Z",
+      "side": 1,
+      "message": "%T\n\nso a user can see the type clearly",
+      "range": {
+        "startLine": 183,
+        "startChar": 55,
+        "endLine": 183,
+        "endChar": 56
+      },
+      "revId": "253bcc42b333855507a1a0a3d841a24cfcf8d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65994120_63db02fa",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-06T19:24:00Z",
+      "side": 1,
+      "message": "this is the only call of this function. Why does it deserve a function, as opposed to inline code?",
+      "range": {
+        "startLine": 210,
+        "startChar": 18,
+        "endLine": 210,
+        "endChar": 33
+      },
+      "revId": "253bcc42b333855507a1a0a3d841a24cfcf8d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59d8258a_bf14a047",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-06T19:24:00Z",
+      "side": 1,
+      "message": "please generate insert ids here",
+      "revId": "253bcc42b333855507a1a0a3d841a24cfcf8d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
