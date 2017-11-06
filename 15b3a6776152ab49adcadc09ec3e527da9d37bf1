@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86a54ea0_9a225959",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-06T20:00:08Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 256,
+        "startChar": 8,
+        "endLine": 256,
+        "endChar": 17
+      },
+      "revId": "15b3a6776152ab49adcadc09ec3e527da9d37bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "745668c4_0e986c95",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-06T20:00:08Z",
+      "side": 1,
+      "message": "FWIW I\u0027ve considered templates inside builder defintions like this:\n\nbuilder_defaults {\n  dimensions: \"builder:${BUILDER}\"\n}\n\nwhich is basically\nhttp://docs.buildbot.net/0.8.9/manual/cfg-properties.html#interpolate\n\nbut currently I am thinking this will against the principle that these configs are not executable / simple. If you agree with this thinking, consider adding this rationale somewhere here",
+      "revId": "15b3a6776152ab49adcadc09ec3e527da9d37bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
