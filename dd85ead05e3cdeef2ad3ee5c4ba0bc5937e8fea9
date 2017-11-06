@@ -190,6 +190,30 @@
       "revId": "dd85ead05e3cdeef2ad3ee5c4ba0bc5937e8fea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e55008d3_5230a1be",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-06T13:26:49Z",
+      "side": 1,
+      "message": "Are these for event structs generated from protos? Or the old style generated from text?",
+      "parentUuid": "1cb08f71_33e30986",
+      "range": {
+        "startLine": 66,
+        "startChar": 58,
+        "endLine": 66,
+        "endChar": 88
+      },
+      "revId": "dd85ead05e3cdeef2ad3ee5c4ba0bc5937e8fea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
