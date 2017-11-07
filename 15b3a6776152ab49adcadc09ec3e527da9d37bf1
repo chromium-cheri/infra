@@ -138,6 +138,24 @@
       "revId": "15b3a6776152ab49adcadc09ec3e527da9d37bf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "170edfba_8724ad8c",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-07T05:28:34Z",
+      "side": 1,
+      "message": "Yes, I decided against it because builder isn\u0027t swarming specific, while auto_builder_dimension is.",
+      "parentUuid": "09686145_d829cee8",
+      "revId": "15b3a6776152ab49adcadc09ec3e527da9d37bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
