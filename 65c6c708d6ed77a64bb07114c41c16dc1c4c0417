@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "30b53b53_59045cf4",
+        "filename": "appengine/findit/pipelines/pipeline_inputs_and_outputs.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-07T19:53:53Z",
+      "side": 1,
+      "message": "I just wonder if having inputs and outputs for *all* pipelines in the same file would make it hard to manage.",
+      "parentUuid": "4d0b70ce_3b9c7d45",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 64
+      },
+      "revId": "65c6c708d6ed77a64bb07114c41c16dc1c4c0417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ac6db87_bc9f9e53",
         "filename": "appengine/findit/services/build_failure_analysis.py",
         "patchSetId": 2
