@@ -22,6 +22,7 @@
 <link rel="import" href="../../elements/som-swarming-bots/som-swarming-bots.html">
 <link rel="import" href="../../elements/som-log-diff/som-log-diff.html">
 
+<link rel="import" href="../../elements/som-annotations/som-file-bug.html">
 
 <link rel="import" href="../../elements/tree-status/som-tree-status/som-tree-status.html">
 
@@ -135,6 +136,7 @@
           <template is="dom-if" if="[[!_hideJulie]]">
             <div id="noAlerts">
               <h2>Nice! There's no alerts right now. :)</h2>
+              <som-file-bug></som-file-bug>
               <img src="/images/jparent-jump.gif" alt="Julie Jumping" title="Julie Jumping" />
             </div>
           </template>

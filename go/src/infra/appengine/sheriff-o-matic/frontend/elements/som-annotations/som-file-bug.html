@@ -1,0 +1,57 @@
+<link rel="import" href="../../bower_components/polymer/polymer.html">
+
+<link rel="import" href="../../elements/som-post-behavior.html">
+<link rel="import" href="../../elements/som-annotation-manager-behavior.html">
+
+<dom-module id="som-file-bug">
+  <template>
+    <style>
+    </style>
+    <button on-tap="_handleFileBug">File Bug</button>
+  </template>
+  <script>
+    'use strict';
+
+    /**
+     * `<som-file-bug>` ....
+     *
+     *   Element description here.
+     *
+     * @customElement
+     * @polymer
+     * @demo /demo/som-file-bug_demo.html
+     */
+    class SomFileBug extends Polymer.mixinBehaviors([AnnotationManagerBehavior, PostBehavior], Polymer.Element) {
+      static get is() { return 'som-file-bug'; }
+
+      static get properties() {
+        return {
+
+        }
+      }
+
+      _handleFileBug(evt) {
+
+        let bugData = {
+          Summary: "summary yo",
+          Description: "description yo",
+          Cc: "jojwang@chromium.org",
+          Priority: "Pri-3",
+          Labels: "Filed-Via-Som",
+        }
+
+      return this
+        .postJSON('/api/v1/filebug/', bugData)
+        .then(jsonParsePromise)
+        .then(this._postResponse.bind(this));
+      }
+
+      _postResponse(response) {
+        console.log(response);
+        return response;
+      }
+
+    }
+    customElements.define(SomFileBug.is, SomFileBug);
+  </script>
+<dom-module>

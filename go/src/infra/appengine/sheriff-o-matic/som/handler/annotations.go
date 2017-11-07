@@ -14,10 +14,11 @@ import (
 	"strings"
 	"time"
 
-	"google.golang.org/appengine"
-
+	"infra/appengine/sheriff-o-matic/som/client"
 	"infra/appengine/sheriff-o-matic/som/model"
 	"infra/monorail"
+
+	"google.golang.org/appengine"
 
 	"golang.org/x/net/context"
 
@@ -317,4 +318,63 @@ func flushOldAnnotations(c context.Context) (int, error) {
 	}
 
 	return len(results), nil
+}
+
+// FileBugHandler files a new bug in monorail.
+func FileBugHandler(ctx *router.Context) {
+	c, w, r := ctx.Context, ctx.Writer, ctx.Request
+
+	req := &postRequest{}
+	err := json.NewDecoder(r.Body).Decode(req)
+	if err != nil {
+		errStatus(c, w, http.StatusBadRequest, fmt.Sprintf("while decoding request: %s", err))
+		return
+	}
+
+	if err := xsrf.Check(c, req.XSRFToken); err != nil {
+		errStatus(c, w, http.StatusForbidden, err.Error())
+		return
+	}
+
+	rawJSON := struct {
+		Summary     string
+		Description string
+		Cc          string
+		Priority    string
+		Labels      string
+	}{}
+	if err := json.Unmarshal([]byte(*req.Data), &rawJSON); err != nil {
+		errStatus(c, w, http.StatusBadRequest, fmt.Sprintf("while decoding request: %s", err))
+	}
+
+	logging.Infof(c, "about to get mr client")
+	mr := client.GetMonorail(c)
+	fileBugReq := &monorail.InsertIssueRequest{
+		ProjectId: "chromium",
+		Issue: &monorail.Issue{
+			Cc: []*monorail.AtomPerson{
+				{rawJSON.Cc},
+			},
+			Summary:     rawJSON.Summary,
+			Description: rawJSON.Description,
+			Status:      "Available",
+		},
+	}
+
+	res, err := mr.InsertIssue(c, fileBugReq)
+
+	if err != nil {
+		logging.Errorf(c, "error inserting new Issue: %v", err)
+		return
+	}
+
+	out, err := json.Marshal(res)
+	if err != nil {
+		errStatus(c, w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	logging.Infof(c, "%v", out)
+	w.Header().Set("Content-Type", "applications/json")
+	w.Write(out)
 }
