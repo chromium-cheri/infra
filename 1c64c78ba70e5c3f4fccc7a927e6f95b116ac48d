@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc9c4efe_cfca1b01",
+        "filename": "appengine/findit/waterfall/flake/test/trigger_flake_analyses_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-07T19:17:39Z",
+      "side": 1,
+      "message": "nit: remove the wrapping \"()\"?",
+      "range": {
+        "startLine": 68,
+        "startChar": 32,
+        "endLine": 68,
+        "endChar": 63
+      },
+      "revId": "1c64c78ba70e5c3f4fccc7a927e6f95b116ac48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
