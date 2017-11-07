@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb6c5c3b_7564e44e",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-07T18:57:35Z",
+      "side": 1,
+      "message": "number of build cycles?",
+      "range": {
+        "startLine": 537,
+        "startChar": 49,
+        "endLine": 537,
+        "endChar": 62
+      },
+      "revId": "c1512137b7ba7f7323a4f369c1e1ba4d4729fbc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
