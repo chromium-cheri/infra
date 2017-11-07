@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7161cd3_31aefab6",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-07T20:00:39Z",
+      "side": 1,
+      "message": "nit: since this is for filing bugs and not updating existing ones, how about new_flake_bugs_allowed_per_day? Maybe even drop \"allowed\" to save space. We may want one for limiting the number we update per day later down the line too in case Findit is on fire or something and spamming monorail bugs so we should name it accordingly earlier on",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "aaa009bd2aa8d71433531298de9e0db0b4aca555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c3e1515_25565e82",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-07T20:00:39Z",
+      "side": 1,
+      "message": "nit: should this be \u003e\u003d since it\u0027s checking for \"today\"?",
+      "range": {
+        "startLine": 30,
+        "startChar": 61,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "aaa009bd2aa8d71433531298de9e0db0b4aca555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
