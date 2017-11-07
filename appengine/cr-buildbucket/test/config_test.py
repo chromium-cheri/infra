@@ -539,13 +539,13 @@ class ConfigTest(testing.AppengineTestCase):
     flatten_builder_mock_with_cloned_args = mock.Mock()
     orig_flatten_builder = swarmingcfg.flatten_builder
 
-    def flatten_builder(builder, defaults, mixin):
+    def flatten_builder(builder, defaults, mixin, auto_builder_dimension):
       flatten_builder_mock_with_cloned_args(
           copy.deepcopy(builder),
           copy.deepcopy(defaults),
           copy.deepcopy(mixin),
       )
-      orig_flatten_builder(builder, defaults, mixin)
+      orig_flatten_builder(builder, defaults, mixin, auto_builder_dimension)
 
     self.patch(
         'swarming.swarmingcfg.flatten_builder',
