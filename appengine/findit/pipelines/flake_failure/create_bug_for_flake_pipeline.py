@@ -6,7 +6,9 @@ import logging
 import datetime
 
 from google.appengine.ext import ndb
-from gae_libs.pipelines import GeneratorPipeline
+from gae_libs import pipelines
+from gae_libs.pipeline_wrapper import pipeline
+
 from libs import time_util
 from libs.structured_object import StructuredObject
 
@@ -16,8 +18,11 @@ from model.flake.flake_culprit import FlakeCulprit
 
 from services.flake_failure import issue_tracking_service
 
+from waterfall import build_util
 from waterfall.flake import flake_constants
 from waterfall.flake import triggering_sources
+from waterfall.flake.analyze_flake_for_build_number_pipeline import (
+    AnalyzeFlakeForBuildNumberPipeline)
 
 SUBJECT_TEMPLATE = '%s is Flaky'
 BODY_TEMPLATE = ('Findit has detected a flake at test %s. Track this'
@@ -29,7 +34,7 @@ class CreateBugForFlakePipelineInputObject(StructuredObject):
   test_location = dict
 
 
-class CreateBugForFlakePipeline(GeneratorPipeline):
+class CreateBugForFlakePipeline(pipelines.GeneratorPipeline):
 
   input_type = CreateBugForFlakePipelineInputObject
 
@@ -51,11 +56,47 @@ class CreateBugForFlakePipeline(GeneratorPipeline):
     if not issue_tracking_service.ShouldFileBugForAnalysis(analysis):
       return
 
-    # TODO(crbug.com/773526): Make sure the test is enabled and flaky on recent
-    # build.
+    recent_build_number = build_util.GetLatestBuildNumber(
+        analysis.master_name, analysis.builder_name)
+    if not recent_build_number:
+      return
+
+    analysis_pipeline = yield AnalyzeFlakeForBuildNumberPipeline(
+        input_object.analysis_urlsafe_key, recent_build_number, 30, 3600, True)
+    with pipeline.After(analysis_pipeline):
+      next_input_object = pipelines.CreateInputObjectInstance(
+          _CreateBugIfStillFlakyInputObject,
+          analysis_urlsafe_key=input_object.analysis_urlsafe_key,
+          recent_build_number=recent_build_number)
+      yield _CreateBugIfStillFlaky(next_input_object)
+
+    # TODO(crbug.com/780110): Use customized field for querying for duplicates.
+
+    # TODO(crbug.com/780111): Limit the number of bugs filed per day.
+
+    # TODO(crbug.com/780112): Check if a test is disabled before filing.
+
+    # TODO(crbug.com/780113): Verify test is still flaky in recent build.
+
+
+class _CreateBugIfStillFlakyInputObject(StructuredObject):
+  analysis_urlsafe_key = unicode
+  recent_build_number = int
+
+
+class _CreateBugIfStillFlaky(pipelines.GeneratorPipeline):
+  input_type = _CreateBugIfStillFlakyInputObject
+
+  def RunImpl(self, input_object):
+    analysis = ndb.Key(urlsafe=input_object.analysis_urlsafe_key).get()
+    assert analysis
+
+    data_point = analysis.FindMatchingDataPointWithBuildNumber(
+        input_object.recent_build_number)
+    if not data_point or data_point.pass_rate > .95:
+      return
 
     subject = SUBJECT_TEMPLATE % analysis.test_name
-
     analysis_link = ('https://findit-for-me.appspot.com/waterfall/flake?key=%s'
                      % input_object.analysis_urlsafe_key)
     body = BODY_TEMPLATE % (analysis.test_name, analysis_link)
@@ -76,11 +117,3 @@ class CreateBugForFlakePipeline(GeneratorPipeline):
     assert flake_analysis_request
     flake_analysis_request.Update(
         bug_reported_by=triggering_sources.FINDIT_PIPELINE, bug_id=bug_id)
-
-    # TODO(crbug.com/780110): Use customized field for querying for duplicates.
-
-    # TODO(crbug.com/780111): Limit the number of bugs filed per day.
-
-    # TODO(crbug.com/780112): Check if a test is disabled before filing.
-
-    # TODO(crbug.com/780113): Verify test is still flaky in recent build.
