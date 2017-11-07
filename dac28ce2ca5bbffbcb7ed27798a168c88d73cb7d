@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fba58e17_553de281",
+        "filename": "appengine/findit/services/process_swarming_task_results.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-07T18:26:05Z",
+      "side": 1,
+      "message": "What did you fix, exactly?\n\nLooks like a significant downgrade from the method here: https://chromium-review.googlesource.com/c/infra/infra/+/745401/9/appengine/findit/services/process_swarming_results.py#32",
+      "parentUuid": "987f8a52_0933d8b9",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 39
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d39e03d_ac620b00",
         "filename": "appengine/findit/services/process_swarming_task_results.py",
         "patchSetId": 4
@@ -119,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "f3f61048_0471e4a9",
+        "filename": "appengine/findit/services/process_swarming_task_results.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-07T18:26:05Z",
+      "side": 1,
+      "message": "I\u0027m not proposing we do this directly in the pipelines, and yes we should definitely check for errors.\n\nThis is a special case when compared to the other checks in this function, which should be avoided here. If you want special case logic for flake swarming tasks, put it somewhere where this happens every time, like update data points.",
+      "parentUuid": "d577dd54_ccf64ba4",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 5
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a24ca23_cc62ff2c",
         "filename": "appengine/findit/services/test/process_swarming_task_results_test.py",
         "patchSetId": 4
@@ -166,6 +214,75 @@
     },
     {
       "key": {
+        "uuid": "cfb07f14_4c352541",
+        "filename": "appengine/findit/waterfall/flake/analyze_flake_for_build_number_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-07T18:26:05Z",
+      "side": 1,
+      "message": "I think it\u0027s fine for ProcessFlakeSwarmingTask to override run, and take this argument. But if this argument is going to BaseProcessFlakeSwarmingTask, it\u0027s a bad idea imo.",
+      "range": {
+        "startLine": 52,
+        "startChar": 30,
+        "endLine": 52,
+        "endChar": 40
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff399fd7_0ebc435a",
+        "filename": "appengine/findit/waterfall/flake/trigger_flake_swarming_task_service_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-07T18:26:05Z",
+      "side": 1,
+      "message": "Same, I think it\u0027s a bad idea if BaseProcessSwarmingResults knows about the specific iteration count.",
+      "range": {
+        "startLine": 59,
+        "startChar": 10,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "479caad3_c4918656",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-07T18:26:05Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to add another argument to this already ambiguous codeblock. Compare iterations in the calling layers.",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 30
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f17f95e_9c14f5b6",
         "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
         "patchSetId": 4
@@ -206,6 +323,29 @@
         "startChar": 8,
         "endLine": 243,
         "endChar": 71
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1f86322_b7f144b4",
+        "filename": "appengine/findit/waterfall/process_swarming_tasks_result_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-07T18:26:05Z",
+      "side": 1,
+      "message": "Please no. Just move the flake analysis specific logic to UpdateFlakeDatapointsPipelines.",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 56
       },
       "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
