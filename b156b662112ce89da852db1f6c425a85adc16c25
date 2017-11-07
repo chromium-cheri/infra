@@ -22,6 +22,30 @@
       "revId": "b156b662112ce89da852db1f6c425a85adc16c25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2735fb2c_5a991adc",
+        "filename": "appengine/findit/waterfall/flake/trigger_flake_analyses_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-07T19:10:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b53b3ea_55b0c0d5",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 28
+      },
+      "revId": "b156b662112ce89da852db1f6c425a85adc16c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
