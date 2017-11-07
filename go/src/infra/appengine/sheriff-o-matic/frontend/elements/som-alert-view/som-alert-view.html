@@ -21,7 +21,7 @@
 <link rel="import" href="../../elements/som-examine/som-examine.html">
 <link rel="import" href="../../elements/som-swarming-bots/som-swarming-bots.html">
 <link rel="import" href="../../elements/som-log-diff/som-log-diff.html">
-
+<link rel="import" href="../../elements/som-annotations/som-file-bug.html">
 
 <link rel="import" href="../../elements/tree-status/som-tree-status/som-tree-status.html">
 
@@ -134,6 +134,7 @@
           <div id="fetchAlertsError" hidden$=[[!_fetchAlertsError]]>[[_fetchAlertsError]]</div>
           <template is="dom-if" if="[[!_hideJulie]]">
             <div id="noAlerts">
+              <som-file-bug summary="sdfsdf" description="descript" cc='["jojwang@chromium.org"]' labels='["Filed-Via-SoM"]'></som-file-bug>
               <h2>Nice! There's no alerts right now. :)</h2>
               <img src="/images/jparent-jump.gif" alt="Julie Jumping" title="Julie Jumping" />
             </div>
