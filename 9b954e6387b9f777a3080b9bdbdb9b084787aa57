@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "26e66718_4c1fc710",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-07T23:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1307c723_d6caeda1",
+      "revId": "9b954e6387b9f777a3080b9bdbdb9b084787aa57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "477c73d8_c6bcf92d",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.js",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "9b954e6387b9f777a3080b9bdbdb9b084787aa57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aa8843d_113f85c9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-07T23:14:30Z",
+      "side": 1,
+      "message": "added .catch that displays a status message above the form",
+      "parentUuid": "477c73d8_c6bcf92d",
+      "revId": "9b954e6387b9f777a3080b9bdbdb9b084787aa57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
