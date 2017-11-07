@@ -240,6 +240,28 @@ message Swarming {
   // A value from 0 to 100.
   // If omitted, default percentage is used.
   optional OptionalUint32 task_template_canary_percentage = 5;
+
+  // If true, each builder will get extra dimension "builder:<name>" added.
+  // Default is false.
+  //
+  // For example, this config
+  //
+  //   swarming{
+  //     builders {
+  //       name: "linux-compiler"
+  //       dimension: "builder:linux-compiler"
+  //     }
+  //   }
+  //
+  // is equivalent to this:
+  //
+  //   swarming{
+  //     auto_builder_dimension: true
+  //     builders {
+  //       name: "linux-compiler"
+  //     }
+  //   }
+  optional bool auto_builder_dimension = 6;
 }
 
 // Defines one bucket in buildbucket.cfg

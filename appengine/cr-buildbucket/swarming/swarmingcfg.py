@@ -347,6 +347,10 @@ def validate_project_cfg(swarming, mixins, mixins_are_valid, ctx):
       if subctx.result().has_errors:
         should_try_merge = False
 
+  # auto_builder_dimension = (swarming.HasField('auto_builder_dimension') and
+  #                           swarming.auto_builder_dimension)
+  auto_builder_dimension = swarming.auto_builder_dimension
+
   for i, b in enumerate(swarming.builders):
     with ctx.prefix('builder %s: ' % (b.name or '#%s' % (i + 1))):
       # Validate b before merging, otherwise merging will fail.
@@ -357,7 +361,8 @@ def validate_project_cfg(swarming, mixins, mixins_are_valid, ctx):
         continue
 
       merged = copy.deepcopy(b)
-      flatten_builder(merged, swarming.builder_defaults, mixins)
+      flatten_builder(merged, swarming.builder_defaults, mixins,
+                      auto_builder_dimension)
       validate_builder_cfg(merged, mixins, True, ctx)
 
 
@@ -365,7 +370,7 @@ def has_pool_dimension(dimensions):
   return any(d.startswith('pool:') for d in dimensions)
 
 
-def flatten_builder(builder, defaults, mixins):
+def flatten_builder(builder, defaults, mixins, auto_builder_dimension):
   """Inlines defaults or mixins into the builder.
 
   Applies defaults, then mixins and then reapplies values defined in |builder|.
@@ -380,6 +385,8 @@ def flatten_builder(builder, defaults, mixins):
     mixins ({str: project_config_pb2.Builder} dict): a map of mixin names
       that can be inlined. All referenced mixins must be in this dict.
       Applied after defaults.
+    auto_builder_dimension (bool): If true, adds an extra
+      swarming dimension "builder:<builder's name>".
   """
   if not defaults and not builder.mixins:
     return
@@ -387,13 +394,15 @@ def flatten_builder(builder, defaults, mixins):
   builder.ClearField('mixins')
   orig_without_mixins = copy.deepcopy(builder)
   if defaults:
-    flatten_builder(defaults, None, mixins)
+    flatten_builder(defaults, None, mixins, False)
     merge_builder(builder, defaults)
   for m in orig_mixins:
-    flatten_builder(mixins[m], None, mixins)
+    flatten_builder(mixins[m], None, mixins, False)
     merge_builder(builder, mixins[m])
   merge_builder(builder, orig_without_mixins)
-
+  if auto_builder_dimension:
+    builder.dimensions[:] = merge_dimensions(
+        builder.dimensions[:], ['builder:' + builder.name])
 
 def validate_service_cfg(swarming, ctx):
   with ctx.prefix('default_hostname: '):

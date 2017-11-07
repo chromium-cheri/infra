@@ -312,7 +312,8 @@ def cron_update_buckets():
           swarmingcfg.flatten_builder(
               b,
               bucket_cfg.swarming.builder_defaults,
-              builder_mixins_by_name)
+              builder_mixins_by_name,
+              bucket_cfg.swarming.auto_builder_dimension)
         bucket_cfg.swarming.ClearField('builder_defaults')
 
       @ndb.transactional
