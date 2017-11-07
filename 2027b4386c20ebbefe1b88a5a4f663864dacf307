@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a984533_7ef2ccad",
+        "filename": "appengine/findit/pipelines/compile_failure/revert_and_notify_compile_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-07T19:40:55Z",
+      "side": 1,
+      "message": "unused now?",
+      "range": {
+        "startLine": 8,
+        "startChar": 50,
+        "endLine": 8,
+        "endChar": 55
+      },
+      "revId": "2027b4386c20ebbefe1b88a5a4f663864dacf307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5604caa0_4b7fdcb4",
+        "filename": "appengine/findit/pipelines/compile_failure/revert_and_notify_compile_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-07T19:40:55Z",
+      "side": 1,
+      "message": "double check: before this change, it was a key, but now it is an object. Is that expected?",
+      "range": {
+        "startLine": 60,
+        "startChar": 19,
+        "endLine": 60,
+        "endChar": 26
+      },
+      "revId": "2027b4386c20ebbefe1b88a5a4f663864dacf307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81280575_7938941b",
+        "filename": "appengine/findit/pipelines/test_failure/revert_and_notify_test_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-07T19:40:55Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "2027b4386c20ebbefe1b88a5a4f663864dacf307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
