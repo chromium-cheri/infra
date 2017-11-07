@@ -56,30 +56,29 @@ class RevertAndNotifyCompileCulpritPipeline(GeneratorPipeline):
     # There is a try job result, checks if we can revert the culprit or send
     # notification.
     culprit = culprits.values()[0]
-    repo_name = culprit.repo_name
-    revision = culprit.revision
-    cl_key = CLKey(repo_name=repo_name, revision=revision)
 
-    force_notify = cl_key in heuristic_cls
+    force_notify = culprit in heuristic_cls
     build_id = build_util.CreateBuildId(master_name, builder_name, build_number)
 
     revert_status = yield CreateRevertCLPipeline(
-        CreateRevertCLPipelineInput(cl_key=cl_key, build_id=build_id))
+        CreateRevertCLPipelineInput(cl_key=culprit, build_id=build_id))
 
     submit_revert_pipeline_input = self.CreateInputObjectInstance(
-        SubmitRevertCLPipelineInput, cl_key=cl_key, revert_status=revert_status)
+        SubmitRevertCLPipelineInput,
+        cl_key=culprit,
+        revert_status=revert_status)
     submitted = yield SubmitRevertCLPipeline(submit_revert_pipeline_input)
 
     send_notification_to_irc_input = self.CreateInputObjectInstance(
         SendNotificationToIrcPipelineInput,
-        cl_key=cl_key,
+        cl_key=culprit,
         revert_status=revert_status,
         submitted=submitted)
     yield SendNotificationToIrcPipeline(send_notification_to_irc_input)
 
     send_notification_to_culprit_input = self.CreateInputObjectInstance(
         SendNotificationForCulpritPipelineInput,
-        cl_key=cl_key,
+        cl_key=culprit,
         force_notify=force_notify,
         revert_status=revert_status)
     yield SendNotificationForCulpritPipeline(send_notification_to_culprit_input)
