@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "784540b6_07a9269f",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-07T00:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72038157_4ab6bf6b",
+      "range": {
+        "startLine": 26,
+        "startChar": 76,
+        "endLine": 26,
+        "endChar": 77
+      },
+      "revId": "eb43b089f93ca4bf01cde8083c7adc78523f6230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b05fd463_9c7a7544",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-07T00:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77362e4c_d821fa61",
+      "range": {
+        "startLine": 26,
+        "startChar": 55,
+        "endLine": 26,
+        "endChar": 73
+      },
+      "revId": "eb43b089f93ca4bf01cde8083c7adc78523f6230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6895c451_2b0d20d4",
         "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
         "patchSetId": 1
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "00546b3e_a1432f56",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-07T00:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6895c451_2b0d20d4",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 44
+      },
+      "revId": "eb43b089f93ca4bf01cde8083c7adc78523f6230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b9955d8_f0438ad0",
         "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "eb43b089f93ca4bf01cde8083c7adc78523f6230",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f55aff86_0ed55079",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-07T00:58:05Z",
+      "side": 1,
+      "message": "This is here to avoid network calls (both of the calls below make http requests).",
+      "parentUuid": "4b9955d8_f0438ad0",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 16
+      },
+      "revId": "eb43b089f93ca4bf01cde8083c7adc78523f6230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
