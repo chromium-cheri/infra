@@ -459,6 +459,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
           builder,
           cfg.buckets[0].swarming.builder_defaults,
           {m.name: m for m in cfg.builder_mixins},
+          cfg.buckets[0].swarming.auto_builder_dimension,
       )
 
       expected = project_config_pb2.Builder()
@@ -698,6 +699,28 @@ class ProjectCfgTest(testing.AppengineTestCase):
             name: "foo"
           }
         ''')
+    # with auto_builder_dimension.
+    test('''
+          buckets {
+            name: "bucket"
+            swarming {
+                builder_defaults {
+                  dimensions: "pool:dedicated"
+                }
+              auto_builder_dimension: true
+              builders {
+                name: "ng-1000"
+                dimensions: "os:next-gen"
+              }
+            }
+          }
+      ''',
+      '''
+          name: "ng-1000"
+          dimensions: "builder:ng-1000"
+          dimensions: "os:next-gen"
+          dimensions: "pool:dedicated"
+      ''')
 
 
 class ServiceCfgTest(testing.AppengineTestCase):
