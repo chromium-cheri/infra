@@ -120,6 +120,24 @@
       "revId": "15b3a6776152ab49adcadc09ec3e527da9d37bf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09686145_d829cee8",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-07T05:24:13Z",
+      "side": 1,
+      "message": "i see. in this cl, there is a lot of propagation code. if that is your concern, it could be solved by moving auto_xxx fields to Builder message. Then we would set it at the builder_default level and you wouldn\u0027t have to propagate flags from config.py. Did you consider this approach when implementing this CL?",
+      "parentUuid": "8a46a205_e2628137",
+      "revId": "15b3a6776152ab49adcadc09ec3e527da9d37bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
