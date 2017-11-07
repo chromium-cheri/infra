@@ -103,17 +103,53 @@ class CrashAnalysisPipelineTest(AppengineTestCase):
 class CrashWrapperPipelineTest(AppengineTestCase):
   app_module = pipeline_handlers._APP
 
-  def testPipelineRun(self):
+  @mock.patch('common.crash_pipeline.PredatorForClientID')
+  def testPipelineRun(self, mock_predator_app_for_client_ID):
     """Tests ``CrashWrapperPipeline`` runs as expected."""
-    client = CrashClient.FRACAS
-    crash_identifiers = {'sig': 'signature'}
+    json_crash_data = self.GetDummyChromeCrashData()
+    mock_predator_app = self.GetMockPredatorApp()
+    mock_predator_app.PublishResult = mock.Mock(return_value=None)
+    mock_predator_app_for_client_ID.return_value = mock_predator_app
     self.MockPipeline(crash_pipeline.CrashAnalysisPipeline, None,
-                      [client, crash_identifiers])
-    self.MockPipeline(crash_pipeline.PublishResultPipeline, None,
-                      [client, crash_identifiers])
-    pipeline = crash_pipeline.CrashWrapperPipeline(client, crash_identifiers)
+                      [json_crash_data], {'log': None})
+    pipeline = crash_pipeline.CrashWrapperPipeline(json_crash_data)
     pipeline.start()
     self.execute_queued_tasks()
+
+  @mock.patch('common.crash_pipeline.PredatorForClientID')
+  def testDoNotNeedNewAnalysisIfNeedsNewAnalysisReturnsFalse(
+      self, mock_predator_app_for_client_ID):
+    mock_predator_app = self.GetMockPredatorApp()
+    mock_predator_app.NeedsNewAnalysis = mock.Mock(return_value=False)
+    mock_predator_app_for_client_ID.return_value = mock_predator_app
+
+    json_crash_data = self.GetDummyChromeCrashData()
+    self.MockPipeline(crash_pipeline.PublishResultPipeline, None,
+                      [json_crash_data['client_id'],
+                       json_crash_data['crash_identifiers']], {'log': None})
+    pipeline = crash_pipeline.CrashWrapperPipeline(json_crash_data)
+    pipeline.start()
+    self.execute_queued_tasks()
+    self.assertFalse(pipeline._need_analysis)
+
+  @mock.patch('common.crash_pipeline.PredatorForClientID')
+  def testDoNotNeedNewAnalysisIfNeedsNewAnalysisReturnsTrue(
+      self, mock_predator_app_for_client_ID):
+    mock_predator_app = self.GetMockPredatorApp()
+    mock_predator_app.NeedsNewAnalysis = mock.Mock(return_value=True)
+    mock_predator_app_for_client_ID.return_value = mock_predator_app
+
+    json_crash_data = self.GetDummyChromeCrashData()
+    self.MockPipeline(crash_pipeline.CrashAnalysisPipeline, None,
+                      [json_crash_data['client_id'],
+                       json_crash_data['crash_identifiers']], {'log': None})
+    self.MockPipeline(crash_pipeline.PublishResultPipeline, None,
+                      [json_crash_data['client_id'],
+                       json_crash_data['crash_identifiers']], {'log': None})
+    pipeline = crash_pipeline.CrashWrapperPipeline(json_crash_data)
+    pipeline.start()
+    self.execute_queued_tasks()
+    self.assertTrue(pipeline._need_analysis)
 
 
 class RerunPipelineTest(AppengineTestCase):
@@ -143,7 +179,8 @@ class RerunPipelineTest(AppengineTestCase):
     client = CrashClient.FRACAS
     crash_keys = [self.crash_analyses[0].key.urlsafe()]
     self.MockPipeline(crash_pipeline.CrashAnalysisPipeline, None,
-                      [client, self.crash_analyses[0].identifiers])
+                      [client, self.crash_analyses[0].identifiers],
+                      {'log': None})
     pipeline = crash_pipeline.RerunPipeline(client, crash_keys,
                                             publish_to_client=False)
     pipeline.start()
@@ -156,14 +193,18 @@ class RerunPipelineTest(AppengineTestCase):
   @mock.patch('common.crash_pipeline.PredatorForClientID')
   def testPipelineRunPublish(self, mock_predator_for_client, mock_reinitialize):
     """Test ``RerunPipeline`` runs as expected."""
-    client = CrashClient.FRACAS
+    json_crash_data = {'client_id': CrashClient.FRACAS,
+                       'other_data': 'blabla...'}
     crash_keys = [self.crash_analyses[0].key.urlsafe()]
-    self.MockPipeline(crash_pipeline.CrashWrapperPipeline, None,
-                      [client, self.crash_analyses[0].identifiers],
-                      {'log': None})
-    pipeline = crash_pipeline.RerunPipeline(client, crash_keys,
-                                            publish_to_client=True)
-    pipeline.start()
-    self.execute_queued_tasks()
-    self.assertTrue(mock_predator_for_client.called)
-    self.assertEqual(mock_reinitialize.call_count, 1)
+    with mock.patch(
+        'common.model.fracas_crash_analysis.'
+        'FracasCrashAnalysis.ToJson') as mock_to_json:
+      mock_to_json.return_value = json_crash_data
+      self.MockPipeline(crash_pipeline.CrashWrapperPipeline, None,
+                        [json_crash_data], {'log': None})
+      pipeline = crash_pipeline.RerunPipeline(
+          json_crash_data['client_id'], crash_keys, publish_to_client=True)
+      pipeline.start()
+      self.execute_queued_tasks()
+      self.assertTrue(mock_predator_for_client.called)
+      self.assertEqual(mock_reinitialize.call_count, 1)
