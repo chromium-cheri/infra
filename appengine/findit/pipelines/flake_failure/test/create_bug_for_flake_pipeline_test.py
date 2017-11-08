@@ -16,7 +16,7 @@ from pipelines.flake_failure.create_bug_for_flake_pipeline import (
 from pipelines.flake_failure.create_bug_for_flake_pipeline import (
     CreateBugForFlakePipelineInputObject)
 from services.flake_failure import issue_tracking_service
-
+from waterfall import swarming_util
 from waterfall import build_util
 from waterfall.flake.analyze_flake_for_build_number_pipeline import (
     AnalyzeFlakeForBuildNumberPipeline)
@@ -213,6 +213,45 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
 
     self.assertTrue(create_bug_fn.called)
     self.assertTrue(analysis.has_attempted_filing)
+
+  @mock.patch.object(swarming_util, 'GetIsolatedOutputForTask')
+  @mock.patch.object(
+      issue_tracking_service, 'CreateBugForTest',
+      return_value=123)  # 123 is the bug_number.
+  def testCreateBugIfStillFlakyWhenTestDisabled(self, create_bug_fn,
+                                                isolated_fn):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 100
+    step_name = 's'
+    test_name = 't'
+
+    isolated_fn.return_value = {'disabled_tests': [test_name]}
+
+    # Create a flake analysis with no bug.
+    analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
+                                          build_number, step_name, test_name)
+    analysis.algorithm_parameters = copy.deepcopy(
+        DEFAULT_CONFIG_DATA['check_flake_settings'])
+    analysis.data_points = [DataPoint.Create(build_number=200, pass_rate=.5)]
+    analysis.Save()
+
+    # Create a flake analysis request with no bug.
+    request = FlakeAnalysisRequest.Create(test_name, False, None)
+    request.Save()
+
+    create_bug_input = CreateInputObjectInstance(
+        create_bug_for_flake_pipeline._CreateBugIfStillFlakyInputObject,
+        analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
+        most_recent_build_number=200)
+    pipeline_job = create_bug_for_flake_pipeline._CreateBugIfStillFlaky(
+        create_bug_input)
+    pipeline_job.start()
+    self.execute_queued_tasks()
+
+    self.assertTrue(isolated_fn.called)
+    self.assertFalse(create_bug_fn.called)
+    self.assertFalse(analysis.has_attempted_filing)
 
   @mock.patch.object(
       issue_tracking_service, 'CreateBugForTest',
