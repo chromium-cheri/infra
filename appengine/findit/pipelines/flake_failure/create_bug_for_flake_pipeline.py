@@ -9,16 +9,15 @@ from google.appengine.ext import ndb
 from gae_libs import pipelines
 from gae_libs.pipelines import pipeline
 
+from common.findit_http_client import FinditHttpClient
 from libs import time_util
 from libs.structured_object import StructuredObject
-
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from model.flake.flake_analysis_request import FlakeAnalysisRequest
 from model.flake.flake_culprit import FlakeCulprit
-
 from services.flake_failure import issue_tracking_service
-
 from waterfall import build_util
+from waterfall import swarming_util
 from waterfall.flake import flake_constants
 from waterfall.flake import triggering_sources
 from waterfall.flake.analyze_flake_for_build_number_pipeline import (
@@ -100,6 +99,18 @@ class _CreateBugIfStillFlaky(pipelines.GeneratorPipeline):
     if (not data_point or data_point.pass_rate > upper_flake_threshold or
         data_point.pass_rate < lower_flake_threshold):
       analysis.LogInfo('Bug not filed because test is stable in latest build.')
+      return
+
+    # Get the isolated outputs from the test that was just run.
+    task_id = data_point.GetSwarmingTaskId()
+    isolate_output = swarming_util.GetIsolatedOutputForTask(
+        task_id, FinditHttpClient())
+    isolate_output = isolate_output if isolate_output else {}
+    disabled_tests = isolate_output.get('disabled_tests', {})
+    # Check if the analysis' test is disabled in the current build.
+    if analysis.test_name in disabled_tests:
+      analysis.LogInfo(
+          'Bug not filed because test is disabled in latest build.')
       return
 
     subject = SUBJECT_TEMPLATE % analysis.test_name
