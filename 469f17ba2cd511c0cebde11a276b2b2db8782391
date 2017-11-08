@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b333dc71_4b1e1180",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-08T20:35:44Z",
+      "side": 1,
+      "message": "var bqFields \u003d map[reflect.Type][]fieldInfo{}\n\nso you don\u0027t have to check it below",
+      "revId": "469f17ba2cd511c0cebde11a276b2b2db8782391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1264a054_971c2c51",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-08T20:35:44Z",
+      "side": 1,
+      "message": "bqFields is a global variable and mapFromMessage may run from different goroutines, thus this is racy\n\ni believe https://godoc.org/sync#RWMutex would solve the problem",
+      "revId": "469f17ba2cd511c0cebde11a276b2b2db8782391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "965f5145_950005c7",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-08T20:35:44Z",
+      "side": 1,
+      "message": "we know the number properties in advance, please allow a slice of the target size right away",
+      "revId": "469f17ba2cd511c0cebde11a276b2b2db8782391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9ffcf90_b74dea1d",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-08T20:35:44Z",
+      "side": 1,
+      "message": "s.Field cannot return an invalid value, so this can be further simplified:\n\nvalue :\u003d s.Field(fi.structIndex).Interface()",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 19
+      },
+      "revId": "469f17ba2cd511c0cebde11a276b2b2db8782391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f8585a1_332207b8",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-08T20:35:44Z",
+      "side": 1,
+      "message": "given nested messages a.b.c, if field c.x is invalid, the error would say that x is invalid, but it wouldn\u0027t be obvious where is x (it is in a.b.c, and not e.g. a). Moreover there may be a.b2.c or a.b[3].c, so we wouldn\u0027t know if a.b.c.x or a.b2.c.x is invalid.\n\nconsider passing path prefix to mapFromMessage\n\n\nfunc mapFromMessage(m proto.Message, pathPrefix string) { ... }\n\nwhen calling recursively:\n\n  mapFromMessage(nested, pathPrefix + \".\" + fi.structName)",
+      "range": {
+        "startLine": 112,
+        "startChar": 16,
+        "endLine": 112,
+        "endChar": 19
+      },
+      "revId": "469f17ba2cd511c0cebde11a276b2b2db8782391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87f5707a_014fdb9b",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-08T20:35:44Z",
+      "side": 1,
+      "message": "while writing the comment above, i\u0027ve realized that value may be a slice if the field is repeated (e.g. slice of messages or slice of timestamps). We\u0027d need to handle that case too",
+      "revId": "469f17ba2cd511c0cebde11a276b2b2db8782391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
