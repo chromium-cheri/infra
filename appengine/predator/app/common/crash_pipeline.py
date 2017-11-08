@@ -108,7 +108,8 @@ def PredatorForClientID(client_id, get_repository, config,
 
 class CrashBasePipeline(BasePipeline):
   def __init__(self, client_id, crash_identifiers, log=None):
-    super(CrashBasePipeline, self).__init__(client_id, crash_identifiers)
+    super(CrashBasePipeline, self).__init__(
+        client_id, crash_identifiers, log=log)
     self._crash_identifiers = crash_identifiers
     self._log = log
     self._predator = PredatorForClientID(
@@ -226,11 +227,26 @@ class CrashWrapperPipeline(BasePipeline):
   because the ``run`` and ``finalized`` methods are executed in different
   processes.
   """
-  def __init__(self, client_id, crash_identifiers, log=None):
-    super(CrashWrapperPipeline, self).__init__(
-        client_id, crash_identifiers, log=log)
-    self._crash_identifiers = crash_identifiers
-    self._client_id = client_id
+  def __init__(self, json_crash_data, log=None):
+    super(CrashWrapperPipeline, self).__init__(json_crash_data, log=log)
+    predator_client = PredatorForClientID(
+        json_crash_data['client_id'],
+        CachedGitilesRepository.Factory(HttpClientAppengine()),
+        CrashConfig.Get(), log=log)
+    crash_data = predator_client.GetCrashData(json_crash_data)
+    self._crash_identifiers = crash_data.identifiers
+    self._client_id = json_crash_data['client_id']
+    self._log = log
+
+    # Create CrashAnalysis for this crash and store it in datastore. Even if
+    # we do not need a new analysis for this crash, we still want to keep the
+    # data so we may rerun it or push back useful information to clients.
+    model = (predator_client.GetAnalysis(crash_data.identifiers) or
+             predator_client.CreateAnalysis(crash_data.identifiers))
+    model.Initialize(crash_data)
+    model.put()
+
+    self._need_analysis = predator_client.NeedsNewAnalysis(crash_data)
 
   def run(self, *_args, **_kwargs):
     """Fire off pipelines to run the analysis and publish its results.
@@ -241,10 +257,18 @@ class CrashWrapperPipeline(BasePipeline):
     recieving them here. Thus, we discard all the arguments to this method
     (except for ``self``, naturally).
     """
-    run_analysis = yield CrashAnalysisPipeline(
-        self._client_id, self._crash_identifiers)
-    with pipeline.After(run_analysis):
-      yield PublishResultPipeline(self._client_id, self._crash_identifiers)
+    if self._need_analysis:
+      logging.info('New %s analysis is scheduled for %s',
+                   self._client_id, self._crash_identifiers)
+
+      run_analysis = yield CrashAnalysisPipeline(
+          self._client_id, self._crash_identifiers, log=self._log)
+      with pipeline.After(run_analysis):
+        yield PublishResultPipeline(self._client_id, self._crash_identifiers,
+                                    log=self._log)
+    else:
+      yield PublishResultPipeline(self._client_id, self._crash_identifiers,
+                                  log=self._log)
 
 
 class RerunPipeline(BasePipeline):
@@ -274,6 +298,6 @@ class RerunPipeline(BasePipeline):
     for crash in updated:
       logging.info('Initialize analysis for crash %s', crash.identifiers)
       if publish_to_client:
-        yield CrashWrapperPipeline(client_id, crash.identifiers)
+        yield CrashWrapperPipeline(crash.ToJson())
       else:
         yield CrashAnalysisPipeline(client_id, crash.identifiers)
