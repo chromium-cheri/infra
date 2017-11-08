@@ -7,6 +7,7 @@ import os
 from testing_utils import testing
 
 from libs.base_testcase import BaseTestCase
+from libs.structured_object import BaseSerializableObject
 
 
 class TestCase(BaseTestCase, testing.AppengineTestCase):  # pragma: no cover.
@@ -53,7 +54,10 @@ class TestCase(BaseTestCase, testing.AppengineTestCase):  # pragma: no cover.
     """
 
     def Mocked_RunImpl(_, arg):
-      self.assertEqual(expected_input, arg)
+      if isinstance(arg, BaseSerializableObject):
+        self.assertEqual(expected_input.ToSerializable(), arg.ToSerializable())
+      else:
+        self.assertEqual(expected_input, arg)
       return mocked_output
 
     self.mock(pipeline_class, 'RunImpl', Mocked_RunImpl)
@@ -69,7 +73,10 @@ class TestCase(BaseTestCase, testing.AppengineTestCase):  # pragma: no cover.
     """
 
     def Mocked_RunImpl(pipeline_class_instance, arg):
-      self.assertEqual(expected_input, arg)
+      if isinstance(arg, BaseSerializableObject):
+        self.assertEqual(expected_input.ToSerializable(), arg.ToSerializable())
+      else:
+        self.assertEqual(expected_input, arg)
       pipeline_class_instance.Complete(mocked_output)
 
     self.mock(pipeline_class, 'RunImpl', Mocked_RunImpl)
@@ -85,7 +92,10 @@ class TestCase(BaseTestCase, testing.AppengineTestCase):  # pragma: no cover.
     """
 
     def Mocked_RunImpl(_, arg):
-      self.assertEqual(expected_input, arg)
+      if isinstance(arg, BaseSerializableObject):
+        self.assertEqual(expected_input.ToSerializable(), arg.ToSerializable())
+      else:
+        self.assertEqual(expected_input, arg)
       return mocked_output
 
     self.mock(pipeline_class, 'RunImpl', Mocked_RunImpl)
