@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0a5aa168_a9f365bf",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-08T23:47:35Z",
+      "side": 1,
+      "message": "thanks for catching this. \nfixed by adding always-float-label\n(https://github.com/PolymerElements/paper-input/issues/555)",
+      "parentUuid": "bf84f0a0_6597641a",
+      "range": {
+        "startLine": 154,
+        "startChar": 26,
+        "endLine": 154,
+        "endChar": 37
+      },
+      "revId": "6e4629761697ca5393d9573d08867a9a956f4303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b97c3a1_954cdb05",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.html",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "6e4629761697ca5393d9573d08867a9a956f4303",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ce38e7d_bdc0ab03",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-08T23:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b97c3a1_954cdb05",
+      "range": {
+        "startLine": 159,
+        "startChar": 44,
+        "endLine": 159,
+        "endChar": 47
+      },
+      "revId": "6e4629761697ca5393d9573d08867a9a956f4303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "154970a4_393cfa5e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-08T23:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "143d2291_88d0f7fa",
+      "range": {
+        "startLine": 160,
+        "startChar": 28,
+        "endLine": 160,
+        "endChar": 35
+      },
+      "revId": "6e4629761697ca5393d9573d08867a9a956f4303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7dbaae34_1689b2c6",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.html",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "6e4629761697ca5393d9573d08867a9a956f4303",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b116cd3_325f9e1c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-08T23:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dbaae34_1689b2c6",
+      "range": {
+        "startLine": 164,
+        "startChar": 46,
+        "endLine": 164,
+        "endChar": 54
+      },
+      "revId": "6e4629761697ca5393d9573d08867a9a956f4303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0079f43a_eab549e7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-08T23:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ed3d9ca_82233ed5",
+      "range": {
+        "startLine": 170,
+        "startChar": 9,
+        "endLine": 170,
+        "endChar": 16
+      },
+      "revId": "6e4629761697ca5393d9573d08867a9a956f4303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ea19769_32a8c10d",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
         "patchSetId": 5
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "7080755c_227a6a7c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-08T23:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ea19769_32a8c10d",
+      "range": {
+        "startLine": 334,
+        "startChar": 2,
+        "endLine": 334,
+        "endChar": 23
+      },
+      "revId": "6e4629761697ca5393d9573d08867a9a956f4303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21607756_36710c06",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
         "patchSetId": 5
@@ -157,6 +301,24 @@
     },
     {
       "key": {
+        "uuid": "b2f92bb9_fa696463",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-08T23:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21607756_36710c06",
+      "revId": "6e4629761697ca5393d9573d08867a9a956f4303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8a6310c_079d5843",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
         "patchSetId": 5
@@ -171,6 +333,24 @@
       "revId": "6e4629761697ca5393d9573d08867a9a956f4303",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1042b005_1b201674",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-08T23:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8a6310c_079d5843",
+      "revId": "6e4629761697ca5393d9573d08867a9a956f4303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
