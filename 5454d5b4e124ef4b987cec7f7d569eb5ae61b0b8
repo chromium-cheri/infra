@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8429c871_f4337c26",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1999,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-11-08T00:41:16Z",
+      "side": 1,
+      "message": "Is _custom_name used in this method?",
+      "revId": "5454d5b4e124ef4b987cec7f7d569eb5ae61b0b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
