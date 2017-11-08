@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6b4827e2_d2bf14b0",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-08T15:35:09Z",
+      "side": 1,
+      "message": "Isn\u0027t this a specific instance of the field value though? Why would mapFromMessage need to access that more than once?",
+      "parentUuid": "90393501_4b50e64d",
+      "revId": "29615e88d6075d19418ab626ab3bfb2637a10209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9fce79f0_cee9493b",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 5
@@ -39,6 +57,30 @@
       "revId": "29615e88d6075d19418ab626ab3bfb2637a10209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed626f7f_387dccc5",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-08T15:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fce79f0_cee9493b",
+      "range": {
+        "startLine": 77,
+        "startChar": 94,
+        "endLine": 77,
+        "endChar": 96
+      },
+      "revId": "29615e88d6075d19418ab626ab3bfb2637a10209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +124,30 @@
     },
     {
       "key": {
+        "uuid": "7abe9741_a9b21cd9",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-08T15:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5538a997_3121f64d",
+      "range": {
+        "startLine": 87,
+        "startChar": 39,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "29615e88d6075d19418ab626ab3bfb2637a10209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e02eea23_482da1be",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 5
@@ -105,6 +171,30 @@
     },
     {
       "key": {
+        "uuid": "6be78739_5ff077d2",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-08T15:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e02eea23_482da1be",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 39
+      },
+      "revId": "29615e88d6075d19418ab626ab3bfb2637a10209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5d7dfed_47bfc694",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 5
@@ -125,6 +215,30 @@
       "revId": "29615e88d6075d19418ab626ab3bfb2637a10209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48310d96_b1a9da0f",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-08T15:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d7dfed_47bfc694",
+      "range": {
+        "startLine": 95,
+        "startChar": 39,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "29615e88d6075d19418ab626ab3bfb2637a10209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
