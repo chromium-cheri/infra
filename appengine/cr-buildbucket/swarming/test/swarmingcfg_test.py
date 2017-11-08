@@ -698,6 +698,51 @@ class ProjectCfgTest(testing.AppengineTestCase):
             name: "foo"
           }
         ''')
+    # with auto_builder_dimension.
+    test('''
+          buckets {
+            name: "bucket"
+            swarming {
+              builders {
+                name: "ng-1000"
+                auto_builder_dimension: true
+                dimensions: "os:next-gen"
+              }
+            }
+          }
+      ''',
+      '''
+          name: "ng-1000"
+          dimensions: "builder:ng-1000"
+          dimensions: "os:next-gen"
+      ''')
+    # with auto_builder_dimension and mixins and defaults.
+    test('''
+          builder_mixins {
+            name: "mixme"
+            dimensions: "pool:mixed"
+          }
+          buckets {
+            name: "bucket"
+            swarming {
+              builder_defaults {
+                auto_builder_dimension: true
+                dimensions: "pool:dedicated"
+              }
+              builders {
+                name: "ng-1000"
+                mixins: "mixme"
+                dimensions: "os:next-gen"
+              }
+            }
+          }
+      ''',
+      '''
+          name: "ng-1000"
+          dimensions: "builder:ng-1000"
+          dimensions: "os:next-gen"
+          dimensions: "pool:mixed"
+      ''')
 
 
 class ServiceCfgTest(testing.AppengineTestCase):

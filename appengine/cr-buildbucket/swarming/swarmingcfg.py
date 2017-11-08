@@ -393,6 +393,10 @@ def flatten_builder(builder, defaults, mixins):
     flatten_builder(mixins[m], None, mixins)
     merge_builder(builder, mixins[m])
   merge_builder(builder, orig_without_mixins)
+  if builder.auto_builder_dimension:
+    builder.ClearField('auto_builder_dimension')
+    builder.dimensions[:] = merge_dimensions(
+        builder.dimensions[:], ['builder:' + builder.name])
 
 
 def validate_service_cfg(swarming, ctx):
