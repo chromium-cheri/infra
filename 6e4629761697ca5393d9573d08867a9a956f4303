@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf84f0a0_6597641a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-11-08T22:34:21Z",
+      "side": 1,
+      "message": "For some reason, when I test this the Description label overlaps with the text by default: https://screenshot.googleplex.com/b6a54nsFbio",
+      "range": {
+        "startLine": 154,
+        "startChar": 26,
+        "endLine": 154,
+        "endChar": 37
+      },
+      "revId": "6e4629761697ca5393d9573d08867a9a956f4303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b97c3a1_954cdb05",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-11-08T22:34:21Z",
+      "side": 1,
+      "message": "Probably add a space before the parenthethis? ie: Need( -\u003e Need (",
+      "range": {
+        "startLine": 159,
+        "startChar": 44,
+        "endLine": 159,
+        "endChar": 47
+      },
+      "revId": "6e4629761697ca5393d9573d08867a9a956f4303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "143d2291_88d0f7fa",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-11-08T22:34:21Z",
+      "side": 1,
+      "message": "I think it might be nice to make P2 the default selected priority.",
+      "range": {
+        "startLine": 160,
+        "startChar": 28,
+        "endLine": 160,
+        "endChar": 35
+      },
+      "revId": "6e4629761697ca5393d9573d08867a9a956f4303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dbaae34_1689b2c6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-11-08T22:34:21Z",
+      "side": 1,
+      "message": "seperate -\u003e separate",
+      "range": {
+        "startLine": 164,
+        "startChar": 46,
+        "endLine": 164,
+        "endChar": 54
+      },
+      "revId": "6e4629761697ca5393d9573d08867a9a956f4303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ed3d9ca_82233ed5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-11-08T22:34:21Z",
+      "side": 1,
+      "message": "Add class\u003d\"emphasized\" to this to make this blue, so that it stands out against the cancel button. (This is nice for UX because it adds visual hierarchy to actions. Here\u0027s more information on this UX pattern: https://twitter.com/steveschoger/status/892808889535737868 )",
+      "range": {
+        "startLine": 170,
+        "startChar": 9,
+        "endLine": 170,
+        "endChar": 16
+      },
+      "revId": "6e4629761697ca5393d9573d08867a9a956f4303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ea19769_32a8c10d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-11-08T22:34:21Z",
+      "side": 1,
+      "message": "This seems to error for me at the moment if the fields being split are empty. So probably add a null check or something of the like.",
+      "range": {
+        "startLine": 334,
+        "startChar": 2,
+        "endLine": 334,
+        "endChar": 23
+      },
+      "revId": "6e4629761697ca5393d9573d08867a9a956f4303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
