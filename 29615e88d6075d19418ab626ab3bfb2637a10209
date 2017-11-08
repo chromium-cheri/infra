@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "db9ff492_204657ec",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-08T18:52:09Z",
+      "side": 1,
+      "message": "FieldByName searches for a field index by name https://golang.org/src/reflect/type.go#L1380\nand then retrieves the field value by index (https://golang.org/src/reflect/type.go#L1380).\n\nfield indexes never change in a running program, so don\u0027t really have to do these searches for every field of every message we send. We could cache type info like this:\n\nvar bqFields map[reflect.Type][]struct {\n  structIndex int\n  bqName string\n}\n\nand then use it like this\n\nfor _, f :\u003d range bqFields[s.Type()] {\n  v :\u003d s.Field(f.structIndex).Interface()\n  ...\n}",
+      "parentUuid": "6b4827e2_d2bf14b0",
+      "revId": "29615e88d6075d19418ab626ab3bfb2637a10209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9fce79f0_cee9493b",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 5

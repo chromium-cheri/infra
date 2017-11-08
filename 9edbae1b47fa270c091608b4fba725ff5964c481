@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06345bd4_61dbcb9a",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-08T18:52:09Z",
+      "side": 1,
+      "message": "can we use value here, so there we don\u0027t have a temp variable?\ni think it will compile https://play.golang.org/p/VMn8CJfhp0",
+      "range": {
+        "startLine": 84,
+        "startChar": 3,
+        "endLine": 84,
+        "endChar": 4
+      },
+      "revId": "9edbae1b47fa270c091608b4fba725ff5964c481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a50a80b5_eb6f03b7",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-08T18:52:09Z",
+      "side": 1,
+      "message": "we are calling f.Interface() 3 times here. Perhaps we could do\n\n  value :\u003d f.Interface()\n\nand the reuse value in L89 and L83\n\nmoreover, if we cache type info, then we would use s.Field(f.structIndex) which cannot return zero value, and then we would be able to further simply this code:\n\n  value :\u003d s.Field(f.structIndex).Interface()\n\n(no need for f here)",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 24
+      },
+      "revId": "9edbae1b47fa270c091608b4fba725ff5964c481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
