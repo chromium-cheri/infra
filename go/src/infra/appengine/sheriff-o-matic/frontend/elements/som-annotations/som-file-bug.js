@@ -34,27 +34,43 @@ class SomFileBug extends Polymer.mixinBehaviors([AnnotationManagerBehavior, Post
 
   _handleFileBug(evt) {
 
-    let bugData = {
-      Summary: this.$.summary.value,
-      Description: this.$.description.value,
-      Cc: this._stringToArray(this.$.cc.value),
-      Labels: this._stringToArray(
-          this.$.labels.value + ',' + this.$.priority.selectedItemLabel),
+    let error = false;
+    if (this.$.summary.value == "") {
+      error = true;
+      this.$.summary.invalid = true;
     }
+    if (this.$.description.value == "") {
+      error = true;
+      this.$.description.invalid = true;
+    }
+    if (error) {
+      this._statusMessage = 'Please fill in summary and description fields.'
+      return
+    } else {
+      let bugData = {
+	Summary: this.$.summary.value,
+	Description: this.$.description.value,
+	Cc: this._stringToArray(this.$.cc.value),
+	Labels: this._stringToArray(
+            this.$.labels.value + ',' + this.$.priority.selectedItemLabel),
+      }
 
-    return this
-        .postJSON('/api/v1/filebug/', bugData)
-        .then(jsonParsePromise)
-        .catch((error) => {
-          this._statusMessage = 'Error trying to create new issue: ' + error;
-        }
-        .then(this._postResponse.bind(this));
+      return this
+          .postJSON('/api/v1/filebug/', bugData)
+          .then(jsonParsePromise)
+          .catch((error) => {
+            this._statusMessage = 'Error trying to create new issue: ' + error;
+          })
+	  .then(this._postResponse.bind(this));
+    }
   }
 
   _postResponse(response) {
     if (response.issue && response.issue.id) {
       this.bugId = response.issue.id;
-    };
+    } else {
+       this._statusMessage = 'Error, no issue or issue id found: ' + response;
+    }
     return response;
   }
 
