@@ -24,8 +24,12 @@ from waterfall.flake.analyze_flake_for_build_number_pipeline import (
     AnalyzeFlakeForBuildNumberPipeline)
 
 SUBJECT_TEMPLATE = '%s is Flaky'
-BODY_TEMPLATE = ('Findit has detected a flake at test %s. Track this'
-                 'analysis here:\n%s')
+BODY_TEMPLATE = ('Findit has detected a flake at test %s.'
+                 'Track this analysis here: %s\n\n'
+                 'Culprit: %s\n'
+                 'Regression range: %s\n\n'
+                 'If this result was incorrect, apply the label '
+                 'Findit-Incorrect-Result and close the bug.\n\n')
 
 
 class CreateBugForFlakePipelineInputObject(StructuredObject):
@@ -113,10 +117,30 @@ class _CreateBugIfStillFlaky(pipelines.GeneratorPipeline):
           'Bug not filed because test is disabled in latest build.')
       return
 
+    culprit_url = 'None'
+    if analysis.culprit_urlsafe_key:
+      culprit = ndb.Key(urlsafe=analysis.culprit_urlsafe_key).get()
+      assert culprit
+
+      culprit_url = culprit.url
+
+    # Find the regression range of the suspected data point.
+    suspected_data_point = analysis.GetDataPointOfSuspectedBuild()
+
+    regression_range_url = 'None'
+    if suspected_data_point:
+      lower_git_hash = suspected_data_point.previous_build_git_hash
+      upper_git_hash = suspected_data_point.git_hash
+
+      regression_range_url = ('https://crrev.com/%s..%s?pretty=fuller' %
+                              (lower_git_hash, upper_git_hash))
+
     subject = SUBJECT_TEMPLATE % analysis.test_name
     analysis_link = ('https://findit-for-me.appspot.com/waterfall/flake?key=%s'
-                     % input_object.analysis_urlsafe_key)
-    body = BODY_TEMPLATE % (analysis.test_name, analysis_link)
+                     % analysis.key.urlsafe())
+
+    body = BODY_TEMPLATE % (analysis.test_name, analysis_link, culprit_url,
+                            regression_range_url)
 
     # Log our attempt in analysis so we don't retry perpetually.
     analysis.Update(has_attempted_filing=True)

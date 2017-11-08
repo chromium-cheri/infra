@@ -8,6 +8,7 @@ from gae_libs.pipeline_wrapper import pipeline_handlers
 from gae_libs.pipelines import CreateInputObjectInstance
 
 from model.flake.flake_analysis_request import FlakeAnalysisRequest
+from model.flake.flake_culprit import FlakeCulprit
 from model.flake.master_flake_analysis import DataPoint
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from pipelines.flake_failure import create_bug_for_flake_pipeline
@@ -91,6 +92,10 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     analysis.algorithm_parameters = copy.deepcopy(
         DEFAULT_CONFIG_DATA['check_flake_settings'])
     analysis.data_points = [DataPoint.Create(build_number=200, pass_rate=.5)]
+    culprit = FlakeCulprit.Create('repo', 'rev', 205517, 'url')
+    culprit.put()
+    analysis.suspected_flake_build_number = 200
+    analysis.culprit_urlsafe_key = culprit.key.urlsafe()
     analysis.Save()
 
     # Create a flake analysis request with no bug.
