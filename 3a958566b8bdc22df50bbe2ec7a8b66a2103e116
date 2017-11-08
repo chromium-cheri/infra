@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5eb750a2_9bdaf222",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-08T04:44:50Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct in case of diamond dependencies, where `builder` is actually  mixins[m] from line 393.\n\nAny clean way to know to work around this?",
+      "range": {
+        "startLine": 396,
+        "startChar": 2,
+        "endLine": 396,
+        "endChar": 36
+      },
+      "revId": "3a958566b8bdc22df50bbe2ec7a8b66a2103e116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
