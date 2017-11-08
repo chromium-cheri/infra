@@ -16,6 +16,24 @@
       "revId": "5454d5b4e124ef4b987cec7f7d569eb5ae61b0b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ca8b363_815cbb75",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1999,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-11-08T00:52:58Z",
+      "side": 1,
+      "message": "Nope, the same value is already gotten from amendment.custom_field_name on line 2012.  The leading underscore here indicates that something is unused, and it is required to pass pylint.  I just added this string value to the key to disambiguate multiple amendments to different custom fields in the dictionary.",
+      "parentUuid": "8429c871_f4337c26",
+      "revId": "5454d5b4e124ef4b987cec7f7d569eb5ae61b0b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
