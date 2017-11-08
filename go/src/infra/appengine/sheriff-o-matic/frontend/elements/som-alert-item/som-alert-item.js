@@ -207,6 +207,10 @@ class SomAlertItem extends Polymer.mixinBehaviors(
     this.fire('link-bug');
   }
 
+  _fileBug(evt) {
+    this.fire('file-bug');
+  }
+
   _formatTimestamp(timestamp) {
     if (timestamp != undefined) {
       return new Date(timestamp * 1000).toLocaleString();

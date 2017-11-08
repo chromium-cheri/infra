@@ -216,6 +216,40 @@ class SomAnnotations extends Polymer.mixinBehaviors(
     this.$.bugDialog.open();
   }
 
+  handleFileBug(alerts, callback) {
+    this._fileBugCallback = callback;
+    this._fileBugModel = alerts;
+
+    let bugSummary = 'Bug filed from Sheriff-o-Matic';
+    let trooperBug = false;
+
+    if (alerts) {
+      trooperBug = alerts.some((alert) => {
+        return this.isTrooperAlertType(alert.type);
+      });
+      if (alerts.length > 1) {
+        bugSummary = `${alerts[0].title} and ${alerts.length - 1} other alerts`;
+      } else if (alerts.length > 0) {
+        bugSummary = alerts[0].title;
+      }
+    }
+
+    let labels = ['Filed-Via-SoM'];
+    if (trooperBug) {
+      labels.append('infra-troopers');
+      // TODO(jojwang): addd component: infra
+    } else {
+      labels.append('sheriff-chromium');
+    }
+
+    this.$.fileBugForm.summary = bugSummary;
+    this.$.fileBugForm.description = this._commentForBug(this._fileBugModel);
+    // TODO(jojwang): get logged-in user's email to add to cc list
+    this.$.fileBugForm.labels = labels;
+
+    this.$.fileBugDialog.open();
+  }
+
   handleRemoveBug(alert, detail) {
     this.$.removeBugDialog.open();
     this._removeBugModel = Object.assign({alert: alert}, detail);

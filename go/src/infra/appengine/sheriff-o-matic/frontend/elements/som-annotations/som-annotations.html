@@ -14,6 +14,7 @@
 <link rel="import" href="../../elements/som-post-behavior.html">
 
 <link rel="import" href="../../elements/som-marked-element/som-marked-element.html">
+<link rel="import" href="../../elements/som-annotations/som-file-bug.html">
 
 <script src="../../bower_components/moment/min/moment.min.js"></script>
 <script src="../../bower_components/moment-timezone/builds/moment-timezone-with-data.min.js"></script>
@@ -145,6 +146,11 @@
           Save Bug
         </button>
       </div>
+    </paper-dialog>
+
+    <paper-dialog id="fileBugDialog" with-backdrop>
+      <h2>File a new bug</h2>
+      <som-file-bug id="fileBugForm"></som-file-bug>
     </paper-dialog>
 
     <paper-dialog id="removeBugDialog" with-backdrop>
