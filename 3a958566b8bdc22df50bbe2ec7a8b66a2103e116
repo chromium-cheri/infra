@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a6ad0859_2da19eec",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-08T17:38:34Z",
+      "side": 1,
+      "message": "builder name",
+      "range": {
+        "startLine": 215,
+        "startChar": 62,
+        "endLine": 215,
+        "endChar": 66
+      },
+      "revId": "3a958566b8bdc22df50bbe2ec7a8b66a2103e116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5eb750a2_9bdaf222",
         "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
         "patchSetId": 8
@@ -13,6 +36,30 @@
       "writtenOn": "2017-11-08T04:44:50Z",
       "side": 1,
       "message": "I don\u0027t think this is correct in case of diamond dependencies, where `builder` is actually  mixins[m] from line 393.\n\nAny clean way to know to work around this?",
+      "range": {
+        "startLine": 396,
+        "startChar": 2,
+        "endLine": 396,
+        "endChar": 36
+      },
+      "revId": "3a958566b8bdc22df50bbe2ec7a8b66a2103e116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00def9ad_a62f58a3",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-08T17:38:34Z",
+      "side": 1,
+      "message": "there are two aspects of this:\n\n1. merge two auto_builder_dimension values\n2. add the dimension\n\ni believe none of them should happen here\n\nfor merging, there is nothing for us to in this CL, however it will cause a problem when we want to switch to proto3 (https://chromium-review.googlesource.com/c/infra/infra/+/757223) because auto_builder_dimension\u003dFalse will be indistinguishable from its absence, so putting auto_builder_dimension\u003dTrue in builder_defaults will become noop: all builders will override it. I don\u0027t know if this problem is important enough to solve it. If you care, consider using https://github.com/google/protobuf/blob/master/src/google/protobuf/wrappers.proto#L99 instead of bool\n\n\nfor adding the dimension, i believe it should happen somewhere in https://chromium.googlesource.com/infra/infra/+/4696968540a0b740b673c7d9800903e47fd53158/appengine/cr-buildbucket/swarming/swarming.py#417\n\nalso, strictly speaking we should handle a case when a builder defines builder dimension itself explicitly. Perhaps, we should not add the dimension in that case",
+      "parentUuid": "5eb750a2_9bdaf222",
       "range": {
         "startLine": 396,
         "startChar": 2,
