@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3bea1894_d12dcb8f",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-08T23:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e6f5e07_79a26192",
+      "range": {
+        "startLine": 65,
+        "startChar": 69,
+        "endLine": 65,
+        "endChar": 77
+      },
+      "revId": "150d30f6a45d1a543e094619870c915b2820cbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "deddfb44_359a2ee4",
         "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8ec73971_8ee483c9",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-08T23:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deddfb44_359a2ee4",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 7
+      },
+      "revId": "150d30f6a45d1a543e094619870c915b2820cbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b982bd20_5bc37a07",
         "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "150d30f6a45d1a543e094619870c915b2820cbca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "290bc14c_0b261e27",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-08T23:41:31Z",
+      "side": 1,
+      "message": "This block is trivial enough that duplication is better here. It\u0027s not worth calling a function for a float comparison.",
+      "parentUuid": "b982bd20_5bc37a07",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 54
+      },
+      "revId": "150d30f6a45d1a543e094619870c915b2820cbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
