@@ -414,9 +414,17 @@ def _create_task_def_async(
   swarming_tags.sort()
 
   task_properties = task.setdefault('properties', {})
+
+  dimensions = builder_cfg.dimensions
+  if (builder_cfg.HasField('auto_builder_dimension') and
+      builder_cfg.auto_builder_dimension.value and
+      all(not dim.startswith('builder:') for dim in dimensions)):
+    dimensions = swarmingcfg_module.merge_dimensions(
+        dimensions, ['builder:' + builder_cfg.name])
+
   task_properties['dimensions'] = _to_swarming_dimensions(
       swarmingcfg_module.merge_dimensions(
-          builder_cfg.dimensions,
+          dimensions,
           task_properties.get('dimensions', []),
       ))
 
