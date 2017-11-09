@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dc5ceac6_1fbb8af0",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-09T19:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49da75de_5274ac10",
+      "range": {
+        "startLine": 64,
+        "startChar": 27,
+        "endLine": 64,
+        "endChar": 29
+      },
+      "revId": "be27e359f74cda7942cfdd49acadb160c4d2eb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3e92b63_803821cb",
         "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "67ef05c0_7e68824d",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-09T19:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3e92b63_803821cb",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "be27e359f74cda7942cfdd49acadb160c4d2eb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4f9258c_aa0f02a3",
         "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "be27e359f74cda7942cfdd49acadb160c4d2eb0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf55a19e_05499892",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-09T19:52:58Z",
+      "side": 1,
+      "message": "If it failed somehow.",
+      "parentUuid": "a4f9258c_aa0f02a3",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "be27e359f74cda7942cfdd49acadb160c4d2eb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
