@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49da75de_5274ac10",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-09T06:08:20Z",
+      "side": 1,
+      "message": "this looks like the default config for wf swarming tasks. also is 30 enough to make a safe bet? I think this should be configurable, a hard-coded constant at the top with a TODO is fine for this CL",
+      "range": {
+        "startLine": 64,
+        "startChar": 27,
+        "endLine": 64,
+        "endChar": 29
+      },
+      "revId": "be27e359f74cda7942cfdd49acadb160c4d2eb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3e92b63_803821cb",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-09T06:08:20Z",
+      "side": 1,
+      "message": "I think swarming tasks get 1 hour by default if not explicitly specified, though I haven\u0027t looked at that code in a long time. If this is still needed replace this with \"timeout \u003d 60 * 60\" instead of 3600 so it\u0027s more obvious it\u0027s seconds as a constant at the top",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "be27e359f74cda7942cfdd49acadb160c4d2eb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4f9258c_aa0f02a3",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-09T06:08:20Z",
+      "side": 1,
+      "message": "in what case would data_point not be retued from FindMatchingdataPointWithBuildNumber, if I\u0027m understanding correctly AnalyzeFlakeForBuildNumberPipeline above should take care of getting data_point here?",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "be27e359f74cda7942cfdd49acadb160c4d2eb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
