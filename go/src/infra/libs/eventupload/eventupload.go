@@ -6,6 +6,7 @@
 package eventupload
 
 import (
+	"fmt"
 	"math"
 	"reflect"
 	"sync"
@@ -13,6 +14,9 @@ import (
 	"time"
 
 	"cloud.google.com/go/bigquery"
+	"github.com/golang/protobuf/proto"
+	"github.com/golang/protobuf/ptypes"
+	"github.com/golang/protobuf/ptypes/timestamp"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/tsmon/field"
@@ -22,6 +26,18 @@ import (
 
 // ID is the global InsertIDGenerator
 var ID InsertIDGenerator
+
+// reflect.FieldByName is O(N) in the number of fields. To avoid using it in
+// mapFromMessage below, cache the field info for constant lookup.
+type fieldInfo struct {
+	structIndex int
+	structName  string
+	bqName      string
+	repeated    bool
+}
+
+var bqFields = map[reflect.Type][]fieldInfo{}
+var bqFieldsLock = sync.RWMutex{}
 
 const insertLimit = 10000
 
@@ -47,6 +63,91 @@ type Uploader struct {
 	// contains a field "status" set to either "success" or "failure."
 	uploads        metric.Counter
 	initMetricOnce sync.Once
+}
+
+// Row implements bigquery.ValueSaver
+type Row struct {
+	proto.Message // embedded
+
+	// InsertID is unique per insert operation to handle deduplication.
+	InsertID string
+}
+
+// Save is used by bigquery.Uploader.Put when inserting values into a table.
+func (r *Row) Save() (map[string]bigquery.Value, string, error) {
+	m, err := mapFromMessage(r.Message, "")
+	return m, r.InsertID, err
+}
+
+func mapFromMessage(m proto.Message, pathPrefix string) (map[string]bigquery.Value, error) {
+	rowMap := map[string]bigquery.Value{}
+	// GetProperties expects a Type with Kind Struct, not Ptr
+	s := reflect.Indirect(reflect.ValueOf(m))
+	t := s.Type()
+	if bqFields[t] == nil {
+		err := addType(t)
+		if err != nil {
+			return nil, errors.Annotate(err, "could not populate bqFields for type %v with pathprefix %s", t, pathPrefix).Err()
+		}
+	}
+	for _, fi := range bqFields[t] {
+		var value interface{}
+		var err error
+		longName := pathPrefix + "." + fi.structName
+		if fi.repeated {
+			f := s.Field(fi.structIndex)
+			elems := make([]interface{}, f.Len())
+			for i := 0; i < f.Len(); i++ {
+				elem, err := getValue(f.Index(i).Interface(), longName)
+				if err != nil {
+					return nil, err
+				}
+				elems[i] = elem
+			}
+			value = elems
+		} else {
+			value, err = getValue(s.Field(fi.structIndex).Interface(), longName)
+			if err != nil {
+				return nil, err
+			}
+		}
+		rowMap[fi.bqName] = bigquery.Value(value)
+	}
+	return rowMap, nil
+}
+
+func addType(t reflect.Type) error {
+	bqFieldsLock.Lock()
+	bqFields[t] = make([]fieldInfo, t.NumField())
+	for i, p := range proto.GetProperties(t).Prop {
+		if p.OrigName == "" {
+			return fmt.Errorf("OrigName is empty: %q", p.Name)
+		}
+		bqFields[t][i] = fieldInfo{
+			structIndex: i,
+			structName:  p.Name,
+			bqName:      p.OrigName,
+			repeated:    p.Repeated,
+		}
+	}
+	bqFieldsLock.Unlock()
+	return nil
+}
+
+func getValue(value interface{}, longName string) (interface{}, error) {
+	var err error
+	if tspb, ok := value.(*timestamp.Timestamp); ok {
+		value, err = ptypes.Timestamp(tspb)
+		if err != nil {
+			return nil, fmt.Errorf("tried to write an invalid timestamp for [%+v] for field %s", tspb, longName)
+		}
+	} else if nested, ok := value.(proto.Message); ok {
+		value, err = mapFromMessage(nested, longName)
+		if err != nil {
+			return nil, err
+		}
+	}
+	return value, nil
 }
 
 // NewUploader constructs a new Uploader struct.
@@ -112,11 +213,11 @@ func (u *Uploader) Put(ctx context.Context, src interface{}) error {
 		ctx, c = context.WithTimeout(ctx, time.Minute)
 		defer c()
 	}
-	sss, err := prepareSrc(src)
+	rows, err := rowsFromSrc(src)
 	if err != nil {
 		return err
 	}
-	for _, rowSet := range batch(sss, insertLimit) {
+	for _, rowSet := range batch(rows, insertLimit) {
 		var failed int
 		err = u.Uploader.Put(ctx, rowSet)
 		if err != nil {
@@ -139,9 +240,10 @@ func (u *Uploader) Put(ctx context.Context, src interface{}) error {
 	return nil
 }
 
-func batch(rows []*bigquery.StructSaver, insertLimit int) [][]*bigquery.StructSaver {
+// TODO: when proto transition is complete, deal in *Rows, not bigquery.ValueSaver
+func batch(rows []bigquery.ValueSaver, insertLimit int) [][]bigquery.ValueSaver {
 	rowSetsLen := int(math.Ceil(float64(len(rows) / insertLimit)))
-	rowSets := make([][]*bigquery.StructSaver, 0, rowSetsLen)
+	rowSets := make([][]bigquery.ValueSaver, 0, rowSetsLen)
 	for len(rows) > 0 {
 		batch := rows
 		if len(batch) > insertLimit {
@@ -153,8 +255,17 @@ func batch(rows []*bigquery.StructSaver, insertLimit int) [][]*bigquery.StructSa
 	return rowSets
 }
 
-func prepareSrc(src interface{}) ([]*bigquery.StructSaver, error) {
-
+// rowsFromSrc accepts pointers to structs which implement proto.Message,
+// and slices of this type. It does all necessary conversion and validation to
+// return a slice of Row pointers. Row implements bigquery.ValueSaver and can be
+// used with bigquery.Uploader.Put().
+//
+// rowsFromSrc also handles the following: structs which do not implement
+// proto.Message, pointers to such structs, and slices of such values. This is
+// to maintain backwards compatability during the proto transition.
+// TODO: when proto transition is complete, deal in *Rows and proto.Messages.
+func rowsFromSrc(src interface{}) ([]bigquery.ValueSaver, error) {
+	// TODO: when proto transition is complete, remove
 	validateSingleValue := func(v reflect.Value) error {
 		switch v.Kind() {
 		case reflect.Struct:
@@ -170,39 +281,48 @@ func prepareSrc(src interface{}) ([]*bigquery.StructSaver, error) {
 		}
 	}
 
-	var srcs []interface{}
-
-	srcV := reflect.ValueOf(src)
-	if srcV.Kind() == reflect.Slice {
-		srcs = make([]interface{}, srcV.Len())
-		for i := 0; i < len(srcs); i++ {
-			itemV := srcV.Index(i)
-			if err := validateSingleValue(itemV); err != nil {
-				return nil, err
-			}
-			srcs[i] = itemV.Interface()
+	vsFromVal := func(v reflect.Value) (bigquery.ValueSaver, error) {
+		if m, ok := v.Interface().(proto.Message); ok {
+			return &Row{
+				Message:  m,
+				InsertID: ID.Generate(),
+			}, nil
 		}
-	} else {
-		if err := validateSingleValue(srcV); err != nil {
+		// TODO: when proto transition is complete, remove
+		err := validateSingleValue(v)
+		if err != nil {
 			return nil, err
 		}
-		srcs = []interface{}{src}
-	}
-
-	prepared := make([]*bigquery.StructSaver, len(srcs))
-	for i, src := range srcs {
-		schema, err := bigquery.InferSchema(src)
+		s, err := bigquery.InferSchema(v)
 		if err != nil {
-			return nil, errors.Annotate(err, "could not infer schema for element #%d (%T)", i, src).Err()
+			return nil, errors.Annotate(err, "could not infer schema for (%T)", v).Err()
 		}
-
-		prepared[i] = &bigquery.StructSaver{
-			Schema:   schema,
+		return &bigquery.StructSaver{
+			Schema:   s,
 			InsertID: ID.Generate(),
-			Struct:   src,
-		}
+			Struct:   v,
+		}, nil
 	}
-	return prepared, nil
+
+	var vs []bigquery.ValueSaver
+	srcV := reflect.ValueOf(src)
+	if srcV.Kind() == reflect.Slice {
+		vs = make([]bigquery.ValueSaver, srcV.Len())
+		for i := 0; i < len(vs); i++ {
+			v, err := vsFromVal(srcV.Index(i))
+			if err != nil {
+				return nil, err
+			}
+			vs[i] = v
+		}
+	} else {
+		v, err := vsFromVal(srcV)
+		if err != nil {
+			return nil, err
+		}
+		vs = []bigquery.ValueSaver{v}
+	}
+	return vs, nil
 }
 
 // BatchUploader contains the necessary data for asynchronously sending batches
