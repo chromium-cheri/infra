@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5131dbd_2509da73",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-09T20:13:32Z",
+      "side": 1,
+      "message": "dimensions.append would be simpler and also work. merge_dimensions is only useful when dim keys clash",
+      "revId": "28c8266dfe37156d6c13a6a8f61048272982edaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8ee2fe8_eb6c0ffa",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-09T20:13:32Z",
+      "side": 1,
+      "message": "since you are here, could you please sorted(dims) it? Then it really does not matter whether we use append or merge_dimensions",
+      "range": {
+        "startLine": 454,
+        "startChar": 30,
+        "endLine": 454,
+        "endChar": 34
+      },
+      "revId": "28c8266dfe37156d6c13a6a8f61048272982edaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
