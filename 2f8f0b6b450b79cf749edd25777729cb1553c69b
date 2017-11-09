@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c80223ff_f977872d",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-09T19:25:50Z",
+      "side": 1,
+      "message": "There\u0027s ambiguity between this function and CreateTryJobData in https://chromium-review.googlesource.com/c/infra/infra/+/759175/2/appengine/findit/services/flake_failure/flake_try_job.py\n\nCan you  rename this so that  it\u0027s more clear that the  two methods do different things?",
+      "range": {
+        "startLine": 339,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 20
+      },
+      "revId": "2f8f0b6b450b79cf749edd25777729cb1553c69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0346a93_56ece306",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-09T19:25:50Z",
+      "side": 1,
+      "message": "Duplicate methods, please condense these!",
+      "revId": "2f8f0b6b450b79cf749edd25777729cb1553c69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d31b5555_084caf7d",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-09T19:25:50Z",
+      "side": 1,
+      "message": "Duplicate methods, please condense these!",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 20
+      },
+      "revId": "2f8f0b6b450b79cf749edd25777729cb1553c69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "269c7a78_fe459332",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-09T19:25:50Z",
+      "side": 1,
+      "message": "Duplicate methods, please condense these!",
+      "range": {
+        "startLine": 241,
+        "startChar": 4,
+        "endLine": 241,
+        "endChar": 16
+      },
+      "revId": "2f8f0b6b450b79cf749edd25777729cb1553c69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "222df42d_3eaa0c13",
+        "filename": "appengine/findit/services/monitoring.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-09T19:25:50Z",
+      "side": 1,
+      "message": "docstring",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 58
+      },
+      "revId": "2f8f0b6b450b79cf749edd25777729cb1553c69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cae03c0_e3fce0e7",
+        "filename": "appengine/findit/services/test_failure/test_try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-09T19:25:50Z",
+      "side": 1,
+      "message": "More method duplication, make it a bit more generic and add it to the WfTryJobData model class.",
+      "range": {
+        "startLine": 277,
+        "startChar": 4,
+        "endLine": 277,
+        "endChar": 20
+      },
+      "revId": "2f8f0b6b450b79cf749edd25777729cb1553c69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84493492_51880aa1",
+        "filename": "appengine/findit/services/test_failure/test_try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-09T19:25:50Z",
+      "side": 1,
+      "message": "These methods are duplicated a lot, you should consider adding them to the model and making them a bit more generic.",
+      "range": {
+        "startLine": 288,
+        "startChar": 4,
+        "endLine": 288,
+        "endChar": 16
+      },
+      "revId": "2f8f0b6b450b79cf749edd25777729cb1553c69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
