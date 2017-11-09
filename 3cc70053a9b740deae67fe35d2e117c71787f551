@@ -390,6 +390,30 @@
     },
     {
       "key": {
+        "uuid": "827ab9d7_898665c9",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-09T23:03:44Z",
+      "side": 1,
+      "message": "yes, this is implementation detail of proto package and they have a right to break it any time because it is not a part of API, it is not documented in \nhttps://sourcegraph.com/github.com/golang/protobuf/-/blob/proto/properties.go#L138\n\n\nand then, there is\nhttps://sourcegraph.com/github.com/golang/protobuf/-/blob/proto/properties.go#L724\nwhich changes the order of properties, so field and property indexes are different",
+      "parentUuid": "2ada956a_87b1d726",
+      "range": {
+        "startLine": 127,
+        "startChar": 16,
+        "endLine": 127,
+        "endChar": 17
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ee72a59_bc6f63fe",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 8

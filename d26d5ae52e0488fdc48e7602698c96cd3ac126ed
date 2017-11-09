@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21309dfe_3e8c7bec",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-09T23:03:44Z",
+      "side": 1,
+      "message": "this will still produce .foo https://play.golang.org/p/lBM8ga0vly\ni think Sean meant that pathPrefix should be passed as []string in mapFromMessage and getValue, as opposed to a single string with periods, and then you can call strings.Join in getValue",
+      "revId": "d26d5ae52e0488fdc48e7602698c96cd3ac126ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c78fde4f_5ab892ba",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-09T23:03:44Z",
+      "side": 1,
+      "message": "because Properties is embedded, this can be written as `fi.Name`. This applies to fi.Properties.Repeated and fi.Properties.OrigName too",
+      "range": {
+        "startLine": 94,
+        "startChar": 50,
+        "endLine": 94,
+        "endChar": 68
+      },
+      "revId": "d26d5ae52e0488fdc48e7602698c96cd3ac126ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c96a9e_04505523",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-09T23:03:44Z",
+      "side": 1,
+      "message": "RLock is not used anywhere here which defeats the purpose of using RWMutex as opposed to Mutex. This should be\n\nbqFieldLock.RLock()\nfields :\u003d bqFields[t]\nbqFieldLock.RUnlock()\nif fields !\u003d nil {\n  return fields\n}\n\nbqFieldLock.Lock()\ndefer bqFieldLock.Unlock()\n// check once again in case of a race\nif fields :\u003d bqFields[t]; fields !\u003d nil {\n  return fields\n}\nfields \u003d ... actually compute them ....\nbqFields[t] \u003d fields\nreturn fields, nil\n\nso that if there are no type to add, access to bq fields is not serialized",
+      "range": {
+        "startLine": 118,
+        "startChar": 14,
+        "endLine": 118,
+        "endChar": 20
+      },
+      "revId": "d26d5ae52e0488fdc48e7602698c96cd3ac126ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cca0407_064224a5",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-09T23:03:44Z",
+      "side": 1,
+      "message": "nit: this is called twice, here and in L121. Consider calling only once. My example was not literal",
+      "range": {
+        "startLine": 122,
+        "startChar": 20,
+        "endLine": 122,
+        "endChar": 47
+      },
+      "revId": "d26d5ae52e0488fdc48e7602698c96cd3ac126ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
