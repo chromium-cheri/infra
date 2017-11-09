@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c06a986a_a7b782d4",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-09T22:25:50Z",
+      "side": 1,
+      "message": "These functions are doing the same things but on different datamodels. If there is a strong desire to have different names on these functions, I can change them, but for me it should be fine.",
+      "parentUuid": "c80223ff_f977872d",
+      "range": {
+        "startLine": 339,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 20
+      },
+      "revId": "2f8f0b6b450b79cf749edd25777729cb1553c69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0346a93_56ece306",
         "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2017-11-09T19:25:50Z",
       "side": 1,
       "message": "Duplicate methods, please condense these!",
+      "revId": "2f8f0b6b450b79cf749edd25777729cb1553c69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b9505f5_ae93becc",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-09T22:25:50Z",
+      "side": 1,
+      "message": "They are not duplicated, they are special versions of flake try jobs. Same as below.",
+      "parentUuid": "a0346a93_56ece306",
       "revId": "2f8f0b6b450b79cf749edd25777729cb1553c69b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -111,6 +153,30 @@
     },
     {
       "key": {
+        "uuid": "03ee73ae_47f3b865",
+        "filename": "appengine/findit/services/monitoring.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-09T22:25:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "222df42d_3eaa0c13",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 58
+      },
+      "revId": "2f8f0b6b450b79cf749edd25777729cb1553c69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cae03c0_e3fce0e7",
         "filename": "appengine/findit/services/test_failure/test_try_job.py",
         "patchSetId": 2
@@ -122,6 +188,30 @@
       "writtenOn": "2017-11-09T19:25:50Z",
       "side": 1,
       "message": "More method duplication, make it a bit more generic and add it to the WfTryJobData model class.",
+      "range": {
+        "startLine": 277,
+        "startChar": 4,
+        "endLine": 277,
+        "endChar": 20
+      },
+      "revId": "2f8f0b6b450b79cf749edd25777729cb1553c69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d83e1de_d02c9113",
+        "filename": "appengine/findit/services/test_failure/test_try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-09T22:25:50Z",
+      "side": 1,
+      "message": "Moved to services/try_job. Same below.",
+      "parentUuid": "2cae03c0_e3fce0e7",
       "range": {
         "startLine": 277,
         "startChar": 4,
