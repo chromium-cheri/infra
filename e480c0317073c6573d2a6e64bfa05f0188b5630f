@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "02b9cb1a_a879e7f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-09T08:24:25Z",
+      "side": 1,
+      "message": "I think it is better to do it before the rerun so that we could even don\u0027t rerun at all. As rerun is based on Waterfall\u0027s existing Swarming tasks, we could read the isolate output from those existing Swarming tasks instead.\nWDYT?",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "e480c0317073c6573d2a6e64bfa05f0188b5630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ccd8dc0_9401c176",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-09T08:24:25Z",
+      "side": 1,
+      "message": "This CL is for this purpose.",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 72
+      },
+      "revId": "e480c0317073c6573d2a6e64bfa05f0188b5630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b92017a_5ac975d3",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-09T08:24:25Z",
+      "side": 1,
+      "message": "I thought it is a list instead?",
+      "range": {
+        "startLine": 109,
+        "startChar": 58,
+        "endLine": 109,
+        "endChar": 60
+      },
+      "revId": "e480c0317073c6573d2a6e64bfa05f0188b5630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2a27ea3_37fdf4b2",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-09T08:24:25Z",
+      "side": 1,
+      "message": "ensure the list is not empty first?",
+      "range": {
+        "startLine": 111,
+        "startChar": 29,
+        "endLine": 111,
+        "endChar": 43
+      },
+      "revId": "e480c0317073c6573d2a6e64bfa05f0188b5630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bfb86c3b_ef5fd306",
         "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
         "patchSetId": 4
