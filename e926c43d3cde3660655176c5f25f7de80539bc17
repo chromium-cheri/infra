@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97f7d0c7_be1bfe1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-09T22:10:58Z",
+      "side": 1,
+      "message": "will chat offline for this change.",
+      "range": {
+        "startLine": 9,
+        "startChar": 28,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "e926c43d3cde3660655176c5f25f7de80539bc17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e25cf46_33173d60",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-09T22:10:58Z",
+      "side": 1,
+      "message": "what if it is an empty list?",
+      "range": {
+        "startLine": 958,
+        "startChar": 20,
+        "endLine": 958,
+        "endChar": 31
+      },
+      "revId": "e926c43d3cde3660655176c5f25f7de80539bc17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
