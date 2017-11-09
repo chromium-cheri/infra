@@ -7,6 +7,7 @@ from datetime import timedelta
 import mock
 
 from common.findit_http_client import FinditHttpClient
+from common.waterfall import buildbucket_client
 from common.waterfall import failure_type
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from libs import time_util
@@ -16,6 +17,7 @@ from model.wf_build import WfBuild
 from model.wf_failure_group import WfFailureGroup
 from model.wf_try_job import WfTryJob
 from services import try_job as try_job_util
+from waterfall import waterfall_config
 from waterfall.test import wf_testcase
 
 _GIT_REPO = CachedGitilesRepository(
@@ -496,3 +498,109 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     }
     self.assertEqual(expected_culprits,
                      try_job_util.GetCulpritInfo(failed_revisions))
+
+  def testGetBuildPropertiesWithSuspectedRevision(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 1
+
+    expected_properties = {
+        'recipe':
+            'findit/chromium/compile',
+        'good_revision':
+            1,
+        'bad_revision':
+            2,
+        'target_mastername':
+            master_name,
+        'referenced_build_url': ('https://ci.chromium.org/buildbot/%s/%s/%s') %
+                                (master_name, builder_name, build_number),
+        'suspected_revisions': ['rev']
+    }
+    properties = try_job_util.GetBuildProperties(master_name, builder_name,
+                                                 build_number, 1, 2,
+                                                 failure_type.COMPILE, ['rev'])
+
+    self.assertEqual(properties, expected_properties)
+
+  def testGetBuildPropertiesNoSuspectedRevision(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 1
+
+    expected_properties = {
+        'recipe':
+            'findit/chromium/test',
+        'good_revision':
+            1,
+        'bad_revision':
+            2,
+        'target_mastername':
+            master_name,
+        'referenced_build_url': ('https://ci.chromium.org/buildbot/%s/%s/%s') %
+                                (master_name, builder_name, build_number)
+    }
+    properties = try_job_util.GetBuildProperties(
+        master_name, builder_name, build_number, 1, 2, failure_type.TEST, None)
+
+    self.assertEqual(properties, expected_properties)
+
+  @mock.patch.object(
+      waterfall_config, 'GetWaterfallTrybot', return_value=('m', 'b'))
+  def testGetTrybot(self, _):
+    self.assertEqual(('m', 'b'), try_job_util.GetTrybot('m1', 'b1'))
+
+  @mock.patch.object(try_job_util, 'buildbucket_client')
+  def testTriggerTryJob(self, mock_module):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 1
+    build = WfBuild.Create(master_name, builder_name, build_number)
+    build.data = {
+        'properties': {
+            'parent_mastername': 'pm',
+            'parent_buildername': 'pb'
+        }
+    }
+    build.put()
+    response = {
+        'build': {
+            'id': '1',
+            'url': 'url',
+            'status': 'SCHEDULED',
+        }
+    }
+    results = [(None, buildbucket_client.BuildbucketBuild(response['build']))]
+    mock_module.TriggerTryJobs.return_value = results
+
+    build_id, error = try_job_util.TriggerTryJob(
+        master_name, builder_name, master_name, builder_name, {}, [],
+        failure_type.GetDescriptionForFailureType(failure_type.FLAKY_TEST),
+        None, None, 'pipeline_id')
+
+    self.assertEqual(build_id, '1')
+    self.assertIsNone(error)
+
+  @mock.patch.object(try_job_util, 'buildbucket_client')
+  def testTriggerTryJobError(self, mock_module):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 1
+    build = WfBuild.Create(master_name, builder_name, build_number)
+    build.data = {
+        'properties': {
+            'parent_mastername': 'pm',
+            'parent_buildername': 'pb'
+        }
+    }
+    build.put()
+    results = [('error', None)]
+    mock_module.TriggerTryJobs.return_value = results
+
+    build_id, error = try_job_util.TriggerTryJob(
+        master_name, builder_name, master_name, builder_name, {}, [],
+        failure_type.GetDescriptionForFailureType(failure_type.FLAKY_TEST),
+        None, None, 'pipeline_id')
+
+    self.assertIsNone(build_id)
+    self.assertEqual('error', error)
