@@ -73,6 +73,7 @@ class SomAnnotations extends Polymer.mixinBehaviors(
         type: Boolean,
         value: false,
       },
+      _filedBugId: Number,
       _groupErrorMessage: String,
       _groupModel: Object,
       _removeBugErrorMessage: String,
@@ -320,11 +321,11 @@ class SomAnnotations extends Polymer.mixinBehaviors(
 
   _fileBugResponse(response) {
     if (response.issue && response.issue.id) {
-      this.bugId = response.issue.id;
+
+      this._filedBugId = response.issue.id;
     } else {
-       this._statusMessage = 'Error, no issue or issue id found: ' + response;
+       this._fileBugErrorMessage = 'Error, no issue or issue id found: ' + response;
     }
-    this.$.fileBugDialog.close();
     return response;
   }
 
