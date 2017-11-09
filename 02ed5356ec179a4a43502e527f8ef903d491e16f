@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1a17fea_608e9ef4",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-09T06:14:16Z",
+      "side": 1,
+      "message": "How about just \"Analysis:\" to keep in line with the other stuff?",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "02ed5356ec179a4a43502e527f8ef903d491e16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e42973e_6be4fe88",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-09T06:14:16Z",
+      "side": 1,
+      "message": "it looks like the run method is getting long, any way to separate the generating of the bug body text into a helper function that can be mocked for unit testing and the different cases for whether or not there\u0027s a culprit, regression range, etc?",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 49
+      },
+      "revId": "02ed5356ec179a4a43502e527f8ef903d491e16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
