@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "396633c7_d63756e2",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-09T22:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "266003a2_eaf444c0",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 24
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6da30c5d_4db9fc29",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "281b5906_7912a4ff",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-09T22:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6da30c5d_4db9fc29",
+      "range": {
+        "startLine": 90,
+        "startChar": 76,
+        "endLine": 90,
+        "endChar": 95
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "4477744c_e8d7fda7",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-09T22:35:49Z",
+      "side": 1,
+      "message": "Oops, I had that check and removed it. I don\u0027t know why. \u003d/",
+      "parentUuid": "09366239_06f90dbb",
+      "range": {
+        "startLine": 96,
+        "startChar": 24,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2b2ba0f_28bffd69",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 8
@@ -115,6 +187,30 @@
       "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b587376_ac64fab1",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-09T22:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2b2ba0f_28bffd69",
+      "range": {
+        "startLine": 100,
+        "startChar": 19,
+        "endLine": 100,
+        "endChar": 26
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "42d078b7_5f5d2fcd",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-09T22:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbd87230_53920089",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 17
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b092672_2156348b",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 8
@@ -164,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "8a96a9d1_cd8c80f8",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-09T22:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b092672_2156348b",
+      "range": {
+        "startLine": 121,
+        "startChar": 33,
+        "endLine": 121,
+        "endChar": 45
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8a37214_83110b15",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 8
@@ -181,6 +325,24 @@
     },
     {
       "key": {
+        "uuid": "e9a070ed_ce363088",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-09T22:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8a37214_83110b15",
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c67b0ad_581c5392",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 8
@@ -192,6 +354,30 @@
       "writtenOn": "2017-11-09T18:22:41Z",
       "side": 1,
       "message": "this is an index of the property, not index of the struct field. We need to find the field using reflect.Type.FiedByName. It looks like FieldByName return value has Index as []int, not int, so looks like structIndex would have to be []int too and we would need to use reflect.Value.FieldByIndex",
+      "range": {
+        "startLine": 127,
+        "startChar": 16,
+        "endLine": 127,
+        "endChar": 17
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ada956a_87b1d726",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-09T22:35:49Z",
+      "side": 1,
+      "message": "I think the index of the property and the index of the struct field are the same? https://sourcegraph.com/github.com/golang/protobuf/-/blob/proto/properties.go#L687\n\nAre you saying we shouldn\u0027t count on that?",
+      "parentUuid": "7c67b0ad_581c5392",
       "range": {
         "startLine": 127,
         "startChar": 16,
@@ -224,6 +410,30 @@
       "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64c88ac8_0ab491f7",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-09T22:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ee72a59_bc6f63fe",
+      "range": {
+        "startLine": 128,
+        "startChar": 3,
+        "endLine": 130,
+        "endChar": 27
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
