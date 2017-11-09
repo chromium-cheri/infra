@@ -22,6 +22,30 @@
       "revId": "0936e21ef97dad74f04dbdcc3b22abf1805bd419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d75a8776_305c27d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-09T19:43:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f1b47a6_633fd97e",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "0936e21ef97dad74f04dbdcc3b22abf1805bd419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
