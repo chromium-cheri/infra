@@ -944,3 +944,18 @@ def GetETAToStartAnalysis(manually_triggered):
 
   # Convert back to UTC.
   return time_util.ConvertPSTToUTC(eta)
+
+
+def IsTestEnabled(test_name, task_id):
+  """Returns True if the test is enabled, False otherwise."""
+  # Get the isolated outputs from the test that was just run.
+  isolate_output = GetIsolatedOutputForTask(task_id, FinditHttpClient())
+  isolate_output = isolate_output if isolate_output else {}
+  disabled_tests = isolate_output.get('disabled_tests', None)
+
+  # Check if the analysis' test is disabled in the current build.
+  # If the disabled tests array is empty, we assume the test is enabled.
+  if disabled_tests is not None and test_name in disabled_tests:
+    return False
+
+  return True

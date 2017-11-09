@@ -9,16 +9,15 @@ from google.appengine.ext import ndb
 from gae_libs import pipelines
 from gae_libs.pipelines import pipeline
 
+from common.findit_http_client import FinditHttpClient
 from libs import time_util
 from libs.structured_object import StructuredObject
-
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from model.flake.flake_analysis_request import FlakeAnalysisRequest
 from model.flake.flake_culprit import FlakeCulprit
-
 from services.flake_failure import issue_tracking_service
-
 from waterfall import build_util
+from waterfall import swarming_util
 from waterfall.flake import flake_constants
 from waterfall.flake import triggering_sources
 from waterfall.flake.analyze_flake_for_build_number_pipeline import (
@@ -61,6 +60,14 @@ class CreateBugForFlakePipeline(pipelines.GeneratorPipeline):
     if not issue_tracking_service.ShouldFileBugForAnalysis(analysis):
       return
 
+    data_point = analysis.GetDataPointOfSuspectedBuild()
+    task_id = data_point.GetSwarmingTaskId()
+    assert task_id is not None
+
+    if not swarming_util.IsTestEnabled(analysis.test_name, task_id):
+      analysis.LogInfo('Bug not filed because test is disabled.')
+      return
+
     most_recent_build_number = build_util.GetLatestBuildNumber(
         analysis.master_name, analysis.builder_name)
     if not most_recent_build_number:
@@ -77,8 +84,6 @@ class CreateBugForFlakePipeline(pipelines.GeneratorPipeline):
       yield _CreateBugIfStillFlaky(next_input_object)
 
     # TODO(crbug.com/780110): Use customized field for querying for duplicates.
-
-    # TODO(crbug.com/780112): Check if a test is disabled before filing.
 
 
 class _CreateBugIfStillFlakyInputObject(StructuredObject):
