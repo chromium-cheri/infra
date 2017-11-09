@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "732a622c_a8769de6",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-09T22:57:50Z",
+      "side": 1,
+      "message": "What\u0027s the consideration of wrapping waterfall_config.GetFlakeTrybot in this function?",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 32
+      },
+      "revId": "a56eb6fa3c758603b18215597d81fc32c7aa9fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef72a87d_bfd83901",
+        "filename": "appengine/findit/services/monitoring.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-09T22:57:50Z",
+      "side": 1,
+      "message": "nit: add an ending \",\"",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "a56eb6fa3c758603b18215597d81fc32c7aa9fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cdc9953_ae65b89d",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-09T22:57:50Z",
+      "side": 1,
+      "message": "Can we rename it to GetCLInfo and move it to service/git.py?",
+      "range": {
+        "startLine": 278,
+        "startChar": 4,
+        "endLine": 278,
+        "endChar": 18
+      },
+      "revId": "a56eb6fa3c758603b18215597d81fc32c7aa9fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecefcb23_44eac82d",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-09T22:57:50Z",
+      "side": 1,
+      "message": "optional nit: For simplicity, we could do p[\u0027k\u0027] \u003d value or [] if our recipe could handle an empty list.",
+      "range": {
+        "startLine": 317,
+        "startChar": 2,
+        "endLine": 318,
+        "endChar": 59
+      },
+      "revId": "a56eb6fa3c758603b18215597d81fc32c7aa9fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
