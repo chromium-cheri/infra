@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfb86c3b_ef5fd306",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-09T06:22:03Z",
+      "side": 1,
+      "message": "This looks like it belongs in a services module, def IsTestDisabled(task_id). Also is it reliable enough to count on disabled_tests being there all the time? From my observations in numerous swarming tasks that had undetected error (particularly the ones that end in error) we\u0027ve encountered a lot of malformed responses with missing fields, though I\u0027ve never paid close attention to \"disabled_tests\".\n\nAs-is if \"disabled_tests\" is missing due to some uncaught error, this check can lead to false negatives about the test being disabled, which would in turn lead to false positives of bugs being logged, which for an initial release of this feature I\u0027m actually ok with. Worst case they\u0027re ignored and thanks to the 2 per day throttling i don\u0027t think anyone will be particularly annoyed, or if it\u0027s really bad we can just turn the throttle down to 0 until we come up with a fix",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 0
+      },
+      "revId": "e480c0317073c6573d2a6e64bfa05f0188b5630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
