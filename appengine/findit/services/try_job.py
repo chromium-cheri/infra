@@ -19,6 +19,8 @@ import logging
 from google.appengine.ext import ndb
 
 from common.findit_http_client import FinditHttpClient
+from common.waterfall import buildbucket_client
+from common.waterfall import failure_type
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from libs import analysis_status
 from libs import time_util
@@ -28,6 +30,8 @@ from model.wf_build import WfBuild
 from model.wf_failure_group import WfFailureGroup
 from model.wf_try_job import WfTryJob
 from services import gtest
+from services import monitoring
+from waterfall import buildbot
 from waterfall import swarming_util
 from waterfall import waterfall_config
 
@@ -289,3 +293,50 @@ def GetCulpritInfo(failed_revisions):
                                           change_log.commit_url)
 
   return culprits
+
+
+def GetBuildProperties(master_name, builder_name, build_number, good_revision,
+                       bad_revision, try_job_type, suspected_revisions):
+  properties = {
+      'recipe':
+          'findit/chromium/%s' %
+          (failure_type.GetDescriptionForFailureType(try_job_type)),
+      'good_revision':
+          good_revision,
+      'bad_revision':
+          bad_revision,
+      'target_mastername':
+          master_name,
+      'referenced_build_url':
+          buildbot.CreateBuildUrl(master_name, builder_name, build_number)
+  }
+
+  if suspected_revisions:
+    properties['suspected_revisions'] = suspected_revisions
+
+  return properties
+
+
+def GetTrybot(master_name, builder_name, force_buildbot=False):
+  """Returns the master and builder on the tryserver to run the try job. """
+  return waterfall_config.GetWaterfallTrybot(master_name, builder_name,
+                                             force_buildbot)
+
+
+def TriggerTryJob(master_name, builder_name, tryserver_mastername,
+                  tryserver_buildername, properties, additional_parameters,
+                  try_job_type, cache_name, dimensions, pipeline_id):
+
+  try_job = buildbucket_client.TryJob(
+      tryserver_mastername, tryserver_buildername, None, properties, [],
+      additional_parameters, cache_name, dimensions)
+  # This is a no-op if the tryjob is not on swarmbucket.
+  swarming_util.AssignWarmCacheHost(try_job, cache_name, FinditHttpClient())
+  error, build = buildbucket_client.TriggerTryJobs([try_job], pipeline_id)[0]
+
+  monitoring.OnTryJobTriggered(try_job_type, master_name, builder_name)
+
+  if error:
+    return None, error
+
+  return build.id, None
