@@ -323,7 +323,7 @@ func flushOldAnnotations(c context.Context) (int, error) {
 // FileBugHandler files a new bug in monorail.
 func FileBugHandler(ctx *router.Context) {
 	c, w, r := ctx.Context, ctx.Writer, ctx.Request
-
+	logging.Infof(c, "eWLJSDFDSFDSFFDSDNKSFOWIFJLMKEWFCOWIFJLDSOISDMCVOWDJILWDMFJ")
 	req := &postRequest{}
 	err := json.NewDecoder(r.Body).Decode(req)
 	if err != nil {
