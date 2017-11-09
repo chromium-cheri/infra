@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "266003a2_eaf444c0",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-09T18:22:41Z",
+      "side": 1,
+      "message": "not only writes, but reads too must be synchronized with a lock, see sync.RWMute.RLock\n\naside, consider moving \u003d\u003d nil check to addType and rename addType to getFieldInfos, so that all locking and bqFields access happens in one place",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 24
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da30c5d_4db9fc29",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-09T18:22:41Z",
+      "side": 1,
+      "message": "not sure how pathPrefix is relevant here. addType does not depend on it",
+      "range": {
+        "startLine": 90,
+        "startChar": 76,
+        "endLine": 90,
+        "endChar": 95
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70f414c2_80c4a32a",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-09T18:22:41Z",
+      "side": 1,
+      "message": "we should not add . if pathPrefix is empty",
+      "range": {
+        "startLine": 96,
+        "startChar": 24,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2b2ba0f_28bffd69",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-09T18:22:41Z",
+      "side": 1,
+      "message": "this is a reflection \u003d\u003e expensive\nplease use len(elems)",
+      "range": {
+        "startLine": 100,
+        "startChar": 19,
+        "endLine": 100,
+        "endChar": 26
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd87230_53920089",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-09T18:22:41Z",
+      "side": 1,
+      "message": "if this is replaced with\n\n  elems[i], err \u003d ....\n\nthen you don\u0027t need L105",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 17
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b092672_2156348b",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-09T18:22:41Z",
+      "side": 1,
+      "message": "t.NumField() is not necessarily equal to len(proto.GetProperties().Prop). It is up to protobuf implementation. Please use the latter here",
+      "range": {
+        "startLine": 121,
+        "startChar": 33,
+        "endLine": 121,
+        "endChar": 45
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8a37214_83110b15",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-09T18:22:41Z",
+      "side": 1,
+      "message": "mutex is not unocked here\nplease add `defer bqFieldsLock.Unlock()` after `bqFieldsLock.Lock()`",
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c67b0ad_581c5392",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-09T18:22:41Z",
+      "side": 1,
+      "message": "this is an index of the property, not index of the struct field. We need to find the field using reflect.Type.FiedByName. It looks like FieldByName return value has Index as []int, not int, so looks like structIndex would have to be []int too and we would need to use reflect.Value.FieldByIndex",
+      "range": {
+        "startLine": 127,
+        "startChar": 16,
+        "endLine": 127,
+        "endChar": 17
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ee72a59_bc6f63fe",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-09T18:22:41Z",
+      "side": 1,
+      "message": "looks like we can just embed proto.Properties pointer in fieldInfo:\n\ntype fieldInfo struct {\n  *proto.Properties\n  structIndex []int\n}\n\nthat would be less code and less copying",
+      "range": {
+        "startLine": 128,
+        "startChar": 3,
+        "endLine": 130,
+        "endChar": 27
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
