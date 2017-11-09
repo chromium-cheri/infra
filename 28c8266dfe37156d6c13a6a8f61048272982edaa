@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e8823901_45b282f5",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-09T20:46:25Z",
+      "side": 1,
+      "message": "can\u0027t append, as that will mutate config, but yes, merge isn\u0027t necessary.",
+      "parentUuid": "f5131dbd_2509da73",
+      "revId": "28c8266dfe37156d6c13a6a8f61048272982edaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8ee2fe8_eb6c0ffa",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 9
