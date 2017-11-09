@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "09366239_06f90dbb",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-09T18:28:31Z",
+      "side": 1,
+      "message": "https://golang.org/pkg/strings/#Join",
+      "parentUuid": "70f414c2_80c4a32a",
+      "range": {
+        "startLine": 96,
+        "startChar": 24,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "3cc70053a9b740deae67fe35d2e117c71787f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2b2ba0f_28bffd69",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 8
