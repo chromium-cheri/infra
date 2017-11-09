@@ -343,6 +343,7 @@ func FileBugHandler(ctx *router.Context) {
 		Priority    string
 		Labels      []string
 	}{}
+	logging.Infof(c, "%v", rawJSON)
 	if err := json.Unmarshal([]byte(*req.Data), &rawJSON); err != nil {
 		errStatus(c, w, http.StatusBadRequest, fmt.Sprintf("while decoding request: %s", err))
 	}
