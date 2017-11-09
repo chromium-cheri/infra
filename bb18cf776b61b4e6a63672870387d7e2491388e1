@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "b2ec45dd_676521be",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-09T08:12:55Z",
+      "side": 1,
+      "message": "Since we rerun with the build artifacts from Waterfall, we could read the isolated output from the existing Swarming tasks by Waterfall to determine whether it is disabled or not before we rerun ourselves.",
+      "parentUuid": "4f4fbf69_aa9819c8",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 72
+      },
+      "revId": "bb18cf776b61b4e6a63672870387d7e2491388e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41f86db4_5889e62c",
         "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
         "patchSetId": 2
@@ -449,6 +473,30 @@
     },
     {
       "key": {
+        "uuid": "584b7891_5ff613f3",
+        "filename": "appengine/findit/pipelines/flake_failure/test/create_bug_for_flake_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-09T08:12:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fb198702_51e3b942",
+      "range": {
+        "startLine": 59,
+        "startChar": 13,
+        "endLine": 59,
+        "endChar": 21
+      },
+      "revId": "bb18cf776b61b4e6a63672870387d7e2491388e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9eee877a_0e5c9767",
         "filename": "appengine/findit/pipelines/flake_failure/test/create_bug_for_flake_pipeline_test.py",
         "patchSetId": 2
@@ -493,6 +541,30 @@
       "revId": "bb18cf776b61b4e6a63672870387d7e2491388e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07905205_b6c40283",
+        "filename": "appengine/findit/pipelines/flake_failure/test/create_bug_for_flake_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-09T08:12:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dc2f9359_ad19c020",
+      "range": {
+        "startLine": 109,
+        "startChar": 9,
+        "endLine": 109,
+        "endChar": 21
+      },
+      "revId": "bb18cf776b61b4e6a63672870387d7e2491388e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
