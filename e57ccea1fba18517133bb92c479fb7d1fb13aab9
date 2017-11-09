@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "791b4889_05fc1a33",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-09T21:09:11Z",
+      "side": 1,
+      "message": "this means that dimensions variable changes type from something that is not a list to something that is a list. Please convert to list in L418.\n\nThen we still can use append",
+      "revId": "e57ccea1fba18517133bb92c479fb7d1fb13aab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
