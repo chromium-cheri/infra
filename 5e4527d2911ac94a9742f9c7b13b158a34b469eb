@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1061289_115e40c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-09T04:59:07Z",
+      "side": 1,
+      "message": "Seems no up-to-date.",
+      "range": {
+        "startLine": 9,
+        "startChar": 50,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "5e4527d2911ac94a9742f9c7b13b158a34b469eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2676f88_ab5ac80e",
+        "filename": "appengine/findit/gae_libs/testcase.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-09T04:59:07Z",
+      "side": 1,
+      "message": "Alternative: we could implement __equal__ in the BaseSerializableObject sub-classes. It could be done in a separate CL though.",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 11
+      },
+      "revId": "5e4527d2911ac94a9742f9c7b13b158a34b469eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dafcf08_e24f2022",
+        "filename": "appengine/findit/pipelines/compile_failure/test/identify_compile_try_job_culprit_pipeline_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-09T04:59:07Z",
+      "side": 1,
+      "message": "nit: add a comment what does it mean as of False.",
+      "range": {
+        "startLine": 163,
+        "startChar": 43,
+        "endLine": 163,
+        "endChar": 48
+      },
+      "revId": "5e4527d2911ac94a9742f9c7b13b158a34b469eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b7bfa69_8fbcf58e",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-09T04:59:07Z",
+      "side": 1,
+      "message": "Is this empty line needed?",
+      "revId": "5e4527d2911ac94a9742f9c7b13b158a34b469eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
