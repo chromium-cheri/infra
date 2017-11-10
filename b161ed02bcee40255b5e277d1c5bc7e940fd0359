@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "804a5ee5_04bcd61b",
+        "filename": "appengine/predator/app/common/crash_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-11-10T21:30:19Z",
+      "side": 1,
+      "message": "Nit: At a glance this doesn\u0027t seem like json (just a dict). I planned to suggest renaming it to crash_data, but this gets confusing with the variable below. Either way, this name is a bit verbose.",
+      "range": {
+        "startLine": 230,
+        "startChar": 21,
+        "endLine": 230,
+        "endChar": 36
+      },
+      "revId": "b161ed02bcee40255b5e277d1c5bc7e940fd0359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12e332d0_0c57bafd",
+        "filename": "appengine/predator/app/common/crash_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-11-10T21:30:19Z",
+      "side": 1,
+      "message": "Nit: early return in the opposite case, don\u0027t nest the rest under an else.",
+      "revId": "b161ed02bcee40255b5e277d1c5bc7e940fd0359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
