@@ -296,7 +296,8 @@ class SpamService(object):
       A floating point number representing the confidence
       the instance is spam.
     """
-    model_name = 'projects/%s/models/spam' % settings.classifier_project_id
+    model_name = 'projects/%s/models/%s' % (
+      settings.classifier_project_id, settings.spam_model_name)
     body = {'instances': [instance]}
     request = self.ml_engine.projects().predict(name=model_name, body=body)
     response = request.execute()
