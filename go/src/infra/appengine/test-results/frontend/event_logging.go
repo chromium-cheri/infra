@@ -1,0 +1,298 @@
+package frontend
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+	"time"
+
+	"github.com/golang/protobuf/ptypes"
+	"golang.org/x/net/context"
+
+	"google.golang.org/api/iterator"
+	"google.golang.org/appengine"
+
+	"go.chromium.org/gae/service/info"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/tsmon/field"
+	"go.chromium.org/luci/common/tsmon/metric"
+	"go.chromium.org/luci/server/router"
+
+	"infra/appengine/test-results/model"
+	"infra/appengine/test-results/model/gen"
+	"infra/libs/eventupload"
+
+	"cloud.google.com/go/bigquery"
+)
+
+const (
+	bqTestResultsDataset = "events"
+	//bqTestResultsTable     = "test_results"
+	bqTestResultsWideTable = "test_results_wide"
+	bqTestResultsTallTable = "test_results_tall"
+)
+
+// The "wide" approach.
+func sendEventToBigQuery(c context.Context, tre *gen.TestResultEvent) error {
+	if tre.TestType == "" {
+		return errors.Reason("TestResultEvent is missing required field").Err()
+	}
+	client, err := bigquery.NewClient(c, info.AppID(c))
+	if err != nil {
+		return err
+	}
+	up := eventupload.NewUploader(c, client, bqTestResultsDataset, bqTestResultsWideTable)
+	//up.SkipInvalidRows = true
+	//up.IgnoreUnknownValues = true
+	return up.Put(c, tre)
+}
+
+// Wide approach: write one row, many repeated values. One for each test run. Wider, shorter table.
+func createTestResultEvent(c context.Context, f *model.FullResult, p *UploadParams) (*gen.TestResultEvent, error) {
+	var i bool
+	if f.Interrupted != nil {
+		i = *(f.Interrupted)
+	}
+
+	if f.PathDelim == nil {
+		return nil, errors.Reason("FullResult must have PathDelim to flatten Tests").Err()
+	}
+	s := *(f.PathDelim)
+
+	var tests []*gen.TestRun
+	for name, ftl := range f.Tests.Flatten(s) {
+		actual, err := testResultTypes(ftl.Actual)
+		if err != nil {
+			return nil, err
+		}
+		expected, err := testResultTypes(ftl.Expected)
+		if err != nil {
+			return nil, err
+		}
+
+		tests = append(tests, &gen.TestRun{
+			Actual:   actual,
+			Expected: expected,
+			Bugs:     ftl.Bugs,
+			Name:     name,
+		})
+	}
+
+	startTime, err := ptypes.TimestampProto(time.Unix(int64(f.SecondsEpoch), 0))
+	if err != nil {
+		return nil, err
+	}
+
+	writeTime := ptypes.TimestampNow()
+	return &gen.TestResultEvent{
+		// TODO: plumb build_id all the way through the test result uploader recipe step?
+		BuildId:     p.BuildID,
+		TestType:    p.TestType,
+		StepName:    p.StepName,
+		Interrupted: i,
+		StartTime:   startTime,
+		Runs:        tests,
+		BuildbotInfo: &gen.TestResultEvent_BuildbotInfo{
+			MasterName:  p.Master,
+			BuilderName: p.Builder,
+			BuildNumber: int64(f.BuildNumber),
+		},
+		WriteTime: writeTime,
+	}, nil
+}
+
+// The "tall" approach.
+func sendEventsToBigQuery(c context.Context, tres []*gen.TestResultEvent) error {
+	for _, tre := range tres {
+		if tre.TestType == "" {
+			return errors.Reason("TestResultEvent is missing required field").Err()
+		}
+	}
+	client, err := bigquery.NewClient(c, info.AppID(c))
+	if err != nil {
+		return err
+	}
+	up := eventupload.NewUploader(c, client, bqTestResultsDataset, bqTestResultsTallTable)
+	//up.SkipInvalidRows = true
+	//up.IgnoreUnknownValues = true
+	return up.Put(c, tres)
+}
+
+// Tall approach: One row per test run, no repeated run values. Longer, thinner table.
+func createTestResultEvents(c context.Context, f *model.FullResult, p *UploadParams) ([]*gen.TestResultEvent, error) {
+	var i bool
+	if f.Interrupted != nil {
+		i = *(f.Interrupted)
+	}
+
+	if f.PathDelim == nil {
+		return nil, errors.Reason("FullResult must have PathDelim to flatten Tests").Err()
+	}
+	s := *(f.PathDelim)
+
+	var tres []*gen.TestResultEvent
+	writeTime := ptypes.TimestampNow()
+	for name, ftl := range f.Tests.Flatten(s) {
+		actual, err := testResultTypes(ftl.Actual)
+		if err != nil {
+			return nil, err
+		}
+		expected, err := testResultTypes(ftl.Expected)
+		if err != nil {
+			return nil, err
+		}
+
+		testRun := &gen.TestRun{
+			Actual:   actual,
+			Expected: expected,
+			Bugs:     ftl.Bugs,
+			Name:     name,
+		}
+
+		startTime, err := ptypes.TimestampProto(time.Unix(int64(f.SecondsEpoch), 0))
+		if err != nil {
+			return nil, err
+		}
+
+		evt := &gen.TestResultEvent{
+			BuildbotInfo: &gen.TestResultEvent_BuildbotInfo{
+				MasterName:  p.Master,
+				BuilderName: p.Builder,
+				BuildNumber: int64(f.BuildNumber),
+			},
+			// TODO: plumb build_id all the way through the test results upload scripts.
+			BuildId:     p.BuildID,
+			Path:        name,
+			TestType:    p.TestType,
+			StepName:    p.StepName,
+			Interrupted: i,
+			StartTime:   startTime,
+			Run:         testRun,
+			Runs:        []*gen.TestRun{},
+			WriteTime:   writeTime,
+		}
+
+		tres = append(tres, evt)
+	}
+
+	return tres, nil
+}
+
+func testResultType(t string) (gen.ResultType, error) {
+	if ret, ok := gen.ResultType_value[t]; ok {
+		return gen.ResultType(ret), nil
+	}
+	return 0, fmt.Errorf("Unknown ResultType: %v", t)
+}
+
+func testResultTypes(ts []string) ([]gen.ResultType, error) {
+	ret := []gen.ResultType{}
+	for _, t := range ts {
+		var v gen.ResultType
+		var err error
+		if v, err = testResultType(t); err != nil {
+			return nil, err
+		}
+		ret = append(ret, v)
+	}
+	return ret, nil
+}
+
+func logTestResultEvents(c context.Context, f *model.FullResult, p *UploadParams) {
+	tre, err := createTestResultEvent(c, f, p)
+	if err != nil {
+		logging.WithError(err).Errorf(c, "could not create TestResultEvent")
+		return
+	}
+	tres, err := createTestResultEvents(c, f, p)
+	if err != nil {
+		logging.WithError(err).Errorf(c, "could not create TestResultEvents")
+		return
+	}
+	eventErrs := []error{}
+	// We're writing both just to compare the output sizes and insert latencies.
+	//	c = appengine.WithContext(c, req)
+	eventErrs = append(eventErrs, sendEventToBigQuery(c, tre))
+	eventErrs = append(eventErrs, sendEventsToBigQuery(c, tres))
+	for _, err := range eventErrs {
+		if err != nil {
+			if pme, ok := err.(bigquery.PutMultiError); ok {
+				logPutMultiError(c, pme)
+			} else {
+				logging.WithError(err).Errorf(c, "error sending event")
+			}
+		}
+	}
+	return
+}
+
+func logPutMultiError(c context.Context, pme bigquery.PutMultiError) {
+	for _, rie := range pme {
+		for _, e := range rie.Errors {
+			logging.WithError(e).Errorf(c, "error sending event to BigQuery")
+		}
+	}
+}
+
+// BQ instert latency tracking:
+var (
+	latestWriteAge = metric.NewInt("/chrome/infra/test_results/events/latest_write_age", "age of latest insert into the table in seconds", nil, field.String("table"))
+)
+
+func updateLatestWriteAge(ctx context.Context, d time.Duration, table string) error {
+	err := latestWriteAge.Set(ctx, int64(d.Seconds()), table)
+	if err != nil {
+		logging.WithError(err).Errorf(ctx, "upload: metric.Int.Set failed")
+	}
+
+	return err
+}
+
+// Should be called as a cron job at regular intervals.
+func updateWriteAgeMetrics(ctx *router.Context) {
+	ct, w, r := ctx.Context, ctx.Writer, ctx.Request
+
+	c := appengine.WithContext(ct, r)
+	// Query BT for latest write times
+	client, err := bigquery.NewClient(c, info.AppID(c))
+	if err != nil {
+		logging.WithError(err).Errorf(c, "UpdateWriteAgeMetrics: %+v", err)
+		http.Error(w, fmt.Sprintf("error getting bigquery client: %v", err), http.StatusInternalServerError)
+	}
+	qfunc := func(tableName string) error {
+		q := client.Query(fmt.Sprintf(`
+	   SELECT
+	     max(write_time) as WriteTime
+	   FROM
+	     [test-results-test-hrd:events.%s]
+	   `, tableName))
+		it, err := q.Read(c)
+		if err != nil {
+			return err
+		}
+		type Result struct {
+			WriteTime time.Time
+		}
+		var r Result
+		err = it.Next(&r)
+		if err != nil && err != iterator.Done {
+			return err
+		}
+
+		age := time.Now().Sub(r.WriteTime)
+		updateLatestWriteAge(ct, age, tableName)
+		logging.Errorf(c, "latest_write_age for %s: %v", tableName, age)
+		return nil
+	}
+
+	// Update tsmon metrics
+	for _, tableName := range []string{"test_results_tall", "test_results_wide"} {
+		if err := qfunc(tableName); err != nil {
+			logging.WithError(err).Errorf(c, "UpdateWriteAgeMetrics: %+v", err)
+			http.Error(w, "error updating metrics", http.StatusInternalServerError)
+		}
+	}
+
+	io.WriteString(w, "OK")
+}
