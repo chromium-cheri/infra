@@ -34,6 +34,24 @@
       "revId": "16a608a8559edf91730470838600736d45435af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c2ee90e_3524fe97",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-10T19:35:09Z",
+      "side": 1,
+      "message": "wrong bug, see crbug.com/725724",
+      "parentUuid": "3685d840_99de0c21",
+      "revId": "16a608a8559edf91730470838600736d45435af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
