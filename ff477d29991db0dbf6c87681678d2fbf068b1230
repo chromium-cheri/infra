@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ed2f595e_e2a67c8d",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-10T21:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5010497_db070520",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 44
+      },
+      "revId": "ff477d29991db0dbf6c87681678d2fbf068b1230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d09befc_93c283dd",
         "filename": "appengine/findit/infra_api_clients/logdog_util.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "ff477d29991db0dbf6c87681678d2fbf068b1230",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea814ae4_5fe7b02d",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-10T21:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d09befc_93c283dd",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "ff477d29991db0dbf6c87681678d2fbf068b1230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
