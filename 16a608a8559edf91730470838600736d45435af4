@@ -52,6 +52,24 @@
       "revId": "16a608a8559edf91730470838600736d45435af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb706860_398ac7c6",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-11-10T19:38:31Z",
+      "side": 1,
+      "message": "Yes, when swarmbucket build runs with $kitchen:{\"git_auth\": true} (which would become default eventually), global .gitconfig is ignored. user.email and user.name are set based on the task service account. If the task has no service account, user.email is set to anonymous@example.com. See https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/tools/kitchen/auth.go#257",
+      "parentUuid": "9c2ee90e_3524fe97",
+      "revId": "16a608a8559edf91730470838600736d45435af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
