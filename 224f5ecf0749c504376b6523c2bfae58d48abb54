@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ceeedfc_07c3be85",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-10T23:09:46Z",
+      "side": 1,
+      "message": "it could be that we can\u0027t tell, or the CL was already reverted.",
+      "range": {
+        "startLine": 76,
+        "startChar": 38,
+        "endLine": 76,
+        "endChar": 62
+      },
+      "revId": "224f5ecf0749c504376b6523c2bfae58d48abb54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9ed065_19b6e668",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-10T23:09:46Z",
+      "side": 1,
+      "message": "One more case: the CL was already reverted and the test is gone.\n\nIt seems better to check that the test is in \"all_tests\" and not in \"disabled_tests\". WDYT?",
+      "range": {
+        "startLine": 967,
+        "startChar": 2,
+        "endLine": 967,
+        "endChar": 49
+      },
+      "revId": "224f5ecf0749c504376b6523c2bfae58d48abb54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
