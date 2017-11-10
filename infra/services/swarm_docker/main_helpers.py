@@ -30,7 +30,7 @@ BOT_SHUTDOWN_FILE = '/b/shutdown.stamp'
 _REBOOT_GRACE_PERIOD_MIN = 240
 
 # Defined in
-# https://chromium.googlesource.com/infra/infra/+/master/build/packages/android_docker.yaml
+# https://chromium.googlesource.com/infra/infra/+/master/build/packages/swarm_docker.yaml
 _CIPD_VERSION_FILE = os.path.abspath(os.path.join(
     os.path.dirname(__file__), '..', '..', '..', 'CIPD_VERSION.json'))
 
