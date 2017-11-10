@@ -44,9 +44,9 @@ class StartTryJobOnDemandPipeline(BasePipeline):
 
       try_job_id = yield ScheduleCompileTryJobPipeline(
           master_name, builder_name, build_number, parameters['good_revision'],
-          parameters['bad_revision'], try_job_type,
-          parameters['compile_targets'], parameters['suspected_revisions'],
-          parameters['cache_name'], parameters['dimensions'])
+          parameters['bad_revision'], parameters['compile_targets'],
+          parameters['suspected_revisions'], parameters['cache_name'],
+          parameters['dimensions'])
     else:
       # If try_job_type is other type, the pipeline has returned.
       # So here the try_job_type is failure_type.TEST.
@@ -66,9 +66,9 @@ class StartTryJobOnDemandPipeline(BasePipeline):
 
       try_job_id = yield ScheduleTestTryJobPipeline(
           master_name, builder_name, build_number, parameters['good_revision'],
-          parameters['bad_revision'], try_job_type,
-          parameters['suspected_revisions'], parameters['cache_name'],
-          parameters['dimensions'], parameters['task_results'])
+          parameters['bad_revision'], parameters['suspected_revisions'],
+          parameters['cache_name'], parameters['dimensions'],
+          parameters['task_results'])
 
     try_job_result = yield MonitorTryJobPipeline(try_job_key.urlsafe(),
                                                  try_job_type, try_job_id)
