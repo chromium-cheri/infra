@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "842023a8_c69fea29",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-10T16:30:22Z",
+      "side": 1,
+      "message": "if pathPrefix is \"\", longName should be fi.Name, but it is \"\"\n\ni see two options:\n\n  longName :\u003d fi.Name\n  if pathPrefix !\u003d \"\" {\n    longName \u003d pathPrefix + \".\" + longName\n  }\n\nor pass pathPrefix as []string, change `longName string` in getValue to `path []string` and use strings.Join in getValue when you need a long name",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 3
+      },
+      "revId": "38c78c2f9575d2ded4bf6e4b22a61771da19ed5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

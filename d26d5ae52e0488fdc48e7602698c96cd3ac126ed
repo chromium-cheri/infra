@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "96f31ee0_60815375",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-10T16:30:22Z",
+      "side": 1,
+      "message": "oh, you are correct. I still think that\u0027s what Sean meant is to pass pathPrefix as []string because strings.Join makes sense to me only in that case, i.e. if we still have to check !\u003d \"\", that defeats the purpose of using Join. If pathPrefix is just a string, Join is kinda overkill because\n\n  pathPrefix +\u003d \".\" + fi.Name\n\nwhich you had originally is simpler and would work too\n\nanyway, there is another bug in ps10, see my comment there",
+      "parentUuid": "3bdfe99b_2687a82b",
+      "revId": "d26d5ae52e0488fdc48e7602698c96cd3ac126ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61c96a9e_04505523",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 9
