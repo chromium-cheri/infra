@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eda9d17d_afc9bc66",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-10T00:02:45Z",
+      "side": 1,
+      "message": "Good point. Removed.",
+      "parentUuid": "732a622c_a8769de6",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 32
+      },
+      "revId": "a56eb6fa3c758603b18215597d81fc32c7aa9fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef72a87d_bfd83901",
         "filename": "appengine/findit/services/monitoring.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "a56eb6fa3c758603b18215597d81fc32c7aa9fc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "721390ec_a0c25cea",
+        "filename": "appengine/findit/services/monitoring.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-10T00:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef72a87d_bfd83901",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "a56eb6fa3c758603b18215597d81fc32c7aa9fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "083a77c1_78dd3d3c",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-10T00:02:45Z",
+      "side": 1,
+      "message": "This should be moved to git in https://chromium-review.googlesource.com/c/infra/infra/+/758055. I must\u0027ve got it wrong when rebasing. Removed.",
+      "parentUuid": "3cdc9953_ae65b89d",
+      "range": {
+        "startLine": 278,
+        "startChar": 4,
+        "endLine": 278,
+        "endChar": 18
+      },
+      "revId": "a56eb6fa3c758603b18215597d81fc32c7aa9fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecefcb23_44eac82d",
         "filename": "appengine/findit/services/try_job.py",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "a56eb6fa3c758603b18215597d81fc32c7aa9fc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "883b57de_2399d877",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-10T00:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecefcb23_44eac82d",
+      "range": {
+        "startLine": 317,
+        "startChar": 2,
+        "endLine": 318,
+        "endChar": 59
+      },
+      "revId": "a56eb6fa3c758603b18215597d81fc32c7aa9fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
