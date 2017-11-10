@@ -42,6 +42,48 @@
     },
     {
       "key": {
+        "uuid": "8f8bbcb5_4bb868cf",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-10T15:15:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c78fde4f_5ab892ba",
+      "range": {
+        "startLine": 94,
+        "startChar": 50,
+        "endLine": 94,
+        "endChar": 68
+      },
+      "revId": "d26d5ae52e0488fdc48e7602698c96cd3ac126ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bdfe99b_2687a82b",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-10T15:15:27Z",
+      "side": 1,
+      "message": "It shouldn\u0027t, with the !\u003d \"\" check, but I shouldn\u0027t reassign pathPrefix.",
+      "parentUuid": "21309dfe_3e8c7bec",
+      "revId": "d26d5ae52e0488fdc48e7602698c96cd3ac126ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61c96a9e_04505523",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 9
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "e5494615_d208fb2a",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-10T15:15:27Z",
+      "side": 1,
+      "message": "I see. It seemed weird to use two different locks, although I understand the purpose.",
+      "parentUuid": "61c96a9e_04505523",
+      "range": {
+        "startLine": 118,
+        "startChar": 14,
+        "endLine": 118,
+        "endChar": 20
+      },
+      "revId": "d26d5ae52e0488fdc48e7602698c96cd3ac126ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cca0407_064224a5",
         "filename": "go/src/infra/libs/eventupload/eventupload.go",
         "patchSetId": 9
@@ -85,6 +151,30 @@
       "revId": "d26d5ae52e0488fdc48e7602698c96cd3ac126ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06a100a8_b7b38a98",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-10T15:15:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cca0407_064224a5",
+      "range": {
+        "startLine": 122,
+        "startChar": 20,
+        "endLine": 122,
+        "endChar": 47
+      },
+      "revId": "d26d5ae52e0488fdc48e7602698c96cd3ac126ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
