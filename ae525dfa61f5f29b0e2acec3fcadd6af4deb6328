@@ -22,6 +22,30 @@
       "revId": "ae525dfa61f5f29b0e2acec3fcadd6af4deb6328",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2708dd53_e9e51c0b",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-10T21:50:57Z",
+      "side": 1,
+      "message": "Are you talking about the minified script loader (`function(i,s,o,g,r,a,m)...`)?\n\nIf so, I\u0027d leave it as is, as it\u0027s a pretty standard snippet.",
+      "parentUuid": "f02fe537_b68baf05",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 8
+      },
+      "revId": "ae525dfa61f5f29b0e2acec3fcadd6af4deb6328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
