@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82607e3a_a2975de0",
+        "filename": "appengine/findit/services/monitoring.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-10T01:24:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be hard to add coverage for this.",
+      "range": {
+        "startLine": 14,
+        "startChar": 39,
+        "endLine": 14,
+        "endChar": 55
+      },
+      "revId": "4822dd0714aac59c1a9c1b8a1959de4e434da9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
