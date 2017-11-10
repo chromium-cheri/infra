@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3c4b53e_20fa5f23",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-10T23:47:13Z",
+      "side": 1,
+      "message": "nit: just return the if condition.",
+      "range": {
+        "startLine": 967,
+        "startChar": 2,
+        "endLine": 970,
+        "endChar": 14
+      },
+      "revId": "523643eeca5a02b92574db19c24ece22310e680b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
