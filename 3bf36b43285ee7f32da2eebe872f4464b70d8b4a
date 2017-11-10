@@ -22,6 +22,30 @@
       "revId": "3bf36b43285ee7f32da2eebe872f4464b70d8b4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfacd422_1e908ca2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1103379
+      },
+      "writtenOn": "2017-11-10T19:47:36Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromium/tools/depot_tools/+/764488",
+      "parentUuid": "4309a529_c8744332",
+      "range": {
+        "startLine": 24,
+        "startChar": 16,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "3bf36b43285ee7f32da2eebe872f4464b70d8b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
