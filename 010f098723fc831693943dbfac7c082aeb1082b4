@@ -16,6 +16,24 @@
       "revId": "010f098723fc831693943dbfac7c082aeb1082b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43722cb3_de7e987d",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-10T18:56:23Z",
+      "side": 0,
+      "message": "oh yeah, I guess this will have to wait for https://chromium-review.googlesource.com/c/infra/infra/+/748975",
+      "parentUuid": "70ba596c_13c57850",
+      "revId": "010f098723fc831693943dbfac7c082aeb1082b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

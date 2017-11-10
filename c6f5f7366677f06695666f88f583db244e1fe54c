@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c071151e_4705c0f4",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-10T18:56:23Z",
+      "side": 1,
+      "message": "Oh this is how I caught the column_name vs columnname problem. Re-instating.",
+      "parentUuid": "7ff61691_1e9902b0",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "760bd695_e38295d8",
         "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "1d6d138d_4c0591ac",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-10T18:56:23Z",
+      "side": 1,
+      "message": "Found it: https://chromium.googlesource.com/chromium/src/+/master/docs/testing/json_test_results_format.md \"if not present, you should default to “/” for backwards-compatibility.\"",
+      "parentUuid": "760bd695_e38295d8",
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6297f6e5_3ea82aa4",
         "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2017-11-10T14:34:29Z",
       "side": 1,
       "message": "Often for event data, this is just called \"timestamp\". I should have caught that when I reviewed the schema. \u003d/",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 10
+      },
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2635b725_fc6bafac",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-10T18:56:23Z",
+      "side": 1,
+      "message": "This is a newly introduced field not in the previous schema CL, and I\u0027ll probably delete these tables (and this col) once we\u0027ve tried both approaches on prod traffic.",
+      "parentUuid": "6297f6e5_3ea82aa4",
       "range": {
         "startLine": 87,
         "startChar": 1,
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "41f089b6_c80c3455",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-10T18:56:23Z",
+      "side": 1,
+      "message": "Yes thanks for the link - though I\u0027m not even sure we need build_id after all (LUCI, according to hinoka, has decided to continue to support identifying builds by \"master\"/builder/build_number indefinitely. /shrug",
+      "parentUuid": "c6c481b4_20402777",
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ef7f6de_2bb6af2e",
         "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
         "patchSetId": 1
@@ -102,6 +186,30 @@
       "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "022a0fd1_44063657",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-10T18:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ef7f6de_2bb6af2e",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 32
+      },
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "e29cbede_a6ec8c58",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-10T18:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b054030b_1ab0e69a",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 26
+      },
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18f70089_a2ca37e9",
         "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
         "patchSetId": 1
@@ -142,6 +274,24 @@
       "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31aa97f2_c387bf92",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-10T18:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18f70089_a2ca37e9",
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -168,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "19103fff_11857306",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-10T18:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf8cb6f2_0f231d49",
+      "range": {
+        "startLine": 238,
+        "startChar": 6,
+        "endLine": 238,
+        "endChar": 13
+      },
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3c2684c_0992236e",
         "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
         "patchSetId": 1
@@ -179,6 +353,24 @@
       "writtenOn": "2017-11-10T14:34:29Z",
       "side": 1,
       "message": "What is the purpose of this metric?",
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eac021ae_e91a2679",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-10T18:56:23Z",
+      "side": 1,
+      "message": "To get an idea of how long it takes for data sent to BQ to be visible in BQ queries. Using the \"table\" field we can compare the latency of the \"wide\" table to the latency of the \"tall\" table.",
+      "parentUuid": "c3c2684c_0992236e",
       "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -199,6 +391,24 @@
       "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35f211e2_492bfede",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-10T18:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af631f5c_5e5d766c",
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -225,6 +435,30 @@
     },
     {
       "key": {
+        "uuid": "1e9be687_49b22c3f",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-10T18:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61700de9_abc0f925",
+      "range": {
+        "startLine": 423,
+        "startChar": 31,
+        "endLine": 423,
+        "endChar": 59
+      },
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fee1961_12440a9b",
         "filename": "go/src/infra/appengine/test-results/model/gen/testresults.proto",
         "patchSetId": 1
@@ -248,6 +482,30 @@
     },
     {
       "key": {
+        "uuid": "079d4ce2_f4bdb750",
+        "filename": "go/src/infra/appengine/test-results/model/gen/testresults.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-10T18:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fee1961_12440a9b",
+      "range": {
+        "startLine": 188,
+        "startChar": 8,
+        "endLine": 188,
+        "endChar": 12
+      },
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2967a08d_08954b85",
         "filename": "go/src/infra/appengine/test-results/model/gen/testresults.proto",
         "patchSetId": 1
@@ -268,6 +526,30 @@
       "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ed88480_1b3ff76d",
+        "filename": "go/src/infra/appengine/test-results/model/gen/testresults.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-10T18:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2967a08d_08954b85",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 1
+      },
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
