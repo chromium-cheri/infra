@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d28b749_613bcaab",
+        "filename": "appengine/monorail/tools/spam/spam.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-11-10T23:43:57Z",
+      "side": 1,
+      "message": "Nit: use single quotes for python strings.",
+      "revId": "73374c0e37d8ed4a017457b206428917ca8630b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c7cca0f_51e90b68",
+        "filename": "appengine/monorail/tools/spam/spam.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-11-10T23:43:57Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "73374c0e37d8ed4a017457b206428917ca8630b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
