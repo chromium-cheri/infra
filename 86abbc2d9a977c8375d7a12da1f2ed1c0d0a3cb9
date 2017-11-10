@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf3b8ad8_c03df019",
+        "filename": "recipes/recipes/docker_image_builder.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-10T17:16:47Z",
+      "side": 1,
+      "message": "This is almost fully identical to android_docker_image_builder except that every entry of \u0027android_devices\u0027 is replaced with container_name, which is taken from the properties.",
+      "revId": "86abbc2d9a977c8375d7a12da1f2ed1c0d0a3cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
