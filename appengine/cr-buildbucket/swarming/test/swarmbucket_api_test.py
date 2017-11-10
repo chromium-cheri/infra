@@ -18,6 +18,7 @@ import sequence
 
 class SwarmbucketApiTest(testing.EndpointsTestCase):
   api_service_cls = swarmbucket_api.SwarmbucketApi
+  maxDiff = None
 
   def setUp(self):
     super(SwarmbucketApiTest, self).setUp()

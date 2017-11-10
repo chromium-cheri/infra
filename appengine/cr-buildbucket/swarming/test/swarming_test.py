@@ -35,6 +35,8 @@ LINUX_CHROMIUM_REL_NG_CACHE_NAME = (
 
 
 class BaseTest(testing.AppengineTestCase):
+  maxDiff = None
+
   def setUp(self):
     super(BaseTest, self).setUp()
 
@@ -221,8 +223,7 @@ class SwarmingTest(BaseTest):
         tags=['builder:linux_chromium_rel_ng'],
     )
 
-    task_def = swarming.prepare_task_def_async(
-        build, self.settings).get_result()
+    task_def = swarming.prepare_task_def_async(build).get_result()
 
     self.assertEqual(task_def['properties']['caches'], [
       {'path': 'cache/a', 'name': 'a'},
@@ -242,15 +243,13 @@ class SwarmingTest(BaseTest):
         tags=['builder:linux_chromium_rel_ng'],
     )
 
-    task_def = swarming.prepare_task_def_async(
-        build, self.settings).get_result()
+    task_def = swarming.prepare_task_def_async(build).get_result()
 
     self.assertEqual(
         task_def['properties']['execution_timeout_secs'], '120')
 
     builder_cfg.execution_timeout_secs = 60
-    task_def = swarming.prepare_task_def_async(
-        build, self.settings).get_result()
+    task_def = swarming.prepare_task_def_async(build).get_result()
     self.assertEqual(
         task_def['properties']['execution_timeout_secs'], '60')
 
@@ -265,8 +264,7 @@ class SwarmingTest(BaseTest):
         tags=['builder:linux_chromium_rel_ng'],
     )
 
-    task_def = swarming.prepare_task_def_async(
-        build, self.settings).get_result()
+    task_def = swarming.prepare_task_def_async(build).get_result()
     self.assertEqual(task_def['properties']['dimensions'], sorted([
       {'key': 'builder', 'value': 'linux_chromium_rel_ng'},
       {'key': 'cores', 'value': '8'},
@@ -276,8 +274,7 @@ class SwarmingTest(BaseTest):
 
     # But don't override if "builder" dimension is already set.
     builder_cfg.dimensions.append('builder:custom')
-    task_def = swarming.prepare_task_def_async(
-        build, self.settings).get_result()
+    task_def = swarming.prepare_task_def_async(build).get_result()
     self.assertEqual(task_def['properties']['dimensions'], sorted([
       {'key': 'builder', 'value': 'custom'},
       {'key': 'cores', 'value': '8'},
@@ -307,7 +304,9 @@ class SwarmingTest(BaseTest):
     self.json_response = {
       'task_id': 'deadbeef',
       'request': {
+        'expiration_secs': 3600,
         'properties': {
+          'execution_timeout_secs': 1800,
           'dimensions': [
             {'key': 'cores', 'value': '8'},
             {'key': 'os', 'value': 'Ubuntu'},
@@ -457,7 +456,7 @@ class SwarmingTest(BaseTest):
         tags=['builder:linux_chromium_rel_ng'],
     )
 
-    with self.assertRaises(errors.InvalidInputError):
+    with self.assertRaises(AssertionError):
       swarming.create_task_async(build).get_result()
 
   def test_create_task_async_without_template(self):
@@ -500,7 +499,9 @@ class SwarmingTest(BaseTest):
     self.json_response = {
       'task_id': 'deadbeef',
       'request': {
+        'expiration_secs': 3600,
         'properties': {
+          'execution_timeout_secs': 1800,
           'dimensions': [
             {'key': 'cores', 'value': '8'},
             {'key': 'os', 'value': 'Ubuntu'},
@@ -649,7 +650,9 @@ class SwarmingTest(BaseTest):
     self.json_response = {
       'task_id': 'deadbeef',
       'request': {
+        'expiration_secs': 3600,
         'properties': {
+          'execution_timeout_secs': 1800,
           'dimensions': [
             {'key': 'cores', 'value': '8'},
             {'key': 'os', 'value': 'Ubuntu'},
@@ -696,7 +699,9 @@ class SwarmingTest(BaseTest):
     self.json_response = {
       'task_id': 'deadbeef',
       'request': {
+        'expiration_secs': 3600,
         'properties': {
+          'execution_timeout_secs': 1800,
           'dimensions': [
             {'key': 'cores', 'value': '16'},
             {'key': 'os', 'value': 'Ubuntu'},
