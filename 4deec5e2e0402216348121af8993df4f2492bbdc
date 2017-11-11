@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5eb8bdbe_04764168",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-11T00:43:33Z",
+      "side": 0,
+      "message": "As FindTruePassRate is in place, I believe the cached data won\u0027t help a lot now. So this remove sgtm",
+      "range": {
+        "startLine": 440,
+        "startChar": 41,
+        "endLine": 443,
+        "endChar": 41
+      },
+      "revId": "4deec5e2e0402216348121af8993df4f2492bbdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
