@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/gae/service/taskqueue"
 	"go.chromium.org/luci/common/api/buildbucket/buildbucket/v1"
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"
@@ -47,12 +48,14 @@ func cronAnalyzeBuilders(c *router.Context) error {
 		return err
 	}
 
+	maxDelay := 10 * time.Minute // keep in sync with the cron interval
 	tasks := make([]*taskqueue.Task, len(builders))
 	for i, b := range builders {
 		values := url.Values{}
 		values.Set("builder", b.ID.String())
 		tasks[i] = taskqueue.NewPOSTTask("/internal/task/analyze-builder/"+common.PathEscape(b.ID.String()), values)
 		tasks[i].RetryCount = 2
+		tasks[i].Delay = time.Duration(mathrand.Float64(c.Context) * float64(maxDelay))
 	}
 	if err := taskqueue.Add(c.Context, "analyze-builders", tasks...); err != nil {
 		return err
