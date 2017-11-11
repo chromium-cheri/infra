@@ -265,12 +265,12 @@
         /*Temporarily disable showing swarming tasks for try jobs.
           TODO(crbug/767541): Re-enable showing swarming tasks for try jobs.*/
         if (swarmingTaskIds && !tryJobUrl) {
-          $('#swarming-task-container').html('Swarming run:');
+          $('#swarming-tasks').empty();
           $.each(swarmingTaskIds, function(index, value) {
             var link = $('<a>',{
                 text: 'task ' + (index + 1),
                 href:'https://chromium-swarm.appspot.com/task?id=' + value,
-            }).appendTo('#swarming-task-container');
+            }).appendTo('#swarming-tasks');
             if (index == swarmingTaskIds.length - 1) {
               link.attr('id', 'representative-swarming-task');
             } else {
@@ -464,9 +464,11 @@
         <div id="flake-data" class="flake-trend"></div>
       </div>
       <div id="data-point-tooltip" class="data-point-detail">
+        Click to pin this
+        <hr>
         <div>Pass Rate: <span id="pass-rate"></span>%</div>
         <div id="range-container">Range: <a id="range-link" target="_blank"></a></div>
-        <div id="swarming-task-container">Swarming: </div>
+        <div id="swarming-task-container">Swarming: <span id="swarming-tasks"></span></div>
         <div id="try-job-container">Try-Job: <a id="try-job-link" target="_blank">link</a></div>
         <div id="build-container">Build: <a id="build-link" target="_blank"></a></div>
       </div>
