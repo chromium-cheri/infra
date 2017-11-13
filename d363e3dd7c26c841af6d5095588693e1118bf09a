@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5eded997_846cb814",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-11-13T22:24:44Z",
+      "side": 1,
+      "message": "nit: do it in \u0027finally\u0027 instead. That way there\u0027s no need to deal with exc_info\n\nres \u003d None\ntry:\n  res \u003d ...\nfinally:\n  if res is None:\n    _try_return_build_number()",
+      "range": {
+        "startLine": 603,
+        "startChar": 2,
+        "endLine": 603,
+        "endChar": 8
+      },
+      "revId": "d363e3dd7c26c841af6d5095588693e1118bf09a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c876ed20_1f7bd758",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-11-13T22:24:44Z",
+      "side": 1,
+      "message": "where is the test case the covers this code? Can\u0027t find it...",
+      "range": {
+        "startLine": 607,
+        "startChar": 8,
+        "endLine": 607,
+        "endChar": 74
+      },
+      "revId": "d363e3dd7c26c841af6d5095588693e1118bf09a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
