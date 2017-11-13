@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15caafb0_767130e8",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-13T17:17:45Z",
+      "side": 1,
+      "message": "nit: how about \"(click to pin)\"? Use lowercase, remove \"this\" to keep it short and parenthesis so as not to look like a title?",
+      "range": {
+        "startLine": 467,
+        "startChar": 7,
+        "endLine": 467,
+        "endChar": 25
+      },
+      "revId": "b7530fedcb0b9b5439902685fa9cf9da935ae8b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
