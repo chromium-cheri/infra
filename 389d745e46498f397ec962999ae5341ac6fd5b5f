@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3c6bbaf9_1423493b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-13T20:55:28Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "f2774d58_1094c3d3",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 5
+      },
+      "revId": "389d745e46498f397ec962999ae5341ac6fd5b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91090970_ebed412f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "389d745e46498f397ec962999ae5341ac6fd5b5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f0b7b59_01e2476f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-13T20:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91090970_ebed412f",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "389d745e46498f397ec962999ae5341ac6fd5b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "80da9129_bc72ff77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-13T20:55:28Z",
+      "side": 1,
+      "message": "This is the body of the bug, sorry for naming.",
+      "parentUuid": "ab76176c_2de7f514",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "389d745e46498f397ec962999ae5341ac6fd5b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1241c2e4_1dc252c5",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "389d745e46498f397ec962999ae5341ac6fd5b5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1911c9a_18114fa1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-13T20:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1241c2e4_1dc252c5",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 340
+      },
+      "revId": "389d745e46498f397ec962999ae5341ac6fd5b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "4fce3cef_bd1d641d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-13T20:55:28Z",
+      "side": 1,
+      "message": "Sorry bad upload. It should be there now.",
+      "parentUuid": "e691d099_36903b0b",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "389d745e46498f397ec962999ae5341ac6fd5b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a0179e3_2656654d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
@@ -128,6 +248,30 @@
       "writtenOn": "2017-11-13T20:38:45Z",
       "side": 1,
       "message": "If it is a false positive, closing the bug might not be the best approach unless we have another mechanism to ensure that the team will investigate them.\n\nAny thought on this?",
+      "range": {
+        "startLine": 25,
+        "startChar": 74,
+        "endLine": 25,
+        "endChar": 87
+      },
+      "revId": "389d745e46498f397ec962999ae5341ac6fd5b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2a5e420_ddc3633b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-13T20:55:28Z",
+      "side": 1,
+      "message": "The label should be enough for our team to manually investigate. We could create a hotlist for this or something like that. I think manual investigation process coudl involve adding another label Findit-Incorrect-Result-Investigated?",
+      "parentUuid": "2a0179e3_2656654d",
       "range": {
         "startLine": 25,
         "startChar": 74,
