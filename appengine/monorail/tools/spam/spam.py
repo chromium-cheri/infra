@@ -42,9 +42,9 @@ def Predict(args):
     SPAM_FEATURE_HASHES)
 
   project_ID = 'projects/%s' % args.project
-  model_name = '%s/models/spam' % project_ID
+  model_name = '%s/models/%s' % (project_ID, args.model_name)
   request = ml.projects().predict(name=model_name, body={
-    'instances': [instance]
+    'instances': [{'inputs': instance['word_hashes']}]
   })
 
   try:
@@ -58,7 +58,8 @@ def Predict(args):
 def LocalPredict(_):
   print('This will write /tmp/instances.json.')
   print('Then you can call:')
-  print('gcloud ml-engine local predict --json-instances /tmp/instances.json')
+  print(('gcloud ml-engine local predict --json-instances /tmp/instances.json'
+    ' --model-dir {model_dir}'))
 
   summary = raw_input('Summary: ')
   description = raw_input('Description: ')
@@ -66,7 +67,7 @@ def LocalPredict(_):
     SPAM_FEATURE_HASHES)
 
   with open('/tmp/instances.json', 'w') as f:
-      json.dump(instance, f)
+    json.dump({'inputs': instance['word_hashes']}, f)
 
 
 def main():
@@ -79,8 +80,10 @@ def main():
   parser.add_argument('--project', '-p', default='monorail-staging')
   subparsers = parser.add_subparsers(dest='command')
 
-  subparsers.add_parser('predict',
+  predict = subparsers.add_parser('predict',
     help='Submit a prediction to the default model in ML Engine.')
+  predict.add_argument('--model-name', default='spam',
+    help='Name of production model.')
 
   subparsers.add_parser('local-predict',
     help='Create an instance on the local filesystem to use in prediction.')
