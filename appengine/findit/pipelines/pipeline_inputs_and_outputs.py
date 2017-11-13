@@ -10,21 +10,21 @@ from libs.structured_object import TypedList
 
 class BuildKey(StructuredObject):
   """Key to a build, an analysis or a try job."""
-  master_name = unicode
-  builder_name = unicode
+  master_name = str
+  builder_name = str
   build_number = int
 
 
 class CLKey(StructuredObject):
   """Key to a CL."""
-  repo_name = unicode
-  revision = unicode
+  repo_name = str
+  revision = str
 
 
 class CreateRevertCLPipelineInput(StructuredObject):
   """Input for CreateRevertCLPipeline."""
   cl_key = CLKey
-  build_id = unicode
+  build_id = str
 
 
 class SubmitRevertCLPipelineInput(StructuredObject):

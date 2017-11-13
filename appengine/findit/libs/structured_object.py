@@ -147,11 +147,14 @@ class StructuredObject(BaseSerializableObject):
         self.__class__.__name__, name)
     if value is not None:
       if not self._type_validation_func:
-        assert isinstance(
-            value, attribute_type), ('%s.%s: expected type %s, but got %s' %
-                                     (self.__class__.__name__, name,
-                                      attribute_type.__name__,
-                                      type(value).__name__))
+        str_list = [str, unicode]
+        error_message = '%s.%s: expected type %s, but got %s' % (
+            self.__class__.__name__, name, attribute_type.__name__,
+            type(value).__name__)
+        if any([issubclass(attribute_type, t) for t in str_list]):
+          assert any(isinstance(value, t) for t in str_list), error_message
+        else:
+          assert isinstance(value, attribute_type), error_message
       elif not isinstance(value, attribute_type):
         assert self._type_validation_func(name, value), (
             'Value of type %s for %s.%s failed a customized type validation' %

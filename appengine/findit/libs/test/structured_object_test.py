@@ -357,3 +357,20 @@ class SerilizableObjectTest(unittest.TestCase):
     la.append(obj_a2)
 
     self.assertTrue(da != la)
+
+  def testStrOrUnicodeParameter(self):
+
+    class ObjectWithStr(structured_object.StructuredObject):
+      a = str
+      b = unicode
+
+    str_str = ObjectWithStr(a='a', b='b')
+    unicode_str = ObjectWithStr(a=u'a', b='b')
+    unicode_unicode = ObjectWithStr(a=u'a', b=u'b')
+
+    self.assertEqual(str_str.b, 'b')
+    self.assertEqual(unicode_str.b, 'b')
+    self.assertEqual(unicode_unicode.a, u'a')
+
+    with self.assertRaises(AssertionError):
+      ObjectWithStr(a='a', b=1)
