@@ -22,6 +22,30 @@
       "revId": "7e30e50beb2c7c74433f868c9f51852611605c03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27c9aa8f_d7db32f7",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-13T21:23:59Z",
+      "side": 1,
+      "message": "It would be simpler to just use basestring as the attribute type.\n\u003e\u003e\u003e issubclass(str, basestring)\nTrue\n\u003e\u003e\u003e issubclass(unicode, basestring)\nTrue\n\nIf we don\u0027t run into a lot of encoding errors, it might be fine to keep as is for str/unicode. Keep in mind that some chars in build/test logs are not ascii and str won\u0027t work. But that\u0027s rare.",
+      "parentUuid": "c6b9f8b2_be7d384f",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 157,
+        "endChar": 65
+      },
+      "revId": "7e30e50beb2c7c74433f868c9f51852611605c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
