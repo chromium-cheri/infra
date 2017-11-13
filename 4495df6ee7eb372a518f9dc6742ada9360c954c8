@@ -22,6 +22,30 @@
       "revId": "4495df6ee7eb372a518f9dc6742ada9360c954c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84f7efc9_0c9f1757",
+        "filename": "appengine/findit/waterfall/analyze_build_failure_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-13T19:44:19Z",
+      "side": 1,
+      "message": "As discussed offline, the compile failure is not analyzed by another root pipeline other than AnalyzeBuildFailurePipeline.\nSo this is fine.",
+      "parentUuid": "e549e136_b79a4d37",
+      "range": {
+        "startLine": 133,
+        "startChar": 12,
+        "endLine": 133,
+        "endChar": 35
+      },
+      "revId": "4495df6ee7eb372a518f9dc6742ada9360c954c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
