@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f70c8e6_7daf7a13",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-13T20:09:26Z",
+      "side": 1,
+      "message": "this copying in every field of every submessage is a bit expensive and not really necessary. Since this code is sequential, we can do\n\n  path \u003d append(path, \"\")\n\nbefore the loop, and\n\n  path[len(path)-1] \u003d fi.Name\n\nin the loop body, so that\n\n* we don\u0027t copy entire slice in each field of each message\n* preallocate space if path is at its capacity\n\nthis does not handle the case where the field hierarchy is\n\n  a1\n   b1 \n    c1 \n     d1 \n  a2\n   b2 \n    c2 \n     d2 \n\nhere the slice will be doubled at d1 and d2, but it is a rare case which we don\u0027t have to care",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "6a25ceab750147ee37c03537dc1c697643a09b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e58b5f96_0435758f",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-13T20:09:26Z",
+      "side": 1,
+      "message": "here, fieldPath does not contain the the index, so it will be hard to understand which one is bad. Consider\n\n  vPath :\u003d append(path, \"\")\n\nbefore the loop, and\n\n  vPath[len(vPath)-1] \u003d strconv.Itoa(i)\n\nin the loop body",
+      "revId": "6a25ceab750147ee37c03537dc1c697643a09b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4812149f_17c11d85",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-13T20:09:26Z",
+      "side": 1,
+      "message": "lint: error messages should not start with a capital letter",
+      "range": {
+        "startLine": 139,
+        "startChar": 27,
+        "endLine": 139,
+        "endChar": 28
+      },
+      "revId": "6a25ceab750147ee37c03537dc1c697643a09b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
