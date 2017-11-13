@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "652f021b_18318072",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-13T18:57:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c071151e_4705c0f4",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "760bd695_e38295d8",
         "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
         "patchSetId": 1
@@ -131,6 +155,30 @@
     },
     {
       "key": {
+        "uuid": "c4212252_aefbf095",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-13T18:57:59Z",
+      "side": 1,
+      "message": "Ok, sounds good.",
+      "parentUuid": "2635b725_fc6bafac",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 10
+      },
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6c481b4_20402777",
         "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
         "patchSetId": 1
@@ -163,6 +211,24 @@
       "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4610f49_d3d58e81",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-13T18:57:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41f089b6_c80c3455",
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -371,6 +437,24 @@
       "side": 1,
       "message": "To get an idea of how long it takes for data sent to BQ to be visible in BQ queries. Using the \"table\" field we can compare the latency of the \"wide\" table to the latency of the \"tall\" table.",
       "parentUuid": "c3c2684c_0992236e",
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff6cdbe2_6848d6a9",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-13T18:57:59Z",
+      "side": 1,
+      "message": "Based on our conversation, maybe event data would be better here? \n\nThe cron can look at the last written record, calculate the time since the write time, and store that in a separate table along with an identifier. Then, when querying, you can group by the identifier and look at the minimum of all durations. WDYT?",
+      "parentUuid": "eac021ae_e91a2679",
       "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
