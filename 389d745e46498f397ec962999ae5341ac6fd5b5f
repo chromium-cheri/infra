@@ -281,6 +281,30 @@
       "revId": "389d745e46498f397ec962999ae5341ac6fd5b5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4e013cc_b9c284e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-13T21:13:01Z",
+      "side": 1,
+      "message": "Should it be assigned to component \"Tools\u003eTest\u003eFindIt\" ? Setting a label won\u0027t notify us automatically.\n\nWe could use the bug status (\"Unconfirmed\" --\u003e \"Available\"/\"Assigned\"/etc) instead of adding a new label if that makes it easier.",
+      "parentUuid": "d2a5e420_ddc3633b",
+      "range": {
+        "startLine": 25,
+        "startChar": 74,
+        "endLine": 25,
+        "endChar": 87
+      },
+      "revId": "389d745e46498f397ec962999ae5341ac6fd5b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "feeb6016_d25e8d79",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-13T21:13:01Z",
+      "side": 1,
+      "message": "nit: \"\\n\" after this.",
+      "range": {
+        "startLine": 28,
+        "startChar": 57,
+        "endLine": 28,
+        "endChar": 58
+      },
+      "revId": "3e6e1193514717be630688dfcbb59adbd2fdef53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a734185a_88a96dc7",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-13T21:13:01Z",
+      "side": 1,
+      "message": "We have a confidence score for regression range as well. Since this one is for the culprit, how about:\n\n\"Culprit (confidence 89%): URL://...\"",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "3e6e1193514717be630688dfcbb59adbd2fdef53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e81a50fc_0ada4b4a",
         "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
         "patchSetId": 13
@@ -13,6 +59,29 @@
       "writtenOn": "2017-11-13T21:11:59Z",
       "side": 1,
       "message": "I\u0027d use format strings here; it\u0027s easier to get the interpolation correct.\n\nSee https://docs.python.org/2/library/string.html#format-examples .",
+      "revId": "3e6e1193514717be630688dfcbb59adbd2fdef53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e976e0bd_f95efcb7",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-13T21:13:01Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 7
+      },
       "revId": "3e6e1193514717be630688dfcbb59adbd2fdef53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
