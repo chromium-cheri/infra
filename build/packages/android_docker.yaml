@@ -36,7 +36,7 @@ data:
       - tools/docgen
       # Depends on presence of .git directory. See crbug.com/515744.
       - tools/antibody
-      # Depnds on infra/node/node.py and also a npm module.
+      # Depends on infra/node/node.py and also a npm module.
       - tools/testjs
 
   # Launcher with dependencies, knows how to boot venv.
