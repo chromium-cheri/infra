@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6f094d8_4ca77dec",
+        "filename": "recipes/recipes/docker_image_builder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-13T12:14:52Z",
+      "side": 1,
+      "message": "Maybe explicitly expose required properties like e.g.:\nhttps://cs.chromium.org/chromium/infra/recipes/recipes/lkgr_finder.py?q\u003dlkgr_finder.\u0026sq\u003dpackage:chromium\u0026l\u003d25\n\nI think container_name should be declared explicitly.",
+      "revId": "b7e37aebc3b7e7e211ab9b409a43623f62e262c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
