@@ -285,7 +285,7 @@ class SpamService(object):
     """Requests a prediction from the ML Engine API.
 
     Sample API response:
-      {'predictions': [{
+      {'scores': [{
         'classes': ['0', '1'],
         'probabilities': [0.4986788034439087, 0.5013211965560913]
       }]}
@@ -296,12 +296,13 @@ class SpamService(object):
       A floating point number representing the confidence
       the instance is spam.
     """
-    model_name = 'projects/%s/models/spam' % settings.classifier_project_id
-    body = {'instances': [instance]}
+    model_name = 'projects/%s/models/%s' % (
+      settings.classifier_project_id, settings.spam_model_name)
+    body = {'instances': [{"inputs": instance["word_hashes"]}]}
     request = self.ml_engine.projects().predict(name=model_name, body=body)
     response = request.execute()
     logging.info('ML Engine API response: %r' % response)
-    prediction = response['predictions'][0]
+    prediction = response['scores'][0]
 
     # Ensure the class confidence we return is for the spam, not the ham label.
     # The spam label, '1', is usually at index 1 but I'm not sure of any
