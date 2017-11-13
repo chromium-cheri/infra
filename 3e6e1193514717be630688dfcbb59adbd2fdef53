@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e81a50fc_0ada4b4a",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2017-11-13T21:11:59Z",
+      "side": 1,
+      "message": "I\u0027d use format strings here; it\u0027s easier to get the interpolation correct.\n\nSee https://docs.python.org/2/library/string.html#format-examples .",
+      "revId": "3e6e1193514717be630688dfcbb59adbd2fdef53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
