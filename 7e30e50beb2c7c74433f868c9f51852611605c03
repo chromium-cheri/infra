@@ -70,6 +70,30 @@
       "revId": "7e30e50beb2c7c74433f868c9f51852611605c03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7979faa_f393e6bc",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-13T22:05:05Z",
+      "side": 1,
+      "message": "Are there special characters in model.key.urlsafe()? If no I think it should be fine to use basestring to accept both str and unicode.",
+      "parentUuid": "2e0a2963_76b8fa45",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 157,
+        "endChar": 65
+      },
+      "revId": "7e30e50beb2c7c74433f868c9f51852611605c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
