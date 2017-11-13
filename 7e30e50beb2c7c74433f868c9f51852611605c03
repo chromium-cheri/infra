@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6b9f8b2_be7d384f",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-13T20:17:56Z",
+      "side": 1,
+      "message": "If we accept both, should we just upcast str to unicode and treat everything like unicode?",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 157,
+        "endChar": 65
+      },
+      "revId": "7e30e50beb2c7c74433f868c9f51852611605c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
