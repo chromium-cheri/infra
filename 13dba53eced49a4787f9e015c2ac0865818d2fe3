@@ -22,6 +22,30 @@
       "revId": "13dba53eced49a4787f9e015c2ac0865818d2fe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1a627e1_abba0fb1",
+        "filename": "build/packages/swarm_docker.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-13T10:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb004afc_54407fdd",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "13dba53eced49a4787f9e015c2ac0865818d2fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
