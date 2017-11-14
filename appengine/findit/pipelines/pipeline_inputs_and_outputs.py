@@ -1,7 +1,7 @@
 # Copyright 2017 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-"""This module is to save structured pipeline inputs and outputs."""
+"""This module is to save unicodeuctured pipeline inputs and outputs."""
 
 from libs.structured_object import StructuredObject
 from libs.structured_object import TypedDict
@@ -16,6 +16,9 @@ class BuildKey(StructuredObject):
   master_name = basestring
   builder_name = basestring
   build_number = int
+
+  def GetValues(self):
+    return self.master_name, self.builder_name, self.build_number
 
 
 class CLKey(StructuredObject):
@@ -63,3 +66,25 @@ class RevertAndNotifyCulpritPipelineInput(StructuredObject):
   build_key = BuildKey
   culprits = DictOfCLKeys
   heuristic_cls = ListOfCLKeys
+
+
+class ScheduleTryJobPipelineInput(StructuredObject):
+  """Shared parameters of ScheduleCompileTryJobPipeline and
+      ScheduleTestTryJobPipeline."""
+  build_key = BuildKey
+  good_revision = basestring
+  bad_revision = basestring
+  suspected_revisions = list
+  cache_name = basestring
+  dimensions = list
+  force_buildbot = bool
+
+
+class ScheduleCompileTryJobPipelineInput(ScheduleTryJobPipelineInput):
+  """Input for ScheduleTryJobPipelineInput."""
+  compile_targets = list
+
+
+class ScheduleTestTryJobPipelineInput(ScheduleTryJobPipelineInput):
+  """Input for ScheduleTestTryJobPipeline."""
+  targeted_tests = dict
