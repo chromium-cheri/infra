@@ -7,6 +7,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"io"
 	"io/ioutil"
 	"os"
 	"os/exec"
@@ -76,8 +77,9 @@ type cookRun struct {
 // It is consumed exclusively by Kitchen and not even passed along to the recipe
 // engine.
 type kitchenProperties struct {
-	GitAuth  bool `json:"git_auth"`
-	DevShell bool `json:"devshell"`
+	GitAuth       bool `json:"git_auth"`
+	DevShell      bool `json:"devshell"`
+	VpythonNative bool `json:"vpython_python"`
 }
 
 // normalizeFlags validates and normalizes flags.
@@ -474,16 +476,8 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *buil
 		}
 	}
 
-	c.updateEnv(env)
-
-	// Make kitchen use the new $PATH too. This is needed for exec.LookPath called
-	// by kitchen to pick up binaries in the modified $PATH. In practice, we do it
-	// so that kitchen uses the installed git wrapper.
-	//
-	// All other env modifications must be performed using 'env' object.
-	path, _ := env.Get("PATH")
-	if err := os.Setenv("PATH", path); err != nil {
-		return fail(errors.Annotate(err, "failed to update process PATH").Err())
+	if err := c.updateEnv(env, c.kitchenProps.VpythonNative); err != nil {
+		return fail(errors.Annotate(err, "failed to update env").Err())
 	}
 
 	// Create systemAuth and recipeAuth authentication contexts, since we are
@@ -537,8 +531,41 @@ func (c *cookRun) flushResult(result *build.BuildRunResult) (err error) {
 	return m.Marshal(f, result)
 }
 
+// copyFile copies the file at 'from' to the path 'to', assuming that the
+// directory of 'to' already exists.
+//
+// Also copies file attributes.
+func copyFile(from, to string) error {
+	fi, err := func() (fi os.FileInfo, err error) {
+		fromF, err := os.Open(from)
+		if err != nil {
+			return
+		}
+		defer fromF.Close()
+
+		fi, err = fromF.Stat()
+		if err != nil {
+			return
+		}
+
+		toF, err := os.Create(to)
+		if err != nil {
+			return
+		}
+		defer toF.Close()
+
+		_, err = io.Copy(toF, fromF)
+		return
+	}()
+	if err != nil {
+		return err
+	}
+
+	return os.Chmod(to, fi.Mode())
+}
+
 // updateEnv updates $PATH, $PYTHONPATH and temp path env variables in env.
-func (c *cookRun) updateEnv(env environ.Env) {
+func (c *cookRun) updateEnv(env environ.Env, vpythonNative bool) error {
 	addPaths := func(key string, paths []string) {
 		if len(paths) == 0 {
 			return
@@ -564,6 +591,42 @@ func (c *cookRun) updateEnv(env environ.Env) {
 	for _, v := range []string{"TEMPDIR", "TMPDIR", "TEMP", "TMP", "MAC_CHROMIUM_TMPDIR"} {
 		env.Set(v, c.TempDir)
 	}
+
+	// Make kitchen use the new $PATH too. This is needed for exec.LookPath called
+	// by kitchen to pick up binaries in the modified $PATH. In practice, we do it
+	// so that kitchen uses the installed git wrapper.
+	//
+	// All other env modifications must be performed using 'env' object.
+	path, _ := env.Get("PATH")
+	if err := os.Setenv("PATH", path); err != nil {
+		return errors.Annotate(err, "failed to update process PATH").Err()
+	}
+
+	if vpythonNative {
+		vpython, err := exec.LookPath("vpython")
+		if err != nil {
+			return errors.Annotate(err, "failed to find vpython").Err()
+		}
+
+		vpythonPath, err := ioutil.TempDir(c.TempDir, "vpython_path")
+		if err != nil {
+			return errors.Annotate(err, "failed to find vpython").Err()
+		}
+
+		ext := filepath.Ext(vpython)
+		if err := copyFile(vpython, filepath.Join(vpythonPath, "python"+ext)); err != nil {
+			return errors.Annotate(err, "failed to copy vpython").Err()
+		}
+
+		path, _ := env.Get("PATH")
+		path = strings.Join([]string{vpythonPath, path}, string(os.PathListSeparator))
+		env.Set("PATH", path)
+		if err := os.Setenv("PATH", path); err != nil {
+			return errors.Annotate(err, "failed to update process PATH with vpython").Err()
+		}
+	}
+
+	return nil
 }
 
 // reportProperties serializes to JSON and logs given properties.
@@ -627,7 +690,7 @@ func (c *cookRun) setupAuth(ctx context.Context, enableGitAuth bool, enableDevSh
 			}
 		}
 		if systemAuth.LocalAuth == nil {
-			return errors.New(fmt.Sprintf("can't change system account, no such logical account %q in LUCI_CONTEXT", c.SystemAccount))
+			return errors.Reason("can't change system account, no such logical account %q in LUCI_CONTEXT", c.SystemAccount).Err()
 		}
 	default:
 		systemAuth.LocalAuth = lucictx.GetLocalAuth(ctx)
