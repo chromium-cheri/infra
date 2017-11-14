@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "897231d7_7dadb60a",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-14T22:29:31Z",
+      "side": 1,
+      "message": "heh. never noticed this before :)",
+      "range": {
+        "startLine": 13,
+        "startChar": 72,
+        "endLine": 13,
+        "endChar": 245
+      },
+      "revId": "644e92a282eb2e89704ed1a8a0fb3593588c2bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de41f3fb_df54dda7",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-14T22:29:31Z",
+      "side": 1,
+      "message": "rm trailing whitespace?",
+      "range": {
+        "startLine": 97,
+        "startChar": 37,
+        "endLine": 97,
+        "endChar": 38
+      },
+      "revId": "644e92a282eb2e89704ed1a8a0fb3593588c2bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
