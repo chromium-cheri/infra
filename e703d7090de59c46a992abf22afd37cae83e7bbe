@@ -2,6 +2,103 @@
   "comments": [
     {
       "key": {
+        "uuid": "48aed396_0ec95fa3",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-14T01:20:47Z",
+      "side": 1,
+      "message": "please make field name and json tag consistent with each other",
+      "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71a534f1_fc413849",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-14T01:20:47Z",
+      "side": 1,
+      "message": "nit: Golang likes dest to be the first arg (not sure why)\nhttps://godoc.org/builtin#copy\nhttps://godoc.org/io#Copy",
+      "range": {
+        "startLine": 538,
+        "startChar": 14,
+        "endLine": 538,
+        "endChar": 23
+      },
+      "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaf045d5_36c14dbd",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-14T01:20:47Z",
+      "side": 1,
+      "message": "nit: join with prev line",
+      "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "621de5e2_4bc77c67",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-14T01:20:47Z",
+      "side": 1,
+      "message": "this is no longer sufficient doc. It also changes current process environment",
+      "range": {
+        "startLine": 567,
+        "startChar": 67,
+        "endLine": 567,
+        "endChar": 75
+      },
+      "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfc9226d_f1919382",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-14T01:20:47Z",
+      "side": 1,
+      "message": "please add a comment somewhere explaining why we have to do this nonsense",
+      "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b77cda96_08c349bc",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 1
@@ -13,6 +110,41 @@
       "writtenOn": "2017-11-14T01:03:03Z",
       "side": 1,
       "message": "Note that we discussed, at some point, having \"vpython\" identify/prefer bundled Python in the same CIPD checkout (e.g., \"dirname(\u003cexecutable\u003e)/bin/python\"). This would dismantle that.\n\nPerhaps the thing to do is to bundle \"vpython\" as \"python\" in an actual CIPD bundle, then selectively install it (or add it to PATH) as a method of activation?",
+      "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63b80362_60d5a73e",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-14T01:20:47Z",
+      "side": 1,
+      "message": "wouldn\u0027t it be quite a breaking change? or are you suggesting to dup the existing package?",
+      "parentUuid": "b77cda96_08c349bc",
+      "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73689d21_8b1be226",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-14T01:20:47Z",
+      "side": 1,
+      "message": "nit: would fmt.Sprintf be shorter? it is not like we will be adding more things to this slice in the future",
       "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
