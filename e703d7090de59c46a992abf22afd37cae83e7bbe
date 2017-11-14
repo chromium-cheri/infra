@@ -270,6 +270,24 @@
     },
     {
       "key": {
+        "uuid": "1a2a8035_9e231a1a",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-14T01:38:41Z",
+      "side": 1,
+      "message": "That and b/c it allowed us to bundle two things and they\u0027d \"just work\" together.\n\nAs things are, \"vpython\" should be fine searching PATH in every circumstance. See: https://chromium.googlesource.com/infra/luci/luci-go/+/master/common/system/prober/",
+      "parentUuid": "732e3c95_fe4b0ee7",
+      "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73689d21_8b1be226",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 1
