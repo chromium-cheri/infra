@@ -61,6 +61,9 @@ type Builder struct {
 	Expando datastore.PropertyMap `gae:",extra"` // future or deprecated fields
 }
 
+// MaxStoredBuildSets is the maximum length of BuilderBuilds.BuildSets.
+const MaxStoredBuildSets = 100
+
 // Notification contains info about a notification sent about a status change.
 type Notification struct {
 	Time     time.Time // zero, if never sent
