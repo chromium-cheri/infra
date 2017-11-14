@@ -44,6 +44,7 @@ import (
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
 
+	"infra/appengine/luci-migration/analysis"
 	"infra/appengine/luci-migration/bugs"
 	"infra/appengine/luci-migration/common"
 	"infra/appengine/luci-migration/config"
@@ -195,6 +196,13 @@ func cronDiscoverBuilders(c *router.Context) error {
 	})
 }
 
+// cronUpdateBuildSets fetches pubsub messages from buildbucket and updates
+// BuildSet entities.
+func cronUpdateBuildSets(c *router.Context) error {
+	// receive for 9 min, then save buffered builds and exit
+	return analysis.ProcessPubSub(c.Context, 9*time.Minute)
+}
+
 func handleBuildbucketPubSub(c *router.Context) error {
 	var msg struct {
 		Build    buildbucket.ApiCommonBuildMessage
@@ -204,6 +212,12 @@ func handleBuildbucketPubSub(c *router.Context) error {
 		return err
 	}
 
+	var b scheduling.Build
+	b.ParametersJSON = msg.Build.ParametersJson
+	b.Output.Properties = &scheduling.OutputProperties{}
+	if err := b.ParseMessage(&msg.Build); err != nil {
+		return err
+	}
 	// Create a Buildbucket client.
 	transport, err := auth.GetRPCTransport(c.Context, auth.AsSelf)
 	if err != nil {
@@ -214,13 +228,6 @@ func handleBuildbucketPubSub(c *router.Context) error {
 		return errors.Annotate(err, "could not create buildbucket service").Tag(transient.Tag).Err()
 	}
 	bb.BasePath = fmt.Sprintf("https://%s/api/buildbucket/v1/", msg.Hostname)
-
-	var b scheduling.Build
-	b.ParametersJSON = msg.Build.ParametersJson
-	b.Output.Properties = &scheduling.OutputProperties{}
-	if err := b.ParseMessage(&msg.Build); err != nil {
-		return err
-	}
 	return scheduling.HandleNotification(c.Context, &b, bb)
 }
 
@@ -237,9 +244,11 @@ func init() {
 
 	standard.InstallHandlers(r)
 	r.GET("/internal/cron/discover-builders", base, errHandler(cronDiscoverBuilders))
+	r.GET("/internal/cron/update-build-sets", base, errHandler(cronUpdateBuildSets))
 	// TODO: make it an API instead of cron when we have a strong need for API.
 	r.GET("/internal/cron/update-bugs", base, errHandler(cronUpdateBugDescriptions))
 	r.POST("/_ah/push-handlers/buildbucket", base, taskHandler(handleBuildbucketPubSub))
+	// TODO(nodir): delete analyze-builders
 	r.GET("/internal/cron/analyze-builders", base, errHandler(cronAnalyzeBuilders))
 	r.POST("/internal/task/analyze-builder/*ignored", base, taskHandler(handleAnalyzeBuilder))
 	r.POST("/internal/task/notify/*ignored", base, taskHandler(handleNotifyOnBuilderChange))

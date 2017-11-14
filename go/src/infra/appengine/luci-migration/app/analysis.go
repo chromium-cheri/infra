@@ -40,6 +40,7 @@ import (
 )
 
 // cronAnalyzeBuilders enqueues a push task for each not-migrated-yet builder.
+// TODO(nodir): delete
 func cronAnalyzeBuilders(c *router.Context) error {
 	var builders []*storage.Builder
 	q := datastore.NewQuery(storage.BuilderKind).
