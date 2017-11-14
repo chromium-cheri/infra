@@ -152,6 +152,24 @@
     },
     {
       "key": {
+        "uuid": "6b9ff9bc_462d6618",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-14T01:28:59Z",
+      "side": 1,
+      "message": "we\u0027ve considered that and I\u0027ve convinced Robbie to do it on the kitchen side  (but I forgot about ./bin/python)\n\ndup introduces some complexity on the swarmbucket side, e.g. we\u0027ll have to conditionally pass one package or another. Currently there are no conditionals in that code.",
+      "parentUuid": "9e4a248c_ec9027cd",
+      "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73689d21_8b1be226",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 1
