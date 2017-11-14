@@ -62,6 +62,9 @@ NO_TASK_OUTPUTS = 300
 # Per iteration data is None or empty.
 NO_PER_ITERATION_DATA = 310
 
+# All_tests is None or empty.
+NO_TESTS = 320
+
 # Unable to retrieve output json.
 NO_OUTPUT_JSON = 320
 
