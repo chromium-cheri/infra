@@ -165,6 +165,10 @@ A buildbucket build associated with a swarming task has extra tags:
 1. Task template is rendered. Repository URL, recipe and other parameters
    are expanded to "https://chromium.googlesource.com/chromium/tools/build",
    "chromium", etc.
+1. JSON Objects in the Task template with `#if-tag` items are compared with
+   the task's tags; if the task's tags contain the item value, the object is
+   kept; otherwise, the object is removed from the template. Objects without
+   the `#if-tag` item are always kept.
 1. Swarming task is created.
 1. Build entity is mutated to have extra tags, to point to the task, etc.
 1. Swarming task starts.
