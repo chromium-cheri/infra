@@ -1,0 +1,84 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+
+<dom-module id="flaky-test-info">
+    <style>
+      :host {
+        display: inline-block;
+        width: 100%;
+      }
+
+      td {
+        text-align: left;
+        padding: 0 10px;
+      }
+
+      tr:nth-child(odd){
+        background-color: #f2f2f2;
+      }
+
+      .title {
+        font-size: 16px;
+        font-weight: bold;
+        color: black;
+      }
+
+      .description {
+        font-weight: 500;
+      }
+
+      .data {
+        color: darkslategrey;
+      }
+    </style>
+    <template>
+        <div class="title">Flaky Test Information</div>
+        <table>
+            <tr>
+                <td class="description">Master Name</td>
+                <td class="data">[[masterName]]</td>
+            </tr>
+
+            <tr>
+                <td class="description">Builder Name</td>
+                <td class="data">[[builderName]]</td>
+            </tr>
+
+            <tr>
+                <td class="description">Step Name</td>
+                <td class="data">[[stepName]]</td>
+            </tr>
+
+          <tr>
+              <td class="description">Test</td>
+              <td class="data">[[testName]]</td>
+          </tr>
+
+          <!-- There was a bug specified with this analysis -->
+          <template is="dom-if" if="[[bug]]">
+            <tr>
+                <td class="description">Bug</td>
+                <td class="data"><a href="http://www.crbug.com/[[bug]]">[[bug]]</a></td>
+            </tr>
+          </template>
+        </table>
+    </template>
+    <script>
+        (function() {
+            'use strict';
+
+            Polymer({
+                is: 'flaky-test-info',
+
+                properties: {
+                    isAdmin: Boolean,
+                    masterName: String,
+                    builderName: String,
+                    stepName: String,
+                    testName: String,
+                    env: String,
+                    bug: String
+                 },
+            });
+        })();
+    </script>
+</dom-module>
