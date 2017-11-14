@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4532dfd0_0114e890",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flaky-test-info.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-14T16:54:06Z",
+      "side": 1,
+      "message": "IMHO, it could be removed. Same for below in bulider/step.",
+      "range": {
+        "startLine": 37,
+        "startChar": 47,
+        "endLine": 37,
+        "endChar": 51
+      },
+      "revId": "61a3c9172fe6390c5ba2916d85eb21313fe86c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "380825ff_3ed6f0ea",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flaky-test-info.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-14T16:54:06Z",
+      "side": 1,
+      "message": "Is it possible to align the description to the right side and avoid too much space between the description and the data?",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 57
+      },
+      "revId": "61a3c9172fe6390c5ba2916d85eb21313fe86c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d639448_ee658053",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flaky-test-info.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-14T16:54:06Z",
+      "side": 1,
+      "message": "seems unused",
+      "range": {
+        "startLine": 73,
+        "startChar": 20,
+        "endLine": 73,
+        "endChar": 37
+      },
+      "revId": "61a3c9172fe6390c5ba2916d85eb21313fe86c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd61e773_47eff25c",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flaky-test-info.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-14T16:54:06Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "61a3c9172fe6390c5ba2916d85eb21313fe86c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
