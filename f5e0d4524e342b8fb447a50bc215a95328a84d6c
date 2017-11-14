@@ -22,6 +22,30 @@
       "revId": "f5e0d4524e342b8fb447a50bc215a95328a84d6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e57d0c0_d2572167",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1167775
+      },
+      "writtenOn": "2017-11-14T01:00:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3801e24_d842dca1",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 32
+      },
+      "revId": "f5e0d4524e342b8fb447a50bc215a95328a84d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
