@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ec81772_8134cff7",
+        "filename": "appengine/monorail/services/test/spam_helpers_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-11-14T22:12:28Z",
+      "side": 1,
+      "message": "@jrobbins @seanmccullough after LGTM I rewrote this unit test file substantially - can you take a glance at this to see if it still LGTY?",
+      "revId": "d1d5b6eea4351fb330061c29eadc2d3a8f5715de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
