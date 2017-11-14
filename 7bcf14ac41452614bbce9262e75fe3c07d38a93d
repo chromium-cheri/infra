@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02c530f1_c1cf7e13",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-11-14T17:59:47Z",
+      "side": 1,
+      "message": "Should the example be updated to just \"ClangTidy/llvm-header-guard\"?",
+      "revId": "7bcf14ac41452614bbce9262e75fe3c07d38a93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
