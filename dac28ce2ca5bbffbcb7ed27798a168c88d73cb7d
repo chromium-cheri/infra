@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "856df630_f8f5ccbe",
+        "filename": "appengine/findit/services/process_swarming_task_results.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-14T22:21:59Z",
+      "side": 1,
+      "message": "The approach in your CL shackles the two network calls together and processing of their data in 1 function, which is not usable outside the context of the module that calls it. This method only takes care of the actual output_json and shouldn\u0027t know that there was a network error involved in obtaining it, which allows it to be reused in many more places.",
+      "parentUuid": "fba58e17_553de281",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 39
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d39e03d_ac620b00",
         "filename": "appengine/findit/services/process_swarming_task_results.py",
         "patchSetId": 4
@@ -164,6 +188,30 @@
       "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "278ec9a0_43893720",
+        "filename": "appengine/findit/services/process_swarming_task_results.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-14T22:21:59Z",
+      "side": 1,
+      "message": "Found a better place: _CheckTestsRunStatuses that\u0027s specific to flake swarming tasks.",
+      "parentUuid": "f3f61048_0471e4a9",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 5
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -260,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "59b42428_ad1401e0",
+        "filename": "appengine/findit/waterfall/flake/trigger_flake_swarming_task_service_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-14T22:21:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff399fd7_0ebc435a",
+      "range": {
+        "startLine": 59,
+        "startChar": 10,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "479caad3_c4918656",
         "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
         "patchSetId": 4
@@ -280,6 +352,30 @@
       "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "187b97af_59269fd6",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-14T22:21:59Z",
+      "side": 1,
+      "message": "New approach doesn\u0027t compare iterations, since we may still want to salvage some of the results if available per discussion with stgao@",
+      "parentUuid": "479caad3_c4918656",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 30
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -350,6 +446,30 @@
       "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df60f573_ba48b617",
+        "filename": "appengine/findit/waterfall/process_swarming_tasks_result_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-14T22:21:59Z",
+      "side": 1,
+      "message": "The fix should never make it as far as UpdateFlakeDataPointsPipeline IMO, but the new approach takes care of both our concerns.",
+      "parentUuid": "b1f86322_b7f144b4",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 56
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
