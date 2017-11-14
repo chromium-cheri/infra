@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e4ddefa_36049f88",
+        "filename": "build/packages/vpython-native.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-14T11:57:01Z",
+      "side": 1,
+      "message": "This still doesn\u0027t handle the multitude of Python names problem. Python has multiple binaries, generally symlinks of each other:\n\npython \u003d\u003e python2 \u003d\u003e python2.7\n\nSoftware is encouraged to be as specific as it can about which Python to invoke:\n\n#!/usr/bin/env python2.7\n\" \nEither Kitchen, this, or both need to present \"vpython\" for all three of these possibilities or else it will be selectively used, sadly based on the *lack* of specificity of the invoking script.\n\nI\u0027d also throw \"python3\" in here.\n\nAlthough something that is missing from \"vpython\" is to default the underlying interpreter search version based on argv[0]. e.g., if someone invokes vpython with \"python3\" and the spec doesn\u0027t override the version, it should search for \"python3\". I think ATM it will just search for \"python\". So maybe leave Python3 out for now actually w/ a TODO.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "1bcfb6bf12f4457a5b428036fc9da784ce5680bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
