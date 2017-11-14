@@ -162,6 +162,7 @@ class CrashAnalysisTest(AppengineTestCase):
 
     expected_crash_report = CrashReport(None, signature, platform,
                                         None, regression_range, {}, {},
+                                        crash_data.identifiers,
                                         CHROMIUM_REPO_URL,
                                         CHROMIUM_ROOT_PATH)
     self.assertTupleEqual(analysis.ToCrashReport(), expected_crash_report)

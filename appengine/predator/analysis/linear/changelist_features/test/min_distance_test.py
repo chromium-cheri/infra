@@ -81,7 +81,7 @@ class MinDistanceTest(AnalysisTestCase):
                                            'f.cc', [232], 'https://repo')])
     return CrashReport('rev', 'sig', 'win',
                        Stacktrace([crash_stack], crash_stack),
-                       ('rev0', 'rev9'), deps, dep_rolls)
+                       ('rev0', 'rev9'), deps, dep_rolls, {'signature': 'sig'})
 
   def _GetMockSuspect(self, dep_path='src/'):
     """Returns a dummy ``Suspect``."""

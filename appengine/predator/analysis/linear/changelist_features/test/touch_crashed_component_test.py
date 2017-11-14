@@ -93,7 +93,7 @@ class TouchCrashedComponentFeatureTest(AnalysisTestCase):
     deps = {'src/': Dependency('src/', 'h://repo', '8')}
     dep_rolls = {'src/': DependencyRoll('src/', 'h://repo', '2', '6')}
     report = CrashReport('8', 'sig', 'linux', stack_trace,
-                         ('2', '6'), deps, dep_rolls)
+                         ('2', '6'), deps, dep_rolls, {'signature': 'sig'})
     suspect = Suspect(_DUMMY_CHANGELOG, 'src/')
     feature_value = self.feature(report)(suspect)
     self.assertEqual(1.0, feature_value.value)
@@ -107,7 +107,7 @@ class TouchCrashedComponentFeatureTest(AnalysisTestCase):
     deps = {'src/': Dependency('src/', 'h://repo', '8')}
     dep_rolls = {'src/': DependencyRoll('src/', 'h://repo', '2', '6')}
     report = CrashReport('8', 'sig', 'linux', stack_trace,
-                         ('2', '6'), deps, dep_rolls)
+                         ('2', '6'), deps, dep_rolls, {'signature': 'sig'})
     suspect = Suspect(_DUMMY_CHANGELOG, 'src/')
     feature_value = self.feature(report)(suspect)
     self.assertEqual(0.0, feature_value.value)

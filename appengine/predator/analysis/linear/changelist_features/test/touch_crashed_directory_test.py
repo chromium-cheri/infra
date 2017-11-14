@@ -41,7 +41,7 @@ class TouchCrashedDirectoryFeatureTest(AnalysisTestCase):
     dep_rolls = {'src/': DependencyRoll('src/', 'h://repo', '2', '6')}
 
     self._report = CrashReport('8', 'sig', 'linux', stack_trace, ('2', '6'),
-                               deps, dep_rolls)
+                               deps, dep_rolls, {'signature': 'sig'})
     self._feature = TouchCrashedDirectoryFeature()
 
   def testFeatureValueIsOneWhenThereIsMatchedDirectory(self):

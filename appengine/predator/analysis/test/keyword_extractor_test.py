@@ -19,7 +19,8 @@ class FilePathExtractorTest(AnalysisTestCase):
 
   def testCallWhenThereIsNoStacktrace(self):
     """Tests ``__call__`` when there is no stacktrace in crash_report."""
-    crash_report = CrashReport(None, None, None, None, (None, None), None, None)
+    crash_report = CrashReport(
+        None, None, None, None, (None, None), None, None, None)
 
     file_path_extractor = FilePathExtractor()
     keywords = file_path_extractor(crash_report)
@@ -38,7 +39,7 @@ class FilePathExtractorTest(AnalysisTestCase):
     ]
     crash_report = CrashReport(
         None, None, None, Stacktrace(callstacks, callstacks[0]),
-        (None, None), None, None)
+        (None, None), None, None, None)
 
     file_path_extractor = FilePathExtractor()
     keywords = file_path_extractor(crash_report)

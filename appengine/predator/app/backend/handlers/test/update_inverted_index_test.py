@@ -38,7 +38,7 @@ class UpdateInvertedIndexTest(TestCase):
 
   def testUpdateInvertedIndexForCrash(self):
     crash_report = CrashReport('50.0.1234.0', 'sig', 'win',
-                               None, None, None, None)
+                               None, None, None, None, None)
     keywords = _MockKeywrodExtractor(crash_report)
     UpdateInvertedIndexForCrash(crash_report,
                                 _MockKeywrodExtractor,

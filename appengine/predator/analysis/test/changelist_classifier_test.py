@@ -123,7 +123,7 @@ DUMMY_CALLSTACKS = [
     CallStack(1, [], CallStackFormatType.DEFAULT, LanguageType.CPP)]
 DUMMY_REPORT = CrashReport(
     None, None, None, Stacktrace(DUMMY_CALLSTACKS, DUMMY_CALLSTACKS[0]),
-    (None, None), None, None)
+    (None, None), None, None, {'signature': 'sig'})
 
 
 class ChangelistClassifierTest(AppengineTestCase):
@@ -198,7 +198,7 @@ class ChangelistClassifierTest(AppengineTestCase):
     """Tests that ``__call__`` log messages if stacktrace is None."""
     suspect = Suspect(DUMMY_CHANGELOG1, 'src/')
     mock_generate_suspects.return_value = [suspect, suspect]
-    report = CrashReport(None, None, None, None, (None, None), None, None)
+    report = CrashReport(None, None, None, None, (None, None), None, None, None)
     self.changelist_classifier(report)
     self.assertIsNone(self.changelist_classifier.log)
 
@@ -215,7 +215,7 @@ class ChangelistClassifierTest(AppengineTestCase):
 
   def testLogNoRegressionRangeMessage(self):
     """Tests that ``__call__`` log messages if regression range is None."""
-    report = CrashReport(None, None, None, None, None, None, None)
+    report = CrashReport(None, None, None, None, None, None, None, None)
     self.changelist_classifier(report)
     self.assertIsNone(self.changelist_classifier.log)
 

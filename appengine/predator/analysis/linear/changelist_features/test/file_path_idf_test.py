@@ -84,13 +84,13 @@ class FilePathIdfFeatureTest(AnalysisTestCase):
 
   def testFilePathIdfFeatureCallForNoneMatches(self):
     """Tests ``__call__`` of ``FilePathIdfFeature`` for None matches."""
-    report = CrashReport(None, None, None, None, None, None, None)
+    report = CrashReport(None, None, None, None, None, None, None, None)
     feature_value = self.feature(report)(None, None)
     self.assertEqual(feature_value.value, 0)
 
   def testFilePathIdfFeatureCallForMatches(self):
     """Tests ``__call__`` of ``FilePathIdfFeature`` for non-empty matches."""
-    report = CrashReport(None, None, None, None, None, None, None)
+    report = CrashReport(None, None, None, None, None, None, None, None)
     frame1 = StackFrame(0, '', 'func', 'keyword1', 'src/keyword1',
                         [2], 'http://repo')
     frame2 = StackFrame(0, '', 'func', 'keyword2', 'src/keyword2',

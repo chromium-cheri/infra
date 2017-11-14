@@ -30,7 +30,7 @@ class _FrozenDict(dict):
 class CrashReport(namedtuple(
     'CrashReport', ['crashed_version', 'signature', 'platform', 'stacktrace',
                     'regression_range', 'dependencies', 'dependency_rolls',
-                    'root_repo_url', 'root_repo_path'])):
+                    'identifiers', 'root_repo_url', 'root_repo_path'])):
   """A crash report with all information needed for analysis for clients.
 
   This class comprises the inputs to the Predator library; as distinguished
@@ -53,20 +53,22 @@ class CrashReport(namedtuple(
       ``Dependency`` objects. The keys are all those deps which are
       used by both the ``crashed_version`` of the code, and at least
       one frame in the ``stacktrace.crash_stack``.
-    dependency_rolls (_FrozenDict) An immutable dict from dependency
+    dependency_rolls (_FrozenDict): An immutable dict from dependency
       paths to ``DependencyRoll`` objects. The keys are all those
       dependencies which (1) occur in the regression range for the
       ``platform`` where the crash occurred, (2) neither add nor delete
       a dependency, and (3) are also keys of ``dependencies``.
+    identifiers (dict): A group of identifiers that can uniquely identify a
+     crash.
   """
   __slots__ = ()
 
   def __new__(cls, crashed_version, signature, platform, stacktrace,
-              regression_range, dependencies, dependency_rolls,
+              regression_range, dependencies, dependency_rolls, identifiers,
               root_repo_url=None, root_repo_path=None):
     return super(CrashReport, cls).__new__(
         cls, crashed_version, signature, platform, stacktrace,
         tuple(regression_range) if regression_range else None,
         _FrozenDict(dependencies) if dependencies else {},
         _FrozenDict(dependency_rolls) if dependency_rolls else {},
-        root_repo_url, root_repo_path)
+        identifiers, root_repo_url, root_repo_path)

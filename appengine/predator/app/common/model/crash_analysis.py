@@ -232,6 +232,7 @@ class CrashAnalysis(ndb.Model):
     return CrashReport(self.crashed_version, self.signature, self.platform,
                        self.stacktrace, self.regression_range,
                        self.dependencies, self.dependency_rolls,
+                       self.identifiers,
                        self.root_repo_url, self.root_repo_path)
 
   @property

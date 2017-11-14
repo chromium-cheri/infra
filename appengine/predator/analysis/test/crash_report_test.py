@@ -23,7 +23,7 @@ DUMMY_CALLSTACKS = [
     CallStack(1, [], CallStackFormatType.DEFAULT, LanguageType.CPP)]
 DUMMY_REPORT = CrashReport(
     None, None, None, Stacktrace(DUMMY_CALLSTACKS, DUMMY_CALLSTACKS[0]),
-    (None, None), None, None)
+    (None, None), None, None, {'signature': 'sig'})
 
 
 class FrozenDictTest(AnalysisTestCase):
@@ -44,7 +44,8 @@ class CrashReportTest(AnalysisTestCase):
     crash_report = CrashReport(
         'rev', 'sig', 'win', None, ('1', '3'),
         {'src/': Dependency('src/', 'http://repo', '5')},
-        {'src/': DependencyRoll('src/', 'http://repo', '1', '3')})
+        {'src/': DependencyRoll('src/', 'http://repo', '1', '3')},
+        {'signature': 'sig'})
     self.assertTrue(isinstance(crash_report.regression_range, tuple))
     self.assertTrue(isinstance(crash_report.dependencies, _FrozenDict))
     self.assertTrue(isinstance(crash_report.dependency_rolls, _FrozenDict))
