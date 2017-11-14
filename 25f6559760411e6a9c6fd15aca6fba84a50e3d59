@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5275dd0_3d264ebb",
+        "filename": "build/packages/vpython-native.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-14T18:14:53Z",
+      "side": 1,
+      "message": "I\u0027d name something like \"posix_symlinks\" just to be clear that this isn\u0027t intended for Windows.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 8
+      },
+      "revId": "25f6559760411e6a9c6fd15aca6fba84a50e3d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c7cac11_dfcc0886",
+        "filename": "build/packages/vpython-native.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-14T18:14:53Z",
+      "side": 1,
+      "message": "Should these also have ${exe_suffix} on them?",
+      "revId": "25f6559760411e6a9c6fd15aca6fba84a50e3d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

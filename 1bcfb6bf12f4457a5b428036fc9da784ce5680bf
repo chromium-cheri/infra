@@ -46,6 +46,30 @@
       "revId": "1bcfb6bf12f4457a5b428036fc9da784ce5680bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbea80f4_1cf097bb",
+        "filename": "build/packages/vpython-native.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-14T18:14:53Z",
+      "side": 1,
+      "message": "Yeah I think on Windows this is likely less of an issue.",
+      "parentUuid": "0d1272b6_1b7f1fdc",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "1bcfb6bf12f4457a5b428036fc9da784ce5680bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
