@@ -21,6 +21,7 @@ from common.predator_app import PredatorApp
 from common.predator_for_chromecrash import PredatorForFracas
 from common.model.crash_analysis import CrashAnalysis
 from common.model.crash_config import CrashConfig
+from common.model.log import Log
 from frontend.handlers import crash_handler
 from libs import analysis_status
 from libs.gitiles import gitiles_repository
@@ -57,6 +58,7 @@ class CrashHandlerTest(AppengineTestCase):
   @mock.patch('common.crash_pipeline.PredatorForClientID')
   def testNeedNewAnalysisIfNeedsNewAnalysisReturnsTrue(
       self, mock_predator_app_for_client_ID):
+
     mock_predator_app = self.GetMockPredatorApp(client_id=CrashClient.FRACAS)
     mock_predator_app.NeedsNewAnalysis = mock.Mock(return_value=True)
     mock_predator_app_for_client_ID.return_value = mock_predator_app
