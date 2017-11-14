@@ -102,7 +102,7 @@ message Data {
   // Results.Comment, results as comments.
   //
   // Similar content as that needed to provide robot comments in Gerrit,
-  // go/robot-comments-in-gerrit.
+  // https://gerrit-review.googlesource.com/Documentation/config-robot-comments.html
   message Comment {
     // Category of the result, encoded as a path with the analyzer name as the
     // root, annotated with the platform, followed by an arbitrary number of
