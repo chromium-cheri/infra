@@ -22,6 +22,30 @@
       "revId": "1bcfb6bf12f4457a5b428036fc9da784ce5680bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d1272b6_1b7f1fdc",
+        "filename": "build/packages/vpython-native.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-11-14T17:16:25Z",
+      "side": 1,
+      "message": "How is this supposed to work on windows? I don\u0027t think this is the case there.\n\nIn any event, I can add the python2 and python2.7 symlinks on non-windows.",
+      "parentUuid": "5e4ddefa_36049f88",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "1bcfb6bf12f4457a5b428036fc9da784ce5680bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
