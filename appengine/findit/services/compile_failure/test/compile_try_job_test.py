@@ -11,7 +11,9 @@ from model import result_status
 from model.wf_analysis import WfAnalysis
 from model.wf_failure_group import WfFailureGroup
 from model.wf_try_job import WfTryJob
-from model.wf_try_job_data import WfTryJobData
+from pipelines.pipeline_inputs_and_outputs import BuildKey
+from pipelines.pipeline_inputs_and_outputs import (
+    ScheduleCompileTryJobPipelineInput)
 from services import try_job as try_job_service
 from services.compile_failure import compile_failure_analysis
 from services.compile_failure import compile_try_job
@@ -750,8 +752,8 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
 
   @mock.patch.object(swarming_util, 'GetCacheName', return_value='cache')
   def testGetParametersToScheduleTestTryJob(self, *_):
-    master_name = 'm'
-    builder_name = 'b'
+    master_name = u'm'
+    builder_name = u'b'
     build_number = 1
     failure_info = {
         'failed_steps': {
@@ -770,18 +772,43 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
         }
     }
 
-    expected_parameters = {
-        'bad_revision': 'rev2',
+    good_revision = 'rev1'
+    bad_revision = 'rev2'
+    cache_name = 'cache'
+    dimensions = ['os:Mac-10.9', 'cpu:x86-64', 'pool:Chrome.Findit']
+
+    expected_parameters_dict = {
+        'build_key': {
+            'master_name': master_name,
+            'builder_name': builder_name,
+            'build_number': build_number
+        },
+        'bad_revision': bad_revision,
         'suspected_revisions': [],
-        'good_revision': 'rev1',
+        'good_revision': good_revision,
         'compile_targets': [],
-        'dimensions': ['os:Mac-10.9', 'cpu:x86-64', 'pool:Chrome.Findit'],
-        'cache_name': 'cache'
+        'dimensions': dimensions,
+        'cache_name': 'cache',
+        'force_buildbot': False,
     }
-    self.assertEqual(expected_parameters,
-                     compile_try_job.GetParametersToScheduleCompileTryJob(
-                         master_name, builder_name, build_number, failure_info,
-                         None, None))
+
+    expected_parameter = ScheduleCompileTryJobPipelineInput(
+        build_key=BuildKey(
+            master_name=master_name,
+            builder_name=builder_name,
+            build_number=build_number),
+        good_revision=good_revision,
+        bad_revision=bad_revision,
+        suspected_revisions=[],
+        cache_name=cache_name,
+        dimensions=dimensions,
+        compile_targets=[],
+        force_buildbot=False)
+
+    parameter = compile_try_job.GetParametersToScheduleCompileTryJob(
+        master_name, builder_name, build_number, failure_info, None, None)
+    self.assertEqual(expected_parameter, parameter)
+    self.assertEqual(expected_parameters_dict, parameter.ToSerializable())
 
   def testGetFailedRevisionFromCompileResult(self):
     culprit = '1234567'
@@ -959,17 +986,28 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
                      compile_try_job._GetUpdatedAnalysisResult(analysis, True))
 
   def testGetBuildPropertiesWithCompileTargets(self):
-    master_name = 'm'
-    builder_name = 'b'
+    master_name = u'm'
+    builder_name = u'b'
     build_number = 1
+
+    pipeline_input = ScheduleCompileTryJobPipelineInput(
+        build_key=BuildKey(
+            master_name=master_name,
+            builder_name=builder_name,
+            build_number=build_number),
+        good_revision='1',
+        bad_revision='2',
+        suspected_revisions=[],
+        compile_targets=[],
+        force_buildbot=False)
 
     expected_properties = {
         'recipe':
             'findit/chromium/compile',
         'good_revision':
-            1,
+            '1',
         'bad_revision':
-            2,
+            '2',
         'target_mastername':
             master_name,
         'target_buildername':
@@ -978,7 +1016,6 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
         'referenced_build_url': ('https://ci.chromium.org/buildbot/%s/%s/%s') %
                                 (master_name, builder_name, build_number)
     }
-    properties = compile_try_job.GetBuildProperties(master_name, builder_name,
-                                                    build_number, 1, 2, None)
+    properties = compile_try_job.GetBuildProperties(pipeline_input)
 
     self.assertEqual(properties, expected_properties)

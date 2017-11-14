@@ -9,32 +9,36 @@ from common.waterfall import failure_type
 from model.wf_build import WfBuild
 from model.wf_try_job import WfTryJob
 from model.wf_try_job_data import WfTryJobData
+from pipelines.compile_failure.schedule_compile_try_job_pipeline import (
+    ScheduleCompileTryJobPipeline)
+from pipelines.pipeline_inputs_and_outputs import BuildKey
+from pipelines.pipeline_inputs_and_outputs import (
+    ScheduleCompileTryJobPipelineInput)
 from services import try_job as try_job_service
-from waterfall.schedule_test_try_job_pipeline import (
-    ScheduleTestTryJobPipeline)
 from waterfall.test import wf_testcase
 
 
-class ScheduleTestTryjobPipelineTest(wf_testcase.WaterfallTestCase):
+class ScheduleCompileTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
   def setUp(self):
-    super(ScheduleTestTryjobPipelineTest, self).setUp()
+    super(ScheduleCompileTryJobPipelineTest, self).setUp()
     self.mock_select = mock.patch('waterfall.swarming_util.AssignWarmCacheHost')
     self.mock_select.start()
 
   def tearDown(self):
     self.mock_select.stop()
-    super(ScheduleTestTryjobPipelineTest, self).tearDown()
+    super(ScheduleCompileTryJobPipelineTest, self).tearDown()
 
   @mock.patch.object(try_job_service, 'buildbucket_client')
-  def testSuccessfullyScheduleNewTryJobForTest(self, mock_module):
-    master_name = 'm'
-    builder_name = 'b'
+  def testSuccessfullyScheduleNewTryJobForCompileWithSuspectedRevisions(
+      self, mock_module):
+    master_name = u'm'
+    builder_name = u'b'
     build_number = 223
     good_revision = 'rev1'
     bad_revision = 'rev2'
-    targeted_tests = {'a': ['test1', 'test2']}
     build_id = '1'
+    url = 'url'
     build = WfBuild.Create(master_name, builder_name, build_number)
     build.data = {
         'properties': {
@@ -47,7 +51,7 @@ class ScheduleTestTryjobPipelineTest(wf_testcase.WaterfallTestCase):
     response = {
         'build': {
             'id': build_id,
-            'url': 'url',
+            'url': url,
             'status': 'SCHEDULED',
         }
     }
@@ -56,22 +60,35 @@ class ScheduleTestTryjobPipelineTest(wf_testcase.WaterfallTestCase):
 
     WfTryJob.Create(master_name, builder_name, build_number).put()
 
-    try_job_pipeline = ScheduleTestTryJobPipeline()
-    try_job_id = try_job_pipeline.run(master_name, builder_name, build_number,
-                                      good_revision, bad_revision, None, None,
-                                      None, targeted_tests)
+    pipeline_input = ScheduleCompileTryJobPipelineInput(
+        build_key=BuildKey(
+            master_name=master_name,
+            builder_name=builder_name,
+            build_number=build_number),
+        good_revision=good_revision,
+        bad_revision=bad_revision,
+        suspected_revisions=['r5'],
+        cache_name=None,
+        dimensions=[],
+        force_buildbot=False,
+        compile_targets=[])
+    try_job_pipeline = ScheduleCompileTryJobPipeline(pipeline_input)
+    try_job_id = try_job_pipeline.run(pipeline_input)
 
     try_job = WfTryJob.Get(master_name, builder_name, build_number)
-    self.assertEqual(try_job_id, build_id)
-    self.assertEqual(try_job.test_results[-1]['try_job_id'], build_id)
+    try_job_data = WfTryJobData.Get(build_id)
 
-    try_job_data = WfTryJobData.Get(try_job_id)
+    expected_try_job_id = '1'
+    self.assertEqual(expected_try_job_id, try_job_id)
+    self.assertEqual(expected_try_job_id,
+                     try_job.compile_results[-1]['try_job_id'])
+    self.assertTrue(expected_try_job_id in try_job.try_job_ids)
     self.assertIsNotNone(try_job_data)
     self.assertEqual(try_job_data.master_name, master_name)
     self.assertEqual(try_job_data.builder_name, builder_name)
     self.assertEqual(try_job_data.build_number, build_number)
     self.assertEqual(
         try_job_data.try_job_type,
-        failure_type.GetDescriptionForFailureType(failure_type.TEST))
+        failure_type.GetDescriptionForFailureType(failure_type.COMPILE))
     self.assertFalse(try_job_data.has_compile_targets)
-    self.assertFalse(try_job_data.has_heuristic_results)
+    self.assertTrue(try_job_data.has_heuristic_results)
