@@ -5,6 +5,7 @@
 import base64
 from datetime import datetime
 import json
+import logging
 import re
 import urllib
 
@@ -245,10 +246,10 @@ class GitilesRepository(GitRepository):
 
     while True:
       url = self._GetChangeLogUrl(start_revision, next_end_revision)
-      data = self._SendRequestForJsonResponse(
-          url, params={'n': str(n),
-                       'name-status': '1'})
-      assert data is not None, '_SendRequestForJsonResponse failed unexpectedly'
+      params={'n': str(n), 'name-status': '1'}
+      data = self._SendRequestForJsonResponse(url, params=params)
+      logging.error('_SendRequestForJsonResponse failed unexpectedly for '
+                    'url: %s, params: %s', url, repr(params))
 
       for log in data['log']:
         changelogs.append(self._ParseChangeLogFromLogData(log))
