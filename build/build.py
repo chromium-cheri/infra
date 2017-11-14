@@ -20,6 +20,7 @@ import hashlib
 import json
 import os
 import platform
+import shutil
 import socket
 import subprocess
 import sys
@@ -116,6 +117,12 @@ class PackageDef(collections.namedtuple(
     """
     pkg_def = copy.deepcopy(self.pkg_def)
     gen_files = []
+
+    for cp in pkg_def.get('copies', ()):
+      dst = os.path.join(self.pkg_root, render_path(cp['dst'], pkg_vars))
+      shutil.copy(os.path.join(self.pkg_root, render_path(cp['src'], pkg_vars)),
+                  dst)
+      gen_files.append(dst)
 
     # Generate *.bat shims when targeting Windows.
     if is_targeting_windows(pkg_vars):
