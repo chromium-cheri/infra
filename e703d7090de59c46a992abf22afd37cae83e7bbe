@@ -170,6 +170,24 @@
     },
     {
       "key": {
+        "uuid": "8db303af_6212be8b",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-14T01:32:04Z",
+      "side": 1,
+      "message": "Yeah I\u0027m not strictly advocating it, just pointing out that a copy does remove context and that we\u0027d discussed having context be relevant in the past.",
+      "parentUuid": "6b9ff9bc_462d6618",
+      "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73689d21_8b1be226",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 1
