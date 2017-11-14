@@ -42,6 +42,29 @@
     },
     {
       "key": {
+        "uuid": "8ad9b260_6719ddea",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-14T01:37:05Z",
+      "side": 1,
+      "message": "Worth trying hardlink first, then falling back on Copy if that fails?",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 538,
+        "endChar": 38
+      },
+      "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eaf045d5_36c14dbd",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 1
@@ -182,6 +205,29 @@
       "side": 1,
       "message": "Yeah I\u0027m not strictly advocating it, just pointing out that a copy does remove context and that we\u0027d discussed having context be relevant in the past.",
       "parentUuid": "6b9ff9bc_462d6618",
+      "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "965dff05_32e9228d",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-14T01:37:05Z",
+      "side": 1,
+      "message": "Note that Python goes by:\npython\npython2\npython2.7\n\n(and)\n\npython3\npython3.4\n\netc.\n\nProbably need to do this for all of those, since some scripts can (and are, in fact, encouraged to by best practices) be specific.",
+      "range": {
+        "startLine": 617,
+        "startChar": 58,
+        "endLine": 617,
+        "endChar": 64
+      },
       "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
