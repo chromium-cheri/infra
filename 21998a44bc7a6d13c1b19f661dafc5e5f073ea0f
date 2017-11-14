@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb64f0af_b8e5fd6b",
+        "filename": "appengine/predator/analysis/log_util.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-11-14T23:10:58Z",
+      "side": 1,
+      "message": "This could be simplified a bit more. Having a module that just has a single method like this is a bit confusing. Look at the format of https://docs.python.org/2/library/logging.html for an example.\n\nA few suggestions:\n* The Logging name is a bit more confusing. I\u0027d usually just think \"Log\"\n* Calls could be simplified by having some helper functions around this like LogInfo, LogWarning, that just call this with the proper log level\n* Please include a docstring for this",
+      "revId": "21998a44bc7a6d13c1b19f661dafc5e5f073ea0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bfabb35_a795e4ce",
+        "filename": "appengine/predator/app/common/model/log.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2017-11-14T23:10:58Z",
+      "side": 1,
+      "message": "Same idea as in the other case, Log would be a more appropriate name.",
+      "revId": "21998a44bc7a6d13c1b19f661dafc5e5f073ea0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
