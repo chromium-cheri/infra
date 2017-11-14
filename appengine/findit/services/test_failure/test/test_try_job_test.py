@@ -10,7 +10,9 @@ from model.wf_analysis import WfAnalysis
 from model.wf_failure_group import WfFailureGroup
 from model.wf_swarming_task import WfSwarmingTask
 from model.wf_try_job import WfTryJob
-from model.wf_try_job_data import WfTryJobData
+from pipelines.pipeline_inputs_and_outputs import BuildKey
+from pipelines.pipeline_inputs_and_outputs import (
+    ScheduleTestTryJobPipelineInput)
 from services import try_job as try_job_service
 from services.test_failure import test_try_job
 from waterfall import swarming_util
@@ -830,14 +832,18 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
         }
     }
 
-    expected_parameters = {
-        'bad_revision': 'rev2',
-        'suspected_revisions': [],
-        'good_revision': 'rev1',
-        'task_results': {},
-        'dimensions': ['os:Mac-10.9', 'cpu:x86-64', 'pool:Chrome.Findit'],
-        'cache_name': 'cache'
-    }
+    expected_parameters = ScheduleTestTryJobPipelineInput(
+        build_key=BuildKey(
+            master_name=master_name,
+            builder_name=builder_name,
+            build_number=build_number),
+        good_revision='rev1',
+        bad_revision='rev2',
+        suspected_revisions=[],
+        force_buildbot=False,
+        dimensions=['os:Mac-10.9', 'cpu:x86-64', 'pool:Chrome.Findit'],
+        cache_name='cache',
+        targeted_tests={})
     self.assertEqual(expected_parameters,
                      test_try_job.GetParametersToScheduleTestTryJob(
                          master_name, builder_name, build_number, failure_info,
@@ -968,13 +974,23 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
     builder_name = 'b'
     build_number = 1
 
+    pipeline_input = ScheduleTestTryJobPipelineInput(
+        build_key=BuildKey(
+            master_name=master_name,
+            builder_name=builder_name,
+            build_number=build_number),
+        good_revision='1',
+        bad_revision='2',
+        suspected_revisions=[],
+        force_buildbot=False)
+
     expected_properties = {
         'recipe':
             'findit/chromium/test',
         'good_revision':
-            1,
+            '1',
         'bad_revision':
-            2,
+            '2',
         'target_mastername':
             master_name,
         'target_testername':
@@ -983,7 +999,6 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
         'referenced_build_url': ('https://ci.chromium.org/buildbot/%s/%s/%s') %
                                 (master_name, builder_name, build_number)
     }
-    properties = test_try_job.GetBuildProperties(master_name, builder_name,
-                                                 build_number, 1, 2, None)
+    properties = test_try_job.GetBuildProperties(pipeline_input)
 
     self.assertEqual(properties, expected_properties)

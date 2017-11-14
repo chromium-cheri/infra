@@ -21,6 +21,8 @@ from model import analysis_approach_type
 from model import result_status
 from model.wf_analysis import WfAnalysis
 from model.wf_try_job import WfTryJob
+from pipelines.pipeline_inputs_and_outputs import (
+    ScheduleCompileTryJobPipelineInput)
 from services import try_job as try_job_service
 from services.compile_failure import compile_failure_analysis
 from waterfall import build_util
@@ -180,15 +182,17 @@ def _GetGoodRevisionCompile(master_name, builder_name, build_number,
   return failure_info['builds'][str(last_pass)]['chromium_revision']
 
 
-def GetParametersToScheduleCompileTryJob(master_name, builder_name,
-                                         build_number, failure_info, signals,
-                                         heuristic_result):
-  parameters = {}
-  parameters['bad_revision'] = failure_info['builds'][str(build_number)][
-      'chromium_revision']
-  parameters[
-      'suspected_revisions'] = try_job_service.GetSuspectsFromHeuristicResult(
-          heuristic_result)
+def GetParametersToScheduleCompileTryJob(master_name,
+                                         builder_name,
+                                         build_number,
+                                         failure_info,
+                                         signals,
+                                         heuristic_result,
+                                         force_buildbot=False):
+  parameters = try_job_service.PrepareParametersToScheduleTryJob(
+      master_name, builder_name, build_number, failure_info, heuristic_result,
+      force_buildbot)
+
   parameters['good_revision'] = _GetGoodRevisionCompile(
       master_name, builder_name, build_number, failure_info)
 
@@ -198,7 +202,8 @@ def GetParametersToScheduleCompileTryJob(master_name, builder_name,
       master_name, builder_name)
   parameters['cache_name'] = swarming_util.GetCacheName(master_name,
                                                         builder_name)
-  return parameters
+
+  return ScheduleCompileTryJobPipelineInput.FromSerializable(parameters)
 
 
 def GetFailedRevisionFromCompileResult(compile_result):
@@ -323,13 +328,9 @@ def UpdateSuspectedCLs(master_name, builder_name, build_number, culprits):
                                         failure_type.COMPILE, failures, None)
 
 
-def GetBuildProperties(master_name, builder_name, build_number, good_revision,
-                       bad_revision, suspected_revisions):
-  properties = try_job_service.GetBuildProperties(
-      master_name, builder_name, build_number, good_revision, bad_revision,
-      failure_type.COMPILE, suspected_revisions)
-
-  # Adds target_buildername to properties.
-  properties['target_buildername'] = builder_name
+def GetBuildProperties(pipeline_input):
+  properties = try_job_service.GetBuildProperties(pipeline_input,
+                                                  failure_type.COMPILE)
+  properties['target_buildername'] = pipeline_input.build_key.builder_name
 
   return properties
