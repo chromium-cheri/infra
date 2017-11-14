@@ -16,6 +16,24 @@
       "revId": "f51ec5ae0875cebc9614fddcfd3acf23218d9c39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f030f05_085a902b",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-14T22:56:43Z",
+      "side": 1,
+      "message": "One property has different names for compile try jobs and test try jobs. Added a comment.",
+      "parentUuid": "6fde3932_826290b8",
+      "revId": "f51ec5ae0875cebc9614fddcfd3acf23218d9c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
