@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3da3387d_3bf71a04",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-11-14T01:37:24Z",
+      "side": 1,
+      "message": "oh ick, that was a typo",
+      "parentUuid": "48aed396_0ec95fa3",
+      "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71a534f1_fc413849",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 1
@@ -234,6 +252,24 @@
     },
     {
       "key": {
+        "uuid": "732e3c95_fe4b0ee7",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-11-14T01:37:24Z",
+      "side": 1,
+      "message": "Oh, right, I forgot about that. We did that because it has some potentially very-strange effects for vpython to search PATH, right? and finding the bundled one is much more robust",
+      "parentUuid": "8db303af_6212be8b",
+      "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73689d21_8b1be226",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 1
@@ -245,6 +281,24 @@
       "writtenOn": "2017-11-14T01:20:47Z",
       "side": 1,
       "message": "nit: would fmt.Sprintf be shorter? it is not like we will be adding more things to this slice in the future",
+      "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82a9291a_79ce9c2f",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-11-14T01:37:24Z",
+      "side": 1,
+      "message": "maybe... I think it would end up being about the same length (and if path was somehow empty, this would be more correct)",
+      "parentUuid": "73689d21_8b1be226",
       "revId": "e703d7090de59c46a992abf22afd37cae83e7bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
