@@ -47,20 +47,20 @@ class GtestTest(wf_testcase.WaterfallTestCase):
     build_number = 123
     step_name = 'abc_test'
 
-    expected_failure_log = ('ERROR:x_test.cc:1234\na/b/u2s1.cc:567: Failure\n'
-                            'ERROR:[2]: 2594735000 bogo-microseconds\n'
-                            'ERROR:x_test.cc:1234\na/b/u2s1.cc:567: Failure\n'
-                            'ERROR:x_test.cc:1234\na/b/u2s1.cc:567: Failure\n'
-                            'a/b/u3s2.cc:110: Failure\n'
-                            'a/b/u3s2.cc:110: Failure\n'
-                            'a/b/u3s2.cc:110: Failure\n'
-                            'a/b/u3s2.cc:110: Failure\n')
+    expected_gtest_result = ('ERROR:x_test.cc:1234\na/b/u2s1.cc:567: Failure\n'
+                             'ERROR:[2]: 2594735000 bogo-microseconds\n'
+                             'ERROR:x_test.cc:1234\na/b/u2s1.cc:567: Failure\n'
+                             'ERROR:x_test.cc:1234\na/b/u2s1.cc:567: Failure\n'
+                             'a/b/u3s2.cc:110: Failure\n'
+                             'a/b/u3s2.cc:110: Failure\n'
+                             'a/b/u3s2.cc:110: Failure\n'
+                             'a/b/u3s2.cc:110: Failure\n')
 
     step_log = self._GetGtestResultLog(master_name, builder_name, build_number,
                                        step_name)
 
     failed_test_log = gtest.GetConsistentTestFailureLog(json.loads(step_log))
-    self.assertEqual(expected_failure_log, failed_test_log)
+    self.assertEqual(expected_gtest_result, failed_test_log)
 
   def testGetTestLevelFailuresFlaky(self):
     master_name = 'm'
@@ -98,3 +98,33 @@ class GtestTest(wf_testcase.WaterfallTestCase):
         'a_tests',
         gtest.RemovePlatformFromStepName('a_tests on Other-Platform'))
     self.assertEqual('a_tests', gtest.RemovePlatformFromStepName('a_tests'))
+
+  def testCheckGtestOutputFormatNoPerIterationData(self):
+    gtest_result = {'blabla': 'blabla'}
+    expected_error = {
+        'code': gtest.WRONG_FORMAT_LOG,
+        'message': 'per_iteration_data is empty or missing',
+    }
+    self.assertEqual(expected_error, gtest.CheckGtestOutputFormat(gtest_result))
+
+  def testCheckGtestOutputFormatNoTests(self):
+    gtest_result = {'per_iteration_data': [{}]}
+    expected_error = {
+        'code': gtest.WRONG_FORMAT_LOG,
+        'message': 'all_tests is empty or missing'
+    }
+    self.assertEqual(expected_error, gtest.CheckGtestOutputFormat(gtest_result))
+
+  def testCheckGtestOutputFormatNoError(self):
+    gtest_result = {'per_iteration_data': [{}, {}], 'all_tests': ['t']}
+    self.assertIsNone(gtest.CheckGtestOutputFormat(gtest_result))
+
+  def testDoesTestExist(self):
+    existing_test_name = 'test'
+    nonexistent_test_name = 'nonexistent_test'
+    gtest_result = {
+        'per_iteration_data': [{}, {}],
+        'all_tests': [existing_test_name]
+    }
+    self.assertTrue(gtest.DoesTestExist(gtest_result, existing_test_name))
+    self.assertFalse(gtest.DoesTestExist(gtest_result, nonexistent_test_name))

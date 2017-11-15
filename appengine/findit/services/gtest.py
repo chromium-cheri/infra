@@ -118,3 +118,65 @@ def RemovePlatformFromStepName(step_name):
     Step name without platform or the string ' on '. Example: 'net_unittests'.
   """
   return step_name.split(_STEP_NAME_SEPARATOR)[0]
+
+
+def CheckGtestOutputFormat(gtest_result):
+  """Checks the formatting of a gtest result.
+
+    1. per_iteration_data must exist and be non-empty.
+    2. all_tests must exist and be non-empty.
+
+    This function should check to ensure gtest_result contains all necessary
+    information in order to determine a test's pass rate, or return an error
+    indicating the data in gtest_result is unusable.
+
+  Args:
+    gtest_result (dict): The  gtest's output, at a minimum expected to contain:
+        {
+            'per_iteration_data': [(dict)],
+            'all_tests': [(str)],
+            ...
+        }
+
+  Returns:
+    (dict): None if no error, or a dict in the format:
+        {
+            'code': (int),
+            'message': (str),
+        }
+  """
+  error = {
+      'code': WRONG_FORMAT_LOG,
+  }
+
+  # The failure log must contain the field 'per_iteration_data' containing each
+  # test iteration's outcome.
+  per_iteration_data = gtest_result.get('per_iteration_data')
+  if not per_iteration_data:
+    error['message'] = 'per_iteration_data is empty or missing'
+    return error
+
+  # The failure log must contain the field 'all_tests'.
+  all_tests = gtest_result.get('all_tests')
+  if not all_tests:
+    error['message'] = 'all_tests is empty or missing'
+    return error
+
+  return None
+
+
+def DoesTestExist(gtest_result, test_name):
+  """Determines whether test_name is in gtest_result's 'all_tests' field.
+
+  Args:
+    gtest_result (dict): A gtest's json output expected to be in the format:
+        {
+            'all_tests': [(str)],
+            ...,
+        }
+    test_name (str): The name of the test to check.
+
+  Returns:
+    True if the test exists according to gtest_result, False otherwise.
+  """
+  return test_name in gtest_result.get('all_tests', [])
