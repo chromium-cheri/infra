@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ac47961e_62173658",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-15T17:43:23Z",
+      "side": 1,
+      "message": "I had this exactly backwards! Thanks.",
+      "parentUuid": "562d40dd_229666ca",
+      "revId": "0b9887dbe30c81b934fa04520144f18f446894ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6719865b_e8c98919",
         "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "0b9887dbe30c81b934fa04520144f18f446894ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b02a8f9a_cd9b0056",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-15T17:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6719865b_e8c98919",
+      "revId": "0b9887dbe30c81b934fa04520144f18f446894ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

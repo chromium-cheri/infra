@@ -461,6 +461,24 @@
     },
     {
       "key": {
+        "uuid": "f9578c21_7675bce1",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-15T17:43:23Z",
+      "side": 1,
+      "message": "I think it\u0027s functionally equivalent, but events require a new table+proto, and tsmon gives us charts to look at with no extra work.",
+      "parentUuid": "ff6cdbe2_6848d6a9",
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af631f5c_5e5d766c",
         "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
         "patchSetId": 1
