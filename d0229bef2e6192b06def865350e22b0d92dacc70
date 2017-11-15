@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "8a3a7896_d7fd618d",
+        "filename": "appengine/findit/services/gtest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T20:50:30Z",
+      "side": 1,
+      "message": "strictly speaking: empty list !\u003d wrong format, but it is invalid result.",
+      "range": {
+        "startLine": 162,
+        "startChar": 37,
+        "endLine": 162,
+        "endChar": 42
+      },
+      "revId": "d0229bef2e6192b06def865350e22b0d92dacc70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "793458e0_925de600",
+        "filename": "appengine/findit/waterfall/process_flake_swarming_task_result_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T20:50:30Z",
+      "side": 1,
+      "message": "this should know nothing about pass rate as it is a concept in the upper-layer code -- the caller code.",
+      "range": {
+        "startLine": 62,
+        "startChar": 38,
+        "endLine": 62,
+        "endChar": 67
+      },
+      "revId": "d0229bef2e6192b06def865350e22b0d92dacc70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "794f13a2_811d0b57",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 9
@@ -13,6 +59,30 @@
       "writtenOn": "2017-11-15T20:28:02Z",
       "side": 1,
       "message": "We should add a TODO here to investigate the use of enums for this purpose.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 21
+      },
+      "revId": "d0229bef2e6192b06def865350e22b0d92dacc70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0c90794_c9b01008",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T20:50:30Z",
+      "side": 1,
+      "message": "+1 to have a clean-up.",
+      "parentUuid": "794f13a2_811d0b57",
       "range": {
         "startLine": 59,
         "startChar": 0,
