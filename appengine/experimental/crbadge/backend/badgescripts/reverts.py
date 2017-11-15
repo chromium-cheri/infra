@@ -5,14 +5,17 @@ from local_libs.git_checkout import local_git_repository as git_repo
 START_REVISION = None
 
 def main():
+  """Run all the counters defined here on a local checkout of the git repo."""
   counters = [
       RevertStreakCounter(),
       RevertCounter(),
       ComboCounter(),
       TimeOfDayCounter(),
   ]
+  # TODO(you): make the repo_url below accepted as a command line parameter.
   repo = git_repo.LocalGitRepository(
       repo_url='https://chromium.googlesource.com/chromium/src.git')
+  # Parse information on the *whole* commit log of 'HEAD'.
   all_revisions = repo.GetChangeLogs(START_REVISION, 'HEAD')
   for revision in all_revisions:
     for counter in counters:
@@ -22,6 +25,7 @@ def main():
 
 class BaseCounter(object):
   def ToDicts(self):
+    """Dump the badge information in the format expected by the endpoint"""
     all_badges_data = []
     for k, v in self.result.iteritems():
       badge_data = {'badge_name': self.badge_names[k], 'data': []}
@@ -46,6 +50,7 @@ class RevertCounter(BaseCounter):
         self.result[2][revision.author.email] += 1
 
 class RevertStreakCounter(BaseCounter):
+  """How many reverts in a row in the commit log"""
   def __init__(self):
     self.result = {}
     self.badge_names = {
@@ -78,6 +83,7 @@ class RevertStreakCounter(BaseCounter):
     self.previous_revision = revision
 
 class ComboCounter(BaseCounter):
+  """How many instances of revert/reland appear in the commit message subject"""
   def __init__(self):
     self.result = {}
     # Based on Killer Instinct combo names:
@@ -100,7 +106,10 @@ class ComboCounter(BaseCounter):
         self.result[combo][revision.author.email] += 1
 
 class TimeOfDayCounter(BaseCounter):
+  """During how many different hours of the day has the author committed code"""
   def __init__(self):
+    # These badge names are not accurate, since the commits happen at different
+    # locations, it's hard to assess a correct local am/pm division.
     self.badge_names = {1: 'code-landed_time_am', 2: 'code-landed_time_pm'}
     self.result = {}
     self.hours = {}
