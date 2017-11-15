@@ -16,6 +16,52 @@
       "revId": "0ff701a04b6c9082f83344e247ab7b36f584a4f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9742e265_983c0a76",
+        "filename": "appengine/findit/waterfall/process_flake_swarming_task_result_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-15T01:21:00Z",
+      "side": 1,
+      "message": "remove this since you have a put below the if.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "revId": "0ff701a04b6c9082f83344e247ab7b36f584a4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2c93d2e_bf9df9bd",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-15T01:21:00Z",
+      "side": 1,
+      "message": "NO_TESTS \u003d\u003d NO_OUTPUT_JSON\n\nI think you should change it to a different value.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 14
+      },
+      "revId": "0ff701a04b6c9082f83344e247ab7b36f584a4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
