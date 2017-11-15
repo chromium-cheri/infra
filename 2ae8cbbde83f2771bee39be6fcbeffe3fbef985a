@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e6ad920_dfdc1d78",
+        "filename": "appengine/cr-buildbucket/doc/swarming.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-15T00:08:49Z",
+      "side": 1,
+      "message": "this doc is user-facing. Let\u0027s not mention it",
+      "revId": "2ae8cbbde83f2771bee39be6fcbeffe3fbef985a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77e593fc_3eaf20a5",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-15T00:08:49Z",
+      "side": 1,
+      "message": "nit: be checked",
+      "range": {
+        "startLine": 285,
+        "startChar": 49,
+        "endLine": 285,
+        "endChar": 54
+      },
+      "revId": "2ae8cbbde83f2771bee39be6fcbeffe3fbef985a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eea47f8f_f14d8c08",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-15T00:08:49Z",
+      "side": 1,
+      "message": "nit: property",
+      "range": {
+        "startLine": 285,
+        "startChar": 29,
+        "endLine": 285,
+        "endChar": 33
+      },
+      "revId": "2ae8cbbde83f2771bee39be6fcbeffe3fbef985a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e325225_69435453",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-15T00:08:49Z",
+      "side": 1,
+      "message": "property",
+      "revId": "2ae8cbbde83f2771bee39be6fcbeffe3fbef985a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d4bd4ee_cb4f5548",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-15T00:08:49Z",
+      "side": 1,
+      "message": "re asymmetry: one simpler fix is \n\n  return walk({\u0027task\u0027: task})[\u0027task\u0027]",
+      "range": {
+        "startLine": 313,
+        "startChar": 9,
+        "endLine": 313,
+        "endChar": 19
+      },
+      "revId": "2ae8cbbde83f2771bee39be6fcbeffe3fbef985a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
