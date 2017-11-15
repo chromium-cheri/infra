@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b27d58e4_38cd8fd0",
+        "filename": "appengine/findit/services/process_swarming_task_results.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-15T18:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "688bd2d7_f52acd97",
+      "revId": "0ff701a04b6c9082f83344e247ab7b36f584a4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9742e265_983c0a76",
         "filename": "appengine/findit/waterfall/process_flake_swarming_task_result_pipeline.py",
         "patchSetId": 7
@@ -62,6 +80,30 @@
       "revId": "0ff701a04b6c9082f83344e247ab7b36f584a4f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad52b77f_20600b02",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-15T18:52:55Z",
+      "side": 1,
+      "message": "Very nice catch... the new approach moving this logic to gtest (which already has an error code for wrong format) should also help us keep swarming_util from getting too polluted",
+      "parentUuid": "e2c93d2e_bf9df9bd",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 14
+      },
+      "revId": "0ff701a04b6c9082f83344e247ab7b36f584a4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

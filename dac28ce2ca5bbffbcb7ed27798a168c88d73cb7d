@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "af77cb5b_3ce34124",
+        "filename": "appengine/findit/services/process_swarming_task_results.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-15T18:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48179e2a_c7008444",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f16ad22d_6b72efaa",
         "filename": "appengine/findit/services/process_swarming_task_results.py",
         "patchSetId": 4
