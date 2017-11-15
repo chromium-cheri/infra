@@ -22,6 +22,30 @@
       "revId": "0c00bda7adc9dec62d30f585b86acd4891497be1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08243c8a_4c9db0f9",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-15T22:15:41Z",
+      "side": 1,
+      "message": "The try job currently still performs the swarming task too, so need to make sure swarming bots are available. I don\u0027t want to make further functional changes to this module as it will be entirely deprecated after merging commit and build level analysis",
+      "parentUuid": "5d0dca5a_1e7a0285",
+      "range": {
+        "startLine": 359,
+        "startChar": 8,
+        "endLine": 372,
+        "endChar": 63
+      },
+      "revId": "0c00bda7adc9dec62d30f585b86acd4891497be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
