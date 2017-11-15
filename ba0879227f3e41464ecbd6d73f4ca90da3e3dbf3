@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37fd3caf_41ea39cc",
+        "filename": "appengine/findit/local_libs/git_checkout/local_git_parsers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-15T01:24:56Z",
+      "side": 1,
+      "message": "Need test for coverage?",
+      "range": {
+        "startLine": 334,
+        "startChar": 15,
+        "endLine": 334,
+        "endChar": 24
+      },
+      "revId": "ba0879227f3e41464ecbd6d73f4ca90da3e3dbf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
