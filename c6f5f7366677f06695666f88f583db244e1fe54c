@@ -479,6 +479,24 @@
     },
     {
       "key": {
+        "uuid": "781095dd_9f69523e",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-15T23:59:59Z",
+      "side": 1,
+      "message": "Based on what we discussed, I thought there was an issue with reporting increasing durations due to delays in testresult reports?",
+      "parentUuid": "f9578c21_7675bce1",
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af631f5c_5e5d766c",
         "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
         "patchSetId": 1

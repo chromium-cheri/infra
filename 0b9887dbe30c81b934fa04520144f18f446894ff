@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3f47165b_411c9af7",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-15T23:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac47961e_62173658",
+      "revId": "0b9887dbe30c81b934fa04520144f18f446894ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6719865b_e8c98919",
         "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
         "patchSetId": 2
