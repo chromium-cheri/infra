@@ -1,0 +1,74 @@
+<!--
+  For usage and examples see ui/elements/components/expandable-card-demo.html.
+  If you want the card to start expanded, then set show-more on the element.
+-->
+
+<link rel="import" href="/bower_components/polymer/polymer.html">
+<link rel="import" href="/bower_components/paper-card/paper-card.html">
+<link rel="import" href="/bower_components/paper-icon-button/paper-icon-button.html">
+<link rel="import" href="/bower_components/iron-collapse/iron-collapse.html">
+<link rel="import" href="/bower_components/iron-icons/iron-icons.html">
+
+<dom-module id="expandable-card">
+  <template>
+    <style>
+      :host {
+        display: inline-flex;
+        position: relative;
+      }
+
+      #card {
+        padding: 5px 15px;
+      }
+
+      #header ::slotted(*){
+        display: inline-block;
+      }
+    </style>
+    <paper-card id="card">
+      <div id="header">
+        <!-- Header content will be displayed always. -->
+        <slot name="expandable-card-header"></slot>
+
+        <!-- Button to expand and show more. -->
+        <template is="dom-if" if="[[!showMore]]">
+          <paper-icon-button icon="arrow-drop-down" on-tap="toggleShowMore"></paper-icon-button>
+        </template>
+
+        <!-- Button to collapse and show less. -->
+        <template is="dom-if" if="[[showMore]]">
+            <paper-icon-button icon="arrow-drop-up" on-tap="toggleShowMore"></paper-icon-button>
+        </template>
+      </div>
+
+      <div id="content">
+        <iron-collapse id="collapse" on-touch="toggleShowMore" opened=[[showMore]]>
+          <!-- Content is the stuff that'll be hidden -->
+          <slot name="expandable-card-content"></slot>
+        </iron-collapse>
+      </div>
+
+    </paper-card>
+  </template>
+  <script>
+    (function() {
+      'use strict';
+
+      Polymer({
+        is: 'expandable-card',
+        properties: {
+          showMore: {
+            type: Boolean,
+            value: false
+          },
+        },
+
+        // Event handlers.
+        toggleShowMore: function() {
+          this.showMore = !this.showMore;
+          this.$.collapse.opened = this.showMore;
+        },
+      });
+    })();
+  </script>
+</dom-module>
