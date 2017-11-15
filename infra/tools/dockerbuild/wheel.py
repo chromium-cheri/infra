@@ -848,5 +848,6 @@ SPECS = {s.spec.tag: s for s in (
   Universal('setuptools', '34.3.2'),
   Universal('six', '1.10.0'),
   Universal('uritemplate', '3.0.0'),
+  Universal('google-cloud', '0.30.0'),
 )}
 SPEC_NAMES = sorted(SPECS.keys())
