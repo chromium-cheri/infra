@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f85e523b_51719de0",
+        "filename": "appengine/findit/local_libs/git_checkout/local_git_parsers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-11-15T00:14:10Z",
+      "side": 1,
+      "message": "you may need to store it and check if it\u0027s empty or not.",
+      "range": {
+        "startLine": 251,
+        "startChar": 25,
+        "endLine": 251,
+        "endChar": 39
+      },
+      "revId": "f2a17cc56691911eac9ce31108150b566568e645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
