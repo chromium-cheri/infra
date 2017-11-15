@@ -80,6 +80,10 @@ func (r *Row) Save() (map[string]bigquery.Value, string, error) {
 }
 
 func mapFromMessage(m proto.Message, path []string) (map[string]bigquery.Value, error) {
+	if m == nil {
+		return nil, nil
+	}
+
 	rowMap := map[string]bigquery.Value{}
 	// GetProperties expects a Type with Kind Struct, not Ptr
 	s := reflect.Indirect(reflect.ValueOf(m))
