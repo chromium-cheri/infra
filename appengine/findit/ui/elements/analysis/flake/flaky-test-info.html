@@ -1,0 +1,121 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+<link rel="import" href="/bower_components/paper-expansion-panel/paper-expansion-panel.html">
+
+<dom-module id="flaky-test-info">
+  <template>
+    <style>
+      :host {
+        display: inline-block;
+        width: 100%;
+      }
+
+      #header {
+        display: inline-block;
+        font-size: 16px;
+        font-weight: bold;
+        color: black;
+        text-align: left;
+      }
+
+      td {
+        padding: 0 10px;
+      }
+
+      tr:nth-child(odd) {
+        background-color: #f2f2f2;
+      }
+
+
+      .description {
+        font-weight: 500;
+        text-align: right;
+      }
+
+      .data {
+        color: darkslategrey;
+      }
+    </style>
+
+    <div id="header" inner-h-t-m-l="[[_header]]"></div>
+    <template is="dom-if" if="[[!_showMore]]">
+      <paper-icon-button icon="arrow-drop-down" on-tap="toggleShowMore"></paper-icon-button>
+    </template>
+
+    <template is="dom-if" if="[[_showMore]]">
+        <paper-icon-button icon="arrow-drop-up" on-tap="toggleShowMore"></paper-icon-button>
+      </template>
+
+    <iron-collapse id="collapse">
+
+      <table>
+        <tr>
+          <td class="description">Master</td>
+          <td class="data">[[masterName]]</td>
+        </tr>
+
+        <tr>
+          <td class="description">Builder</td>
+          <td class="data">[[builderName]]</td>
+        </tr>
+
+        <tr>
+          <td class="description">Step</td>
+          <td class="data">[[stepName]]</td>
+        </tr>
+
+        <tr>
+          <td class="description">Test</td>
+          <td class="data">[[testName]]</td>
+        </tr>
+
+        <!-- There was a bug specified with this analysis -->
+        <template is="dom-if" if="[[bug]]">
+          <tr>
+            <td class="description">Bug</td>
+            <td class="data">
+              <a href="http://www.crbug.com/[[bug]]">[[bug]]</a>
+            </td>
+          </tr>
+        </template> <!-- End bug specified -->
+
+      </table>
+    </iron-collapse>
+  </template>
+  <script>
+    (function () {
+      'use strict';
+
+      Polymer({
+        is: 'flaky-test-info',
+
+        properties: {
+          masterName: String,
+          builderName: String,
+          stepName: String,
+          testName: String,
+          bug: String,
+
+          _showMore: {
+            type: Boolean,
+            value: false
+          },
+          _header: {
+            type: String,
+            computed: 'computeHeader(testName)'
+          },
+        },
+
+        // Computed properties.
+        computeHeader: function(testName) {
+          return testName + " is flaky"
+        },
+
+        // Event handlers.
+        toggleShowMore: function() {
+          this._showMore = !this._showMore;
+          this.$.collapse.opened = this._showMore;
+        },
+      });
+    })();
+  </script>
+</dom-module>
