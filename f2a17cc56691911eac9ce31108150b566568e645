@@ -22,6 +22,30 @@
       "revId": "f2a17cc56691911eac9ce31108150b566568e645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f2f41db_01084ba6",
+        "filename": "appengine/findit/local_libs/git_checkout/local_git_parsers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-15T00:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f85e523b_51719de0",
+      "range": {
+        "startLine": 251,
+        "startChar": 25,
+        "endLine": 251,
+        "endChar": 39
+      },
+      "revId": "f2a17cc56691911eac9ce31108150b566568e645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
