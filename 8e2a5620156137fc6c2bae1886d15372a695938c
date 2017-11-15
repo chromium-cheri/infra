@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4392ad38_c94de190",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info-demo.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T18:54:59Z",
+      "side": 1,
+      "message": "It would be great if we could have different demos for different states/results of the analysis.",
+      "range": {
+        "startLine": 8,
+        "startChar": 3,
+        "endLine": 8,
+        "endChar": 22
+      },
+      "revId": "8e2a5620156137fc6c2bae1886d15372a695938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3702e5b9_0b669938",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info-demo.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T18:54:59Z",
+      "side": 1,
+      "message": "This is the commit position instead of the change id on Gerrit.",
+      "range": {
+        "startLine": 14,
+        "startChar": 37,
+        "endLine": 14,
+        "endChar": 43
+      },
+      "revId": "8e2a5620156137fc6c2bae1886d15372a695938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72834e99_f6279fed",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info-demo.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T18:54:59Z",
+      "side": 1,
+      "message": "We may just pass over the bug number and compose the url within the template.",
+      "range": {
+        "startLine": 15,
+        "startChar": 23,
+        "endLine": 16,
+        "endChar": 60
+      },
+      "revId": "8e2a5620156137fc6c2bae1886d15372a695938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a03403b_8f8b3c86",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T18:54:59Z",
+      "side": 1,
+      "message": "nit: align",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "8e2a5620156137fc6c2bae1886d15372a695938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb7b8410_98fa5036",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T18:54:59Z",
+      "side": 1,
+      "message": "nit: indent",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 11
+      },
+      "revId": "8e2a5620156137fc6c2bae1886d15372a695938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4793cf0d_1a4becc7",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T18:54:59Z",
+      "side": 1,
+      "message": "or \"skipped\"",
+      "range": {
+        "startLine": 179,
+        "startChar": 50,
+        "endLine": 179,
+        "endChar": 65
+      },
+      "revId": "8e2a5620156137fc6c2bae1886d15372a695938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eecd3941_e9e24e67",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T18:54:59Z",
+      "side": 1,
+      "message": "Should we show the confidence score as well?",
+      "range": {
+        "startLine": 182,
+        "startChar": 31,
+        "endLine": 182,
+        "endChar": 38
+      },
+      "revId": "8e2a5620156137fc6c2bae1886d15372a695938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2868f458_4c48d447",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T18:54:59Z",
+      "side": 1,
+      "message": "If we could only find the regression range, should we show it?",
+      "range": {
+        "startLine": 185,
+        "startChar": 12,
+        "endLine": 185,
+        "endChar": 51
+      },
+      "revId": "8e2a5620156137fc6c2bae1886d15372a695938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70debf20_3e9abdfe",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T18:54:59Z",
+      "side": 1,
+      "message": "If regression range is identified but with low confidence score, commit-level analysis will be skipped. In that case, the analysis is completed.",
+      "range": {
+        "startLine": 186,
+        "startChar": 21,
+        "endLine": 186,
+        "endChar": 141
+      },
+      "revId": "8e2a5620156137fc6c2bae1886d15372a695938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62318c36_4e81c9ae",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flaky-test-info.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T18:54:59Z",
+      "side": 1,
+      "message": "How about just \u003cdiv id\u003d\"header\"\u003e[[testName]] is flaky\u003c/div\u003e ?",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 55
+      },
+      "revId": "8e2a5620156137fc6c2bae1886d15372a695938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36639992_7b555eb0",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flaky-test-info.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T18:54:59Z",
+      "side": 1,
+      "message": "nit: not align",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 17
+      },
+      "revId": "8e2a5620156137fc6c2bae1886d15372a695938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a3c8e77_a4d47ed8",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flaky-test-info.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T18:54:59Z",
+      "side": 1,
+      "message": "https",
+      "range": {
+        "startLine": 76,
+        "startChar": 23,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "8e2a5620156137fc6c2bae1886d15372a695938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
