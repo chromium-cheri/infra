@@ -1,0 +1,237 @@
+<link rel="import" href="/bower_components/polymer/polymer.html">
+<link rel="import" href="/bower_components/paper-card/paper-card.html">
+<link rel="import" href="/bower_components/paper-icon-button/paper-icon-button.html">
+<link rel="import" href="/bower_components/iron-collapse/iron-collapse.html">
+<link rel="import" href="/bower_components/iron-icons/iron-icons.html">
+
+<dom-module id="flake-analysis-info">
+  <template>
+    <style>
+      :host {
+        display: inline-block;
+        width: 100%;
+      }
+
+      #header {
+        display: inline-block;
+        font-size: 16px;
+        font-weight: bold;
+        color: black;
+        text-align: left;
+      }
+
+      td {
+        padding: 0 10px;
+      }
+
+      tr:nth-child(odd) {
+        background-color: #f2f2f2;
+      }
+
+      .title {
+        font-size: 16px;
+        font-weight: bold;
+        color: black;
+        text-align: left;
+      }
+
+      .description {
+        font-weight: 500;
+        text-align: right;
+      }
+
+      .data {
+        color: darkslategrey;
+      }
+
+      .completed {
+        color: white;
+        background-color: green;
+      }
+
+      .running {
+        color: white;
+        background-color: blue;
+      }
+
+      .error {
+        color: white;
+        background-color: red;
+      }
+
+    </style> <!-- End style. -->
+
+    <div id="header" inner-h-t-m-l="[[_header]]"></div>
+    <template is="dom-if" if="[[!_showMore]]">
+      <paper-icon-button icon="arrow-drop-down" on-tap="toggleShowMore"></paper-icon-button>
+    </template>
+
+    <template is="dom-if" if="[[_showMore]]">
+        <paper-icon-button icon="arrow-drop-up" on-tap="toggleShowMore"></paper-icon-button>
+      </template>
+
+    <iron-collapse id="collapse">
+    <table>
+        <tr>
+          <td class="description">Regression analysis status</td>
+          <td class="data">
+            <span class$="[[_regressionRangeStatus]]">
+              [[_regressionRangeStatus]]
+            </span>
+          </td>
+        </tr>
+
+        <template is="dom-if" if="[[isRegressionRangeAnalysisComplete(_regressionRangeStatus)]]">
+            <tr>
+                <td class="description">Regression range</td>
+                <td class="data">
+                  <a href$="[[_regressionRangeUrl]]">[[_regressionRangeText]]</a>
+                  (Confidence [[regressionRangeConfidence]]%)
+                </td>
+            </tr>
+
+            <tr>
+                <td class="description">Culprit analysis status</td>
+                <td class="data">
+                  <span class$="[[_culpritAnalysisStatus]]">
+                    [[_culpritAnalysisStatus]]
+                  </span>
+                </td>
+            </tr>
+
+            <template is="dom-if" if="[[isCulpritFound(_culpritAnalysisStatus, culpritUrl)]]">
+              <tr>
+                <td class="description">Culprit</td>
+                <td class="data">
+                  <a href$="[[culpritUrl]]">[[culpritText]]</a>
+                </td>
+              </tr>
+              <template is="dom-if" if="[[hasFinditFiledBug(finditFiledBugUrl, finditFiledBugText)]]">
+                <tr>
+                  <td class="description">Findit filed bug</td>
+                  <td class="data">
+                    <a href$="[[finditFiledBugUrl]]">[[finditFiledBugText]]</a>
+                  </td>
+                </tr>
+              </template> <!-- End checking for findit filed bug -->
+            </template>
+        </template> <!-- End is regression range complete -->
+      </table>
+    </iron-collapse>
+
+  </template>
+
+  <script>
+    (function () {
+      'use strict';
+
+      Polymer({
+        is: 'flake-analysis-info',
+
+        properties: {
+          regressionRangeAnalysisStatus: String,
+          regressionRangeConfidence: String,
+          regressionRangeUpper: String,
+          regressionRangeLower: String,
+
+          culpritAnalysisStatus: String,
+          culpritUrl: String,
+          culpritText: String,
+          culpritConfidence: String,
+
+          finditFiledBugText: String,
+          finditFiledBugUrl: String,
+
+          _showMore: {
+            type: Boolean,
+            value: false
+          },
+
+          _header: {
+            type: String,
+            computed: 'computeHeader(regressionRangeAnalysisStatus, culpritAnalysisStatus, culpritUrl, culpritText)'
+          },
+
+          _regressionRangeStatus: {
+            type: String,
+            computed: 'computeRegressionRangeStatus(regressionRangeAnalysisStatus)'
+          },
+
+          _regressionRangeUrl: {
+            type: String,
+            computed: 'computeRegressionRangeUrl(regressionRangeLower, regressionRangeUpper)'
+          },
+
+          _regressionRangeText: {
+            type: String,
+            computed: 'computeRegressionRangeText(regressionRangeLower, regressionRangeUpper)'
+          },
+
+          _culpritAnalysisStatus: {
+            type: String,
+            computed: 'computeCulpritAnalysisStatus(culpritAnalysisStatus)'
+          },
+        },
+
+        // Computed properties.
+        computeHeader: function(regressionRangeAnalysisStatus, culpritAnalysisStatus, culpritUrl, culpritText) {
+          if (regressionRangeAnalysisStatus.toLowerCase() === "completed" &&
+              culpritAnalysisStatus.toLowerCase() === "completed") {
+            var header = "Analysis complete, ";
+            if (culpritUrl) {
+              return header + "culprit is <a href='" + culpritUrl + "'>" + culpritText + "</a>";
+            }
+
+            return header + "no culprit was found";
+          } else if (regressionRangeAnalysisStatus.toLowerCase() === "running" || regressionRangeAnalysisStatus.toLowerCase() === 'completed') {
+            return "Analysis is running, expand for details";
+          }
+
+          return "Analysis is pending";
+        },
+
+        computeRegressionRangeStatus: function(regressionRangeAnalysisStatus) {
+          return regressionRangeAnalysisStatus.toLowerCase();
+        },
+
+        computeRegressionRangeUrl: function(regressionRangeLower, regressionRangeUpper) {
+          if (!regressionRangeLower || !regressionRangeUpper)
+            return 'None';
+          return "https://crrev.com/" + regressionRangeLower + ".." + regressionRangeUpper + "?pretty=fuller";
+        },
+
+        computeRegressionRangeText: function(regressionRangeLower, regressionRangeUpper) {
+          if (!regressionRangeLower || !regressionRangeUpper)
+            return 'None';
+          return regressionRangeLower.substring(0, 5) +
+              '...' +
+              regressionRangeUpper.substring(0, 5);
+        },
+
+        computeCulpritAnalysisStatus: function(culpritAnalysisStatus) {
+          return culpritAnalysisStatus.toLowerCase();
+        },
+
+        // Event handlers.
+        toggleShowMore: function() {
+          this._showMore = !this._showMore;
+          this.$.collapse.opened = this._showMore;
+        },
+
+        // Computed bindings
+        isRegressionRangeAnalysisComplete: function(status) {
+          return status == 'completed';
+        },
+
+        isCulpritFound: function(status, culpritUrl) {
+          return status == 'completed' && culpritUrl;
+        },
+
+        hasFinditFiledBug: function(url, text) {
+          return url && text;
+        },
+
+      });
+    })();
+  </script>
+</dom-module>
