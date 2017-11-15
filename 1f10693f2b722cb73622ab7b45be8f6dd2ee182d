@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "092946bb_4a6fb73f",
+        "filename": "appengine/findit/waterfall/schedule_compile_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T18:26:25Z",
+      "side": 0,
+      "message": "Not sure whether \"git mv\" will help to show a diff of this file and the new one, but you may try it next time.",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 35
+      },
+      "revId": "1f10693f2b722cb73622ab7b45be8f6dd2ee182d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
