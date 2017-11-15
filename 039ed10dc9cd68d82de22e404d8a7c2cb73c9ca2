@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72f28c1b_ba5eff09",
+        "filename": "build/build.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-15T01:05:28Z",
+      "side": 1,
+      "message": "let\u0027s use (hard|sym)links on posix\n\nmaybe rename copies to clones then",
+      "revId": "039ed10dc9cd68d82de22e404d8a7c2cb73c9ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4bf18d2_bf93ffbe",
+        "filename": "build/build.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-15T01:05:28Z",
+      "side": 1,
+      "message": "nit: +2 space indent\nsee L397",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 10
+      },
+      "revId": "039ed10dc9cd68d82de22e404d8a7c2cb73c9ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba1e3e66_35032bf7",
+        "filename": "build/build.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-15T01:05:28Z",
+      "side": 1,
+      "message": "this CL introduced new definition properties. Please update README.md which contains the list of all properties",
+      "revId": "039ed10dc9cd68d82de22e404d8a7c2cb73c9ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
