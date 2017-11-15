@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "688bd2d7_f52acd97",
+        "filename": "appengine/findit/services/process_swarming_task_results.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T01:07:23Z",
+      "side": 1,
+      "message": "This seems better to add into services/gtest.py\nIt is all about parsing gtest results, and it is not about swarming.",
+      "revId": "0ff701a04b6c9082f83344e247ab7b36f584a4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

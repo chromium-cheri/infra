@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "339c380d_7d250457",
+        "filename": "appengine/findit/services/process_swarming_task_results.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T01:07:23Z",
+      "side": 1,
+      "message": "I think we\u0027d split the code on interpreting swarming outputs and gtest results.\n\nIt would be great if you two coordinate to minimize merge conflict -- later merge have to rebase on early merge.",
+      "parentUuid": "856df630_f8f5ccbe",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 39
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d39e03d_ac620b00",
         "filename": "appengine/findit/services/process_swarming_task_results.py",
         "patchSetId": 4
@@ -108,6 +132,30 @@
       "writtenOn": "2017-11-02T20:15:14Z",
       "side": 1,
       "message": "I have already implemented this function for taskqueue, might want to set your upstream if you need something like that.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "dac28ce2ca5bbffbcb7ed27798a168c88d73cb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48179e2a_c7008444",
+        "filename": "appengine/findit/services/process_swarming_task_results.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-15T01:07:23Z",
+      "side": 1,
+      "message": "For gtest-related one, let\u0027s put them into gtest.py?",
+      "parentUuid": "2d39e03d_ac620b00",
       "range": {
         "startLine": 34,
         "startChar": 0,
