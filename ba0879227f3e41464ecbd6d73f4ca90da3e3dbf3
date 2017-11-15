@@ -22,6 +22,30 @@
       "revId": "ba0879227f3e41464ecbd6d73f4ca90da3e3dbf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3db5980_20dec40d",
+        "filename": "appengine/findit/local_libs/git_checkout/local_git_parsers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-11-15T21:03:03Z",
+      "side": 1,
+      "message": "After rebase, the findit change is gone.",
+      "parentUuid": "37fd3caf_41ea39cc",
+      "range": {
+        "startLine": 334,
+        "startChar": 15,
+        "endLine": 334,
+        "endChar": 24
+      },
+      "revId": "ba0879227f3e41464ecbd6d73f4ca90da3e3dbf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
