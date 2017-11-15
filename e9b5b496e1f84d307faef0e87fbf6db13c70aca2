@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d1175e6c_ef3bbd91",
+        "filename": "appengine/findit/pipelines/compile_failure/schedule_compile_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-15T20:22:34Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "ef359b13_ea9b4b94",
+      "range": {
+        "startLine": 24,
+        "startChar": 33,
+        "endLine": 24,
+        "endChar": 51
+      },
+      "revId": "e9b5b496e1f84d307faef0e87fbf6db13c70aca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c31138e_2585050a",
         "filename": "appengine/findit/pipelines/pipeline_inputs_and_outputs.py",
         "patchSetId": 4
@@ -59,6 +83,30 @@
       "writtenOn": "2017-11-15T18:26:25Z",
       "side": 1,
       "message": "Is it possible to make it more explicit what info is returned? \"Values\" seems unclear to me if I read caller code.",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "e9b5b496e1f84d307faef0e87fbf6db13c70aca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb458ea4_5becdb3c",
+        "filename": "appengine/findit/pipelines/pipeline_inputs_and_outputs.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-15T20:22:34Z",
+      "side": 1,
+      "message": "GetParts? AsTuple?",
+      "parentUuid": "82441cfc_f030ce06",
       "range": {
         "startLine": 20,
         "startChar": 6,
