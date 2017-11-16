@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c23c2c03_8e6ee746",
+        "filename": "appengine/findit/services/exceptions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-16T18:49:23Z",
+      "side": 1,
+      "message": "nit: contains custom exceptions",
+      "range": {
+        "startLine": 4,
+        "startChar": 15,
+        "endLine": 4,
+        "endChar": 38
+      },
+      "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41bf8d4e_faafe08d",
+        "filename": "appengine/findit/services/exceptions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-16T18:49:23Z",
+      "side": 1,
+      "message": "\"\"\"Custom exception for transient errors in underlying services.\n\nThe service layer may raise this exception to indicate to the calling layer that the\noperation may succeed if retried, as the failure may be temporary (network blip, timeout, etc.)\n\"\"\"",
+      "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac933b69_cbc2b2c6",
+        "filename": "appengine/findit/services/exceptions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-16T18:49:23Z",
+      "side": 1,
+      "message": "do we need both error_message and error_reason? If so, we should have a docstring saying what\u0027s the difference.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
