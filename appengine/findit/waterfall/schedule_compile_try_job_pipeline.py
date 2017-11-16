@@ -3,7 +3,7 @@
 # found in the LICENSE file.
 
 from gae_libs.pipeline_wrapper import BasePipeline
-from gae_libs.pipeline_wrapper import pipeline
+from gae_libs.pipelines  import pipeline
 from common.waterfall import failure_type
 from model.wf_try_job import WfTryJob
 from services import try_job as try_job_service
