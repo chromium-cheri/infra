@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "307bca1d_87bde7c0",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-11-16T17:52:08Z",
+      "side": 1,
+      "message": "Now removed in a separate CL, will be gone after rebase",
+      "parentUuid": "ac9e272f_dab356d0",
+      "revId": "3f260ff4c2adf7020d42a440d9bdf8ed9b027ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3f492d1_226cee0a",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-11-16T17:52:08Z",
+      "side": 1,
+      "message": "Should we explicitly say that this is a \"Tricium project name\" (or: a project name listed in the Tricium service config)?",
+      "revId": "3f260ff4c2adf7020d42a440d9bdf8ed9b027ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "030b364d_6e887b99",
         "filename": "go/src/infra/tricium/appengine/common/track/track.go",
         "patchSetId": 1
@@ -36,6 +71,47 @@
         "endLine": 83,
         "endChar": 16
       },
+      "revId": "3f260ff4c2adf7020d42a440d9bdf8ed9b027ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3920ecf_e41b621a",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-11-16T17:52:08Z",
+      "side": 1,
+      "message": "Same thing. It\u0027s referred to as either a \"revision\", \"patchset\", or \"patch set\" in the official documentation, e.g. https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#revision-info",
+      "parentUuid": "030b364d_6e887b99",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "3f260ff4c2adf7020d42a440d9bdf8ed9b027ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57efe5af_8bd1a817",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-11-16T17:52:08Z",
+      "side": 1,
+      "message": "Including Gerrit Host sounds reasonable to me.\n\nIf we do that, then I think what we\u0027d want would be:\n - Change gerritMappingID to make an ID that includes the host.\n - Update this spot right here to pass request.GerritHost.\n - Update the GerritConsumerDetails message to also include \"host\".\n - Update the plugin to also send the gerrit host.\n - Update rpc_progress.go so that when looking up the GerritChangeToRunID we\u0027ll also include the Gerrit host (gd.Host).\n\nWDYT?",
       "revId": "3f260ff4c2adf7020d42a440d9bdf8ed9b027ee9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
