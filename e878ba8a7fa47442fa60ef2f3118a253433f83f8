@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e9db4852_7d10e8db",
+        "filename": "appengine/predator/app/common/model/test/log_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-11-16T23:08:01Z",
+      "side": 1,
+      "message": "Is it possible that this is caused by in-context cache of ndb?\nlike in\nhttps://cloud.google.com/appengine/docs/standard/python/tools/localunittesting",
+      "parentUuid": "d7ec041b_da72320f",
+      "range": {
+        "startLine": 14,
+        "startChar": 15,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "e878ba8a7fa47442fa60ef2f3118a253433f83f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d50206a1_c0f54e07",
         "filename": "appengine/predator/app/common/model/test/log_test.py",
         "patchSetId": 22
