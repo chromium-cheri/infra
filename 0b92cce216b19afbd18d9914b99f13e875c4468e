@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65bc98cd_c2e5be57",
+        "filename": "appengine/monorail/templates/tracker/field-create-page.ezt",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2017-11-16T22:04:22Z",
+      "side": 1,
+      "message": "This is not commented out when I created the staging url so you can try creating a URL_TYPE custom field.",
+      "revId": "0b92cce216b19afbd18d9914b99f13e875c4468e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
