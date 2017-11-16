@@ -46,6 +46,30 @@
       "revId": "b070a823cc63c8247455e7d2d2e85af662c339ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b793ee2f_6b25c970",
+        "filename": "appengine/findit/services/parameters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-16T20:35:39Z",
+      "side": 0,
+      "message": "It looks good. I would still leave the TODO in place, because the service is not supposed to be aware of the concept of pipelines.\n\nThis is not too important as it is only documentation, so I am okay to leave as is too.",
+      "parentUuid": "8214ee67_9c129f40",
+      "range": {
+        "startLine": 4,
+        "startChar": 37,
+        "endLine": 4,
+        "endChar": 64
+      },
+      "revId": "b070a823cc63c8247455e7d2d2e85af662c339ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
