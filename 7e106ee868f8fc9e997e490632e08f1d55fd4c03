@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6ebcbc9_b9e650c6",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-16T18:15:33Z",
+      "side": 1,
+      "message": "nit: prefix regex strings with \"r\u0027...\u0027\" ?",
+      "range": {
+        "startLine": 75,
+        "startChar": 16,
+        "endLine": 75,
+        "endChar": 23
+      },
+      "revId": "7e106ee868f8fc9e997e490632e08f1d55fd4c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b9ccc11_e5269ae5",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-16T18:15:33Z",
+      "side": 1,
+      "message": "So lazy~",
+      "range": {
+        "startLine": 205,
+        "startChar": 26,
+        "endLine": 205,
+        "endChar": 36
+      },
+      "revId": "7e106ee868f8fc9e997e490632e08f1d55fd4c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27a07ee8_2e2a620e",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-16T18:15:33Z",
+      "side": 1,
+      "message": "Sooooo this is one of the things I was a bit apprehensive about.\n\nIf a user will only want these all at once, it is worth just bundling them all together in the same CIPD package so that they can declare it at once. Such a target doesn\u0027t exist, but I think it\u0027s way better than having to independently manage all of these versions.\n\nTechnically, all you have to do for this is to just create a bunch of compatible wheels in the same directory and make a CIPD bundle with them.\n\nHowever, \"dockerbuild\" doesn\u0027t support this at the moment. It\u0027s probably not too hard, something like:\n\nGroup(\u0027google-cloud-bundle\u0027, \u00270.28.0\u0027, [Universal(\u0027foo\u0027), Universal(\u0027bar\u0027), ...])",
+      "range": {
+        "startLine": 829,
+        "startChar": 2,
+        "endLine": 848,
+        "endChar": 56
+      },
+      "revId": "7e106ee868f8fc9e997e490632e08f1d55fd4c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
