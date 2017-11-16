@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac9e272f_dab356d0",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-11-16T15:12:27Z",
+      "side": 1,
+      "message": "you can remove this while at it.",
+      "revId": "3f260ff4c2adf7020d42a440d9bdf8ed9b027ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "030b364d_6e887b99",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-11-16T15:12:27Z",
+      "side": 1,
+      "message": "what\u0027s the relationship between revision and patchset?",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "3f260ff4c2adf7020d42a440d9bdf8ed9b027ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
