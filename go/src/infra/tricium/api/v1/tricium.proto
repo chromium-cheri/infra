@@ -223,7 +223,7 @@ enum Consumer {
 message GerritConsumerDetails {
   // Gerrit project name.
   //
-  // This value is assume to not include '##'.
+  // This value is assumed to not include '##'.
   //
   // This field is required.
   string project = 1;

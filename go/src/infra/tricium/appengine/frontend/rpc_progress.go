@@ -39,8 +39,7 @@ func (r *TriciumServer) Progress(c context.Context, req *tricium.ProgressRequest
 		}
 		// If Gerrit consumer and no run ID, lookup the run ID with the provided Gerrit change details.
 		if req.RunId == "" {
-			// TODO(emso): mapping between Gerrit project and Tricium project. They may be different.
-			// Possibly add the Tricium project name for a gerrit project in the Tricium plugin config.
+			// Note that the following Gerrit project mapping ID is not unique when serving multiple Gerrit instances.
 			g := &GerritChangeToRunID{
 				ID: gerritMappingID(gd.Project, gd.Change),
 			}

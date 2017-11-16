@@ -150,6 +150,7 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 			return "", fmt.Errorf("missing Gerrit details for project, project: %s", req.Project)
 		}
 		request.GerritHost = gd.Host
+		request.GerritProject = req.GerritDetails.Project
 		request.GerritChange = req.GerritDetails.Change
 		request.GerritRevision = req.GerritDetails.Revision
 	}
@@ -198,8 +199,11 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 				if req.Consumer != tricium.Consumer_GERRIT {
 					return nil
 				}
+				// TODO(emso): Consider including host in the gerrit mapping ID.
+				// If one Tricium instance serves multiple Gerrit instances, then there may
+				// be multiple projects with the same name.
 				g := &GerritChangeToRunID{
-					ID:    gerritMappingID(request.Project, request.GerritChange),
+					ID:    gerritMappingID(request.GerritProject, request.GerritChange),
 					RunID: request.ID,
 				}
 				if err := ds.Put(c, g); err != nil {
