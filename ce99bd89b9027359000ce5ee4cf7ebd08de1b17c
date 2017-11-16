@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15545a3f_cc5be0fe",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-16T20:03:58Z",
+      "side": 1,
+      "message": "there is a lot of parens in this line, so if we have less of them, it might make this line more readable. This one is unnecessary\n\nstepping back though\n\n  re.compile(\u0027|\u0027.join(\u0027(%s)\" % r for r in args.wheel_re))\n\nmight be a bit easier to read",
+      "range": {
+        "startLine": 75,
+        "startChar": 30,
+        "endLine": 75,
+        "endChar": 31
+      },
+      "revId": "ce99bd89b9027359000ce5ee4cf7ebd08de1b17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d57a414c_fda551ab",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-16T20:03:58Z",
+      "side": 1,
+      "message": "i think we should either use search or surround the regexes with ^ and $\n\n\nalso this can be done with just 1 line\n\n  wheels.extend(filter(wheel_re.match, wheel.SPEC_NAMES))",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "ce99bd89b9027359000ce5ee4cf7ebd08de1b17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
