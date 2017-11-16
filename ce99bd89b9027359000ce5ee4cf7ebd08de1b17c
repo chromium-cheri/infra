@@ -95,6 +95,30 @@
       "revId": "ce99bd89b9027359000ce5ee4cf7ebd08de1b17c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c26e41bf_50a180b1",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-16T22:08:37Z",
+      "side": 1,
+      "message": "what about \"i think we should either use search or surround the regexes with ^ and $\" ?\n\ncurrently this matches only the beginning of the string, but not whole string and not substring",
+      "parentUuid": "e2b03131_e7ec6eea",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "ce99bd89b9027359000ce5ee4cf7ebd08de1b17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
