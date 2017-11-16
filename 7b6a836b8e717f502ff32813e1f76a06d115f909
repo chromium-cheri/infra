@@ -2,6 +2,167 @@
   "comments": [
     {
       "key": {
+        "uuid": "00775864_c296b539",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-16T20:20:04Z",
+      "side": 1,
+      "message": "show_admin_options",
+      "range": {
+        "startLine": 431,
+        "startChar": 12,
+        "endLine": 431,
+        "endChar": 30
+      },
+      "revId": "7b6a836b8e717f502ff32813e1f76a06d115f909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "833e3d80_5f2a3961",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-16T20:20:04Z",
+      "side": 1,
+      "message": "Breaks are bad style, use css instead",
+      "range": {
+        "startLine": 432,
+        "startChar": 8,
+        "endLine": 432,
+        "endChar": 12
+      },
+      "revId": "7b6a836b8e717f502ff32813e1f76a06d115f909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5bca91_5419fd82",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-16T20:20:04Z",
+      "side": 1,
+      "message": "Comments.",
+      "range": {
+        "startLine": 433,
+        "startChar": 8,
+        "endLine": 433,
+        "endChar": 27
+      },
+      "revId": "7b6a836b8e717f502ff32813e1f76a06d115f909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9761f18_e4215e98",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-16T20:20:04Z",
+      "side": 1,
+      "message": "Everything you use here should be top level, no nesting. This ui should be stateless to avoid all the if nesting.",
+      "range": {
+        "startLine": 437,
+        "startChar": 13,
+        "endLine": 437,
+        "endChar": 146
+      },
+      "revId": "7b6a836b8e717f502ff32813e1f76a06d115f909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9735684_07a6e622",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-16T20:20:04Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 437,
+        "startChar": 42,
+        "endLine": 437,
+        "endChar": 57
+      },
+      "revId": "7b6a836b8e717f502ff32813e1f76a06d115f909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9c91f5b_3735c8c1",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-16T20:20:04Z",
+      "side": 1,
+      "message": "Do this logic server side and pass it through.",
+      "range": {
+        "startLine": 437,
+        "startChar": 93,
+        "endLine": 437,
+        "endChar": 142
+      },
+      "revId": "7b6a836b8e717f502ff32813e1f76a06d115f909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f694dda8_2e187640",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-16T20:20:04Z",
+      "side": 1,
+      "message": "No inline style.",
+      "range": {
+        "startLine": 437,
+        "startChar": 58,
+        "endLine": 437,
+        "endChar": 92
+      },
+      "revId": "7b6a836b8e717f502ff32813e1f76a06d115f909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e000e9da_931a13da",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 2
