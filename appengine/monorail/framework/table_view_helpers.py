@@ -649,6 +649,9 @@ class TableCellCustomStr(TableCellCustom):
   """TableCell subclass specifically for showing custom str fields."""
   NOWRAP = ezt.boolean(False)
 
+class TableCellCustomUrl(TableCellCustom):
+  """TableCell subclass specifically for howing custom url fields. """
+  NOWRAP = ezt.boolean(False)
 
 class TableCellCustomUser(TableCellCustom):
   """TableCell subclass specifically for showing custom user fields."""
@@ -671,6 +674,7 @@ _CUSTOM_FIELD_CELL_FACTORIES = {
     tracker_pb2.FieldTypes.USER_TYPE: TableCellCustomUser,
     tracker_pb2.FieldTypes.DATE_TYPE: TableCellCustomDate,
     tracker_pb2.FieldTypes.BOOL_TYPE: TableCellCustomBool,
+    tracker_pb2.FieldTypes.URL_TYPE: TableCellCustomUrl,
 }
 
 

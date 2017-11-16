@@ -236,6 +236,7 @@ def _ParseConjunction(subquery, scope, fields, warnings, now=None):
   conds = [_ParseCond(cond_str, fields, warnings, now=now)
            for cond_str in cond_strs]
   conds = [cond for cond in conds if cond]
+  logging.info(conds)
   return ast_pb2.Conjunction(conds=conds)
 
 
