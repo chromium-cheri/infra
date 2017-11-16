@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30f5b59b_6821fe23",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-16T01:23:24Z",
+      "side": 1,
+      "message": "i see no reason to put this function in the class. I believe @staticmethod should be used when the method is coupled with the class, e.g. datetime.datetime.now() returns a datetime, that\u0027s how it is tied.",
+      "revId": "47deea7b80177f0ab9650eb5db4e40eae49333a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c9405e4_ebdcd9ae",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-16T01:23:24Z",
+      "side": 1,
+      "message": "this is not entirely accurate. This function returns a dict if nested is True. Also nested param is not documented here.\n\nCurrently the loop body below is handling both nested and not nested case and it adds complexity. I think it would be simpler if this function always returned a dict. The docstring would get simpler, nested parameter would be no longer needed and some parts of the code in this function will get simpler too. Then we may want to rename it to message_to_dict and add message_to_row() which does\n\n  values \u003d message_to_dict(msg)\n  return \u003d [values[f.name] for f in msg.DESCRIPTOR.fields]\n\nthen BigQueryHelper or someone else can use it\n\n--\n\nstepping back, it seems there is a problem with the order of fields. First of all, this requirement from insert_data to pass values in the SAME ORDER as fields defined in a live table is pretty bad, because the order fields in the proto descriptor is not necessarily the same as order of fields in a table. Imagine that someone added a field to the beginning or middle of an existing proto message and updated an existing bq table. I believe the new BQ field will be added in the end. Thus the orders would be different. This insert_data requirement is especially bad because the underlying API does not require that: https://cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/insertAll\nsee \"json\" inside \"rows\". \n\nrelated: https://github.com/GoogleCloudPlatform/google-cloud-python/issues/3396\n\nI\u0027ve found\nhttps://googlecloudplatform.github.io/google-cloud-python/latest/bigquery/reference.html#google.cloud.bigquery.client.Client.create_rows_json\nit accepts dicts. If this works, we don\u0027t need message_to_row. This needs some research",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 42
+      },
+      "revId": "47deea7b80177f0ab9650eb5db4e40eae49333a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71133c10_d0c7e5ba",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-16T01:23:24Z",
+      "side": 1,
+      "message": "values \u003d dict(msg.ListFields())",
+      "revId": "47deea7b80177f0ab9650eb5db4e40eae49333a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbe5d232_77d18711",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-16T01:23:24Z",
+      "side": 1,
+      "message": "it would be simpler and a bit more pythonic to do\n\n  [_getValue(elem) for elem in value or []]",
+      "range": {
+        "startLine": 59,
+        "startChar": 19,
+        "endLine": 60,
+        "endChar": 70
+      },
+      "revId": "47deea7b80177f0ab9650eb5db4e40eae49333a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b8846a9_493e5712",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-16T01:23:24Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "47deea7b80177f0ab9650eb5db4e40eae49333a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dcfb67a_4c4b8020",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-16T01:23:24Z",
+      "side": 1,
+      "message": "a more accurate description would be\n\n  rows: a list of any of the following",
+      "range": {
+        "startLine": 77,
+        "startChar": 12,
+        "endLine": 77,
+        "endChar": 33
+      },
+      "revId": "47deea7b80177f0ab9650eb5db4e40eae49333a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ce5307e_53e462af",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-16T01:23:24Z",
+      "side": 1,
+      "message": "are",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "47deea7b80177f0ab9650eb5db4e40eae49333a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4e74c5a_7ab0ad58",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-16T01:23:24Z",
+      "side": 1,
+      "message": "nit: deintent",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 4
+      },
+      "revId": "47deea7b80177f0ab9650eb5db4e40eae49333a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
