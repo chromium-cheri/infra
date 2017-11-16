@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "52c114af_d426a3f2",
+        "filename": "appengine/findit/pipelines/compile_failure/schedule_compile_try_job_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-16T19:15:20Z",
+      "side": 1,
+      "message": "nit: it could be shorten -- remove \"Schedule\".",
+      "range": {
+        "startLine": 9,
+        "startChar": 32,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11697160_30219b4f",
+        "filename": "appengine/findit/pipelines/compile_failure/test/schedule_compile_try_job_pipeline_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-16T19:15:20Z",
+      "side": 1,
+      "message": "Do we still need this? Roberto could confirm.",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 61
+      },
+      "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bce61a8_dd6a8fd5",
+        "filename": "appengine/findit/pipelines/test_failure/test/schedule_test_try_job_pipeline_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-16T19:15:20Z",
+      "side": 1,
+      "message": "this is deprecated. let\u0027s use the new one.",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a73c98b7_8e51b602",
+        "filename": "appengine/findit/pipelines/test_failure/test/schedule_test_try_job_pipeline_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-16T19:15:20Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 58
+      },
+      "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d2ef9a_54eb279f",
+        "filename": "appengine/findit/services/exceptions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-16T19:15:20Z",
+      "side": 1,
+      "message": "Have you considered merging this with common/exceptions.py ?",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c23c2c03_8e6ee746",
         "filename": "appengine/findit/services/exceptions.py",
         "patchSetId": 5
@@ -53,6 +168,30 @@
       "writtenOn": "2017-11-16T18:49:23Z",
       "side": 1,
       "message": "do we need both error_message and error_reason? If so, we should have a docstring saying what\u0027s the difference.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af4ee1b8_27b02e07",
+        "filename": "appengine/findit/services/exceptions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-16T19:15:20Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "ac933b69_cbc2b2c6",
       "range": {
         "startLine": 8,
         "startChar": 0,
