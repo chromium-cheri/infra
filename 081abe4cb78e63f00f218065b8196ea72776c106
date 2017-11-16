@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d81472e_0923c107",
+        "filename": "go/src/infra/tools/led/cmd_get_builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-16T02:37:17Z",
+      "side": 1,
+      "message": "nit: remove A",
+      "range": {
+        "startLine": 44,
+        "startChar": 86,
+        "endLine": 44,
+        "endChar": 87
+      },
+      "revId": "081abe4cb78e63f00f218065b8196ea72776c106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
