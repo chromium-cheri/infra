@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d7ec041b_da72320f",
+        "filename": "appengine/predator/app/common/model/test/log_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-11-16T23:03:34Z",
+      "side": 1,
+      "message": "I am very confused... so if 2 tests are running at the same time, the mocked datastore is shared? I do called \nhttps://cs.chromium.org/chromium/infra/appengine_module/testing_utils/testing.py?l\u003d85\neverytime before test.",
+      "parentUuid": "c9706faa_b3190324",
+      "range": {
+        "startLine": 14,
+        "startChar": 15,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "e878ba8a7fa47442fa60ef2f3118a253433f83f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d50206a1_c0f54e07",
         "filename": "appengine/predator/app/common/model/test/log_test.py",
         "patchSetId": 22
