@@ -144,6 +144,30 @@
       "revId": "ce99bd89b9027359000ce5ee4cf7ebd08de1b17c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ce16f4_ee791056",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-16T22:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db57c73b_bc0850f8",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "ce99bd89b9027359000ce5ee4cf7ebd08de1b17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
