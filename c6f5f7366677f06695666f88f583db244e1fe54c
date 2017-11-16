@@ -497,6 +497,24 @@
     },
     {
       "key": {
+        "uuid": "0aaa02b0_fa407558",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-16T15:51:38Z",
+      "side": 1,
+      "message": "This CL does this:\n- Write TR event to event BQ table, with write_time column set to now()\n- Every 60s: query for latest write_time from event table, report now() - max(write_time) to ts_mon\n\nWhat I believe you are proposing (lmk if this is accurate):\n- Write TR event to event BQ table, with write_time column\n- Every 60s: query for latest write_time from event table, create new separate event for write_latency table with write_latency column \u003d now() - max(write_time) and ID \u003d \"an identifier\" and write that to a separate event table.\n\nIs the ID supposed to be either \"wide\" or \"tall\"? Regardless, IIUC we\u0027d still get increasing write_latency values due to inter-request delays for test result uploads. Just now they\u0027d be recorded in BQ instead of sent to ts_mon.",
+      "parentUuid": "781095dd_9f69523e",
+      "revId": "c6f5f7366677f06695666f88f583db244e1fe54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af631f5c_5e5d766c",
         "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
         "patchSetId": 1
