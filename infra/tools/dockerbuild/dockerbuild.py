@@ -5,6 +5,7 @@
 import argparse
 import logging
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -70,7 +71,13 @@ def _main_docker_generate(args, system):
 
 
 def _main_wheel_build(args, system):
-  platforms, specs = _filter_platform_specs(args.platform, args.wheel)
+  wheels = set(args.wheel or ())
+  wheel_re = re.compile('(' + (')|('.join(args.wheel_re)) + ')')
+  for r in wheel.SPEC_NAMES:
+    if wheel_re.match(r):
+      wheels.add(r)
+
+  platforms, specs = _filter_platform_specs(args.platform, wheels)
 
   for spec_name in specs:
     build = wheel.SPECS[spec_name]
@@ -195,6 +202,8 @@ def add_argparse_options(parser):
   subparser.add_argument('--wheel', action='append',
       choices=wheel.SPEC_NAMES,
       help='Only build packages for the specified wheel(s).')
+  subparser.add_argument('--wheel_re', action='append',
+      help='Only build packages for the wheels matching these regexes.')
   subparser.add_argument('--rebuild', action='store_true',
       help='Force rebuild of package even if it is already built.')
   subparser.add_argument('--upload', action='store_true',
