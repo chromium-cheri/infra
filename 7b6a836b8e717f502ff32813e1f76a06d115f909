@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e000e9da_931a13da",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-16T19:20:03Z",
+      "side": 1,
+      "message": "Please coordinate with Brandon on the UI change.\n\nBTW, the current UI layout for heuristic is not nice enough to show as is.",
+      "range": {
+        "startLine": 431,
+        "startChar": 6,
+        "endLine": 440,
+        "endChar": 13
+      },
+      "revId": "7b6a836b8e717f502ff32813e1f76a06d115f909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
