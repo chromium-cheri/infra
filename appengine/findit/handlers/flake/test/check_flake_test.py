@@ -349,8 +349,6 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             'pipelinestatus',
         'show_debug_options':
             False,
-        'show_heuristic_results':
-            False,
     }
 
     self.assertEquals(200, response.status_int)
@@ -528,8 +526,6 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
         'pipeline_status_path':
             'pipelinestatus',
         'show_debug_options':
-            False,
-        'show_heuristic_results':
             False,
     }
 
