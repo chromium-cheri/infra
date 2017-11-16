@@ -428,20 +428,16 @@
         {% endif %}
         <br>
       {% endif %}
-      {% if show_heuristic_results %}
+      {% if suspected_culprits %}
         <br>
         Heuristic analysis:
-        {% if suspected_culprits %}
-          <ul>
-            {% for suspect in suspected_culprits %}
-              <li>
-                <a href="{{ suspect.url }}" target="_blank" style="color:red;font-weight:bold">{{ suspect.commit_position or suspect.revision }}</a>
-              </li>
-            {% endfor %}
-          </ul>
-        {% else %}
-          N/A
-        {% endif %}
+        <ul>
+          {% for suspect in suspected_culprits %}
+            <li>
+              <a href="{{ suspect.url }}" target="_blank" style="color:red;font-weight:bold">{{ suspect.commit_position or suspect.revision }}</a>
+            </li>
+          {% endfor %}
+        </ul>
         <br>
       {% endif %}
       {% if (culprit.commit_position or culprit.revision) and culprit.url %}
