@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b2f97c8b_c5b8f267",
+        "filename": "appengine/findit/pipelines/compile_failure/schedule_compile_try_job_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-16T21:31:52Z",
+      "side": 1,
+      "message": "Those are parameters we need to schedule a try job. We\u0027ll need other parameters to monitor the try job and identify culprits.",
+      "parentUuid": "52c114af_d426a3f2",
+      "range": {
+        "startLine": 9,
+        "startChar": 32,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11697160_30219b4f",
         "filename": "appengine/findit/pipelines/compile_failure/test/schedule_compile_try_job_pipeline_test.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f34540cc_c4590c88",
+        "filename": "appengine/findit/pipelines/compile_failure/test/schedule_compile_try_job_pipeline_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-16T21:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11697160_30219b4f",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 61
+      },
+      "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7b3e8597_b5b28a95",
+        "filename": "appengine/findit/pipelines/test_failure/test/schedule_test_try_job_pipeline_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-16T21:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bce61a8_dd6a8fd5",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a73c98b7_8e51b602",
         "filename": "appengine/findit/pipelines/test_failure/test/schedule_test_try_job_pipeline_test.py",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6391e679_08090005",
+        "filename": "appengine/findit/pipelines/test_failure/test/schedule_test_try_job_pipeline_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-16T21:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a73c98b7_8e51b602",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 58
+      },
+      "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "20d635dd_ed5fecd6",
+        "filename": "appengine/findit/services/exceptions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-16T21:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1d2ef9a_54eb279f",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c23c2c03_8e6ee746",
         "filename": "appengine/findit/services/exceptions.py",
         "patchSetId": 5
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "0cc91331_786b0066",
+        "filename": "appengine/findit/services/exceptions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-16T21:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c23c2c03_8e6ee746",
+      "range": {
+        "startLine": 4,
+        "startChar": 15,
+        "endLine": 4,
+        "endChar": 38
+      },
+      "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41bf8d4e_faafe08d",
         "filename": "appengine/findit/services/exceptions.py",
         "patchSetId": 5
@@ -154,6 +298,24 @@
       "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd93b1b8_7b9f5443",
+        "filename": "appengine/findit/services/exceptions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-16T21:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41bf8d4e_faafe08d",
+      "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -201,6 +363,30 @@
       "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "256325cd_975cb0c0",
+        "filename": "appengine/findit/services/exceptions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-16T21:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af4ee1b8_27b02e07",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "8e0b4676df544b1920fadf927ece4b501c9f03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
