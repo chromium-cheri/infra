@@ -16,6 +16,40 @@
       "revId": "0b92cce216b19afbd18d9914b99f13e875c4468e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73b7f240_0ab7dd0b",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-11-16T22:49:57Z",
+      "side": 1,
+      "message": "You can call re.compile() here to avoid adding two lines in the function body below.  In other files I do that and name the variables with \"RE\" as part of the name.\n\nAlso, I realize these are not the final regexes, but there probably should not be a \"+\" after the \"(go/)\" because that would match \"go/go/go/something\".",
+      "revId": "0b92cce216b19afbd18d9914b99f13e875c4468e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c913ce8_f530ded7",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-11-16T22:49:57Z",
+      "side": 1,
+      "message": "When you come back to this, you might want to use framework/validate.py IsValidURL() and/or features/autolink.py _IS_A_SHORT_LINK_RE and _IS_IMPLIED_LINK_RE.",
+      "revId": "0b92cce216b19afbd18d9914b99f13e875c4468e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
