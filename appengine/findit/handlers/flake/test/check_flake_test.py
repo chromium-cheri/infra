@@ -351,6 +351,14 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             False,
         'show_heuristic_results':
             False,
+        'bug_id': '',
+        'culprit_analysis_status': '',
+        'culprit_confidence': '',
+        'culprit_text': '',
+        'culprit_url': '',
+        'regression_range_confidence': '',
+        'regression_range_lower': '',
+        'regression_range_upper': 'git_hash_1',
     }
 
     self.assertEquals(200, response.status_int)
@@ -531,6 +539,15 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             False,
         'show_heuristic_results':
             False,
+        'bug_id': '',
+        'culprit_analysis_status': '',
+        'culprit_confidence': '',
+        'culprit_text': '',
+        'culprit_url': '',
+        'regression_range_confidence': '',
+        'regression_range_lower': '',
+        'regression_range_upper': 'a_git_hash',
+
     }
 
     self.assertEqual(200, response.status_int)
