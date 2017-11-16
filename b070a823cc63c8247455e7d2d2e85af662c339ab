@@ -22,6 +22,30 @@
       "revId": "b070a823cc63c8247455e7d2d2e85af662c339ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8214ee67_9c129f40",
+        "filename": "appengine/findit/services/parameters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-16T19:39:22Z",
+      "side": 0,
+      "message": "I rephrased the doc string. How\u0027s it now?",
+      "parentUuid": "b15f6f13_0da8c8a0",
+      "range": {
+        "startLine": 4,
+        "startChar": 37,
+        "endLine": 4,
+        "endChar": 64
+      },
+      "revId": "b070a823cc63c8247455e7d2d2e85af662c339ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
