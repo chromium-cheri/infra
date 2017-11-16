@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9706faa_b3190324",
+        "filename": "appengine/predator/app/common/model/test/log_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-16T03:01:22Z",
+      "side": 1,
+      "message": "i think this should be unique per test. This is because Python GAE tests run in parallel but i guess against shared data store :(",
+      "range": {
+        "startLine": 14,
+        "startChar": 15,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "e878ba8a7fa47442fa60ef2f3118a253433f83f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d50206a1_c0f54e07",
+        "filename": "appengine/predator/app/common/model/test/log_test.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-16T03:01:22Z",
+      "side": 1,
+      "message": "flaky test, closed our tree.\n\nhttps://build.chromium.org/p/chromium.infra/builders/infra-continuous-xenial-64/builds/7824\nhttps://logs.chromium.org/v/?s\u003dchromium%2Fbb%2Fchromium.infra%2Finfra-continuous-xenial-64%2F7824%2F%2B%2Frecipes%2Fsteps%2Finfra_python_tests%2F0%2Fstdout",
+      "revId": "e878ba8a7fa47442fa60ef2f3118a253433f83f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
