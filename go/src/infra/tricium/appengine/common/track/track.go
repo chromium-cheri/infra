@@ -260,6 +260,7 @@ type CommentFeedback struct {
 	ID     int64   `gae:"$id"`
 	Parent *ds.Key `gae:"$parent"`
 	// Number of 'not useful' clicks.
+	// TODO(emso): store information to prevent multiple clicks by the same user.
 	NotUseful int
 	// Links to more information about why the comment was found not useful.
 	//
