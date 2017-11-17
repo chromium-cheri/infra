@@ -77,6 +77,7 @@ def _UpdateAnalysisDataPointsWithSwarmingTask(flake_swarming_task,
     existing_data_point.iterations = old_iterations * incoming_iterations
     existing_data_point.elapsed_seconds = (
         old_elapsed_seconds + incoming_elapsed_seconds)
+    existing_data_point.put()
   else:
     master_name = flake_swarming_task.master_name
     builder_name = flake_swarming_task.builder_name
