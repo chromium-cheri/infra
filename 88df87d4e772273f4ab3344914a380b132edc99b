@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e1499af_2b547f69",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-17T03:01:17Z",
+      "side": 1,
+      "message": "DataPoint is in an embedded property of the MasterFlakeAnalysis. we could update that list and save the MasterFlakeAnalysis instead.\n\nhttps://cs.chromium.org/chromium/infra/appengine/findit/model/flake/master_flake_analysis.py?l\u003d482\n\nIf we have two task ids already, this code seems correct. For encapsulation, it seems better to move the code here to MasterFlakeAnalysis though.",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 29
+      },
+      "revId": "88df87d4e772273f4ab3344914a380b132edc99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
