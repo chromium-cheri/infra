@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "022d0caa_e236f961",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-17T23:27:51Z",
+      "side": 1,
+      "message": "consider making this a helper function AsPercentStr() or something.",
+      "range": {
+        "startLine": 488,
+        "startChar": 25,
+        "endLine": 489,
+        "endChar": 77
+      },
+      "revId": "e712e29f37dce2d7a3e545d91a87238d9750e82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67818fd8_60cb51b0",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-17T23:27:51Z",
+      "side": 1,
+      "message": "[Citation needed]\n\nPedantic nit: Make the 3 constant a var, and call it goodHeightWidthRatio.\n\nPedanticker nit: end comments in.",
+      "range": {
+        "startLine": 138,
+        "startChar": 31,
+        "endLine": 138,
+        "endChar": 54
+      },
+      "revId": "e712e29f37dce2d7a3e545d91a87238d9750e82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df32655c_f8eea60e",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-17T23:27:51Z",
+      "side": 1,
+      "message": "Did you use an auto-formatter for this?\n\nI ask because I prefer the contents of an {% if %} to be indented further.",
+      "revId": "e712e29f37dce2d7a3e545d91a87238d9750e82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
