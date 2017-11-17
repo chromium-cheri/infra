@@ -1,0 +1,35 @@
+# Copyright 2017 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+"""This module is for actions on identified culprits for compile failure.
+
+It provides functions to:
+  * Determine if Findit should take actions on a culprit
+"""
+
+import logging
+
+from services import ci_failure
+
+_BYPASS_MASTER_NAME = 'chromium.sandbox'
+
+
+def ShouldTakeActionsOnCulprit(parameters):
+  master_name, builder_name, build_number = parameters.build_key.GetParts()
+
+  if master_name == _BYPASS_MASTER_NAME:
+    # This is a hack to prevent Findit taking any actions on
+    # master.chromium.sandbox.
+    # TODO(crbug/772972): remove the check after the master is removed.
+    return False
+
+  assert parameters.culprits
+
+  if ci_failure.AnyNewBuildSucceeded(master_name, builder_name, build_number):
+    # The builder has turned green, don't need to revert or send notification.
+    logging.info('No revert or notification needed for culprit(s) for '
+                 '%s/%s/%s since the builder has turned green.', master_name,
+                 builder_name, build_number)
+    return False
+
+  return True
