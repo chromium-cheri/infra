@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f634b562_336394e1",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-17T01:16:42Z",
+      "side": 1,
+      "message": "I thought we have test to cover this already?",
+      "range": {
+        "startLine": 469,
+        "startChar": 22,
+        "endLine": 469,
+        "endChar": 42
+      },
+      "revId": "7784ce4fea0ef5bc2b0645c7fc9d743dd51303b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f8dd730_d6709b0d",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-17T01:16:42Z",
+      "side": 1,
+      "message": "indent: These are within the function at #419.",
+      "range": {
+        "startLine": 422,
+        "startChar": 4,
+        "endLine": 432,
+        "endChar": 7
+      },
+      "revId": "7784ce4fea0ef5bc2b0645c7fc9d743dd51303b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2dee40b_d72b307c",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-17T01:16:42Z",
+      "side": 1,
+      "message": "Align to left? https://screenshot.googleplex.com/OiXEN26sgC3.png",
+      "range": {
+        "startLine": 449,
+        "startChar": 6,
+        "endLine": 449,
+        "endChar": 34
+      },
+      "revId": "7784ce4fea0ef5bc2b0645c7fc9d743dd51303b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "938d406d_b51ac636",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-17T01:16:42Z",
+      "side": 1,
+      "message": "break into next line?",
+      "range": {
+        "startLine": 609,
+        "startChar": 16,
+        "endLine": 609,
+        "endChar": 43
+      },
+      "revId": "7784ce4fea0ef5bc2b0645c7fc9d743dd51303b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1dccae6_b029481e",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-17T01:16:42Z",
+      "side": 1,
+      "message": "Do we still need this?",
+      "range": {
+        "startLine": 610,
+        "startChar": 4,
+        "endLine": 617,
+        "endChar": 10
+      },
+      "revId": "7784ce4fea0ef5bc2b0645c7fc9d743dd51303b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2259617_2a0f14c0",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-17T01:16:42Z",
+      "side": 1,
+      "message": "Show before regression range?\n\nIf we could tell whether a culprit is found, don\u0027t have to nest into regression range condition.",
+      "range": {
+        "startLine": 96,
+        "startChar": 14,
+        "endLine": 102,
+        "endChar": 19
+      },
+      "revId": "7784ce4fea0ef5bc2b0645c7fc9d743dd51303b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "828d5610_31d8071d",
+        "filename": "appengine/findit/ui/elements/components/expandable-card.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-17T01:16:42Z",
+      "side": 1,
+      "message": "use minus \u0026 plus instead like Swarming?",
+      "range": {
+        "startLine": 56,
+        "startChar": 35,
+        "endLine": 56,
+        "endChar": 50
+      },
+      "revId": "7784ce4fea0ef5bc2b0645c7fc9d743dd51303b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
