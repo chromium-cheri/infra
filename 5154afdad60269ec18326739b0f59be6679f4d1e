@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d02f3e4c_57a6b8bc",
+        "filename": "appengine/findit/pipelines/test_failure/revert_and_notify_test_culprit_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-17T01:55:38Z",
+      "side": 1,
+      "message": "Currently the checks on if Findit should take action on test culprit is a subset of checks for compile culprits. Since there is no special check on test culprits, I don\u0027t create test_failure/test_culprit_action",
+      "parentUuid": "d995c93b_b438a9a9",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 25
+      },
+      "revId": "5154afdad60269ec18326739b0f59be6679f4d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec0fe175_eb74c0e6",
         "filename": "appengine/findit/services/compile_failure/compile_culprit_action.py",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-17T01:22:35Z",
       "side": 1,
       "message": "It is not clear to me what will happen to this file when this rule is no longer needed.",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 71
+      },
+      "revId": "5154afdad60269ec18326739b0f59be6679f4d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e619abef_9aa279b6",
+        "filename": "appengine/findit/services/compile_failure/compile_culprit_action.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-17T01:55:38Z",
+      "side": 1,
+      "message": "Rephrased.",
+      "parentUuid": "ec0fe175_eb74c0e6",
       "range": {
         "startLine": 19,
         "startChar": 6,
