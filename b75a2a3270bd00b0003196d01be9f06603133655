@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a533c578_5dbed09d",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-17T18:56:25Z",
+      "side": 1,
+      "message": "FormValue",
+      "range": {
+        "startLine": 88,
+        "startChar": 30,
+        "endLine": 88,
+        "endChar": 46
+      },
+      "revId": "b75a2a3270bd00b0003196d01be9f06603133655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f256d98_7e9f64e2",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-17T18:56:25Z",
+      "side": 1,
+      "message": "using map[string]interface{} would be simpler and as type safe\nif you agree, please inline",
+      "revId": "b75a2a3270bd00b0003196d01be9f06603133655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f130a19f_7057ff06",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-17T18:56:25Z",
+      "side": 1,
+      "message": "inline? used in one place",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 3
+      },
+      "revId": "b75a2a3270bd00b0003196d01be9f06603133655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7caba1d2_abd7cd63",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-17T18:56:25Z",
+      "side": 1,
+      "message": "TIL",
+      "range": {
+        "startLine": 208,
+        "startChar": 53,
+        "endLine": 208,
+        "endChar": 55
+      },
+      "revId": "b75a2a3270bd00b0003196d01be9f06603133655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
