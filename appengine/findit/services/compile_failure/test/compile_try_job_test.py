@@ -6,6 +6,7 @@ import mock
 
 from common import exceptions
 from common.waterfall import failure_type
+from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from libs import analysis_status
 from model import analysis_approach_type
 from model import result_status
@@ -13,6 +14,7 @@ from model.wf_analysis import WfAnalysis
 from model.wf_failure_group import WfFailureGroup
 from model.wf_try_job import WfTryJob
 from model.wf_try_job_data import WfTryJobData
+from services import build_failure_analysis
 from services import try_job as try_job_service
 from services.compile_failure import compile_try_job
 from services.parameters import BuildKey
@@ -23,7 +25,26 @@ from waterfall import waterfall_config
 from waterfall.test import wf_testcase
 
 
-class TryJobUtilTest(wf_testcase.WaterfallTestCase):
+class CompileTryJobTest(wf_testcase.WaterfallTestCase):
+
+  def _MockGetChangeLog(self, revision):
+
+    class MockedChangeLog(object):
+
+      def __init__(self, commit_position, code_review_url):
+        self.commit_position = commit_position
+        self.code_review_url = code_review_url
+        self.change_id = str(commit_position)
+
+    mock_change_logs = {}
+    mock_change_logs['rev1'] = MockedChangeLog(1, 'url_1')
+    mock_change_logs['rev2'] = MockedChangeLog(2, 'url_2')
+    return mock_change_logs.get(revision)
+
+  def setUp(self):
+    super(CompileTryJobTest, self).setUp()
+
+    self.mock(CachedGitilesRepository, 'GetChangeLog', self._MockGetChangeLog)
 
   def testDoNotGroupUnknownBuildFailure(self):
     master_name = 'm1'
@@ -1156,3 +1177,149 @@ class TryJobUtilTest(wf_testcase.WaterfallTestCase):
 
     with self.assertRaises(exceptions.RetryException):
       compile_try_job.ScheduleCompileTryJob(parameters, 'pipeline')
+
+  def _CreateEntities(self,
+                      master_name,
+                      builder_name,
+                      build_number,
+                      try_job_id,
+                      try_job_status=None,
+                      compile_results=None):
+    try_job = WfTryJob.Create(master_name, builder_name, build_number)
+    try_job.status = try_job_status
+    try_job.compile_results = compile_results
+    try_job.put()
+
+    try_job_data = WfTryJobData.Create(try_job_id)
+    try_job_data.try_job_key = try_job.key
+    try_job_data.put()
+
+  def testIdentifyCulpritForCompileTryJobSuccess(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 1
+    try_job_id = '1'
+
+    compile_result = {
+        'report': {
+            'result': {
+                'rev1': 'passed',
+                'rev2': 'failed'
+            },
+            'culprit': 'rev2'
+        },
+        'try_job_id': try_job_id,
+    }
+
+    self._CreateEntities(
+        master_name,
+        builder_name,
+        build_number,
+        try_job_id,
+        try_job_status=analysis_status.RUNNING,
+        compile_results=[compile_result])
+    analysis = WfAnalysis.Create(master_name, builder_name, build_number)
+    analysis.put()
+
+    expected_culprit = 'rev2'
+    expected_suspected_cl = {
+        'revision': 'rev2',
+        'commit_position': 2,
+        'url': 'url_2',
+        'repo_name': 'chromium'
+    }
+    expected_compile_result = {
+        'report': {
+            'result': {
+                'rev1': 'passed',
+                'rev2': 'failed'
+            },
+            'culprit': 'rev2'
+        },
+        'try_job_id': try_job_id,
+        'culprit': {
+            'compile': expected_suspected_cl
+        }
+    }
+    expected_analysis_suspected_cls = [{
+        'revision': 'rev2',
+        'commit_position': 2,
+        'url': 'url_2',
+        'repo_name': 'chromium',
+        'failures': {
+            'compile': []
+        },
+        'top_score': None
+    }]
+
+    culprits, _ = compile_try_job.IdentifyCompileTryJobCulprit(
+        master_name, builder_name, build_number, '1', compile_result)
+    self.assertEqual(culprits, {'rev2': expected_suspected_cl})
+
+    try_job = WfTryJob.Get(master_name, builder_name, build_number)
+    self.assertEqual(expected_compile_result, try_job.compile_results[-1])
+    self.assertEqual(analysis_status.COMPLETED, try_job.status)
+
+    try_job_data = WfTryJobData.Get(try_job_id)
+    analysis = WfAnalysis.Get(master_name, builder_name, build_number)
+    self.assertEqual({'compile': expected_culprit}, try_job_data.culprits)
+    self.assertEqual(analysis.result_status, result_status.FOUND_UNTRIAGED)
+    self.assertEqual(analysis.suspected_cls, expected_analysis_suspected_cls)
+
+  @mock.patch.object(
+      build_failure_analysis, 'GetHeuristicSuspectedCLs', return_value=[])
+  @mock.patch.object(
+      compile_try_job, 'CompileFailureIsFlaky', return_value=True)
+  @mock.patch.object(
+      compile_try_job, 'GetFailedRevisionFromCompileResult', return_value=None)
+  def testIdentifyCulpritForCompileTryJobSuccessFlaky(self, *_):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 1
+    try_job_id = '1'
+
+    compile_result = {
+        'report': {
+            'result': {
+                'rev1': 'passed',
+                'rev2': 'passed'
+            },
+            'culprit': 'rev2'
+        },
+        'try_job_id': try_job_id,
+    }
+
+    self._CreateEntities(
+        master_name,
+        builder_name,
+        build_number,
+        try_job_id,
+        try_job_status=analysis_status.RUNNING,
+        compile_results=[compile_result])
+    analysis = WfAnalysis.Create(master_name, builder_name, build_number)
+    analysis.put()
+
+    culprits, _ = compile_try_job.IdentifyCompileTryJobCulprit(
+        master_name, builder_name, build_number, try_job_id, compile_result)
+    self.assertEqual(culprits, {})
+
+  def testIdentifyCompileTryJobCulpritNoResult(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 1
+    try_job_id = '1'
+    compile_result = None
+
+    self._CreateEntities(
+        master_name,
+        builder_name,
+        build_number,
+        try_job_id,
+        try_job_status=analysis_status.RUNNING,
+        compile_results=[compile_result])
+    analysis = WfAnalysis.Create(master_name, builder_name, build_number)
+    analysis.put()
+
+    culprits, _ = compile_try_job.IdentifyCompileTryJobCulprit(
+        master_name, builder_name, build_number, try_job_id, compile_result)
+    self.assertIsNone(culprits)
