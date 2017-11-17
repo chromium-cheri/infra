@@ -217,7 +217,7 @@ func pollProject(c context.Context, triciumProject, instance, gerritProject stri
 	//
 	// Running after the transaction because each seen change will result in one
 	// enqueued task and there is a limit on the number of action in a transaction.
-	return enqueueAnalyzeRequests(c, triciumProject, diff)
+	return enqueueAnalyzeRequests(c, triciumProject, instance, gerritProject, diff)
 }
 
 // extractUpdates extracts change updates.
@@ -293,7 +293,7 @@ func extractUpdates(c context.Context, p *Project, changes []gr.ChangeInfo) ([]g
 }
 
 // enqueueAnalyzeRequests enqueues Analyze requests for the provided Gerrit changes.
-func enqueueAnalyzeRequests(ctx context.Context, project string, changes []gr.ChangeInfo) error {
+func enqueueAnalyzeRequests(ctx context.Context, triciumProject, gerritHost, gerritProject string, changes []gr.ChangeInfo) error {
 	logging.Debugf(ctx, "Enqueue Analyze requests for %d changes", len(changes))
 	if len(changes) == 0 {
 		return nil
@@ -309,14 +309,14 @@ func enqueueAnalyzeRequests(ctx context.Context, project string, changes []gr.Ch
 		// Sorting files to account for random enumeration in go maps.
 		// This is to get consistent behavior for the same input.
 		sort.Strings(paths)
-		// TODO(emso): Mapping between Gerrit project name and that used in Tricium?
 		req := &tricium.AnalyzeRequest{
-			Project:  project,
+			Project:  triciumProject,
 			GitRef:   c.Revisions[c.CurrentRevision].Ref,
 			Paths:    paths,
 			Consumer: tricium.Consumer_GERRIT,
 			GerritDetails: &tricium.GerritConsumerDetails{
-				Project:  project,
+				Host:     gerritHost,
+				Project:  gerritProject,
 				Change:   c.ID,
 				Revision: c.CurrentRevision,
 			},
