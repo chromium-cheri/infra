@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b1ca851_37917094",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-11-17T15:18:30Z",
+      "side": 1,
+      "message": "In this CL or a followup, can you introduce a new file autolink_constants.py and move the regexes there?  The reason is that I like all the servlets and features to be able to import any *_helpers.py file without circular imports.  I just clarified that guideline in go/monorail-src-org.",
+      "revId": "74c838fb9b0ea55694602c4a80358ac93d65c099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
