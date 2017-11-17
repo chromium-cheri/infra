@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "b95627b0_aa5654f6",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-17T04:29:42Z",
+      "side": 1,
+      "message": "break into next line.\n\nCurious: is this due to auto-format?",
+      "range": {
+        "startLine": 494,
+        "startChar": 15,
+        "endLine": 494,
+        "endChar": 43
+      },
+      "revId": "7784ce4fea0ef5bc2b0645c7fc9d743dd51303b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "938d406d_b51ac636",
         "filename": "appengine/findit/templates/flake/result.html",
         "patchSetId": 8
@@ -117,6 +140,29 @@
     },
     {
       "key": {
+        "uuid": "7d34602f_ae80700e",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-17T04:29:42Z",
+      "side": 1,
+      "message": "Thinking more, is it possible to merge the regression range and the analysis status into one?\n\nIf regression range analysis is pending/running, show \"Regression range: in progress\".\nIf regression range analysis is completed, show \"Regression range: N/A\" (not reproducible) or \"Regression range: \u003ca\u003er123:r345\u003c/a\u003e (confidence: 68%)\".\n\nWe could do the same for culprit.\nWDYT?",
+      "range": {
+        "startLine": 68,
+        "startChar": 10,
+        "endLine": 75,
+        "endChar": 15
+      },
+      "revId": "7784ce4fea0ef5bc2b0645c7fc9d743dd51303b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2259617_2a0f14c0",
         "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
         "patchSetId": 8
@@ -133,6 +179,144 @@
         "startChar": 14,
         "endLine": 102,
         "endChar": 19
+      },
+      "revId": "7784ce4fea0ef5bc2b0645c7fc9d743dd51303b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39c2344b_63b3592c",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-17T04:29:42Z",
+      "side": 1,
+      "message": "If there is a filed bug, we could show it directly. Seem no need to nested either.",
+      "range": {
+        "startLine": 104,
+        "startChar": 14,
+        "endLine": 112,
+        "endChar": 56
+      },
+      "revId": "7784ce4fea0ef5bc2b0645c7fc9d743dd51303b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b655268_a4cade1f",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-17T04:29:42Z",
+      "side": 1,
+      "message": "https://",
+      "range": {
+        "startLine": 181,
+        "startChar": 46,
+        "endLine": 181,
+        "endChar": 56
+      },
+      "revId": "7784ce4fea0ef5bc2b0645c7fc9d743dd51303b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af30d13c_fbfeb1b5",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-17T04:29:42Z",
+      "side": 1,
+      "message": "I think we\u0027d better use commit positions instead of git hash here. Git hash is not readable.",
+      "range": {
+        "startLine": 208,
+        "startChar": 10,
+        "endLine": 210,
+        "endChar": 49
+      },
+      "revId": "7784ce4fea0ef5bc2b0645c7fc9d743dd51303b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a5d417f_806cca35",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-test-info-demo.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-17T04:29:42Z",
+      "side": 1,
+      "message": "Not used.",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "7784ce4fea0ef5bc2b0645c7fc9d743dd51303b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1d1e049_27702233",
+        "filename": "appengine/findit/ui/elements/components/expandable-card-demo.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-17T04:29:42Z",
+      "side": 1,
+      "message": "nit: align",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 5
+      },
+      "revId": "7784ce4fea0ef5bc2b0645c7fc9d743dd51303b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa8cc2f2_ee21f3eb",
+        "filename": "appengine/findit/ui/elements/components/expandable-card.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-17T04:29:42Z",
+      "side": 1,
+      "message": "nit: order",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
       },
       "revId": "7784ce4fea0ef5bc2b0645c7fc9d743dd51303b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
