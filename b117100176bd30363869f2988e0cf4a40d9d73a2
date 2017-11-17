@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f7b2971_43f6bafe",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-17T18:05:32Z",
+      "side": 1,
+      "message": "this variables lives for 9 LOCs. Please give a shorter name, e.g. v",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 23
+      },
+      "revId": "b117100176bd30363869f2988e0cf4a40d9d73a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77565bd0_36dc51ea",
+        "filename": "go/src/infra/appengine/luci-migration/app/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-17T18:05:32Z",
+      "side": 1,
+      "message": "please define a minimal pRPC interface to return only the data that we need (is luci prod? what\u0027s the bucket name?). I definitely would like to avoid anyone to grow dependencies on internal datastore schema that this handler essentially returns. This breaks isolation model.",
+      "range": {
+        "startLine": 258,
+        "startChar": 42,
+        "endLine": 258,
+        "endChar": 47
+      },
+      "revId": "b117100176bd30363869f2988e0cf4a40d9d73a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
