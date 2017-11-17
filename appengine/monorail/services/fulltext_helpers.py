@@ -60,6 +60,8 @@ def _BuildFTSCondition(cond, fulltext_fields):
       pattern = '"%s"'
     elif fd.field_id and fd.field_type == tracker_pb2.FieldTypes.STR_TYPE:
       pattern = 'custom_' + str(fd.field_id) + ':"%s"'
+    elif fd.field_id and fd.field_type == tracker_pb2.FieldTypes.URL_TYPE:
+      pattern = fd.field_name + ':"%s"'
     else:
       pattern = 'pylint does not handle else-continue'
       continue  # This issue field is searched via SQL.
