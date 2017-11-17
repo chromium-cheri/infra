@@ -15,6 +15,7 @@
 package storage
 
 import (
+	"encoding/json"
 	"fmt"
 	"time"
 
@@ -30,10 +31,10 @@ import (
 // It does not answer *why* it is incorrect/slow.
 // For such lower level details, see BuilderMigrationDetails entity.
 type BuilderMigration struct {
-	AnalysisTime time.Time // when migrated was evaluated
-	Status       MigrationStatus
-	Correctness  float64 // 1 means correct. <1 means incorrect
-	Speed        float64 // 1 means as fast. <1 means slower. >1 means faster.
+	AnalysisTime time.Time       `json:"analysis_time"` // when migrated was evaluated
+	Status       MigrationStatus `json:"status"`
+	Correctness  float64         `json:"correctness"` // 1 means correct. <1 means incorrect
+	Speed        float64         `json:"speed"`       // 1 means as fast. <1 means slower. >1 means faster.
 }
 
 // MigrationStatus describes a status of a builder migration at the highest
@@ -82,6 +83,11 @@ func (s MigrationStatus) String() string {
 	default:
 		panic(fmt.Errorf("invalid migration status %d", s))
 	}
+}
+
+// MarshalJSON implements json.Marshaller
+func (s MigrationStatus) MarshalJSON() ([]byte, error) {
+	return json.Marshal(s.String())
 }
 
 // BuilderMigrationDetails describes a status of a builder migration at the low

@@ -14,4 +14,16 @@
 
 package config
 
+import "encoding/json"
+
 //go:generate cproto
+
+// MarshalJSON implements json.Marshaller
+func (s SchedulingType) MarshalJSON() ([]byte, error) {
+	return json.Marshal(s.String())
+}
+
+// MarshalJSON implements json.Marshaller
+func (o OS) MarshalJSON() ([]byte, error) {
+	return json.Marshal(o.String())
+}

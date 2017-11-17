@@ -255,6 +255,7 @@ func init() {
 	r.GET("/", m, errHandler(handleIndexPage))
 	r.GET("/masters/:master/", m, errHandler(handleMasterPage))
 	r.GET("/masters/:master/builders/:builder/", m, errHandler(handleBuilderPage))
+	r.GET("/masters/:master/builders/:builder/json", m, errHandler(handleBuilderPageJSON))
 	r.POST("/masters/:master/builders/:builder/", mxsrf, errHandler(handleBuilderPagePost))
 
 	http.DefaultServeMux.Handle("/", r)

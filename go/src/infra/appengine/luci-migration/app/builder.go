@@ -15,6 +15,7 @@
 package app
 
 import (
+	"encoding/json"
 	"fmt"
 	"html/template"
 	"net/http"
@@ -38,17 +39,18 @@ import (
 
 const (
 	experimentPercentageFormValueName = "experimentPercentage"
+	luciIsProdFormValueName           = "luciIsProd"
 	changeBuilderSettingsGroup        = "luci-migration-writers"
 )
 
 type builderViewModel struct {
-	Builder *storage.Builder
+	Builder *storage.Builder `json:"builder"`
 
-	StatusKnown       bool
-	StatusClassSuffix string // Bootstrap label class suffix
-	StatusAge         time.Duration
-	StatusOutdated    bool
-	Details           template.HTML
+	StatusKnown       bool          `json:"status_known"`
+	StatusClassSuffix string        `json:"-"` // Bootstrap label class suffix
+	StatusAge         time.Duration `json:"status_age"`
+	StatusOutdated    bool          `json:"status_outdated"`
+	Details           template.HTML `json:"details"`
 }
 
 func parseBuilderIDFromRequest(params *httprouter.Params) (storage.BuilderID, error) {
@@ -83,6 +85,27 @@ func handleBuilderPage(c *router.Context) error {
 	}
 	templates.MustRender(c.Context, c.Writer, "pages/builder.html", templates.Args{"Model": viewModel})
 	return nil
+}
+
+func handleBuilderPageJSON(c *router.Context) error {
+	id, err := parseBuilderIDFromRequest(&c.Params)
+	if err != nil {
+		http.Error(c.Writer, err.Error(), http.StatusBadRequest)
+		return nil
+	}
+
+	viewModel, err := builderPage(c.Context, id)
+	if err == errNotFound {
+		http.NotFound(c.Writer, c.Request)
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+
+	h := c.Writer.Header()
+	h.Add("Content-Type", "application/json")
+	return json.NewEncoder(c.Writer).Encode(viewModel)
 }
 
 func builderPage(c context.Context, id storage.BuilderID) (*builderViewModel, error) {
@@ -151,6 +174,17 @@ func handleBuilderPagePost(c *router.Context) error {
 		return nil
 	}
 
+	var luciIsProd bool
+	switch luciIsProdValue := c.Request.FormValue(luciIsProdFormValueName); luciIsProdValue {
+	case "":
+	case "on":
+		luciIsProd = true
+	default:
+		msg := fmt.Sprintf("invalid %s %q", luciIsProdFormValueName, luciIsProdValue)
+		http.Error(c.Writer, msg, http.StatusBadRequest)
+		return nil
+	}
+
 	notFound := false
 	err = datastore.RunInTransaction(c.Context, func(c context.Context) error {
 		builder := &storage.Builder{ID: id}
@@ -163,6 +197,7 @@ func handleBuilderPagePost(c *router.Context) error {
 			return err
 		default:
 			builder.ExperimentPercentage = percentage
+			builder.LUCIIsProd = luciIsProd
 			return datastore.Put(c, builder)
 		}
 	}, nil)
@@ -178,8 +213,8 @@ func handleBuilderPagePost(c *router.Context) error {
 	default:
 		logging.Infof(
 			c.Context,
-			"updated experiment percentage of %q to %d%% by %q",
-			&id, percentage, auth.CurrentIdentity(c.Context))
+			"updated experiment percentage/prod of %q to %d%%/%t by %q",
+			&id, percentage, luciIsProd, auth.CurrentIdentity(c.Context))
 		http.Redirect(c.Writer, c.Request, c.Request.URL.String(), http.StatusFound)
 		return nil
 	}

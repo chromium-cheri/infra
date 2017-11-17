@@ -42,37 +42,39 @@ func BuilderMasterFilter(c context.Context, q *datastore.Query, master string) *
 
 // Builder is a Buildbot builder that needs to be migrated to LUCI.
 type Builder struct {
-	Kind           string    `gae:"$kind,Builder"`
-	ID             BuilderID `gae:"$id"`
-	SchedulingType config.SchedulingType
-	OS             config.OS
+	Kind           string                `gae:"$kind,Builder" json:"-"`
+	ID             BuilderID             `gae:"$id" json:"id"`
+	SchedulingType config.SchedulingType `json:"scheduling_type"`
+	OS             config.OS             `json:"os"`
 
-	IssueID                 IssueID
-	IssueDescriptionVersion int
+	IssueID                 IssueID `json:"issue_id"`
+	IssueDescriptionVersion int     `json:"-"`
 
-	LUCIBuildbucketBucket string
+	LUCIBuildbucketBucket string `json:"bucket"`
 
-	Migration BuilderMigration
+	Migration BuilderMigration `json:"migration"`
 
-	ExperimentPercentage int
+	ExperimentPercentage int `json:"experiment_percentage"`
 
-	MostRecentNotification Notification
+	MostRecentNotification Notification `json:"most_recent_notification"`
 
-	Expando datastore.PropertyMap `gae:",extra"` // future or deprecated fields
+	LUCIIsProd bool `json:"luci_is_prod"`
+
+	Expando datastore.PropertyMap `gae:",extra" json:"-"` // future or deprecated fields
 }
 
 // Notification contains info about a notification sent about a status change.
 type Notification struct {
-	Time     time.Time // zero, if never sent
-	Status   MigrationStatus
-	TaskName string
+	Time     time.Time       `json:"time"` // zero, if never sent
+	Status   MigrationStatus `json:"status"`
+	TaskName string          `json:"task_name"`
 }
 
 // IssueID globally identifies a Monorail issue.
 type IssueID struct {
-	Hostname string
-	Project  string
-	ID       int
+	Hostname string `json:"hostname"`
+	Project  string `json:"project"`
+	ID       int    `json:"id"`
 }
 
 // URL returns issue URL.
@@ -86,8 +88,8 @@ func (i *IssueID) URL() string {
 
 // BuilderID is a combination of a Buildbot master and builder.
 type BuilderID struct {
-	Master  string // without "master." prefix
-	Builder string
+	Master  string `json:"master"` // without "master." prefix
+	Builder string `json:"builder"`
 }
 
 // String implements fmt.Stringer.
