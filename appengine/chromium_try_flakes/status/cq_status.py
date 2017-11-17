@@ -229,17 +229,23 @@ def parse_cq_data(json_data):
 
     action = fields.get('action')
     if action != 'verifier_jobs_update':
+      logging.info('no verivier jobs to update: %s', action)
       continue
 
     if fields.get('verifier') != 'try job':
+      logging.info('verivier not a try job: %s', fields.get('verifier'))
       continue
 
     # At the moment, much of the parsing logic assumes this is a Chromium
     # tryjob.
-    if fields.get('project') != 'chromium':
+    project = fields.get('project')
+    if project != 'chromium' and project != 'chromium/chromium/src':
+      logging.info('project not chromium: %s', fields.get('project'))
       continue
 
     job_states = fields.get('jobs', {})
+    logging.info('job_states: %d', len(job_states.values()))
+
     for job in itertools.chain.from_iterable(job_states.values()):
       try:
         master = job['master']
@@ -255,6 +261,7 @@ def parse_cq_data(json_data):
         continue
 
       if build_result.isResultPending(result):
+        logging.info('build_result pending: %s', result)
         continue
 
       build_properties = job.get('build_properties')
@@ -263,13 +270,31 @@ def parse_cq_data(json_data):
         parsing_errors.increment_by(1)
         continue
 
+      issue = -1
+      patchset = -1
+      time_started = 0
+
       try:
         buildnumber = get_int_value(build_properties, 'buildnumber')
-        issue = get_int_value(build_properties, 'issue')
-        patchset = get_int_value(build_properties, 'patchset')
-        attempt_start_ts = get_int_value(build_properties, 'attempt_start_ts')
-        time_started = datetime.datetime.utcfromtimestamp(
-            attempt_start_ts / 1000000)
+        if 'patch_issue' in build_properties:
+          issue = get_int_value(build_properties, 'patch_issue')
+        else: 
+          logging.info('no issue')
+          logging.info('build_properties: %s', build_properties)
+
+        if 'patch_set' in build_properties: 
+          patchset = get_int_value(build_properties, 'patch_set')
+        else:
+          logging.info('no patchset')
+
+        if 'attempt_start_ts' in build_properties: 
+          attempt_start_ts = get_int_value(build_properties, 'attempt_start_ts')
+          time_started = datetime.datetime.utcfromtimestamp(
+              attempt_start_ts / 1000000)
+        else:
+          logging.info('no attempt_start_ts')
+
+
       except (ValueError, KeyError):
         logging.warning('Failed to parse build properties', exc_info=True)
         parsing_errors.increment_by(1)
@@ -299,6 +324,7 @@ def parse_cq_data(json_data):
         # multiple times.
         if (previous_run.buildnumber == buildnumber) or \
            (build_run.is_success and previous_run.is_success) :
+          logging.info('duplicate')
           duplicate = True
           break
 
@@ -347,21 +373,23 @@ def fetch_cq_status():
   end = ''
   retry_count = 0
 
-  while True:
+  # cron tasks die with a 500 at 10 minutes.
+  # leave a few seconds to write the FetchStatus back out.
+  start_time = time.time()
+  while time.time() - start_time < 590: 
     if fetch_status:
       if fetch_status.done:
-        logging.info('historical fetching done so fetch latest...')
-        end = str(time_functions.timestamp.utcnow_ts())
-
         last_build_run_seen = BuildRun.query().order(
             -BuildRun.time_finished).fetch(1)
         begin = str(time_functions.timestamp.utctimestamp(
             last_build_run_seen[0].time_finished))
         cursor = ''
+        logging.info('fetch_status done, so using begin = %s', begin)
       else:
         begin = fetch_status.begin
         end = fetch_status.end
         cursor = fetch_status.cursor
+        logging.info('found fetch status: [%s] - [%s]: %s', begin, end, cursor)
     else:
       logging.info('didnt find any historical information. fetching last week')
       begin = str(time_functions.timestamp.utctimestamp(
@@ -412,9 +440,15 @@ def fetch_cq_status():
 
         more = json_result['more']
         cursor = json_result['cursor']
+        res = json_result['results']
+        # Start the next request where this one left off.
+        if len(res) > 0:
+          begin = str(res[-1]['timestamp'])
+          logging.info('setting next begin to %s', begin)
 
         try:
           logging_output = parse_cq_data(json_result)
+          logging.info('logging_output: %s', logging_output)
           if logging_output:
             logging.info('found flakes: ' + ' '.join(logging_output))
         except DeadlineExceededError:
@@ -440,9 +474,15 @@ def fetch_cq_status():
       else:
         requests_metric.increment_by(1, fields={'status': 'success'})
 
+      #@ndb.transactional
+      #def update_fetch_status(fetch_status, more, cursor, begin, end):
+
       if not fetch_status:
+        logging.info('update: creating new fetch_status')
         fetch_status = FetchStatus()
+
       fetch_status.done = not more
+      logging.info('update: fetch_status.done: %s', fetch_status.done)
       if fetch_status.done:
         fetch_status.cursor = ''
         fetch_status.begin = ''
@@ -453,10 +493,16 @@ def fetch_cq_status():
         fetch_status.begin = begin
         fetch_status.end = end
         fetch_status.cursor = cursor
-      fetch_status.put()
 
-      if not more:
+      logging.info('put() fetch_status')
+      fetch_status.put()
+      
+      #update_fetch_status(fetch_status, more, cursor, begin, end)
+
+      if not more or time.time() - start_time > 590:
         return  # finish the cron job and wait for next iteration
     except urllib2.URLError, e:
       requests_metric.increment_by(1, fields={'status': 'fetch_error'})
       logging.warning('Failed to fetch CQ status: %s', e.reason)
+
+
