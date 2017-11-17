@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b65ace8_e5c178cd",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-11-17T18:37:21Z",
+      "side": 1,
+      "message": "Potential point of confusion:\n\n\"Host\" usually does not include the protocol, e.g. \"chromium-review.googlesource.com\". This is what you get from `location.host`, for example.\n\nThe Buildbucket plugin also uses the Gerrit host, and it is stored without the protocol part: https://chromium.googlesource.com/All-Projects/+/config/buildbucket.config\n\nThe term is also used in this way in other places, e.g. https://cs.chromium.org/chromium/src/third_party/depot_tools/git_cl.py?l\u003d2376\n\nHowever, \"host\" is the field name used in the Tricium service config.\n\nIf we do want to include protocol, what do you think about renaming the field to \"origin\"? It might be a bit of a hassle, but it also might avoid some confusion.",
+      "revId": "7a253b410a627628e38a5899bc200a4fb536ffa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

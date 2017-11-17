@@ -193,6 +193,24 @@
       "revId": "3f260ff4c2adf7020d42a440d9bdf8ed9b027ee9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5ecc49d_23d62f4a",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-11-17T18:37:21Z",
+      "side": 1,
+      "message": "Yep, in the plugin we could get it from location.host (or location.origin) by default, and this could be potentially overridden by the plugin config. Buildbucket currently gets the gerrit host from the plugin config.",
+      "parentUuid": "a0983784_b50f4cc3",
+      "revId": "3f260ff4c2adf7020d42a440d9bdf8ed9b027ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
