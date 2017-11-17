@@ -319,7 +319,7 @@ class FieldHelpersTest(unittest.TestCase):
         tracker_pb2.NotifyTriggers.NEVER, 'no_action', 'doc', False)
 
     fv = tracker_bizobj.MakeFieldValue(
-        123, None, None, None, None, 'www.google.com', False)
+        123, None, None, None, None, 'https://www.google.com', False)
     msg = field_helpers._ValidateOneCustomField(
         self.mr, self.services, fd, fv)
     self.assertIsNone(msg)
