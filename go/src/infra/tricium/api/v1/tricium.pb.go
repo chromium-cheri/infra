@@ -439,7 +439,7 @@ func (m *ResultsResponse) GetIsMerged() bool {
 type GerritConsumerDetails struct {
 	// Gerrit project name.
 	//
-	// This value is assume to not include '##'.
+	// This value is assumed to not include '##'.
 	//
 	// This field is required.
 	Project string `protobuf:"bytes,1,opt,name=project" json:"project,omitempty"`

@@ -78,6 +78,7 @@ type AnalyzeRequest struct {
 	Consumer tricium.Consumer
 	// Gerrit details for when the Gerrit reporter is selected.
 	GerritHost     string `gae:",noindex"`
+	GerritProject  string `gae:",noindex"`
 	GerritChange   string `gae:",noindex"`
 	GerritRevision string `gae:",noindex"`
 }
