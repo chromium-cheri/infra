@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b84fdfc6_3875bed1",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-17T22:54:23Z",
+      "side": 1,
+      "message": "Eh, not sure what\u0027s up with this project name thing. Should it only check for the latter now?",
+      "revId": "a5e0433a166bda24cf07046c0ff51ac4ff1d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9621cc86_1cc3e2cd",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-17T22:54:23Z",
+      "side": 1,
+      "message": "Actually seeing quite a few of these. Is there another field we can use? I think there\u0027s one called \u0027requestedAt\u0027 but it\u0027s not *quite* the same as attempt_start_ts when both were present in the examples I checked.",
+      "revId": "a5e0433a166bda24cf07046c0ff51ac4ff1d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
