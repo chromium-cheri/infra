@@ -236,10 +236,13 @@ def parse_cq_data(json_data):
 
     # At the moment, much of the parsing logic assumes this is a Chromium
     # tryjob.
-    if fields.get('project') != 'chromium':
+    project = fields.get('project')
+    if project != 'chromium' and project != 'chromium/chromium/src':
+      logging.info('project not chromium: %s', fields.get('project'))
       continue
 
     job_states = fields.get('jobs', {})
+
     for job in itertools.chain.from_iterable(job_states.values()):
       try:
         master = job['master']
@@ -263,13 +266,31 @@ def parse_cq_data(json_data):
         parsing_errors.increment_by(1)
         continue
 
+      issue = -1
+      patchset = -1
+      time_started = 0
+
       try:
         buildnumber = get_int_value(build_properties, 'buildnumber')
-        issue = get_int_value(build_properties, 'issue')
-        patchset = get_int_value(build_properties, 'patchset')
-        attempt_start_ts = get_int_value(build_properties, 'attempt_start_ts')
-        time_started = datetime.datetime.utcfromtimestamp(
-            attempt_start_ts / 1000000)
+        if 'patch_issue' in build_properties:
+          issue = get_int_value(build_properties, 'patch_issue')
+        else:
+          logging.warning('no issue')
+
+        if 'patch_set' in build_properties:
+          patchset = get_int_value(build_properties, 'patch_set')
+        else:
+          logging.warning('no patchset')
+
+        if 'attempt_start_ts' in build_properties:
+          attempt_start_ts = get_int_value(build_properties, 'attempt_start_ts')
+          time_started = datetime.datetime.utcfromtimestamp(
+              attempt_start_ts / 1000000)
+        else:
+          logging.warning('no attempt_start_ts')
+          continue
+
+
       except (ValueError, KeyError):
         logging.warning('Failed to parse build properties', exc_info=True)
         parsing_errors.increment_by(1)
@@ -350,9 +371,6 @@ def fetch_cq_status():
   while True:
     if fetch_status:
       if fetch_status.done:
-        logging.info('historical fetching done so fetch latest...')
-        end = str(time_functions.timestamp.utcnow_ts())
-
         last_build_run_seen = BuildRun.query().order(
             -BuildRun.time_finished).fetch(1)
         begin = str(time_functions.timestamp.utctimestamp(
@@ -441,7 +459,9 @@ def fetch_cq_status():
         requests_metric.increment_by(1, fields={'status': 'success'})
 
       if not fetch_status:
+        logging.info('update: creating new fetch_status')
         fetch_status = FetchStatus()
+
       fetch_status.done = not more
       if fetch_status.done:
         fetch_status.cursor = ''
@@ -453,6 +473,7 @@ def fetch_cq_status():
         fetch_status.begin = begin
         fetch_status.end = end
         fetch_status.cursor = cursor
+
       fetch_status.put()
 
       if not more:
