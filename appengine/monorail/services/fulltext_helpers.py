@@ -60,6 +60,8 @@ def _BuildFTSCondition(cond, fulltext_fields):
       pattern = '"%s"'
     elif fd.field_id and fd.field_type == tracker_pb2.FieldTypes.STR_TYPE:
       pattern = 'custom_' + str(fd.field_id) + ':"%s"'
+    elif fd.field_id and fd.field_type == tracker_pb2.FieldTypes.URL_TYPE:
+      pattern = fd.field_name + ':"%s"'
     else:
       pattern = 'pylint does not handle else-continue'
       continue  # This issue field is searched via SQL.
@@ -73,7 +75,6 @@ def _BuildFTSCondition(cond, fulltext_fields):
         value = value.replace(':', ' ')
         assert ('"' not in value), 'Value %r has a quote in it' % value
       parts.append(pattern % value)
-
   if parts:
     return neg + '(%s)' % ' OR '.join(parts)
   else:
@@ -91,6 +92,7 @@ def ComprehensiveSearch(fulltext_query, index_name):
     A list of integer issue IIDs or project IDs.
   """
   search_index = search.Index(name=index_name)
+  logging.info(search_index)
 
   try:
     response = search_index.search(search.Query(
@@ -100,6 +102,8 @@ def ComprehensiveSearch(fulltext_query, index_name):
             cursor=search.Cursor())))
   except ValueError as e:
     raise query2ast.InvalidQueryError(e.message)
+  logging.info(fulltext_query)
+  logging.info(response)
 
   logging.info('got %d initial results', len(response.results))
   ids = [int(result.doc_id) for result in response]
@@ -119,4 +123,5 @@ def ComprehensiveSearch(fulltext_query, index_name):
     ids.extend(int(result.doc_id) for result in response)
 
   logging.info('FTS result ids %d', len(ids))
+
   return ids

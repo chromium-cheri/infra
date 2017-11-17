@@ -270,7 +270,6 @@ def SearchIssueFullText(project_ids, query_ast_conj, shard_id):
       query_ast_conj, ISSUE_FULLTEXT_FIELDS)
   if fulltext_query is None:
     return None, False
-
   if project_ids:
     project_clause = ' OR '.join(
         'project_id:%d' % pid for pid in project_ids)
