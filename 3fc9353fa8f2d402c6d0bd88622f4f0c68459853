@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2320e913_207f311f",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-18T00:28:00Z",
+      "side": 1,
+      "message": "It might be nice to have a bit more explanation as to why this whole process is here and when you can remove it.",
+      "revId": "3fc9353fa8f2d402c6d0bd88622f4f0c68459853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9546f60_92e2b549",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-18T00:28:00Z",
+      "side": 1,
+      "message": "Is this still needed? I thought you wanted this information for analysis, in which case the event table should be enough.",
+      "revId": "3fc9353fa8f2d402c6d0bd88622f4f0c68459853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5cbc7ae_87ebdadf",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-18T00:28:00Z",
+      "side": 1,
+      "message": "LResult? It\u0027s not clear to me what the \"L\" is. Maybe QueryResult or even just \"Result\" since it\u0027s inline?",
+      "range": {
+        "startLine": 266,
+        "startChar": 6,
+        "endLine": 266,
+        "endChar": 13
+      },
+      "revId": "3fc9353fa8f2d402c6d0bd88622f4f0c68459853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ac3419_d55bc2b0",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-18T00:28:00Z",
+      "side": 1,
+      "message": "This indentation is kinda funky. Also this might be a nit-pick, but CAPS for SQL?",
+      "range": {
+        "startLine": 274,
+        "startChar": 3,
+        "endLine": 279,
+        "endChar": 44
+      },
+      "revId": "3fc9353fa8f2d402c6d0bd88622f4f0c68459853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "057d23f7_dfd7e331",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-18T00:28:00Z",
+      "side": 1,
+      "message": "Can you return an error here?",
+      "range": {
+        "startLine": 87,
+        "startChar": 14,
+        "endLine": 87,
+        "endChar": 17
+      },
+      "revId": "3fc9353fa8f2d402c6d0bd88622f4f0c68459853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
