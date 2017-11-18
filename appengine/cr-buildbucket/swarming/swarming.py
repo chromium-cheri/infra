@@ -317,6 +317,42 @@ def apply_if_tags(task):
 
 
 @ndb.tasklet
+def _make_runtime_properties(builder_cfg, build_properties):
+  """Creates the $recipe_engine/runtime JSON object, depending on the migration
+  status of the builder.
+
+  Returns:
+    A dict with 'is_experimental' and 'is_luci' booleans.
+
+  Raises:
+    errors.InvalidInputError if we couldn't fetch the migration status from the
+      migration host.
+  """
+  ret = {'is_experimental': False, 'is_luci': True}
+
+  migration_host = builder_cfg.luci_migration_host
+  if not migration_host:
+    raise ndb.Return(ret)
+
+  master = build_properties.get('mastername')
+  if not master:
+    raise ndb.Return(ret)
+
+  url = 'https://%s/masters/%s/builders/%s/?format=json' % (
+    migration_host, master, builder_cfg.name)
+
+  result = yield ndb.get_context().urlfetch(url)
+  if result.status_code == 200:
+    obj = json.loads(result.content)
+    ret['is_experimental'] = not bool(obj.get('luci_is_prod', False))
+    raise ndb.Return(ret)
+
+  raise errors.InvalidInputError(
+    'failed to fetch migration status (%d): %r' % (
+      result.status_code, result.content))
+
+
+@ndb.tasklet
 def _create_task_def_async(
     swarming_cfg, builder_cfg, build, build_number, settings, fake_build):
   """Creates a swarming task definition for the |build|.
@@ -414,6 +450,12 @@ def _create_task_def_async(
     # Properties specified in build parameters must override any values derived
     # by swarmbucket.
     build_properties.update(build.parameters.get(PARAM_PROPERTIES) or {})
+
+    # If the user already specified $recipe_engine/runtime, then don't attempt
+    # to fill it in.
+    if '$recipe_engine/runtime' not in build_properties:
+      build_properties['$recipe_engine/runtime'] = (
+        yield _make_runtime_properties(builder_cfg, build_properties))
 
     task_template_params.update({
       'repository': builder_cfg.recipe.repository,

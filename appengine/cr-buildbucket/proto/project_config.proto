@@ -238,6 +238,20 @@ message Builder {
   // (see also http://docs.buildbot.net/0.8.9/manual/cfg-properties.html#interpolate)
   // but are currently against complicating config with this.
   optional google.protobuf.BoolValue auto_builder_dimension = 13;
+  // Swarming-only: If set, and if the builder has a 'mastername' property,
+  // buildbucket will talk to this server (e.g. "luci-migration.appspot.com")
+  // and query to see if "LUCI is Prod" for this master/builder pair. It assumes
+  // that the buildername in LUCI matches the buildername in buildbot.
+  //
+  // If "LUCI is Prod", or if this option is unset, buildbucket will set the
+  // properties:
+  //
+  //   "$recipe_engine/runtime" = {"is_experimental": false, "is_luci": true}
+  //
+  // Otherwise it will set the properties:
+  //
+  //   "$recipe_engine/runtime" = {"is_experimental": true, "is_luci": true}
+  optional string luci_migration_host = 14;
 }
 
 // Configuration of buildbucket-swarming integration for one bucket.

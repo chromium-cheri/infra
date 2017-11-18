@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 import base64
+import collections
 import contextlib
 import datetime
 import json
@@ -12,6 +13,7 @@ from components import utils
 utils.fix_protobuf_package()
 
 from google import protobuf
+from google.appengine.api import urlfetch_errors
 
 from components import auth
 from components import net
@@ -32,6 +34,85 @@ import model
 
 LINUX_CHROMIUM_REL_NG_CACHE_NAME = (
     'builder_980988014eb33bf5578a0f44e123402888e39083523bfd9214fea0c8a080db17')
+
+
+def NDBUrlFetchSideEffect(method_url_to_response):
+  """Takes a dict of (method, url) -> {attributes_for_response}.
+
+  Non-exception supported attributes are:
+    * content (str) - default '' - The string content of the response body.
+    * status_code (int) - default 200 - The HTTP status code of the response.
+    * headers (dict[string, list[string]]) - default {} - The HTTP response
+      headers.
+
+  To raise an exception, set the attributes to {"raise": ExceptionInstance}. See
+  `google.appengine.api.urlfetch_errors` to raise convincing error types.
+
+  Unmocked method/url pairs will return a generic 404 response.
+
+  Example:
+
+    @mock.patch('google.appengine.ext.ndb.Context.urlfetch')
+    def test_thing(self, urlfetch):
+      urlfetch.side_effect = NDBUrlFetchSideEffect({
+        ("GET", "https://example.com"): {
+          "status_code": 200,
+          "content": "99 bottles of beer on the wall",
+          "headers": {
+            "Some-Header": ["A value"],
+          },
+        },
+        ("GET", "https://example.com/beer"): {
+          "status_code": 404,
+        },
+        ("GET", "https://example.com/on"): {
+          "raise": urlfetch_errors.DNSLookupFailedError('bad domain'),
+        },
+      })
+  """
+  # This matches the documented return type of urlfetch.
+  retType = collections.namedtuple('mockURLFetchResponse',
+                                   'content status_code headers')
+
+  # We have this signature on _side_effect to excatly match
+  # ndb.Context.urlfetch's signature.
+  #
+  # pylint: disable=unused-argument
+  # pylint: disable=dangerous-default-value
+  def _side_effect(url, payload=None, method=1, headers={},
+                   allow_truncated=False, follow_redirects=True, deadline=None,
+                   validate_certificate=None):
+    if method == 1:
+      method = "GET"
+    data = method_url_to_response.get((method, url))
+    if data is None:
+      return future(retType(
+        content = '404 Page Not Found (default mock)',
+        status_code = 404,
+        headers = {},
+      ))
+
+    data = dict(data)
+
+    exp = data.pop('raise', None)
+    if exp is not None:
+      raise exp
+
+    ret = retType(
+      content = data.pop('content', ''),
+      status_code = data.pop('status_code', 200),
+      headers = data.pop('headers', {}),
+    )
+
+    if len(data) != 0:
+      raise Exception(
+        '[MOCK ERROR]: Found extra keys in mock for (%r, %r): %r'
+        % (method, url, data.keys()))
+
+    return future(ret)
+
+  return _side_effect
+
 
 
 class BaseTest(testing.AppengineTestCase):
@@ -285,6 +366,48 @@ class SwarmingTest(BaseTest):
       {'key': 'pool', 'value': 'Chrome'},
     ]))
 
+  @mock.patch('google.appengine.ext.ndb.Context.urlfetch')
+  def test_make_runtime_properties(self, urlfetch):
+    make = lambda *a: swarming._make_runtime_properties(*a).get_result()
+    urlfetch.side_effect = NDBUrlFetchSideEffect({
+      ('GET', 'https://example.com/masters/M/builders/B/?format=json'): {
+        'content': json.dumps({'luci_is_prod': True, 'bucket': 'fake.bucket'}),
+      },
+      ('GET', 'https://example.com/masters/Nope/builders/B/?format=json'): {
+        'content': json.dumps({'luci_is_prod': False, 'bucket': 'fake.bucket'}),
+      },
+      ('GET', 'https://example.com/masters/Boom/builders/B/?format=json'): {
+        'raise': urlfetch_errors.DNSLookupFailedError('bad domain'),
+      },
+    })
+    builder_cfg = project_config_pb2.Builder()
+    builder_cfg.name = "B"
+
+    # if no luci_migration_host is set, we bail early
+    self.assertEqual(make(builder_cfg, {"mastername": "Doesn't Matter"}),
+                     {'is_experimental': False, 'is_luci': True})
+
+    builder_cfg.luci_migration_host = "example.com"
+
+    # standard lookup cases
+    self.assertEqual(make(builder_cfg, {"mastername": "M"}),
+                     {'is_experimental': False, 'is_luci': True})
+    self.assertEqual(make(builder_cfg, {"mastername": "Nope"}),
+                     {'is_experimental': True, 'is_luci': True})
+
+    # No mastername skips lookup, even if there's a migration host.
+    self.assertEqual(make(builder_cfg, {}),
+                     {'is_experimental': False, 'is_luci': True})
+
+    # 404 results in InvalidInputError.
+    with self.assertRaises(errors.InvalidInputError):
+      make(builder_cfg, {"mastername": "Bad"})
+
+    # Other exceptions pass-through.
+    with self.assertRaises(urlfetch_errors.DNSLookupFailedError):
+      make(builder_cfg, {"mastername": "Boom"})
+
+
   def test_create_task_async(self):
     self.patch(
         'components.auth.get_current_identity', autospec=True,
@@ -380,6 +503,10 @@ class SwarmingTest(BaseTest):
             'predefined-property': 'x',
             'predefined-property-bool': True,
             'repository': 'https://chromium.googlesource.com/chromium/src',
+            '$recipe_engine/runtime': {
+              'is_experimental': False,
+              'is_luci': True,
+            },
           }, sort_keys=True),
           '-logdog-project', 'chromium',
         ],
@@ -563,6 +690,10 @@ class SwarmingTest(BaseTest):
                 'id': '1',
                 'tags': [],
               },
+            },
+            '$recipe_engine/runtime': {
+              'is_experimental': False,
+              'is_luci': True,
             },
             'build_id': 'buildbucket/cr-buildbucket.appspot.com/1',
             'buildername': 'linux_chromium_rel_ng',
