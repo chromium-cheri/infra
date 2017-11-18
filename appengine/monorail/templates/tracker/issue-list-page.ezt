@@ -72,6 +72,15 @@ runOnLoad(function() {
          [# TODO: _TKR_syncStarIcons() when issue peek is re-implemented.]
      });
    }
+
+   let openCustomFieldURLElements = document.getElementsByClassName("openCustomFieldURL");
+   for (let i = 0; i < openCustomFieldURLElements.length; ++i) {
+     let element =   openCustomFieldURLElements[[]i];
+     element.addEventListener('click', function (event) {
+       event.stopPropagation();
+       _openCustomFieldURL(event.target.getAttribute("url-value"));
+     });
+   }
 });
 </script>
 [end]
