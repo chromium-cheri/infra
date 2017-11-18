@@ -34,6 +34,8 @@ runOnLoad(function() {
     var target = event.target;
     if (target.classList.contains("label"))
       return;
+    if (target.classList.contains("openCustomFieldURL'))
+       return;
     if (target.classList.contains("rowwidgets") || target.parentNode.classList.contains("rowwidgets"))
       return;
     while (target && target.tagName != "TR") target = target.parentNode;
