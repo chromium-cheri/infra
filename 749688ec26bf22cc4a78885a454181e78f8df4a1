@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36cab592_70f3357a",
+        "filename": "appengine/monorail/static/js/tracker/tracker-nav.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-11-18T02:35:36Z",
+      "side": 1,
+      "message": "Why change the scheme?",
+      "revId": "749688ec26bf22cc4a78885a454181e78f8df4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11cd3e40_e41de86c",
+        "filename": "appengine/monorail/templates/tracker/issue-list-body.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-11-18T02:35:36Z",
+      "side": 1,
+      "message": "Why not use an \u003ca\u003e tag to make it a real link?  If you do, include rel\u003d\"nofollow\".",
+      "revId": "749688ec26bf22cc4a78885a454181e78f8df4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
