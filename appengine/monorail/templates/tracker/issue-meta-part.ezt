@@ -109,9 +109,15 @@
         <td align="left" valign="top" width="100%">
           [if-any issue.fields.values issue.fields.derived_values]
             [for issue.fields.values]
-              <a href="list?q=[issue.fields.field_name]=&quot;[format "url"][issue.fields.values.val][end]&quot;" class="fieldvalue"
-                      title="[issue.fields.values.val] [if-any issue.fields.values.docstring]= [end][issue.fields.values.docstring]">[issue.fields.values.val]</a
-               >[if-index issue.fields.values last][if-any issue.fields.derived_values],[end][else],[end]
+              [is issue.fields.field_def.type_name "URL_TYPE"]
+                <span class="openCustomFieldURL fakelink" url-value="[issue.fields.values.val]">[issue.fields.values.val]</span>
+              [else]
+                <a href="list?q=[issue.fields.field_name]=&quot;[format "url"][issue.fields.values.val][end]&quot;"
+                    class="fieldvalue" title="[issue.fields.values.val] [if-any issue.fields.values.docstring]= [end]
+                    [issue.fields.values.docstring]">[issue.fields.values.val]
+                </a>
+              [end]
+              [if-index issue.fields.values last][if-any issue.fields.derived_values],[end][else],[end]
             [end]
             [for issue.fields.derived_values]
               <a href="list?q=[issue.fields.field_name]=&quot;[format "url"][issue.fields.derived_values.val][end]&quot;" class="fieldvalue"
@@ -322,6 +328,14 @@ runOnLoad(function() {
     CreateNewHotlistWithIssues(onResponseUpdateUI, [[]"[issue.project_name]:[issue.local_id]"])
   });
   [end]
+
+  let openCustomFieldURLElements = document.getElementsByClassName("openCustomFieldURL");
+  for (let i = 0; i < openCustomFieldURLElements.length; ++i) {
+    let element =   openCustomFieldURLElements[[]i];
+    element.addEventListener('click', function(event) {
+      _openCustomFieldURL(event.target.getAttribute('url-value'));
+    });
+  }
 
 });
 </script>

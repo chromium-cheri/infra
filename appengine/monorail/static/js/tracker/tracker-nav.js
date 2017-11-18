@@ -183,3 +183,12 @@ function TKR_sortUp(colname) {
 function TKR_sortDown(colname) {
   TKR_addSort(colname, true);
 }
+
+/** Open a url_type custom field link. */
+function TKR_openCustomFieldURL(url) {
+  if  (!url.startsWith('http')) {
+    window.open(`//${url}`);
+  } else {
+    window.open(url);
+  }
+}
