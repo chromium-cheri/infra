@@ -106,6 +106,7 @@ _ctxResultsPerPage = undefined;
 _filterTo = TKR_filterTo;
 _sortUp = TKR_sortUp;
 _sortDown = TKR_sortDown;
+_openCustomFieldURL = TKR_openCustomFieldURL;
 
 _closeAllPopups = TKR_closeAllPopups;
 _closeSubmenus = TKR_closeSubmenus;
