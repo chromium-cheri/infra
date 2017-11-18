@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13a89288_49fdbd26",
+        "filename": "go/src/infra/tools/led/cmd_get_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-11-18T02:56:06Z",
+      "side": 1,
+      "message": "document the forms that this can have in the help text here somewhere (maybe LongDesc)",
+      "range": {
+        "startLine": 27,
+        "startChar": 25,
+        "endLine": 27,
+        "endChar": 45
+      },
+      "revId": "3d758d2734adb25f8e00c0490e0dae2878f96d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
