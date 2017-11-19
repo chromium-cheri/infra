@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b6f4791_bf4e4cd1",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-19T03:23:10Z",
+      "side": 1,
+      "message": "it might be unclear to a reader whether this will be set if luci_migration_host is unspecified. Please make sure it is clear\n\nstepping back, \"$recipe_engine\".is_luci is not specific to this field and we will pass it unconditionally, so it is better to explain it in go/swarmbucket. And then here we can simply say that if \u003cluci isn\u0027t prod according to migration app\u003e, then the value \"$recipe_engine\".is_experimental we pass is true",
+      "range": {
+        "startLine": 249,
+        "startChar": 6,
+        "endLine": 249,
+        "endChar": 77
+      },
+      "revId": "626d16ba5e9f0255065aacea34103da741b9ee9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b28b43aa_3080e7f7",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-19T03:23:10Z",
+      "side": 1,
+      "message": "nit: buildbucket code base uses one line for the first paragraph in docstring. This part can be moved into the \"details\" of the docstring",
+      "range": {
+        "startLine": 321,
+        "startChar": 51,
+        "endLine": 322,
+        "endChar": 24
+      },
+      "revId": "626d16ba5e9f0255065aacea34103da741b9ee9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f68e2cb2_b78d3247",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-19T03:23:10Z",
+      "side": 1,
+      "message": "it is not input\u0027s fault that we received http 500 from migration app. Stepping back, putting migration app on the critical code path is a bit scary. Let\u0027s complain in the logs using logging.exception and treat the build as experimental. When we migrate a builder, we will set luci_migration_host to \"\".",
+      "revId": "626d16ba5e9f0255065aacea34103da741b9ee9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dc154be_23618f2f",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-19T03:23:10Z",
+      "side": 1,
+      "message": "+2 space indent",
+      "revId": "626d16ba5e9f0255065aacea34103da741b9ee9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dec4e2a3_4f162c46",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-19T03:23:10Z",
+      "side": 1,
+      "message": "buildbucket uses components.net for requests\nplease use net.json_request_async",
+      "revId": "626d16ba5e9f0255065aacea34103da741b9ee9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b78a793_52d15fab",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-19T03:23:10Z",
+      "side": 1,
+      "message": "migration app will return 404 if it does not know about the builder (master is not configured or it is a new builder that migration app didn\u0027t discover yet) in which case I think we want experimental to be True (because FWIU setting luci_migration_host implies that the builder is experimental unless migration app explicitly says otherwise)",
+      "revId": "626d16ba5e9f0255065aacea34103da741b9ee9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e5ac9b4_30f42046",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-19T03:23:10Z",
+      "side": 1,
+      "message": "unnecessary",
+      "range": {
+        "startLine": 347,
+        "startChar": 60,
+        "endLine": 347,
+        "endChar": 67
+      },
+      "revId": "626d16ba5e9f0255065aacea34103da741b9ee9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f32010bb_d874089f",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-19T03:23:10Z",
+      "side": 1,
+      "message": "+2 space indent",
+      "range": {
+        "startLine": 458,
+        "startChar": 6,
+        "endLine": 458,
+        "endChar": 8
+      },
+      "revId": "626d16ba5e9f0255065aacea34103da741b9ee9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e2aad2f_e34a624e",
+        "filename": "appengine/cr-buildbucket/swarming/test/swarming_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-19T03:23:10Z",
+      "side": 1,
+      "message": "see L141",
+      "revId": "626d16ba5e9f0255065aacea34103da741b9ee9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
