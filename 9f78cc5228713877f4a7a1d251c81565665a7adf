@@ -33,6 +33,24 @@
       "revId": "9f78cc5228713877f4a7a1d251c81565665a7adf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86287cab_37e8544e",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-19T22:13:30Z",
+      "side": 1,
+      "message": "except discovery_service\u003dTrue should be default.\n\nSince this will be the typical usage, please also implement a shortcut:\n\n  return prpc.get_routes([AccessServicer()])\n\nAlso I am not sure I understand why a pRPC Server is called grpc.Server. I find it confusing. I think it should be prpc.Server (because it is a pRPC Server, not gRPC server)",
+      "parentUuid": "cca037b7_5bd7c059",
+      "revId": "9f78cc5228713877f4a7a1d251c81565665a7adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
