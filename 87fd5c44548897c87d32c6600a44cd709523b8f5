@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8df45d3_455e5b34",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-19T19:42:56Z",
+      "side": 1,
+      "message": "this is smart, but could be more readable. Specifically, it reads weird that try..except block contains code that almost cannot fail. It think it would be more readable and more concise at the same time to do\n\nif migraiton_host and master:\n  try:\n    ..\n\nraise ndb.Return(ret)",
+      "range": {
+        "startLine": 335,
+        "startChar": 6,
+        "endLine": 335,
+        "endChar": 12
+      },
+      "revId": "87fd5c44548897c87d32c6600a44cd709523b8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54f17293_11f646a0",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-19T19:42:56Z",
+      "side": 1,
+      "message": "this is kinda of anti-pattern. we should catch only net.Error and optionally its subclasses",
+      "revId": "87fd5c44548897c87d32c6600a44cd709523b8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09d56ee9_f94c295f",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-19T19:42:56Z",
+      "side": 1,
+      "message": "this is not loud enough if we received HTTP 500, i.e. I won\u0027t receive an error report\n\nplease distinguish between net.NotFoundError and net.Error",
+      "range": {
+        "startLine": 344,
+        "startChar": 12,
+        "endLine": 344,
+        "endChar": 19
+      },
+      "revId": "87fd5c44548897c87d32c6600a44cd709523b8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
