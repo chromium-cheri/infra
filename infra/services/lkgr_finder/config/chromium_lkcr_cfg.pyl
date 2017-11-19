@@ -35,11 +35,8 @@
       ],
     },  # chromium.chromiumos
     'chromium.android': {
-      'base_url': 'https://build.chromium.org/p/chromium.android',
-      'builders': [
-        'Android arm Builder (dbg)',
-        'Android ASAN (dbg)',
-      ],
+      'Android arm Builder (dbg)',
+      'Android ASAN (dbg)',
     },  # chromium.android
   },
 }
