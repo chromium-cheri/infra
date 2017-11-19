@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "922dbae3_81b25079",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-19T22:06:46Z",
+      "side": 1,
+      "message": "buildbucket codebase uses \"first docstring statement is one line\" rule\n\npRPC is more of an impl detail than the interface of this function, so it can be moved to another paragraph of this docstring",
+      "revId": "9f78cc5228713877f4a7a1d251c81565665a7adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cca037b7_5bd7c059",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-19T22:06:46Z",
+      "side": 1,
+      "message": "as a user of pRPC, I didn\u0027t expect that I\u0027d have to spell each method manually like this. Please make it so that passing servicer object is sufficient: it has the list of methods, their impl and the descriptor proto. I think the API should be\n\n  server \u003d grpc.Server(discovery_service\u003dTrue)\n  server.add_service(AccessServicer())\n  return server.get_routes()\n\nthis is essentially feedback for https://chromium-review.googlesource.com/c/infra/luci/luci-py/+/772782 too",
+      "revId": "9f78cc5228713877f4a7a1d251c81565665a7adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
