@@ -141,6 +141,24 @@
       "revId": "749688ec26bf22cc4a78885a454181e78f8df4a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d29444c2_9cc3236d",
+        "filename": "appengine/monorail/templates/tracker/issue-list-body.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-11-20T22:25:06Z",
+      "side": 1,
+      "message": "Could the \"http://\" prefix be added in field_helpers.py _ParseOneFieldValue()?",
+      "parentUuid": "5abdae73_727feea5",
+      "revId": "749688ec26bf22cc4a78885a454181e78f8df4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
