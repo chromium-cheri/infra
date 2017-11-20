@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4a207d1_3cda3dde",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-11-20T23:15:57Z",
+      "side": 1,
+      "message": "Style: Function names should start with capital.  And, you need two blank lines before a top-level declaration.  It looks like ValidateCustomFields() is also missing a blank line before it.",
+      "revId": "502f9e628ebbad75144440266755ff38ffdb4ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
