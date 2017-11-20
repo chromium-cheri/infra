@@ -39,6 +39,7 @@ BUILDERS = freeze({
   },
   'WebRTC lkgr finder': {
     'project': 'webrtc',
+    'lkgr_status_gs_path': 'chromium-webrtc/lkgr-status',
     'repo': 'https://webrtc.googlesource.com/src',
     'ref': 'refs/heads/lkgr',
     'gclient_config': 'webrtc',
