@@ -186,6 +186,30 @@
       "revId": "3fc9353fa8f2d402c6d0bd88622f4f0c68459853",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e66acbd_c918eedb",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-20T18:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "057d23f7_dfd7e331",
+      "range": {
+        "startLine": 87,
+        "startChar": 14,
+        "endLine": 87,
+        "endChar": 17
+      },
+      "revId": "3fc9353fa8f2d402c6d0bd88622f4f0c68459853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
