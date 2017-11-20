@@ -764,6 +764,15 @@ def DiffValueLists(new_list, old_list):
 
   return added, removed
 
+def FormatUrlCustomFields(url_values):
+  """Add 'https://' to url_values that don't already contain it."""
+  formatted_url_values = []
+  for url in url_values:
+    if not url.startswith('http'):
+      formatted_url_values.append("https://" + url)
+    else:
+      formatted_url_values.append(url)
+  return formatted_url_values
 
 def MakeFieldAmendment(field_id, config, new_values, old_values=None):
   """Return an amendment showing how an issue's field changed.
@@ -793,6 +802,8 @@ def MakeFieldAmendment(field_id, config, new_values, old_values=None):
           tracker_pb2.FieldID.CUSTOM, '', added, removed,
           custom_field_name=fd.field_name)
     else:
+      if fd.field_type == tracker_pb2.FieldTypes.URL_TYPE:
+        added = FormatUrlCustomFields(added)
       return _PlusMinusAmendment(
           tracker_pb2.FieldID.CUSTOM,
           ['%s' % item for item in added],
@@ -806,6 +817,8 @@ def MakeFieldAmendment(field_id, config, new_values, old_values=None):
           custom_field_name=fd.field_name)
 
     if new_values:
+      if fd.field_type == tracker_pb2.FieldTypes.URL_TYPE:
+        new_values = FormatUrlCustomFields(new_values)
       new_str = ', '.join('%s' % item for item in new_values)
     else:
       new_str = '----'

@@ -59,6 +59,7 @@ var _highlightRowCallback;
 var _floatMetadata;
 var _floatVertically;
 var _allColumnNames;
+var _openCustomFieldURL;
 
 var _setFieldIDs;
 var _selectTemplate;

@@ -52,6 +52,12 @@
          [if-any table_data.cells.align]align="[table_data.cells.align]"[end]
          >[include "../framework/artifact-list-cell-values.ezt"]</td>
      [end]
+
+     [is table_data.cells.type "url"]
+
+     [end]
+
+
     [end]
    <td>&nbsp;</td>
   </tr>

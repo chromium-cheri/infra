@@ -869,6 +869,13 @@ class BizobjTest(unittest.TestCase):
     self.assertItemsEqual([1, 2], added)
     self.assertItemsEqual([8, 8, 9], removed)
 
+  def testFormatUrlCustomFields(self):
+    url_values = ['go/design-doc', 'crbug/234',
+                  'http://google.com', 'https://www.google.com']
+    self.assertEqual(tracker_bizobj.FormatUrlCustomFields(url_values),
+        ['https://go/design-doc', 'https://crbug/234',
+         'http://google.com', 'https://www.google.com'])
+
   def testMakeFieldAmendment_NoSuchFieldDef(self):
     config = tracker_bizobj.MakeDefaultProjectIssueConfig(789)
     with self.assertRaises(ValueError):
@@ -930,6 +937,46 @@ class BizobjTest(unittest.TestCase):
         tracker_bizobj.MakeAmendment(
             tracker_pb2.FieldID.CUSTOM, '', [], [], 'Friend'),
         tracker_bizobj.MakeFieldAmendment(1, config, [], [222L]))
+
+  def testMakeFieldAmendment_SingleValueUrl(self):
+    config = tracker_bizobj.MakeDefaultProjectIssueConfig(789)
+    fd = tracker_pb2.FieldDef(
+        field_id=1, field_name='Design Doc',
+        field_type=tracker_pb2.FieldTypes.URL_TYPE)
+    config.field_defs.append(fd)
+    self.assertEqual(
+        tracker_bizobj.MakeAmendment(
+            tracker_pb2.FieldID.CUSTOM, 'https://www.google.com', [], [],
+            'Design Doc'),
+        tracker_bizobj.MakeFieldAmendment(
+            1, config, ['www.google.com'], ['www.yahoo.com']))
+    self.assertEqual(
+        tracker_bizobj.MakeAmendment(
+            tracker_pb2.FieldID.CUSTOM, '----', [], [], 'Design Doc'),
+        tracker_bizobj.MakeFieldAmendment(
+            1, config, [], ['https://www.google.com']))
+
+  def testMakeFieldAmendment_MultiValueUrl(self):
+     config = tracker_bizobj.MakeDefaultProjectIssueConfig(789)
+     fd = tracker_pb2.FieldDef(
+        field_id=1, field_name='Design Doc', is_multivalued=True,
+        field_type=tracker_pb2.FieldTypes.URL_TYPE)
+     config.field_defs.append(fd)
+     self.assertEqual(
+         tracker_bizobj.MakeAmendment(
+             tracker_pb2.FieldID.CUSTOM,
+             '-https://www.yahoo.com https://www.google.com https://www.go.com',
+             [], [], 'Design Doc'),
+         tracker_bizobj.MakeFieldAmendment(
+             1, config,
+             ['www.google.com', 'www.go.com'], ['https://www.yahoo.com']))
+     self.assertEqual(
+         tracker_bizobj.MakeAmendment(
+             tracker_pb2.FieldID.CUSTOM,
+             '-https://www.google.com -https://www.go.com',
+             [], [], 'Design Doc'),
+         tracker_bizobj.MakeFieldAmendment(
+             1, config, [], ['https://www.google.com', 'https://www.go.com']))
 
   def testMakeFieldClearedAmendment_FieldNotFound(self):
     config = tracker_bizobj.MakeDefaultProjectIssueConfig(789)
