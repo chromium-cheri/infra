@@ -69,6 +69,24 @@
       "revId": "9f78cc5228713877f4a7a1d251c81565665a7adf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e18d59e0_834212d4",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-20T17:31:46Z",
+      "side": 1,
+      "message": "ok, I was hoping we won\u0027t have to generate out code ourselves, but looks like we will have to. But it is not that hard! Here is what we can start with: https://gist.github.com/nodirt/24a14c7c3656dd89dd0e9da1cbecc50f\nif you put this file to your $PATH without .py extension, then\n\n  protoc protoc --prpc-python_out\u003d. access.proto\n\nwill generate access_prpc_pb2.py file with content \"# generated\". The input loop variable there is FileDescriptorProto from https://github.com/google/protobuf/blob/master/src/google/protobuf/descriptor.proto\nThe next step is to read FileDescriptorProto.services and generate something that would be sufficiently describe the service to prpc. \n\nI think a generated file can be as simple as\n\n   \n   from google.protobuf import descriptor_pb2 \n   # for each service:\n   \u003cServieName\u003eServiceDescription \u003d descriptor_pb2.ServiceDescriptionProto()\n   \u003cServieName\u003eServiceDescription.ParseFromString(\u0027\u003cserviceProto.SerializeToString()\u003e\u0027)\n\nand then we will require a service implementation to be declared as\n\n  class AccessServicer(object):\n    \"\"\"...........\"\"\"\n    \n    Description \u003d access_prpc_pb2.AccessServiceDescription\n\nand it will be sufficient for prpc.Server to find all methods",
+      "parentUuid": "a1d360f0_21788116",
+      "revId": "9f78cc5228713877f4a7a1d251c81565665a7adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
