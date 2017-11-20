@@ -10,6 +10,7 @@ import json
 import logging
 import random
 import time
+import re
 import urllib
 from urlparse import urlparse
 import zlib
@@ -76,6 +77,8 @@ TASK_RESULT_URL = 'https://%s/_ah/api/swarming/v1/task/%s/result'
 
 DEFAULT_MINIMUM_NUMBER_AVAILABLE_BOTS = 5
 DEFAULT_MINIMUM_PERCENTAGE_AVAILABLE_BOTS = 0.1
+
+_TASK_ID_REGEX = re.compile("^[a-zA-Z0-9]*$")
 
 
 def _SwarmingHost():
@@ -203,6 +206,46 @@ def GetSwarmingTaskRequest(task_id, http_client):
   return None
 
 
+def _TriggerSwarmingTaskAndVerifyId(url, http_client, post_data=None,
+                                    retries=3):
+  """Trigger a swarming task, comparing the return value to regex.
+
+  Args:
+    url (str): The url to access to trigger the task.
+    http_client (RetryHttpClient): An http client with automatic retry.
+    post_data (str): Data to send to server.
+    retries (int): Number of retries to check regex.
+
+  Returns:
+    (str, dict) task_id and error.
+  """
+  task_id = None
+  more = True
+  tries = 0
+  while more:
+    if tries >= retries:
+      logging.error('task_id %s didn\'t match expected regex', task_id)
+      return None, {
+          'code': UNKNOWN,
+          'message': 'Did not match expected response'
+      }
+
+    response, error = _SendRequestToServer(url, http_client, post_data)
+
+    if error:
+      return None, error
+
+    try:
+      task_id = json.loads(response)['task_id']
+      more = not bool(_TASK_ID_REGEX.match(task_id))
+    except ValueError:
+      logging.info('failed to parse json of %s', response)
+
+    tries += 1
+
+  return task_id, error
+
+
 def TriggerSwarmingTask(request, http_client):
   """Triggers a new Swarming task for the given request.
 
@@ -221,11 +264,11 @@ def TriggerSwarmingTask(request, http_client):
 
   request.tags.extend(['findit:1', 'project:Chromium', 'purpose:post-commit'])
 
-  response_data, error = _SendRequestToServer(NEW_TASK_URL % _SwarmingHost(),
-                                              http_client, request.Serialize())
+  task_id, error = _TriggerSwarmingTaskAndVerifyId(
+      NEW_TASK_URL % _SwarmingHost(), http_client, request.Serialize())
 
   if not error:
-    return json.loads(response_data)['task_id'], None
+    return task_id, None
 
   return None, error
 

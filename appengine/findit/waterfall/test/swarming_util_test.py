@@ -8,6 +8,7 @@ import json
 import logging
 import mock
 import os
+import re
 import urllib
 import zlib
 
@@ -816,6 +817,47 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
         swarming_util._FetchOutputJsonInfoFromIsolatedServer(
             None, self.http_client))
 
+  @mock.patch.object(swarming_util, '_SendRequestToServer')
+  def testTriggerSwarmingTaskWithExpectedResponse(self, mock_request):
+    mock_request.side_effect = [['no task - exception',
+                                 None], ['no task - exception', None],
+                                ['{"task_id": "taskid"}', None]]
+
+    task_id, error = (swarming_util._TriggerSwarmingTaskAndVerifyId(
+        'url', None, None))
+    self.assertEqual('taskid', task_id)
+    self.assertEqual(None, error)
+    self.assertTrue(mock_request.called)
+    self.assertEqual(mock_request.call_count, 3)
+
+  @mock.patch.object(swarming_util, '_SendRequestToServer')
+  def testTriggerSwarmingTaskWithExpectedResponseIfOutOfRetries(
+      self, mock_request):
+    mock_request.side_effect = [
+        ['no task - exception', None],
+        ['no task - exception', None],
+        ['no task - exception', None],
+        ['no task - exception', None],
+    ]
+
+    task_id, error = (swarming_util._TriggerSwarmingTaskAndVerifyId(
+        'url', None, None))
+    self.assertEqual(None, task_id)
+    self.assertEqual({
+        'code': swarming_util.UNKNOWN,
+        'message': 'Did not match expected response'
+    }, error)
+
+  @mock.patch.object(swarming_util, '_SendRequestToServer')
+  def testTriggerSwarmingTaskWithExpectedResponseIfError(self, mock_request):
+    expected_error = {'code': 1, 'message': 'error'}
+    mock_request.return_value = [None, expected_error]
+
+    task_id, error = (swarming_util._TriggerSwarmingTaskAndVerifyId(
+        'url', None))
+    self.assertEqual(None, task_id)
+    self.assertEqual(expected_error, error)
+
   @mock.patch.object(
       RetryHttpClient, 'Get', side_effect=ConnectionClosedError())
   def testSendRequestToServerConnectionClosedError(self, _):
@@ -1619,25 +1661,19 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
   def testIsTestEnabledWhenDisabled(self, isolate_fn):
     test_name = 'test'
     isolate_fn.return_value = {
-      'all_tests': ['a_test', 'test'],
-      'disabled_tests': [test_name]
+        'all_tests': ['a_test', 'test'],
+        'disabled_tests': [test_name]
     }
     self.assertFalse(swarming_util.IsTestEnabled(test_name, 1))
 
   @mock.patch.object(swarming_util, 'GetIsolatedOutputForTask')
   def testIsTestEnabledWhenNotInAllTests(self, isolate_fn):
     test_name = 'test'
-    isolate_fn.return_value = {
-      'all_tests': [],
-      'disabled_tests': [test_name]
-    }
+    isolate_fn.return_value = {'all_tests': [], 'disabled_tests': [test_name]}
     self.assertFalse(swarming_util.IsTestEnabled(test_name, 1))
 
   @mock.patch.object(swarming_util, 'GetIsolatedOutputForTask')
   def testIsTestEnabledWhenEnabled(self, isolate_fn):
     test_name = 'test'
-    isolate_fn.return_value = {
-      'all_tests': ['test'],
-      'disabled_tests': []
-    }
+    isolate_fn.return_value = {'all_tests': ['test'], 'disabled_tests': []}
     self.assertTrue(swarming_util.IsTestEnabled(test_name, 1))
