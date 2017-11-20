@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "e946638f_b171e747",
+        "filename": "appengine/monorail/static/js/tracker/tracker-nav.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2017-11-20T20:08:26Z",
+      "side": 1,
+      "message": "whoops, looks like only https://www.helladope.com doesn\u0027t work for me while the http://... one does work. Nevermind, this is not an issue.",
+      "parentUuid": "81e77302_e49ff184",
+      "revId": "749688ec26bf22cc4a78885a454181e78f8df4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11cd3e40_e41de86c",
         "filename": "appengine/monorail/templates/tracker/issue-list-body.ezt",
         "patchSetId": 8
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Let\u0027s go with option 2: make sure that every URL has a scheme set on input.  That has the advantage that every URL stored in the DB will be fully formed.   The lack of a short display string will be something that we need to resolve before we finish the feature anyway.",
       "parentUuid": "4a2470d4_ef100bfd",
+      "revId": "749688ec26bf22cc4a78885a454181e78f8df4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5abdae73_727feea5",
+        "filename": "appengine/monorail/templates/tracker/issue-list-body.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2017-11-20T20:08:26Z",
+      "side": 1,
+      "message": "I\u0027ll implement option 2 in another CL, rebase, and then come back to this CL.\n\nI\u0027ll make changes to MakeFieldAmendment, ApplyIssueComment, and any relevant mocks and tests. (I don\u0027t see an obvious need to update DeltaUpdateIssues but that may change.)",
+      "parentUuid": "ed436d04_6cad9c87",
       "revId": "749688ec26bf22cc4a78885a454181e78f8df4a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
