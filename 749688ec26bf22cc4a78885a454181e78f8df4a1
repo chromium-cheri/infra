@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "81e77302_e49ff184",
+        "filename": "appengine/monorail/static/js/tracker/tracker-nav.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-11-20T19:18:27Z",
+      "side": 1,
+      "message": "I went to that demo issue and added a URL for \"https://google.com\" and it was clickable and worked for me with no \"connection reset\".",
+      "parentUuid": "d29ebd88_2a51c0e7",
+      "revId": "749688ec26bf22cc4a78885a454181e78f8df4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11cd3e40_e41de86c",
         "filename": "appengine/monorail/templates/tracker/issue-list-body.ezt",
         "patchSetId": 8
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "If someone gives a url_value \u003d \u0027www.google.com\u0027\n\u003ca href\u003d\"www.google.com\"\u003e\u003c/a\u003e would have the href interpreted as a relative link.\n\nI couldn\u0027t do href\u003d\"http://[url_value]\" every time because sometimes url_value may already include \u0027http://\u0027.\n\nI\u0027m not aware of an obvious solution to this.\n\nand I couldn\u0027t figure out a way to check in the ezt template whether or not the url_value string had \u0027http\u0027 in it.\n\nI considered:\n1) adding \u0027http://\u0027 in front of the input in the issue-update-form, so users would never include \u0027http\u0027 when they give a url\n\n- but I thought that might be a little confusing if they want to include a short link (even \n  though it would still work)\n- also I thought it would look odd\n\n2) before saving the url_value, checking if there\u0027s an \u0027http\u0027 and if not, prepending it.\n\n- but since, we don\u0027t have display_strs yet, this means a user could input \u0027go/feature-design\u0027\n  and see the link displayed as \u0027http://go/feature-design\u0027 everywhere, which would be \n  inconsistent and weird.\n\n3) adding a boolean variable in TableCellCustom and in FielValueView like \u0027containshttp\u0027 and \n   check that in ezt before creating the \u003ca\u003e element.\n\n- but thats creating two variables for two different classes that represent the same thing. I \n  thought what I\u0027m doing here would be better since some code is shared.\n\nAlso for options 1 and 2, i think theres a lot of code for creating/updating fields that I would have to touch. I thought it would be better to leave things until right before the links needed to be displayed.",
       "parentUuid": "11cd3e40_e41de86c",
+      "revId": "749688ec26bf22cc4a78885a454181e78f8df4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed436d04_6cad9c87",
+        "filename": "appengine/monorail/templates/tracker/issue-list-body.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-11-20T19:18:27Z",
+      "side": 1,
+      "message": "Let\u0027s go with option 2: make sure that every URL has a scheme set on input.  That has the advantage that every URL stored in the DB will be fully formed.   The lack of a short display string will be something that we need to resolve before we finish the feature anyway.",
+      "parentUuid": "4a2470d4_ef100bfd",
       "revId": "749688ec26bf22cc4a78885a454181e78f8df4a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
