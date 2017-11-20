@@ -34,6 +34,24 @@
       "revId": "7a253b410a627628e38a5899bc200a4fb536ffa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72eda61a_8d0545fd",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-11-20T17:20:30Z",
+      "side": 1,
+      "message": "SGTM.\n\nMaybe there\u0027s an assumption here that one host won\u0027t ever have separate Gerrit instances on http and https, but I think that\u0027s a reasonable assumption...",
+      "parentUuid": "3e502c1b_95351d41",
+      "revId": "7a253b410a627628e38a5899bc200a4fb536ffa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
