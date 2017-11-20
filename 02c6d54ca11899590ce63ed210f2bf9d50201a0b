@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3b17a127_f00bded3",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-20T16:22:47Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "8dee65e9_5d15fa01",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 25
+      },
+      "revId": "02c6d54ca11899590ce63ed210f2bf9d50201a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1fdd6cc8_01410524",
         "filename": "infra/tools/dockerbuild/dockcross.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ee651e88_e32ff0e8",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-20T16:22:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fdd6cc8_01410524",
+      "range": {
+        "startLine": 316,
+        "startChar": 6,
+        "endLine": 317,
+        "endChar": 20
+      },
+      "revId": "02c6d54ca11899590ce63ed210f2bf9d50201a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5dc6580_8c36c3bb",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 1
@@ -59,6 +107,24 @@
       "writtenOn": "2017-10-20T05:06:59Z",
       "side": 1,
       "message": "is this equivalent to\n\nprefix \u003d dx.workrel(tdir, tdir, \u0027prefix\u0027)\n\n?",
+      "revId": "02c6d54ca11899590ce63ed210f2bf9d50201a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e47abc3_9ad667bd",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-20T16:22:47Z",
+      "side": 1,
+      "message": "Yep, replaced.",
+      "parentUuid": "d5dc6580_8c36c3bb",
       "revId": "02c6d54ca11899590ce63ed210f2bf9d50201a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

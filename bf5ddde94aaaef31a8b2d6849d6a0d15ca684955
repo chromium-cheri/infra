@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3aae4ea1_c5012a91",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-20T16:22:47Z",
+      "side": 0,
+      "message": "I removed this method entirely. It wasn\u0027t incorrect though. \"os.sep\" here is part of \"workrel\", and is still used.",
+      "parentUuid": "e43c5edf_edc659f7",
+      "range": {
+        "startLine": 307,
+        "startChar": 33,
+        "endLine": 307,
+        "endChar": 36
+      },
+      "revId": "bf5ddde94aaaef31a8b2d6849d6a0d15ca684955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "356b83b8_eed75457",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2017-10-20T05:06:59Z",
       "side": 0,
       "message": "why did this gone?",
+      "revId": "bf5ddde94aaaef31a8b2d6849d6a0d15ca684955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c64b3dbe_41c71eca",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-20T16:22:47Z",
+      "side": 0,
+      "message": "Since we force a name, turns out we don\u0027t care about any of these. I\u0027ll remove the \"bdist_wheel_opts\" building code too, though.",
+      "parentUuid": "356b83b8_eed75457",
       "revId": "bf5ddde94aaaef31a8b2d6849d6a0d15ca684955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
