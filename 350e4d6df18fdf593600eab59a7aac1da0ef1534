@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f3f1341_1f885b61",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-20T21:50:47Z",
+      "side": 1,
+      "message": "to trigger a swarming task, there must be some payload data. No need to default to None.",
+      "range": {
+        "startLine": 209,
+        "startChar": 63,
+        "endLine": 209,
+        "endChar": 68
+      },
+      "revId": "350e4d6df18fdf593600eab59a7aac1da0ef1534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdeb197f_f6e2a41d",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-20T21:50:47Z",
+      "side": 1,
+      "message": "This is an internal implementation. It is more to retry upon failure in triggering.",
+      "range": {
+        "startLine": 217,
+        "startChar": 40,
+        "endLine": 217,
+        "endChar": 51
+      },
+      "revId": "350e4d6df18fdf593600eab59a7aac1da0ef1534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44709f75_1e1fae46",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-20T21:50:47Z",
+      "side": 1,
+      "message": "maybe just use break in favor of the var \"more\".",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 240,
+        "endChar": 13
+      },
+      "revId": "350e4d6df18fdf593600eab59a7aac1da0ef1534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
