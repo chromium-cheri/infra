@@ -51,6 +51,24 @@
       "revId": "9f78cc5228713877f4a7a1d251c81565665a7adf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1d360f0_21788116",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-20T01:40:46Z",
+      "side": 1,
+      "message": "Regarding having to manually spell this out, this code is normally generated. Because we\u0027re not using the generated code that depends on gRPC, the user is going to have to get this information into the pRPC runtime somehow. I\u0027ll certainly try to improve the ergonomics of that, but it\u0027s still not going going to be as pretty as gRPC (notably, the strings will need to remain... I might be able to get away with it via a subclass and a decorator, though...).\n\nRegarding switching grpc -\u003e prpc, I totally get that. This is based more on how agable originally structured the pRPC code. I\u0027ll change it.",
+      "parentUuid": "86287cab_37e8544e",
+      "revId": "9f78cc5228713877f4a7a1d251c81565665a7adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
