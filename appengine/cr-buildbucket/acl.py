@@ -50,6 +50,41 @@ class Action(messages.Enum):
 
 _action_dict = Action.to_dict()
 
+ACTION_ANNOTATIONS = {
+  Action.ADD_BUILD: ('ADD_BUILD', 'Schedule a build.'),
+  Action.VIEW_BUILD: ('VIEW_BUILD', 'Get information about a build.'),
+  Action.LEASE_BUILD: ('LEASE_BUILD', 'Lease a build for execution.'),
+  Action.CANCEL_BUILD: (
+      'CANCEL_BUILD',
+      'Cancel an existing build. Does not require a lease key.'
+  ),
+  Action.RESET_BUILD: (
+      'RESET_BUILD',
+      'Unlease and reset state of an existing build.'
+  ),
+  Action.SEARCH_BUILDS: (
+      'SEARCH_BUILDS',
+      'Search for builds or get a list of scheduled builds.'
+  ),
+  Action.READ_ACL: ('READ_ACL', 'View bucket ACLs.'),
+  Action.WRITE_ACL: ('WRITE_ACL', 'Change bucket ACLs.'),
+  Action.DELETE_SCHEDULED_BUILDS: (
+    'DELETE_SCHEDULED_BUILDS',
+    'Delete all scheduled builds from a bucket.',
+  ),
+  Action.ACCESS_BUCKET: (
+    'ACCESS_BUCKET',
+    'Know about a bucket\'s existence and read its info.',
+  ),
+  Action.PAUSE_BUCKET: (
+    'PAUSE_BUCKET',
+    'Pause builds for a given bucket.',
+  ),
+  Action.SET_NEXT_NUMBER: (
+    'SET_NEXT_NUMBER',
+    'Set the number for the next build in a builder.',
+  ),
+}
 READER_ROLE_ACTIONS = [
   Action.ACCESS_BUCKET,
   Action.VIEW_BUILD,
@@ -66,6 +101,20 @@ WRITER_ROLE_ACTIONS = SCHEDULER_ROLE_ACTIONS + [
   Action.PAUSE_BUCKET,
   Action.SET_NEXT_NUMBER,
 ]
+ROLE_ANNOTATIONS = {
+  project_config_pb2.Acl.READER: (
+    'READER',
+    'Can do read-only operations, such as search for builds.',
+  ),
+  project_config_pb2.Acl.SCHEDULER: (
+    'SCHEDULER',
+    'Same as READER + can schedule and cancel builds.',
+  ),
+  project_config_pb2.Acl.WRITER: (
+    'WRITER',
+    'Can do all write operations.',
+  ),
+}
 ACTIONS_FOR_ROLE = {
   project_config_pb2.Acl.READER: set(READER_ROLE_ACTIONS),
   project_config_pb2.Acl.SCHEDULER: set(SCHEDULER_ROLE_ACTIONS),
@@ -109,6 +158,32 @@ can_set_next_number = can_fn(Action.SET_NEXT_NUMBER)
 
 ################################################################################
 ## Implementation.
+
+
+@ndb.tasklet
+def get_role_async(bucket):
+  """Returns the roles available for the current identity in |bucket|."""
+  assert bucket
+  errors.validate_bucket_name(bucket)
+
+  if auth.is_admin():
+    raise ndb.Return(project_config_pb2.Acl.WRITER)
+
+  _, bucket_cfg = yield config.get_bucket_async(bucket)
+  identity_str = auth.get_current_identity().to_bytes()
+  # Roles are just numbers, and the higher the number goes the more permissions
+  # the identity has. We exploit this here to get the single maximally
+  # permissive role for the current identity.
+  role = None
+  if bucket_cfg:
+    for rule in bucket_cfg.acls:
+      if rule.role <= role:
+        continue
+      if rule.identity == identity_str:
+        role = rule.role
+      if rule.group and auth.is_group_member(rule.group):
+        role = rule.role
+  raise ndb.Return(role)
 
 
 @ndb.tasklet
