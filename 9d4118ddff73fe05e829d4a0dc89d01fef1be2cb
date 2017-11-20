@@ -1,0 +1,97 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e566fe6_9b0d46f4",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-20T18:04:02Z",
+      "side": 1,
+      "message": "BQ?",
+      "range": {
+        "startLine": 246,
+        "startChar": 10,
+        "endLine": 246,
+        "endChar": 12
+      },
+      "revId": "9d4118ddff73fe05e829d4a0dc89d01fef1be2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2eb351f_2609b061",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-20T18:04:02Z",
+      "side": 1,
+      "message": "Nit: Indentation",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 313,
+        "endChar": 38
+      },
+      "revId": "9d4118ddff73fe05e829d4a0dc89d01fef1be2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3981140_07dff916",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-20T18:04:02Z",
+      "side": 1,
+      "message": "Actually, do you want to get rid of all of this? \n\nIt looks like you\u0027re just logging the write latency. Is that how you want to access that data? Seems like it would be easier to run the query in the bq console.",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 2
+      },
+      "revId": "9d4118ddff73fe05e829d4a0dc89d01fef1be2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9585c89c_6c3a4381",
+        "filename": "go/src/infra/libs/eventupload/eventupload.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-20T18:04:02Z",
+      "side": 1,
+      "message": "Ping",
+      "parentUuid": "057d23f7_dfd7e331",
+      "range": {
+        "startLine": 87,
+        "startChar": 14,
+        "endLine": 87,
+        "endChar": 17
+      },
+      "revId": "9d4118ddff73fe05e829d4a0dc89d01fef1be2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
