@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a348ecbe_7298aec2",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-20T22:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "922dbae3_81b25079",
+      "revId": "9f78cc5228713877f4a7a1d251c81565665a7adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cca037b7_5bd7c059",
         "filename": "appengine/cr-buildbucket/access/api.py",
         "patchSetId": 1
@@ -87,6 +105,24 @@
       "revId": "9f78cc5228713877f4a7a1d251c81565665a7adf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffb49ec6_acd834e2",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-20T22:12:10Z",
+      "side": 1,
+      "message": "Done, its a bit different from what you wrote (\"String\" really means bytes... sigh.) but it should work.",
+      "parentUuid": "e18d59e0_834212d4",
+      "revId": "9f78cc5228713877f4a7a1d251c81565665a7adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
