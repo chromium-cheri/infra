@@ -964,3 +964,22 @@ def IsTestEnabled(test_name, task_id):
   # Check if the analysis' test is disabled in the current build.
   # If the disabled tests array is empty, we assume the test is enabled.
   return test_name in all_tests and test_name not in disabled_tests
+
+
+def FindValidBuildNumberNearby(analysis, build_number):
+  """Finds a valid build around this point."""
+  builds_to_look_at = [build_number]
+  number_of_builds_to_check_either_side = 3
+  for x in range(1, number_of_builds_to_check_either_side + 1):
+    builds_to_look_at.append(build_number + x)
+    builds_to_look_at.append(build_number - x)
+
+  http_client = FinditHttpClient()
+  for build in builds_to_look_at:
+    swarming_task_items = ListSwarmingTasksDataByTags(
+        analysis.master_name, analysis.builder_name, build, http_client,
+        {'stepname': analysis.step_name})
+    if swarming_task_items:
+      return build
+
+  return None
