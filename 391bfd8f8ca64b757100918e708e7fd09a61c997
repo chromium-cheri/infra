@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "c816be7d_561decc9",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-21T00:59:01Z",
+      "side": 1,
+      "message": "This belongs better to waterfall/build_util.py and better to rename to FindValidBuildNumberForStepNearby and to add docstrings.",
+      "range": {
+        "startLine": 969,
+        "startChar": 4,
+        "endLine": 969,
+        "endChar": 30
+      },
+      "revId": "391bfd8f8ca64b757100918e708e7fd09a61c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ddc66ef_df30b17a",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-21T00:59:01Z",
+      "side": 1,
+      "message": "To reduce dependency, how about expand it to master/builder/step?",
+      "range": {
+        "startLine": 969,
+        "startChar": 31,
+        "endLine": 969,
+        "endChar": 39
+      },
+      "revId": "391bfd8f8ca64b757100918e708e7fd09a61c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90b315bf_6868eac0",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 1
@@ -41,6 +87,29 @@
         "startChar": 30,
         "endLine": 972,
         "endChar": 31
+      },
+      "revId": "391bfd8f8ca64b757100918e708e7fd09a61c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ced6ef2_16fcbd11",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-21T00:59:01Z",
+      "side": 1,
+      "message": "This could be tricky in following cases:\n1. checked builds are [100, 98], and build_number\u003d95. 98 will be included here.\n2. checked builds are [100, 98, 95, 91, 86], regression range is [95, 91] and build_number \u003d 93. 98/95/91 are all included here.",
+      "range": {
+        "startLine": 973,
+        "startChar": 2,
+        "endLine": 975,
+        "endChar": 46
       },
       "revId": "391bfd8f8ca64b757100918e708e7fd09a61c997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
