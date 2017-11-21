@@ -48,6 +48,52 @@
     },
     {
       "key": {
+        "uuid": "217a965f_b4d2a6b3",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-21T17:10:03Z",
+      "side": 1,
+      "message": "nit: how about max_retries?",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 11
+      },
+      "revId": "350e4d6df18fdf593600eab59a7aac1da0ef1534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d564045f_2321c446",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-21T17:10:03Z",
+      "side": 1,
+      "message": "if the suggestion from Shuotao is accepted, this can just be while tries \u003c retries: ...",
+      "range": {
+        "startLine": 225,
+        "startChar": 8,
+        "endLine": 225,
+        "endChar": 12
+      },
+      "revId": "350e4d6df18fdf593600eab59a7aac1da0ef1534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44709f75_1e1fae46",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 1
@@ -64,6 +110,53 @@
         "startChar": 6,
         "endLine": 240,
         "endChar": 13
+      },
+      "revId": "350e4d6df18fdf593600eab59a7aac1da0ef1534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "181dca73_eb8ac6c9",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-21T17:10:03Z",
+      "side": 1,
+      "message": "+1\n\nif _TASK_ID_REGEX.match(task_id):\n  return task_id, error",
+      "parentUuid": "44709f75_1e1fae46",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 240,
+        "endChar": 13
+      },
+      "revId": "350e4d6df18fdf593600eab59a7aac1da0ef1534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5f6cb61_204bbf2b",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-21T17:10:03Z",
+      "side": 1,
+      "message": "it seems all else failed here, how about an explicit return None, error for readability?",
+      "range": {
+        "startLine": 246,
+        "startChar": 9,
+        "endLine": 246,
+        "endChar": 16
       },
       "revId": "350e4d6df18fdf593600eab59a7aac1da0ef1534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
