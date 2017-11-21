@@ -93,6 +93,30 @@
       "revId": "a43aaaae20e0a19e28ae5894e1bcb98067018d40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efe3ca12_b025da66",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-21T19:22:17Z",
+      "side": 1,
+      "message": "The change I recommend is make search_distance\u003d3 a keyword arg in the function definition.\n\nHow about add a docstring for what you\u0027re checking for to count as \"valid\"",
+      "parentUuid": "d92a3d2e_a60cef1c",
+      "range": {
+        "startLine": 972,
+        "startChar": 2,
+        "endLine": 972,
+        "endChar": 43
+      },
+      "revId": "a43aaaae20e0a19e28ae5894e1bcb98067018d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
