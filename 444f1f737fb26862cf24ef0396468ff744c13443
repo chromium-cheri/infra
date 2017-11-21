@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "860632bf_ff784d72",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-21T21:09:46Z",
+      "side": 1,
+      "message": "Remove this, it defaults to false, and it will be deprecated in the next few weeks.",
+      "range": {
+        "startLine": 282,
+        "startChar": 35,
+        "endLine": 282,
+        "endChar": 57
+      },
+      "revId": "444f1f737fb26862cf24ef0396468ff744c13443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d4fbdaf_92669b21",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-21T21:09:46Z",
+      "side": 1,
+      "message": "could we append `_flake` to the cache name?\n\nThis will keep its checkout separate from test/compile tryjobs if they were to share the same swarmbucket bot.",
+      "range": {
+        "startLine": 288,
+        "startChar": 5,
+        "endLine": 288,
+        "endChar": 27
+      },
+      "revId": "444f1f737fb26862cf24ef0396468ff744c13443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
