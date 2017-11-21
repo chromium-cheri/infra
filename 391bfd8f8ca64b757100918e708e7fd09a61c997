@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2c739084_f9110847",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-21T18:25:22Z",
+      "side": 1,
+      "message": "preferred is what I pass from next build number. I named this as valid_build_number.",
+      "parentUuid": "76fc3650_084d5180",
+      "range": {
+        "startLine": 219,
+        "startChar": 8,
+        "endLine": 219,
+        "endChar": 20
+      },
+      "revId": "391bfd8f8ca64b757100918e708e7fd09a61c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c816be7d_561decc9",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 1
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "85e215b5_8026bb59",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-21T18:25:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c816be7d_561decc9",
+      "range": {
+        "startLine": 969,
+        "startChar": 4,
+        "endLine": 969,
+        "endChar": 30
+      },
+      "revId": "391bfd8f8ca64b757100918e708e7fd09a61c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05238421_1fbd8822",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-21T18:25:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ddc66ef_df30b17a",
+      "range": {
+        "startLine": 969,
+        "startChar": 31,
+        "endLine": 969,
+        "endChar": 39
+      },
+      "revId": "391bfd8f8ca64b757100918e708e7fd09a61c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90b315bf_6868eac0",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "391bfd8f8ca64b757100918e708e7fd09a61c997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9382e94_cd013538",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-21T18:25:22Z",
+      "side": 1,
+      "message": "Yes list ordering is guaranteed in python",
+      "parentUuid": "90b315bf_6868eac0",
+      "range": {
+        "startLine": 970,
+        "startChar": 1,
+        "endLine": 970,
+        "endChar": 46
+      },
+      "revId": "391bfd8f8ca64b757100918e708e7fd09a61c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "06a7196f_81acd22d",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-21T18:25:22Z",
+      "side": 1,
+      "message": "Very arbitrary. Good point about the naming.",
+      "parentUuid": "f316fafa_1fa037e5",
+      "range": {
+        "startLine": 972,
+        "startChar": 30,
+        "endLine": 972,
+        "endChar": 31
+      },
+      "revId": "391bfd8f8ca64b757100918e708e7fd09a61c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ced6ef2_16fcbd11",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 1
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "9064cc08_1d639e3a",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-21T18:25:22Z",
+      "side": 1,
+      "message": "Good point, there\u0027s also a case where it never concludes.\n\nWhat I did to fix this is the following: Compile a list of all build numbers hat were previously completed, and pass that into here as an \u0027exclude_list\u0027 that will ignore those builds.\n\nNow the algorithm will conclude always, and won\u0027t look at the same build twice.",
+      "parentUuid": "1ced6ef2_16fcbd11",
+      "range": {
+        "startLine": 973,
+        "startChar": 2,
+        "endLine": 975,
+        "endChar": 46
+      },
+      "revId": "391bfd8f8ca64b757100918e708e7fd09a61c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d768e443_0ca5d726",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 1
@@ -160,6 +304,30 @@
       "revId": "391bfd8f8ca64b757100918e708e7fd09a61c997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9226a943_aff981b7",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-21T18:25:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d768e443_0ca5d726",
+      "range": {
+        "startLine": 980,
+        "startChar": 8,
+        "endLine": 980,
+        "endChar": 24
+      },
+      "revId": "391bfd8f8ca64b757100918e708e7fd09a61c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

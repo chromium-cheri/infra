@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a8cdd2da_e076a540",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-21T18:25:22Z",
+      "side": 1,
+      "message": "Good point, added error condition and exist.",
+      "parentUuid": "09a9676d_71cc701d",
+      "range": {
+        "startLine": 219,
+        "startChar": 8,
+        "endLine": 220,
+        "endChar": 49
+      },
+      "revId": "a43aaaae20e0a19e28ae5894e1bcb98067018d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a742356c_aae5617c",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "a43aaaae20e0a19e28ae5894e1bcb98067018d40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d92a3d2e_a60cef1c",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-21T18:25:22Z",
+      "side": 1,
+      "message": "I definitely looked at those functions before implementing this. We\u0027re looking for a reference task on the server in trigger_base_swarming_task, and not in our local db (which the previous approach did). Here it\u0027s pretty simple, we\u0027re just enumerating the builds around us and asking the server if it has a task for it. If it does, we return it.",
+      "parentUuid": "a742356c_aae5617c",
+      "range": {
+        "startLine": 972,
+        "startChar": 2,
+        "endLine": 972,
+        "endChar": 43
+      },
+      "revId": "a43aaaae20e0a19e28ae5894e1bcb98067018d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
