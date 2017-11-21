@@ -22,6 +22,30 @@
       "revId": "8238a23ec666b52e2c1d2b69b892d3c99d4d3734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "331d2468_7c1ee6e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-11-21T23:14:11Z",
+      "side": 1,
+      "message": "I check the condition deps in the latest patch. Sorry for the late response, can you take another round of look?",
+      "parentUuid": "f3cb077a_0a2273ec",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "8238a23ec666b52e2c1d2b69b892d3c99d4d3734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
