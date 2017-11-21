@@ -277,6 +277,7 @@ class RecursiveFlakeTryJobPipeline(BasePipeline):
     self._LogUnexpectedAbort()
 
   # Arguments number differs from overridden method - pylint: disable=W0221
+  # Unused argument - pylint: disable=W0613
   def run(self,
           urlsafe_flake_analysis_key,
           remaining_suspected_commit_positions,
@@ -326,63 +327,32 @@ class RecursiveFlakeTryJobPipeline(BasePipeline):
                          revision)
 
     if _NeedANewTryJob(analysis, try_job, user_specified_iterations, rerun):
-      if _CanStartTryJob(try_job, rerun, retries):
-        _SetAnalysisTryJobStatus(analysis, analysis_status.RUNNING)
-        analysis.last_attempted_revision = revision
-        analysis.put()
+      _SetAnalysisTryJobStatus(analysis, analysis_status.RUNNING)
+      analysis.last_attempted_revision = revision
+      analysis.put()
 
-        iterations = flake_analysis_util.GetIterationsToRerun(
-            user_specified_iterations, analysis, 'try_job_rerun')
+      iterations = flake_analysis_util.GetIterationsToRerun(
+          user_specified_iterations, analysis, 'try_job_rerun')
 
-        with pipeline.InOrder():
-          try_job_id = yield ScheduleFlakeTryJobPipeline(
-              analysis.master_name, analysis.builder_name,
-              analysis.canonical_step_name, analysis.test_name, revision,
-              analysis.key.urlsafe(), cache_name, dimensions, iterations)
+      with pipeline.InOrder():
+        try_job_id = yield ScheduleFlakeTryJobPipeline(
+            analysis.master_name, analysis.builder_name,
+            analysis.canonical_step_name, analysis.test_name, revision,
+            analysis.key.urlsafe(), cache_name, dimensions, iterations)
 
-          yield MonitorTryJobPipeline(try_job.key.urlsafe(),
-                                      failure_type.FLAKY_TEST, try_job_id)
+        yield MonitorTryJobPipeline(try_job.key.urlsafe(),
+                                    failure_type.FLAKY_TEST, try_job_id)
 
-          yield ProcessFlakeTryJobResultPipeline(revision, commit_position,
-                                                 try_job.key.urlsafe(),
-                                                 urlsafe_flake_analysis_key)
+        yield ProcessFlakeTryJobResultPipeline(revision, commit_position,
+                                               try_job.key.urlsafe(),
+                                               urlsafe_flake_analysis_key)
 
-          yield NextCommitPositionPipeline(
-              urlsafe_flake_analysis_key,
-              try_job.key.urlsafe(), remaining_suspected_commit_positions,
-              commit_position, lower_bound_commit_position,
-              upper_bound_commit_position, user_specified_iterations,
-              cache_name, dimensions, rerun)
-      else:
-        retries += 1
-        if retries > flake_constants.MAX_RETRY_TIMES:
-          analysis.LogInfo(
-              'Retries exceeded max of %d attempts, '
-              'RecursiveFlakeTryJobPipeline will start off peak PST hours' %
-              flake_constants.MAX_RETRY_TIMES)
-          delay_delta = swarming_util.GetETAToStartAnalysis(
-              rerun) - time_util.GetUTCNow()
-          delay_seconds = int(delay_delta.total_seconds())
-        else:
-          delay_seconds = retries * flake_constants.BASE_COUNT_DOWN_SECONDS
-          analysis.LogInfo(
-              'No available swarming bots, RecursiveFlakeTryJobPipeline '
-              'will be tried after %d seconds' % delay_seconds)
-
-        delay = yield DelayPipeline(delay_seconds)
-        with pipeline.After(delay):
-          yield RecursiveFlakeTryJobPipeline(
-              urlsafe_flake_analysis_key,
-              remaining_suspected_commit_positions,
-              commit_position,
-              revision,
-              lower_bound_commit_position,
-              upper_bound_commit_position,
-              user_specified_iterations,
-              cache_name,
-              dimensions,
-              rerun,
-              retries=retries)
+        yield NextCommitPositionPipeline(
+            urlsafe_flake_analysis_key,
+            try_job.key.urlsafe(), remaining_suspected_commit_positions,
+            commit_position, lower_bound_commit_position,
+            upper_bound_commit_position, user_specified_iterations, cache_name,
+            dimensions, rerun)
     else:
       # Another analysis already ran the try job, use its results directly.
       flake_try_job.UpdateAnalysisDataPointsWithTryJobResult(

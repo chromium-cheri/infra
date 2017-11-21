@@ -45,6 +45,10 @@ def _CanStartAnalysis(step_metadata, retries, force):
   return swarming_util.BotsAvailableForTask(step_metadata)
 
 
+def _ShouldContinueAnalysis(build_number):
+  return build_number is not None
+
+
 class RecursiveFlakePipeline(BasePipeline):
 
   def __init__(self,
@@ -182,11 +186,12 @@ class RecursiveFlakePipeline(BasePipeline):
     """
     # If the preferred_run_build_number is None, that means that the build-level
     # flake analysis is complete, we should clean up and start the next pipeline
-    if preferred_run_build_number is None:
+    if not _ShouldContinueAnalysis(preferred_run_build_number):
       yield FinishBuildAnalysisPipeline(
           analysis_urlsafe_key, lower_bound_build_number,
           upper_bound_build_number, user_specified_iterations, force)
       return
+    # First iteration.
     if previous_build_number is None:
       previous_build_number = preferred_run_build_number
 
@@ -198,78 +203,27 @@ class RecursiveFlakePipeline(BasePipeline):
 
     analysis = ndb.Key(urlsafe=analysis_urlsafe_key).get()
     assert analysis
-    algorithm_settings = analysis.algorithm_parameters.get('swarming_rerun')
-    analysis.Update(
-        start_time=time_util.GetUTCNow(), status=analysis_status.RUNNING)
-    logging.info('%s/%s/%s/%s/%s Running with analysis algorithm settings %s',
-                 analysis.master_name, analysis.builder_name,
-                 analysis.build_number, analysis.step_name, analysis.test_name,
-                 algorithm_settings)
 
-    # Check for bot availability. If force is specified or we've already retried
-    # past the max amount, continue regardless of bot availability.
-    can_start_analysis = _CanStartAnalysis(step_metadata, retries, force)
+    # Reset attempts before running build.
+    analysis.Update(swarming_task_attempts_for_build=0)
+    with pipeline.InOrder():
+      yield DetermineTruePassRatePipeline(analysis_urlsafe_key,
+                                          preferred_run_build_number, force)
 
-    if can_start_analysis:
-      # Bots are available or pipeline starts off peak hours,
-      # trigger the task.
-      logging.info(('%s/%s/%s/%s/%s Bots are avialable to analyze build %s'),
-                   analysis.master_name, analysis.builder_name,
-                   analysis.build_number, analysis.step_name,
-                   analysis.test_name, preferred_run_build_number)
+      next_build_number = yield NextBuildNumberPipeline(
+          analysis.key.urlsafe(), preferred_run_build_number,
+          lower_bound_build_number, upper_bound_build_number,
+          user_specified_iterations)
 
-      # Reset attempts before running build.
-      analysis.Update(swarming_task_attempts_for_build=0)
-      with pipeline.InOrder():
-        yield DetermineTruePassRatePipeline(analysis_urlsafe_key,
-                                            preferred_run_build_number, force)
-
-        next_build_number = yield NextBuildNumberPipeline(
-            analysis.key.urlsafe(), preferred_run_build_number,
-            lower_bound_build_number, upper_bound_build_number,
-            user_specified_iterations)
-
-        yield RecursiveFlakePipeline(
-            analysis_urlsafe_key,
-            next_build_number,
-            lower_bound_build_number,
-            upper_bound_build_number,
-            user_specified_iterations,
-            step_metadata=step_metadata,
-            manually_triggered=manually_triggered,
-            use_nearby_neighbor=use_nearby_neighbor,
-            previous_build_number=preferred_run_build_number,
-            retries=retries,
-            force=force)
-    else:  # Can't start analysis, reschedule.
-      retries += 1
-      if retries > flake_constants.MAX_RETRY_TIMES:
-        logging.info('Retrys exceed max count, RecursiveFlakePipeline on '
-                     'MasterFlakeAnalysis %s/%s/%s/%s/%s will start off peak '
-                     'hour', self.master_name, self.builder_name,
-                     self.triggering_build_number, self.step_name,
-                     self.test_name)
-        delay_delta = swarming_util.GetETAToStartAnalysis(
-            self.manually_triggered) - time_util.GetUTCNow()
-        delay_seconds = int(delay_delta.total_seconds())
-      else:
-        delay_seconds = retries * flake_constants.BASE_COUNT_DOWN_SECONDS
-        logging.info('No available swarming bots, RecursiveFlakePipeline on '
-                     'MasterFlakeAnalysis %s/%s/%s/%s/%s will be tried after'
-                     '%d seconds', self.master_name, self.builder_name,
-                     self.triggering_build_number, self.step_name,
-                     self.test_name, delay_seconds)
-      delay = yield DelayPipeline(delay_seconds)
-      with pipeline.After(delay):
-        yield RecursiveFlakePipeline(
-            analysis_urlsafe_key,
-            preferred_run_build_number,
-            lower_bound_build_number,
-            upper_bound_build_number,
-            user_specified_iterations,
-            step_metadata=step_metadata,
-            manually_triggered=manually_triggered,
-            use_nearby_neighbor=use_nearby_neighbor,
-            previous_build_number=previous_build_number,
-            retries=retries,
-            force=force)
+      yield RecursiveFlakePipeline(
+          analysis_urlsafe_key,
+          next_build_number,
+          lower_bound_build_number,
+          upper_bound_build_number,
+          user_specified_iterations,
+          step_metadata=step_metadata,
+          manually_triggered=manually_triggered,
+          use_nearby_neighbor=use_nearby_neighbor,
+          previous_build_number=preferred_run_build_number,
+          retries=retries,
+          force=force)
