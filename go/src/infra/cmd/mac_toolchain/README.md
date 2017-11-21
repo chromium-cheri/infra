@@ -58,6 +58,12 @@ _Note:_ to access the Xcode packages, you may need to run:
 
 or pass the appropriate `-service-account-json` argument to `cipd ensure`.
 
+If you have a CIPD package locally (e.g. created by `mac_toolchain upload
+-output-dir <path>`), you can install it directly from the disk:
+
+    mac_toolchain install -input-package <path>/package \
+        -xcode-version XXXX -output-dir path/to/root
+
 ## Creating a new Xcode package
 
 Download the Xcode zip file from your Apple's Developer account, unpack it, and
@@ -70,3 +76,17 @@ upload and tag them properly. Run `mac_toolchain help upload` for more options.
 
 The upload command is meant to be run manually, and it will upload many GB of
 data. Be patient.
+
+### Debugging packages
+
+To debug the packages locally, run:
+
+    mac_toolchain package -output-dir path/to/dir -xcode-path /path/to/Xcode.app
+
+This will drop `mac.cipd` and `ios.cipd` files in `path/to/out` directory and
+will not try to upload the packages to CIPD server.
+
+You can then install Xcode from these local packages with:
+
+    cipd pkg-deploy -root path/to/Xcode.app path/to/out/mac.cipd
+    cipd pkg-deploy -root path/to/Xcode.app path/to/out/ios.cipd
