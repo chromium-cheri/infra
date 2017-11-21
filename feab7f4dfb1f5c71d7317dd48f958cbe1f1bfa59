@@ -16,6 +16,24 @@
       "revId": "feab7f4dfb1f5c71d7317dd48f958cbe1f1bfa59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983c4126_ad730ba5",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-21T20:30:27Z",
+      "side": 1,
+      "message": "Do you mean the bit at the end(line 59) or the whole expression?\n\nIf it\u0027s the whole expression, I think this is going to be the new format going forward. I am adding nodir and tandrii to this cl as they may know more.",
+      "parentUuid": "d578a4c4_f01ba5a5",
+      "revId": "feab7f4dfb1f5c71d7317dd48f958cbe1f1bfa59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
