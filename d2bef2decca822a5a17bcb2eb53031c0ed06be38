@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07f0e1d4_66105f06",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-21T21:25:54Z",
+      "side": 1,
+      "message": "nit: buildbucket uses a different style for line wrapping:\n\n      logging.warning(\n          \u0027missing migration status for %r/%r\u0027, master, builder_cfg.name)\n\nsame below",
+      "revId": "d2bef2decca822a5a17bcb2eb53031c0ed06be38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d004004c_c5544869",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-21T21:25:54Z",
+      "side": 1,
+      "message": "exception\n\nand then no need to pass error",
+      "range": {
+        "startLine": 346,
+        "startChar": 14,
+        "endLine": 346,
+        "endChar": 19
+      },
+      "revId": "d2bef2decca822a5a17bcb2eb53031c0ed06be38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
