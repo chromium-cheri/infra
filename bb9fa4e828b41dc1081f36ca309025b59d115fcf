@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20388c59_87657d23",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-21T20:36:30Z",
+      "side": 1,
+      "message": "it seems this code would now be inactive, how about remove it and the corresponding tests too, same with recursive_flake_try_job_pipeline?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 58
+      },
+      "revId": "bb9fa4e828b41dc1081f36ca309025b59d115fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
