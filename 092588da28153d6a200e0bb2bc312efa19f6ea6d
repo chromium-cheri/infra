@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba497636_76543d93",
+        "filename": "appengine/findit/libs/deps/deps_parser.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-21T23:26:28Z",
+      "side": 1,
+      "message": "won\u0027t work for \u0027checkout_mac or checkout_win\u0027",
+      "range": {
+        "startLine": 75,
+        "startChar": 33,
+        "endLine": 75,
+        "endChar": 60
+      },
+      "revId": "092588da28153d6a200e0bb2bc312efa19f6ea6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94cdc71c_62b6c778",
+        "filename": "appengine/findit/libs/deps/deps_parser.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-21T23:26:28Z",
+      "side": 1,
+      "message": "Those conditions are more than os platform. I\u0027d say keep it simple to include all like last patch.\n\nFor a compile/test/flake/crash, if a dependency is not included, a file path within that dependency should not show up anywhere in the log or stack trace.\n\nIf we only filter by os platform now, we would end up missing some deps roll.",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 29
+      },
+      "revId": "092588da28153d6a200e0bb2bc312efa19f6ea6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

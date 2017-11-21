@@ -46,6 +46,29 @@
       "revId": "8238a23ec666b52e2c1d2b69b892d3c99d4d3734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95d1875f_fd3ef978",
+        "filename": "appengine/findit/libs/deps/deps_parser.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-21T23:26:28Z",
+      "side": 1,
+      "message": "keep for DEPS in old format.",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 19
+      },
+      "revId": "8238a23ec666b52e2c1d2b69b892d3c99d4d3734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
