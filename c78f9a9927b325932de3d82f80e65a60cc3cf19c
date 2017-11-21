@@ -1,0 +1,295 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16390def_6fd01792",
+        "filename": "appengine/cr-buildbucket/access/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-21T22:47:13Z",
+      "side": 1,
+      "message": "\"access\" in a symbol that belongs to \"access\" package seems redundant. Please rename to \"create_routes\"",
+      "range": {
+        "startLine": 5,
+        "startChar": 29,
+        "endLine": 5,
+        "endChar": 36
+      },
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd739462_dfdbe0bb",
+        "filename": "appengine/cr-buildbucket/access/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-21T22:47:13Z",
+      "side": 1,
+      "message": "just `.api`\n\nalso, to avoid duping names here and in api.py, please do\n\n  from .api import *\n\nand in api.py add\n\n  __all__ \u003d [\u0027create_routes\u0027]",
+      "range": {
+        "startLine": 5,
+        "startChar": 5,
+        "endLine": 5,
+        "endChar": 15
+      },
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15cf3ce2_401cc4a5",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-21T22:47:13Z",
+      "side": 1,
+      "message": "trailing comma, below too",
+      "range": {
+        "startLine": 72,
+        "startChar": 14,
+        "endLine": 72,
+        "endChar": 15
+      },
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2683df8_aebea854",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-21T22:47:13Z",
+      "side": 1,
+      "message": "i liked prev name more",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e42bc12_3ba9acdb",
+        "filename": "appengine/cr-buildbucket/access/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-21T22:47:13Z",
+      "side": 1,
+      "message": "+2 space indent",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6581ff6_9fec2c9c",
+        "filename": "appengine/cr-buildbucket/access/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-21T22:47:13Z",
+      "side": 1,
+      "message": "+2 space indent",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c247c18_1c66694e",
+        "filename": "appengine/cr-buildbucket/access/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-21T22:47:13Z",
+      "side": 1,
+      "message": "itervalues",
+      "range": {
+        "startLine": 40,
+        "startChar": 34,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e19949b_9e975110",
+        "filename": "appengine/cr-buildbucket/access/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-21T22:47:13Z",
+      "side": 1,
+      "message": "+2 space indent",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7450f81_2a542797",
+        "filename": "appengine/cr-buildbucket/access/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-21T22:47:13Z",
+      "side": 1,
+      "message": "{\u0027try\u0027, \u0027ci\u0027}",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7cbbe43_e423e5ec",
+        "filename": "appengine/cr-buildbucket/access/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-21T22:47:13Z",
+      "side": 1,
+      "message": "{action.name for action in acl.ACTIONS_FOR_ROLE[Acl.SCHEDULER]}\n\nsame below",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 74
+      },
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f425bc2_2222b103",
+        "filename": "appengine/cr-buildbucket/access/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-21T22:47:13Z",
+      "side": 1,
+      "message": "set(acl.ROLE_NAMES.values())",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62568787_0f98a3c6",
+        "filename": "appengine/cr-buildbucket/acl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-21T22:47:13Z",
+      "side": 1,
+      "message": "this is available in project_config_pb2.Acl.Role, see its .items(), .keys() and .values() funtions. I think this is unnecessary.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 1
+      },
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67069386_d178e48a",
+        "filename": "appengine/cr-buildbucket/acl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-21T22:47:13Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b24c2c7_8dd2b218",
+        "filename": "appengine/cr-buildbucket/acl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-21T22:47:13Z",
+      "side": 1,
+      "message": "trailing space",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49cac28a_b86daae7",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-21T22:47:13Z",
+      "side": 1,
+      "message": "looks like this was not sorted\nplease put froms together, before `import x`",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
