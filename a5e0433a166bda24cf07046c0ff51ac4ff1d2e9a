@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "07455426_3a1a475e",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-21T18:24:54Z",
+      "side": 1,
+      "message": "yes, the latter.",
+      "parentUuid": "b84fdfc6_3875bed1",
+      "revId": "a5e0433a166bda24cf07046c0ff51ac4ff1d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9621cc86_1cc3e2cd",
         "filename": "appengine/chromium_try_flakes/status/cq_status.py",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-11-17T22:54:23Z",
       "side": 1,
       "message": "Actually seeing quite a few of these. Is there another field we can use? I think there\u0027s one called \u0027requestedAt\u0027 but it\u0027s not *quite* the same as attempt_start_ts when both were present in the examples I checked.",
+      "revId": "a5e0433a166bda24cf07046c0ff51ac4ff1d2e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97617a7e_3c548c6e",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-21T18:24:54Z",
+      "side": 1,
+      "message": "this shouldn\u0027t have changed with gerrit. Here is what my knowledge is:\n\nhttps://chrome-internal.googlesource.com/infra/infra_internal/+/master/infra_internal/services/cq/verification/test/try_end2end_test.expected/TryProcessingEnd2EndTest.test_gerrit_chromium_505487_1.json#174\n\nSo, i think it should be there.",
+      "parentUuid": "9621cc86_1cc3e2cd",
       "revId": "a5e0433a166bda24cf07046c0ff51ac4ff1d2e9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
