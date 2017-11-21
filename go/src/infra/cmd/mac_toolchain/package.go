@@ -6,6 +6,7 @@ package main
 
 import (
 	"fmt"
+	"io"
 	"io/ioutil"
 	"os"
 	"path/filepath"
@@ -59,7 +60,26 @@ func isExcluded(path string, prefixes []string) bool {
 	return false
 }
 
-func makePackages(xcodeAppPath string, cipdPackagePrefix string, excludeAll, excludeMac []string) (p Packages, err error) {
+func isDirEmpty(path string) bool {
+	f, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer f.Close()
+
+	_, err = f.Readdir(1)
+	if err == io.EOF {
+		return true
+	}
+	return false
+}
+
+// makePackages scans the Xcode.app path and creates appropriate CIPD
+// packages. It also adds .keep files to empty directories to preserve them
+// (because Xcode fails without them, and CIPD will ignore empty directories).
+// `keepFiles` is the list of paths to such files, to be deleted once packages
+// are created.
+func makePackages(xcodeAppPath string, cipdPackagePrefix string, excludeAll, excludeMac []string) (p Packages, keepFiles []string, err error) {
 	absXcodeAppPath, err := filepath.Abs(xcodeAppPath)
 	if err != nil {
 		err = errors.Annotate(err, "failed to create an absolute path from %s", xcodeAppPath).Err()
@@ -85,19 +105,31 @@ func makePackages(xcodeAppPath string, cipdPackagePrefix string, excludeAll, exc
 		if err != nil {
 			return err
 		}
-		if !info.Mode().IsDir() {
-			if !strings.HasPrefix(path, absXcodeAppPath+string(os.PathSeparator)) {
-				return errors.Reason("file is not in the source folder: %s", path).Err()
-			}
-			relPath := path[len(absXcodeAppPath)+1:]
-			if isExcluded(relPath, excludeAll) {
+		if info.Mode().IsDir() {
+			if !isDirEmpty(path) {
 				return nil
 			}
-			if isExcluded(relPath, excludeMac) {
-				ios.Data = append(ios.Data, cipd.PackageChunkDef{File: relPath})
-			} else {
-				mac.Data = append(mac.Data, cipd.PackageChunkDef{File: relPath})
+			keepPath := filepath.Join(path, ".keep")
+			keepFiles = append(keepFiles, keepPath)
+			f, err := os.Create(keepPath)
+			if err != nil {
+				return errors.Reason("cannot create %s", keepPath).Err()
 			}
+			f.Close()
+			return nil
+		}
+
+		if !strings.HasPrefix(path, absXcodeAppPath+string(os.PathSeparator)) {
+			return errors.Reason("file is not in the source folder: %s", path).Err()
+		}
+		relPath := path[len(absXcodeAppPath)+1:]
+		if isExcluded(relPath, excludeAll) {
+			return nil
+		}
+		if isExcluded(relPath, excludeMac) {
+			ios.Data = append(ios.Data, cipd.PackageChunkDef{File: relPath})
+		} else {
+			mac.Data = append(mac.Data, cipd.PackageChunkDef{File: relPath})
 		}
 		return nil
 	})
@@ -182,8 +214,16 @@ func packageXcode(ctx context.Context, xcodeAppPath string, cipdPackagePrefix, s
 		return errors.Annotate(err, "this doesn't look like a valid Xcode.app folder: %s", xcodeAppPath).Err()
 	}
 
-	packages, err := makePackages(xcodeAppPath, cipdPackagePrefix,
+	packages, keepFiles, err := makePackages(xcodeAppPath, cipdPackagePrefix,
 		defaultExcludePrefixes, macExcludePrefixes)
+	// Set up keepFiles deletion before checking for error, since some may have
+	// already been created.
+	defer func() {
+		for _, path := range keepFiles {
+			if err := os.Remove(path); err != nil {
+			}
+		}
+	}()
 	if err != nil {
 		return err
 	}
