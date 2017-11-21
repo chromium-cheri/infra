@@ -23,6 +23,7 @@ import (
 	"time"
 
 	"golang.org/x/net/context"
+	"google.golang.org/api/googleapi"
 
 	"go.chromium.org/luci/buildbucket"
 	bbapi "go.chromium.org/luci/common/api/buildbucket/buildbucket/v1"
@@ -123,7 +124,22 @@ func (t *Tryjobs) analyze(c context.Context, builder, buildbotBucket, luciBucket
 		return nil, err
 	}
 
-	comp := compare(groups, t.MinTrustworthyGroups, currentStatus)
+	var comp *diff
+	if len(groups) == 0 {
+		// did the builder migrate?
+		switch buildbotAlive, err := f.hasBuildbotBuilds(c); {
+		case err != nil:
+			return nil, err
+		case !buildbotAlive:
+			comp = &diff{}
+			comp.Status = storage.StatusMigrated
+			comp.StatusReason = "no buildbot builds"
+		}
+	}
+
+	if comp == nil {
+		comp = compare(groups, t.MinTrustworthyGroups, currentStatus)
+	}
 	comp.AnalysisTime = clock.Now(c)
 	comp.MinBuildAge = comp.AnalysisTime.Sub(f.MinCreationDate)
 	return comp, nil
@@ -201,26 +217,35 @@ func (f *fetcher) Fetch(c context.Context) ([]*group, error) {
 	return result, nil
 }
 
+func (f *fetcher) search(c context.Context, bucket, buildSet string, fields googleapi.Field) *bbapi.SearchCall {
+	search := f.Buildbucket.Search()
+	search.Context(c)
+	search.Bucket(bucket)
+	search.Status(bbapi.StatusCompleted)
+	tags := []string{strpair.Format(buildbucket.TagBuilder, f.Builder)}
+	if buildSet != "" {
+		tags = append(tags, strpair.Format(buildbucket.TagBuildSet, buildSet))
+	}
+	search.Tag(tags...)
+	search.CreationTsLow(buildbucket.FormatTimestamp(f.MinCreationDate))
+	search.Fields(fields)
+	return search
+}
+
 // fetchBuildSets fetches buildsets of completed LUCI builds until c is
 // cancelled.
 // Ignores builds for non-existing patchsets.
 func (f *fetcher) fetchBuildSets(c context.Context, buildSets chan buildbucket.BuildSet) error {
-	req := f.Buildbucket.Search()
-	req.Context(c)
-	req.Bucket(f.LUCIBucket)
-	req.Status(bbapi.StatusCompleted)
-	req.Tag(strpair.Format(buildbucket.TagBuilder, f.Builder))
-	req.CreationTsLow(buildbucket.FormatTimestamp(f.MinCreationDate))
-	req.Fields("builds(tags)") // we need only buildset tag
+	search := f.search(c, f.LUCIBucket, "", "builds(tags)") // we need only buildset tag
 	if cap(buildSets) > 0 {
-		req.MaxBuilds(int64(cap(buildSets)))
+		search.MaxBuilds(int64(cap(buildSets)))
 	}
 
 	foundBuilds := make(chan *bbapi.ApiCommonBuildMessage, cap(buildSets))
 	var searchErr error
 	go func() {
 		defer close(foundBuilds)
-		searchErr = req.Run(foundBuilds, 0, nil)
+		searchErr = search.Run(foundBuilds, 0, nil)
 	}()
 
 	// check that Rietveld patchsets still exist.
@@ -363,17 +388,11 @@ func (f *fetcher) fetchGroup(c context.Context, g *fetchGroup) error {
 	var wg sync.WaitGroup
 	fetchSide := func(bucket string, side *groupSide, err *error) {
 		defer wg.Done()
-		req := f.Buildbucket.Search()
-		req.Context(c)
-		req.Bucket(bucket)
-		req.Status(bbapi.StatusCompleted)
-		req.Tag(
-			strpair.Format(buildbucket.TagBuilder, f.Builder),
-			strpair.Format(buildbucket.TagBuildSet, g.Key))
-		req.CreationTsLow(buildbucket.FormatTimestamp(f.MinCreationDate))
-		req.Fields("builds(status, result, failure_reason, cancelation_reason, created_ts, started_ts, completed_ts, url)")
+		search := f.search(
+			c, bucket, g.Key,
+			"builds(status, result, failure_reason, cancelation_reason, created_ts, started_ts, completed_ts, url)")
 		var msgs []*bbapi.ApiCommonBuildMessage
-		msgs, *err = req.Fetch(0, nil)
+		msgs, *err = search.Fetch(0, nil)
 		if *err != nil {
 			return
 		}
@@ -406,4 +425,12 @@ func (f *fetcher) fetchGroup(c context.Context, g *fetchGroup) error {
 		return buildbotErr
 	}
 	return luciErr
+}
+
+// hasBuildbotBuilds returns true if there were completed buildbot builds
+// on this builder, created after f.MaxCreationDate.
+func (f *fetcher) hasBuildbotBuilds(c context.Context) (bool, error) {
+	search := f.search(c, f.BuildbotBucket, "", "builds(id)")
+	builds, err := search.Fetch(1, nil)
+	return len(builds) > 0, err
 }

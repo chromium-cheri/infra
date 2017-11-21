@@ -60,6 +60,11 @@ func PostComment(c context.Context, client ClientFactory, builder *storage.Build
 		label = "-MigrationStatus-WAI"
 	}
 
+	var status string
+	if builder.Migration.Status == storage.StatusMigrated {
+		status = "Fixed"
+	}
+
 	req := &monorail.InsertCommentRequest{
 		Issue: &monorail.IssueRef{
 			ProjectId: builder.IssueID.Project,
@@ -69,6 +74,7 @@ func PostComment(c context.Context, client ClientFactory, builder *storage.Build
 		Comment: &monorail.InsertCommentRequest_Comment{
 			Content: contentBuf.String(),
 			Updates: &monorail.Update{
+				Status: status,
 				Labels: []string{label},
 			},
 		},

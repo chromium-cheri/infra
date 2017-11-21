@@ -41,7 +41,6 @@ type diff struct {
 	StatusReason string
 
 	TotalGroups int
-
 	ConsistentGroups []*group
 	FalseFailures    []*group
 	FalseSuccesses   []*group
