@@ -13,12 +13,12 @@ import (
 	"golang.org/x/net/context"
 
 	"go.chromium.org/gae/service/datastore"
-	"go.chromium.org/luci/server/settings"
+	"go.chromium.org/luci/server/portal"
 )
 
 // SettingsUIPage is the SoM admin settings page.
 type SettingsUIPage struct {
-	settings.BaseUIPage
+	portal.BaseUIPage
 }
 
 // Title returns the settings page title.
@@ -27,18 +27,18 @@ func (SettingsUIPage) Title(c context.Context) (string, error) {
 }
 
 // Fields returns a list of settings fields.
-func (SettingsUIPage) Fields(c context.Context) ([]settings.UIField, error) {
-	fields := []settings.UIField{
+func (SettingsUIPage) Fields(c context.Context) ([]portal.UIField, error) {
+	fields := []portal.UIField{
 		{
 			ID:    "Trees",
 			Title: "Trees in SOM",
-			Type:  settings.UIFieldText,
+			Type:  portal.UIFieldText,
 			Help:  "Trees listed in SOM. Comma separated values. treeA,treeB",
 		},
 		{
 			ID:    "BugQueueLabels",
 			Title: "Bug Queue Labels",
-			Type:  settings.UIFieldText,
+			Type:  portal.UIFieldText,
 			Help:  "Bug queue label for each tree. treeA:queueA,treeB:queueB",
 		},
 	}
@@ -49,28 +49,28 @@ func (SettingsUIPage) Fields(c context.Context) ([]settings.UIField, error) {
 
 	// Add settings fields for specific trees
 	for _, t := range trees {
-		fields = append(fields, settings.UIField{
+		fields = append(fields, portal.UIField{
 			ID:    fmt.Sprintf("AlertStreams-%s", t.Name),
 			Title: fmt.Sprintf("%s Alert Streams", t.DisplayName),
-			Type:  settings.UIFieldText,
+			Type:  portal.UIFieldText,
 			Help:  "Alert streams for this tree. Defaults to tree name if blank. streamA,streamB",
 		})
-		fields = append(fields, settings.UIField{
+		fields = append(fields, portal.UIField{
 			ID:    fmt.Sprintf("HelpLink-%s", t.Name),
 			Title: fmt.Sprintf("%s Help Link", t.DisplayName),
-			Type:  settings.UIFieldText,
+			Type:  portal.UIFieldText,
 			Help:  "A link to help documentation for this tree. ie. a playbook",
 		})
-		fields = append(fields, settings.UIField{
+		fields = append(fields, portal.UIField{
 			ID:    fmt.Sprintf("GerritProject-%s", t.Name),
 			Title: fmt.Sprintf("%s Gerrit Project", t.DisplayName),
-			Type:  settings.UIFieldText,
+			Type:  portal.UIFieldText,
 			Help:  "The Gerrit project for this tree.",
 		})
-		fields = append(fields, settings.UIField{
+		fields = append(fields, portal.UIField{
 			ID:    fmt.Sprintf("GerritInstance-%s", t.Name),
 			Title: fmt.Sprintf("%s Gerrit Instance", t.DisplayName),
-			Type:  settings.UIFieldText,
+			Type:  portal.UIFieldText,
 			Help:  "The Gerrit instance for this tree.",
 		})
 	}
