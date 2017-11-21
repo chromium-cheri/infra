@@ -8,14 +8,14 @@ Now only keys 'vars', 'deps', and 'deps_os' are taken care of.
 TODO: support strict mode, 'target_os', 'target_os_only', 'use_relative_paths',
       both forms of recursion, both forms of hooks, 'allowed_hosts', etc.
 """
-
 from collections import OrderedDict
+import re
 
 from libs.deps import dependency
 
 # All supported OSes in DEPS file.
 DEPS_OS_CHOICES = ('win', 'ios', 'mac', 'unix', 'android')
-SRC_INTERNAL_DEP_PATH = 'src-internal'
+DEPS_CONDITION_START_MARKER = 'checkout_'
 
 
 class DEPSLoader(object):
@@ -43,8 +43,44 @@ class VarImpl(object):
     return self._local_scope['vars'][var_name]
 
 
-def ParseDEPSContent(deps_content, keys=('deps', 'deps_os'),
-                     include_src_internal=False):
+def IsDependencyConditionMet(dep, target_list):
+  """For some dependency, there are some conditions.
+
+  This function checks if the target_list meet those conditions.
+
+  For example:
+  'src-internal': {
+    'url': 'https://chrome-internal.googlesource.com/chrome/src-internal.git@.',
+    'condition': 'checkout_src_internal',
+  }
+  This means only src_internal checkout have this dependency.
+
+  'src/third_party/wds/src': {
+      'url': Var('chromium_git') + '/external/github.com/01org/wds' + '@' + '.',
+      'condition': 'checkout_linux',
+  }
+  This means only linux platform checkout has this dependency.
+
+  Args:
+    dep (dict): Dependency dict with 'condition' field.
+    target_list (list): A list of targets, for example ['win', 'linux',
+    'src_interanl'].
+
+  Return:
+    Boolean to indicate whether the condition of this dependency is met.
+  """
+  if 'all' in target_list:
+    return True
+
+  if dep['condition'].startswith(DEPS_CONDITION_START_MARKER):
+    target = dep['condition'][len(DEPS_CONDITION_START_MARKER):]
+    if target in target_list:
+      return True
+
+  return False
+
+
+def ParseDEPSContent(deps_content, keys=('deps',), target_list=('all',)):
   """Returns dependencies by parsing the content of chromium DEPS file.
 
   Args:
@@ -53,9 +89,6 @@ def ParseDEPSContent(deps_content, keys=('deps', 'deps_os'),
     keys (iterable): optional, an iterable (list, tuple) of keys whose values
         needed to be returned in the order as the given keys. Each key is a str.
         Default keys are 'deps' and 'deps_os'.
-    include_src_internal (bool): Whether or not we should include the src
-        internal dependencies. Note, only internal checkout can include src
-        internal dependencies.
 
   Returns:
     A list of values corresponding to and in the order as the given keys.
@@ -119,48 +152,17 @@ def ParseDEPSContent(deps_content, keys=('deps', 'deps_os'),
   # So we used OrderedDict to maintain the order.
   key_to_deps = OrderedDict([(key, local_scope.get(key)) for key in keys])
   if 'deps' in key_to_deps:
-    deps = key_to_deps['deps']
-    if SRC_INTERNAL_DEP_PATH in deps:
-      if include_src_internal:
-        deps[SRC_INTERNAL_DEP_PATH] = deps[SRC_INTERNAL_DEP_PATH]['url']
+    deps_with_targets = {}
+    for dep_path, dep_content in key_to_deps['deps'].iteritems():
+      if isinstance(dep_content, dict):
+        if IsDependencyConditionMet(dep_content, target_list):
+          deps_with_targets[dep_path] = dep_content['url']
       else:
-        del deps[SRC_INTERNAL_DEP_PATH]
+        deps_with_targets[dep_path] = dep_content
+
+    key_to_deps['deps'] = deps_with_targets
 
   return key_to_deps.values()
-
-
-def MergeWithOsDeps(deps, deps_os, target_os_list):
-  """Returns a new "deps" structure that is the deps sent in updated with
-  information from deps_os (the deps_os section of the DEPS file) that matches
-  the list of target os."""
-  os_deps = {}
-
-  def IsAllNoneForPath(path):
-    # Check if the dependency identified by the given path is explicitly
-    # specified as None in all OSes.
-    for os in target_os_list:
-      target_os_deps = deps_os.get(os, {})
-      if path not in target_os_deps:
-        return False
-      elif target_os_deps[path] is not None:
-        return False
-    return True
-
-  for os in target_os_list:
-    target_os_deps = deps_os.get(os, {})
-    for path, url in target_os_deps.iteritems():
-      if url is None:
-        if IsAllNoneForPath(path):
-          os_deps[path] = None
-      elif path not in os_deps:
-        os_deps[path] = url
-      elif os_deps[path] > url:
-        # Conflicts: gclient.py sorts the url list to get the same result.
-        os_deps[path] = url
-
-  new_deps = deps.copy()
-  new_deps.update(os_deps)
-  return new_deps
 
 
 # TODO(crbug.com/674222): this function needs cleaning up. For example,
@@ -184,16 +186,13 @@ def UpdateDependencyTree(root_dep, target_os_list, deps_loader):
     assert os_name in DEPS_OS_CHOICES, 'Target OS "%s" is invalid' % os_name
     return os_name
 
-  if 'all' in target_os_list:
-    target_os_list = DEPS_OS_CHOICES
-  else:
+  if 'all' not in target_os_list:
     target_os_list = [_NormalizeTargetOSName(name) for name in target_os_list]
 
   deps_content = deps_loader.Load(
       root_dep.deps_repo_url, root_dep.deps_repo_revision, root_dep.deps_file)
-  deps, deps_os = ParseDEPSContent(deps_content, keys=('deps', 'deps_os'))
-
-  all_deps = MergeWithOsDeps(deps, deps_os, target_os_list)
+  all_deps = ParseDEPSContent(deps_content, keys=['deps'],
+                              target_list=target_os_list)[0]
 
   def _CreateDependency(path, repo_info):
     if path.endswith('/'):

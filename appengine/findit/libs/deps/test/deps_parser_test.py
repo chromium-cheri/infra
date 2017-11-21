@@ -68,60 +68,16 @@ class DepsParserTest(unittest.TestCase):
             }
             deps = {
               'depA': Var('cr_repo') + '/a.git' + '@' + Var('a'),
-            }"""),
-        keys=['deps'])
-    expected_deps = {'depA': 'https://cr.repo/a.git@1'}
-    self.assertEqual(1, len(result))
-    self.assertEqual(expected_deps, result[0])
-
-  def testParseDepsForNonSrcInternalCheckOut(self):
-    """Tests deleting 'src-internal' dep for non-src-internal checkout."""
-    result = deps_parser.ParseDEPSContent('', keys=['deps'])
-    self.assertEqual(1, len(result))
-    self.assertEqual({}, result[0])
-
-    result = deps_parser.ParseDEPSContent(
-        textwrap.dedent("""
-            vars = {
-              'cr_repo': 'https://cr.repo',
-              'a': '1',
-            }
-            deps = {
-              'depA': Var('cr_repo') + '/a.git' + '@' + Var('a'),
               'src-internal': {
                   'url': 'https://cr-internal_repo@1234',
                   'condition': 'checkout_src_internal',
               },
             }"""),
-        keys=['deps'], include_src_internal=False)
-    expected_deps = {'depA': 'https://cr.repo/a.git@1'}
-    self.assertEqual(1, len(result))
-    self.assertEqual(expected_deps, result[0])
-
-  def testParseDepsForSrcInternalCheckOut(self):
-    """Tests getting 'src' of 'src-internal' dep for src-internal checkout."""
-    result = deps_parser.ParseDEPSContent('', keys=['deps'])
-    self.assertEqual(1, len(result))
-    self.assertEqual({}, result[0])
-
-    result = deps_parser.ParseDEPSContent(
-        textwrap.dedent("""
-            vars = {
-              'cr_repo': 'https://cr.repo',
-              'a': '1',
-            }
-            deps = {
-              'depA': Var('cr_repo') + '/a.git' + '@' + Var('a'),
-              'src-internal': {
-                  'url': 'https://cr-internal_repo@1234',
-                  'condition': 'checkout_src_internal',
-              },
-            }"""),
-        keys=['deps'], include_src_internal=True)
+        keys=['deps'], target_list=['src_internal'])
     expected_deps = {'depA': 'https://cr.repo/a.git@1',
                      'src-internal': 'https://cr-internal_repo@1234'}
     self.assertEqual(1, len(result))
-    self.assertDictEqual(expected_deps, result[0])
+    self.assertEqual(expected_deps, result[0])
 
   def testParseDepsOs(self):
     result = deps_parser.ParseDEPSContent('', keys=['deps_os'])
@@ -216,163 +172,6 @@ class DepsParserTest(unittest.TestCase):
     self.assertEqual(1, len(result))
     self.assertEqual(expected_hooks, result[0])
 
-  def testMergeWithOsDeps(self):
-    """Verifies that complicated deps_os constructs result in the
-    correct data also with multiple operating systems."""
-    # This test is copied from gclient_test.py with little change.
-
-    test_data = [
-        # Tuples of deps, deps_os, os_list and expected_deps.
-        (
-            # OS doesn't need module.
-            {
-                'foo': 'default_foo'
-            },
-            {
-                'os1': {
-                    'foo': None
-                }
-            },
-            ['os1'],
-            {
-                'foo': None
-            }),
-        (
-            # OS wants a different version of module.
-            {
-                'foo': 'default_foo'
-            },
-            {
-                'os1': {
-                    'foo': 'os1_foo'
-                }
-            },
-            ['os1'],
-            {
-                'foo': 'os1_foo'
-            }),
-        (
-            # OS with no overrides at all.
-            {
-                'foo': 'default_foo'
-            },
-            {
-                'os1': {
-                    'foo': None
-                }
-            },
-            ['os2'],
-            {
-                'foo': 'default_foo'
-            }),
-        (
-            # One OS doesn't need module, one OS wants the default.
-            {
-                'foo': 'default_foo'
-            },
-            {
-                'os1': {
-                    'foo': None
-                },
-                'os2': {}
-            },
-            ['os1', 'os2'],
-            {
-                'foo': 'default_foo'
-            }),
-        (
-            # One OS doesn't need module, another OS wants a special version.
-            {
-                'foo': 'default_foo'
-            },
-            {
-                'os1': {
-                    'foo': None
-                },
-                'os2': {
-                    'foo': 'os2_foo'
-                }
-            },
-            ['os1', 'os2'],
-            {
-                'foo': 'os2_foo'
-            }),
-        (
-            # One OS wants to add a module.
-            {
-                'foo': 'default_foo'
-            },
-            {
-                'os1': {
-                    'bar': 'os1_bar'
-                }
-            },
-            ['os1'],
-            {
-                'foo': 'default_foo',
-                'bar': 'os1_bar'
-            }),
-        (
-            # One OS wants to add a module. One doesn't care.
-            {
-                'foo': 'default_foo'
-            },
-            {
-                'os1': {
-                    'bar': 'os1_bar'
-                }
-            },
-            ['os1', 'os2'],
-            {
-                'foo': 'default_foo',
-                'bar': 'os1_bar'
-            }),
-        (
-            # Two OSes want to add a module with the same definition.
-            {
-                'foo': 'default_foo'
-            },
-            {
-                'os1': {
-                    'bar': 'os12_bar'
-                },
-                'os2': {
-                    'bar': 'os12_bar'
-                }
-            },
-            ['os1', 'os2'],
-            {
-                'foo': 'default_foo',
-                'bar': 'os12_bar'
-            }),
-        (
-            # Two OSes want different versions of the same module.
-            {
-                'foo': 'default_foo'
-            },
-            {
-                'os1': {
-                    'bar': 'os_bar1'
-                },
-                'os2': {
-                    'bar': 'os_bar2'
-                }
-            },
-            ['os2', 'os1'],
-            {
-                'foo': 'default_foo',
-                'bar': 'os_bar1'
-            }),
-    ]
-
-    for deps, deps_os, target_os_list, expected_deps in test_data:
-      orig_deps = copy.deepcopy(deps)
-      orig_deps_os = copy.deepcopy(deps_os)
-      result = deps_parser.MergeWithOsDeps(deps, deps_os, target_os_list)
-      self.assertEqual(result, expected_deps)
-      self.assertEqual(deps, orig_deps)
-      self.assertEqual(deps_os, orig_deps_os)
-
   def testUpdateDependencyTree(self):
     root_dep_path = 'src/'
     root_dep_repo_url = 'https://src.git'
@@ -392,19 +191,21 @@ class DepsParserTest(unittest.TestCase):
         return textwrap.dedent("""
             deps = {
               'src/a/': 'https://a.git@1234a',
-              'src/b': 'https://b.git',
-            }
-
-            deps_os = {
-              'win': {
-                'src/b': None,
+              'src/b': {
+                'url': 'https://b.git',
+                'condition': 'checkout_win',
               },
-              'unix': {
-                'src/b': None,
-                'src/c': 'https://c.git@1234c'
+              'src/c': {
+                'condition': 'checkout_unix',
+                'url': 'https://c.git@1234c',
               },
-              'mac': {
-                'src/d': 'https://d.git@1234d'
+              'src/d': {
+                'url': 'https://d.git@1234d',
+                'condition': 'checkout_mac',
+              },
+              'src/not_needed': {
+                'url': None,
+                'condition': 'src_internal',
               }
             }""")
 
@@ -442,7 +243,14 @@ class DepsParserTest(unittest.TestCase):
                 'revision': '1234a',
                 'deps_file': root_dep_deps_file,
                 'children': {}
-            }
+            },
+            'src/b': {
+                'path': 'src/b',
+                'repo_url': 'https://b.git',
+                'revision': None,
+                'deps_file': root_dep_deps_file,
+                'children': {}
+            },
         }
     }
     expected_deps_tree_json_all = {
