@@ -42,6 +42,8 @@ class MOCK_INFO(object):
 class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
   app_module = pipeline_handlers._APP
 
+  @mock.patch.object(
+      swarming_util, 'FindValidBuildNumberNearby', return_value=100)
   @mock.patch.object(swarming_util, 'BotsAvailableForTask', return_value=True)
   def testRecursiveFlakePipeline(self, *_):
     master_name = 'm'
@@ -83,6 +85,8 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     pipeline_job.start(queue_name=queue_name)
     self.execute_queued_tasks()
 
+  @mock.patch.object(
+      swarming_util, 'FindValidBuildNumberNearby', return_value=90)
   @mock.patch.object(swarming_util, 'BotsAvailableForTask', return_value=True)
   def testRecursiveFlakePipelineWithUserInput(self, *_):
     master_name = 'm'
@@ -139,6 +143,8 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     pipeline_job.start(queue_name=queue_name)
     self.execute_queued_tasks()
 
+  @mock.patch.object(
+      swarming_util, 'FindValidBuildNumberNearby', return_value=51)
   @mock.patch.object(swarming_util, 'BotsAvailableForTask', return_value=True)
   def testRecursiveFlakePipelineWithUpperLowerBounds(self, *_):
     master_name = 'm'
@@ -194,6 +200,8 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     pipeline_job.start(queue_name=queue_name)
     self.execute_queued_tasks()
 
+  @mock.patch.object(
+      swarming_util, 'FindValidBuildNumberNearby', return_value=51)
   @mock.patch.object(swarming_util, 'BotsAvailableForTask', return_value=True)
   def testRecursiveFlakePipelineWithForceFlag(self, *_):
     master_name = 'm'
@@ -249,6 +257,8 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     pipeline_job.start(queue_name=queue_name)
     self.execute_queued_tasks()
 
+  @mock.patch.object(
+      swarming_util, 'FindValidBuildNumberNearby', return_value=100)
   @mock.patch.object(flake_constants, 'BASE_COUNT_DOWN_SECONDS', 0)
   @mock.patch.object(swarming_util, 'BotsAvailableForTask')
   def testTryLaterIfNoAvailableBots(self, mock_fn, *_):
@@ -419,6 +429,8 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     pipeline.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
+  @mock.patch.object(
+      swarming_util, 'FindValidBuildNumberNearby', return_value=100)
   @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(1, 1, 1))
   @mock.patch.object(
       swarming_util, 'GetETAToStartAnalysis', return_value=datetime(1, 1, 1))
@@ -476,6 +488,8 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     pipeline_job.start(queue_name=queue_name)
     self.execute_queued_tasks()
 
+  @mock.patch.object(
+      swarming_util, 'FindValidBuildNumberNearby', return_value=100)
   @mock.patch.object(swarming_util, 'BotsAvailableForTask', return_value=True)
   def testRecursiveFlakePipelineWithStringBuildNumber(self, *_):
     master_name = 'm'

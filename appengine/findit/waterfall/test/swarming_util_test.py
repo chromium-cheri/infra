@@ -19,6 +19,7 @@ from common.findit_http_client import FinditHttpClient
 from common.waterfall import buildbucket_client
 from infra_api_clients import logdog_util
 from libs.http.retry_http_client import RetryHttpClient
+from model.flake import master_flake_analysis
 from model.wf_config import FinditConfig
 from model.wf_step import WfStep
 from model.wf_try_bot_cache import WfTryBot
@@ -1619,25 +1620,40 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
   def testIsTestEnabledWhenDisabled(self, isolate_fn):
     test_name = 'test'
     isolate_fn.return_value = {
-      'all_tests': ['a_test', 'test'],
-      'disabled_tests': [test_name]
+        'all_tests': ['a_test', 'test'],
+        'disabled_tests': [test_name]
     }
     self.assertFalse(swarming_util.IsTestEnabled(test_name, 1))
 
   @mock.patch.object(swarming_util, 'GetIsolatedOutputForTask')
   def testIsTestEnabledWhenNotInAllTests(self, isolate_fn):
     test_name = 'test'
-    isolate_fn.return_value = {
-      'all_tests': [],
-      'disabled_tests': [test_name]
-    }
+    isolate_fn.return_value = {'all_tests': [], 'disabled_tests': [test_name]}
     self.assertFalse(swarming_util.IsTestEnabled(test_name, 1))
 
   @mock.patch.object(swarming_util, 'GetIsolatedOutputForTask')
   def testIsTestEnabledWhenEnabled(self, isolate_fn):
     test_name = 'test'
-    isolate_fn.return_value = {
-      'all_tests': ['test'],
-      'disabled_tests': []
-    }
+    isolate_fn.return_value = {'all_tests': ['test'], 'disabled_tests': []}
     self.assertTrue(swarming_util.IsTestEnabled(test_name, 1))
+
+  @mock.patch.object(swarming_util, 'ListSwarmingTasksDataByTags')
+  def testFindValidBuildNumberNearby(self, mock_list_fn):
+    # pylint: disable=unused-argument
+    def ListFnImpl(master, builder, build_number, http, step):
+      if build_number == 8:
+        return ['foo']
+      return []
+
+    mock_list_fn.side_effect = ListFnImpl
+    analysis = master_flake_analysis.MasterFlakeAnalysis.Create(
+        'm', 'b', 1, 's', 't')
+    self.assertEqual(8, swarming_util.FindValidBuildNumberNearby(analysis, 5))
+
+  @mock.patch.object(
+      swarming_util, 'ListSwarmingTasksDataByTags', return_value=[])
+  def testFindValidBuildNumberNearbyWhenNoneValid(self, _):
+    analysis = master_flake_analysis.MasterFlakeAnalysis.Create(
+        'm', 'b', 1, 's', 't')
+    self.assertEqual(None, swarming_util.FindValidBuildNumberNearby(
+        analysis, 5))
