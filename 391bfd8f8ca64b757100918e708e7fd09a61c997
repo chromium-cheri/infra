@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90b315bf_6868eac0",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-21T00:44:10Z",
+      "side": 1,
+      "message": "Is it reasonable to expect that for build x it will search:\n[x, x + 1, x - 1, x + 2, x - 2,...., x + 5, x - 5] in that order?",
+      "range": {
+        "startLine": 970,
+        "startChar": 1,
+        "endLine": 970,
+        "endChar": 46
+      },
+      "revId": "391bfd8f8ca64b757100918e708e7fd09a61c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f316fafa_1fa037e5",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-21T00:44:10Z",
+      "side": 1,
+      "message": "This is more like, distance to search in either directions, the number of builds searched would be twice this plus 1 IIUC.\n\nAlso, this seems like a magic number, do we have any data to support this specific value?",
+      "range": {
+        "startLine": 972,
+        "startChar": 30,
+        "endLine": 972,
+        "endChar": 31
+      },
+      "revId": "391bfd8f8ca64b757100918e708e7fd09a61c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d768e443_0ca5d726",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-21T00:44:10Z",
+      "side": 1,
+      "message": "Do we want to create a new client every time?",
+      "range": {
+        "startLine": 980,
+        "startChar": 8,
+        "endLine": 980,
+        "endChar": 24
+      },
+      "revId": "391bfd8f8ca64b757100918e708e7fd09a61c997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
