@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a1f7f8fb_25f630dd",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-11-21T08:41:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2e818d4_2a0d5461",
+      "range": {
+        "startLine": 121,
+        "startChar": 11,
+        "endLine": 121,
+        "endChar": 17
+      },
+      "revId": "81dfe6a1b51ce0a937d2fb6b8263122ba7ddf95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd7e4623_afcac9bd",
         "filename": "go/src/infra/tricium/api/v1/tricium.proto",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bae632d7_7b4734c5",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-11-21T08:41:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd7e4623_afcac9bd",
+      "range": {
+        "startLine": 226,
+        "startChar": 16,
+        "endLine": 226,
+        "endChar": 22
+      },
+      "revId": "81dfe6a1b51ce0a937d2fb6b8263122ba7ddf95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34c139db_d2f1bd73",
         "filename": "go/src/infra/tricium/appengine/frontend/gerrit.go",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2017-11-20T16:11:33Z",
       "side": 1,
       "message": "maybe I\u0027d go as far as create a type just to disambiguate, i.e.:\n\ntype gerritID string",
+      "range": {
+        "startLine": 23,
+        "startChar": 53,
+        "endLine": 23,
+        "endChar": 59
+      },
+      "revId": "81dfe6a1b51ce0a937d2fb6b8263122ba7ddf95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39feed19_5144be34",
+        "filename": "go/src/infra/tricium/appengine/frontend/gerrit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-11-21T08:41:14Z",
+      "side": 1,
+      "message": "Do you think that is useful in this case? There is only two call sites for this function and the only mention of the type is in the GerritChangeToRunID struct.",
+      "parentUuid": "34c139db_d2f1bd73",
       "range": {
         "startLine": 23,
         "startChar": 53,
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "016eb388_2fb5dd1c",
+        "filename": "go/src/infra/tricium/appengine/frontend/gerrit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-11-21T08:41:14Z",
+      "side": 1,
+      "message": "OK, leaving as is :)",
+      "parentUuid": "c109bd50_87367c56",
+      "revId": "81dfe6a1b51ce0a937d2fb6b8263122ba7ddf95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f098bf4a_48aa6079",
         "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
         "patchSetId": 6
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "691889d4_15350440",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_analyze.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-11-21T08:41:14Z",
+      "side": 1,
+      "message": "Do you have an example of what you have in mind? Granted the error message code is similar but the if statements each read different fields of the GerritDetails message.",
+      "parentUuid": "f098bf4a_48aa6079",
+      "revId": "81dfe6a1b51ce0a937d2fb6b8263122ba7ddf95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71a42396_0206a422",
         "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
         "patchSetId": 6
@@ -116,6 +224,30 @@
       "writtenOn": "2017-11-20T17:53:20Z",
       "side": 1,
       "message": "host \u003d strings.TrimPrefix(host, \"http://\")",
+      "range": {
+        "startLine": 224,
+        "startChar": 1,
+        "endLine": 227,
+        "endChar": 2
+      },
+      "revId": "81dfe6a1b51ce0a937d2fb6b8263122ba7ddf95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98bb6458_5a178d46",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-11-21T08:41:14Z",
+      "side": 1,
+      "message": "Nice! Missed that one :) - updated.",
+      "parentUuid": "71a42396_0206a422",
       "range": {
         "startLine": 224,
         "startChar": 1,
