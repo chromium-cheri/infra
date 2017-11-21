@@ -117,6 +117,30 @@
       "revId": "a43aaaae20e0a19e28ae5894e1bcb98067018d40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "412c01df_6800420c",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-21T19:33:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efe3ca12_b025da66",
+      "range": {
+        "startLine": 972,
+        "startChar": 2,
+        "endLine": 972,
+        "endChar": 43
+      },
+      "revId": "a43aaaae20e0a19e28ae5894e1bcb98067018d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
