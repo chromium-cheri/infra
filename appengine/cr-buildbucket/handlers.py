@@ -18,6 +18,7 @@ from components import utils
 
 import webapp2
 
+from access import create_access_routes
 import api
 import config
 import events
@@ -333,6 +334,7 @@ def get_frontend_routes():  # pragma: no cover
   ]
   routes += endpoints_webapp2.api_routes(api.BuildBucketApi)
   routes += endpoints_webapp2.api_routes(swarmbucket_api.SwarmbucketApi)
+  routes += create_access_routes()
   return routes
 
 
