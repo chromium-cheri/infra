@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5ab771c_f82dc83e",
+        "filename": "appengine/findit/pipelines/flake_failure/schedule_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-21T21:33:00Z",
+      "side": 1,
+      "message": "I would name this to RunFlakeTryJobPipeline, and later add the callback for waiting the try-job to complete in this new pipeline here.\n\nGood as SyncPipeline for now, later we could switch to Async one.\n\n+chanli",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "f21af1f8ed7a768b4269c59b2d0cd77b662cea06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
