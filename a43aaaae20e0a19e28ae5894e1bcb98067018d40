@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "09a9676d_71cc701d",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-21T08:13:16Z",
+      "side": 1,
+      "message": "what if worst case scenario build_number comes back as None? what will happen to DetermineTruePassRatePipeline?",
+      "range": {
+        "startLine": 219,
+        "startChar": 8,
+        "endLine": 220,
+        "endChar": 49
+      },
+      "revId": "a43aaaae20e0a19e28ae5894e1bcb98067018d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a742356c_aae5617c",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 2
