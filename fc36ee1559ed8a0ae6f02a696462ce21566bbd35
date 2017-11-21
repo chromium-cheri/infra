@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3421a834_3c73c298",
+        "filename": "appengine/cr-buildbucket/access/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "616d1004_e57a1555",
+      "range": {
+        "startLine": 3,
+        "startChar": 32,
+        "endLine": 3,
+        "endChar": 33
+      },
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cd7a3f0_7ac7fd8e",
         "filename": "appengine/cr-buildbucket/access/__init__.py",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2017-11-21T18:12:39Z",
       "side": 1,
       "message": "let\u0027s export only things that other modules need and do\n\n  from access import blah\n\nin other modules",
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960d6911_c64c3072",
+        "filename": "appengine/cr-buildbucket/access/__init__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "I think I get what you mean, but I\u0027m not too familiar with python __init__.py. I just exported the one method that\u0027s needed (create_routes -\u003e create_access_routes).",
+      "parentUuid": "3cd7a3f0_7ac7fd8e",
       "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "cad95c6a_7ee090c3",
+        "filename": "appengine/cr-buildbucket/access/access_prpc_pb2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "025b50f0_f1affae6",
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2da21c7_542b1f8c",
         "filename": "appengine/cr-buildbucket/access/access_prpc_pb2.py",
         "patchSetId": 2
@@ -76,6 +136,47 @@
     },
     {
       "key": {
+        "uuid": "cd1f907d_d4c4927d",
+        "filename": "appengine/cr-buildbucket/access/access_prpc_pb2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "I think this I accidentally added myself when trying things. Done.",
+      "parentUuid": "f2da21c7_542b1f8c",
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b271bca0_2d2d3470",
+        "filename": "appengine/cr-buildbucket/access/access_prpc_pb2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "this... shouldn\u0027t even be here. I\u0027ve deleted it.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 17
+      },
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f3481a8_eaee79ea",
         "filename": "appengine/cr-buildbucket/access/access_prpc_pb2.py",
         "patchSetId": 2
@@ -90,6 +191,24 @@
       "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4fdb8c8_73596d4c",
+        "filename": "appengine/cr-buildbucket/access/access_prpc_pb2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f3481a8_eaee79ea",
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "e8c3d42c_f9be2da0",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74fd2067_44fc096a",
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "539299b6_e4d690f2",
         "filename": "appengine/cr-buildbucket/access/api.py",
         "patchSetId": 2
@@ -141,6 +278,24 @@
       "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a66f716f_b52d1895",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "539299b6_e4d690f2",
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -167,6 +322,30 @@
     },
     {
       "key": {
+        "uuid": "d104f38c_825bcc56",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c05daa4_18b702e9",
+      "range": {
+        "startLine": 43,
+        "startChar": 24,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9a52705_d7081079",
         "filename": "appengine/cr-buildbucket/access/api.py",
         "patchSetId": 2
@@ -181,6 +360,24 @@
       "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36a34961_3c137538",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9a52705_d7081079",
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -201,6 +398,24 @@
     },
     {
       "key": {
+        "uuid": "e4800873_da63ac89",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf6df259_42dabddf",
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e7163a5_d3fdd3c7",
         "filename": "appengine/cr-buildbucket/access/api.py",
         "patchSetId": 2
@@ -215,6 +430,24 @@
       "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8404084a_5c687af2",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e7163a5_d3fdd3c7",
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -241,6 +474,30 @@
     },
     {
       "key": {
+        "uuid": "43542e03_17d9f429",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49eb25cc_2b3c0a79",
+      "range": {
+        "startLine": 74,
+        "startChar": 28,
+        "endLine": 74,
+        "endChar": 41
+      },
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db795d7d_61edc13f",
         "filename": "appengine/cr-buildbucket/access/api.py",
         "patchSetId": 2
@@ -264,6 +521,30 @@
     },
     {
       "key": {
+        "uuid": "a248b1e7_b850f9ec",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db795d7d_61edc13f",
+      "range": {
+        "startLine": 78,
+        "startChar": 28,
+        "endLine": 78,
+        "endChar": 39
+      },
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33789719_10ae4b19",
         "filename": "appengine/cr-buildbucket/access/api.py",
         "patchSetId": 2
@@ -275,6 +556,30 @@
       "writtenOn": "2017-11-21T18:12:39Z",
       "side": 1,
       "message": "i think this should be unnecessary because get_service\u0027s argument has the description",
+      "range": {
+        "startLine": 88,
+        "startChar": 23,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "420905af_ef5432ed",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "right, but unfortunately service.proto takes the entire file descriptor which... oh no. this code was originally written with the assumption that the service description and proto descriptors are all in the same file, because service.proto expects the a proto for the entire set of files containing everything. right now we only generate individual service description protos.\n\nshould I just... construct the FileDescriptorProto myself? alternatively I can put the full file descriptor in _prpc_pb2, and then make every servicer for a specific service/file set add it? at that point it might make sense to subclass so that this is opaque, but I don\u0027t know.\n\nthoughts?",
+      "parentUuid": "33789719_10ae4b19",
       "range": {
         "startLine": 88,
         "startChar": 23,
@@ -310,6 +615,30 @@
     },
     {
       "key": {
+        "uuid": "68c54f2e_a792b133",
+        "filename": "appengine/cr-buildbucket/acl.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "UGH, I was looking for documentation for something like that for so long :( I guess I should have just done dir() in the REPL.\n\nthanks nodir",
+      "parentUuid": "2d8df277_647b454e",
+      "range": {
+        "startLine": 54,
+        "startChar": 21,
+        "endLine": 54,
+        "endChar": 32
+      },
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17094e56_7093e1ed",
         "filename": "appengine/cr-buildbucket/acl.py",
         "patchSetId": 2
@@ -321,6 +650,24 @@
       "writtenOn": "2017-11-21T18:12:39Z",
       "side": 1,
       "message": "same here",
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bae76a0_aaa5841c",
+        "filename": "appengine/cr-buildbucket/acl.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "I can\u0027t seem to get rid of this one. Turns out project_config_pb2.Acl isn\u0027t a messages.Enum, and so project_config_pb2.Acl.READER is really just an int (I\u0027m getting failures trying to use .name).",
+      "parentUuid": "17094e56_7093e1ed",
       "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -344,6 +691,24 @@
     },
     {
       "key": {
+        "uuid": "02fe5a2e_a979a67f",
+        "filename": "appengine/cr-buildbucket/acl.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "784f23bd_14ccd6ab",
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48515cea_c2cb5ad8",
         "filename": "appengine/cr-buildbucket/acl.py",
         "patchSetId": 2
@@ -355,6 +720,30 @@
       "writtenOn": "2017-11-21T18:12:39Z",
       "side": 1,
       "message": "OWNER",
+      "range": {
+        "startLine": 170,
+        "startChar": 44,
+        "endLine": 170,
+        "endChar": 50
+      },
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88085925_5dbbded6",
+        "filename": "appengine/cr-buildbucket/acl.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "Acl.OWNER doesn\u0027t exist? Do you want me to add it?",
+      "parentUuid": "48515cea_c2cb5ad8",
       "range": {
         "startLine": 170,
         "startChar": 44,
@@ -384,6 +773,47 @@
     },
     {
       "key": {
+        "uuid": "2ed53976_58763b72",
+        "filename": "appengine/cr-buildbucket/acl.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4568b72c_5fde2407",
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99826972_72479500",
+        "filename": "appengine/cr-buildbucket/acl.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "Given your comment above, should I remove this too?",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 15
+      },
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5d45e0f_1e1f6f8c",
         "filename": "appengine/cr-buildbucket/test/acl_test.py",
         "patchSetId": 2
@@ -399,6 +829,76 @@
         "startLine": 65,
         "startChar": 44,
         "endLine": 65,
+        "endChar": 45
+      },
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "307f0198_306e3dc4",
+        "filename": "appengine/cr-buildbucket/test/acl_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5d45e0f_1e1f6f8c",
+      "range": {
+        "startLine": 65,
+        "startChar": 44,
+        "endLine": 65,
+        "endChar": 45
+      },
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82b9809b_ae79e544",
+        "filename": "appengine/cr-buildbucket/test/acl_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "given your comment above, the same down here too?",
+      "range": {
+        "startLine": 86,
+        "startChar": 44,
+        "endLine": 86,
+        "endChar": 50
+      },
+      "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "103f316b_08c05f2e",
+        "filename": "appengine/cr-buildbucket/test/acl_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T22:20:25Z",
+      "side": 1,
+      "message": "and here?",
+      "range": {
+        "startLine": 111,
+        "startChar": 44,
+        "endLine": 111,
         "endChar": 45
       },
       "revId": "fc36ee1559ed8a0ae6f02a696462ce21566bbd35",
