@@ -764,7 +764,6 @@ def DiffValueLists(new_list, old_list):
 
   return added, removed
 
-
 def MakeFieldAmendment(field_id, config, new_values, old_values=None):
   """Return an amendment showing how an issue's field changed.
 
