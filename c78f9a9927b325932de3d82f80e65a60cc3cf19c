@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "30d31687_91ba88d0",
+        "filename": "appengine/cr-buildbucket/access/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T23:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16390def_6fd01792",
+      "range": {
+        "startLine": 5,
+        "startChar": 29,
+        "endLine": 5,
+        "endChar": 36
+      },
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "840d21bb_f402c520",
+        "filename": "appengine/cr-buildbucket/access/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T23:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd739462_dfdbe0bb",
+      "range": {
+        "startLine": 5,
+        "startChar": 5,
+        "endLine": 5,
+        "endChar": 15
+      },
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15cf3ce2_401cc4a5",
         "filename": "appengine/cr-buildbucket/access/api.py",
         "patchSetId": 4
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "73608260_84fba06a",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T23:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15cf3ce2_401cc4a5",
+      "range": {
+        "startLine": 72,
+        "startChar": 14,
+        "endLine": 72,
+        "endChar": 15
+      },
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2683df8_aebea854",
         "filename": "appengine/cr-buildbucket/access/api.py",
         "patchSetId": 4
@@ -85,6 +157,24 @@
       "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f96fa73c_b10e93e1",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T23:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2683df8_aebea854",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "f0343fc5_5a866715",
+        "filename": "appengine/cr-buildbucket/access/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T23:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e42bc12_3ba9acdb",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6581ff6_9fec2c9c",
         "filename": "appengine/cr-buildbucket/access/test/api_test.py",
         "patchSetId": 4
@@ -119,6 +227,24 @@
       "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f25ae945_7bb29210",
+        "filename": "appengine/cr-buildbucket/access/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T23:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6581ff6_9fec2c9c",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "facd1f5d_8e253e1d",
+        "filename": "appengine/cr-buildbucket/access/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T23:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c247c18_1c66694e",
+      "range": {
+        "startLine": 40,
+        "startChar": 34,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e19949b_9e975110",
         "filename": "appengine/cr-buildbucket/access/test/api_test.py",
         "patchSetId": 4
@@ -162,6 +312,24 @@
     },
     {
       "key": {
+        "uuid": "92872001_794e3cd7",
+        "filename": "appengine/cr-buildbucket/access/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T23:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e19949b_9e975110",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7450f81_2a542797",
         "filename": "appengine/cr-buildbucket/access/test/api_test.py",
         "patchSetId": 4
@@ -176,6 +344,24 @@
       "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5659a2c_3fdd8e4d",
+        "filename": "appengine/cr-buildbucket/access/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T23:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7450f81_2a542797",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -202,6 +388,30 @@
     },
     {
       "key": {
+        "uuid": "05dc9aa2_c536e17a",
+        "filename": "appengine/cr-buildbucket/access/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T23:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7cbbe43_e423e5ec",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 74
+      },
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f425bc2_2222b103",
         "filename": "appengine/cr-buildbucket/access/test/api_test.py",
         "patchSetId": 4
@@ -216,6 +426,24 @@
       "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "961bd22e_6448ccbf",
+        "filename": "appengine/cr-buildbucket/access/test/api_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T23:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f425bc2_2222b103",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -242,6 +470,30 @@
     },
     {
       "key": {
+        "uuid": "c7afe9a9_6a938374",
+        "filename": "appengine/cr-buildbucket/acl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T23:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62568787_0f98a3c6",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 1
+      },
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67069386_d178e48a",
         "filename": "appengine/cr-buildbucket/acl.py",
         "patchSetId": 4
@@ -253,6 +505,24 @@
       "writtenOn": "2017-11-21T22:47:13Z",
       "side": 1,
       "message": "same here",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56a92617_592db493",
+        "filename": "appengine/cr-buildbucket/acl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T23:26:05Z",
+      "side": 1,
+      "message": "do you mean that the descriptions are encoded somewhere? I can\u0027t seem to find it on Acl.Role or in Acl (also do you have any link to documentation on generated proto types for python, this is becoming a problem... I notice that Acl.Role is of type google.protobuf.internal.EnumTypeWrapper, so does that mean its not meant to be exposed?)",
+      "parentUuid": "67069386_d178e48a",
       "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -276,6 +546,24 @@
     },
     {
       "key": {
+        "uuid": "3ce20954_8054192a",
+        "filename": "appengine/cr-buildbucket/acl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T23:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b24c2c7_8dd2b218",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49cac28a_b86daae7",
         "filename": "appengine/cr-buildbucket/handlers.py",
         "patchSetId": 4
@@ -290,6 +578,24 @@
       "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7778e5bb_d5a37cbf",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2017-11-21T23:26:05Z",
+      "side": 1,
+      "message": "OK got it, I wasn\u0027t sure if \u0027from\u0027 was counted as part of the sorting, or if it started from the module name.\n\nDone.",
+      "parentUuid": "49cac28a_b86daae7",
+      "revId": "c78f9a9927b325932de3d82f80e65a60cc3cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
