@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a742356c_aae5617c",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-21T08:10:39Z",
+      "side": 1,
+      "message": "this should be a parameter, I\u0027m ok with it being not configurable since build number will go away. I think there used to be a function that did something similar, you can refer to https://codereview.chromium.org/2464563002/ _GetListOfNearbyBuildNumbers in recursive_flake_pipeline.py to get the list of build numbers then \"valid\" in a separate function\n\nWhat constitutes \"valid\" btw?",
+      "range": {
+        "startLine": 972,
+        "startChar": 2,
+        "endLine": 972,
+        "endChar": 43
+      },
+      "revId": "a43aaaae20e0a19e28ae5894e1bcb98067018d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
