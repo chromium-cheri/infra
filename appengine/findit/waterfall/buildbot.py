@@ -54,10 +54,15 @@ _CI_BUILD_URL_PATTERN = re.compile(
     r'^https?://ci\.chromium\.org/buildbot/([^/]+)/([^/]+)/(\d+)'
     '(?:/.*)?$')
 
+_CI_BUILD_LONG_URL_PATTERN = re.compile(
+    r'^https?://ci\.chromium\.org/p/chromium/builders/([^/]+)/([^/]+)/(\d+)'
+    '(?:/.*)?$')
+
 _BUILD_URL_PATTERNS = [  # yapf: disable
     _BUILD_URL_PATTERN,
     _MILO_BUILD_URL_PATTERN,
-    _CI_BUILD_URL_PATTERN
+    _CI_BUILD_URL_PATTERN,
+    _CI_BUILD_LONG_URL_PATTERN
 ]
 
 _MILO_BUILDINFO_ENDPOINT = ('https://luci-milo.appspot.com/'
