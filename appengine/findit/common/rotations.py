@@ -8,7 +8,8 @@ import json
 from common.findit_http_client import FinditHttpClient
 from libs import time_util
 
-ROTATIONS_URL = 'https://build.chromium.org/p/chromium/all_rotations.js'
+ROTATIONS_URL = (
+    'https://build.chromium.org/deprecated/chromium/all_rotations.js')
 
 HTTP_CLIENT = FinditHttpClient()
 
