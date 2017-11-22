@@ -12,6 +12,7 @@ from libs import analysis_status
 from libs import time_util
 from pipelines.delay_pipeline import DelayPipeline
 from waterfall import swarming_util
+from waterfall import waterfall_config
 from waterfall.flake import flake_constants
 from waterfall.flake.determine_true_pass_rate_pipeline import (
     DetermineTruePassRatePipeline)
@@ -43,6 +44,10 @@ def _CanStartAnalysis(step_metadata, retries, force):
   if force or retries > flake_constants.MAX_RETRY_TIMES:
     return True
   return swarming_util.BotsAvailableForTask(step_metadata)
+
+
+def _ShouldContinueAnalysis(build_number):
+  return build_number is not None
 
 
 class RecursiveFlakePipeline(BasePipeline):
@@ -182,11 +187,13 @@ class RecursiveFlakePipeline(BasePipeline):
     """
     # If the preferred_run_build_number is None, that means that the build-level
     # flake analysis is complete, we should clean up and start the next pipeline
-    if preferred_run_build_number is None:
+    if not _ShouldContinueAnalysis(preferred_run_build_number):
       yield FinishBuildAnalysisPipeline(
           analysis_urlsafe_key, lower_bound_build_number,
           upper_bound_build_number, user_specified_iterations, force)
       return
+
+    # First iteration.
     if previous_build_number is None:
       previous_build_number = preferred_run_build_number
 
@@ -198,19 +205,18 @@ class RecursiveFlakePipeline(BasePipeline):
 
     analysis = ndb.Key(urlsafe=analysis_urlsafe_key).get()
     assert analysis
-    algorithm_settings = analysis.algorithm_parameters.get('swarming_rerun')
-    analysis.Update(
-        start_time=time_util.GetUTCNow(), status=analysis_status.RUNNING)
-    logging.info('%s/%s/%s/%s/%s Running with analysis algorithm settings %s',
-                 analysis.master_name, analysis.builder_name,
-                 analysis.build_number, analysis.step_name, analysis.test_name,
-                 algorithm_settings)
 
+    # Reset attempts before running build.
+    analysis.Update(swarming_task_attempts_for_build=0)
+
+    # If flake analyzer is throttled, then check if there are bots available.
+    flake_settings = waterfall_config.GetCheckFlakeSettings()
+    throttled = flake_settings.get('throttle_flake_analyses', True)
     # Check for bot availability. If force is specified or we've already retried
     # past the max amount, continue regardless of bot availability.
     can_start_analysis = _CanStartAnalysis(step_metadata, retries, force)
 
-    if can_start_analysis:
+    if throttled or can_start_analysis:
       # Bots are available or pipeline starts off peak hours,
       # trigger the task.
       logging.info(('%s/%s/%s/%s/%s Bots are avialable to analyze build %s'),
@@ -218,8 +224,6 @@ class RecursiveFlakePipeline(BasePipeline):
                    analysis.build_number, analysis.step_name,
                    analysis.test_name, preferred_run_build_number)
 
-      # Reset attempts before running build.
-      analysis.Update(swarming_task_attempts_for_build=0)
       with pipeline.InOrder():
         yield DetermineTruePassRatePipeline(analysis_urlsafe_key,
                                             preferred_run_build_number, force)
