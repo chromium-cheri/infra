@@ -7,14 +7,21 @@ import json
 
 from common.findit_http_client import FinditHttpClient
 from libs import time_util
+from model.wf_config import FinditConfig
 
-ROTATIONS_URL = 'https://build.chromium.org/p/chromium/all_rotations.js'
+ROTATIONS_URL = (
+    'https://build.chromium.org/deprecated/chromium/all_rotations.js')
 
 HTTP_CLIENT = FinditHttpClient()
 
 
+def get_rotation_url():
+  return FinditConfig().Get().action_settings.get('rotations_url',
+                                                  ROTATIONS_URL)
+
+
 def get_all_rotations():
-  status_code, content = HTTP_CLIENT.Get(ROTATIONS_URL)
+  status_code, content = HTTP_CLIENT.Get(get_rotation_url())
   if status_code == 200:
     content = json.loads(content)
     today = time_util.GetPSTNow().date().isoformat()
