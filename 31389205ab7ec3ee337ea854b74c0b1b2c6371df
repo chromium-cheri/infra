@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d112c61_2824c264",
+        "filename": "appengine/findit/.coveragerc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-22T23:57:53Z",
+      "side": 1,
+      "message": "Don\u0027t bump it back yet. We need to disable another flaky test.",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "31389205ab7ec3ee337ea854b74c0b1b2c6371df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
