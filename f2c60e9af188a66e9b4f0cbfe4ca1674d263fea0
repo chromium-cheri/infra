@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e99ec218_5ff367f5",
+        "filename": "appengine/monorail/templates/tracker/issue-description-update-form.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2017-11-22T01:24:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f44941e5_8aba2da3",
+      "revId": "f2c60e9af188a66e9b4f0cbfe4ca1674d263fea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "166afddd_d7bf4d80",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "f2c60e9af188a66e9b4f0cbfe4ca1674d263fea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4104a311_58c033de",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2017-11-22T01:24:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "166afddd_d7bf4d80",
+      "revId": "f2c60e9af188a66e9b4f0cbfe4ca1674d263fea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d12f9f1d_eb74dd69",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2017-11-22T01:24:55Z",
+      "side": 1,
+      "message": "my bad, I did this, but forgot to do \u0027git cl upload\u0027 again before starting the review.",
+      "parentUuid": "1d50ad76_47182e6c",
+      "revId": "f2c60e9af188a66e9b4f0cbfe4ca1674d263fea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5aaecf1c_fcd528e1",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "f2c60e9af188a66e9b4f0cbfe4ca1674d263fea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c5d96ae_2a22f41c",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2017-11-22T01:24:55Z",
+      "side": 1,
+      "message": "will do in a follow-up CL",
+      "parentUuid": "5aaecf1c_fcd528e1",
+      "revId": "f2c60e9af188a66e9b4f0cbfe4ca1674d263fea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
