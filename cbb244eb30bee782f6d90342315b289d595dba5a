@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "829d7c87_af4688c3",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-22T16:45:31Z",
+      "side": 1,
+      "message": "I think this would work for most case, but might not work in this scenario still: completed builds are [100, 98, 95, 91, 86], regression range is [95, 91] and build_number \u003d 93. 93/94/92/95/91/96/90 will be checked accordingly. However, no need to check 96 and 90.\n\nSince this will be more corner-case, it is OK to be handled in a separate CL with a TODO here.",
+      "range": {
+        "startLine": 220,
+        "startChar": 8,
+        "endLine": 230,
+        "endChar": 42
+      },
+      "revId": "cbb244eb30bee782f6d90342315b289d595dba5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46282195_dda9be1d",
+        "filename": "appengine/findit/waterfall/flake/recursive_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-22T16:45:31Z",
+      "side": 1,
+      "message": "Later when we merge build-level and commit-level analysis, we could kick off a try-job to compile at a specific commit instead of bailing out. A TODO might help here.",
+      "range": {
+        "startLine": 233,
+        "startChar": 11,
+        "endLine": 233,
+        "endChar": 33
+      },
+      "revId": "cbb244eb30bee782f6d90342315b289d595dba5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b06b1d89_f4cad5b5",
+        "filename": "appengine/findit/waterfall/test/swarming_util_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-22T16:45:31Z",
+      "side": 1,
+      "message": "seems unused now",
+      "range": {
+        "startLine": 22,
+        "startChar": 24,
+        "endLine": 22,
+        "endChar": 45
+      },
+      "revId": "cbb244eb30bee782f6d90342315b289d595dba5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
