@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "577c7954_8667901e",
+        "filename": "appengine/findit/libs/deps/deps_parser.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-11-22T00:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba497636_76543d93",
+      "range": {
+        "startLine": 75,
+        "startChar": 33,
+        "endLine": 75,
+        "endChar": 60
+      },
+      "revId": "092588da28153d6a200e0bb2bc312efa19f6ea6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94cdc71c_62b6c778",
         "filename": "appengine/findit/libs/deps/deps_parser.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "092588da28153d6a200e0bb2bc312efa19f6ea6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb5ced88_069f592a",
+        "filename": "appengine/findit/libs/deps/deps_parser.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-11-22T00:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94cdc71c_62b6c778",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 29
+      },
+      "revId": "092588da28153d6a200e0bb2bc312efa19f6ea6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
