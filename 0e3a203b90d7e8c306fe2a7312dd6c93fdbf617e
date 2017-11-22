@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "997c68dd_ac5ab75a",
+        "filename": "appengine/findit/findit_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-22T23:31:39Z",
+      "side": 0,
+      "message": "So we can remove this from constants, and the handler has well.",
+      "range": {
+        "startLine": 221,
+        "startChar": 20,
+        "endLine": 221,
+        "endChar": 69
+      },
+      "revId": "0e3a203b90d7e8c306fe2a7312dd6c93fdbf617e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
