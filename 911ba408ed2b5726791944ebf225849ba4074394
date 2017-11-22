@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "021199ef_698129fe",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-22T00:26:21Z",
+      "side": 1,
+      "message": "sorry i just realized that create_routes is not a module.\nwe import only modules, not contents of the modules\nswarmbucket_api is a module\nplease \n\n  import access\n\nand then use access.create_routes()",
+      "revId": "911ba408ed2b5726791944ebf225849ba4074394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
