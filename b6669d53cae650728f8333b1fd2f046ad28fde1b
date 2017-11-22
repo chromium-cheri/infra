@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26bc4d61_fc360965",
+        "filename": "appengine/findit/test/findit_api_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-22T19:32:24Z",
+      "side": 1,
+      "message": "I think this one is flaky too",
+      "range": {
+        "startLine": 1605,
+        "startChar": 2,
+        "endLine": 1605,
+        "endChar": 37
+      },
+      "revId": "b6669d53cae650728f8333b1fd2f046ad28fde1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
