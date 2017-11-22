@@ -94,7 +94,7 @@ class Spec(_Spec):
 
   @property
   def tag(self):
-    return '%s-%s' % (self.name, self.version)
+    return '%s-%s' % (self.name, self.version) if self.version else self.name
 
   def to_universal(self):
     return self._replace(universal=UniversalSpec(pyversions=None))
@@ -192,7 +192,7 @@ class PlatformNotSupported(Exception):
 class Builder(object):
 
   def __init__(self, spec, build_fn, arch_map=None, abi_map=None,
-               only_plat=None, skip_plat=None):
+               only_plat=None, skip_plat=None, version_fn=None):
     """Initializes a new wheel Builder.
 
     spec (Spec): The wheel specification.
@@ -208,6 +208,8 @@ class Builder(object):
         that it can build for the named platforms.
     skip_plat (iterable or None): If not None, this Builder will avoid declaring
         that it can build for the named platforms.
+    version_fn (callable or None): If not None, and spec.version is None, this
+        function will be used to set the spec version at runtime.
     """
 
     self._spec = spec
@@ -216,12 +218,15 @@ class Builder(object):
     self._abi_map = abi_map or {}
     self._only_plat = frozenset(only_plat or ())
     self._skip_plat = frozenset(skip_plat or ())
+    self._version_fn = version_fn
 
   @property
   def spec(self):
     return self._spec
 
   def wheel(self, _system, plat):
+    if self._version_fn and not self.spec.version:
+      self._spec=self._spec._replace(version=self._version_fn(_system))
     wheel = Wheel(
         spec=self._spec,
         plat=plat,
@@ -621,6 +626,48 @@ def Packaged(name, version, only_plat, **kwargs):
   return Builder(spec, build_fn, **kwargs)
 
 
+def InfraPure(name):
+  """Wheel builder for pure Python wheels built from local infra packages.
+
+  Args:
+    name (str): The wheel name.
+  """
+  spec = Spec(
+      name=name,
+      version=None,
+      universal=UniversalSpec(pyversions=['py2'])
+  )
+
+  def version_fn(system):
+    pkg_path = os.path.join(os.path.dirname(system.root), 'packages', name)
+    _, version = check_run(
+        system,
+        None,
+        '.',
+        ['python', os.path.join(pkg_path, 'setup.py') , '--version']
+    )
+    return version
+
+  def build_fn(system, wheel):
+    pkg_path = os.path.join(os.path.dirname(system.root), 'packages', name)
+    if not (os.path.exists(pkg_path) and
+            os.path.isfile(os.path.join(pkg_path, 'setup.py'))):
+      util.LOGGER.info('No package found at %s', pkg_path)
+      return
+    with system.temp_subdir('%s_%s' % wheel.spec.tuple) as tdir:
+      check_run(
+          system,
+          None,
+          tdir,
+          ['python', '-m', 'pip', 'wheel',
+           '--no-deps',
+           '--only-binary=:all:',
+           '--wheel-dir', tdir,
+           pkg_path],
+          cwd=tdir)
+      _stage_wheel_for_package(system, tdir, wheel)
+  return Builder(spec, build_fn, version_fn=version_fn)
+
 def Universal(name, version, pyversions=None, **kwargs):
   """Universal wheel version of BuildWheel.
 
@@ -872,5 +919,6 @@ SPECS = {s.spec.tag: s for s in (
   Universal('six', '1.10.0'),
   Universal('uritemplate', '3.0.0'),
   Universal('urllib3', '1.22'),
+  InfraPure('infra_libs'),
 )}
 SPEC_NAMES = sorted(SPECS.keys())

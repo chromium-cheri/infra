@@ -36,7 +36,7 @@ class System(object):
   class SubcommandError(Exception):
     def __init__(self, returncode, output):
       super(System.SubcommandError, self).__init__(
-          'subcommand returned %d' % (returncode,))
+          'subcommand returned %d with stdout %s' % (returncode, output))
       self.returncode = returncode
       self.output = output
 
