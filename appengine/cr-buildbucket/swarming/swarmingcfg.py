@@ -19,7 +19,6 @@ CACHE_NAME_RE = re.compile(ur'^[a-z0-9_]{1,4096}$')
 # See https://chromium.googlesource.com/infra/luci/luci-py/+/master/appengine/swarming/server/service_accounts.py
 SERVICE_ACCOUNT_RE = re.compile(r'^[0-9a-zA-Z_\-\.\+\%]+@[0-9a-zA-Z_\-\.]+$')
 
-
 def validate_hostname(hostname, ctx):
   if not hostname:
     ctx.error('unspecified')
@@ -163,26 +162,36 @@ def validate_recipe_cfg(recipe, ctx, final=True):
   validate_recipe_properties(recipe.properties, recipe.properties_j, ctx)
 
 
+def validate_recipe_property(key, value, ctx):
+  if not key:
+    ctx.error('key not specified')
+  elif key in {'buildername', 'buildbucket'}:
+    ctx.error('reserved, do not specify it')
+  elif key == '$recipe_engine/runtime':
+    if not isinstance(value, dict):
+      ctx.error('not a JSON object')
+    else:
+      for k in ('is_luci', 'is_experimental'):
+        if k in value:
+          ctx.error('key "%s": reserved, do not specify it', k)
+
+
 def validate_recipe_properties(properties, properties_j, ctx):
   keys = set()
 
-  def validate_key(key):
-    if not key:
-      ctx.error('key not specified')
-    elif key =='buildername':
-      ctx.error(
-          'do not specify buildername property; '
-          'it is added by swarmbucket automatically')
+  def validate(k, v):
+    validate_recipe_property(k, v, ctx)
     if key in keys:
       ctx.error('duplicate property "%s"', key)
+
 
   for i, p in enumerate(properties):
     with ctx.prefix('properties #%d: ', i + 1):
       if ':' not in p:
         ctx.error('does not have colon')
       else:
-        key, _ = p.split(':', 1)
-        validate_key(key)
+        key, value = p.split(':', 1)
+        validate_key(key, value)
         keys.add(key)
 
   for i, p in enumerate(properties_j):
@@ -190,11 +199,10 @@ def validate_recipe_properties(properties, properties_j, ctx):
       if ':' not in p:
         ctx.error('does not have colon')
       else:
-        key, value = p.split(':', 1)
-        validate_key(key)
+        key, value_json = p.split(':', 1)
         keys.add(key)
         try:
-          json.loads(value)
+          validate_recipe_property(key, json.loads(value_json))
         except ValueError as ex:
           ctx.error(ex)
 
