@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0f815705_e4f936de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-22T00:38:02Z",
+      "side": 1,
+      "message": "Could we update https://build.chromium.org/p/chromium/all_rotations.js too?\nAre there other reference to build.chromium.org in out-going http requests?",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "feab7f4dfb1f5c71d7317dd48f958cbe1f1bfa59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d578a4c4_f01ba5a5",
         "filename": "appengine/findit/waterfall/buildbot.py",
         "patchSetId": 2
@@ -49,6 +72,24 @@
       "side": 1,
       "message": "if you don\u0027t need this trailing piece, why include it in the regex? this could be\n\n  ^https?://ci\\.chromium\\.org/p/chromium/builders/([^/]+)/([^/]+)/(\\d+)\n\nplease add a TODO to not parse URLs. We should use APIs, not assume URL structure",
       "parentUuid": "983c4126_ad730ba5",
+      "revId": "feab7f4dfb1f5c71d7317dd48f958cbe1f1bfa59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb18aa5c_fdd86056",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-22T00:38:02Z",
+      "side": 1,
+      "message": "It would be great if LUCI could provide an API to return master/builder/build_number/etc given a build url. Not sure whether we need some backward compatibility though.",
+      "parentUuid": "170ca591_4c7af1b2",
       "revId": "feab7f4dfb1f5c71d7317dd48f958cbe1f1bfa59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
