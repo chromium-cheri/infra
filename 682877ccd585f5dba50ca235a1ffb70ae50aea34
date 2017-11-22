@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74fddbea_9d8b3d00",
+        "filename": "appengine/findit/common/rotations.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-22T02:29:43Z",
+      "side": 1,
+      "message": "make it internal, same for HTTP_CLIENT below.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "682877ccd585f5dba50ca235a1ffb70ae50aea34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
