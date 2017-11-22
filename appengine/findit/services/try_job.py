@@ -388,6 +388,7 @@ def PrepareParametersToScheduleTryJob(master_name,
                                       build_number,
                                       failure_info,
                                       heuristic_result,
+                                      urlsafe_try_job_key,
                                       force_buildbot=False):
   parameters = {}
 
@@ -396,11 +397,13 @@ def PrepareParametersToScheduleTryJob(master_name,
       'builder_name': builder_name,
       'build_number': build_number
   }
+  print failure_info
   parameters['bad_revision'] = failure_info['builds'][str(build_number)][
       'chromium_revision']
   parameters['suspected_revisions'] = GetSuspectsFromHeuristicResult(
       heuristic_result)
   parameters['force_buildbot'] = force_buildbot
+  parameters['urlsafe_try_job_key'] = urlsafe_try_job_key
   return parameters
 
 
