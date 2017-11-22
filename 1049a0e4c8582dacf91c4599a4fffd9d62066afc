@@ -39,6 +39,30 @@
       "revId": "1049a0e4c8582dacf91c4599a4fffd9d62066afc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a84c97d0_20d1cffd",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-22T22:42:24Z",
+      "side": 1,
+      "message": "Oh yeah, I meant to do that and then... forgot. LOL. Thanks!",
+      "parentUuid": "419c89ca_486206d1",
+      "range": {
+        "startLine": 624,
+        "startChar": 20,
+        "endLine": 624,
+        "endChar": 53
+      },
+      "revId": "1049a0e4c8582dacf91c4599a4fffd9d62066afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
