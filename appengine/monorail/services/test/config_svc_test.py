@@ -768,6 +768,63 @@ class ConfigServiceTest(unittest.TestCase):
         self.cnxn, config_svc.TEMPLATE2FIELDVALUE_COLS,
         template2fieldvalue_rows, commit=False)
 
+  def SetUpUpdateTemplates_CustomFields(self, project_id, fv_rows):
+    self.config_service.template_tbl.Select(
+      self.cnxn, cols=['id'], project_id=project_id).AndReturn([])
+    self.config_service.template2label_tbl.Delete(
+      self.cnxn, template_id=[], commit=False)
+    self.config_service.template2component_tbl.Delete(
+      self.cnxn, template_id=[], commit=False)
+    self.config_service.template2admin_tbl.Delete(
+      self.cnxn, template_id=[], commit=False)
+    self.config_service.template2fieldvalue_tbl.Delete(
+      self.cnxn, template_id=[], commit=False)
+    self.config_service.template_tbl.Delete(
+      self.cnxn, project_id=project_id, commit=False)
+
+    template_rows = []
+    for template_dict in tracker_constants.DEFAULT_TEMPLATES:
+      row = (None,
+             project_id,
+             template_dict['name'],
+             template_dict['content'],
+             template_dict['summary'],
+             template_dict.get('summary_must_be_edited'),
+             None,
+             template_dict['status'],
+             template_dict.get('members_only', False),
+             template_dict.get('owner_defaults_to_member', True),
+             template_dict.get('component_required', False))
+      template_rows.append(row)
+
+    self.config_service.template_tbl.InsertRows(
+        self.cnxn, config_svc.TEMPLATE_COLS, template_rows,
+        replace=True, commit=False, return_generated_ids=True).AndReturn(
+        range(1, len(template_rows) + 1))
+
+    template2label_rows = [
+        (2, 'Type-Defect'),
+        (2, 'Priority-Medium'),
+        (1, 'Type-Defect'),
+        (1, 'Priority-Medium'),
+        ]
+    template2component_rows = []
+    template2admin_rows = []
+    template2fieldvalue_rows = fv_rows
+
+    self.config_service.template2label_tbl.InsertRows(
+        self.cnxn, config_svc.TEMPLATE2LABEL_COLS, template2label_rows,
+        ignore=True, commit=False)
+    self.config_service.template2component_tbl.InsertRows(
+        self.cnxn, config_svc.TEMPLATE2COMPONENT_COLS, template2component_rows,
+        commit=False)
+    self.config_service.template2admin_tbl.InsertRows(
+        self.cnxn, config_svc.TEMPLATE2ADMIN_COLS, template2admin_rows,
+        commit=False)
+    self.config_service.template2fieldvalue_tbl.InsertRows(
+        self.cnxn, config_svc.TEMPLATE2FIELDVALUE_COLS,
+        template2fieldvalue_rows, commit=False)
+
   def SetUpUpdateWellKnownLabels_Default(self, project_id):
     by_id = {
         idx + 1: label for idx, (label, _, _) in enumerate(
@@ -825,6 +882,18 @@ class ConfigServiceTest(unittest.TestCase):
   def testUpdateTemplates(self):
     config = tracker_bizobj.MakeDefaultProjectIssueConfig(789)
     self.SetUpUpdateTemplates_Default(789)
+
+    self.mox.ReplayAll()
+    self.config_service._UpdateTemplates(self.cnxn, config)
+    self.mox.VerifyAll()
+
+  def testUpdateTemplates_CustomFields(self):
+    config = tracker_bizobj.MakeDefaultProjectIssueConfig(789)
+    config.templates[0].field_values = [
+        tracker_bizobj.MakeFieldValue(
+            1, None, None, None, None, 'www.google.com', False)]
+    self.SetUpUpdateTemplates_CustomFields(
+        789, fv_rows=[(2, 1, None, None, None, None, 'www.google.com')])
 
     self.mox.ReplayAll()
     self.config_service._UpdateTemplates(self.cnxn, config)
