@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4d71e1f_65320e1a",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-23T00:25:13Z",
+      "side": 1,
+      "message": "Is this really an error?",
+      "range": {
+        "startLine": 644,
+        "startChar": 12,
+        "endLine": 644,
+        "endChar": 17
+      },
+      "revId": "21e1455697dab73ecfd16c61725bb7d8c73ef941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a3e4221_4dc6d8c0",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-23T00:25:13Z",
+      "side": 1,
+      "message": "Is this the automatic format?",
+      "range": {
+        "startLine": 645,
+        "startChar": 18,
+        "endLine": 646,
+        "endChar": 37
+      },
+      "revId": "21e1455697dab73ecfd16c61725bb7d8c73ef941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
