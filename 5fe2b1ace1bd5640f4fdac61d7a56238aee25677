@@ -45,6 +45,29 @@
       "revId": "5fe2b1ace1bd5640f4fdac61d7a56238aee25677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1bf622a_1b7c5897",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-23T06:23:09Z",
+      "side": 1,
+      "message": "unnecessary\nL654 already covers this case",
+      "range": {
+        "startLine": 653,
+        "startChar": 12,
+        "endLine": 653,
+        "endChar": 40
+      },
+      "revId": "5fe2b1ace1bd5640f4fdac61d7a56238aee25677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
