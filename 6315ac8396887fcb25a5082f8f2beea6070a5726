@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca5fb0cc_86413fd0",
+        "filename": "appengine/findit/services/test_failure/test_try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-23T00:14:21Z",
+      "side": 1,
+      "message": "oops",
+      "range": {
+        "startLine": 252,
+        "startChar": 1,
+        "endLine": 252,
+        "endChar": 17
+      },
+      "revId": "6315ac8396887fcb25a5082f8f2beea6070a5726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
