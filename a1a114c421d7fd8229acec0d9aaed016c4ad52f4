@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5acc8fe0_593facd6",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-11-23T18:53:47Z",
+      "side": 1,
+      "message": ":(\nhttps://wikipedia.org/wiki/ISO_8601 ?\n\nBut really, it should always be in UTC but don\u0027t do the error I did in Swarming, including the trailing Z.",
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed168e8b_afa7beb1",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-11-23T18:53:47Z",
+      "side": 1,
+      "message": "Feedback",
+      "range": {
+        "startLine": 202,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 12
+      },
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54c792c3_d199bcbc",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-11-23T18:53:47Z",
+      "side": 1,
+      "message": "There should be a code for when the category is incorrect?",
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7350b8ce_4479b7d3",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-11-23T18:53:47Z",
+      "side": 1,
+      "message": "That comment should be on the RPC, not the message?",
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30b3cbf8_99c520e4",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-11-23T18:53:47Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f48662_846c896f",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-11-23T18:53:47Z",
+      "side": 1,
+      "message": "For this, you need to store each feedback as a separate entity, and dedupe per identity (user). But you already know this.",
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c350cdc7_dc3af994",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_feedback.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-11-23T18:53:47Z",
+      "side": 1,
+      "message": "Should this be an error for the user?\nOr at least, verify if the provided analyzer name is valid?",
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94cc5992_57f4f22f",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-11-23T18:53:47Z",
+      "side": 1,
+      "message": "That needs to be a mutation.",
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c347e3d8_abecc853",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-11-23T18:53:47Z",
+      "side": 1,
+      "message": "That needs to be a mutation.",
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a632ba92_6d9e47b8",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-11-23T18:53:47Z",
+      "side": 1,
+      "message": "// TODO(emso): Store each individual users.",
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
