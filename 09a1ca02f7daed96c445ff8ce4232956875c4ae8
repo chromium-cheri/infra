@@ -22,6 +22,30 @@
       "revId": "09a1ca02f7daed96c445ff8ce4232956875c4ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "904ef83c_30b9d294",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-23T05:17:56Z",
+      "side": 1,
+      "message": "this option is in the next CL https://chromium-review.googlesource.com/c/infra/infra/+/786999/3/appengine/cr-buildbucket/api.py#82\n\nI will not deploy this one without that one. \u003e1 CL because it is easier to reason about code changes.",
+      "parentUuid": "f443a571_f4e85d78",
+      "range": {
+        "startLine": 175,
+        "startChar": 6,
+        "endLine": 177,
+        "endChar": 46
+      },
+      "revId": "09a1ca02f7daed96c445ff8ce4232956875c4ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
