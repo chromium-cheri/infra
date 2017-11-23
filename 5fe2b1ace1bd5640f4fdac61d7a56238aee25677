@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3afee89_f936d112",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-11-23T02:08:19Z",
+      "side": 1,
+      "message": "I would say \"from the current repo\u0027s //packages/infra_libs folder\" or something like that. Otherwise someone might think it can be used for something else :)",
+      "range": {
+        "startLine": 630,
+        "startChar": 53,
+        "endLine": 630,
+        "endChar": 73
+      },
+      "revId": "5fe2b1ace1bd5640f4fdac61d7a56238aee25677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7371726d_26cb7088",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-11-23T02:08:19Z",
+      "side": 1,
+      "message": "nice touch; I assume this is so that you can list all the wheels without running the version function?",
+      "range": {
+        "startLine": 641,
+        "startChar": 6,
+        "endLine": 641,
+        "endChar": 16
+      },
+      "revId": "5fe2b1ace1bd5640f4fdac61d7a56238aee25677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
