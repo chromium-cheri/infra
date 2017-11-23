@@ -27,6 +27,12 @@ service Tricium {
   //
   // A run corresponds to an analyze request and is identified with a run ID.
   rpc Results(ResultsRequest) returns (ResultsResponse);
+
+  // Feedback requests feedback for an analyzer category.
+  rpc Feedback(FeedbackRequest) returns (FeedbackResponse);
+
+  // ReportNotUseful reports not useful feedback for a robot comment.
+  rpc ReportNotUseful(ReportNotUsefulRequest) returns (ReportNotUsefulResponse);
 }
 
 // AnalyzeRequest contains the details needed for an analysis request.
@@ -171,6 +177,58 @@ message ResultsResponse {
   // Results for a run with no specific analyzer selected will be marked as merged
   // if any included analyzer results were merged.
   bool is_merged = 2;
+}
+
+message FeedbackRequest {
+  // Name of analyzer to return aggregated feedback for.
+  //
+  // Required field.
+  string analyzer = 1;
+
+  // Analyzer category to provide feedback for.
+  //
+  // This includes the analyzer name, e.g., "clang-tidy/llvm-header-guard".
+  // Optional field. Defaults to analyzer name.
+  string category = 2;
+
+  // Start of time period to report feedback for.
+  //
+  // Must be on the form "Jan 2, 2006 at 3:04pm (MST)" and before end_time.
+  //
+  // Optional field. Defaults to epoch start of time (Jan 1, 1970).
+  string start_time = 3;
+
+  // End of time period to report feedback for.
+  //
+  // Must be on the form "Jan 2, 2006 at 3:04pm (MST)" and after start_time.
+  //
+  // Optional field. Defaults to now.
+  string end_time = 4;
+}
+
+message FeedbackResponse {
+  // Number of collected ‘not useful’ reports.
+  int32 not_useful_reports = 1;
+
+  // List of URLs to ‘not useful’ bug reports.
+  repeated string issues = 2;
+}
+
+message ReportNotUsefulRequest {
+  // ID of comment as returned by the Results end point.
+  string comment_id = 1;
+
+  // More feedback information.
+  //
+  // Optional field.
+  string more_details = 2;
+}
+
+message ReportNotUsefulResponse {
+  // URL to issue if created.
+  //
+  // Only created if there were feedback details.
+  string issue = 1;
 }
 
 enum State {
