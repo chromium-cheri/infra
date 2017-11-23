@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ce029c5_63078fc5",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-23T08:01:25Z",
+      "side": 1,
+      "message": "be",
+      "range": {
+        "startLine": 241,
+        "startChar": 64,
+        "endLine": 241,
+        "endChar": 65
+      },
+      "revId": "ba03fe332092c64bb004bdb2d81ef4a0b1b67c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b4a66c4_db7b5dd9",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-23T08:01:25Z",
+      "side": 1,
+      "message": "i\u0027d emphasize that this is build, and not builder.",
+      "range": {
+        "startLine": 246,
+        "startChar": 18,
+        "endLine": 246,
+        "endChar": 23
+      },
+      "revId": "ba03fe332092c64bb004bdb2d81ef4a0b1b67c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3fcca86_f72dc9da",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-23T08:01:25Z",
+      "side": 1,
+      "message": "e",
+      "range": {
+        "startLine": 249,
+        "startChar": 35,
+        "endLine": 249,
+        "endChar": 36
+      },
+      "revId": "ba03fe332092c64bb004bdb2d81ef4a0b1b67c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "887cfcf9_330a870e",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-23T08:01:25Z",
+      "side": 1,
+      "message": "style-nit: capital + period at the end.",
+      "range": {
+        "startLine": 454,
+        "startChar": 6,
+        "endLine": 454,
+        "endChar": 7
+      },
+      "revId": "ba03fe332092c64bb004bdb2d81ef4a0b1b67c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
