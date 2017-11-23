@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d264b79b_5d4e274e",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-11-23T00:06:34Z",
+      "side": 1,
+      "message": "nit:\n\nvar names []string\n\nor\n\nnames :\u003d make([]string, 0, len(packages))",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 27
+      },
+      "revId": "fb0df00401d99f76a81e1004881fe2ae9d99324b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02d951fd_77a1d316",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-11-23T00:06:34Z",
+      "side": 1,
+      "message": "this is a bad name now :( maybe \u0027createBuilder\u0027",
+      "range": {
+        "startLine": 142,
+        "startChar": 11,
+        "endLine": 142,
+        "endChar": 19
+      },
+      "revId": "fb0df00401d99f76a81e1004881fe2ae9d99324b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b2d9a13_3920ad42",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-11-23T00:06:34Z",
+      "side": 1,
+      "message": "drop \u0027uploaded\u0027, just \"CIPD packages:\"",
+      "range": {
+        "startLine": 197,
+        "startChar": 15,
+        "endLine": 197,
+        "endChar": 24
+      },
+      "revId": "fb0df00401d99f76a81e1004881fe2ae9d99324b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
