@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d37d82e1_e35de123",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-11-24T09:17:45Z",
+      "side": 1,
+      "message": "Yes, needs some improvement. Updated to a UTC based format and added reference to RTC 3339.",
+      "parentUuid": "5acc8fe0_593facd6",
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed168e8b_afa7beb1",
         "filename": "go/src/infra/tricium/api/v1/tricium.proto",
         "patchSetId": 10
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "d02fa627_70362cbd",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-11-24T09:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed168e8b_afa7beb1",
+      "range": {
+        "startLine": 202,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 12
+      },
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54c792c3_d199bcbc",
         "filename": "go/src/infra/tricium/api/v1/tricium.proto",
         "patchSetId": 10
@@ -53,6 +95,24 @@
       "writtenOn": "2017-11-23T18:53:47Z",
       "side": 1,
       "message": "There should be a code for when the category is incorrect?",
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85055eea_5bafabde",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-11-24T09:17:45Z",
+      "side": 1,
+      "message": "Possibly. Currently a bad category results in no found comments, which could mean the category is doing well or it doesn\u0027t exist - an unfortunate ambiguity. The possible results are (exists * results * feedback) - with no exist nullifying some options. We could add number of comments found for the analyzer as a way to distinguish \"exists/results\"  and \"exists/no-results\" - this requires an additional check of selected (only want to return comments actually returned). \n\nTo further distinguish exists from not-exists, is a little trickier because an analyzer may exist but may not have produced any results (likewise for subcategories). We could check the service config, but the analyzer definition may live in a project config. This raises the question of whether we should aim to support filtering on projects - I propose leaving that for the future. In addition, subcategories are not defined in the config but are produced by the analyzer. \n\nSo, perhaps more information in the reply would be good for now. Thoughts?",
+      "parentUuid": "54c792c3_d199bcbc",
       "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "68cfc381_bfdd19e9",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-11-24T09:17:45Z",
+      "side": 1,
+      "message": "Makes sense. Moved.",
+      "parentUuid": "7350b8ce_4479b7d3",
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30b3cbf8_99c520e4",
         "filename": "go/src/infra/tricium/api/v1/tricium.proto",
         "patchSetId": 10
@@ -90,6 +168,24 @@
       "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12264008_04d4499f",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-11-24T09:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30b3cbf8_99c520e4",
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "03d6043f_de368bda",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-11-24T09:17:45Z",
+      "side": 1,
+      "message": "I do :) not sure we can do this however since that would be storing user info. We need to sort that out first.",
+      "parentUuid": "c6f48662_846c896f",
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c350cdc7_dc3af994",
         "filename": "go/src/infra/tricium/appengine/frontend/rpc_feedback.go",
         "patchSetId": 10
@@ -121,6 +235,24 @@
       "writtenOn": "2017-11-23T18:53:47Z",
       "side": 1,
       "message": "Should this be an error for the user?\nOr at least, verify if the provided analyzer name is valid?",
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f4e042f_56cc247e",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_feedback.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-11-24T09:17:45Z",
+      "side": 1,
+      "message": "See my comment on tricium.proto.",
+      "parentUuid": "c350cdc7_dc3af994",
       "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -161,6 +293,24 @@
     },
     {
       "key": {
+        "uuid": "0fac3ca9_69891a32",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-11-24T09:17:45Z",
+      "side": 1,
+      "message": "I think you mean transaction. Done.",
+      "parentUuid": "c347e3d8_abecc853",
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a632ba92_6d9e47b8",
         "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
         "patchSetId": 10
@@ -175,6 +325,24 @@
       "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ca526ed_4727fc1f",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-11-24T09:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a632ba92_6d9e47b8",
+      "revId": "a1a114c421d7fd8229acec0d9aaed016c4ad52f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
