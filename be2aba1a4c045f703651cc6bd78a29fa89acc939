@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ca3c32e_fdcb985a",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-11-24T13:43:48Z",
+      "side": 1,
+      "message": "I\u0027d recommend including the timezone Z. It disambiguate the timezone, making it extremely clear that it is in UTC and reduces the potential errors when parsing.",
+      "revId": "be2aba1a4c045f703651cc6bd78a29fa89acc939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13ec6a03_55619eb4",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_feedback.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-11-24T13:43:48Z",
+      "side": 1,
+      "message": "plus Z",
+      "revId": "be2aba1a4c045f703651cc6bd78a29fa89acc939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
