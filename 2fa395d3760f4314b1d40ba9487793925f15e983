@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d561fba_196afb08",
+        "filename": "appengine/findit/pipelines/test_failure/run_test_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-27T23:17:49Z",
+      "side": 1,
+      "message": "merge with _callback.",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 27
+      },
+      "revId": "2fa395d3760f4314b1d40ba9487793925f15e983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
