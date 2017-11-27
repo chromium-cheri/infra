@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed424f74_0f149124",
+        "filename": "appengine/findit/pipelines/compile_failure/run_compile_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-27T23:13:01Z",
+      "side": 1,
+      "message": "We should merge CallbackImpl and _callback.",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "d5fdd94715de98df7fbf907777db2fa85386d686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
