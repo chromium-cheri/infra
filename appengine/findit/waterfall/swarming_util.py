@@ -750,7 +750,7 @@ def GetBuilderCacheName(build):
 
 def GetBotsByDimension(dimensions, http_client):
   url = BOT_LIST_URL % (_SwarmingHost(), _DimensionsToQueryString(dimensions))
-
+  assert False
   content, error = _SendRequestToServer(url, http_client)
   if error or not content:
     return []
