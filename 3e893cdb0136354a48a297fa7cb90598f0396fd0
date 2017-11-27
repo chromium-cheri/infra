@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db63acaf_75935250",
+        "filename": "recipes/recipes/lkgr_finder.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-27T12:25:51Z",
+      "side": 1,
+      "message": "This is brittle. Dependent on how lkgr-finder fails, it might or might now have a raw_io.output_texts[\u0027html\u0027]. Even worse: If the code in the try-catch above fails before executing the step (e.g. when setting up parameters), api.step.active_result will silently point to the previous step still. Both lead to hard-to-track errors, since the access here in finally block will cause an exception which hides the original exception.\n\nEither guard this code better, or just surround with an extra try-catch, that just logs possible problems.",
+      "range": {
+        "startLine": 106,
+        "startChar": 30,
+        "endLine": 106,
+        "endChar": 69
+      },
+      "revId": "3e893cdb0136354a48a297fa7cb90598f0396fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
