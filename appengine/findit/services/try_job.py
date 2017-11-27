@@ -640,7 +640,6 @@ def GetOrCreateTryJobData(try_job_type, try_job_id, urlsafe_try_job_key):
   else:
     try_job_kind = WfTryJobData
   try_job_data = try_job_kind.Get(try_job_id)
-
   if not try_job_data:
     logging.warning('%(kind)s entity does not exist for id %(id)s: creating it',
                     {'kind': try_job_kind,
