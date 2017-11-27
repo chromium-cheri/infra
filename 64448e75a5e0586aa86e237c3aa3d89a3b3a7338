@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b938d776_ffc61921",
+        "filename": "recipes/recipes/lkgr_finder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2017-11-27T13:46:04Z",
+      "side": 1,
+      "message": "This would be more robust, but maybe requires a more beautiful long-term solution.\n\n@Robbie: This is a fix in response to https://chromium-review.googlesource.com/c/infra/infra/+/789938#message-84055d09760c00f02372690a57765bc3e57f9ee8\n\nIs there maybe a better baked-in recipe way for this sort of pattern? In particular:\n\ntry:\n  run some step that\u0027s supposed to produce output\nfinally:\n  step_result \u003d api.step.active_result\n  use the output from step_result independent of errors\n\nI\u0027ve seen this pattern here and there in recipes. It leads to hard-to-trace errors, if the output is not there and the finally clause raises another exception, hiding the first.",
+      "revId": "64448e75a5e0586aa86e237c3aa3d89a3b3a7338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
