@@ -16,6 +16,29 @@
       "revId": "64448e75a5e0586aa86e237c3aa3d89a3b3a7338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae92f3e2_7899928b",
+        "filename": "recipes/recipes/lkgr_finder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-27T13:47:06Z",
+      "side": 1,
+      "message": "Would it work well if .get(\u0027html\u0027) above returns None?",
+      "range": {
+        "startLine": 111,
+        "startChar": 30,
+        "endLine": 111,
+        "endChar": 41
+      },
+      "revId": "64448e75a5e0586aa86e237c3aa3d89a3b3a7338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
