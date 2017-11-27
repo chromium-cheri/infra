@@ -22,6 +22,30 @@
       "revId": "0c37fd8351807dbc33337f06003e0a7d0e78822a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "185e9d29_c99178fa",
+        "filename": "recipes/recipe_modules/third_party_packages/dep.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002225
+      },
+      "writtenOn": "2017-11-27T00:04:25Z",
+      "side": 1,
+      "message": "That\u0027s fine with me, if we\u0027re going to add more Go packages we should start introducing some hierarchy.",
+      "parentUuid": "f0e58a69_50a6f5a4",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "0c37fd8351807dbc33337f06003e0a7d0e78822a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
