@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f2793f8e_893b3bf5",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-27T23:57:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eded997_846cb814",
+      "range": {
+        "startLine": 603,
+        "startChar": 2,
+        "endLine": 603,
+        "endChar": 8
+      },
+      "revId": "d363e3dd7c26c841af6d5095588693e1118bf09a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c876ed20_1f7bd758",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "d363e3dd7c26c841af6d5095588693e1118bf09a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf823d40_77373b6a",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-11-27T23:57:00Z",
+      "side": 1,
+      "message": "i this this code wasn\u0027t covered. Added a test",
+      "parentUuid": "c876ed20_1f7bd758",
+      "range": {
+        "startLine": 607,
+        "startChar": 8,
+        "endLine": 607,
+        "endChar": 74
+      },
+      "revId": "d363e3dd7c26c841af6d5095588693e1118bf09a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
