@@ -344,8 +344,12 @@ def TriggerTryJob(master_name, builder_name, tryserver_mastername,
 
 
 @ndb.transactional
-def CreateTryJobData(build_id, try_job_key, has_compile_targets,
-                     has_heuristic_results, try_job_type):
+def CreateTryJobData(build_id,
+                     try_job_key,
+                     has_compile_targets,
+                     has_heuristic_results,
+                     try_job_type,
+                     pipeline_id=None):
   try_job_data = WfTryJobData.Create(build_id)
   try_job_data.created_time = time_util.GetUTCNow()
   try_job_data.has_compile_targets = has_compile_targets
@@ -353,6 +357,7 @@ def CreateTryJobData(build_id, try_job_key, has_compile_targets,
   try_job_data.try_job_key = try_job_key
   try_job_data.try_job_type = failure_type.GetDescriptionForFailureType(
       try_job_type)
+  try_job_data.pipeline_id = pipeline_id
   try_job_data.put()
 
 
@@ -691,6 +696,35 @@ def OnGetTryJobError(params, try_job_data, build, error):
     raise exceptions.RetryException(error.reason, error.message)
 
 
+def OnTryJobRunning(params, try_job_data, build, error):
+  try_job_id = params['try_job_id']
+  try_job_type = params['try_job_type']
+  if (not params['already_set_started'] and
+      build.status == BuildbucketBuild.STARTED):
+    # It is possible this branch is skipped if a fast build goes from
+    # 'SCHEDULED' to 'COMPLETED' between queries.
+    _UpdateTryJobResult(params['urlsafe_try_job_key'], try_job_type, try_job_id,
+                        build.url, BuildbucketBuild.STARTED)
+
+    # Update as much try job metadata as soon as possible to avoid data
+    # loss in case of errors.
+    UpdateTryJobMetadata(
+        try_job_data,
+        try_job_type,
+        build,
+        error,
+        False,
+        None,
+        already_set_started=False)
+
+    return _GetUpdatedParams(
+        params,
+        error_count=0,
+        backoff_time=params['default_pipeline_wait_seconds'],
+        already_set_started=True)
+  return None
+
+
 def OnTryJobCompleted(params, try_job_data, build, error):
   try_job_id = params['try_job_id']
   try_job_type = params['try_job_type']
@@ -734,30 +768,19 @@ def OnTryJobCompleted(params, try_job_data, build, error):
   return result_to_update[-1]
 
 
-def OnTryJobRunning(params, try_job_data, build, error):
-  try_job_id = params['try_job_id']
-  try_job_type = params['try_job_type']
-  if (not params['already_set_started'] and
-      build.status == BuildbucketBuild.STARTED):
-    # It is possible this branch is skipped if a fast build goes from
-    # 'SCHEDULED' to 'COMPLETED' between queries.
-    _UpdateTryJobResult(params['urlsafe_try_job_key'], try_job_type, try_job_id,
-                        build.url, BuildbucketBuild.STARTED)
+def GetCurrentWaterfallTryJobID(urlsafe_try_job_key, pipeline_id):
+  try_job = (ndb.Key(urlsafe=urlsafe_try_job_key).get()
+             if urlsafe_try_job_key else None)
+  if not try_job or not try_job.try_job_ids:
+    return None
 
-    # Update as much try job metadata as soon as possible to avoid data
-    # loss in case of errors.
-    UpdateTryJobMetadata(
-        try_job_data,
-        try_job_type,
-        build,
-        error,
-        False,
-        None,
-        already_set_started=False)
+  try_job_ids = try_job.try_job_ids
+  for i in xrange(len(try_job_ids) - 1, -1, -1):
+    try_job_id = try_job_ids[i]
+    try_job_data = WfTryJobData.Get(try_job_id)
+    if not try_job_data:
+      continue
 
-    return _GetUpdatedParams(
-        params,
-        error_count=0,
-        backoff_time=params['default_pipeline_wait_seconds'],
-        already_set_started=True)
+    if try_job_data.pipeline_id == pipeline_id:
+      return try_job_id
   return None
