@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9c8c8d24_ea11355d",
+        "filename": "appengine/findit/services/monitoring.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-27T19:08:21Z",
+      "side": 1,
+      "message": "@Roberto, wdyt?",
+      "parentUuid": "65cec9bc_74deb8f3",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 52
+      },
+      "revId": "a173745ca211fe4dac78ab4cc96fe41603988c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a1abb91_0ded2a2b",
         "filename": "appengine/findit/services/try_job.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5e1fa071_fa2a94ea",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-27T19:08:21Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "0a1abb91_0ded2a2b",
+      "range": {
+        "startLine": 544,
+        "startChar": 2,
+        "endLine": 547,
+        "endChar": 34
+      },
+      "revId": "a173745ca211fe4dac78ab4cc96fe41603988c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5450e6de_23c207a6",
         "filename": "appengine/findit/services/try_job.py",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "a173745ca211fe4dac78ab4cc96fe41603988c01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "867b4b0a_fcc80535",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-27T19:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5450e6de_23c207a6",
+      "range": {
+        "startLine": 660,
+        "startChar": 2,
+        "endLine": 661,
+        "endChar": 26
+      },
+      "revId": "a173745ca211fe4dac78ab4cc96fe41603988c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
