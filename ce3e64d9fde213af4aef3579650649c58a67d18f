@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ca43259_585b347a",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-27T19:57:55Z",
+      "side": 1,
+      "message": "nit: occur",
+      "range": {
+        "startLine": 441,
+        "startChar": 53,
+        "endLine": 441,
+        "endChar": 59
+      },
+      "revId": "ce3e64d9fde213af4aef3579650649c58a67d18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d4ab56f_1674f494",
+        "filename": "appengine/findit/services/utils.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-27T19:57:55Z",
+      "side": 1,
+      "message": "Is utils too generic a name? Given the functions here it doesn\u0027t seem services is the best place, maybe even at the Findit level since the stuff that may go in here later may be even more general than services?",
+      "revId": "ce3e64d9fde213af4aef3579650649c58a67d18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
