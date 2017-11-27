@@ -243,6 +243,9 @@ class BasePipeline(pipeline.Pipeline):
       self.OnAbort(arg)
     self.OnFinalized(arg)
 
+  def run_test(self, *args, **kwargs):  # pragma: no cover
+    pass
+
 
 class SynchronousPipeline(BasePipeline):
   """Base class for synchronous pipelines which returns a result immediately."""
