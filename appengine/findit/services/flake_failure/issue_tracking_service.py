@@ -79,6 +79,10 @@ def ShouldFileBugForAnalysis(analysis):
     analysis.LogInfo('Bug already exists for label %s' % analysis.test_name)
     return False
 
+  if BugAlreadyExistsForTest(analysis.test_name):
+    analysis.LogInfo('Bug about flakiness already exists')
+    return False
+
   return True
 
 
@@ -133,6 +137,34 @@ def BugAlreadyExistsForLabel(test_name):
   open_issues = [issue for issue in issues if issue.open]
   if open_issues:
     return True
+
+  return False
+
+
+def BugAlreadyExistsForTest(test_name):
+  """Search for test_name issues that are about flakiness.
+
+  Args:
+    test_name (str): The test name to search for.
+
+  Returns:
+    True is there is already a bug about this test being flaky, False otherwise.
+  """
+  assert test_name
+
+  query = 'summary:{} is:open'
+
+  issue_tracker_api = IssueTrackerAPI(
+      'chromium', use_staging=appengine_util.IsStaging())
+  issues = issue_tracker_api.getIssues(query.format(test_name))
+  if issues is None:
+    return False
+
+  for issue in issues:
+    if (issue.open and ('flake' in issue.summary or 'flaky' in issue.summary)):
+      logging.info('A bug for test %s already exists for flakiness. Bug id %s',
+                   test_name, issue.id)
+      return True
 
   return False
 
