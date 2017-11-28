@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "36f04878_dfd4e019",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-28T23:08:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af1f9628_67e038c9",
+      "range": {
+        "startLine": 629,
+        "startChar": 4,
+        "endLine": 629,
+        "endChar": 13
+      },
+      "revId": "5fe2b1ace1bd5640f4fdac61d7a56238aee25677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3afee89_f936d112",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "5fe2b1ace1bd5640f4fdac61d7a56238aee25677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2318aae8_d3ad2428",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-28T23:08:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3afee89_f936d112",
+      "range": {
+        "startLine": 630,
+        "startChar": 53,
+        "endLine": 630,
+        "endChar": 73
+      },
+      "revId": "5fe2b1ace1bd5640f4fdac61d7a56238aee25677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c20398a6_1f146c46",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-28T23:08:15Z",
+      "side": 1,
+      "message": "Yup!",
+      "parentUuid": "7371726d_26cb7088",
+      "range": {
+        "startLine": 641,
+        "startChar": 6,
+        "endLine": 641,
+        "endChar": 16
+      },
+      "revId": "5fe2b1ace1bd5640f4fdac61d7a56238aee25677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1bf622a_1b7c5897",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "5fe2b1ace1bd5640f4fdac61d7a56238aee25677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dcf4675_6a834570",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-28T23:08:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1bf622a_1b7c5897",
+      "range": {
+        "startLine": 653,
+        "startChar": 12,
+        "endLine": 653,
+        "endChar": 40
+      },
+      "revId": "5fe2b1ace1bd5640f4fdac61d7a56238aee25677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9b47cc56_58c90d63",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-28T23:08:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fc8cb68_218075e3",
+      "range": {
+        "startLine": 655,
+        "startChar": 6,
+        "endLine": 656,
+        "endChar": 12
+      },
+      "revId": "5fe2b1ace1bd5640f4fdac61d7a56238aee25677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0beac40_80c18535",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2017-11-23T13:50:06Z",
       "side": 1,
       "message": "Note that this will *not* work in Docker images, since local system paths aren\u0027t available by default to Docker environments. If you look at other build functions, they have to take explicit steps to move their source into the temporary directory, e.g., \"util.copy_to\", \"system.repo.ensure(src, tdir)\", etc.\n\nI think that it is not a good idea to have this build rule simply not work in Docker environments, even if it\u0027s not strictly necessary for it to be used in a Docker environment, since you are now introducing a completely different mode of operation. Every other builder method runs inside a \"platform\" (which *may* be the local system if it matches, but may also be a Docker image). This one ignores platform altogether.\n\nPlease take the time to either update this function to explicitly copy \"pkg_path\" into \"tdir\" or (as suggested above) create a new type of \"src\" that represents a local filesystem path (see \"source.py\") for the local repository and feed it to \"_build_source\".",
+      "range": {
+        "startLine": 658,
+        "startChar": 6,
+        "endLine": 667,
+        "endChar": 19
+      },
+      "revId": "5fe2b1ace1bd5640f4fdac61d7a56238aee25677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54e7d624_91c11e39",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-28T23:08:15Z",
+      "side": 1,
+      "message": "By passing None for the docker image, aren\u0027t I being explicit that this is not intended to work on Docker images? In that case, why add the unnecessary complexity?",
+      "parentUuid": "a0beac40_80c18535",
       "range": {
         "startLine": 658,
         "startChar": 6,
@@ -160,6 +304,30 @@
       "revId": "5fe2b1ace1bd5640f4fdac61d7a56238aee25677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8086957a_0469ed05",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-28T23:08:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2a5f3ef_b2c6f9bb",
+      "range": {
+        "startLine": 922,
+        "startChar": 0,
+        "endLine": 922,
+        "endChar": 26
+      },
+      "revId": "5fe2b1ace1bd5640f4fdac61d7a56238aee25677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
