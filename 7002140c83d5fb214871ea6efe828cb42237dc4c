@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ef6edfd_b88e0298",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-28T17:41:53Z",
+      "side": 1,
+      "message": "nit: \"minimum_confidence_for_bug\" sounds a bit strange, how about \"minimum_confidence_to_create_bug\" so it\u0027s also consistent with what you have in flake_constants?",
+      "range": {
+        "startLine": 273,
+        "startChar": 31,
+        "endLine": 273,
+        "endChar": 57
+      },
+      "revId": "7002140c83d5fb214871ea6efe828cb42237dc4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
