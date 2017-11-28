@@ -63,6 +63,30 @@
       "revId": "64448e75a5e0586aa86e237c3aa3d89a3b3a7338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db4dc23a_ad449fb4",
+        "filename": "recipes/recipes/lkgr_finder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-28T10:53:06Z",
+      "side": 1,
+      "message": "Ah. Missed that condition. Thanks for pointing it out.",
+      "parentUuid": "1b2f3e93_4cb5031c",
+      "range": {
+        "startLine": 111,
+        "startChar": 30,
+        "endLine": 111,
+        "endChar": 41
+      },
+      "revId": "64448e75a5e0586aa86e237c3aa3d89a3b3a7338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
