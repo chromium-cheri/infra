@@ -2,9 +2,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from google.appengine.api import users
-
 import copy
+import mock
+
+from google.appengine.api import users
+from google.appengine.api import urlfetch
 
 import gae_ts_mon
 
@@ -240,4 +242,14 @@ class WaterfallTestCase(TestCase):  # pragma: no cover.
     super(WaterfallTestCase, self).setUp()
     self.UpdateUnitTestConfigSettings()
     self.maxDiff = None
+    # Make sure that no tests derived from this actually call urlfetch.fetch.
+    self.urlFetchPatcher = mock.patch.object(
+        urlfetch,
+        'fetch',
+        side_effect=AssertionError)
+    self.urlFetchPatcher.start()
     gae_ts_mon.reset_for_unittest(disable=True)
+
+  def tearDown(self):
+    self.urlFetchPatcher.stop()
+    super(WaterfallTestCase, self).tearDown()
