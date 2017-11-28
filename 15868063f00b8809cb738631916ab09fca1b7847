@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b7d5255_5d856f88",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-28T08:10:26Z",
+      "side": 1,
+      "message": "unused? If it is really needed, mind a comment to explain the usage?",
+      "range": {
+        "startLine": 246,
+        "startChar": 2,
+        "endLine": 247,
+        "endChar": 8
+      },
+      "revId": "15868063f00b8809cb738631916ab09fca1b7847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4962cff9_e6e3fffc",
+        "filename": "appengine/findit/model/base_try_job_data.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-28T08:10:26Z",
+      "side": 1,
+      "message": "if possible, let\u0027s get rid of \"pipeline\" from the data model as well.\nHow about naming it like \"runner_id\" or something more abstract?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 10
+      },
+      "revId": "15868063f00b8809cb738631916ab09fca1b7847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f83b0b91_3927e2cb",
+        "filename": "appengine/findit/pipelines/compile_failure/run_compile_try_job_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-28T08:10:26Z",
+      "side": 1,
+      "message": "give it a self-explaining name?",
+      "range": {
+        "startLine": 53,
+        "startChar": 20,
+        "endLine": 53,
+        "endChar": 34
+      },
+      "revId": "15868063f00b8809cb738631916ab09fca1b7847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bdd4f56_effc3e3c",
+        "filename": "appengine/findit/pipelines/compile_failure/run_compile_try_job_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-28T08:10:26Z",
+      "side": 1,
+      "message": "Is it an error? If so, should we add a comment or even a log here?",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 14
+      },
+      "revId": "15868063f00b8809cb738631916ab09fca1b7847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "442bb584_b5830f1d",
+        "filename": "appengine/findit/pipelines/compile_failure/run_compile_try_job_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-28T08:10:26Z",
+      "side": 1,
+      "message": "Add a TODO to make this part of the user-data in the try-job request so that they will be returned via the PubSub notification instead?",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 42
+      },
+      "revId": "15868063f00b8809cb738631916ab09fca1b7847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "796707f4_a785ea0e",
+        "filename": "appengine/findit/pipelines/compile_failure/run_compile_try_job_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-28T08:10:26Z",
+      "side": 1,
+      "message": "I guess we don\u0027t need this. Mind a TODO to clean up?",
+      "range": {
+        "startLine": 113,
+        "startChar": 3,
+        "endLine": 114,
+        "endChar": 37
+      },
+      "revId": "15868063f00b8809cb738631916ab09fca1b7847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29741ac7_ee011281",
+        "filename": "appengine/findit/pipelines/compile_failure/test/run_compile_try_job_pipeline_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-28T08:10:26Z",
+      "side": 1,
+      "message": "Do we still need this?",
+      "range": {
+        "startLine": 299,
+        "startChar": 6,
+        "endLine": 299,
+        "endChar": 63
+      },
+      "revId": "15868063f00b8809cb738631916ab09fca1b7847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a3d5d10_22823f23",
+        "filename": "appengine/findit/services/compile_failure/compile_try_job.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-28T08:10:26Z",
+      "side": 1,
+      "message": "Unused?",
+      "range": {
+        "startLine": 25,
+        "startChar": 34,
+        "endLine": 25,
+        "endChar": 46
+      },
+      "revId": "15868063f00b8809cb738631916ab09fca1b7847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
