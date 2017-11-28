@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c171942_3ad23031",
+        "filename": "appengine/findit/services/test/try_job_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-28T04:26:28Z",
+      "side": 1,
+      "message": "fyi, there is also mock.patch.stopall(), so that you don\u0027t have to carry self.patcher around and can just do\nmock.patch(\u0027x.y.z\u0027).start()",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "80e2480c977d1daa5a6847b8735115e31d7a812b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
