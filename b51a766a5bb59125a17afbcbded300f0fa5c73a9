@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d2cedd1_40e4207f",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-28T17:31:08Z",
+      "side": 1,
+      "message": "nit: does this need updating now with the new condition?",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 41
+      },
+      "revId": "b51a766a5bb59125a17afbcbded300f0fa5c73a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ab72c1f_2482496f",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-28T17:31:08Z",
+      "side": 1,
+      "message": "nit: this looks like this can be a constant at the top of the file",
+      "revId": "b51a766a5bb59125a17afbcbded300f0fa5c73a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73cbfc0c_0a615fcb",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-28T17:31:08Z",
+      "side": 1,
+      "message": "nit: if not issues? If this is not applicable feel free to ignore",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 16
+      },
+      "revId": "b51a766a5bb59125a17afbcbded300f0fa5c73a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "231c23e7_d0c0e656",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-11-28T17:31:08Z",
+      "side": 1,
+      "message": "nit: unnecessary parenthesis",
+      "range": {
+        "startLine": 164,
+        "startChar": 7,
+        "endLine": 164,
+        "endChar": 8
+      },
+      "revId": "b51a766a5bb59125a17afbcbded300f0fa5c73a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
