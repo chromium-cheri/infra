@@ -109,12 +109,12 @@ class TryJobResult(StructuredObject):
   """Object represents a try job results saved in wf_try_job entity."""
   url = basestring
   try_job_id = basestring
-  culprit = dict
 
 
 class CompileTryJobResult(TryJobResult):
   """Object represents a compile try job results saved in wf_try_job entity."""
   report = CompileTryJobReport
+  culprit = dict
 
 
 class PassFailCount(StructuredObject):
@@ -149,18 +149,25 @@ class TestTryJobAllRevisionsResult(TypedDict):
 
 
 class TestTryJobReport(TryJobReport):
-  culprit = dict
+  culprits = dict
+  flakes = dict
   result = TestTryJobAllRevisionsResult
 
 
 class TestTryJobResult(TryJobResult):
   """Object represents a test try job results saved in wf_try_job entity."""
   report = TestTryJobReport
+  culprit = dict
 
 
 class IdentifyCompileTryJobCulpritParameters(StructuredObject):
   build_key = BuildKey
   result = CompileTryJobResult
+
+
+class IdentifyTestTryJobCulpritParameters(StructuredObject):
+  build_key = BuildKey
+  result = TestTryJobResult
 
 
 class RunFlakeTryJobParameters(StructuredObject):
