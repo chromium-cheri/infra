@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fa583981_33c17433",
+        "filename": "appengine/findit/services/test_failure/test/test_try_job_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1591,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-28T19:29:42Z",
+      "side": 1,
+      "message": "does it make sense to have the same swarm task id for all revisions?",
+      "range": {
+        "startLine": 1591,
+        "startChar": 44,
+        "endLine": 1591,
+        "endChar": 47
+      },
+      "revId": "2f377f57c1dcbd17da843361c0d1eef0e3af46ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42280084_0a720296",
         "filename": "appengine/findit/services/test_failure/test_try_job.py",
         "patchSetId": 2
