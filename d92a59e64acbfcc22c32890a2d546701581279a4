@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d78ba6d3_747bc747",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-28T23:05:46Z",
+      "side": 1,
+      "message": "It is stubbed but not mocked yet.",
+      "range": {
+        "startLine": 13,
+        "startChar": 36,
+        "endLine": 13,
+        "endChar": 65
+      },
+      "revId": "d92a59e64acbfcc22c32890a2d546701581279a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cac54b5_0365c724",
+        "filename": "appengine/findit/waterfall/test/wf_testcase.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-28T23:05:46Z",
+      "side": 1,
+      "message": "Ideally the mock should be here in findit/gae_libs/testcase.py, but it might impact predator. If not, we could just add there instead.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 38
+      },
+      "revId": "d92a59e64acbfcc22c32890a2d546701581279a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9026c253_763ca293",
+        "filename": "appengine/findit/waterfall/test/wf_testcase.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-28T23:05:46Z",
+      "side": 1,
+      "message": "Could we add a message on how to deal with this?",
+      "range": {
+        "startLine": 249,
+        "startChar": 20,
+        "endLine": 249,
+        "endChar": 34
+      },
+      "revId": "d92a59e64acbfcc22c32890a2d546701581279a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "850b76cd_5b8775a2",
+        "filename": "appengine/findit/waterfall/test/wf_testcase.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-28T23:05:46Z",
+      "side": 1,
+      "message": "could we use mock.patch.stopall (IIRC) as tandrii@ suggested in the other CL?",
+      "range": {
+        "startLine": 254,
+        "startChar": 4,
+        "endLine": 254,
+        "endChar": 31
+      },
+      "revId": "d92a59e64acbfcc22c32890a2d546701581279a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
