@@ -22,6 +22,30 @@
       "revId": "3abbfb238c674cdaabb24dcfbec71bfd27735930",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ad38bf7_70539a84",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-28T01:58:19Z",
+      "side": 1,
+      "message": "Thank you so much! It\u0027s great to work with CSS wizards :)\n\nAgree about paper-input being kinda weird for dev tools.",
+      "parentUuid": "6a2f41a7_231c7257",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "3abbfb238c674cdaabb24dcfbec71bfd27735930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
