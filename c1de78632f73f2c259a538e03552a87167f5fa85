@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b3cb67f_54d76368",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-28T08:23:28Z",
+      "side": 1,
+      "message": "Mind a comment on why this is needed now?",
+      "range": {
+        "startLine": 385,
+        "startChar": 53,
+        "endLine": 385,
+        "endChar": 68
+      },
+      "revId": "c1de78632f73f2c259a538e03552a87167f5fa85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
