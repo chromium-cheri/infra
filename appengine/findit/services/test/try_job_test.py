@@ -1042,7 +1042,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     try_job_id = '3'
 
     try_job = WfTryJob.Create(master_name, builder_name, build_number)
-    try_job.compile_results = [{'try_job_id': try_job_id}]
+    try_job.compile_results = [{'try_job_id': '1'}]
     try_job.status = analysis_status.RUNNING
     try_job.put()
 
@@ -1051,6 +1051,39 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
         buildbucket_client.BuildbucketBuild.COMPLETED)
     try_job = WfTryJob.Get(master_name, builder_name, build_number)
     self.assertEqual(analysis_status.RUNNING, try_job.status)
+    expected_compile_results = [{
+        'try_job_id': '1'
+    }, {
+        'try_job_id': '3',
+        'report': None,
+        'url': 'url'
+    }]
+    self.assertEqual(try_job.compile_results, expected_compile_results)
+
+  def testUpdateTryJobResultResultIsNotAtTheEndOfList(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 1
+    try_job_id = '3'
+
+    try_job = WfTryJob.Create(master_name, builder_name, build_number)
+    try_job.compile_results = [{'try_job_id': try_job_id}, {'try_job_id': '1'}]
+    try_job.status = analysis_status.RUNNING
+    try_job.put()
+
+    try_job_service._UpdateTryJobResult(
+        try_job.key.urlsafe(), failure_type.COMPILE, try_job_id, 'url',
+        buildbucket_client.BuildbucketBuild.COMPLETED)
+    try_job = WfTryJob.Get(master_name, builder_name, build_number)
+    expected_compile_results = [{
+        'try_job_id': '3',
+        'report': None,
+        'url': 'url'
+    }, {
+        'try_job_id': '1'
+    }]
+    self.assertEqual(analysis_status.RUNNING, try_job.status)
+    self.assertEqual(try_job.compile_results, expected_compile_results)
 
   def testGetOrCreateTryJobDataGet(self):
     try_job_id = '1'
