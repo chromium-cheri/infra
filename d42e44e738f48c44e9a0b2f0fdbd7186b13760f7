@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b830e49_3b34da7e",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-28T23:30:50Z",
+      "side": 1,
+      "message": "what if result_to_update is None? Is it possible to be None?",
+      "range": {
+        "startLine": 634,
+        "startChar": 5,
+        "endLine": 634,
+        "endChar": 17
+      },
+      "revId": "d42e44e738f48c44e9a0b2f0fdbd7186b13760f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
