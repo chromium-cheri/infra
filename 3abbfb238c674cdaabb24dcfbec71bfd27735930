@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a2f41a7_231c7257",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-11-28T01:47:58Z",
+      "side": 1,
+      "message": "So I played with this a bit in the inspector and the reason for the CSS bug is because crdx-user-input adds an inline style wrapper element around paper-input, which for some reason changes the expansion behavior for paper-input. \n\nI was able to fix this by adding \n\ncrdx-user-input {\n      display: block;\n } \n\nTo the local CSS for som-file-bug. However, you might be able to fix this at the user-input level by adding this to root. (Though I might consider removing paper-input from crdx-user-input later since I\u0027m still not really a fan of paper-input for dev tools.)",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "3abbfb238c674cdaabb24dcfbec71bfd27735930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
