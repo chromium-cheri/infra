@@ -5,6 +5,7 @@
 import mock
 
 from common.waterfall import failure_type
+from gae_libs import pipelines
 from gae_libs.pipelines import pipeline_handlers
 from model.wf_try_job import WfTryJob
 from pipelines.compile_failure import (identify_compile_try_job_culprit_pipeline
@@ -13,6 +14,9 @@ from pipelines.compile_failure import start_compile_try_job_pipeline
 from pipelines.compile_failure.start_compile_try_job_pipeline import (
     StartCompileTryJobPipeline)
 from services.compile_failure import compile_try_job
+from services.parameters import BuildKey
+from services.parameters import CompileTryJobResult
+from services.parameters import IdentifyCompileTryJobCulpritParameters
 from services.parameters import RunCompileTryJobParameters
 from waterfall.test import wf_testcase
 
@@ -74,16 +78,34 @@ class StartCompileTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     pipeline_input = RunCompileTryJobParameters.FromSerializable(parameters)
     mock_parameter.return_value = pipeline_input
+    expected_compile_result = {
+        'report': {
+            'culprit': None,
+            'last_checked_out_revision': None,
+            'previously_cached_revision': None,
+            'previously_checked_out_revision': None,
+            'result': {
+                'rev1': 'passed',
+                'rev2': 'failed'
+            },
+            'metadata': {}
+        },
+        'url': 'https://build.chromium.org/p/m/builders/b/builds/1234',
+        'try_job_id': '1',
+        'culprit': None
+    }
     self.MockAsynchronousPipeline(
         start_compile_try_job_pipeline.RunCompileTryJobPipeline, pipeline_input,
-        'try_job_result')
-    self.MockPipeline(
+        expected_compile_result)
+    identify_culprit_input = IdentifyCompileTryJobCulpritParameters(
+        build_key=BuildKey(
+            master_name=master_name,
+            builder_name=builder_name,
+            build_number=build_number),
+        result=CompileTryJobResult.FromSerializable(expected_compile_result))
+    self.MockGeneratorPipeline(
         culprit_pipeline.IdentifyCompileTryJobCulpritPipeline,
-        'final_result',
-        expected_args=[
-            master_name, builder_name, build_number, 'try_job_result'
-        ],
-        expected_kwargs={})
+        identify_culprit_input, False)
 
     pipeline = StartCompileTryJobPipeline('m', 'b', 1, failure_info, {}, {},
                                           True, False)

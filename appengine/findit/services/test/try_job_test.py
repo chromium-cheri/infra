@@ -39,6 +39,7 @@ _GIT_REPO = CachedGitilesRepository(
 
 
 class TryJobTest(wf_testcase.WaterfallTestCase):
+
   def setUp(self):
     super(TryJobTest, self).setUp()
     self.patcher = mock.patch('waterfall.swarming_util.GetBotsByDimension')
