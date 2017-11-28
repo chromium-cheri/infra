@@ -201,7 +201,9 @@ class RecursiveFlakePipeline(BasePipeline):
     if previous_build_number is None:
       previous_build_number = preferred_run_build_number
       analysis.Update(
-          start_time=time_util.GetUTCNow(), status=analysis_status.RUNNING)
+          start_time=time_util.GetUTCNow(),
+          status=analysis_status.RUNNING,
+          try_job_status=analysis_status.PENDING)
 
     # Don't trust incoming variables to be ints because they're coming
     # from FlakeAnalysisRequest which intakes from http. Cast and assert
