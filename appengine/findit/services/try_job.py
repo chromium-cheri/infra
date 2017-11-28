@@ -623,9 +623,15 @@ def _UpdateTryJobResult(urlsafe_try_job_key,
   else:
     result_to_update = try_job.test_results
 
-  if result_to_update and result_to_update[-1]['try_job_id'] == try_job_id:
-    result_to_update[-1].update(result)
-  else:
+  updated = False
+  if result_to_update:
+    for i in xrange(len(result_to_update) - 1, -1, -1):
+      # The result needs to be updated should be at the end of the list.
+      if result_to_update[i].get('try_job_id') == try_job_id:
+        result_to_update[i].update(result)
+        updated = True
+        break
+  if not updated:
     # Normally result for current try job should have been saved in
     # schedule_try_job_pipeline, so this branch shouldn't be reached.
     result_to_update.append(result)
