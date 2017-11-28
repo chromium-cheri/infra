@@ -264,7 +264,11 @@ def GetResultAnalysisStatus(analysis, result):
   # found (by the heuristic-based approach) but were by the try job. Note it is
   # possible the heuristic-based result was triaged before the completion of
   # this try job.
-  try_job_found_culprit = result and result.get('culprit')
+
+  # TODO(chanli): Remove the case where result is a dict in the change of
+  # refactoring identify_test_try_job_culprit_pipeline.
+  try_job_found_culprit = result and (result.get('culprit') if isinstance(
+      result, dict) else result.culprit)
   if (try_job_found_culprit and
       (old_result_status is None or
        old_result_status == result_status.NOT_FOUND_UNTRIAGED or
@@ -378,7 +382,7 @@ def UpdateTryJobResultWithCulprit(try_job_result, new_result, try_job_id,
   if culprits:
     updated = False
     for result_to_update in try_job_result:
-      if try_job_id == result_to_update['try_job_id']:
+      if try_job_id == result_to_update['try_job_id'] and new_result:
         result_to_update.update(new_result)
         updated = True
         break
