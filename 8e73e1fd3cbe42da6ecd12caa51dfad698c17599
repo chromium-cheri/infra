@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d48bee5_a749af08",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-28T20:49:49Z",
+      "side": 1,
+      "message": "Is it possible to figure out the log for this case, especially why the try-job result is empty?\nThis workaround lgtm, but the root cause is more important IMHO.\nAnd I would not close the bug until the root cause is identified.",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 25
+      },
+      "revId": "8e73e1fd3cbe42da6ecd12caa51dfad698c17599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
