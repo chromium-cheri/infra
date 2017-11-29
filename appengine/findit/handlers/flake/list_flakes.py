@@ -118,7 +118,7 @@ class ListFlakes(BaseHandler):
           'master_name':
               master_flake_analysis.master_name,
           'request_time':
-              time_util.FormatDatetime(master_flake_analysis.request_time),
+              time_util.ConvertToTimestamp(master_flake_analysis.request_time),
           'result_status':
               result_status.RESULT_STATUS_TO_DESCRIPTION.get(
                   master_flake_analysis.result_status),
