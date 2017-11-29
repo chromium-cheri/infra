@@ -1032,7 +1032,7 @@ def show(request):
     'display_generated_msgs': display_generated_msgs,
     'display_exp_tryjob_results': display_exp_tryjob_results,
     'offer_cq': request.issue.is_cq_available,
-    'landed_days_ago': issue.get_time_since_landed() or 'unknown',
+    'landed_days_ago': str(issue.get_time_since_landed()) or 'unknown',
   })
 
 
@@ -1362,7 +1362,7 @@ def _issue_as_dict(issue, messages, request=None):
     'commit': issue.commit,
     'cq_dry_run': issue.cq_dry_run,
     'cq_dry_run_last_triggered_by': issue.cq_dry_run_last_triggered_by,
-    'landed_days_ago': issue.get_time_since_landed() or 'unknown',
+    'landed_days_ago': str(issue.get_time_since_landed()) or 'unknown',
   }
   if messages:
     values['messages'] = sorted(
