@@ -22,6 +22,30 @@
       "revId": "8ee7a3da070d19be08ec22c046434410d6d5060c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de7143bd_8d42a583",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-29T02:15:14Z",
+      "side": 1,
+      "message": "Talked a bit with Jeff about this.\n\nTo me it seems like everything in the analysis should have a state set.\n\nWhen regression range is running culprit analysis is pending. When regression range analysis is compelted/error, culprit analysis is running or skipped. This is roughly 6 states (3!). \n\nHaving these values take on None introduces a large amount of edge cases. The possible states when None can be a value for a state is 4!, which is 24. Even trimming this number down to say that analysis.status not allowed to be None, still left with about 10 possible states.\n\nThese are just some thoughts, how do you want this to behave?",
+      "parentUuid": "9c5f49d8_a2a24399",
+      "range": {
+        "startLine": 90,
+        "startChar": 18,
+        "endLine": 90,
+        "endChar": 44
+      },
+      "revId": "8ee7a3da070d19be08ec22c046434410d6d5060c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
