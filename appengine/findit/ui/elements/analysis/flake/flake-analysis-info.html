@@ -46,7 +46,7 @@
       }
 
       .pending {
-        background-color: gray;
+        background-color: yellow;
       }
 
       .completed {
@@ -70,11 +70,11 @@
             <td class="description">Regression analysis</td>
             <td class="data">
               <span class$="[[_regressionRangeStatus]]">&nbsp;&nbsp;&nbsp;</span>
-              <template is="dom-if" if="[[!isAnalysisComplete(_regressionRangeStatus)]]">
+              <template is="dom-if" if="[[!shouldShowRegressionRange(_regressionRangeStatus, regressionRangeLower, regressionRangeUpper)]]">
                 <span>[[_regressionRangeStatus]]</span>
               </template>
 
-              <template is="dom-if" if="[[isAnalysisComplete(_regressionRangeStatus)]]">
+              <template is="dom-if" if="[[shouldShowRegressionRange(_regressionRangeStatus, regressionRangeLower, regressionRangeUpper)]]">
                 <a href$="[[_regressionRangeUrl]]">[[_regressionRangeText]]</a>
                 (Confidence [[regressionRangeConfidence]]%)
               </template>
@@ -85,12 +85,12 @@
             <td class="description">Culprit analysis</td>
             <td class="data">
               <span class$="[[_culpritAnalysisStatus]]">&nbsp;&nbsp;&nbsp;</span>
-              <template is="dom-if" if="[[!isAnalysisComplete(_culpritAnalysisStatus)]]">
+              <template is="dom-if" if="[[!isRegressionAnalysisComplete(_culpritAnalysisStatus)]]">
                 <span>
                   [[_culpritAnalysisStatus]]
                 </span>
               </template>
-              <template is="dom-if" if="[[isAnalysisComplete(_culpritAnalysisStatus)]]">
+              <template is="dom-if" if="[[isRegressionAnalysisComplete(_culpritAnalysisStatus)]]">
                 <template is="dom-if" if="[[isCulpritFound(_culpritAnalysisStatus, culpritUrl)]]">
                   <a href$="[[culpritUrl]]">[[culpritText]]</a>
                   (Confidence [[culpritConfidence]]%)
@@ -99,7 +99,7 @@
                   No culprit found.
                 </template>
               </template>
-              <!-- End isAnalysisComplete -->
+              <!-- End isRegressionAnalysisComplete -->
             </td>
           </tr>
 
@@ -217,8 +217,16 @@
         },
 
         // Computed bindings
-        isAnalysisComplete: function (status) {
+        isRegressionAnalysisComplete: function (status) {
           return status == 'completed';
+        },
+
+        regressionRangeFound: function(regressionRangeLower, regressionRangeUpper) {
+          return regressionRangeLower && regressionRangeUpper;
+        },
+
+        shouldShowRegressionRange: function(status, regressionRangeLower, regressionRangeUpper) {
+          return this.isRegressionAnalysisComplete(status) && this.regressionRangeFound(regressionRangeLower, regressionRangeUpper);
         },
 
         isCulpritFound: function (status, culpritUrl) {
