@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dfb3d78_3ab1560b",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-29T04:49:24Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 56,
+        "startChar": 36,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "b6d2a2f8d644b744949b06450310906960bce492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15178ea4_c54be9e1",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-29T04:49:24Z",
+      "side": 1,
+      "message": "What if it is empty (although unlikely)?",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "b6d2a2f8d644b744949b06450310906960bce492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f02e612_36abc82c",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-29T04:49:24Z",
+      "side": 1,
+      "message": "This will only include the date, while the time portion is gone.\n\ntoLocaleString() seems the right one.\n\nhttps://www.w3schools.com/jsref/jsref_obj_date.asp",
+      "range": {
+        "startLine": 66,
+        "startChar": 23,
+        "endLine": 66,
+        "endChar": 41
+      },
+      "revId": "b6d2a2f8d644b744949b06450310906960bce492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
