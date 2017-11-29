@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5bbd30cb_0730f66d",
+        "filename": "appengine/predator/app/common/crash_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-11-29T23:12:02Z",
+      "side": 1,
+      "message": "Changed it to raw_crash_data, which means we didn\u0027t do any process to it.",
+      "parentUuid": "804a5ee5_04bcd61b",
+      "range": {
+        "startLine": 230,
+        "startChar": 21,
+        "endLine": 230,
+        "endChar": 36
+      },
+      "revId": "b161ed02bcee40255b5e277d1c5bc7e940fd0359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12e332d0_0c57bafd",
         "filename": "appengine/predator/app/common/crash_pipeline.py",
         "patchSetId": 5
@@ -36,6 +60,24 @@
       "writtenOn": "2017-11-10T21:30:19Z",
       "side": 1,
       "message": "Nit: early return in the opposite case, don\u0027t nest the rest under an else.",
+      "revId": "b161ed02bcee40255b5e277d1c5bc7e940fd0359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c44cc1cd_1b75ad33",
+        "filename": "appengine/predator/app/common/crash_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-11-29T23:12:02Z",
+      "side": 1,
+      "message": "It is a ``if...else...`` clause, so I think it\u0027s ok to leave as it is",
+      "parentUuid": "12e332d0_0c57bafd",
       "revId": "b161ed02bcee40255b5e277d1c5bc7e940fd0359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
