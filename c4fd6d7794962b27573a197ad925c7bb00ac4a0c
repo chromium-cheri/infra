@@ -22,6 +22,30 @@
       "revId": "c4fd6d7794962b27573a197ad925c7bb00ac4a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3f34809_099f3e4e",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-11-29T21:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a0442c8_30d4a1bb",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 5
+      },
+      "revId": "c4fd6d7794962b27573a197ad925c7bb00ac4a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
