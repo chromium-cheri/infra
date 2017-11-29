@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e7d06a5_65a38134",
+        "filename": "appengine/findit/handlers/flake/test/list_flakes_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-29T19:41:46Z",
+      "side": 1,
+      "message": "request_utc_timestamp?",
+      "range": {
+        "startLine": 212,
+        "startChar": 13,
+        "endLine": 212,
+        "endChar": 25
+      },
+      "revId": "f8487c3bdf78a0cef3e23bd42c8181b89e7ce203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5279b516_09c16646",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-29T19:41:46Z",
+      "side": 1,
+      "message": "I think we could just delete it.",
+      "range": {
+        "startLine": 56,
+        "startChar": 36,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "f8487c3bdf78a0cef3e23bd42c8181b89e7ce203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da4378ac_b7e47cc6",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-29T19:41:46Z",
+      "side": 1,
+      "message": "We could try this format first, but it is not consistent with other time stamp on our UI though.",
+      "range": {
+        "startLine": 70,
+        "startChar": 23,
+        "endLine": 70,
+        "endChar": 40
+      },
+      "revId": "f8487c3bdf78a0cef3e23bd42c8181b89e7ce203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
