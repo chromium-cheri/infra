@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d59a03f_1239f0d9",
+        "filename": "appengine/findit/pipelines/test_failure/analyze_test_failure_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-29T05:47:08Z",
+      "side": 1,
+      "message": "not aligned",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 14
+      },
+      "revId": "9cfa60877319734cb1abe51b6583f8e7be090f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f2ca42e_d2bd82ac",
+        "filename": "appengine/findit/pipelines/test_failure/analyze_test_failure_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-29T05:47:08Z",
+      "side": 1,
+      "message": "use the other style?\n\nlogging.info (\u0027message template %s\u0027, \u0027message\u0027)",
+      "range": {
+        "startLine": 92,
+        "startChar": 55,
+        "endLine": 92,
+        "endChar": 56
+      },
+      "revId": "9cfa60877319734cb1abe51b6583f8e7be090f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9601bb5_d0228a79",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-29T05:47:08Z",
+      "side": 1,
+      "message": "Need updating\n\nYou may check the other CL on compile failure.",
+      "range": {
+        "startLine": 192,
+        "startChar": 33,
+        "endLine": 192,
+        "endChar": 79
+      },
+      "revId": "9cfa60877319734cb1abe51b6583f8e7be090f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
