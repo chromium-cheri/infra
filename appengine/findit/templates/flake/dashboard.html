@@ -51,7 +51,13 @@
       border-color: #c5c56d;
     }
   </style>
-  <script>
+  <script type="text/javascript">
+    // Converts the given unix timestamp to the local time.
+    function getLocalTimestamp(unixTimestamp) {
+      var localDate = new Date(unixTimestamp);
+      document.write(localDate.toLocaleDateString());
+    }
+
     function getParameters() {
       parameters = {}
       if ('{{ triage }}') {
@@ -209,7 +215,13 @@
       <tbody>
         {% for analysis in master_flake_analyses %}
         <tr>
-          <td>{{ analysis.request_time or '' }}</td>
+          <td>
+
+            <script type="text/javascript">
+              getLocalTimestamp( {{ analysis.request_time or '' }} );
+            </script>
+
+          </td>
           <td>
             {{ analysis.master_name }}, {{ analysis.builder_name }}, {{ analysis.build_number }}
           </td>
