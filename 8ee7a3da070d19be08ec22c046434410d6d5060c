@@ -46,6 +46,30 @@
       "revId": "8ee7a3da070d19be08ec22c046434410d6d5060c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "470736d5_c5296f94",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-29T05:22:59Z",
+      "side": 1,
+      "message": "This is just a thought (might missed some cases here):\nregression-analysis++++++++++Heuristic-analysis++++++++culprit-analysis\npending/running++++++++++++++(Not show)++++++++++++++++(Not show)\nerror++++++++++++++++++++++++(Not show)++++++++++++++++(Not show) or Skipped\ncompleted(high-confidence)++++N/A or suspects+++++++++++pending/running\ncompleted(high-confidence)++++N/A or suspects+++++++++++completed/error\ncompleted(low-confidence)+++++N/A or suspects+++++++++++Skipped\n\nYou could make the final decision on which one is easy to implement while clear to end users.",
+      "parentUuid": "de7143bd_8d42a583",
+      "range": {
+        "startLine": 90,
+        "startChar": 18,
+        "endLine": 90,
+        "endChar": 44
+      },
+      "revId": "8ee7a3da070d19be08ec22c046434410d6d5060c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
