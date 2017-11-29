@@ -11,19 +11,16 @@
   <link rel="import" href="/ui/elements/analysis/flake/flake-test-info.html">
   <style type="text/css">
     /*Analysis running statuses.*/
-
     .completed {
       color: #ffffff;
       background-color: #8fdf5f;
       border-color: #4f8530;
     }
-
     .error {
       color: #ffffff;
       background-color: #e98080;
       border-color: #a77272;
     }
-
     .running {
       color: #666666;
       background-color: #fffc6c;
@@ -31,7 +28,6 @@
     }
 
     /*Flake trend.*/
-
     .container {
       box-sizing: border-box;
       width: 600px;
@@ -50,7 +46,6 @@
       -moz-box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
       -webkit-box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
     }
-
     .data-point-detail {
       position: absolute;
       display: none;
@@ -59,7 +54,6 @@
       background-color: #fee;
       opacity: 0.80;
     }
-
     .flake-trend {
       width: 100%;
       height: 100%;
@@ -68,23 +62,19 @@
     }
 
     /*Triage.*/
-
     .triage-table,
     .triage-header,
     .triage-cell {
       border: 1px solid;
       border-collapse: collapse;
     }
-
     .triage-header,
     .triage-cell {
       padding: 5px;
     }
-
     .triage-header {
       text-align: center;
     }
-
     .triage-cell {
       text-align: left;
     }
@@ -92,7 +82,6 @@
     #representative-swarming-task {
       color: green;
     }
-
     #swarming-task {
       margin-right: 5px;
     }
@@ -102,7 +91,6 @@
       width: 45%;
       float: left;
     }
-
     flake-analysis-info {
       outline: 1px solid #4285f4;
       width: 45%;
@@ -114,11 +102,9 @@
       width: 95%;
       margin: 0 auto;
     }
-
     #graph .container {
       width: 100%;
     }
-
     #graph h3 {
       text-align: left;
       padding-top: 20px;
@@ -169,7 +155,6 @@
         $('#flake-data').text('No data available yet.');
         return;
       }
-
       var all_data = [];
       var not_run_data = [];
       var build_run_data = [];
@@ -177,9 +162,7 @@
       $.each(findit.passRates, function (index, value) {
         // Convert pass rate from [0, 1] to a percentage.
         var pass_rate = (value.pass_rate * 100).toFixed(0);
-
         all_data.push([value.commit_position, Math.abs(pass_rate)]);
-
         if (pass_rate < 0) {
           // -1 means that the test doesn't exist yet.
           // We consider that a 100% pass rate.
@@ -190,7 +173,6 @@
           revision_run_data.push([value.commit_position, pass_rate]);
         }
       });
-
       var data_series = [];
       var next_sery_index = 0;
 
@@ -204,10 +186,8 @@
         },
       });
       next_sery_index += 1;
-
       var build_data_sery_index = 0;
       var revision_data_sery_index = 0;
-
       if (not_run_data.length > 0) {
         data_series.push({
           data: not_run_data,
@@ -222,7 +202,6 @@
         });
         next_sery_index += 1;
       }
-
       if (build_run_data.length > 0) {
         data_series.push({
           data: build_run_data,
@@ -238,7 +217,6 @@
         build_data_sery_index = next_sery_index;
         next_sery_index += 1;
       }
-
       if (revision_run_data.length > 0) {
         data_series.push({
           data: revision_run_data,
@@ -254,7 +232,6 @@
         revision_data_sery_index = next_sery_index;
         next_sery_index += 1;
       }
-
       var options = {
         series: {
           lines: {
@@ -284,9 +261,7 @@
           },
         },
       };
-
       var plot = $.plot($("#flake-data"), data_series, options);
-
       $(".container").resizable({
         maxWidth: 2000,
         maxHeight: 1000,
@@ -305,9 +280,7 @@
         var lowerBoundCommitPosition = dataPoint.lower_bound_commit_position;
         var lowerBoundRegressionRange = dataPoint.lower_bound_git_hash;
         var tryJobUrl = dataPoint.try_job_url;
-
         $('#pass-rate').text(passRate);
-
         if (lowerBoundCommitPosition && thisBuildCommitPosition) {
           $('#range-link').attr('href', 'https://crrev.com/' + lowerBoundCommitPosition + '..' + thisBuildCommitPosition + '?pretty=fuller');
           $('#range-link').text(lowerBoundCommitPosition + ':' + thisBuildCommitPosition);
@@ -315,7 +288,6 @@
         } else {
           $('#range-container').hide();
         }
-
         /*Temporarily disable showing swarming tasks for try jobs.
           TODO(crbug/767541): Re-enable showing swarming tasks for try jobs.*/
         if (swarmingTaskIds && !tryJobUrl) {
@@ -349,15 +321,12 @@
         } else {
           $('#try-job-container').hide();
         }
-
         $('#data-point-tooltip').css({ top: item.pageY + 5, left: item.pageX + 5 }).show();
       }
-
       var dataPointSelected = false;
       $('#flake-data').on('plothover', function (event, pos, item) {
         if (dataPointSelected)
           return;  // A data point is selected due to a click.
-
         if (item) {
           showTooltipForDataPoint(item);
         } else {
@@ -373,7 +342,6 @@
           $('#data-point-tooltip').hide();
         }
       });
-
       if (revision_run_data.length == 0) {
         $.each(build_run_data, function (index, value) {
           var dataPoint = GetDataPointByCommitPosition(value[0]);
@@ -382,7 +350,6 @@
           }
         });
       }
-
       $.each(revision_run_data, function (index, value) {
         var dataPoint = GetDataPointByCommitPosition(value[0]);
         if (dataPoint != null && dataPoint.git_hash == findit.culpritGitHash) {
@@ -419,25 +386,20 @@
 
     $(function () {
       document.getElementById('app').userInfo = {{ (user_info or { }) | tojson | safe }};
-
       $('#build_level_analysis_status').attr('class', (findit.buildLevelAnalysisStatus || '').toLowerCase());
       $('#culprit_analysis_status').attr('class', (findit.culpritAnalysisStatus || '').toLowerCase());
-
       DrawFlakeTrend();
       $('input[name=triage-radio-button]').on('change', function () {
         triageSuspectedFlake($(this).val());
       });
-
       $('.range-help-info').click(function () {
         displayMessage(300); // Hint to re-analyze with a given range.
       });
     });
   </script>
 </head>
-
 <body>
   <findit-app id="app">
-
     <!-- Test and analysis info -->
     <flake-test-info master-name="{{master_name}}"
                      builder-name="{{builder_name}}"
@@ -448,6 +410,7 @@
                          regression-range-upper="{{regression_range_upper}}"
                          regression-range-lower="{{regression_range_lower}}"
                          regression-range-confidence="{{regression_range_confidence}}"
+                         heuristic-analysis-results="{{suspected_culprits|tojson}}"
                          culprit-analysis-status="{{culprit_analysis_status}}"
                          culprit-url="{{culprit_url}}"
                          culprit-text="{{culprit_text}}"
@@ -493,7 +456,7 @@
         <input type="hidden" name="xsrf_token" value="{{xsrf_token}}" />
         <input type="submit" value="Rerun Analysis" />
       </form>
-
+  
       <!-- Cancel analysis button -->
       <form action="/waterfall/flake" method="post">
         <input type="hidden" name="debug" value="1" />
@@ -503,6 +466,7 @@
         <input type="submit" value="Cancel Analysis" />
       </form>
     {% endif %}
+
     {% if show_admin_options %}
       <div style="border: 1px solid black">
         <!-- Rerun options -->
