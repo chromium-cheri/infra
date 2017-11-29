@@ -210,7 +210,7 @@ class FilterFlakeTest(wf_testcase.WaterfallTestCase):
             'master_name':
                 self.master_name1,
             'request_time':
-                '2016-10-01 00:00:00 UTC',
+                1475280000,
             'result_status':
                 result_status.RESULT_STATUS_TO_DESCRIPTION[self.result_status1],
             'step_name':
@@ -293,7 +293,7 @@ class FilterFlakeTest(wf_testcase.WaterfallTestCase):
             'result_status':
                 result_status.RESULT_STATUS_TO_DESCRIPTION[self.result_status1],
             'request_time':
-                '2016-10-01 00:00:00 UTC',
+                1475280000,
             'step_name':
                 self.step_name1,
             'suspected_build':
