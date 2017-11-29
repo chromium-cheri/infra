@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "838119f7_f071eac8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-extension-build-failure/som-extension-build-failure.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-29T01:37:53Z",
+      "side": 1,
+      "message": "ah, that part doesn\u0027t work yet. removing.",
+      "parentUuid": "97e77c8f_54fdb208",
+      "range": {
+        "startLine": 103,
+        "startChar": 20,
+        "endLine": 103,
+        "endChar": 93
+      },
+      "revId": "3b5cc372853a390b94641b097d40e17e143f0b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a4a4ca8_568884a2",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-extension-build-failure/som-extension-build-failure.js",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-29T00:36:26Z",
       "side": 1,
       "message": "FYI: Behaviors are technically only supported here because Polymer.mixinBehaviors is a legacy mixin that allows using behaviors. I think this should be fine to keep for now, but we\u0027ll eventually want to port these to use class mixins instead of behaviors.",
+      "range": {
+        "startLine": 7,
+        "startChar": 36,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "3b5cc372853a390b94641b097d40e17e143f0b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43d86000_44b9adb1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-extension-build-failure/som-extension-build-failure.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-29T01:37:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5a4a4ca8_568884a2",
       "range": {
         "startLine": 7,
         "startChar": 36,
@@ -68,6 +116,30 @@
       "revId": "3b5cc372853a390b94641b097d40e17e143f0b93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a646aaa9_8c2e9114",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-extension-build-failure/som-extension-build-failure.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-29T01:37:53Z",
+      "side": 1,
+      "message": "nope!",
+      "parentUuid": "c0d65bf2_fb9efb67",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 26
+      },
+      "revId": "3b5cc372853a390b94641b097d40e17e143f0b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
