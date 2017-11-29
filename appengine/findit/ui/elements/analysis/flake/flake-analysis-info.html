@@ -29,6 +29,12 @@
         background-color: #f2f2f2;
       }
 
+      ul {
+        padding-left: 20px;
+        margin-top: -1em;
+        margin-bottom: 0em;
+      }
+
       .title {
         font-size: 16px;
         font-weight: bold;
@@ -39,6 +45,7 @@
       .description {
         font-weight: 500;
         text-align: right;
+        vertical-align: middle;
       }
 
       .data {
@@ -60,6 +67,7 @@
       .error {
         background-color: red;
       }
+
     </style>
     <!-- End style. -->
     <expandable-card>
@@ -67,7 +75,7 @@
       <div slot="expandable-card-content">
         <table>
           <tr>
-            <td class="description">Regression analysis</td>
+            <td class="description">Regression range analysis</td>
             <td class="data">
               <span class$="[[_regressionRangeStatus]]">&nbsp;&nbsp;&nbsp;</span>
               <template is="dom-if" if="[[!isAnalysisComplete(_regressionRangeStatus)]]">
@@ -80,6 +88,20 @@
               </template>
             </td>
           </tr>
+
+          <template is="dom-if" if="[[_hasHeuristicAnalysisResults]]">
+            <tr>
+              <td class="description">Heuristic analysis</td>
+              <td class="data">
+                <span>&nbsp;&nbsp;&nbsp;</span>
+                <ul>
+                  <template is="dom-repeat" items="{{heuristicAnalysisResults}}">
+                    <li><a href="{{item.url}}">{{item.commit_position}}</a></li>
+                  </template>
+                </ul>
+              </td>
+            </tr>
+          </template>
 
           <tr>
             <td class="description">Culprit analysis</td>
@@ -119,7 +141,6 @@
   <script>
     (function () {
       'use strict';
-      // TODO (crbug.com/786630): Support showing hueristic results.
       Polymer({
         is: 'flake-analysis-info',
 
@@ -128,6 +149,8 @@
           regressionRangeConfidence: String,
           regressionRangeUpper: String,
           regressionRangeLower: String,
+
+          heuristicAnalysisResults: Array,
 
           culpritAnalysisStatus: String,
           culpritUrl: String,
@@ -160,6 +183,12 @@
             type: String,
             computed: 'computeCulpritAnalysisStatus(culpritAnalysisStatus)'
           },
+
+          _hasHeuristicAnalysisResults: {
+            type: Boolean,
+            value: true,
+            computed: '_listHasElements(heuristicAnalysisResults)'
+          }
         },
 
         // Computed properties.
@@ -223,6 +252,10 @@
 
         isCulpritFound: function (status, culpritUrl) {
           return status == 'completed' && culpritUrl;
+        },
+
+        _listHasElements: function(list) {
+          return list && list.length > 0;
         },
 
       });
