@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "407013da_423cd948",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-29T23:03:44Z",
+      "side": 1,
+      "message": "nit: use raw 0 here",
+      "range": {
+        "startLine": 35,
+        "startChar": 23,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "8cd42bb95423bfc525970a396544f88dcd7b3496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "407d07a4_bc2bb5f3",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-29T23:03:44Z",
+      "side": 1,
+      "message": "hasHeuristicAnalysisResults(...)",
+      "range": {
+        "startLine": 92,
+        "startChar": 38,
+        "endLine": 92,
+        "endChar": 66
+      },
+      "revId": "8cd42bb95423bfc525970a396544f88dcd7b3496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad58a928_50f37bc0",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-29T23:03:44Z",
+      "side": 1,
+      "message": "Remove this and use css instead.\n\nSome context on why you see the space characters \n\u003cspan class$\u003d\"[[_regressionRangeStatus]]\"\u003e\u0026nbsp;\u0026nbsp;\u0026nbsp;\u003c/span\u003e\nin this file. That\u0027s to provide a colored rect indicating the state of it.\n\nIn the case of raw formatting we should use css always.",
+      "range": {
+        "startLine": 96,
+        "startChar": 16,
+        "endLine": 96,
+        "endChar": 47
+      },
+      "revId": "8cd42bb95423bfc525970a396544f88dcd7b3496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07662227_142cbee6",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-29T23:03:44Z",
+      "side": 1,
+      "message": "Remove this.\n\nThese are computed properties, but what you\u0027re trying to do here is a computed binding.",
+      "range": {
+        "startLine": 187,
+        "startChar": 10,
+        "endLine": 191,
+        "endChar": 11
+      },
+      "revId": "8cd42bb95423bfc525970a396544f88dcd7b3496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9457871a_c85872da",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-29T23:03:44Z",
+      "side": 1,
+      "message": "rename function to hasHeuristicAnalysisResults",
+      "range": {
+        "startLine": 257,
+        "startChar": 8,
+        "endLine": 257,
+        "endChar": 24
+      },
+      "revId": "8cd42bb95423bfc525970a396544f88dcd7b3496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
