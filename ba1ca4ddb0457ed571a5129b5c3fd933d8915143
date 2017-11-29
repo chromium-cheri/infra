@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f040e62_bda0a306",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-29T01:16:49Z",
+      "side": 1,
+      "message": "For security reason, we can\u0027t use document.write.\n\nOne possible solution is to add an attribute name like \"time\" to each time field \u003cspan utc-time\u003d\"true\"\u003e2017 blabla UTC\u003c/span\u003e and replace the UTC time with a local time.",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "ba1ca4ddb0457ed571a5129b5c3fd933d8915143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
