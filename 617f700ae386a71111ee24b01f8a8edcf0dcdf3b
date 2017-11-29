@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1895837_bd01abe0",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-29T23:03:47Z",
+      "side": 1,
+      "message": "wdyt about logging.warnf(\"not starting DevShell server on windows\") ?",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 32
+      },
+      "revId": "617f700ae386a71111ee24b01f8a8edcf0dcdf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
