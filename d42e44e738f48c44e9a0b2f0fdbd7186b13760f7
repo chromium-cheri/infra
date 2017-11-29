@@ -22,6 +22,30 @@
       "revId": "d42e44e738f48c44e9a0b2f0fdbd7186b13760f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a56006e6_6bea40bf",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-11-29T01:57:39Z",
+      "side": 1,
+      "message": "result_to_update is initialized to be [] when create. so it should not be None.\n\nI can still add a check to be safe.",
+      "parentUuid": "7b830e49_3b34da7e",
+      "range": {
+        "startLine": 634,
+        "startChar": 5,
+        "endLine": 634,
+        "endChar": 17
+      },
+      "revId": "d42e44e738f48c44e9a0b2f0fdbd7186b13760f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
