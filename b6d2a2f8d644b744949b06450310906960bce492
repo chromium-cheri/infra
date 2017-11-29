@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "646e378a_2da42d1a",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-29T18:39:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dfb3d78_3ab1560b",
+      "range": {
+        "startLine": 56,
+        "startChar": 36,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "b6d2a2f8d644b744949b06450310906960bce492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15178ea4_c54be9e1",
         "filename": "appengine/findit/templates/flake/dashboard.html",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "06bff99e_2117d436",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-29T18:39:22Z",
+      "side": 1,
+      "message": "I made getLocalTime a no-op if oldTimestamp is none.",
+      "parentUuid": "15178ea4_c54be9e1",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "b6d2a2f8d644b744949b06450310906960bce492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f02e612_36abc82c",
         "filename": "appengine/findit/templates/flake/dashboard.html",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "b6d2a2f8d644b744949b06450310906960bce492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8adb016a_37505d6a",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-29T18:39:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f02e612_36abc82c",
+      "range": {
+        "startLine": 66,
+        "startChar": 23,
+        "endLine": 66,
+        "endChar": 41
+      },
+      "revId": "b6d2a2f8d644b744949b06450310906960bce492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
