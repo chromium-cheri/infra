@@ -94,6 +94,30 @@
       "revId": "8ee7a3da070d19be08ec22c046434410d6d5060c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ca7cdff_6f3a4b6f",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-30T22:50:03Z",
+      "side": 1,
+      "message": "sgtm, I hid it unless the regression range was completely finished",
+      "parentUuid": "6efdf5fd_2da5afe6",
+      "range": {
+        "startLine": 90,
+        "startChar": 18,
+        "endLine": 90,
+        "endChar": 44
+      },
+      "revId": "8ee7a3da070d19be08ec22c046434410d6d5060c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
