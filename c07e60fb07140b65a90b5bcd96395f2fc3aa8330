@@ -16,6 +16,93 @@
       "revId": "c07e60fb07140b65a90b5bcd96395f2fc3aa8330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fffc793a_a6a64373",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-30T07:06:40Z",
+      "side": 1,
+      "message": "Add a TODO to use customized field once it is added into Monorail?",
+      "range": {
+        "startLine": 142,
+        "startChar": 11,
+        "endLine": 142,
+        "endChar": 21
+      },
+      "revId": "c07e60fb07140b65a90b5bcd96395f2fc3aa8330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98844526_38202510",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-30T07:06:40Z",
+      "side": 1,
+      "message": "that\u0027s a good idea.",
+      "parentUuid": "381ccbb9_2c75c939",
+      "revId": "c07e60fb07140b65a90b5bcd96395f2fc3aa8330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65b3ac73_d1c8aa13",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-30T07:06:40Z",
+      "side": 1,
+      "message": "It seems better to preserve the bug updating in #480 below.",
+      "range": {
+        "startLine": 461,
+        "startChar": 4,
+        "endLine": 463,
+        "endChar": 12
+      },
+      "revId": "c07e60fb07140b65a90b5bcd96395f2fc3aa8330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4932e1dc_f23a3c4c",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-30T07:06:40Z",
+      "side": 1,
+      "message": "If flake.issue_id is not set and there is already a filed bug by Findit, it seems better to assign the issue id here so that CTF will update the bug with findings as well.",
+      "range": {
+        "startLine": 474,
+        "startChar": 7,
+        "endLine": 474,
+        "endChar": 21
+      },
+      "revId": "c07e60fb07140b65a90b5bcd96395f2fc3aa8330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
