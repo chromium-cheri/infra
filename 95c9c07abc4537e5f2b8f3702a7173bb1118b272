@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "62078a15_f5d1288a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-11-30T23:30:41Z",
+      "side": 1,
+      "message": "I checked with Jiajie, she thinks in this case, we\u0027d better still return some result, like {\u0027found\u0027: \u0027false\u0027}. But right now, crash is not able to accept `log` field in result. Should work on that later.",
+      "parentUuid": "338b758c_4a5dd367",
+      "range": {
+        "startLine": 9,
+        "startChar": 153,
+        "endLine": 9,
+        "endChar": 262
+      },
+      "revId": "95c9c07abc4537e5f2b8f3702a7173bb1118b272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1844636_e0f96461",
         "filename": "appengine/predator/app/common/crash_pipeline.py",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-30T00:10:19Z",
       "side": 1,
       "message": "not look good.\n\nThis function will be called multiple times during different phrases of the pipeline: run/finalized/etc. That said, the model will be created or overwritten in the later stage.",
+      "range": {
+        "startLine": 237,
+        "startChar": 4,
+        "endLine": 254,
+        "endChar": 70
+      },
+      "revId": "95c9c07abc4537e5f2b8f3702a7173bb1118b272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc120a5d_5159e4e4",
+        "filename": "appengine/predator/app/common/crash_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-11-30T23:30:41Z",
+      "side": 1,
+      "message": "Good catch, I moved this part into run, so it will only run in \"run\" process.",
+      "parentUuid": "a1844636_e0f96461",
       "range": {
         "startLine": 237,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "68a95b4e_e715029d",
+        "filename": "appengine/predator/app/common/model/test/chrome_crash_analysis_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-11-30T23:30:41Z",
+      "side": 1,
+      "message": "It is the MockChromeCrashAnalysis, it\u0027s complaining about:\nanalysis.channel \u003d channel\nanalysis.historical_metadata \u003d historical_metadata\n\nBut those properties are defined in CrashAnalysis\npylint seems not be able to recognize the ndb properties.",
+      "parentUuid": "510a8645_84d69923",
+      "range": {
+        "startLine": 91,
+        "startChar": 43,
+        "endLine": 91,
+        "endChar": 73
+      },
+      "revId": "95c9c07abc4537e5f2b8f3702a7173bb1118b272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "130bc5fa_9a5ac391",
         "filename": "appengine/predator/app/common/model/test/crash_analysis_test.py",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2017-11-30T00:10:19Z",
       "side": 1,
       "message": "same here.",
+      "range": {
+        "startLine": 185,
+        "startChar": 20,
+        "endLine": 185,
+        "endChar": 50
+      },
+      "revId": "95c9c07abc4537e5f2b8f3702a7173bb1118b272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bf6ce44_b31d301c",
+        "filename": "appengine/predator/app/common/model/test/crash_analysis_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-11-30T23:30:41Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "130bc5fa_9a5ac391",
       "range": {
         "startLine": 185,
         "startChar": 20,

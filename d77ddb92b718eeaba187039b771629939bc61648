@@ -22,6 +22,30 @@
       "revId": "d77ddb92b718eeaba187039b771629939bc61648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ad70bf5_66fab294",
+        "filename": "appengine/predator/app/common/predator_app.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-11-30T23:30:41Z",
+      "side": 0,
+      "message": "I think it makes more sense to leave this function just return a boolean indicating whether we need a new analysis or not, and let the caller do the Initialize part.",
+      "parentUuid": "d7ead364_567027f2",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 215,
+        "endChar": 15
+      },
+      "revId": "d77ddb92b718eeaba187039b771629939bc61648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
