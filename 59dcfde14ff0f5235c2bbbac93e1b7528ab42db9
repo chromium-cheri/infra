@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43b3a945_75606ea7",
+        "filename": "appengine/chromium_rietveld/codereview/views.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-11-30T01:57:36Z",
+      "side": 1,
+      "message": "copypasta. This deserves\ndef _get_landed_days_ago(issue)\nor maybe even issue.get_landed_days_ago.\nbut it\u0027s deprecated codebase, so just a suggestion.",
+      "range": {
+        "startLine": 1345,
+        "startChar": 2,
+        "endLine": 1346,
+        "endChar": 74
+      },
+      "revId": "59dcfde14ff0f5235c2bbbac93e1b7528ab42db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
