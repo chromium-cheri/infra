@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "cd5493e3_3ea2b4ff",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-11-30T17:50:56Z",
+      "side": 1,
+      "message": "We *want* consistency. If there is an option of building this package in a Docker environment (e.g., \"manylinux-x64\") and an option of building it natively, the former is strongly preferred, since there will be no host-introduced variance.\n\nNative support is really just an unfortunate consequence of the fact that we don\u0027t have a fully-functional Mac Docker environment. If we did, \"native\" building should be deleted. I think it\u0027s the wrong direction to turn that around and actually rely on it.",
+      "parentUuid": "54e7d624_91c11e39",
+      "range": {
+        "startLine": 658,
+        "startChar": 6,
+        "endLine": 667,
+        "endChar": 19
+      },
+      "revId": "5fe2b1ace1bd5640f4fdac61d7a56238aee25677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2a5f3ef_b2c6f9bb",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 2
