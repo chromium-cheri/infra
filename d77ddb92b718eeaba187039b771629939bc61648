@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7ead364_567027f2",
+        "filename": "appengine/predator/app/common/predator_app.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-30T00:10:19Z",
+      "side": 0,
+      "message": "You may update the data here instead if the analysis is completed.",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 215,
+        "endChar": 15
+      },
+      "revId": "d77ddb92b718eeaba187039b771629939bc61648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
