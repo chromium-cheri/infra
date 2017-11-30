@@ -14,6 +14,7 @@ from google.appengine.ext import ndb
 from apiclient.errors import HttpError
 from common.test.mocks import MockComment, MockIssue, MockIssueTrackerAPI
 import gae_ts_mon
+from handlers import flake_issues
 from handlers.flake_issues import (
     ProcessIssue, CreateFlakyRun, CTF_CAN_FILE_BUGS_FOR_TESTS)
 import main
@@ -1185,3 +1186,37 @@ class TestOverrideIssueID(testing.AppengineTestCase):
     self.test_app.get(
         '/override_issue_id?key=%s&issue_id=0' % key.urlsafe())
     self.assertEqual(key.get().issue_id, 0)
+
+  def testBugAlreadyExistsForTest(self):
+    mock_api = mock.MagicMock()
+    with self.assertRaises(AssertionError):
+      flake_issues.bug_already_exists(mock_api, None)
+
+    mock_api.getIssues.return_value = None
+    self.assertFalse(flake_issues.bug_already_exists(mock_api, 'test'))
+    self.assertTrue(mock_api.getIssues.called)
+    args, _ = mock_api.getIssues.call_args
+    self.assertEqual(('summary:test is:open',), args)
+    mock_api.reset_mock()
+
+    mock_issue = mock.MagicMock()
+    mock_issue.open = True
+    mock_issue.updated = datetime.datetime(2017, 1, 1)
+    mock_issue.summary = 'test is flaky'
+    mock_api.getIssues.return_value = [mock_issue]
+    self.assertTrue(flake_issues.bug_already_exists(mock_api, 'test'))
+    self.assertTrue(mock_api.getIssues.called)
+    args, _ = mock_api.getIssues.call_args
+    self.assertEqual(('summary:test is:open',), args)
+    mock_api.reset_mock()
+
+    mock_issue = mock.MagicMock()
+    mock_issue.open = True
+    mock_issue.updated = datetime.datetime(2017, 1, 1)
+    mock_issue.summary = 'test flaked'
+    mock_api.getIssues.return_value = [mock_issue]
+    self.assertTrue(flake_issues.bug_already_exists(mock_api, 'test'))
+    self.assertTrue(mock_api.getIssues.called)
+    args, _ = mock_api.getIssues.call_args
+    self.assertEqual(('summary:test is:open',), args)
+    mock_api.reset_mock()
