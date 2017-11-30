@@ -46,6 +46,30 @@
       "revId": "b7d7ac7ba326f8e157407e7b10072aa00b2f796e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77dbee11_01929634",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-30T23:47:45Z",
+      "side": 1,
+      "message": "IIRC, the issue_last_updated here is by CTF itself. As the bug is filed by Findit, the counter part is the timestamp Findit created the bug or last comment on the bug. To simplify it, created time is good to go IMHO.",
+      "parentUuid": "70454d02_87fdd893",
+      "range": {
+        "startLine": 476,
+        "startChar": 50,
+        "endLine": 476,
+        "endChar": 57
+      },
+      "revId": "b7d7ac7ba326f8e157407e7b10072aa00b2f796e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
