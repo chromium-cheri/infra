@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b2cc65e_fc874c61",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-30T20:25:04Z",
+      "side": 1,
+      "message": "need updating",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 131,
+        "endChar": 58
+      },
+      "revId": "7567cb8f2847648b13e6e004854968002fcc41ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49c7dfe5_4bf8d05d",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-30T20:25:04Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 80
+      },
+      "revId": "7567cb8f2847648b13e6e004854968002fcc41ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3916ba28_51fe8785",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-30T20:25:04Z",
+      "side": 1,
+      "message": "This seems not necessary as we scope the query to bugs filed by Findit",
+      "range": {
+        "startLine": 152,
+        "startChar": 7,
+        "endLine": 152,
+        "endChar": 77
+      },
+      "revId": "7567cb8f2847648b13e6e004854968002fcc41ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20dd497d_bed243c7",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-30T20:25:04Z",
+      "side": 1,
+      "message": "No need to query or overwrite if there is already a bug?",
+      "range": {
+        "startLine": 463,
+        "startChar": 4,
+        "endLine": 463,
+        "endChar": 53
+      },
+      "revId": "7567cb8f2847648b13e6e004854968002fcc41ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44cb3dac_39473969",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-30T20:25:04Z",
+      "side": 1,
+      "message": "flake.issue_last_updated needs updating as well. Otherwise it may result in exception. Line #479",
+      "range": {
+        "startLine": 466,
+        "startChar": 6,
+        "endLine": 466,
+        "endChar": 20
+      },
+      "revId": "7567cb8f2847648b13e6e004854968002fcc41ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d73f23b2_88c8a65e",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-30T20:25:04Z",
+      "side": 1,
+      "message": "Check for duplicate bugs after this one?",
+      "range": {
+        "startLine": 473,
+        "startChar": 4,
+        "endLine": 475,
+        "endChar": 12
+      },
+      "revId": "7567cb8f2847648b13e6e004854968002fcc41ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
