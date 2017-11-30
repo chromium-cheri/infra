@@ -123,7 +123,7 @@ builders.builderFromKey = function(builderKey)
 builders.Master = function(master_data)
 {
     this.name = master_data.name;
-    this.basePath = 'http://build.chromium.org/p/' + master_data.url_name;
+    this.basePath = 'http://ci.chromium.org/p/' + master_data.url_name;
     this.tests = master_data.tests;
 }
 
