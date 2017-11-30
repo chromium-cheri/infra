@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "526918d2_acdde853",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-30T21:59:37Z",
+      "side": 1,
+      "message": "Will this block also be removed by the next cl?",
+      "revId": "efdc7d44f55a648e26ee622a743af437b3b9f8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79766949_36943278",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-11-30T21:59:37Z",
+      "side": 1,
+      "message": "Thanks for this change, it is a lot easier to read this way.",
+      "revId": "efdc7d44f55a648e26ee622a743af437b3b9f8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
