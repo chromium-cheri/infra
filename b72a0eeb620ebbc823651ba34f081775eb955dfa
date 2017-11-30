@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1a3045f_33c37744",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-30T06:55:31Z",
+      "side": 0,
+      "message": "it seems better to keep these deleted lines as they are used to separate the logic blocks.",
+      "revId": "b72a0eeb620ebbc823651ba34f081775eb955dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ab140ac_9b572d51",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-30T06:55:31Z",
+      "side": 0,
+      "message": "Is this closed? It seems different from the bug for this CL.",
+      "range": {
+        "startLine": 122,
+        "startChar": 25,
+        "endLine": 122,
+        "endChar": 31
+      },
+      "revId": "b72a0eeb620ebbc823651ba34f081775eb955dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
