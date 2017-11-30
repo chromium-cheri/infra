@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "381ccbb9_2c75c939",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-11-30T03:01:07Z",
+      "side": 1,
+      "message": "Are you looking for duplicates filed specifically by findit? If so, a adding term to narrow it down by \"reporter: \u003cfindit service account\u003e\" might be safer.",
+      "revId": "c07e60fb07140b65a90b5bcd96395f2fc3aa8330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
