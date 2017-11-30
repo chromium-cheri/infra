@@ -164,6 +164,30 @@
       "revId": "f8487c3bdf78a0cef3e23bd42c8181b89e7ce203",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7e3258c_123abea8",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-11-30T21:23:59Z",
+      "side": 1,
+      "message": "Yes that element could also contain a toggle switch to show utc.",
+      "parentUuid": "f5d5a1b0_367c1e25",
+      "range": {
+        "startLine": 70,
+        "startChar": 23,
+        "endLine": 70,
+        "endChar": 40
+      },
+      "revId": "f8487c3bdf78a0cef3e23bd42c8181b89e7ce203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
