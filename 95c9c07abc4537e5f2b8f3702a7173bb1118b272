@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2e3361d9_86a14383",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-30T23:44:02Z",
+      "side": 1,
+      "message": "nit: make it clear whether we are not sending such to cracas, or just ClusterFuzz",
+      "parentUuid": "62078a15_f5d1288a",
+      "range": {
+        "startLine": 9,
+        "startChar": 153,
+        "endLine": 9,
+        "endChar": 262
+      },
+      "revId": "95c9c07abc4537e5f2b8f3702a7173bb1118b272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1844636_e0f96461",
         "filename": "appengine/predator/app/common/crash_pipeline.py",
         "patchSetId": 6
