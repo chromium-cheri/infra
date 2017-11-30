@@ -127,6 +127,32 @@ def get_queue_details(flake_name):
   else:
     return 'Sheriff Bug Queue', 'Sheriff-Chromium'
 
+def bug_already_exists(api, test_name):
+  """Search for test_name issues that are about flakiness.
+
+  Args:
+    api (IssueTrackerApi): Api object to make the call through.
+    test_name (str): The test name to search for.
+
+  Returns:
+    True is there is already a bug about this test being flaky, False otherwise.
+  """
+  assert test_name
+
+  query = 'summary:{} is:open'.format(test_name)
+
+  current_issues = api.getIssues(query)
+  if not current_issues:
+    return False
+
+  for current_issue in current_issues:
+    if (current_issue.open and
+       ('flake' in current_issue.summary or 'flaky' in current_issue.summary)):
+      logging.info('A bug for test %s already exists for flakiness. Bug id %s',
+                   test_name, current_issue.id)
+      return True
+
+  return False
 
 class ProcessIssue(webapp2.RequestHandler):
   time_since_first_flake = gae_ts_mon.FloatMetric(
@@ -429,6 +455,11 @@ class ProcessIssue(webapp2.RequestHandler):
       logging.info(
           'No new flakes (reported %d, total %d)',
           flake.num_reported_flaky_runs, len(flake.occurrences))
+      return
+
+    # Don't file a bug if one already exists.
+    if bug_already_exists(api, flake.name):
+      logging.info('Bug already filed for this flake.')
       return
 
     # Retrieve flaky runs outside of the transaction, because we are not
