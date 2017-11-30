@@ -190,7 +190,6 @@
           revision_run_data.push([value.commit_position, pass_rate]);
         }
       });
-
       var data_series = [];
       var next_sery_index = 0;
 
@@ -315,7 +314,6 @@
         } else {
           $('#range-container').hide();
         }
-
         /*Temporarily disable showing swarming tasks for try jobs.
           TODO(crbug/767541): Re-enable showing swarming tasks for try jobs.*/
         if (swarmingTaskIds && !tryJobUrl) {
@@ -352,7 +350,6 @@
 
         $('#data-point-tooltip').css({ top: item.pageY + 5, left: item.pageX + 5 }).show();
       }
-
       var dataPointSelected = false;
       $('#flake-data').on('plothover', function (event, pos, item) {
         if (dataPointSelected)
@@ -373,7 +370,6 @@
           $('#data-point-tooltip').hide();
         }
       });
-
       if (revision_run_data.length == 0) {
         $.each(build_run_data, function (index, value) {
           var dataPoint = GetDataPointByCommitPosition(value[0]);
@@ -382,7 +378,6 @@
           }
         });
       }
-
       $.each(revision_run_data, function (index, value) {
         var dataPoint = GetDataPointByCommitPosition(value[0]);
         if (dataPoint != null && dataPoint.git_hash == findit.culpritGitHash) {
@@ -424,17 +419,16 @@
       $('#culprit_analysis_status').attr('class', (findit.culpritAnalysisStatus || '').toLowerCase());
 
       DrawFlakeTrend();
+
       $('input[name=triage-radio-button]').on('change', function () {
         triageSuspectedFlake($(this).val());
       });
-
       $('.range-help-info').click(function () {
         displayMessage(300); // Hint to re-analyze with a given range.
       });
     });
   </script>
 </head>
-
 <body>
   <findit-app id="app">
 
@@ -448,6 +442,7 @@
                          regression-range-upper="{{regression_range_upper}}"
                          regression-range-lower="{{regression_range_lower}}"
                          regression-range-confidence="{{regression_range_confidence}}"
+                         heuristic-analysis-results="{{suspected_culprits|tojson}}"
                          culprit-analysis-status="{{culprit_analysis_status}}"
                          culprit-url="{{culprit_url}}"
                          culprit-text="{{culprit_text}}"
@@ -503,6 +498,7 @@
         <input type="submit" value="Cancel Analysis" />
       </form>
     {% endif %}
+
     {% if show_admin_options %}
       <div style="border: 1px solid black">
         <!-- Rerun options -->
