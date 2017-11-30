@@ -127,6 +127,34 @@ def get_queue_details(flake_name):
   else:
     return 'Sheriff Bug Queue', 'Sheriff-Chromium'
 
+def get_existing_issue_id(api, test_name):
+  """Search for test_name issues that are about flakiness.
+
+  Args:
+    api (IssueTrackerApi): Api object to make the call through.
+    test_name (str): The test name to search for.
+
+  Returns:
+    True is there is already a bug about this test being flaky, False otherwise.
+  """
+  # TODO(crbug.com/790545): Use customized fields when they're available.
+  assert test_name
+
+  query = ('summary:{} reporter:findit-for-me@appspot.gserviceaccount.com'
+           ' is:open'.format(test_name))
+
+  current_issues = api.getIssues(query)
+  if not current_issues:
+    return None
+
+  for current_issue in current_issues:
+    if (current_issue.open and
+       ('flake' in current_issue.summary or 'flaky' in current_issue.summary)):
+      logging.info('A bug for test %s already exists for flakiness. Bug id %s',
+                   test_name, current_issue.id)
+      return current_issue.id
+
+  return None
 
 class ProcessIssue(webapp2.RequestHandler):
   time_since_first_flake = gae_ts_mon.FloatMetric(
@@ -430,6 +458,12 @@ class ProcessIssue(webapp2.RequestHandler):
           'No new flakes (reported %d, total %d)',
           flake.num_reported_flaky_runs, len(flake.occurrences))
       return
+
+    # Don't file a bug if one already exists.
+    issue_id = get_existing_issue_id(api, flake.name)
+    if issue_id:
+      logging.info('Bug already filed for this flake, updating with id.')
+      flake.issue_id = issue_id
 
     # Retrieve flaky runs outside of the transaction, because we are not
     # planning to modify them and because there could be more of them than the
