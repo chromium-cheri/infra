@@ -141,7 +141,7 @@ class PredatorForFracasTest(AppengineTestCase):
     analysis.put()
     expected_processed_suspect = {
         'client_id': self._client.client_id,
-        'crash_identifiers': {'signature': 'sig'},
+        'crash_identifiers': crash_identifiers,
         'result': {
             'feedback_url': crash_analysis._FEEDBACK_URL_TEMPLATE % (
                 mocked_host, CrashClient.FRACAS, urlsafe_key),
@@ -149,7 +149,7 @@ class PredatorForFracasTest(AppengineTestCase):
         }
     }
 
-    self.assertDictEqual(self._client.ResultMessageToClient(analysis),
+    self.assertDictEqual(self._client.ResultMessageToClient(crash_identifiers),
                          expected_processed_suspect)
 
 
