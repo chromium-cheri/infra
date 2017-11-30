@@ -103,6 +103,30 @@
       "revId": "c07e60fb07140b65a90b5bcd96395f2fc3aa8330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a340e1d7_74b5d804",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2017-11-30T10:03:50Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "4932e1dc_f23a3c4c",
+      "range": {
+        "startLine": 474,
+        "startChar": 7,
+        "endLine": 474,
+        "endChar": 21
+      },
+      "revId": "c07e60fb07140b65a90b5bcd96395f2fc3aa8330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
