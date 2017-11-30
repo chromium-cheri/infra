@@ -67,6 +67,7 @@ class AndroidDockerClient(containers.DockerClient):
   def _get_env(self, swarming_url):
     env = super(AndroidDockerClient, self)._get_env(swarming_url)
     env['ADB_LIBUSB'] = '0'
+    #env['ISOLATED_CACHE_SIZE'] = self.cache_size
     return env
 
   @staticmethod
