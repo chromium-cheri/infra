@@ -11,6 +11,8 @@ from libs import analysis_status
 from model.wf_analysis import WfAnalysis
 from model.wf_build import WfBuild
 from services import ci_failure
+from services.parameters import BaseFailedSteps
+from services.parameters import FailureInfoBuilds
 from waterfall import buildbot
 from waterfall import build_util
 from waterfall.test import wf_testcase
@@ -52,6 +54,8 @@ class CIFailureServicesTest(wf_testcase.WaterfallTestCase):
             'blame_list': ['some_git_hash']
         }
     }
+    failed_steps = BaseFailedSteps.FromSerializable(failed_steps)
+    builds = FailureInfoBuilds.FromSerializable(builds)
 
     self._CreateAndSaveWfAnanlysis(master_name, builder_name, build_number,
                                    analysis_status.RUNNING)
@@ -73,7 +77,8 @@ class CIFailureServicesTest(wf_testcase.WaterfallTestCase):
             'blame_list': ['some_git_hash']
         }
     }
-
+    failed_steps = BaseFailedSteps.FromSerializable(failed_steps)
+    builds = FailureInfoBuilds.FromSerializable(builds)
     self._CreateAndSaveWfAnanlysis(master_name, builder_name, build_number,
                                    analysis_status.RUNNING)
 
@@ -102,8 +107,8 @@ class CIFailureServicesTest(wf_testcase.WaterfallTestCase):
     ci_failure.CheckForFirstKnownFailure(master_name, builder_name,
                                          build_number, failed_steps, builds)
 
-    self.assertEqual(expected_failed_steps, failed_steps)
-    self.assertEqual(expected_builds, builds)
+    self.assertEqual(expected_failed_steps, failed_steps.ToSerializable())
+    self.assertEqual(expected_builds, builds.ToSerializable())
 
   @mock.patch.object(buildbot, 'GetBuildDataFromMilo')
   def testStopLookingBackIfFindTheFirstBuild(self, mock_fn):
@@ -126,7 +131,8 @@ class CIFailureServicesTest(wf_testcase.WaterfallTestCase):
             'blame_list': ['5934404dc5392ab3ae2c82b52b366889fb858d91']
         }
     }
-
+    failed_steps = BaseFailedSteps.FromSerializable(failed_steps)
+    builds = FailureInfoBuilds.FromSerializable(builds)
     self._CreateAndSaveWfAnanlysis(master_name, builder_name, build_number,
                                    analysis_status.RUNNING)
 
@@ -139,11 +145,13 @@ class CIFailureServicesTest(wf_testcase.WaterfallTestCase):
     expected_failed_steps = {
         'a_tests': {
             'current_failure': 2,
-            'first_failure': 0
+            'first_failure': 0,
+            'last_pass': None
         },
         'unit_tests': {
             'current_failure': 2,
-            'first_failure': 0
+            'first_failure': 0,
+            'last_pass': None
         }
     }
 
@@ -165,8 +173,8 @@ class CIFailureServicesTest(wf_testcase.WaterfallTestCase):
     ci_failure.CheckForFirstKnownFailure(master_name, builder_name,
                                          build_number, failed_steps, builds)
 
-    self.assertEqual(expected_failed_steps, failed_steps)
-    self.assertEqual(expected_builds, builds)
+    self.assertEqual(expected_failed_steps, failed_steps.ToSerializable())
+    self.assertEqual(expected_builds, builds.ToSerializable())
 
   @mock.patch.object(buildbot, 'GetBuildDataFromMilo')
   def testLookBackUntilGreenBuild(self, mock_fn):
@@ -189,6 +197,8 @@ class CIFailureServicesTest(wf_testcase.WaterfallTestCase):
             'blame_list': ['64c72819e898e952103b63eabc12772f9640af07']
         }
     }
+    failed_steps = BaseFailedSteps.FromSerializable(failed_steps)
+    builds = FailureInfoBuilds.FromSerializable(builds)
 
     self._CreateAndSaveWfAnanlysis(master_name, builder_name, build_number,
                                    analysis_status.RUNNING)
@@ -243,8 +253,8 @@ class CIFailureServicesTest(wf_testcase.WaterfallTestCase):
 
     ci_failure.CheckForFirstKnownFailure(master_name, builder_name,
                                          build_number, failed_steps, builds)
-    self.assertEqual(expected_failed_steps, failed_steps)
-    self.assertEqual(expected_builds, builds)
+    self.assertEqual(expected_failed_steps, failed_steps.ToSerializable())
+    self.assertEqual(expected_builds, builds.ToSerializable())
 
   @mock.patch.object(buildbot, 'GetBuildDataFromMilo')
   def testGetBuildFailureInfo(self, mock_fn):
@@ -276,7 +286,7 @@ class CIFailureServicesTest(wf_testcase.WaterfallTestCase):
         'failed_steps': {
             'abc_test': {
                 'current_failure': build_number,
-                'first_failure': build_number
+                'first_failure': build_number,
             }
         },
         'failure_type': failure_type.TEST,
@@ -299,7 +309,7 @@ class CIFailureServicesTest(wf_testcase.WaterfallTestCase):
     failure_info, should_proceed = ci_failure.GetBuildFailureInfo(
         master_name, builder_name, build_number)
 
-    self.assertEqual({}, failure_info)
+    self.assertIsNone(failure_info)
     self.assertFalse(should_proceed)
 
   @mock.patch.object(buildbot, 'GetBuildDataFromMilo')
