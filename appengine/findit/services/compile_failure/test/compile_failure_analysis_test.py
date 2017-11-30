@@ -14,6 +14,9 @@ from services import deps
 from services import git
 from services.compile_failure import compile_failure_analysis
 from services.compile_failure import extract_compile_signal
+from services.parameters import CompileFailureInfo
+from services.parameters import CompileHeuristicAnalysisOutput
+from services.parameters import CompileHeuristicAnalysisParameters
 from waterfall import waterfall_config
 from waterfall.test import wf_testcase
 
@@ -22,9 +25,11 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
 
   def testAnalyzeCompileFailureByDependencies(self):
     failure_info = {
-        'master_name': 'm',
-        'builder_name': 'b',
-        'build_number': 99,
+        'build_key': {
+            'master_name': 'm',
+            'builder_name': 'b',
+            'build_number': 99,
+        },
         'failure_type': failure_type.COMPILE,
         'failed': True,
         'chromium_revision': 'r99_2',
@@ -141,19 +146,19 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
 
     analysis_result, suspected_cls = (
         compile_failure_analysis.AnalyzeCompileFailure(
-            failure_info, change_logs, deps_info, failure_signals_json))
+            CompileFailureInfo.FromSerializable(failure_info), change_logs,
+            deps_info, failure_signals_json))
 
-    import json
-    print json.dumps(expected_analysis_result, indent=2, sort_keys=True)
-    print json.dumps(analysis_result, indent=2, sort_keys=True)
     self.assertEqual(expected_analysis_result, analysis_result)
     self.assertEqual(sorted(expected_suspected_cl), sorted(suspected_cls))
 
   def testAnalyzeTestBuildFailureRecordNewSuspectedCls(self):
     failure_info = {
-        'master_name': 'm',
-        'builder_name': 'b',
-        'build_number': 99,
+        'build_key': {
+            'master_name': 'm',
+            'builder_name': 'b',
+            'build_number': 99,
+        },
         'failure_type': failure_type.COMPILE,
         'failed': True,
         'chromium_revision': 'r99_2',
@@ -268,7 +273,8 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
 
     analysis_result, suspected_cls = (
         compile_failure_analysis.AnalyzeCompileFailure(
-            failure_info, change_logs, deps_info, failure_signals_json))
+            CompileFailureInfo.FromSerializable(failure_info), change_logs,
+            deps_info, failure_signals_json))
 
     self.assertEqual(expected_analysis_result, analysis_result)
     self.assertEqual(sorted(expected_suspected_cl), sorted(suspected_cls))
@@ -277,7 +283,7 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
   def testAnalyzeCompileFailureNoCompileFailure(self, mock_logging):
     failure_info = {'failed_steps': {'a': {}}}
     analysis_result, _ = compile_failure_analysis.AnalyzeCompileFailure(
-        failure_info, None, None, None)
+        CompileFailureInfo.FromSerializable(failure_info), None, None, None)
     self.assertEqual({'failures': []}, analysis_result)
     mock_logging.assert_has_called_with(
         'No failed compile step when analyzing a compile failure.')
@@ -288,7 +294,11 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
       return_value={'supported': False})
   def testAnalyzeCompileFailureNotSupported(self, _):
     failure_info = {
-        'master_name': 'm',
+        'build_key': {
+            'master_name': 'm',
+            'builder_name': 'b',
+            'build_number': 123,
+        },
         'failed_steps': {
             'compile': {
                 'current_failure': 123,
@@ -298,7 +308,7 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
         'builds': {}
     }
     analysis_result, _ = compile_failure_analysis.AnalyzeCompileFailure(
-        failure_info, None, None, None)
+        CompileFailureInfo.FromSerializable(failure_info), None, None, None)
     self.assertEqual({'failures': []}, analysis_result)
 
   @mock.patch.object(
@@ -307,9 +317,11 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
       return_value={'use_ninja_output_log': False})
   def testAnalyzeCompileFailureNotUsingNinjaOutput(self, _):
     failure_info = {
-        'master_name': 'm',
-        'builder_name': 'b',
-        'build_number': 99,
+        'build_key': {
+            'master_name': 'm',
+            'builder_name': 'b',
+            'build_number': 99,
+        },
         'failure_type': failure_type.COMPILE,
         'failed': True,
         'chromium_revision': 'r99_2',
@@ -408,7 +420,8 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
 
     analysis_result, suspected_cls = (
         compile_failure_analysis.AnalyzeCompileFailure(
-            failure_info, change_logs, deps_info, failure_signals_json))
+            CompileFailureInfo.FromSerializable(failure_info), change_logs,
+            deps_info, failure_signals_json))
 
     self.assertEqual(expected_analysis_result, analysis_result)
     self.assertEqual(sorted(expected_suspected_cl), sorted(suspected_cls))
@@ -417,21 +430,21 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(
       extract_compile_signal,
       'ExtractSignalsForCompileFailure',
-      return_value='signals')
+      return_value={})
   @mock.patch.object(git, 'PullChangeLogs', return_value={})
   @mock.patch.object(deps, 'ExtractDepsInfo', return_value={})
   @mock.patch.object(
-      compile_failure_analysis,
-      'AnalyzeCompileFailure',
-      return_value=('heuristic_result', []))
+      compile_failure_analysis, 'AnalyzeCompileFailure', return_value=({}, []))
   @mock.patch.object(build_failure_analysis,
                      'SaveAnalysisAfterHeuristicAnalysisCompletes')
   @mock.patch.object(build_failure_analysis, 'SaveSuspectedCLs')
   def testHeuristicAnalysisForCompile(self, *_):
     failure_info = {
-        'master_name': 'm',
-        'builder_name': 'b',
-        'build_number': 99,
+        'build_key': {
+            'master_name': 'm',
+            'builder_name': 'b',
+            'build_number': 99,
+        },
         'failure_type': failure_type.COMPILE,
         'failed': True,
         'chromium_revision': 'r99_2',
@@ -452,11 +465,16 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     }
 
     WfAnalysis.Create('m', 'b', 99).put()
+    heuristic_params = CompileHeuristicAnalysisParameters(
+        failure_info=CompileFailureInfo.FromSerializable(failure_info),
+        build_completed=True)
     result = compile_failure_analysis.HeuristicAnalysisForCompile(
-        failure_info, True)
+        heuristic_params)
     expected_result = {
         'failure_info': failure_info,
-        'signals': 'signals',
-        'heuristic_result': 'heuristic_result'
+        'signals': {},
+        'heuristic_result': {}
     }
-    self.assertEqual(result, expected_result)
+    self.assertEqual(
+        result,
+        CompileHeuristicAnalysisOutput.FromSerializable(expected_result))
