@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98165814_2533e79c",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-11-30T22:59:36Z",
+      "side": 1,
+      "message": "Seems better to use the time when the bug is filed if that is available.",
+      "range": {
+        "startLine": 476,
+        "startChar": 50,
+        "endLine": 476,
+        "endChar": 57
+      },
+      "revId": "b7d7ac7ba326f8e157407e7b10072aa00b2f796e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
