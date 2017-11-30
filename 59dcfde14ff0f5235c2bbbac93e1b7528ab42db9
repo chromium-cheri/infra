@@ -22,6 +22,30 @@
       "revId": "59dcfde14ff0f5235c2bbbac93e1b7528ab42db9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8af6a405_6f55da2b",
+        "filename": "appengine/chromium_rietveld/codereview/views.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2017-11-30T02:00:03Z",
+      "side": 1,
+      "message": "Yeah, considered it, but it\u0027s now quite similar to how it was before. Don\u0027t really want to change the api of models.Issue in this codebase.",
+      "parentUuid": "43b3a945_75606ea7",
+      "range": {
+        "startLine": 1345,
+        "startChar": 2,
+        "endLine": 1346,
+        "endChar": 74
+      },
+      "revId": "59dcfde14ff0f5235c2bbbac93e1b7528ab42db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
