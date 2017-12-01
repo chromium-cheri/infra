@@ -68,3 +68,5 @@ AUTO_COMMIT_ACCOUNTS = [  # yapf: disable
     'v8-autoroll@chromium.org',
     'webrtc-autoroll@chromium.org',
 ]
+
+NO_BLAME_ACTION_ACCOUNTS = ['chrome-release-bot@chromium.org']
