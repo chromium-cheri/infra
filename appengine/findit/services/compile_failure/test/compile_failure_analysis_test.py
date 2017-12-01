@@ -35,10 +35,10 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
             },
         },
         'builds': {
-            '99': {
+            99: {
                 'blame_list': ['r99_1', 'r99_2'],
             },
-            '98': {
+            98: {
                 'blame_list': ['r98_1'],
             },
         }
@@ -173,10 +173,10 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
             }
         },
         'builds': {
-            '99': {
+            99: {
                 'blame_list': ['r99_1', 'r99_2'],
             },
-            '98': {
+            98: {
                 'blame_list': ['r98_1'],
             }
         }
@@ -338,10 +338,10 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
             }
         },
         'builds': {
-            '99': {
+            99: {
                 'blame_list': ['r99_1', 'r99_2'],
             },
-            '98': {
+            98: {
                 'blame_list': ['r98_1'],
             }
         }
@@ -469,10 +469,10 @@ class CompileFailureAnalysisTest(wf_testcase.WaterfallTestCase):
             }
         },
         'builds': {
-            '99': {
+            99: {
                 'blame_list': ['r99_1', 'r99_2'],
             },
-            '98': {
+            98: {
                 'blame_list': ['r98_1'],
             }
         }

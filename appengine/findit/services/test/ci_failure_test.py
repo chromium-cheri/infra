@@ -103,6 +103,9 @@ class CIFailureServicesTest(wf_testcase.WaterfallTestCase):
                                          build_number, failed_steps, builds)
 
     self.assertEqual(expected_failed_steps, failed_steps)
+    import json
+    print json.dumps(expected_builds, indent=2, sort_keys=True)
+    print json.dumps(builds, indent=2, sort_keys=True)
     self.assertEqual(expected_builds, builds)
 
   @mock.patch.object(buildbot, 'GetBuildDataFromMilo')
@@ -166,6 +169,9 @@ class CIFailureServicesTest(wf_testcase.WaterfallTestCase):
                                          build_number, failed_steps, builds)
 
     self.assertEqual(expected_failed_steps, failed_steps)
+    import json
+    print json.dumps(expected_builds, indent=2, sort_keys=True)
+    print json.dumps(builds, indent=2, sort_keys=True)
     self.assertEqual(expected_builds, builds)
 
   @mock.patch.object(buildbot, 'GetBuildDataFromMilo')
@@ -244,6 +250,9 @@ class CIFailureServicesTest(wf_testcase.WaterfallTestCase):
     ci_failure.CheckForFirstKnownFailure(master_name, builder_name,
                                          build_number, failed_steps, builds)
     self.assertEqual(expected_failed_steps, failed_steps)
+    import json
+    print json.dumps(expected_builds, indent=2, sort_keys=True)
+    print json.dumps(builds, indent=2, sort_keys=True)
     self.assertEqual(expected_builds, builds)
 
   @mock.patch.object(buildbot, 'GetBuildDataFromMilo')

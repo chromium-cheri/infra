@@ -38,16 +38,16 @@ class TestFailureAnalysisTest(wf_testcase.WaterfallTestCase):
             },
         },
         'builds': {
-            '99': {
+            99: {
                 'blame_list': ['r99_1', 'r99_2'],
             },
-            '98': {
+            98: {
                 'blame_list': ['r98_1'],
             },
-            '97': {
+            97: {
                 'blame_list': ['r97_1'],
             },
-            '96': {
+            96: {
                 'blame_list': ['r96_1', 'r96_2'],
             },
         }
@@ -262,16 +262,16 @@ class TestFailureAnalysisTest(wf_testcase.WaterfallTestCase):
             },
         },
         'builds': {
-            '99': {
+            99: {
                 'blame_list': ['r99_1', 'r99_2'],
             },
-            '98': {
+            98: {
                 'blame_list': ['r98_1'],
             },
-            '97': {
+            97: {
                 'blame_list': ['r97_1'],
             },
-            '96': {
+            96: {
                 'blame_list': ['r96_1', 'r96_2'],
             },
         }
@@ -560,10 +560,10 @@ class TestFailureAnalysisTest(wf_testcase.WaterfallTestCase):
             },
         },
         'builds': {
-            '99': {
+            99: {
                 'blame_list': ['r99_1', 'r99_2'],
             },
-            '98': {
+            98: {
                 'blame_list': ['r98_1'],
             },
         }
@@ -623,10 +623,10 @@ class TestFailureAnalysisTest(wf_testcase.WaterfallTestCase):
             }
         },
         'builds': {
-            '99': {
+            99: {
                 'blame_list': ['r99_1', 'r99_2'],
             },
-            '98': {
+            98: {
                 'blame_list': ['r98_1'],
             }
         }

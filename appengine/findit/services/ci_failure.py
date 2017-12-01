@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 """Logic related to examine builds and determine regression range."""
 
+import copy
 import logging
 
 from common.findit_http_client import FinditHttpClient
@@ -58,6 +59,14 @@ def _SaveBlamelistAndChromiumRevisionIntoDict(build_info, builds):
   }
 
 
+def _UpdateStringTypedBuildKeyToInt(builds):
+  """Updates the string keys to int keys."""
+  updated_builds = {}
+  for build_number, build in builds.iteritems():
+    updated_builds[int(build_number)] = build
+  builds = copy.deepcopy(updated_builds)
+
+
 def _CreateADictOfFailedSteps(build_info):
   """ Returns a dict with build number for failed steps.
 
@@ -96,6 +105,8 @@ def CheckForFirstKnownFailure(master_name, builder_name, build_number,
         each failed step.
     builds (dict): a dict to save blame list and chromium revision.
   """
+  _UpdateStringTypedBuildKeyToInt(builds)
+
   # Look back for first known failures.
   earliest_build_number = max(0, build_number - 1 - _MAX_BUILDS_TO_CHECK)
   for n in range(build_number - 1, earliest_build_number - 1, -1):
