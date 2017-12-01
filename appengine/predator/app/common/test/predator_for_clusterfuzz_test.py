@@ -78,7 +78,7 @@ class PredatorForClusterfuzzTest(AppengineTestCase):
     analysis.put()
 
     self.assertIsNone(self._client.PublishResult(identifiers))
-    mock_publish_to_client.assert_called_with(analysis)
+    mock_publish_to_client.assert_called_with(identifiers)
     mock_publish_to_try_bot.assert_not_called()
 
   @mock.patch('libs.gitiles.gitiles_repository.GitilesRepository.'
@@ -161,12 +161,43 @@ class PredatorForClusterfuzzTest(AppengineTestCase):
   @mock.patch('gae_libs.pubsub_util.PublishMessagesToTopic')
   @mock.patch('common.predator_for_clusterfuzz.PredatorForClusterfuzz.'
               'MessageToTryBot')
+  def testDoNotPublishResultToTryBotIfWithoutRegressionRange(
+      self, message_to_try_bot, publish_message):
+    """Tests ``PublishResultToTryBot`` publish message to try bot."""
+    message = 'blabla'
+    message_to_try_bot.return_value = message
+    analysis = self._client.CreateAnalysis({'signature': 'sig'})
+    analysis.put()
+    self._client.PublishResultToTryBot({'signature': 'sig'})
+    self.assertFalse(publish_message.called)
+
+  @mock.patch('gae_libs.pubsub_util.PublishMessagesToTopic')
+  @mock.patch('common.predator_for_clusterfuzz.PredatorForClusterfuzz.'
+              'MessageToTryBot')
+  def testDoNotPublishResultToTryBotIfPlatformNotSupported(
+      self, message_to_try_bot, publish_message):
+    """Tests ``PublishResultToTryBot`` publish message to try bot."""
+    message = 'blabla'
+    message_to_try_bot.return_value = message
+    analysis = self._client.CreateAnalysis({'signature': 'sig'})
+    analysis.regression_range = ('rev1', 'rev5')
+    analysis.platform = 'win'
+    analysis.put()
+    self._client.PublishResultToTryBot({'signature': 'sig'})
+    self.assertFalse(publish_message.called)
+
+  @mock.patch('gae_libs.pubsub_util.PublishMessagesToTopic')
+  @mock.patch('common.predator_for_clusterfuzz.PredatorForClusterfuzz.'
+              'MessageToTryBot')
   def testPublishResultToTryBot(self, message_to_try_bot, publish_message):
     """Tests ``PublishResultToTryBot`` publish message to try bot."""
     message = 'blabla'
     message_to_try_bot.return_value = message
     analysis = self._client.CreateAnalysis({'signature': 'sig'})
-    self._client.PublishResultToTryBot(analysis)
+    analysis.regression_range = ('rev1', 'rev5')
+    analysis.platform = 'linux'
+    analysis.put()
+    self._client.PublishResultToTryBot({'signature': 'sig'})
     publish_message.assert_called_with(
         [json.dumps(message)], self._client.client_config['try_bot_topic'])
 
@@ -181,8 +212,8 @@ class PredatorForClusterfuzzTest(AppengineTestCase):
     analysis.platform = 'linux'
     analysis.put()
     self._client.PublishResult(identifiers)
-    publish_to_client.assert_called_with(analysis)
-    publish_to_try_bot.assert_called_with(analysis)
+    publish_to_client.assert_called_with(identifiers)
+    publish_to_try_bot.assert_called_with(identifiers)
 
   def testResultMessageToClientFoundTrue(self):
     """Tests ``ResultMessageToClient`` when there is result."""
@@ -194,7 +225,6 @@ class PredatorForClusterfuzzTest(AppengineTestCase):
              'other': 'data'}
         ],
         'regression_range': ['rev0', 'rev3'],
-        'log': 'Failed to parse stacktrace',
         'other_data': 'data',
     }
 
@@ -202,11 +232,12 @@ class PredatorForClusterfuzzTest(AppengineTestCase):
     analysis = self._client.CreateAnalysis(crash_identifiers)
     analysis.result = analysis_result
     analysis.identifiers = crash_identifiers
-    analysis.error_name = 'Failed to parse stacktrace'
     analysis.status = analysis_status.COMPLETED
     analysis.put()
 
     processed_analysis_result = copy.deepcopy(analysis_result)
+    for cl in processed_analysis_result['suspected_cls']:
+      cl['confidence'] = round(cl['confidence'], 2)
     processed_analysis_result['feedback_url'] = analysis.feedback_url
     del processed_analysis_result['regression_range']
 
@@ -215,7 +246,7 @@ class PredatorForClusterfuzzTest(AppengineTestCase):
         'client_id': self._client.client_id,
         'result': processed_analysis_result,
     }
-    self.assertDictEqual(self._client.ResultMessageToClient(analysis),
+    self.assertDictEqual(self._client.ResultMessageToClient(crash_identifiers),
                          expected_processed_result)
 
   def testResultMessageToClientFoundFalse(self):
@@ -241,5 +272,5 @@ class PredatorForClusterfuzzTest(AppengineTestCase):
         'result': processed_analysis_result,
     }
 
-    self.assertDictEqual(self._client.ResultMessageToClient(analysis),
+    self.assertDictEqual(self._client.ResultMessageToClient(crash_identifiers),
                          expected_processed_result)
