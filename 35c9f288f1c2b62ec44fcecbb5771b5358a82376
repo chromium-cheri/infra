@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9bbe4cbc_744e15d4",
+        "filename": "appengine/predator/app/common/predator_app.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-12-01T20:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d3b6e4_9b17ed72",
+      "range": {
+        "startLine": 232,
+        "startChar": 32,
+        "endLine": 232,
+        "endChar": 50
+      },
+      "revId": "35c9f288f1c2b62ec44fcecbb5771b5358a82376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f68696c_13f7ec2e",
         "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
         "patchSetId": 12
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-01T02:37:23Z",
       "side": 1,
       "message": "If it is a failed analysis, do we still want to run the verifier bot?",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 40
+      },
+      "revId": "35c9f288f1c2b62ec44fcecbb5771b5358a82376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f69120ff_a5435dee",
+        "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-12-01T20:09:32Z",
+      "side": 1,
+      "message": "We should publish to verify bot if we have regression range. so even heuristic analysis failed, as long as we have regression range, we can use verify bot to do bisect.\n\nI move this part of logic to PulishResultToTryBot as well and added tests for it.",
+      "parentUuid": "8f68696c_13f7ec2e",
       "range": {
         "startLine": 148,
         "startChar": 4,
