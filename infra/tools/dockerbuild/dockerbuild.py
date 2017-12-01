@@ -72,8 +72,9 @@ def _main_docker_generate(args, system):
 
 def _main_wheel_build(args, system):
   wheels = set(args.wheel or ())
-  wheel_re = re.compile('^%s$' % '|'.join('(%s)' % r for r in args.wheel_re))
-  wheels.update(x for x in wheel.SPEC_NAMES if wheel_re.match(x))
+  if args.wheel_re:
+    wheel_re = re.compile('^%s$' % '|'.join('(%s)' % r for r in args.wheel_re))
+    wheels.update(x for x in wheel.SPEC_NAMES if wheel_re.match(x))
 
   platforms, specs = _filter_platform_specs(args.platform, wheels)
 
@@ -97,6 +98,8 @@ def _main_wheel_build(args, system):
           spec_name, plat.name)
       try:
         pkg_path = build.build(w, system, rebuild=args.rebuild)
+        if not pkg_path:
+          continue
       except wheel.PlatformNotSupported:
         util.LOGGER.warning('Not supported on: %s', plat.name)
         continue

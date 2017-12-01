@@ -94,7 +94,7 @@ class Spec(_Spec):
 
   @property
   def tag(self):
-    return '%s-%s' % (self.name, self.version)
+    return '%s-%s' % (self.name, self.version) if self.version else self.name
 
   def to_universal(self):
     return self._replace(universal=UniversalSpec(pyversions=None))
@@ -192,7 +192,7 @@ class PlatformNotSupported(Exception):
 class Builder(object):
 
   def __init__(self, spec, build_fn, arch_map=None, abi_map=None,
-               only_plat=None, skip_plat=None):
+               only_plat=None, skip_plat=None, version_fn=None):
     """Initializes a new wheel Builder.
 
     spec (Spec): The wheel specification.
@@ -208,6 +208,8 @@ class Builder(object):
         that it can build for the named platforms.
     skip_plat (iterable or None): If not None, this Builder will avoid declaring
         that it can build for the named platforms.
+    version_fn (callable or None): If not None, and spec.version is None, this
+        function will be used to set the spec version at runtime.
     """
 
     self._spec = spec
@@ -216,12 +218,15 @@ class Builder(object):
     self._abi_map = abi_map or {}
     self._only_plat = frozenset(only_plat or ())
     self._skip_plat = frozenset(skip_plat or ())
+    self._version_fn = version_fn
 
   @property
   def spec(self):
     return self._spec
 
   def wheel(self, _system, plat):
+    if self._version_fn and not self.spec.version:
+      self._spec=self._spec._replace(version=self._version_fn(_system))
     wheel = Wheel(
         spec=self._spec,
         plat=plat,
@@ -356,10 +361,33 @@ def _build_package(system, wheel):
     _stage_wheel_for_package(system, tdir, wheel)
 
 
+class BuildException(Exception):
+  """Exception raised during the build process."""
+
+
+class PackageNotFound(Exception):
+  """Exception raised by when the specified local package is not found."""
+
+
 def _build_source(system, wheel, src):
-  dx = system.dockcross_image(wheel.plat)
+  """Creates Python wheel from src.
+
+  Args:
+    system (dockerbuild.runtime.System): Represents the local system.
+    wheel (dockerbuild.wheel.Wheel): The wheel to build.
+    src (dockerbuild.source.Source or str): If Source, the remote source to
+      build the wheel from. If str, path to the local source to build the wheel
+      from.
+  """
+  if not src:
+    raise BuildException('A local or remote source must be provided.')
+  is_local = type(src) == str
+  if (is_local and
+      not os.path.isfile(os.path.join(src, 'setup.py'))):
+    raise PackageNotFound()
+  dx = None if is_local else system.dockcross_image(wheel.plat)
   with system.temp_subdir('%s_%s' % wheel.spec.tuple) as tdir:
-    build_dir = system.repo.ensure(src, tdir)
+    build_dir = src if is_local else system.repo.ensure(src, tdir)
 
     cmd = [
       'python', '-m', 'pip', 'wheel',
@@ -621,6 +649,35 @@ def Packaged(name, version, only_plat, **kwargs):
   return Builder(spec, build_fn, **kwargs)
 
 
+def InfraPure(name):
+  """Wheel builder for pure Python wheels built from the current local repo's
+     packages folder.
+
+  Args:
+    name (str): The wheel name.
+  """
+  spec = Spec(
+      name=name,
+      version=None,
+      universal=UniversalSpec(pyversions=['py2'])
+  )
+
+  def version_fn(system):
+    pkg_path = os.path.join(os.path.dirname(system.root), 'packages', name)
+    _, version = check_run(
+        system,
+        None,
+        '.',
+        ['python', os.path.join(pkg_path, 'setup.py') , '--version']
+    )
+    return version
+
+  def build_fn(system, wheel):
+    return _build_source(system, wheel, src=os.path.join(os.path.dirname(
+        system.root), 'packages', name))
+
+  return Builder(spec, build_fn, version_fn=version_fn)
+
 def Universal(name, version, pyversions=None, **kwargs):
   """Universal wheel version of BuildWheel.
 
@@ -872,5 +929,7 @@ SPECS = {s.spec.tag: s for s in (
   Universal('six', '1.10.0'),
   Universal('uritemplate', '3.0.0'),
   Universal('urllib3', '1.22'),
+
+  InfraPure('infra_libs'),
 )}
 SPEC_NAMES = sorted(SPECS.keys())
