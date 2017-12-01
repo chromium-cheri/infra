@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d61142ad_444c0119",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-12-01T16:58:30Z",
+      "side": 1,
+      "message": "maybe allow src to be a file:// url, and then you don\u0027t need an extra arg?",
+      "range": {
+        "startLine": 372,
+        "startChar": 43,
+        "endLine": 372,
+        "endChar": 57
+      },
+      "revId": "53fdf87262913a477ab64cc5967b544ad110c154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
