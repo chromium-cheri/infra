@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "01c2008f_b91f00a0",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-01T04:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f016477d_6ec67cea",
+      "range": {
+        "startLine": 320,
+        "startChar": 6,
+        "endLine": 320,
+        "endChar": 17
+      },
+      "revId": "8a283819d2568c15865623ba42b1c4e43af4d675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1568e0d6_393c5c58",
         "filename": "appengine/findit/libs/structured_object.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6b7d2861_ae410039",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-01T04:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1568e0d6_393c5c58",
+      "range": {
+        "startLine": 371,
+        "startChar": 13,
+        "endLine": 371,
+        "endChar": 17
+      },
+      "revId": "8a283819d2568c15865623ba42b1c4e43af4d675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4d14e0c_1e92a6ee",
         "filename": "appengine/findit/pipelines/compile_failure/test/analyze_compile_failure_pipeline_test.py",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "8a283819d2568c15865623ba42b1c4e43af4d675",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62d74a48_23f0c53c",
+        "filename": "appengine/findit/pipelines/compile_failure/test/analyze_compile_failure_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-01T04:37:19Z",
+      "side": 1,
+      "message": "I don\u0027t know such convention. I\u0027ll update it.",
+      "parentUuid": "a4d14e0c_1e92a6ee",
+      "range": {
+        "startLine": 71,
+        "startChar": 21,
+        "endLine": 71,
+        "endChar": 61
+      },
+      "revId": "8a283819d2568c15865623ba42b1c4e43af4d675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
