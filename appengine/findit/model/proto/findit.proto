@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+enum FinditAnalysisAction {
+  COMMENT = 0;
+  REVERT = 2;
+  BUG = 1;
+}
+
+enum FinditAnalysisOutcome {
+  UNREPRODUCIBLE = 0;
+  REPRODUCIBLE = 1;
+
+  CULPRIT = 2;
+  SUSPECT = 3;
+}
+
+message FinditAnalysisTimestamp {
+	int64 timestamp_occurance = 1;
+  int64 timestamp_reported = 2;
+  int64 timestamp_completed = 3;
+  int64 timestamp_action = 4;
+}

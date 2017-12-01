@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+import "findit.proto";
+
+message TestAnalysisCompletionEvent {
+  string master_name = 1;
+  string builder_name = 2;
+  string step_name = 3;
+  string test_name = 4;
+
+  string detected_build_number = 5;
+  string culprit_build_number = 6;
+  string culprit_change_url = 7;
+  float culprit_confidence = 8;
+
+  FinditAnalysisTimestamp timestamp = 9;
+  FinditAnalysisOutcome outcome = 10;
+  FinditAnalysisAction action = 11;
+}
