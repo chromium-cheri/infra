@@ -30,7 +30,8 @@ def _Analyze(start_build_number,
              use_ninja_output=False):
 
   for build_number in range(start_build_number, failed_build_number + 1):
-    for revision in builds[str(build_number)]['blame_list']:
+    build = builds.get(build_number, builds.get(str(build_number)))
+    for revision in build['blame_list']:
       new_suspected_cl_dict, max_score = build_failure_analysis.AnalyzeOneCL(
           build_number, failure_signal, change_logs[revision], deps_info,
           use_ninja_output)

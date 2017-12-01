@@ -123,7 +123,8 @@ def AnalyzeTestFailure(failure_info, change_logs, deps_info, failure_signals):
     if step_analysis_result['supported']:
       step_failure_signal = FailureSignal.FromDict(failure_signals[step_name])
       for build_number in range(start_build_number, failed_build_number + 1):
-        for revision in builds[str(build_number)]['blame_list']:
+        build = builds.get(build_number, builds.get(str(build_number)))
+        for revision in build['blame_list']:
           if is_test_level:
             # Checks files at test level.
             for test_analysis_result in step_analysis_result['tests']:
