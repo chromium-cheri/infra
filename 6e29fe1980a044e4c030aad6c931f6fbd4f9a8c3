@@ -22,6 +22,30 @@
       "revId": "6e29fe1980a044e4c030aad6c931f6fbd4f9a8c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5ccd466_00210a0a",
+        "filename": "crdx/chopsui/crdx-header.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-12-01T20:01:55Z",
+      "side": 1,
+      "message": "Fixed! Thanks! :D",
+      "parentUuid": "039ba50f_9019e8d8",
+      "range": {
+        "startLine": 85,
+        "startChar": 56,
+        "endLine": 85,
+        "endChar": 61
+      },
+      "revId": "6e29fe1980a044e4c030aad6c931f6fbd4f9a8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
