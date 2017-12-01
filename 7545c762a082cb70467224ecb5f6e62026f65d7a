@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b19a277_25342c15",
+        "filename": "appengine/findit/handlers/build_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-01T02:04:00Z",
+      "side": 1,
+      "message": "confidence \u003d suspected_cl_util.GetSuspectedCLConfidenceScore(confidences, build)\ncl[\u0027confidence\u0027] \u003d \u0027%d%%\u0027 % (confidence or 0)\n\nMight be cleaner",
+      "range": {
+        "startLine": 363,
+        "startChar": 10,
+        "endLine": 363,
+        "endChar": 77
+      },
+      "revId": "7545c762a082cb70467224ecb5f6e62026f65d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
