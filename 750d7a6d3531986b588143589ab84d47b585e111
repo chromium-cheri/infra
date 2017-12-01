@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0a49e9a0_4a85709e",
+        "filename": "go/src/infra/appengine/luci-migration/bugs/comments.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-01T20:20:20Z",
+      "side": 1,
+      "message": "yes. It was \"\" before",
+      "parentUuid": "c7df0968_f9988e90",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "750d7a6d3531986b588143589ab84d47b585e111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "634b167c_082b6e5e",
         "filename": "go/src/infra/appengine/luci-migration/bugs/comments_test.go",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "f9b0b432_f4399293",
+        "filename": "go/src/infra/appengine/luci-migration/bugs/comments_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-01T20:20:20Z",
+      "side": 1,
+      "message": "oops, meant to do this. thanks!",
+      "parentUuid": "634b167c_082b6e5e",
+      "revId": "750d7a6d3531986b588143589ab84d47b585e111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3e5680b_2407c73e",
         "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2017-12-01T19:52:27Z",
       "side": 1,
       "message": "(readability) \n1) i like this func, makes reading easier.\n2) i think you can make it standalone\nfunc (d *Builders) dsWork(c context, ...)",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "750d7a6d3531986b588143589ab84d47b585e111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99efa256_2ef5ef6b",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-01T20:20:20Z",
+      "side": 1,
+      "message": "how exactly do you see it? If moved out to a more general place, perhaps it should be generalized to\n  \n  func (d *Builders) dsWork(c context.Context, title, builder string, f func() error) error\n\nand used as\n\n  work \u003c- func() error {\n    return dsWork(c, \"registerBuilder\", name, func() error {\n      return d.registerBuilder(c, master, name)      \n    }\n  }\n\nbut looks like more code.\n\nAlternatives:\n\n  func (d *Builders) dsWork(c context.Context, title, builder string, f func() error) func() error\n\n  func (d *Builders) dsWork(c context.Context, work chan \u003c- func() error, title, builder string, f func() error)\n\nwhich form do you prefer?",
+      "parentUuid": "a3e5680b_2407c73e",
       "range": {
         "startLine": 56,
         "startChar": 2,
