@@ -6,6 +6,7 @@ INFRAPYTHON := "../../ENV/bin/python"
 GAE_PY := "gae.py"
 APPID := "findit-for-me"
 STAGING_APPID := "findit-for-me-staging"
+PROTOC := "../../cipd/protoc"
 MODULES := default waterfall-frontend waterfall-backend
 LOCAL_VERSION := `$(INFRAPYTHON) $(GAE_PY) version`
 LOCAL_HASH := `git rev-parse --short HEAD`
@@ -91,6 +92,11 @@ ifndef YAPF
 	@echo "Please install yapf first: https://github.com/google/yapf." && false
 endif
 	git cl format --full --python
+
+proto:
+	@$(PROTOC) --proto_path=model/proto/ \
+						 --python_out=model/proto/ \
+						 model/proto/*.proto
 
 
 
