@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61431cfd_25bf5970",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-01T21:19:07Z",
+      "side": 1,
+      "message": "nit: how about\n\nbuilds \u003d _UpdateStringTypedBuildKeyToInts(builds) and make the function return updated_builds instead of modifying in place?\n\nNot a big deal IMO though",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 41
+      },
+      "revId": "0446b4dc7b493ba64d23f45f8c2d1ced1fb31033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3102916_769b6875",
+        "filename": "appengine/findit/services/test/ci_failure_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-01T21:19:07Z",
+      "side": 1,
+      "message": "remove, same below",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 54
+      },
+      "revId": "0446b4dc7b493ba64d23f45f8c2d1ced1fb31033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
