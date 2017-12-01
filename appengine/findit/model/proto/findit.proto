@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+// The action that was taken by Findit.
+enum FinditAnalysisAction {
+  // No action was taken.
+  NONE = 1;
+
+  // A comment was left on a CL or bug.
+  COMMENT = 1;
+
+  // A revert was created.
+  REVERT = 2;
+
+  // A bug was created.
+  BUG = 3;
+}
+
+
+// The eventual conclusion of the analysis.
+enum FinditAnalysisOutcome {
+  // Findit couldn't reproduce the results.
+  UNREPRODUCIBLE = 0;
+
+  // Findit could reproduce the results, but no suspect or culprit was found.
+  REPRODUCIBLE = 1;
+
+  // Findit could reproduce the results, a suspect was identified but no culprit was found.
+  SUSPECT = 2;
+
+  // Findit could reproduce the results, a suspect was identified and a culprit was found.
+  CULPRIT = 3;
+}
+
+// Collection of timestamps relevant for querying.
+message FinditAnalysisTimestamp {
+  // Time (on the builder) when the failure/flake occured.
+  google.protobuf.Timestamp timestamp_occurance = 1;
+
+  // Time (on Findit server) when the failure/flake was recieved.
+  google.protobuf.Timestamp timestamp_reported = 2;
+
+  // Time (on Findit server) when the failure/flake was finished being analyzed.
+  google.protobuf.Timestamp timestamp_completed = 3;
+
+  // Time (on Findit server) when an action was taken for the failure/flake analysis.
+  google.protobuf.Timestamp timestamp_action = 4;
+}
