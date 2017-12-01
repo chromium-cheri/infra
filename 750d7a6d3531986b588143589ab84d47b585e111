@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ccc97401_b38d6e4d",
+        "filename": "go/src/infra/appengine/luci-migration/bugs/comments.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-12-01T20:44:35Z",
+      "side": 1,
+      "message": "oh, right, of course, it\u0027s a Go struct :)",
+      "parentUuid": "0a49e9a0_4a85709e",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "750d7a6d3531986b588143589ab84d47b585e111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "634b167c_082b6e5e",
         "filename": "go/src/infra/appengine/luci-migration/bugs/comments_test.go",
         "patchSetId": 2
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "how exactly do you see it? If moved out to a more general place, perhaps it should be generalized to\n  \n  func (d *Builders) dsWork(c context.Context, title, builder string, f func() error) error\n\nand used as\n\n  work \u003c- func() error {\n    return dsWork(c, \"registerBuilder\", name, func() error {\n      return d.registerBuilder(c, master, name)      \n    }\n  }\n\nbut looks like more code.\n\nAlternatives:\n\n  func (d *Builders) dsWork(c context.Context, title, builder string, f func() error) func() error\n\n  func (d *Builders) dsWork(c context.Context, work chan \u003c- func() error, title, builder string, f func() error)\n\nwhich form do you prefer?",
       "parentUuid": "a3e5680b_2407c73e",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "750d7a6d3531986b588143589ab84d47b585e111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "163417ff_016539cc",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-12-01T20:44:35Z",
+      "side": 1,
+      "message": "I had in mind the first one, but I didn\u0027t take into account work channel -- it is indeed more code.\n\nI think prefer to have channel sending explicit at call site, hence I prefer first alternative, but not by much more over 2nd one.",
+      "parentUuid": "99efa256_2ef5ef6b",
       "range": {
         "startLine": 56,
         "startChar": 2,
