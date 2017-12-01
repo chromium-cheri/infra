@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ef33d43_857fad1a",
+        "filename": "appengine/findit/common/constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-01T18:56:27Z",
+      "side": 1,
+      "message": "Add a comment like above.\n\nTo be safe, append this list to AUTO_COMMIT_ACCOUNTS above, and maybe rename AUTO_COMMIT_ACCOUNTS as well.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 24
+      },
+      "revId": "5d61e484c973a3c15f4410db8fce8045ccab60a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba4b53a2_9ebccd5f",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-01T18:56:27Z",
+      "side": 1,
+      "message": "Should we do the same for heuristic analysis as well?",
+      "range": {
+        "startLine": 787,
+        "startChar": 4,
+        "endLine": 787,
+        "endChar": 40
+      },
+      "revId": "5d61e484c973a3c15f4410db8fce8045ccab60a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
