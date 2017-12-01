@@ -54,7 +54,7 @@ DEFAULT_SERVICE_ACCOUNT = 'findit-for-me@appspot.gserviceaccount.com'
 
 # TODO(chanli@): Move emails to config or other locations and avoid hard coding.
 # List of accounts like DEPS rollers that auto-commit code.
-AUTO_COMMIT_ACCOUNTS = [  # yapf: disable
+NO_AUTO_COMMIT_REVERT_ACCOUNTS = [  # yapf: disable
     'angle-deps-roller@chromium.org',
     'blink-w3c-test-autoroller@chromium.org',
     'catapult-deps-roller@chromium.org',
@@ -68,3 +68,6 @@ AUTO_COMMIT_ACCOUNTS = [  # yapf: disable
     'v8-autoroll@chromium.org',
     'webrtc-autoroll@chromium.org',
 ]
+
+# List of accounts whose changes should never be flagged as culprits.
+NO_BLAME_ACTION_ACCOUNTS = ['chrome-release-bot@chromium.org']
