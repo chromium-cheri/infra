@@ -179,6 +179,30 @@
     },
     {
       "key": {
+        "uuid": "dd0a7119_6699cf12",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-01T21:24:48Z",
+      "side": 1,
+      "message": "yeah, sending at call site would be better, but returning a function in a function just so that another code sends it to the channel is weird because the dsWork already has access to the channel.  That\u0027s basically why i prefer dsWork inside the L55 function, it is close to the usage and has the channel. I think I will land this as is :)",
+      "parentUuid": "163417ff_016539cc",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "750d7a6d3531986b588143589ab84d47b585e111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c8e013b_e7b97ad9",
         "filename": "go/src/infra/appengine/luci-migration/storage/builder.go",
         "patchSetId": 2
