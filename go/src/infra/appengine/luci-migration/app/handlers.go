@@ -246,7 +246,12 @@ func init() {
 
 	m := base.Extend(
 		templates.WithTemplates(prepareTemplates()),
-		auth.Authenticate(server.UsersAPIAuthMethod{}),
+		(&auth.Authenticator{Methods: []auth.Method{
+			server.UsersAPIAuthMethod{},
+			&server.OAuth2Method{
+				Scopes: []string{server.EmailScope},
+			},
+		}}).GetMiddleware(),
 		checkAccess,
 	)
 	// All POST forms must be protected with XSRF token.
