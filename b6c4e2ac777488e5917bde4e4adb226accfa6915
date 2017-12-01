@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9b484de_32eaf5d8",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-01T07:38:27Z",
+      "side": 1,
+      "message": "Add: TODO?",
+      "range": {
+        "startLine": 531,
+        "startChar": 6,
+        "endLine": 531,
+        "endChar": 76
+      },
+      "revId": "b6c4e2ac777488e5917bde4e4adb226accfa6915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fdc2d0e_d0c3eb39",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-01T07:38:27Z",
+      "side": 1,
+      "message": "delete?",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 9
+      },
+      "revId": "b6c4e2ac777488e5917bde4e4adb226accfa6915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bc127ed_8342ccf3",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-01T07:38:27Z",
+      "side": 1,
+      "message": "Why we have this? build info are not passed as pipeline parameter now, right?",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 39,
+        "endChar": 48
+      },
+      "revId": "b6c4e2ac777488e5917bde4e4adb226accfa6915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
