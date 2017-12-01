@@ -52,8 +52,9 @@ contact Chrome Operations:
 template=Build%20Infrastructure)
 """
 
-  def __init__(self, git_revision):
+  def __init__(self, git_revision, system):
     self._git_revision = git_revision
+    self._system = system
     self._packages = {}
 
   @classmethod
@@ -62,7 +63,7 @@ template=Build%20Infrastructure)
     rc, stdout = git_revision = system.run(
         ['git', '-C', util.PKG_DIR, 'rev-parse', 'origin/master'])
     git_revision = stdout.strip() if rc == 0 else None
-    return cls(git_revision)
+    return cls(git_revision, system)
 
   def dockerbuild_url(self, *subpath):
     parts = [
@@ -88,7 +89,7 @@ template=Build%20Infrastructure)
     ))
 
     for (name, version), (whl, plats) in sorted(self._packages.items()):
-      package = whl.cipd_package(templated=True)
+      package = whl.cipd_package(self._system, templated=True)
 
       # Build an itelic list of supported platforms.
       supported = ''
