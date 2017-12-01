@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcf6da32_42669dbb",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-12-01T21:52:39Z",
+      "side": 1,
+      "message": "Can you add a quick docstring to this handler describing what it accomplishes?",
+      "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92982c22_9b974790",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-12-01T21:52:39Z",
+      "side": 1,
+      "message": "This looks like it should be parameterized based on the environment (e.g. monorail-staging in staging, monorail-prod in prod)",
+      "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e512701_ef7eb0a8",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-12-01T21:52:39Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29259687_128c7c55",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-12-01T21:52:39Z",
+      "side": 1,
+      "message": "And here",
+      "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a116b1c3_6a5cb28d",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-12-01T21:52:39Z",
+      "side": 1,
+      "message": "The dict indentation should be consistent in this file (not sure what the standard for Monorail is though)",
+      "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
