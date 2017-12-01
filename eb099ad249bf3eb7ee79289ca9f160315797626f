@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bb5e91cb_401de718",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-01T22:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcf6da32_42669dbb",
+      "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92982c22_9b974790",
         "filename": "appengine/monorail/features/spamtraining.py",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "5ff693fb_429bc48f",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-01T22:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92982c22_9b974790",
+      "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e512701_ef7eb0a8",
         "filename": "appengine/monorail/features/spamtraining.py",
         "patchSetId": 4
@@ -47,6 +83,24 @@
       "writtenOn": "2017-12-01T21:52:39Z",
       "side": 1,
       "message": "Same here",
+      "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ddda4b6_21791278",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-01T22:38:20Z",
+      "side": 1,
+      "message": "The file paths as a whole are different in staging vs prod. Would it make sense to just use the most recent for each...?",
+      "parentUuid": "5e512701_ef7eb0a8",
       "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "21fc7b90_f1a521c6",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-01T22:38:20Z",
+      "side": 1,
+      "message": "Would it be beneficial to train off of the prod data regardless? As in, should this always be monorail-prod?",
+      "parentUuid": "29259687_128c7c55",
+      "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a116b1c3_6a5cb28d",
         "filename": "appengine/monorail/features/spamtraining.py",
         "patchSetId": 4
@@ -84,6 +156,24 @@
       "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ab5d177_00f7f1d2",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-01T22:38:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a116b1c3_6a5cb28d",
+      "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
