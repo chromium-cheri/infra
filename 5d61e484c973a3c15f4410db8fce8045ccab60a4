@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ad24bf6f_b2108fa1",
+        "filename": "appengine/findit/common/constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-01T19:23:15Z",
+      "side": 1,
+      "message": "It might be better to do:\n\nNO_BLAME_... \u003d [...]\nNO_AUTO_COMMIT_... \u003d [...] + NO_BLAME_...\n\nSo a bot account is only added to one list.",
+      "parentUuid": "e6d77757_04b9d788",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 24
+      },
+      "revId": "5d61e484c973a3c15f4410db8fce8045ccab60a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba4b53a2_9ebccd5f",
         "filename": "appengine/findit/services/try_job.py",
         "patchSetId": 1
