@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "88175989_3da0b0dd",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-01T21:20:48Z",
+      "side": 1,
+      "message": "just return updated_builds, and from the calling side do builds \u003d _Update..(builds)",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 40
+      },
+      "revId": "0446b4dc7b493ba64d23f45f8c2d1ced1fb31033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61431cfd_25bf5970",
         "filename": "appengine/findit/services/ci_failure.py",
         "patchSetId": 2
@@ -39,6 +62,29 @@
       "range": {
         "startLine": 106,
         "startChar": 4,
+        "endLine": 108,
+        "endChar": 54
+      },
+      "revId": "0446b4dc7b493ba64d23f45f8c2d1ced1fb31033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61200b2b_6985663c",
+        "filename": "appengine/findit/services/test/ci_failure_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-01T21:20:48Z",
+      "side": 1,
+      "message": "remove, here and below",
+      "range": {
+        "startLine": 106,
+        "startChar": 3,
         "endLine": 108,
         "endChar": 54
       },
