@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16d16285_0566e98c",
+        "filename": "appengine/chromium_rietveld/tests/test_views.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-12-01T02:11:44Z",
+      "side": 0,
+      "message": "today this calculates to:\n\ntoday 2017-11-30\nstart 2017-11-01 00:00:00\nnext_month 2017-12-31\nend 2017-12-01 00:00:00\n\nAnd issue1.created is 2017-12-01 02:05:48.669389 which is outside of [start, end] range \u003d\u003e test is failing.\n\nSo I believe this is timezone related: this month calculation math happens in local timezone, but datastore uses UTC timezone, and on last day of month, when it is already a new month in UTC, this test would fail.\n\n\u003e_\u003c",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 65
+      },
+      "revId": "1bc2dc1eabd0dd9bcc3c5dca9da97b735fae1e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
