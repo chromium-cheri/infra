@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "370b5df3_a166b661",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T00:54:22Z",
+      "side": 1,
+      "message": "when it is not needed?",
+      "range": {
+        "startLine": 533,
+        "startChar": 30,
+        "endLine": 533,
+        "endChar": 43
+      },
+      "revId": "f028eeb2426e3e53698944176b2d4a2ff7c6d833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aa344f8_354edf29",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T00:54:22Z",
+      "side": 1,
+      "message": "same here. If it is too long to explain, then a crbug is more appropriate.",
+      "range": {
+        "startLine": 544,
+        "startChar": 28,
+        "endLine": 544,
+        "endChar": 32
+      },
+      "revId": "f028eeb2426e3e53698944176b2d4a2ff7c6d833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
