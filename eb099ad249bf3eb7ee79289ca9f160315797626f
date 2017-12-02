@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "ee446442_d0d241a6",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-12-02T00:45:26Z",
+      "side": 1,
+      "message": "Ah ok, that sounds good!",
+      "parentUuid": "7ddda4b6_21791278",
+      "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "29259687_128c7c55",
         "filename": "appengine/monorail/features/spamtraining.py",
         "patchSetId": 4
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "Would it be beneficial to train off of the prod data regardless? As in, should this always be monorail-prod?",
       "parentUuid": "29259687_128c7c55",
+      "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c20b8f4_e84bddc0",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-12-02T00:45:26Z",
+      "side": 1,
+      "message": "I\u0027m not sure whether ML Engine in one project has access to the GCS data in another project. Have you been able to submit a job in staging that uses prod data?",
+      "parentUuid": "21fc7b90_f1a521c6",
       "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
