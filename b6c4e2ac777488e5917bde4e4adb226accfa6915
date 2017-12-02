@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c39d4b6d_01f76395",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-02T00:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9b484de_32eaf5d8",
+      "range": {
+        "startLine": 531,
+        "startChar": 6,
+        "endLine": 531,
+        "endChar": 76
+      },
+      "revId": "b6c4e2ac777488e5917bde4e4adb226accfa6915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fdc2d0e_d0c3eb39",
         "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3002d571_4cfa8a59",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-02T00:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fdc2d0e_d0c3eb39",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 9
+      },
+      "revId": "b6c4e2ac777488e5917bde4e4adb226accfa6915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bc127ed_8342ccf3",
         "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "b6c4e2ac777488e5917bde4e4adb226accfa6915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd419c72_5117cf7a",
+        "filename": "appengine/findit/services/compile_failure/compile_failure_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-02T00:46:05Z",
+      "side": 1,
+      "message": "The failure_info for the triggering build is still a pipeline parameter. But that has been handled in CL https://chromium-review.googlesource.com/c/infra/infra/+/804411",
+      "parentUuid": "7bc127ed_8342ccf3",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 39,
+        "endChar": 48
+      },
+      "revId": "b6c4e2ac777488e5917bde4e4adb226accfa6915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
