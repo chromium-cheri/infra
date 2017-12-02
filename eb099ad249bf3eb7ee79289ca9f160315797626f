@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "1bbc3b9c_96fc5f87",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-02T01:15:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee446442_d0d241a6",
+      "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29259687_128c7c55",
         "filename": "appengine/monorail/features/spamtraining.py",
         "patchSetId": 4
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "I\u0027m not sure whether ML Engine in one project has access to the GCS data in another project. Have you been able to submit a job in staging that uses prod data?",
       "parentUuid": "21fc7b90_f1a521c6",
+      "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d14c4eef_d4a247ba",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-02T01:15:06Z",
+      "side": 1,
+      "message": "Hmm, it gives a 403 error \"service-52759169022@cloud-ml.google.com.iam.gserviceaccount.com does not have storage.objects.list access to monorail-prod.appspot.com.\" So maybe not?",
+      "parentUuid": "5c20b8f4_e84bddc0",
       "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
