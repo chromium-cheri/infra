@@ -22,6 +22,30 @@
       "revId": "c231650ce74b9fdb085ebdf19dedadf1284b3ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3806630_ada7aa99",
+        "filename": "appengine/predator/app/common/predator_app.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-12-02T01:47:00Z",
+      "side": 1,
+      "message": "This case should rarely happen. it can be the log information be manually deleted.",
+      "parentUuid": "b5fe5c25_92f0d711",
+      "range": {
+        "startLine": 230,
+        "startChar": 21,
+        "endLine": 230,
+        "endChar": 33
+      },
+      "revId": "c231650ce74b9fdb085ebdf19dedadf1284b3ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
