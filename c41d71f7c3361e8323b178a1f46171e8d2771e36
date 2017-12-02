@@ -46,6 +46,30 @@
       "revId": "c41d71f7c3361e8323b178a1f46171e8d2771e36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9d2ce73_e0236050",
+        "filename": "appengine/findit/util_scripts/unittests_flakiness/test-findit.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T00:44:45Z",
+      "side": 1,
+      "message": "oh, I see. Make a not in readme if this is not done automatically.",
+      "parentUuid": "3c247e7a_ac07ec80",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "c41d71f7c3361e8323b178a1f46171e8d2771e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
