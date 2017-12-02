@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "47cdb0f0_68812786",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-02T23:58:47Z",
+      "side": 1,
+      "message": "I have pasted the traceback of two test failures near the test. PTAL.",
+      "parentUuid": "c0b5c5a7_ebf6ef2c",
+      "range": {
+        "startLine": 187,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 37
+      },
+      "revId": "34ca6859d35a04e381261cb1cdab57c00cac5349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a24d2f73_770cb4f8",
         "filename": "appengine/findit/pipelines/test_failure/heuristic_analysis_for_test_pipeline.py",
         "patchSetId": 2

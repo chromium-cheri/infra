@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e5e1661_1b9d48aa",
+        "filename": "appengine/findit/services/test_failure/test/extract_test_signal_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-02T23:58:47Z",
+      "side": 1,
+      "message": "This test also flakes every now and then. Traceback like below.\n\n  File \"/usr/local/google/home/chanli/projects/findit/infra/appengine/findit/services/test_failure/test/extract_test_signal_test.py\", line 342, in testLogNotJsonLoadable\n    TestFailureInfo.FromSerializable(failure_info), None)\n  File \"/usr/local/google/home/chanli/projects/findit/infra/appengine/findit/libs/structured_object.py\", line 283, in FromSerializable\n    value \u003d value_type.FromSerializable(value)\n  File \"/usr/local/google/home/chanli/projects/findit/infra/appengine/findit/libs/structured_object.py\", line 337, in FromSerializable\n    instance._dict[key] \u003d instance._value_type.FromSerializable(value)\n  File \"/usr/local/google/home/chanli/projects/findit/infra/appengine/findit/libs/structured_object.py\", line 272, in FromSerializable\n    cls.__name__))\nAssertionError: tests not defined in TestFailedStep",
+      "range": {
+        "startLine": 300,
+        "startChar": 6,
+        "endLine": 300,
+        "endChar": 28
+      },
+      "revId": "2565265883f6bb6f4a605a9e663e80fd8b75c5e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cef0b3a_26d2d655",
+        "filename": "appengine/findit/services/test_failure/test/test_failure_analysis_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-02T23:58:47Z",
+      "side": 1,
+      "message": "When not reset defined attribute, this test becomes flaky. When it fails, trackback like below:    \n\n File \"/usr/local/google/home/chanli/projects/findit/infra/appengine/findit/services/test_failure/test/test_failure_analysis_test.py\", line 214, in testAnalyzeTestFailure\n    failure_signals_json))\n  File \"/usr/local/google/home/chanli/projects/findit/infra/appengine/findit/services/test_failure/test_failure_analysis.py\", line 118, in AnalyzeTestFailure\n    for test_name, test_failure in tests.iteritems():\nTypeError: unbound method iteritems() must be called with FailedTests instance as first argument (got nothing instead)",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "2565265883f6bb6f4a605a9e663e80fd8b75c5e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
