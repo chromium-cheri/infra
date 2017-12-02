@@ -22,6 +22,30 @@
       "revId": "4ebf17881679fb4f695aa4330a11914d710f232a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1828e79c_9aea7330",
+        "filename": "appengine/predator/analysis/callstack_filters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2017-12-02T02:37:50Z",
+      "side": 1,
+      "message": "Good catch, should use lower instead.\nI don\u0027t think this will impact Cracas, but to make it safer, I should use \u003d\u003d instead of in.",
+      "parentUuid": "a69ee00c_cb45fc8f",
+      "range": {
+        "startLine": 261,
+        "startChar": 14,
+        "endLine": 261,
+        "endChar": 31
+      },
+      "revId": "4ebf17881679fb4f695aa4330a11914d710f232a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
