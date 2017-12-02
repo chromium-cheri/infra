@@ -133,6 +133,7 @@ class StructuredObject(BaseSerializableObject):
     """
     self._type_validation_func = type_validation_func
     self._data = {}
+    self._ResetDefinedAttributes()
     for name, value in kwargs.iteritems():
       setattr(self, name, value)
 
@@ -177,6 +178,15 @@ class StructuredObject(BaseSerializableObject):
     return object.__getattribute__(self, name)
 
   @classmethod
+  def _ResetDefinedAttributes(cls):
+    """Resets cls._dynamic_definitions.
+
+    This method should only be used when creating an instance.
+    """
+    if hasattr(cls, '_dynamic_definitions'):
+      cls._dynamic_definitions = None
+
+  @classmethod
   def _GetDefinedAttributes(cls):
     """Returns a map from defined attributes to their types.
 
@@ -186,7 +196,8 @@ class StructuredObject(BaseSerializableObject):
     Returns:
       A dict from defined attributes to their types.
     """
-    if not hasattr(cls, '_dynamic_definitions'):
+
+    if not hasattr(cls, '_dynamic_definitions') or not cls._dynamic_definitions:
       d = {}
       for name in dir(cls):
         if name.startswith('_'):
@@ -253,6 +264,7 @@ class StructuredObject(BaseSerializableObject):
 
     assert isinstance(
         data, dict), ('Expecting a dict, but got %s' % type(data).__name__)
+    cls._ResetDefinedAttributes()
     defined_attributes = cls._GetDefinedAttributes()
     undefined_attributes = set(data.keys()) - set(defined_attributes.keys())
     assert len(undefined_attributes) == 0, ('%s not defined in %s' %
