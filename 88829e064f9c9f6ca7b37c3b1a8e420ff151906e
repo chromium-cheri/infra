@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d124aa1f_1710b942",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T00:38:40Z",
+      "side": 1,
+      "message": "Here we have findit prefix, but TestAnalysis doesn\u0027t.",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 6,
+        "endChar": 14
+      },
+      "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "327db35a_950c2aba",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T00:38:40Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 6,
+        "startChar": 29,
+        "endLine": 6,
+        "endChar": 44
+      },
+      "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "601cc3d9_281fc686",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T00:38:40Z",
+      "side": 1,
+      "message": "two cases:\n* revert_created\n* revert_committed",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "226eb638_b37ecd2f",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T00:38:40Z",
+      "side": 1,
+      "message": "one more: not supported?",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 26
+      },
+      "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf14793b_3fad74be",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T00:38:40Z",
+      "side": 1,
+      "message": "occurrence and reported is not part of analysis though.",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4fe3034_223c41c0",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T00:38:40Z",
+      "side": 1,
+      "message": "Mention that they are all UTC timestamps?",
+      "range": {
+        "startLine": 51,
+        "startChar": 22,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19433e90_6b0dddef",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T00:38:40Z",
+      "side": 1,
+      "message": "typo: occurrence",
+      "range": {
+        "startLine": 53,
+        "startChar": 38,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75c6e7cc_d49d4f65",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T00:38:40Z",
+      "side": 1,
+      "message": "Add a field to tell the failure type: a flaky failure or a reliable failure?",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 6,
+        "endChar": 12
+      },
+      "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17fe999c_9ec8c285",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T00:38:40Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 6,
+        "startChar": 20,
+        "endLine": 6,
+        "endChar": 35
+      },
+      "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
