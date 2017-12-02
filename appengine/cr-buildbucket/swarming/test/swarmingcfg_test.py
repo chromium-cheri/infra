@@ -689,7 +689,7 @@ class ProjectCfgTest(testing.AppengineTestCase):
             name: "bucket"
             swarming {
               builder_defaults {
-                auto_builder_dimension {value: true}
+                auto_builder_dimension: YES
                 dimensions: "pool:dedicated"
               }
               builders {
@@ -702,9 +702,24 @@ class ProjectCfgTest(testing.AppengineTestCase):
       '''
           name: "ng-1000"
           dimensions: "pool:mixed"
-          auto_builder_dimension { value: true }
+          auto_builder_dimension: YES
       ''')
 
+  def test_merge_toggle(self):
+    unset = project_config_pb2.Builder()
+    yes = project_config_pb2.Builder(build_numbers=project_config_pb2.YES)
+    no = project_config_pb2.Builder(build_numbers=project_config_pb2.NO)
+
+    b = project_config_pb2.Builder()
+    swarmingcfg.merge_builder(b, unset)
+    swarmingcfg.merge_builder(b, yes)
+    self.assertEqual(b.build_numbers, project_config_pb2.YES)
+
+    swarmingcfg.merge_builder(b, unset)
+    self.assertEqual(b.build_numbers, project_config_pb2.YES)
+
+    swarmingcfg.merge_builder(b, no)
+    self.assertEqual(b.build_numbers, project_config_pb2.NO)
 
 class ServiceCfgTest(testing.AppengineTestCase):
   def cfg_test(self, swarming_text, expected_errors):
