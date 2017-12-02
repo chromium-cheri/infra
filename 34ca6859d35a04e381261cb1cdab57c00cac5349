@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e674e9e1_1ce6bf43",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T07:13:24Z",
+      "side": 1,
+      "message": "Why do we need to clear this? Mind a detailed explanation?\n\nThis could cause race condition because of multithread of appengine app. Two threads might call these two class methods around the same time.",
+      "range": {
+        "startLine": 187,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 37
+      },
+      "revId": "34ca6859d35a04e381261cb1cdab57c00cac5349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a24d2f73_770cb4f8",
+        "filename": "appengine/findit/pipelines/test_failure/heuristic_analysis_for_test_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T07:13:24Z",
+      "side": 1,
+      "message": "order",
+      "range": {
+        "startLine": 6,
+        "startChar": 53,
+        "endLine": 7,
+        "endChar": 59
+      },
+      "revId": "34ca6859d35a04e381261cb1cdab57c00cac5349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da9d8e07_30e8a1e5",
+        "filename": "appengine/findit/pipelines/test_failure/heuristic_analysis_for_test_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T07:13:24Z",
+      "side": 1,
+      "message": "not valid anymore. Please check other docstrings as well.",
+      "range": {
+        "startLine": 27,
+        "startChar": 43,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "34ca6859d35a04e381261cb1cdab57c00cac5349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f675da23_b7a8389a",
+        "filename": "appengine/findit/pipelines/test_failure/test/analyze_test_failure_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T07:13:24Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 11,
+        "startChar": 52,
+        "endLine": 12,
+        "endChar": 55
+      },
+      "revId": "34ca6859d35a04e381261cb1cdab57c00cac5349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6aeff68_6786c335",
+        "filename": "appengine/findit/pipelines/test_failure/test/heuristic_analysis_for_test_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T07:13:24Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 11,
+        "startChar": 53,
+        "endLine": 12,
+        "endChar": 56
+      },
+      "revId": "34ca6859d35a04e381261cb1cdab57c00cac5349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56c66803_d5c7b398",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-02T07:13:24Z",
+      "side": 1,
+      "message": "not needed?",
+      "range": {
+        "startLine": 177,
+        "startChar": 41,
+        "endLine": 178,
+        "endChar": 46
+      },
+      "revId": "34ca6859d35a04e381261cb1cdab57c00cac5349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
