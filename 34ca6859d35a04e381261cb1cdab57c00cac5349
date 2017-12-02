@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "28090506_b1a2d5a9",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-02T08:21:12Z",
+      "side": 1,
+      "message": "I noticed sometimes if class B inherit from class A, B._dynamic_definitions is actually A._dynamic_definitions and that causes flakiness in tests: it complains about a field is not defined in B but actually it\u0027s just not in A.\n\nI don\u0027t know if that\u0027s because I have a bad test which cause the flakiness or it will also happen when the app is running.",
+      "parentUuid": "e674e9e1_1ce6bf43",
+      "range": {
+        "startLine": 187,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 37
+      },
+      "revId": "34ca6859d35a04e381261cb1cdab57c00cac5349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a24d2f73_770cb4f8",
         "filename": "appengine/findit/pipelines/test_failure/heuristic_analysis_for_test_pipeline.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "34ca6859d35a04e381261cb1cdab57c00cac5349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82d321a9_477faa50",
+        "filename": "appengine/findit/pipelines/test_failure/heuristic_analysis_for_test_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-02T08:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a24d2f73_770cb4f8",
+      "range": {
+        "startLine": 6,
+        "startChar": 53,
+        "endLine": 7,
+        "endChar": 59
+      },
+      "revId": "34ca6859d35a04e381261cb1cdab57c00cac5349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0dd9fed1_453549e7",
+        "filename": "appengine/findit/pipelines/test_failure/heuristic_analysis_for_test_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-02T08:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da9d8e07_30e8a1e5",
+      "range": {
+        "startLine": 27,
+        "startChar": 43,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "34ca6859d35a04e381261cb1cdab57c00cac5349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f675da23_b7a8389a",
         "filename": "appengine/findit/pipelines/test_failure/test/analyze_test_failure_pipeline_test.py",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "34ca6859d35a04e381261cb1cdab57c00cac5349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e4f6cf0_6c1b195f",
+        "filename": "appengine/findit/pipelines/test_failure/test/analyze_test_failure_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-02T08:21:12Z",
+      "side": 1,
+      "message": "This one is actually right",
+      "parentUuid": "f675da23_b7a8389a",
+      "range": {
+        "startLine": 11,
+        "startChar": 52,
+        "endLine": 12,
+        "endChar": 55
+      },
+      "revId": "34ca6859d35a04e381261cb1cdab57c00cac5349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "862d1781_3dfa37cf",
+        "filename": "appengine/findit/pipelines/test_failure/test/heuristic_analysis_for_test_pipeline_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-02T08:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6aeff68_6786c335",
+      "range": {
+        "startLine": 11,
+        "startChar": 53,
+        "endLine": 12,
+        "endChar": 56
+      },
+      "revId": "34ca6859d35a04e381261cb1cdab57c00cac5349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56c66803_d5c7b398",
         "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "34ca6859d35a04e381261cb1cdab57c00cac5349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d71d1b82_de34dfdd",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-02T08:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56c66803_d5c7b398",
+      "range": {
+        "startLine": 177,
+        "startChar": 41,
+        "endLine": 178,
+        "endChar": 46
+      },
+      "revId": "34ca6859d35a04e381261cb1cdab57c00cac5349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
