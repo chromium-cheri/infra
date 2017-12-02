@@ -133,6 +133,7 @@ class StructuredObject(BaseSerializableObject):
     """
     self._type_validation_func = type_validation_func
     self._data = {}
+    self._GetDefinedAttributes(create_object=True)
     for name, value in kwargs.iteritems():
       setattr(self, name, value)
 
@@ -177,16 +178,18 @@ class StructuredObject(BaseSerializableObject):
     return object.__getattribute__(self, name)
 
   @classmethod
-  def _GetDefinedAttributes(cls):
+  def _GetDefinedAttributes(cls, create_object=False):
     """Returns a map from defined attributes to their types.
 
     Args:
       cls (class): The subclass.
+      create_object (bool): if the method is called in __init__.
 
     Returns:
       A dict from defined attributes to their types.
     """
-    if not hasattr(cls, '_dynamic_definitions'):
+
+    if create_object or not hasattr(cls, '_dynamic_definitions'):
       d = {}
       for name in dir(cls):
         if name.startswith('_'):
@@ -253,7 +256,7 @@ class StructuredObject(BaseSerializableObject):
 
     assert isinstance(
         data, dict), ('Expecting a dict, but got %s' % type(data).__name__)
-    defined_attributes = cls._GetDefinedAttributes()
+    defined_attributes = cls._GetDefinedAttributes(create_object=True)
     undefined_attributes = set(data.keys()) - set(defined_attributes.keys())
     assert len(undefined_attributes) == 0, ('%s not defined in %s' %
                                             (','.join(undefined_attributes),

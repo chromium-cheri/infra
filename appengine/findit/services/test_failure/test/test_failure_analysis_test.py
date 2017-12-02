@@ -11,6 +11,9 @@ from services import build_failure_analysis
 from services import ci_failure
 from services import deps
 from services import git
+from services.parameters import TestFailureInfo
+from services.parameters import TestHeuristicAnalysisOutput
+from services.parameters import TestHeuristicAnalysisParameters
 from services.test_failure import extract_test_signal
 from services.test_failure import test_failure_analysis
 from waterfall.test import wf_testcase
@@ -207,7 +210,8 @@ class TestFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     }]
 
     analysis_result, suspected_cls = (test_failure_analysis.AnalyzeTestFailure(
-        failure_info, change_logs, deps_info, failure_signals_json))
+        TestFailureInfo.FromSerializable(failure_info), change_logs, deps_info,
+        failure_signals_json))
 
     self.assertEqual(expected_analysis_result, analysis_result)
     self.assertEqual(sorted(expected_suspected_cl), sorted(suspected_cls))
@@ -540,7 +544,8 @@ class TestFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     }]
 
     analysis_result, suspected_cls = (test_failure_analysis.AnalyzeTestFailure(
-        failure_info, change_logs, deps_info, failure_signals_json))
+        TestFailureInfo.FromSerializable(failure_info), change_logs, deps_info,
+        failure_signals_json))
 
     self.assertEqual(expected_analysis_result, analysis_result)
     self.assertEqual(sorted(expected_suspected_cl), sorted(suspected_cls))
@@ -590,7 +595,8 @@ class TestFailureAnalysisTest(wf_testcase.WaterfallTestCase):
     }
 
     analysis_result, suspected_cls = (test_failure_analysis.AnalyzeTestFailure(
-        failure_info, change_logs, deps_info, failure_signals_json))
+        TestFailureInfo.FromSerializable(failure_info), change_logs, deps_info,
+        failure_signals_json))
     self.assertEqual(expected_analysis_result, analysis_result)
     self.assertEqual([], suspected_cls)
 
@@ -603,7 +609,7 @@ class TestFailureAnalysisTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(
       test_failure_analysis,
       'AnalyzeTestFailure',
-      return_value=('heuristic_result', []))
+      return_value=({}, []))
   @mock.patch.object(build_failure_analysis,
                      'SaveAnalysisAfterHeuristicAnalysisCompletes')
   @mock.patch.object(build_failure_analysis, 'SaveSuspectedCLs')
@@ -632,11 +638,17 @@ class TestFailureAnalysisTest(wf_testcase.WaterfallTestCase):
         }
     }
 
-    mock_failure_info.return_value = failure_info
+    mock_failure_info.return_value = TestFailureInfo.FromSerializable(
+        failure_info)
     WfAnalysis.Create('m', 'b', 99).put()
-    result = test_failure_analysis.HeuristicAnalysisForTest(failure_info, True)
+    heuristic_params = TestHeuristicAnalysisParameters(
+        failure_info=TestFailureInfo.FromSerializable(failure_info),
+        build_completed=True
+    )
+    result = test_failure_analysis.HeuristicAnalysisForTest(heuristic_params)
     expected_result = {
         'failure_info': failure_info,
-        'heuristic_result': 'heuristic_result'
+        'heuristic_result': {}
     }
-    self.assertEqual(result, expected_result)
+    self.assertEqual(
+        TestHeuristicAnalysisOutput.FromSerializable(expected_result), result)
