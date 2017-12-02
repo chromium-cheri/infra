@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "836dbba7_10d87d03",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-02T01:40:22Z",
+      "side": 1,
+      "message": "This is confusing. Better to have a _ResetDefinitions classmethod that does: delattr(cls, \u0027_dynamic_definitions\u0027) and then call _GetDefinedAttributes the current way.",
+      "range": {
+        "startLine": 186,
+        "startChar": 6,
+        "endLine": 186,
+        "endChar": 63
+      },
+      "revId": "74743089a0c8ae98f27c9b60e16c9385466b58dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dc9a459_2a511852",
+        "filename": "appengine/findit/pipelines/test_failure/heuristic_analysis_for_test_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-02T01:40:22Z",
+      "side": 1,
+      "message": "fields?",
+      "range": {
+        "startLine": 21,
+        "startChar": 13,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "74743089a0c8ae98f27c9b60e16c9385466b58dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
