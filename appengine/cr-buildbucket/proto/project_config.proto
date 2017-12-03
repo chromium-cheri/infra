@@ -209,7 +209,7 @@ message Builder {
   // If true, generate monotonically increasing contiguous numbers for each
   // build, unique within the builder.
   // If enabled, limits the build creation rate in this builder to 5 per second.
-  optional bool build_numbers = 11;
+  optional Toggle build_numbers = 11;
   // Email of a service account to run the build as or literal 'bot' string to
   // use Swarming bot's account (if available). Passed directly to Swarming.
   // Subject to Swarming's ACLs.
@@ -237,19 +237,23 @@ message Builder {
   //   }
   // (see also http://docs.buildbot.net/0.8.9/manual/cfg-properties.html#interpolate)
   // but are currently against complicating config with this.
-  optional google.protobuf.BoolValue auto_builder_dimension = 13;
+  optional Toggle auto_builder_dimension = 13;
   // If set to true, by default a new build in this builder will be marked as
   // experimental.
   // This is useful for inherently experimental builders that use production
   // recipes.
-  optional google.protobuf.BoolValue experimental = 15;
+  optional Toggle experimental = 15;
   // If this field is set, and a build request is not marked as
   // experimental/prod explicitly and has "mastername" property, buildbucket
   // will contact this instance of luci-migration app to determine whether the
   // builder is experimental.
   // On success, this takes precedence over Builder.experimental proto field
   // (above).
-  optional google.protobuf.StringValue luci_migration_host = 14;
+  //
+  // Special value "-" means no luci_migration_host specified.
+  // Useful in a builder that wants to override luci_migration_host
+  // specified in builder_defaults or mixin.
+  optional string luci_migration_host = 14;
 }
 
 // Configuration of buildbucket-swarming integration for one bucket.
@@ -271,13 +275,10 @@ message Swarming {
   // explicitly specified.
   repeated Builder builders = 4;
 
-  message OptionalUint32 {
-    optional uint32 value = 1;
-  }
   // Percentage of builds that should use a canary swarming task template.
   // A value from 0 to 100.
   // If omitted, default percentage is used.
-  optional OptionalUint32 task_template_canary_percentage = 5;
+  optional google.protobuf.UInt32Value task_template_canary_percentage = 5;
 }
 
 // Defines one bucket in buildbucket.cfg
@@ -307,4 +308,13 @@ message BuildbucketCfg {
   // A mixin can be referenced in any builder defined within the BuildbucketCfg.
   // See also Buider.mixins field.
   repeated Builder builder_mixins = 3;
+}
+
+// Toggle is a boolean with an extra state UNSET.
+// When protobuf messages are merged, UNSET does not overwrite an existing
+// value.
+enum Toggle {
+  UNSET = 0;
+  YES = 1;
+  NO = 2;
 }
