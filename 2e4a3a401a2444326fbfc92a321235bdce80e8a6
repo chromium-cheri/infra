@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56b3428d_af4c1790",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-12-03T21:48:51Z",
+      "side": 1,
+      "message": "These hardcoded gs:// paths should probably be defined as variables in settings.py, and just import that and reference them here.",
+      "revId": "2e4a3a401a2444326fbfc92a321235bdce80e8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

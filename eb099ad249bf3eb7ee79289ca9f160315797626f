@@ -214,6 +214,24 @@
     },
     {
       "key": {
+        "uuid": "d5460839_9c16aec7",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-12-03T21:48:51Z",
+      "side": 1,
+      "message": "You should be able to grant access to one gcp project\u0027s resources to another gcp project\u0027s service account (use the \"Storage\" section to browser gcs files, and add that gserviceaccount.com address as a user who can view spam_training_data). In general we don\u0027t want staging to access any prod data but since this is read-only, it\u0027s probably fine.",
+      "parentUuid": "d14c4eef_d4a247ba",
+      "revId": "eb099ad249bf3eb7ee79289ca9f160315797626f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a116b1c3_6a5cb28d",
         "filename": "appengine/monorail/features/spamtraining.py",
         "patchSetId": 4
