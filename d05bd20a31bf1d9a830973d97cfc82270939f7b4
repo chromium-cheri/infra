@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec4e67a4_3aeec23e",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-03T04:36:47Z",
+      "side": 1,
+      "message": "isn\u0027t this a slower (because of grouping) version of\n\n  SELECT\n    write_time AS LatestWrite,\n    buildbot_info.master_name AS Master,\n    buildbot_info.builder_name AS Builder,\n    buildbot_info.build_number AS BuildNumber\n  FROM [%s:events.%s]\n  ORDER BY 1 DESC LIMIT 1",
+      "range": {
+        "startLine": 261,
+        "startChar": 3,
+        "endLine": 266,
+        "endChar": 41
+      },
+      "revId": "d05bd20a31bf1d9a830973d97cfc82270939f7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
