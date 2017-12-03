@@ -22,6 +22,7 @@ from google.appengine.ext import ndb
 from components import auth
 from components import config
 from components import gitiles
+from components import multiline_proto
 from components.config import validation
 
 from proto import project_config_pb2
@@ -243,6 +244,22 @@ def _normalize_acls(acls):
       del acls[i]
 
 
+def convert_config_from_deprecated_format(text):
+  # TODO(nodir): delete this ugly code as soon as configs are updated.
+  yesno = lambda s: 'YES' if s == 'true' else 'NO'
+  text = re.sub(
+      r'\{\s*value:\s*(true|false)\s*\}',
+      lambda m: yesno(m.group(1)),
+      text,
+  )
+  text = re.sub(
+      r'\bbuild_numbers:\s*(true|false)\b',
+      lambda m: 'build_numbers: %s' % yesno(m.group(1)),
+      text,
+  )
+  return text
+
+
 def cron_update_buckets():
   """Synchronizes Bucket entities with configs fetched from luci-config.
 
@@ -252,8 +269,15 @@ def cron_update_buckets():
   """
   from swarming import swarmingcfg
 
-  config_map = config.get_project_configs(
-    cfg_path(), project_config_pb2.BuildbucketCfg)
+  config_map = {}
+  text_configs = config.get_project_configs(cfg_path())
+  for pid, (rev, content, ex) in text_configs.iteritems():
+    cfg = None
+    if content is not None:
+      cfg_text = convert_config_from_deprecated_format(content.decode('utf-8'))
+      cfg = project_config_pb2.BuildbucketCfg()
+      protobuf.text_format.Merge(multiline_proto.parse(cfg_text), cfg)
+    config_map[pid] = (rev, cfg, ex)
 
   buckets_of_project = {}
   for pid, (_, pcfg, _) in config_map.iteritems():
