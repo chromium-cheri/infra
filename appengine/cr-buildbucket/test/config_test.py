@@ -198,7 +198,7 @@ class ConfigTest(testing.AppengineTestCase):
 
   @mock.patch('components.config.get_project_configs', autospec=True)
   def test_cron_update_buckets(self, get_project_configs):
-    chromium_buildbucket_cfg = parse_cfg('''
+    chromium_buildbucket_cfg = '''
       acl_sets {
         name: "public"
         acls {
@@ -252,9 +252,9 @@ class ConfigTest(testing.AppengineTestCase):
           group: "tryjob-access"
         }
       }
-      ''')
+      '''
 
-    v8_buildbucket_cfg = parse_cfg('''
+    v8_buildbucket_cfg = '''
       buckets {
         name: "master.tryserver.v8"
         acls {
@@ -262,9 +262,9 @@ class ConfigTest(testing.AppengineTestCase):
           group: "v8-team"
         }
       }
-      ''')
+      '''
 
-    test_buildbucket_cfg = parse_cfg('''
+    test_buildbucket_cfg = '''
       buckets {
         name: "master.tryserver.test"
         acls {
@@ -272,7 +272,7 @@ class ConfigTest(testing.AppengineTestCase):
           identity: "root@google.com"
         }
       }
-      ''')
+      '''
 
     get_project_configs.return_value = {
       'chromium': ('deadbeef', chromium_buildbucket_cfg, None),
@@ -334,7 +334,7 @@ class ConfigTest(testing.AppengineTestCase):
 
   @mock.patch('components.config.get_project_configs', autospec=True)
   def test_cron_update_buckets_with_existing(self, get_project_configs):
-    chromium_buildbucket_cfg = parse_cfg('''
+    chromium_buildbucket_cfg = '''
       buckets {
         name: "master.tryserver.chromium.linux"
         acls {
@@ -358,9 +358,9 @@ class ConfigTest(testing.AppengineTestCase):
           group: "tryjob-access"
         }
       }
-      ''')
+      '''
 
-    v8_buildbucket_cfg = parse_cfg('''
+    v8_buildbucket_cfg = '''
       buckets {
         name: "master.tryserver.chromium.linux"
         acls {
@@ -376,7 +376,7 @@ class ConfigTest(testing.AppengineTestCase):
           group: "v8-team"
         }
       }
-      ''')
+      '''
     get_project_configs.return_value = {
       'chromium': ('new!', chromium_buildbucket_cfg, None),
       'v8': ('deadbeef', v8_buildbucket_cfg, None),
@@ -471,7 +471,7 @@ class ConfigTest(testing.AppengineTestCase):
 
   @mock.patch('components.config.get_project_configs', autospec=True)
   def test_cron_update_buckets_change_reservation(self, get_project_configs):
-    buildbucket_cfg = parse_cfg('''buckets{ name: "bucket" }''')
+    buildbucket_cfg = '''buckets{ name: "bucket" }'''
     get_project_configs.return_value = {
       'bar': ('deadbeef', buildbucket_cfg, None),
     }
@@ -706,3 +706,21 @@ class ConfigTest(testing.AppengineTestCase):
 
     cfg.swarming.hostname = 'exists.now'
     self.assertTrue(config.is_swarming_config(cfg))
+
+  def test_convert_config_from_deprecated_format(self):
+    self.assertEqual(
+        config.convert_config_from_deprecated_format(
+            'experimental: { value: true }'),
+        'experimental: YES')
+    self.assertEqual(
+        config.convert_config_from_deprecated_format(
+            'experimental: { value: false }'),
+        'experimental: NO')
+    self.assertEqual(
+        config.convert_config_from_deprecated_format(
+            'build_numbers: true'),
+        'build_numbers: YES')
+    self.assertEqual(
+        config.convert_config_from_deprecated_format(
+            'build_numbers: false'),
+        'build_numbers: NO')
