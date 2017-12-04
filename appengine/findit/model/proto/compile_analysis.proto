@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+import "findit.proto";
+
+// Schema for a compile analysis event.
+message CompileAnalysisCompletionEvent {
+  // Name of the master.
+  string master_name = 1;
+
+  // Name of the builder.
+  string builder_name = 2;
+
+  // Name of the step.
+  string step_name = 3;
+
+  // Build number which Findit started the analysis at.
+  string detected_build_number = 4;
+
+  // Build number which broke the test.
+  string culprit_build_number = 5;
+
+  // Suspects.
+  repeated FinditCommit suspects = 6;
+
+  // Culprit responsible.
+  FinditCommit culprit = 7;
+
+  // Collections of relevant timestamps, see findit.proto for more info.
+  FinditAnalysisTimestamp timestamp = 8;
+
+  // The outcome of this analysis, see findit.proto for more info.
+  FinditAnalysisOutcome outcome = 9;
+
+  // The action taken by Findit, see findit.proto for more info.
+  FinditAnalysisAction action = 10;
+
+  // Gap for future fields...
+
+  // Compile Analysis specific fields.
+
+  // Build failure type.
+  repeated string compile_failure_type = 20;
+}
