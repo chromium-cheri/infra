@@ -186,7 +186,8 @@ class StructuredObject(BaseSerializableObject):
     Returns:
       A dict from defined attributes to their types.
     """
-    if not hasattr(cls, '_dynamic_definitions'):
+
+    if not hasattr(cls, '_dynamic_definitions') or not cls._dynamic_definitions:
       d = {}
       for name in dir(cls):
         if name.startswith('_'):
