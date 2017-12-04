@@ -22,6 +22,30 @@
       "revId": "7545c762a082cb70467224ecb5f6e62026f65d7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d29bab76_ad135485",
+        "filename": "appengine/findit/handlers/build_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-04T21:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b19a277_25342c15",
+      "range": {
+        "startLine": 363,
+        "startChar": 10,
+        "endLine": 363,
+        "endChar": 77
+      },
+      "revId": "7545c762a082cb70467224ecb5f6e62026f65d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
