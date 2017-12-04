@@ -72,6 +72,53 @@
     },
     {
       "key": {
+        "uuid": "9603e795_34f575d9",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T07:20:48Z",
+      "side": 1,
+      "message": "Basically the problem is setting dynamic definitions of a parent class will after child class.  If we can make sure each class has their own independent dynamic definitions, this problem could be solved.",
+      "parentUuid": "cc8e19de_b3c7bfed",
+      "range": {
+        "startLine": 211,
+        "startChar": 6,
+        "endLine": 211,
+        "endChar": 45
+      },
+      "revId": "2565265883f6bb6f4a605a9e663e80fd8b75c5e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "450b65da_6254bd9b",
+        "filename": "appengine/findit/services/parameters.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T07:20:48Z",
+      "side": 1,
+      "message": "The root cause is because of directly using BaseSubFailure. The work around is create another class inherit from BaseSubFailure without any additional parameters.",
+      "range": {
+        "startLine": 210,
+        "startChar": 16,
+        "endLine": 210,
+        "endChar": 30
+      },
+      "revId": "2565265883f6bb6f4a605a9e663e80fd8b75c5e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e5e1661_1b9d48aa",
         "filename": "appengine/findit/services/test_failure/test/extract_test_signal_test.py",
         "patchSetId": 3
@@ -190,6 +237,53 @@
     },
     {
       "key": {
+        "uuid": "c7fd9956_634830a8",
+        "filename": "appengine/findit/services/test_failure/test/test_failure_analysis_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T07:20:48Z",
+      "side": 1,
+      "message": "This test can be deleted. But there is another test with the same kind of flakiness.",
+      "parentUuid": "7cef0b3a_26d2d655",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "2565265883f6bb6f4a605a9e663e80fd8b75c5e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35813550_0ac09443",
+        "filename": "appengine/findit/services/test_failure/test/test_failure_analysis_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T07:20:48Z",
+      "side": 1,
+      "message": "When this test flakes because not reset defined attributes, traceback like below:\n  File \"/usr/local/google/home/chanli/projects/findit/infra/appengine/findit/services/test_failure/test/test_failure_analysis_test.py\", line 599, in testAnalyzeTestFailureForUnsupportedStep\n    failure_signals_json))\n  File \"/usr/local/google/home/chanli/projects/findit/infra/appengine/findit/services/test_failure/test_failure_analysis.py\", line 121, in AnalyzeTestFailure\n    for test_name, test_failure in tests.iteritems():\nTypeError: unbound method iteritems() must be called with FailedTests instance as first argument (got nothing instead)\n\n\n\nNot, this test is for unsupported steps, so we should not have test level info, that\u0027s why it doesn\u0027t complain when creating the instance using From Serializable, but later.",
+      "range": {
+        "startLine": 553,
+        "startChar": 6,
+        "endLine": 553,
+        "endChar": 46
+      },
+      "revId": "2565265883f6bb6f4a605a9e663e80fd8b75c5e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa0790e5_863cc5d1",
         "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
         "patchSetId": 3
@@ -224,6 +318,30 @@
       "writtenOn": "2017-12-04T06:37:58Z",
       "side": 1,
       "message": "Any finding here for the flaky test testAnalyzeTestFailure?",
+      "parentUuid": "aa0790e5_863cc5d1",
+      "range": {
+        "startLine": 117,
+        "startChar": 14,
+        "endLine": 117,
+        "endChar": 37
+      },
+      "revId": "2565265883f6bb6f4a605a9e663e80fd8b75c5e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cff3d1fc_63dda382",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T07:20:48Z",
+      "side": 1,
+      "message": "Based on the traceback I pasted earlier, it\u0027s complaining TestFailedStep doesn\u0027t define tests, not it\u0027s not a FailedTests instance",
       "parentUuid": "aa0790e5_863cc5d1",
       "range": {
         "startLine": 117,
