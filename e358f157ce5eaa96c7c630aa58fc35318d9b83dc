@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb07981d_3f77665c",
+        "filename": "appengine/findit/.gitignore",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T20:20:50Z",
+      "side": 1,
+      "message": "Will these proto files in Findit\u0027s root dir? If so should we create a dir for them?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "e358f157ce5eaa96c7c630aa58fc35318d9b83dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e64538c4_cc34e833",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T20:20:50Z",
+      "side": 1,
+      "message": "This comment should be updated. Since it\u0027s only for compile, there should be no test involved.",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 42
+      },
+      "revId": "e358f157ce5eaa96c7c630aa58fc35318d9b83dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da073c40_1bcea573",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T20:20:50Z",
+      "side": 1,
+      "message": "where is message 4?",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "e358f157ce5eaa96c7c630aa58fc35318d9b83dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e960384d_c30daa24",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T20:20:50Z",
+      "side": 1,
+      "message": "where is message 4?",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "e358f157ce5eaa96c7c630aa58fc35318d9b83dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06fb268f_aa9e0d76",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T20:20:50Z",
+      "side": 1,
+      "message": "I assume this two build numbers should be int?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "e358f157ce5eaa96c7c630aa58fc35318d9b83dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b2cddb7_92d3cbd7",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T20:20:50Z",
+      "side": 1,
+      "message": "How about suspects?",
+      "range": {
+        "startLine": 23,
+        "startChar": 16,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "e358f157ce5eaa96c7c630aa58fc35318d9b83dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baea0baf_0d4aa65a",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T20:20:50Z",
+      "side": 1,
+      "message": "How about suspects?",
+      "range": {
+        "startLine": 23,
+        "startChar": 16,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "e358f157ce5eaa96c7c630aa58fc35318d9b83dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59b3dca7_49d609c6",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T20:20:50Z",
+      "side": 1,
+      "message": "Any reason this is repeated?",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 10
+      },
+      "revId": "e358f157ce5eaa96c7c630aa58fc35318d9b83dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3ab61d2_f5ea08d1",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T20:20:50Z",
+      "side": 1,
+      "message": "Do we want to differentiate these 2?",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "e358f157ce5eaa96c7c630aa58fc35318d9b83dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71f368ac_1fbbc955",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T20:20:50Z",
+      "side": 1,
+      "message": "Should we add FLAKE here for Findit decide a waterfall failure is flaky?",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "e358f157ce5eaa96c7c630aa58fc35318d9b83dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e582e2c0_0070bfd0",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T20:20:50Z",
+      "side": 1,
+      "message": "culprit should supersede suspect, meaning if Findit finds both suspect and culprit, the Outcome should be Culprit. But having culprit doesn\u0027t necessarily mean having suspect as well.",
+      "range": {
+        "startLine": 35,
+        "startChar": 43,
+        "endLine": 35,
+        "endChar": 65
+      },
+      "revId": "e358f157ce5eaa96c7c630aa58fc35318d9b83dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8b6f420_99d3563a",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T20:20:50Z",
+      "side": 1,
+      "message": "We have discussed some other timestamps in meeting: failure happen time, analysis request time, start analysis time, etc.",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 31
+      },
+      "revId": "e358f157ce5eaa96c7c630aa58fc35318d9b83dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c01da97_3d7db243",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T20:20:50Z",
+      "side": 1,
+      "message": "We have discussed some other timestamps in meeting: failure happen time, analysis request time, start analysis time, etc.",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 31
+      },
+      "revId": "e358f157ce5eaa96c7c630aa58fc35318d9b83dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24b008fb_696ac72f",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T20:20:50Z",
+      "side": 1,
+      "message": "I would suggest we should try to have the same message orders in this proto as in compile proto.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 31
+      },
+      "revId": "e358f157ce5eaa96c7c630aa58fc35318d9b83dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "197cba1a_20a90885",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T20:20:50Z",
+      "side": 1,
+      "message": "Same for these 2, should they be int?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "e358f157ce5eaa96c7c630aa58fc35318d9b83dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
