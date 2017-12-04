@@ -16,6 +16,24 @@
       "revId": "16c147c1955a88f67e4c1b6798a77fd23c7233e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d40b0f59_9573977e",
+        "filename": "appengine/monorail/tracker/spam.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-12-04T21:25:46Z",
+      "side": 1,
+      "message": "Yes, you need granted_perms.  That includes permissions that are granted to people who are named in user-valued custom fields on the issue.  If a user can see an issue because of being named in a custom field, then they should be able to flag the issue too.  Even a spam issue could name users in a custom field, e.g., if that user value was specified in a template.",
+      "parentUuid": "67ef9b10_517d640d",
+      "revId": "16c147c1955a88f67e4c1b6798a77fd23c7233e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
