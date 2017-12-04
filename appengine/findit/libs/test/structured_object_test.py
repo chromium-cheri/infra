@@ -57,15 +57,13 @@ class _Future(object):
 class SerilizableObjectTest(unittest.TestCase):
 
   def testAttributeCached(self):
-    self.assertFalse(hasattr(_ObjectA, '_dynamic_definitions'))
+    dynamic_definitions_attr_name = '%s._dynamic_definitions' % (
+        _ObjectA.__name__)
+    self.assertFalse(hasattr(_ObjectA, dynamic_definitions_attr_name))
     attributes = _ObjectA._GetDefinedAttributes()
     expected_attributes = {'v': int}
     self.assertDictEqual(expected_attributes, attributes)
-    self.assertTrue(hasattr(_ObjectA, '_dynamic_definitions'))
-    cached_attributes = _ObjectA._dynamic_definitions
-    self.assertDictEqual(expected_attributes, cached_attributes)
-    attributes = _ObjectA._GetDefinedAttributes()
-    self.assertTrue(attributes is cached_attributes)
+    self.assertTrue(hasattr(_ObjectA, dynamic_definitions_attr_name))
 
   def testToSerializable(self):
     obj_a = _ObjectA()

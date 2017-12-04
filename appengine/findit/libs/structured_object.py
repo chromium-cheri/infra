@@ -186,7 +186,9 @@ class StructuredObject(BaseSerializableObject):
     Returns:
       A dict from defined attributes to their types.
     """
-    if not hasattr(cls, '_dynamic_definitions'):
+
+    dynamic_definitions_attr_name = '%s._dynamic_definitions' % cls.__name__
+    if not hasattr(cls, dynamic_definitions_attr_name):
       d = {}
       for name in dir(cls):
         if name.startswith('_'):
@@ -197,9 +199,9 @@ class StructuredObject(BaseSerializableObject):
         if type(value) in (types.MethodType, types.FunctionType):
           continue  # Ignore functions and methods.
         d[name] = value
-      setattr(cls, '_dynamic_definitions', d)
-    return cls._dynamic_definitions
-
+      setattr(cls, dynamic_definitions_attr_name, d)
+    # return cls._dynamic_definitions
+    return getattr(cls, dynamic_definitions_attr_name)
   def ToSerializable(self):
     """Returns a dict into which all defined attributes are serialized."""
     data = {}
