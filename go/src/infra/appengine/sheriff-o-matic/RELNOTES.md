@@ -1,3 +1,18 @@
+# Release Notes sheriff-o-matic 2017-12-03
+
+- 1 commits, 1 bugs affected since e9701c3 (2017-12-01T16:06:40Z)
+- 1 Authors:
+  - seanmccullough@chromium.org
+
+## Changes in this release
+
+- [[som] Fix bug filing form.](https://chromium-review.googlesource.com/804806) (seanmccullough@chromium.org)
+
+
+## Bugs updated, by author
+- seanmccullough@chromium.org:
+  -  [https://crbug.com/791184](https://crbug.com/791184)
+
 # Release Notes sheriff-o-matic 2017-12-01
 
 - 3 commits, 3 bugs affected since ec11864 (2017-11-29T18:54:29Z)
