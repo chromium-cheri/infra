@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97d10ace_0c259bf1",
+        "filename": "appengine/findit/gae_libs/http/http_client_appengine.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-04T21:16:56Z",
+      "side": 1,
+      "message": "I have changed it so that we retry on all subclasses of DowloadError, and InternalTransientError.\n\nI think that\u0027s all we want from urlfetch_errors.\n\nIf there are any other exceptions that we might retry, we\u0027ll see when we encounter them in practice. There\u0027s nothing else that I can think of at the moment.",
+      "parentUuid": "3ac535be_53dcfeee",
+      "range": {
+        "startLine": 17,
+        "startChar": 20,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "9179a7766171178f10270b44d7efd1b2bbd40f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dba124e8_fbd2acb8",
         "filename": "appengine/findit/libs/http/interceptor.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "9179a7766171178f10270b44d7efd1b2bbd40f0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "881e3dc0_be61bb10",
+        "filename": "appengine/findit/libs/http/interceptor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-04T21:16:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dba124e8_fbd2acb8",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 67
+      },
+      "revId": "9179a7766171178f10270b44d7efd1b2bbd40f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
