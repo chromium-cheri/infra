@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "146056b2_1ce7f1c8",
+        "filename": "appengine/findit/libs/test/structured_object_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2017-12-04T17:09:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76a692d4_e314af18",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 52
+      },
+      "revId": "2565265883f6bb6f4a605a9e663e80fd8b75c5e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "450b65da_6254bd9b",
         "filename": "appengine/findit/services/parameters.py",
         "patchSetId": 3
