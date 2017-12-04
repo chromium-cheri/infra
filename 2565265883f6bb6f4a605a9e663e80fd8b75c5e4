@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ed66e16e_0b85c161",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-04T06:37:58Z",
+      "side": 1,
+      "message": "Is it the case as below? If so, can you try replacing \u0027_dynamic_definitions\u0027 with \u0027_%s.%s._dynamic_definitions\u0027 % (cls.__module__, cls.name) and using getattr at line #212 below?\n\nclass A(StructuredObject):\n  ...\n\nclass B(A):\n  ...\n\nIf A is instanced, then A._dynamic_definitions is set. Later if B is instanced, B will use A._dynamic_definitions since it is visible to B.",
+      "range": {
+        "startLine": 200,
+        "startChar": 11,
+        "endLine": 200,
+        "endChar": 47
+      },
+      "revId": "2565265883f6bb6f4a605a9e663e80fd8b75c5e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc8e19de_b3c7bfed",
         "filename": "appengine/findit/libs/structured_object.py",
         "patchSetId": 3
@@ -13,6 +36,30 @@
       "writtenOn": "2017-12-03T07:22:05Z",
       "side": 1,
       "message": "This cache is to avoid redundant computation. For the same class, the result should always be the same.\n\nWithout this cache, the code could work as well but with downgrade of performance.",
+      "range": {
+        "startLine": 211,
+        "startChar": 6,
+        "endLine": 211,
+        "endChar": 45
+      },
+      "revId": "2565265883f6bb6f4a605a9e663e80fd8b75c5e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3db283c_b5535058",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-04T06:37:58Z",
+      "side": 1,
+      "message": "If you can\u0027t figure out a better solution, let\u0027s temporarily remove this cache but file a bug to restore it later when you are back. Removing the cache is better than resetting the cache.",
+      "parentUuid": "cc8e19de_b3c7bfed",
       "range": {
         "startLine": 211,
         "startChar": 6,
@@ -96,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "f20d340d_02cdd2a2",
+        "filename": "appengine/findit/services/test_failure/test/extract_test_signal_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-04T06:37:58Z",
+      "side": 1,
+      "message": "I assume this is with resetting, because the other one says without resetting explicitly and I think the current way to reset will cause flaky tests due to race in set \u0026 read of the class-level attribute as explained above.",
+      "parentUuid": "0bef8254_597afbe2",
+      "range": {
+        "startLine": 300,
+        "startChar": 6,
+        "endLine": 300,
+        "endChar": 28
+      },
+      "revId": "2565265883f6bb6f4a605a9e663e80fd8b75c5e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7cef0b3a_26d2d655",
         "filename": "appengine/findit/services/test_failure/test/test_failure_analysis_test.py",
         "patchSetId": 3
@@ -130,6 +201,30 @@
       "writtenOn": "2017-12-03T07:22:05Z",
       "side": 1,
       "message": "The flaky without resetting the attributes is related to this one. Would you be able to find out more info of it? Why it is not a FailedTests instance?",
+      "range": {
+        "startLine": 117,
+        "startChar": 14,
+        "endLine": 117,
+        "endChar": 37
+      },
+      "revId": "2565265883f6bb6f4a605a9e663e80fd8b75c5e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "049c7208_375e253e",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-04T06:37:58Z",
+      "side": 1,
+      "message": "Any finding here for the flaky test testAnalyzeTestFailure?",
+      "parentUuid": "aa0790e5_863cc5d1",
       "range": {
         "startLine": 117,
         "startChar": 14,
