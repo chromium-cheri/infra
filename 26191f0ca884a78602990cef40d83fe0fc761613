@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b62f9cb_0ed73665",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-04T07:58:08Z",
+      "side": 1,
+      "message": "I\u0027d still suggest also including module name to avoid further surprising conflict.",
+      "range": {
+        "startLine": 190,
+        "startChar": 64,
+        "endLine": 190,
+        "endChar": 76
+      },
+      "revId": "26191f0ca884a78602990cef40d83fe0fc761613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61177712_a978cc44",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-04T07:58:08Z",
+      "side": 1,
+      "message": "nit: shorten the name to \"cache_name\"?",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 33
+      },
+      "revId": "26191f0ca884a78602990cef40d83fe0fc761613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
