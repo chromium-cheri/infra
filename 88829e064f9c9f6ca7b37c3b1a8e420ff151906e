@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "11db2da4_4329dbe5",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-04T19:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d124aa1f_1710b942",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 6,
+        "endChar": 14
+      },
+      "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33c00126_ab0a7995",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-04T19:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "327db35a_950c2aba",
+      "range": {
+        "startLine": 6,
+        "startChar": 29,
+        "endLine": 6,
+        "endChar": 44
+      },
+      "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "601cc3d9_281fc686",
         "filename": "appengine/findit/model/proto/findit.proto",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2017-12-02T00:38:40Z",
       "side": 1,
       "message": "two cases:\n* revert_created\n* revert_committed",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "710e095a_273467a4",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-04T19:41:18Z",
+      "side": 1,
+      "message": "Keep in mind that we\u0027ll be reporting these only after the analysis so we\u0027ll only be able to track autoreverts here.",
+      "parentUuid": "601cc3d9_281fc686",
       "range": {
         "startLine": 13,
         "startChar": 2,
@@ -91,6 +163,30 @@
       "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81166d4c_73cd0eb8",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-04T19:41:18Z",
+      "side": 1,
+      "message": "We\u0027d have to figure out what to do with all the timestamps in that case.",
+      "parentUuid": "226eb638_b37ecd2f",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 26
+      },
+      "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,54 @@
     },
     {
       "key": {
+        "uuid": "b82e0086_96ce938d",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-04T19:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf14793b_3fad74be",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79f0038d_6ab3aa2a",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-04T19:41:18Z",
+      "side": 1,
+      "message": "Timestamp is always UTC epoch time, added.",
+      "parentUuid": "f4fe3034_223c41c0",
+      "range": {
+        "startLine": 51,
+        "startChar": 22,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19433e90_6b0dddef",
         "filename": "appengine/findit/model/proto/findit.proto",
         "patchSetId": 3
@@ -160,6 +304,30 @@
       "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef2f06f0_aab76fac",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-04T19:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19433e90_6b0dddef",
+      "range": {
+        "startLine": 53,
+        "startChar": 38,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "88829e064f9c9f6ca7b37c3b1a8e420ff151906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
