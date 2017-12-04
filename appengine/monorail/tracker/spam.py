@@ -57,7 +57,13 @@ class FlagSpamForm(servlet.Servlet):
         raise permissions.PermissionException(
             'User lacks permission to flag spam')
 
-    # TODO: Check for exceeding the max number of flags, issue verdict then too.
+      permit_view = permissions.CanViewIssue(
+          mr.auth.effective_ids, mr.perms, mr.project, issue)#,
+          # granted_perms=granted_perms)
+      if not permit_view:
+        logging.warning('Issue is %r', issue)
+        raise permissions.PermissionException(
+          'User is not allowed to view this issue, so cannot flag it as spam.')
 
     issue_list = []
     # Flag a single comment.
