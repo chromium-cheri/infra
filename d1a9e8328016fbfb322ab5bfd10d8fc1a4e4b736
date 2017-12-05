@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bc596e9_f8673ba2",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T23:56:27Z",
+      "side": 1,
+      "message": "this is no longer a build number. I\u0027d ask you to refer to a .proto file for completed builds that explains the format of build_id, but it was not converted from .pb.txt yet\nhttps://chromium.googlesource.com/infra/infra/+/d79a5e24fe2f9cf05822dd5eb83c7a5e858ecc19/go/src/infra/tools/bqschemaupdater/builds/builds.pb.txt#12\nyet and was not moved to buildbucket directory yet too\nsee crbug.com/791059 crbug.com/788034",
+      "range": {
+        "startLine": 16,
+        "startChar": 11,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "d1a9e8328016fbfb322ab5bfd10d8fc1a4e4b736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5245672_95ac636e",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T23:56:27Z",
+      "side": 1,
+      "message": "Do you see adding more fields to this message in the future?\n\nsame logic here again: the message is already about analysis, so this looks redundant to me personally. not a big deal though",
+      "range": {
+        "startLine": 68,
+        "startChar": 28,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "d1a9e8328016fbfb322ab5bfd10d8fc1a4e4b736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b562e5d2_c9084361",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T23:56:27Z",
+      "side": 1,
+      "message": "not a number, see another comment\nsame in L20",
+      "range": {
+        "startLine": 16,
+        "startChar": 11,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "d1a9e8328016fbfb322ab5bfd10d8fc1a4e4b736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -137,6 +137,24 @@
     },
     {
       "key": {
+        "uuid": "2c3b1b53_20e3d96d",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T23:56:27Z",
+      "side": 1,
+      "message": "what is a build rule? a target? if so, should be this be called \"failed_targets\"? so far it is unclear what is a failure type.",
+      "parentUuid": "80413f7d_c270ae94",
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a958b598_7e024e94",
         "filename": "appengine/findit/model/proto/findit.proto",
         "patchSetId": 7
@@ -572,6 +590,30 @@
     },
     {
       "key": {
+        "uuid": "479f6952_2bca4c77",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T23:56:27Z",
+      "side": 1,
+      "message": "personally, I don\u0027t see why `bool fake` is hard to understand. I think this means that it is a flake or not a flake. \n\nMore generally, I don\u0027t see how flakiness is different from any other boolean field. Would you define an enum for any boolean field?\n\nStoring a boolean is a lot more efficient than storing a string, too.",
+      "parentUuid": "78645dee_010c377a",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1474d006_668d62e9",
         "filename": "appengine/findit/model/proto/findit.proto",
         "patchSetId": 7
@@ -710,6 +752,30 @@
       "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "488c8e68_d98130e9",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T23:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b433b348_49ff506c",
+      "range": {
+        "startLine": 66,
+        "startChar": 50,
+        "endLine": 66,
+        "endChar": 66
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -913,6 +979,30 @@
     },
     {
       "key": {
+        "uuid": "31ed7f7e_466dcec2",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T23:56:27Z",
+      "side": 1,
+      "message": "i see. I was confused because the field was called \"*_number\", not id",
+      "parentUuid": "f388fe55_efcb0e1e",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "034787a0_6d4f6074",
         "filename": "appengine/findit/model/proto/test_analysis.proto",
         "patchSetId": 7
@@ -996,6 +1086,30 @@
       "side": 1,
       "message": "Accidentally marked this as resolved.\n\nIs there something specifically stopping someone from joining our BQ table with another table in dremel?",
       "parentUuid": "507c0278_013f4937",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa50fe5e_e8b40578",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T23:56:27Z",
+      "side": 1,
+      "message": "yes, the implementation of BQ-Dremel integration does not support joining tables from different backends. I am not sure it will ever supported.\n\nif you want to do create-time-range queries, you may want to include build creation time here, otherwise. Creation time range queries aren\u0027t really possible with build ids because they are strings and sorted lexicographically. Besides, some build ids do not even contain the monotonically increasing build numbers (they have build ids).\n\nhowever, i suspect what you really want is take a range of commits, not range of builds (which does not mean much, really because it mostly matches the order of commits, but it is not guaranteed). In that case, you may want to include commit position in findit.Commit.",
+      "parentUuid": "5f7b8c52_0265a628",
       "range": {
         "startLine": 7,
         "startChar": 0,
