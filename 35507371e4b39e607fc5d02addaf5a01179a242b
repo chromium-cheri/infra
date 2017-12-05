@@ -100,6 +100,121 @@
     },
     {
       "key": {
+        "uuid": "3cdd75d1_f9a3951e",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-05T20:28:11Z",
+      "side": 1,
+      "message": "how about a bug was updated? I imagine in the future Findit may support some basic bug querying too for bugs not necessarily filed by CTF",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 9
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1a7608b_d710bde5",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-05T20:28:11Z",
+      "side": 1,
+      "message": "question: so this will be used only by analyses that were able to make it all the way to the end?",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf3b2daf_bbb0587c",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-05T20:28:11Z",
+      "side": 1,
+      "message": "nit: not_reproducible? Not a big deal IMO",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "980fcdce_b90d584f",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-05T20:28:11Z",
+      "side": 1,
+      "message": "can you elaborate suspect and culprit? Is suspect a heuristic result, or a regression range? I\u0027m a bit skeptical of regression range, since with merging the pipelines and all that identifying a regression range would mean any stable revision -\u003e any flaky revision without more fine grained detail in between for whatever reason (e.g. an unrecoverable error occurred)",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 14
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3de1e962_badac7fb",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-05T20:28:11Z",
+      "side": 1,
+      "message": "nit: how about make not supported 0?",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75d50e72_ff35dc06",
         "filename": "appengine/findit/model/proto/findit.proto",
         "patchSetId": 7
@@ -111,6 +226,30 @@
       "writtenOn": "2017-12-05T16:54:18Z",
       "side": 1,
       "message": "stable failing \u003d consistently failing?",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99ae7829_592d58b6",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-05T20:28:11Z",
+      "side": 1,
+      "message": "or \"reliable failure\"?",
+      "parentUuid": "75d50e72_ff35dc06",
       "range": {
         "startLine": 44,
         "startChar": 13,
@@ -388,6 +527,24 @@
       "writtenOn": "2017-12-05T16:54:18Z",
       "side": 1,
       "message": "I don\u0027t know if this is necessary. :)",
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "445c1dbf_de0cd077",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-05T20:28:11Z",
+      "side": 1,
+      "message": "+1, no need for this comment",
+      "parentUuid": "47b9f404_8a7cdc16",
       "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
