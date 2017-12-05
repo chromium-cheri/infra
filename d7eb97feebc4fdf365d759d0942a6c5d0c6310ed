@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23b2c168_92f31cea",
+        "filename": "infra/tools/luci_check/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2017-12-05T06:39:48Z",
+      "side": 1,
+      "message": "LuciCheck?",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "d7eb97feebc4fdf365d759d0942a6c5d0c6310ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "825db76f_cbe3b93c",
+        "filename": "infra/tools/luci_check/luci_check.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2017-12-05T06:39:48Z",
+      "side": 1,
+      "message": "minus \u003d set(builders) - set(master[\u0027builders\u0027])\nplus \u003d set(master[\u0027builders\u0027]) - set(builders)",
+      "revId": "d7eb97feebc4fdf365d759d0942a6c5d0c6310ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
