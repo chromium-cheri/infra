@@ -83,7 +83,12 @@
             <td class="data">
               <span class$="[[_regressionRangeStatus]]">&nbsp;&nbsp;&nbsp;</span>
               <template is="dom-if" if="[[!shouldShowRegressionRange(_regressionRangeStatus, regressionRangeLower, regressionRangeUpper)]]">
-                <span>[[_regressionRangeStatus]]</span>
+                <span>
+                  [[_regressionRangeStatus]]
+                  <template is="dom-if" if="[[regressionAnalysisError(_regressionRangeStatus)]]">
+                  ([[error]])
+                  </template>
+                </span>
               </template>
 
               <template is="dom-if" if="[[shouldShowRegressionRange(_regressionRangeStatus, regressionRangeLower, regressionRangeUpper)]]">
@@ -162,6 +167,8 @@
 
           bugId: String,
 
+          error: String,
+
           _header: {
             type: String,
             computed: 'computeHeader(regressionRangeAnalysisStatus, culpritAnalysisStatus, culpritUrl, culpritText, bugId)'
@@ -200,8 +207,10 @@
             culpritAnalysisStatus.toLowerCase() !== "pending") {
             status = "Analysis complete.";
             // Regression is complete, and culprit analysis is running or pending.
-          } else {
+          } else if (regressionRangeAnalysisStatus.toLowerCase() !== "error"){
             status = "Analysis running.";
+          } else {
+            status = "Analysis ended in error.";
           }
 
           // Add extra information
@@ -246,6 +255,10 @@
         // Computed bindings
         isRegressionAnalysisComplete: function (status) {
           return status == 'completed';
+        },
+
+        regressionAnalysisError: function(status) {
+          return status == 'error';
         },
 
         regressionRangeFound: function(regressionRangeLower, regressionRangeUpper) {
