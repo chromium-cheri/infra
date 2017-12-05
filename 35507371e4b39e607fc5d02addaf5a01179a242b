@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77b16e41_18f1e066",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-05T22:02:59Z",
+      "side": 1,
+      "message": "Crap!!\n\nSo what happens is makefiles need tabs (stupid), and I have vscode to expand tabs to two spaces. I\u0027ll get this fixed up.",
+      "parentUuid": "4826fb30_60d40f1c",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 6
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb631e1c_c5a8a619",
         "filename": "appengine/findit/model/proto/compile_analysis.proto",
         "patchSetId": 7
@@ -183,6 +207,30 @@
     },
     {
       "key": {
+        "uuid": "306471c6_5d0f6de8",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-05T22:02:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cdd75d1_f9a3951e",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 9
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1a7608b_d710bde5",
         "filename": "appengine/findit/model/proto/findit.proto",
         "patchSetId": 7
@@ -194,6 +242,30 @@
       "writtenOn": "2017-12-05T20:28:11Z",
       "side": 1,
       "message": "question: so this will be used only by analyses that were able to make it all the way to the end?",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82765267_827d4453",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-05T22:02:59Z",
+      "side": 1,
+      "message": "Yes, we don\u0027t plan to report analyses that end in error.",
+      "parentUuid": "f1a7608b_d710bde5",
       "range": {
         "startLine": 25,
         "startChar": 5,
@@ -229,6 +301,30 @@
     },
     {
       "key": {
+        "uuid": "eed4feef_b1b80f28",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-05T22:02:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf3b2daf_bbb0587c",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "980fcdce_b90d584f",
         "filename": "appengine/findit/model/proto/findit.proto",
         "patchSetId": 7
@@ -240,6 +336,30 @@
       "writtenOn": "2017-12-05T20:28:11Z",
       "side": 1,
       "message": "can you elaborate suspect and culprit? Is suspect a heuristic result, or a regression range? I\u0027m a bit skeptical of regression range, since with merging the pipelines and all that identifying a regression range would mean any stable revision -\u003e any flaky revision without more fine grained detail in between for whatever reason (e.g. an unrecoverable error occurred)",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 14
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a04c8e7_cb99ffb9",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-05T22:02:59Z",
+      "side": 1,
+      "message": "Regression range is tracked through the build_id responsible. \n\nSuspects are from heuristics results (suspect_urlsafe_keys).",
+      "parentUuid": "980fcdce_b90d584f",
       "range": {
         "startLine": 32,
         "startChar": 2,
@@ -272,6 +392,30 @@
       "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f61ec5a_5dd80816",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-05T22:02:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3de1e962_badac7fb",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -592,6 +736,30 @@
     },
     {
       "key": {
+        "uuid": "c4aaa401_b8f53c62",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-05T22:02:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "703d7e00_2765818e",
+      "range": {
+        "startLine": 69,
+        "startChar": 28,
+        "endLine": 69,
+        "endChar": 38
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6747adb0_5bf0f193",
         "filename": "appengine/findit/model/proto/findit.proto",
         "patchSetId": 7
@@ -612,6 +780,30 @@
       "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c41aecf_e0ac47fc",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-05T22:02:59Z",
+      "side": 1,
+      "message": "This was for when action was taken aka bug or comment, but it\u0027s not really necessary. Thanks for calling that out, I understand it\u0027s actually quite confusing.",
+      "parentUuid": "6747adb0_5bf0f193",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 85
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -697,6 +889,30 @@
     },
     {
       "key": {
+        "uuid": "f388fe55_efcb0e1e",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-05T22:02:59Z",
+      "side": 1,
+      "message": "Sorry I meant _IF_ we need to range query! But why is because it\u0027s a build_id for future-proofing. Wdyt?",
+      "parentUuid": "dc546f54_99133cd0",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "034787a0_6d4f6074",
         "filename": "appengine/findit/model/proto/test_analysis.proto",
         "patchSetId": 7
@@ -765,6 +981,30 @@
       "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7b8c52_0265a628",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-05T22:02:59Z",
+      "side": 1,
+      "message": "Accidentally marked this as resolved.\n\nIs there something specifically stopping someone from joining our BQ table with another table in dremel?",
+      "parentUuid": "507c0278_013f4937",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
