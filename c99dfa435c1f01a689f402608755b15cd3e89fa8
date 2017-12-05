@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4ff5f8ba_541b2e73",
+        "filename": "appengine/monorail/templates/tracker/issue-list-body.ezt",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2017-12-05T21:59:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9e80f6e_fd45861a",
+      "revId": "c99dfa435c1f01a689f402608755b15cd3e89fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c695f788_0ba6ae44",
         "filename": "appengine/monorail/templates/tracker/issue-meta-part.ezt",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "c99dfa435c1f01a689f402608755b15cd3e89fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f8ad8d4_f6063e5e",
+        "filename": "appengine/monorail/templates/tracker/issue-meta-part.ezt",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2017-12-05T21:59:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c695f788_0ba6ae44",
+      "revId": "c99dfa435c1f01a689f402608755b15cd3e89fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
