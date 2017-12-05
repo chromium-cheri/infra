@@ -3,10 +3,12 @@
 # found in the LICENSE file.
 
 import contextlib
+import hashlib
 import json
 import logging
 import logging.handlers
 import os
+import socket
 import subprocess
 import sys
 import threading
@@ -46,6 +48,16 @@ def get_cipd_version():
   except (IOError, ValueError):
     logging.exception('Unable to read cipd version file %s', _CIPD_VERSION_FILE)
     return None
+
+
+def fuzz_uptime(uptime):
+  """Returns uptime fuzzed by up to 4 hours."""
+  fqdn = socket.getfqdn()
+  # Don't use the built-in hash function since that's not deterministic across
+  # different processes.
+  fqdn_hash = hashlib.md5(fqdn).hexdigest()
+  fuzz_amount = int(fqdn_hash, 16) % 240
+  return uptime + fuzz_amount
 
 
 def get_host_uptime():
@@ -111,12 +123,13 @@ def launch_containers(
   running_containers = docker_client.get_running_containers()
   # Reboot the host if needed. Will attempt to kill all running containers
   # gracefully before triggering reboot.
+  fuzzed_max_host_uptime = fuzz_uptime(args.max_host_uptime)
   host_uptime = get_host_uptime()
-  if host_uptime > args.max_host_uptime and not draining_host:
+  if host_uptime > fuzzed_max_host_uptime and not draining_host:
     logging.debug('Host uptime over max uptime (%d > %d)',
-                  host_uptime, args.max_host_uptime)
+                  host_uptime, fuzzed_max_host_uptime)
     if len(running_containers) > 0:
-      if host_uptime - args.max_host_uptime > _REBOOT_GRACE_PERIOD_MIN:
+      if host_uptime - fuzzed_max_host_uptime > _REBOOT_GRACE_PERIOD_MIN:
         logging.warning(
             'Host uptime exceeds grace period of %d min. Rebooting host now '
             'despite %d running containers.', _REBOOT_GRACE_PERIOD_MIN,
