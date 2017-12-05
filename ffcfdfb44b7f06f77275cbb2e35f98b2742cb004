@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc521977_83a27b5f",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-05T22:09:34Z",
+      "side": 1,
+      "message": "The only difference here is that instead of\n\nvar localDate \u003d new Date(unixTimestamp);\n\nis now\n\nvar localDate \u003d new Date(0);\n\nWhich sets it to unix time.\n\nwith a setUTCSeconds.",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 45
+      },
+      "revId": "ffcfdfb44b7f06f77275cbb2e35f98b2742cb004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
