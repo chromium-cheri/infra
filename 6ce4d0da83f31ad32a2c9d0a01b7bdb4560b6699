@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7061edc2_dd98b6b1",
+        "filename": "appengine/monorail/tracker/spam.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-12-05T00:07:13Z",
+      "side": 0,
+      "message": "Taking out of CQ - not sure why but this TODO got overwritten by the final patch. Will restore it and resubmit to CQ.",
+      "revId": "6ce4d0da83f31ad32a2c9d0a01b7bdb4560b6699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
