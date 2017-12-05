@@ -391,7 +391,7 @@ def _create_task_def_async(
   if not task_template:
     raise TemplateNotFound('task template is not configured')
 
-  build.swarming_hostname = swarming_cfg.hostname or settings.default_hostname
+  build.swarming_hostname = swarming_cfg.hostname
   if not build.swarming_hostname:  # pragma: no cover
     raise Error('default swarming hostname is not configured')
   task_template_params = {
