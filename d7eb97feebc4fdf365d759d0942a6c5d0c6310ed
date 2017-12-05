@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f129326f_e7b40850",
+        "filename": "infra/tools/luci_check/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-12-05T22:11:51Z",
+      "side": 1,
+      "message": "This was generated via infra.tools.new_tool.  I guess that needs to be updated too.",
+      "parentUuid": "dce3a61e_1ae6c086",
+      "revId": "d7eb97feebc4fdf365d759d0942a6c5d0c6310ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23b2c168_92f31cea",
         "filename": "infra/tools/luci_check/__main__.py",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "19f00bb1_9d7edc56",
+        "filename": "infra/tools/luci_check/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-12-05T22:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23b2c168_92f31cea",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "d7eb97feebc4fdf365d759d0942a6c5d0c6310ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eaf9ee1_615a8822",
         "filename": "infra/tools/luci_check/__main__.py",
         "patchSetId": 4
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "ef97fd4d_c8094740",
+        "filename": "infra/tools/luci_check/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-12-05T22:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eaf9ee1_615a8822",
+      "revId": "d7eb97feebc4fdf365d759d0942a6c5d0c6310ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38bf07b5_a24458d5",
         "filename": "infra/tools/luci_check/luci_check.py",
         "patchSetId": 4
@@ -73,6 +133,24 @@
       "revId": "d7eb97feebc4fdf365d759d0942a6c5d0c6310ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "749c25ca_ede57d5c",
+        "filename": "infra/tools/luci_check/luci_check.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-12-05T22:11:51Z",
+      "side": 1,
+      "message": "No reason other than it was like ~5 lines less code (No need to unwarp grpc responses, b64 decode, etc).  As a dumb proxy, CBE isn\u0027t going away anyways.",
+      "parentUuid": "38bf07b5_a24458d5",
+      "revId": "d7eb97feebc4fdf365d759d0942a6c5d0c6310ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "24ade8f1_3b07b854",
+        "filename": "infra/tools/luci_check/luci_check.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-12-05T22:11:51Z",
+      "side": 1,
+      "message": "That\u0027s a vestige.  Remove.",
+      "parentUuid": "debc74a3_0f2aec4a",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "d7eb97feebc4fdf365d759d0942a6c5d0c6310ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "825db76f_cbe3b93c",
         "filename": "infra/tools/luci_check/luci_check.py",
         "patchSetId": 4
@@ -113,6 +215,24 @@
       "revId": "d7eb97feebc4fdf365d759d0942a6c5d0c6310ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ada5927_29041dd0",
+        "filename": "infra/tools/luci_check/luci_check.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-12-05T22:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "825db76f_cbe3b93c",
+      "revId": "d7eb97feebc4fdf365d759d0942a6c5d0c6310ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -136,6 +256,30 @@
       "revId": "d7eb97feebc4fdf365d759d0942a6c5d0c6310ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b50aa8e0_4c686b8e",
+        "filename": "infra/tools/luci_check/luci_check.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-12-05T22:11:51Z",
+      "side": 1,
+      "message": "I think that\u0027s a good idea, for another CL, once the pipeline is running.",
+      "parentUuid": "9d25659e_344946a9",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "d7eb97feebc4fdf365d759d0942a6c5d0c6310ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
