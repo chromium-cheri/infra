@@ -238,9 +238,9 @@ class Builder(object):
   def spec(self):
     return self._spec
 
-  def wheel(self, _system, plat):
+  def wheel(self, system, plat):
     if self._version_fn and not self.spec.version:
-      self._spec=self._spec._replace(version=self._version_fn(_system))
+      self._spec=self._spec._replace(version=self._version_fn(system))
     wheel = Wheel(
         spec=self._spec,
         plat=plat,
@@ -385,15 +385,9 @@ def _build_source(system, wheel, src):
       build the wheel from. If str, path to the local source to build the wheel
       from.
   """
-  if not src:
-    raise BuildException('A local or remote source must be provided.')
-  is_local = type(src) == str
-  if (is_local and
-      not os.path.isfile(os.path.join(src, 'setup.py'))):
-    raise PackageNotFound()
-  dx = None if is_local else system.dockcross_image(wheel.plat)
+  dx = system.dockcross_image(wheel.plat)
   with system.temp_subdir('%s_%s' % wheel.spec.tuple) as tdir:
-    build_dir = src if is_local else system.repo.ensure(src, tdir)
+    build_dir = system.repo.ensure(src, tdir)
 
     cmd = [
       'python', '-m', 'pip', 'wheel',
@@ -668,19 +662,18 @@ def InfraPure(name):
       universal=UniversalSpec(pyversions=['py2'])
   )
 
+  def _local_path(system):
+    return os.path.join(os.path.dirname(system.root), 'packages', name)
+
   def version_fn(system):
-    pkg_path = os.path.join(os.path.dirname(system.root), 'packages', name)
-    _, version = check_run(
-        system,
-        None,
-        '.',
-        ['python', os.path.join(pkg_path, 'setup.py') , '--version']
-    )
-    return version
+    dir_path = os.path.dirname(_local_path(system))
+    _, revision = system.check_run(['git', '-C', dir_path, 'rev-parse', 'HEAD'])
+    return revision.strip()
 
   def build_fn(system, wheel):
-    return _build_source(system, wheel, src=os.path.join(os.path.dirname(
-        system.root), 'packages', name))
+    path = _local_path(system)
+    src = source.local_git_directory(system, name, wheel.spec.version, path)
+    return _build_source(system, wheel, src)
 
   return Builder(spec, build_fn, version_fn=version_fn)
 
