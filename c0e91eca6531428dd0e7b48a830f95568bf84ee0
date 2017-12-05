@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f364d94b_5e93ea3f",
+        "filename": "appengine/findit/model/proto/__init__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-05T16:54:18Z",
+      "side": 0,
+      "message": "I know this isn\u0027t clear in the documentation, but I want to move all schemas to one place, for the day when we build a tool for discovering/exploring schema. The generated file can go in the findit project, but the proto should be in infra/go/src/infra/tools/bqschemaupdater/findit-for-me/events/\u003ctable-name\u003e.proto. Same for the others.",
+      "revId": "c0e91eca6531428dd0e7b48a830f95568bf84ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

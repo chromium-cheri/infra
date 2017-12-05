@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59725bd6_8d8468b0",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-05T16:54:18Z",
+      "side": 1,
+      "message": "Why isn\u0027t compile_failure_type also an enum?",
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75d50e72_ff35dc06",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-05T16:54:18Z",
+      "side": 1,
+      "message": "stable failing \u003d consistently failing?",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1aa7159_345765c8",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-05T16:54:18Z",
+      "side": 1,
+      "message": "Test sometimes passes, sometimes fails?",
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60eeb4e2_820312bd",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-05T16:54:18Z",
+      "side": 1,
+      "message": "I think this is true by definition of the timestamp protobuf, so you don\u0027t need to say it here.",
+      "range": {
+        "startLine": 66,
+        "startChar": 50,
+        "endLine": 66,
+        "endChar": 66
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "034787a0_6d4f6074",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-05T16:54:18Z",
+      "side": 1,
+      "message": "Would the concept of a build_id be helpful? We are using this for the completed_builds and completed_steps tables. You could construct it using these fields, but it may be easier to have just one field for build_id. I know Nodir is planning on changing the schema for those tables, so I\u0027ll add him to comment on that. \n\nIf you\u0027re using these fields just for build identification, then I think a build_id field might be the better way to go.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47b9f404_8a7cdc16",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-05T16:54:18Z",
+      "side": 1,
+      "message": "I don\u0027t know if this is necessary. :)",
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
