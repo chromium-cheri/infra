@@ -16,6 +16,24 @@
       "revId": "c0e91eca6531428dd0e7b48a830f95568bf84ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd0238e7_4795110e",
+        "filename": "appengine/findit/model/proto/__init__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T17:40:32Z",
+      "side": 0,
+      "message": "ideally code of an application is one place though. I was going to keep buildbucket protos in buidbucket code base too. Can you elaborate on the tool?",
+      "parentUuid": "f364d94b_5e93ea3f",
+      "revId": "c0e91eca6531428dd0e7b48a830f95568bf84ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

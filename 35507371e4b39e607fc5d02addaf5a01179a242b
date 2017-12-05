@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "4826fb30_60d40f1c",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T17:40:32Z",
+      "side": 1,
+      "message": "are these 4 tabs intentional?\nsame below",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 6
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb631e1c_c5a8a619",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T17:40:32Z",
+      "side": 1,
+      "message": "please make it future proof and rename to \"bucket\".\nOn a buildbot master\n\n  bucket :\u003d \"master.\" + master",
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "59725bd6_8d8468b0",
         "filename": "appengine/findit/model/proto/compile_analysis.proto",
         "patchSetId": 7
@@ -13,6 +53,47 @@
       "writtenOn": "2017-12-05T16:54:18Z",
       "side": 1,
       "message": "Why isn\u0027t compile_failure_type also an enum?",
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f011265_12da6cee",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T17:40:32Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "59725bd6_8d8468b0",
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a958b598_7e024e94",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T17:40:32Z",
+      "side": 1,
+      "message": "do all messages in this file have to start with Findit? Please consider removing that and adding\n\n  package findit;\n\nin the top",
+      "range": {
+        "startLine": 6,
+        "startChar": 5,
+        "endLine": 6,
+        "endChar": 11
+      },
       "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +140,63 @@
     },
     {
       "key": {
+        "uuid": "f508c3bf_e8c93d9b",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T17:40:32Z",
+      "side": 1,
+      "message": "i am not sure i fully understand the concept of \"test type\". What other enum members you may potentially add in the future?\n\nWould a simple `bool flake \u003d 1` work?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1474d006_668d62e9",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T17:40:32Z",
+      "side": 1,
+      "message": "I think this message is missing \"host\", e.g. \"chromium-review.googlesource.com\"",
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86e5052e_e2ecf53a",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T17:40:32Z",
+      "side": 1,
+      "message": "do we ever want to support arbitrary refs? note that branch is a special case of a ref. \"master\" branch is actually \"refs/heads/master\". How about generalizing it a bit and store ref instead?",
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60eeb4e2_820312bd",
         "filename": "appengine/findit/model/proto/findit.proto",
         "patchSetId": 7
@@ -75,6 +213,116 @@
         "startChar": 50,
         "endLine": 66,
         "endChar": 66
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eccb22d6_0f6cd692",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T17:40:32Z",
+      "side": 1,
+      "message": "+1 https://github.com/google/protobuf/blob/db7c043f6dce400e4c777810a76fe900a7f0bc7e/src/google/protobuf/timestamp.proto#L45",
+      "parentUuid": "60eeb4e2_820312bd",
+      "range": {
+        "startLine": 66,
+        "startChar": 50,
+        "endLine": 66,
+        "endChar": 66
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "703d7e00_2765818e",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T17:40:32Z",
+      "side": 1,
+      "message": "this seems redundant. FinditAnalysisTimestamp is already about timestamps",
+      "range": {
+        "startLine": 69,
+        "startChar": 28,
+        "endLine": 69,
+        "endChar": 38
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6747adb0_5bf0f193",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T17:40:32Z",
+      "side": 1,
+      "message": "i don\u0027t fully understand this. Do you mean that timestamp_completed is when an action completed and this is when action started?\n\nif so, maybe rename this message to Interval and rename timestamp_action to simply \"started\". I think it would be easier to comprehend and it is more general",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 85
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52cc48dd_7ea6207a",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T17:40:32Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e33d578e_53551b88",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T17:40:32Z",
+      "side": 1,
+      "message": "why is it a string?",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 8
       },
       "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -105,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "47253e5f_40f9b0ef",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T17:40:32Z",
+      "side": 1,
+      "message": "i guess the advantage of having master, builder, etc separate is to be able to filter master/builder without joining with completed_builds?\n\nAre these builds run on tryserver? If not, joining with waterfall builds may be impossible (because those are in Dremel and Dremel table are not joinable with BQ tables).\n\none advantage of of build_id is that it works for builds that do not have build numbers. v8 LUCI builds do not have build numbers. They use buildbucket ids. Fuchsia does not use build numbers either. If these builds are always on tryserver, would buildbucket ids work here? Do you depend on build number\u0027s order and short length?",
+      "parentUuid": "034787a0_6d4f6074",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47b9f404_8a7cdc16",
         "filename": "appengine/findit/model/proto/test_analysis.proto",
         "patchSetId": 7
@@ -116,6 +388,23 @@
       "writtenOn": "2017-12-05T16:54:18Z",
       "side": 1,
       "message": "I don\u0027t know if this is necessary. :)",
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cf3f13c_5b5c45e5",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-05T17:40:32Z",
+      "side": 1,
+      "message": "would \n\n  bool is_flake \u003d 21;\n\nwork?",
       "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
