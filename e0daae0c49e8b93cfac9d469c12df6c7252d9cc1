@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0514689b_939993c0",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-12-06T21:10:40Z",
+      "side": 1,
+      "message": "trailing whitespace. Also, does this logic work, formatted as-is (else block not indented further than if clause)?",
+      "revId": "e0daae0c49e8b93cfac9d469c12df6c7252d9cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
