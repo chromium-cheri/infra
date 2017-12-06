@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fd4a7bd9_b8c2568f",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T19:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bc596e9_f8673ba2",
+      "range": {
+        "startLine": 16,
+        "startChar": 11,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "d1a9e8328016fbfb322ab5bfd10d8fc1a4e4b736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5245672_95ac636e",
         "filename": "appengine/findit/model/proto/findit.proto",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-05T23:56:27Z",
       "side": 1,
       "message": "Do you see adding more fields to this message in the future?\n\nsame logic here again: the message is already about analysis, so this looks redundant to me personally. not a big deal though",
+      "range": {
+        "startLine": 68,
+        "startChar": 28,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "d1a9e8328016fbfb322ab5bfd10d8fc1a4e4b736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9646324d_6cc04f40",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T19:08:27Z",
+      "side": 1,
+      "message": "Yes, I think we\u0027ll probably add to this in the future.",
+      "parentUuid": "f5245672_95ac636e",
       "range": {
         "startLine": 68,
         "startChar": 28,
@@ -68,6 +116,30 @@
       "revId": "d1a9e8328016fbfb322ab5bfd10d8fc1a4e4b736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0bf8a77_0111b368",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T19:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b562e5d2_c9084361",
+      "range": {
+        "startLine": 16,
+        "startChar": 11,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "d1a9e8328016fbfb322ab5bfd10d8fc1a4e4b736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
