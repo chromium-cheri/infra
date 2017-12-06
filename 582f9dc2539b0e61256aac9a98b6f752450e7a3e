@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99202c50_79c06275",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T19:33:21Z",
+      "side": 1,
+      "message": "Please provide some better context on this cl here.",
+      "revId": "582f9dc2539b0e61256aac9a98b6f752450e7a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "594c9239_a2ec84a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T19:33:21Z",
+      "side": 1,
+      "message": "80 Char limit? Might want to pay special attention to the description here since the cl is so large.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 93
+      },
+      "revId": "582f9dc2539b0e61256aac9a98b6f752450e7a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
