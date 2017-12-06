@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "55311d10_daf12dad",
+        "filename": "appengine/findit/libs/structured_object.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-06T19:44:27Z",
+      "side": 1,
+      "message": "We should prefix such metadata attribute with \"_\" as I commented; otherwise it becomes a defined attribute and causes troubles like such errors:\n\nAssertionError: services.parameters.BaseSubFailure._dynamic_definitions not defined in TestFailedStep\n\nTypeError: issubclass() arg 1 must be a class",
+      "parentUuid": "2a7a4ad8_849cd574",
+      "range": {
+        "startLine": 200,
+        "startChar": 11,
+        "endLine": 200,
+        "endChar": 47
+      },
+      "revId": "2565265883f6bb6f4a605a9e663e80fd8b75c5e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc8e19de_b3c7bfed",
         "filename": "appengine/findit/libs/structured_object.py",
         "patchSetId": 3
