@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c3dd336_a7d09eff",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-06T22:40:13Z",
+      "side": 1,
+      "message": "nit: Is it possible to use full names for these variables? e.g. required_type, error, etc?",
+      "range": {
+        "startLine": 271,
+        "startChar": 6,
+        "endLine": 271,
+        "endChar": 14
+      },
+      "revId": "8ac75dac0d01be5e9357c331b6b852a108d8d081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
