@@ -1122,6 +1122,30 @@
     },
     {
       "key": {
+        "uuid": "9f5ac9cd_1f215576",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-06T16:28:23Z",
+      "side": 1,
+      "message": "To be clear, all build data will be accessible in BQ *eventually* once the LUCI migration is complete.",
+      "parentUuid": "fa50fe5e_e8b40578",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "35507371e4b39e607fc5d02addaf5a01179a242b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47b9f404_8a7cdc16",
         "filename": "appengine/findit/model/proto/test_analysis.proto",
         "patchSetId": 7

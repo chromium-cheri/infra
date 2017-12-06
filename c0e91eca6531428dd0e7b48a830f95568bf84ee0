@@ -34,6 +34,24 @@
       "revId": "c0e91eca6531428dd0e7b48a830f95568bf84ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05788816_1a8ac715",
+        "filename": "appengine/findit/model/proto/__init__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-06T16:28:23Z",
+      "side": 0,
+      "message": "Something like this: https://plx.corp.google.com/#/table/chrome_infra::completed_builds/schema\n\nMaybe it\u0027s not needed? It seems like we have some discoverability issues though. What I mean by that is people are asking me what data we have in BigQuery, where schemas are, etc. That could also be a laziness or documentation issue though. Maybe instead we could keep documentation of the schema in a markdown file in bqschemaupdater and have bqschemaupdater automatically update it when run?",
+      "parentUuid": "bd0238e7_4795110e",
+      "revId": "c0e91eca6531428dd0e7b48a830f95568bf84ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
