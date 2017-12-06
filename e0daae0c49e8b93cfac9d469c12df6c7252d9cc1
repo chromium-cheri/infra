@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "028e1e81_e87a2ba0",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-12-06T21:23:02Z",
+      "side": 1,
+      "message": "This should be \u0027Submit a job to ML Engine which trains and uploads...\u0027",
+      "revId": "e0daae0c49e8b93cfac9d469c12df6c7252d9cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73091e7c_2dc71d97",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-12-06T21:23:02Z",
+      "side": 1,
+      "message": "This works too: \u0027spam_training_%d\u0027 % time.time()",
+      "revId": "e0daae0c49e8b93cfac9d469c12df6c7252d9cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0514689b_939993c0",
         "filename": "appengine/monorail/features/spamtraining.py",
         "patchSetId": 7
