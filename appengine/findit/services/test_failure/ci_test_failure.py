@@ -108,7 +108,7 @@ def _UpdateFirstFailureInfoForStep(current_build_number, failed_step):
   """Updates first_failure etc. for the step after the check for tests."""
   earliest_test_first_failure = current_build_number
   earliest_test_last_pass = current_build_number - 1
-  for failed_test in failed_step['tests'].itervalues():
+  for failed_test in (failed_step.get('tests') or {}).itervalues():
     # Iterates through all failed tests to prepare data for step level update.
     if not failed_test.get('last_pass'):
       # The test failed throughout checking range,
@@ -139,7 +139,7 @@ def _UpdateFirstFailureOnTestLevel(master_name, builder_name,
   if failed_step.get('last_pass'):
     farthest_first_failure = failed_step['last_pass'] + 1
 
-  unfinished_tests = failed_step['tests'].keys()
+  unfinished_tests = (failed_step.get('tests') or {}).keys()
   for build_number in range(current_build_number - 1,
                             max(farthest_first_failure - 1, 0), -1):
     # Checks back until farthest_first_failure or build 1, don't use build 0

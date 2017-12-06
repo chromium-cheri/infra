@@ -88,7 +88,7 @@ def _GetStepsAndTests(failed_steps):
     return failed_steps_and_tests
 
   for step_name, step in failed_steps.iteritems():
-    for test_name in step.get('tests', [None]):
+    for test_name in (step.get('tests') or {}):
       failed_steps_and_tests.append([step_name, test_name])
 
   return sorted(failed_steps_and_tests)
@@ -208,7 +208,7 @@ def NeedANewTestTryJob(master_name,
 
 def _GetLastPassTest(build_number, failed_steps):
   for step_failure in failed_steps.itervalues():
-    for test_failure in step_failure.get('tests', {}).itervalues():
+    for test_failure in (step_failure.get('tests') or {}).itervalues():
       if (test_failure['first_failure'] == build_number and
           test_failure.get('last_pass') is not None):
         return test_failure['last_pass']
@@ -257,7 +257,7 @@ def GetReliableTests(master_name, builder_name, build_number, failure_info):
   task_results = {}
   for step_name, step_failure in failure_info['failed_steps'].iteritems():
     if not ci_test_failure.AnyTestHasFirstTimeFailure(
-        step_failure.get('tests', {}), build_number):
+        (step_failure.get('tests') or {}), build_number):
       continue
     task = WfSwarmingTask.Get(master_name, builder_name, build_number,
                               step_name)
@@ -376,7 +376,7 @@ def FindCulpritForEachTestFailure(result):
 def UpdateCulpritMapWithCulpritInfo(culprit_map, culprits):
   """Fills in commit_position and review url for each failed rev in map."""
   for step_culprit in culprit_map.values():
-    for test_culprit in step_culprit.get('tests', {}).values():
+    for test_culprit in (step_culprit.get('tests') or {}).values():
       test_revision = test_culprit['revision']
       test_culprit.update(culprits[test_revision])
 
@@ -386,7 +386,7 @@ def GetCulpritDataForTest(culprit_map):
   culprit_data = {}
   for step, step_culprit in culprit_map.iteritems():
     culprit_data[step] = {}
-    for test, test_culprit in step_culprit['tests'].iteritems():
+    for test, test_culprit in (step_culprit.get('tests') or {}).iteritems():
       culprit_data[step][test] = test_culprit['revision']
   return culprit_data
 
