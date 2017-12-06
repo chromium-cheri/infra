@@ -3,13 +3,19 @@
 # found in the LICENSE file.
 
 from google.appengine.ext import ndb
+
 from common.findit_http_client import FinditHttpClient
+
 from gae_libs.pipelines import GeneratorPipeline
 from gae_libs.pipelines import SynchronousPipeline
+
 from libs.structured_object import StructuredObject
+
 from pipelines.flake_failure.run_flake_try_job_pipeline import (
     RunFlakeTryJobPipeline)
-from services.parameters import RunFlakeTryJobParameters
+
+from services.flake_failure import flake_try_job
+
 from waterfall import build_util
 from waterfall import swarming_util
 
@@ -87,10 +93,10 @@ class GetIsolateShaForCommitPositionPipeline(GeneratorPipeline):
       yield GetIsolateShaForBuildPipeline(get_build_sha_parameters)
     else:
       # The requested commit position needs to be compiled.
-      run_flake_try_job_parameters = self.CreateInputObjectInstance(
-          RunFlakeTryJobParameters,
-          analysis_urlsafe_key=parameters.analysis_urlsafe_key,
-          revision=parameters.revision,
-          flake_cache_name=None,
-          dimensions=[])
+      run_flake_try_job_parameters = (
+          flake_try_job.CreateRunFlakeTryJobPipelineParameters(
+              analysis_urlsafe_key=parameters.analysis_urlsafe_key,
+              revision=parameters.revision,
+              flake_cache_name=None,
+              dimensions=[]))
       yield RunFlakeTryJobPipeline(run_flake_try_job_parameters)
