@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5165ae25_eebb71de",
+        "filename": "go/src/infra/appengine/test-results/frontend/static/dashboards/flakiness_dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2017-12-06T06:10:29Z",
+      "side": 1,
+      "message": "You can remove this cc list, I\u0027ve just added you to the auto-cc list for the component (and made you an admin)",
+      "range": {
+        "startLine": 37,
+        "startChar": 174,
+        "endLine": 37,
+        "endChar": 247
+      },
+      "revId": "1bdf307b2c816eef4a57e62e63d02cf2873ec58b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
