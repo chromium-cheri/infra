@@ -170,14 +170,6 @@ class IdentifyTestTryJobCulpritParameters(StructuredObject):
   result = TestTryJobResult
 
 
-class RunFlakeTryJobParameters(StructuredObject):
-  """Input for RunFlakeTryJobPipeline to compile and isolate only."""
-  analysis_urlsafe_key = basestring
-  revision = basestring
-  flake_cache_name = basestring
-  dimensions = list
-
-
 # Structured objects related to failure info.
 class FailureInfoBuild(StructuredObject):
   blame_list = list
@@ -368,3 +360,28 @@ class TestHeuristicResult(TypedDict):
 class TestHeuristicAnalysisOutput(StructuredObject):
   failure_info = TestFailureInfo
   heuristic_result = TestHeuristicResult
+
+
+class RunFlakeTryJobParameters(StructuredObject):
+  analysis_urlsafe_key = basestring
+  revision = basestring
+  flake_cache_name = basestring
+  dimensions = list
+  urlsafe_try_job_key = basestring
+
+
+class FlakeTryJobReport(StructuredObject):
+  isolated_tests = basestring
+  metadata = dict
+  previously_cached_revision = basestring
+  previously_checked_out_revision = basestring
+
+  # Legacy field returned in try job results.
+  # TODO(crbug.com/786518): Remove after switching to merged pipeline.
+  result = dict
+
+
+class FlakeTryJobResult(StructuredObject):
+  url = basestring
+  try_job_id = basestring
+  report = FlakeTryJobReport
