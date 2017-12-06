@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "09e6b973_d9f3415f",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-06T21:35:12Z",
+      "side": 1,
+      "message": "Whoops! Good catch",
+      "parentUuid": "028e1e81_e87a2ba0",
+      "revId": "e0daae0c49e8b93cfac9d469c12df6c7252d9cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73091e7c_2dc71d97",
         "filename": "appengine/monorail/features/spamtraining.py",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "e0daae0c49e8b93cfac9d469c12df6c7252d9cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "624d964f_c5e3e519",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-06T21:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73091e7c_2dc71d97",
+      "revId": "e0daae0c49e8b93cfac9d469c12df6c7252d9cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
