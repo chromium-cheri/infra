@@ -22,6 +22,29 @@
       "revId": "8ac75dac0d01be5e9357c331b6b852a108d8d081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ebc1438_76da1659",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:23:26Z",
+      "side": 1,
+      "message": "Is this value for required presence of keys?\n\nIs there any way to indicate that requirement on a key by key basis?\n\nMight want to add a bit of documentation for people adding to the config.",
+      "range": {
+        "startLine": 304,
+        "startChar": 30,
+        "endLine": 304,
+        "endChar": 34
+      },
+      "revId": "8ac75dac0d01be5e9357c331b6b852a108d8d081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
