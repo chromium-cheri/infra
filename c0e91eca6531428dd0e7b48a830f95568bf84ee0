@@ -52,6 +52,24 @@
       "revId": "c0e91eca6531428dd0e7b48a830f95568bf84ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc311f86_ee47d90d",
+        "filename": "appengine/findit/model/proto/__init__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-06T16:37:17Z",
+      "side": 0,
+      "message": "i agree that tables should be discoverable and I believe the solution can be less invasive.\n\ndoesn\u0027t https://bigquery.cloud.google.com/table/chrome-infra-events:aggregated.cq_attempts?tab\u003ddetails\ncover what we want from https://plx.corp.google.com/#/table/chrome_infra::completed_builds/schema\n?\n\nwe can update bqschemaupdater to include path to the proto file in the table description, so it shows up in \nhttps://bigquery.cloud.google.com/table/chrome-infra-events:aggregated.cq_attempts?tab\u003ddetails\n\na list of tables could be in a markdown file indeed. We don\u0027t have to list schemas in that file, only links to bq table (https://bigquery.cloud.google.com/table/chrome-infra-events:aggregated.cq_attempts) and high-level description (that does not change and so does not need to be updated by bqschemaupdater)",
+      "parentUuid": "05788816_1a8ac715",
+      "revId": "c0e91eca6531428dd0e7b48a830f95568bf84ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
