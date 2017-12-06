@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "171be198_005e5e0a",
+        "filename": "go/src/infra/appengine/test-results/frontend/static/dashboards/flakiness_dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2017-12-06T02:28:47Z",
+      "side": 1,
+      "message": "Can you make this a publicly accessible URL for non-Googler chromium devs?",
+      "range": {
+        "startLine": 37,
+        "startChar": 33,
+        "endLine": 37,
+        "endChar": 80
+      },
+      "revId": "0c1986158b949f7d2776d0e38f0a992ea9418406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
