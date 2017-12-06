@@ -1,0 +1,412 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7722393_786297b3",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "Try to remove this? I don\u0027t think a constructor really has a place for pipelines. I think it will do what you want it to implicitly.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 25
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8719419c_c4365c4c",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "Add line above\n\nassert run_try_job_params.analysis_urlsafe_key",
+      "range": {
+        "startLine": 60,
+        "startChar": 31,
+        "endLine": 60,
+        "endChar": 69
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdcda1d8_9ee664f5",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "crbug.com/...",
+      "range": {
+        "startLine": 80,
+        "startChar": 13,
+        "endLine": 80,
+        "endChar": 25
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "312cf689_14cc9aee",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "Are you sure about this calculation?\n\nI read it as (hours * 60 + 10 hours) * 60. \n\nProbably a typo here.",
+      "range": {
+        "startLine": 94,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 61
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c55eb9a_dd549d3c",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "I don\u0027t think we should call this method directly.\n\nLet\u0027s see what Shuotao thinks about this one.",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 53
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad3e50ed_519a586e",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "Isn\u0027t this a no-op? All this stuff will be logged when a retry exception occurs anyways.",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 75
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c945c6bf_68c8ea89",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "Follow naming scheme DelayCallback.",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fce06625_bc928094",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "I would add some more logging to this function in general.",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 18
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff95da14_3a450816",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "Use\n# Unused argument - pylint: disable\u003dW0613\nif you don\u0027t plan on using them?",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 60
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f71d785_c295bf2d",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "Why are you doing this check?\n\nAren\u0027t you passing a json encoded thing here every time?",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 38
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f22d92_5cf94a9a",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "This looks suspicious to me. Why are you getting the first element here? What if this returns none or an empty list?",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 65
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd7320ed_2efd07ab",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "Isn\u0027t this a no-op? All this stuff will be logged when a retry exception occurs anyways.",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 75
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56097b40_e2b8fa4f",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "this isn\u0027t an else if because you\u0027re returning in the previous",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 52
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cf339a2_852410bb",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "this isn\u0027t an else because you\u0027re returning in the above two ifs.",
+      "range": {
+        "startLine": 156,
+        "startChar": 3,
+        "endLine": 156,
+        "endChar": 9
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5073cb7_39f6f8b7",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "Thought we were going to avoid this?",
+      "range": {
+        "startLine": 165,
+        "startChar": 32,
+        "endLine": 165,
+        "endChar": 50
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa567a8d_6df2a383",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "Do some logging here if it\u0027s useful?",
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3304180_dff84325",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "I would suggest keeping trivial parts of execution in the pipeline itself.",
+      "range": {
+        "startLine": 277,
+        "startChar": 4,
+        "endLine": 277,
+        "endChar": 42
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d166184_ad54e8ba",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-06T23:12:28Z",
+      "side": 1,
+      "message": "Use the instance function of CreateInputObjectInstance instead of the module-level function.",
+      "range": {
+        "startLine": 289,
+        "startChar": 2,
+        "endLine": 295,
+        "endChar": 48
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
