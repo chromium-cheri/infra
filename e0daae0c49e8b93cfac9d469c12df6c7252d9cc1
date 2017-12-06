@@ -16,6 +16,24 @@
       "revId": "e0daae0c49e8b93cfac9d469c12df6c7252d9cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c92439eb_5733b555",
+        "filename": "appengine/monorail/features/spamtraining.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-06T21:20:57Z",
+      "side": 1,
+      "message": "Done; Yes, it should: https://mail.python.org/pipermail/python-dev/2005-September/056846.html",
+      "parentUuid": "0514689b_939993c0",
+      "revId": "e0daae0c49e8b93cfac9d469c12df6c7252d9cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
