@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f0b6192_1ee0e62c",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-06T22:02:12Z",
+      "side": 1,
+      "message": "nit: \"actions\"? since it is repeated now. It would be consistent with L23",
+      "range": {
+        "startLine": 35,
+        "startChar": 33,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "9e82893a286ce03728392e14ee8cafacd6c66fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
