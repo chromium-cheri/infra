@@ -99,6 +99,9 @@ class MockCrashAnalysis(CrashAnalysis):  # pragma: no cover
   def client_id(self):
     return 'mock_client'
 
+  def ToCrashReport(self):
+    return None
+
 
 class MockChangelistClassifier(object):  # pragma: no cover
 
