@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e6306b9f_f7e3e7ef",
+        "filename": "infra/tools/dockerbuild/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-07T16:37:39Z",
+      "side": 1,
+      "message": "Oh sorry this was just some debugging junk. Don\u0027t copy this :P",
+      "parentUuid": "69e9fa16_b6212ca6",
+      "revId": "011b1fad4cd3c22941072ce8490c1da0c71c2d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07cf0e99_1870b1b2",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-12-07T15:58:31Z",
       "side": 1,
       "message": "Using revision as opposed to package version is inconsistent with the other wheels we build, although I can see the benefits. Curious to hear what Robbie thinks since he seems to be owning this are these days.",
+      "revId": "011b1fad4cd3c22941072ce8490c1da0c71c2d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46411104_485086ea",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-07T16:37:39Z",
+      "side": 1,
+      "message": "Well, the other packages are things that are formally versioned at pypi. In this case, there is no formal version, so we get to pick one.\n\nWe can either assign a version manually (I think what you were doing in your CL) or use the Git commit to identify the revision (what I\u0027m doing here). I don\u0027t really care, I just opted for Git commit b/c that\u0027s how we revision most of the other stuff that comes out of Git repos.",
+      "parentUuid": "07cf0e99_1870b1b2",
       "revId": "011b1fad4cd3c22941072ce8490c1da0c71c2d74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
