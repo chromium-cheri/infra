@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0abad03b_46266534",
+        "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-07T20:49:08Z",
+      "side": 1,
+      "message": "RedefineClassifierIfLargeRegressionRange?",
+      "range": {
+        "startLine": 161,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 42
+      },
+      "revId": "508a003493d55d8a16342c2be0213b579e6a2063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "110c0e9c_d1e315b1",
+        "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-07T20:49:08Z",
+      "side": 1,
+      "message": "regression ranges",
+      "range": {
+        "startLine": 162,
+        "startChar": 28,
+        "endLine": 162,
+        "endChar": 37
+      },
+      "revId": "508a003493d55d8a16342c2be0213b579e6a2063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cb80396_df8f0416",
+        "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-07T20:49:08Z",
+      "side": 1,
+      "message": "Join two sentences with a comma",
+      "range": {
+        "startLine": 165,
+        "startChar": 73,
+        "endLine": 165,
+        "endChar": 0
+      },
+      "revId": "508a003493d55d8a16342c2be0213b579e6a2063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2da820ed_c3af1389",
+        "filename": "appengine/predator/app/common/predator_for_clusterfuzz.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-07T20:49:08Z",
+      "side": 1,
+      "message": "Crash identifiers",
+      "range": {
+        "startLine": 192,
+        "startChar": 17,
+        "endLine": 192,
+        "endChar": 28
+      },
+      "revId": "508a003493d55d8a16342c2be0213b579e6a2063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
