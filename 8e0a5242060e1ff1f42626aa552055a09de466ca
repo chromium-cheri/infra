@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "95527b5c_4f73b715",
+        "filename": "luci-notify.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-12-07T00:32:36Z",
+      "side": 1,
+      "message": "Not sure, it was in the original i think",
+      "parentUuid": "2abe3486_8876e1ba",
+      "revId": "8e0a5242060e1ff1f42626aa552055a09de466ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4375382f_59500d36",
         "filename": "luci-notify.cfg",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "8e0a5242060e1ff1f42626aa552055a09de466ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7212081f_a4464f0a",
+        "filename": "luci-notify.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2017-12-07T00:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4375382f_59500d36",
+      "range": {
+        "startLine": 8,
+        "startChar": 38,
+        "endLine": 8,
+        "endChar": 47
+      },
+      "revId": "8e0a5242060e1ff1f42626aa552055a09de466ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
