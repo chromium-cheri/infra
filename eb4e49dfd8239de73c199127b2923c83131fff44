@@ -22,6 +22,30 @@
       "revId": "eb4e49dfd8239de73c199127b2923c83131fff44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd36e937_c3c55d73",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-app/som-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-12-07T05:11:44Z",
+      "side": 1,
+      "message": "Ack. Glad it feels nice! :)",
+      "parentUuid": "ad2d250c_7c1842a6",
+      "range": {
+        "startLine": 127,
+        "startChar": 12,
+        "endLine": 127,
+        "endChar": 26
+      },
+      "revId": "eb4e49dfd8239de73c199127b2923c83131fff44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
