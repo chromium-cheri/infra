@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1b3f707_d950b0ff",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-07T23:09:16Z",
+      "side": 1,
+      "message": "if you put this file to \"findit\" package too, you don\u0027t have to spell \"findit.\" everywhere",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 9
+      },
+      "revId": "752fa3b4bbc203f36ee0cc6619d3562355037766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "810fe086_460f070b",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-07T23:09:16Z",
+      "side": 1,
+      "message": "strictly speaking, \"confidence\" does not make sense in a concept \"commit\". It does in \"culprit\" though. Consider renaming Commit message to Culprit or moving confidence to a separate message \"Culprit\" that contains \"Commit\".",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "752fa3b4bbc203f36ee0cc6619d3562355037766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
