@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "66916a59_da1906c9",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-07T07:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c3dd336_a7d09eff",
+      "range": {
+        "startLine": 271,
+        "startChar": 6,
+        "endLine": 271,
+        "endChar": 14
+      },
+      "revId": "8ac75dac0d01be5e9357c331b6b852a108d8d081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ebc1438_76da1659",
         "filename": "appengine/findit/handlers/config.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "8ac75dac0d01be5e9357c331b6b852a108d8d081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43e9c848_1832d2b5",
+        "filename": "appengine/findit/handlers/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-07T07:18:06Z",
+      "side": 1,
+      "message": "This means action_settings itself is required.\n\nEvery key below is required as well because the required bool is omitted and defaults to True.\n\nI\u0027ve added some docco",
+      "parentUuid": "3ebc1438_76da1659",
+      "range": {
+        "startLine": 304,
+        "startChar": 30,
+        "endLine": 304,
+        "endChar": 34
+      },
+      "revId": "8ac75dac0d01be5e9357c331b6b852a108d8d081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
