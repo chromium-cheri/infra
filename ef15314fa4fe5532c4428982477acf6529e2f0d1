@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "190746d4_d8280d68",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-12-07T20:28:44Z",
+      "side": 1,
+      "message": "mostly unrelated observation: this is not a unique pool reference, since the bucket config still has freedom to modify swarming service URL. So it we happen to have identically named pools on different Swarming services, cr-buildbucket provides no isolation between them.",
+      "range": {
+        "startLine": 315,
+        "startChar": 24,
+        "endLine": 315,
+        "endChar": 49
+      },
+      "revId": "ef15314fa4fe5532c4428982477acf6529e2f0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b596bea2_f4a0290c",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-12-07T20:28:44Z",
+      "side": 1,
+      "message": "is there a test for this?",
+      "range": {
+        "startLine": 220,
+        "startChar": 6,
+        "endLine": 221,
+        "endChar": 73
+      },
+      "revId": "ef15314fa4fe5532c4428982477acf6529e2f0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
