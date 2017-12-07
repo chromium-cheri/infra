@@ -227,6 +227,8 @@ history.History.prototype = {
             newState[key] = queryParamsAsState[key];
         }
 
+        breakpoint;
+
         // Note: We use window.location.hash rather that window.location.replace
         // because of bugs in Chrome where extra entries were getting created
         // when back button was pressed and full page navigation was occuring.
