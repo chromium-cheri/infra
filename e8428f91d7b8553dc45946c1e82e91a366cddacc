@@ -22,6 +22,30 @@
       "revId": "e8428f91d7b8553dc45946c1e82e91a366cddacc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f91854e2_60443031",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-07T23:33:33Z",
+      "side": 0,
+      "message": "this CL intends to remove \"a flattened builder MUST define pool dimensions\" requirement, unless I misunderstood you.",
+      "parentUuid": "0e9cf8a6_14283d16",
+      "range": {
+        "startLine": 225,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 40
+      },
+      "revId": "e8428f91d7b8553dc45946c1e82e91a366cddacc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

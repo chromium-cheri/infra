@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cd728e02_845bfd73",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-07T23:33:33Z",
+      "side": 1,
+      "message": "buildbucket is not trying to force isolation. This CL only adds a default pool name, but happily accepts a user-defined one too",
+      "parentUuid": "190746d4_d8280d68",
+      "range": {
+        "startLine": 315,
+        "startChar": 24,
+        "endLine": 315,
+        "endChar": 49
+      },
+      "revId": "ef15314fa4fe5532c4428982477acf6529e2f0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b596bea2_f4a0290c",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "ef15314fa4fe5532c4428982477acf6529e2f0d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2b334b3_f2cb89ea",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-07T23:33:33Z",
+      "side": 1,
+      "message": "yes (there is no `nocover`): swarming_test.py:833",
+      "parentUuid": "b596bea2_f4a0290c",
+      "range": {
+        "startLine": 220,
+        "startChar": 6,
+        "endLine": 221,
+        "endChar": 73
+      },
+      "revId": "ef15314fa4fe5532c4428982477acf6529e2f0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
