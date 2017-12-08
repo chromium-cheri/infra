@@ -69,6 +69,24 @@
       "revId": "011b1fad4cd3c22941072ce8490c1da0c71c2d74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbfda5dc_ea211b68",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-12-08T19:21:51Z",
+      "side": 1,
+      "message": "I\u0027m conflicted on this :D\n\nOn one hand, short version numbers are nice. They\u0027re short. They look like numbers. We can tag the git version in cipd.\n\nOn the other hand, they\u0027re incredibly imprecise; we don\u0027t have strong discipline about bumping them, and so many different git commits can all be \"the same version\". This is dangerous, as it means that someone with checkout at git revision 100 who runs this script will package a different \"2.1\" version than someone who has a checkout at git revision 200 (assuming no one bumped the \"2.1\" number in setup.py, which is very possible).\n\nProbably the git revision is safer??? :/",
+      "parentUuid": "46411104_485086ea",
+      "revId": "011b1fad4cd3c22941072ce8490c1da0c71c2d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
