@@ -24,6 +24,10 @@ def is_internal(hostname):
 
 
 def start(hostname, root_dir):
+  if 'multibot' in hostname:
+    # Multibot slaves are initialized via puppet.
+    return
+
   host_url = 'https://chromium-swarm.appspot.com'
   if is_staging(hostname):
     host_url = 'https://chromium-swarm-dev.appspot.com'
