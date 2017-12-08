@@ -22,6 +22,30 @@
       "revId": "7403c4b697a1fafc1960f9fb671d3b6627c8c463",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dba5a2f1_ca4f8774",
+        "filename": "infra/tools/dockerbuild/markdown.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-08T22:55:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "affcb57b_d45a2da5",
+      "range": {
+        "startLine": 55,
+        "startChar": 35,
+        "endLine": 55,
+        "endChar": 41
+      },
+      "revId": "7403c4b697a1fafc1960f9fb671d3b6627c8c463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
