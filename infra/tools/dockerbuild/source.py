@@ -267,6 +267,22 @@ def _download_pypi_archive(fd, meta):
 Repository._DOWNLOAD_MAP['pypi_archive'] = _download_pypi_archive
 
 
+def _download_local_git(fd, meta):
+  basename = os.path.basename(meta)
+  with tarfile.open(mode='w:bz2', fileobj=fd) as tf:
+    tf.add(meta, arcname=basename)
+  return '%s.tar.bz2' % (basename,)
+
+
+def local_git_directory(name, version, path):
+  return Source(
+      name=name,
+      version=version,
+      download_type='local_git',
+      download_meta=path)
+Repository._DOWNLOAD_MAP['local_git'] = _download_local_git
+
+
 def pypi_sdist(name, version):
   """Defines a Source whose remote data is a PyPi source distribution."""
 
