@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c50f9692_999dc0a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-12-08T17:18:58Z",
+      "side": 1,
+      "message": "hooray, this confirms my analysis that CQ doesn\u0027t use these for anything except parent-\u003echild build detection, which is why this is noticed only now and only by V8.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "29a82b105e10ecb94e12cd43513c387a1f59bb9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
