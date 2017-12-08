@@ -7,6 +7,7 @@
 import os
 import re
 import sys
+import time
 
 import requests
 
@@ -24,6 +25,9 @@ def is_internal(hostname):
 
 
 def start(hostname, root_dir):
+  while 'multibot' in hostname:
+    time.sleep(300)  # multibot slaves are initialized via puppet
+
   host_url = 'https://chromium-swarm.appspot.com'
   if is_staging(hostname):
     host_url = 'https://chromium-swarm-dev.appspot.com'
