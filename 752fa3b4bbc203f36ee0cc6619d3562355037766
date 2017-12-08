@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "2c45b165_da4fdc6d",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-08T16:44:57Z",
+      "side": 1,
+      "message": "nit: is this revert auto submitted, or manually?\n\ne.g. findit created the revert and a sheriff submitted, or findit auto created and auto submitted? This is to differentiate between REVERT_CREATED which could have been a false positive or a fix was landed making the revert obsolete\n\nJust add a comment for which one, or if both are to be supported add one as REVERT_MANUALLY_SUBMITTED and REVERT_AUTO_SUBMITTED or something similar",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "752fa3b4bbc203f36ee0cc6619d3562355037766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8572ec14_4bcd7151",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-08T16:44:57Z",
+      "side": 1,
+      "message": "what\u0027s \"ref\"? Is it possible to use the full name for whatever it means? (or if it really is just called \"ref\" then it\u0027s fine to leave this)",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "752fa3b4bbc203f36ee0cc6619d3562355037766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "810fe086_460f070b",
         "filename": "appengine/findit/model/proto/findit.proto",
         "patchSetId": 13
