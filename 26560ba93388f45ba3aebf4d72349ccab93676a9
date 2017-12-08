@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c02d8aa4_d237fb3b",
+        "filename": "go/src/infra/tools/bugtemplate/templates/platform-admin-config.pb.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-08T22:58:21Z",
+      "side": 1,
+      "message": "please include a go link to this template, so that others know how to file another one",
+      "revId": "26560ba93388f45ba3aebf4d72349ccab93676a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bc69861_2f7a9ebf",
+        "filename": "go/src/infra/tools/bugtemplate/templates/platform-admin-config.pb.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-08T22:58:21Z",
+      "side": 1,
+      "message": "which one do you prefer in practice? maybe make them provide the one that is most convenient to you",
+      "range": {
+        "startLine": 12,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "26560ba93388f45ba3aebf4d72349ccab93676a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d57bd60_a0f21a39",
+        "filename": "go/src/infra/tools/bugtemplate/templates/platform-admin-config.pb.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-08T22:58:21Z",
+      "side": 1,
+      "message": "nice :D",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "26560ba93388f45ba3aebf4d72349ccab93676a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
