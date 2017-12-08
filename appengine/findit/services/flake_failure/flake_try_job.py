@@ -8,6 +8,8 @@ from common import exceptions
 from common.findit_http_client import FinditHttpClient
 from common.waterfall import failure_type
 
+from gae_libs.pipelines import CreateInputObjectInstance
+
 from libs import time_util
 
 from model.flake.flake_try_job import FlakeTryJob
@@ -15,6 +17,7 @@ from model.flake.flake_try_job_data import FlakeTryJobData
 from model.flake.master_flake_analysis import DataPoint
 
 from services import try_job as try_job_service
+from services.parameters import RunFlakeTryJobParameters
 
 from waterfall import swarming_util
 from waterfall import waterfall_config
@@ -239,11 +242,12 @@ def GetBuildProperties(master_name,
 
 
 @ndb.transactional
-def CreateTryJobData(build_id, try_job_key, urlsafe_analysis_key):
+def CreateTryJobData(build_id, try_job_key, urlsafe_analysis_key, runner_id):
   try_job_data = FlakeTryJobData.Create(build_id)
   try_job_data.created_time = time_util.GetUTCNow()
   try_job_data.try_job_key = try_job_key
   try_job_data.analysis_key = ndb.Key(urlsafe=urlsafe_analysis_key)
+  try_job_data.runner_id = runner_id
   try_job_data.put()
 
 
@@ -255,6 +259,40 @@ def UpdateTryJob(master_name, builder_name, canonical_step_name, test_name,
   try_job.try_job_ids.append(build_id)
   try_job.put()
   return try_job
+
+
+@ndb.transactional
+def _GetTryJob(master_name, builder_name, step_name, test_name, revision):
+  """Ensures a FlakeTryJob exists for the configuration and returns it."""
+  try_job = FlakeTryJob.Get(master_name, builder_name, step_name, test_name,
+                            revision)
+  if not try_job:
+    try_job = FlakeTryJob.Create(master_name, builder_name, step_name,
+                                 test_name, revision)
+    try_job.put()
+
+  return try_job
+
+
+def CreateRunFlakeTryJobPipelineParameters(
+    analysis_urlsafe_key, flake_cache_name, dimensions, revision):
+  """Creates an input object for running a flake try job."""
+  analysis = ndb.Key(urlsafe=analysis_urlsafe_key).get()
+  assert analysis
+
+  master_name = analysis.master_name
+  builder_name = analysis.builder_name
+  step_name = analysis.canonical_step_name
+  test_name = analysis.test_name
+  try_job = _GetTryJob(master_name, builder_name, step_name, test_name,
+                       revision)
+  return CreateInputObjectInstance(
+      RunFlakeTryJobParameters,
+      analysis_urlsafe_key=analysis_urlsafe_key,
+      revision=revision,
+      flake_cache_name=flake_cache_name,
+      dimensions=dimensions,
+      urlsafe_try_job_key=try_job.key.urlsafe())
 
 
 def ScheduleFlakeTryJob(parameters, pipeline_id):
@@ -294,6 +332,7 @@ def ScheduleFlakeTryJob(parameters, pipeline_id):
 
   # Create a corresponding FlakeTryJobData entity to capture as much metadata as
   # early as possible.
-  CreateTryJobData(build_id, try_job.key, parameters.analysis_urlsafe_key)
+  CreateTryJobData(build_id, try_job.key, parameters.analysis_urlsafe_key,
+                   pipeline_id)
 
   return build_id

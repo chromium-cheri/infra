@@ -66,6 +66,7 @@ class ScheduleFlakeTryJobPipeline(BasePipeline):
 
     # Create a corresponding Flake entity to capture as much metadata as early
     # as possible.
-    flake_try_job.CreateTryJobData(build_id, try_job.key, urlsafe_analysis_key)
+    flake_try_job.CreateTryJobData(build_id, try_job.key, urlsafe_analysis_key,
+                                   self.pipeline_id)
 
     return build_id

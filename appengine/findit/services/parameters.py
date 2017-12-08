@@ -5,12 +5,13 @@
     * pipeline inputs and outputs
     * Parameters for service functions."""
 
-from libs.structured_object import StructuredObject, TypedDict, TypedList
+from libs.structured_object import StructuredObject
+from libs.structured_object import TypedDict
+from libs.structured_object import TypedList
 
 
 class BuildKey(StructuredObject):
   """Key to a build, an analysis or a try job."""
-
   # Use basestring to make the attribute to accept value of both type
   # str and unicode.
   master_name = basestring
@@ -164,8 +165,25 @@ class IdentifyTestTryJobCulpritParameters(StructuredObject):
 
 
 class RunFlakeTryJobParameters(StructuredObject):
-  """Input for RunFlakeTryJobPipeline to compile and isolate only."""
   analysis_urlsafe_key = basestring
   revision = basestring
   flake_cache_name = basestring
   dimensions = list
+  urlsafe_try_job_key = basestring
+
+
+class FlakeTryJobReport(StructuredObject):
+  isolated_tests = basestring
+  metadata = dict
+  previously_cached_revision = basestring
+  previously_checked_out_revision = basestring
+
+  # Legacy field returned in try job results.
+  # TODO(crbug.com/786518): Remove after switching to merged pipeline.
+  result = dict
+
+
+class FlakeTryJobResult(StructuredObject):
+  url = basestring
+  try_job_id = basestring
+  report = FlakeTryJobReport
