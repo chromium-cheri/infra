@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "d7f5c9db_63b5c146",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-08T16:49:37Z",
+      "side": 1,
+      "message": "\"ref\" is a standard name for git refs. I think the source of confusion is the lack of documentation, not short name. Perhaps it would be useful to elaborate that this is a git ref and give an example: refs/heads/master.",
+      "parentUuid": "8572ec14_4bcd7151",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "752fa3b4bbc203f36ee0cc6619d3562355037766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "810fe086_460f070b",
         "filename": "appengine/findit/model/proto/findit.proto",
         "patchSetId": 13
