@@ -1,6 +1,7 @@
 package client
 
 import (
+	"encoding/json"
 	"fmt"
 	"net/url"
 	"sync"
@@ -111,4 +112,147 @@ func GetTestResults(ctx context.Context) *testResults {
 		panic("No test-results client set in context")
 	}
 	return ret
+}
+
+// GetTestResultHistory returns the result history of a given test.
+func (trc *testResults) GetTestResultHistory(ctx context.Context, master, builderName, stepName string) (*BuilderTestHistory, error) {
+	v := url.Values{}
+	v.Add("master", master)
+	v.Add("builder", builderName)
+	v.Add("testtype", stepName)
+	v.Add("name", "results-small.json")
+
+	URL := fmt.Sprintf("%s/testfile?%s", trc.Host, v.Encode())
+
+	// This is ugly and inefficient, but it deals with how results-small.json
+	// has a top-level "version" property mixed in with a map of string to results structs.
+	res := map[string]interface{}{}
+	if code, err := trc.getJSON(ctx, URL, &res); err != nil {
+		logging.Errorf(ctx, "Error (%d) fetching test run history %s: %v", code, URL, err)
+		return nil, err
+	}
+	delete(res, "version")
+	br := map[string]*BuilderTestHistory{}
+	data, err := json.Marshal(res)
+	if err != nil {
+		return nil, err
+	}
+	err = json.Unmarshal(data, &br)
+	return br[builderName], err
+}
+
+type BuilderTestHistory struct {
+	BuildNumbers      []int64                       `json:"buildNumbers"`
+	ChromeRevision    []string                      `json:"chromeRevision"` // actually these look like commit positions in the live data.
+	SecondsSinceEpoch []int                         `json:"secondsSinceEpoch"`
+	Tests             map[string]*TestResultHistory `json:"tests"`
+	FailureMap        map[string]string             `json:"failure_map"`
+}
+
+func (br *BuilderTestHistory) IndexForRevision(rev string) (int, error) {
+	for i, val := range br.ChromeRevision {
+		if rev == val {
+			return i, nil
+		}
+	}
+
+	return -1, fmt.Errorf("revision not found: %v", rev)
+}
+
+func (br *BuilderTestHistory) IndexForBuildNum(buildNum int64) (int, error) {
+	for i, val := range br.BuildNumbers {
+		if buildNum == val {
+			return i, nil
+		}
+	}
+
+	return -1, fmt.Errorf("buildNumber not found: %d", buildNum)
+}
+
+func (br *BuilderTestHistory) ResultsAtRevision(testName, rev string) ([]string, error) {
+	idx, err := br.IndexForRevision(rev)
+	if err != nil {
+		return nil, err
+	}
+	return br.ResultsAtIndex(testName, idx)
+}
+
+// inclusive.
+func (br *BuilderTestHistory) ResultsForBuildRange(testName string, latest, earliest int64) ([]*BuildTestResults, error) {
+	startIdx, err := br.IndexForBuildNum(latest)
+	if err != nil {
+		return nil, err
+	}
+	endIdx, err := br.IndexForBuildNum(earliest)
+	if err != nil {
+		return nil, err
+	}
+
+	ret := []*BuildTestResults{}
+	for i := startIdx; i <= endIdx; i++ {
+		res, err := br.ResultsAtIndex(testName, i)
+		if err != nil {
+			return nil, err
+		}
+		ret = append(ret, &BuildTestResults{
+			ChromeRevision: br.ChromeRevision[i],
+			BuildNumber:    br.BuildNumbers[i],
+			Results:        res,
+		})
+	}
+	return ret, nil
+}
+
+// BuildTestResults represents the output of one test on one build.
+type BuildTestResults struct {
+	ChromeRevision string
+	BuildNumber    int64
+	Results        []string
+}
+
+func (br *BuilderTestHistory) ResultsAtBuildNum(testName string, buildNum int64) ([]string, error) {
+	idx, err := br.IndexForBuildNum(buildNum)
+	if err != nil {
+		return nil, err
+	}
+	return br.ResultsAtIndex(testName, idx)
+}
+
+func (br *BuilderTestHistory) ResultsAtIndex(testName string, idx int) ([]string, error) {
+	test, ok := br.Tests[testName]
+	if !ok {
+		return nil, fmt.Errorf("test name not found: %s", testName)
+	}
+
+	resultStr, err := test.ResultAt(idx)
+	if err != nil {
+		return nil, err
+	}
+
+	// Decode result string into result array.
+	res := []string{}
+	for _, c := range resultStr {
+		res = append(res, br.FailureMap[string(c)])
+	}
+
+	return res, err
+}
+
+type TestResultHistory struct {
+	Results [][]interface{} // RLE array of [count int, value string] arrays.
+	Times   [][]int
+}
+
+// ResultAt returns the test result at the given index in its history.
+func (trh *TestResultHistory) ResultAt(index int) (string, error) {
+	// Decode RLE of Results
+	for _, res := range trh.Results {
+		count := int(res[0].(float64))
+		index -= count
+		if index <= 0 {
+			return res[1].(string), nil
+		}
+	}
+
+	return "", fmt.Errorf("Index out of range: %d", index)
 }
