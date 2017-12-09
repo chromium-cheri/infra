@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23858b52_683ba863",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-09T01:53:48Z",
+      "side": 1,
+      "message": "nit: I think I fixed this upstream earlier this week? Might not be necessary anymore.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "3671c207c0c25e38f376a9d649bc83ba7a61a788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80a11d6a_575edbb3",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-09T01:53:48Z",
+      "side": 1,
+      "message": "The \"cipd_package\" function in this patch doesn\u0027t seem to take \"system\", unless I\u0027m missing something?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 38
+      },
+      "revId": "3671c207c0c25e38f376a9d649bc83ba7a61a788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fd63e90_9ecd432a",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-09T01:53:48Z",
+      "side": 1,
+      "message": "Consider just always defining this:\n\nself._version_fn \u003d version_fn or lambda _system: self._spec.version",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 33
+      },
+      "revId": "3671c207c0c25e38f376a9d649bc83ba7a61a788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3bdc42e_4065aa41",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-09T01:53:48Z",
+      "side": 1,
+      "message": "nit: don\u0027t in-place modify \"self._spec\"; instead, create a local value and modify that.\n\nAlso note that the \"and not\" clause is an error, as you use \"self.spec\" instead of \"self._spec\". However, using local \"spec\" will solve this. If you go with the always-define-version_fn approach, you can just make this:\n\nwheel \u003d Wheel(\n   spec\u003dself._spec._replace(version\u003dself._version_fn(system)),\n   ...)",
+      "range": {
+        "startLine": 236,
+        "startChar": 3,
+        "endLine": 237,
+        "endChar": 70
+      },
+      "revId": "3671c207c0c25e38f376a9d649bc83ba7a61a788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77764d44_d02d8bf8",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-09T01:53:48Z",
+      "side": 1,
+      "message": "The \"cipd_package\" function in this patch doesn\u0027t seem to take \"system\", unless I\u0027m missing something?",
+      "range": {
+        "startLine": 291,
+        "startChar": 52,
+        "endLine": 291,
+        "endChar": 58
+      },
+      "revId": "3671c207c0c25e38f376a9d649bc83ba7a61a788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f67d1706_4ccb5f5f",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-09T01:53:48Z",
+      "side": 1,
+      "message": "This is no longer the case, right?",
+      "range": {
+        "startLine": 378,
+        "startChar": 34,
+        "endLine": 378,
+        "endChar": 41
+      },
+      "revId": "3671c207c0c25e38f376a9d649bc83ba7a61a788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
