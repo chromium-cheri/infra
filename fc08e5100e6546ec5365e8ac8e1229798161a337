@@ -22,6 +22,30 @@
       "revId": "fc08e5100e6546ec5365e8ac8e1229798161a337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3001adf4_566b637e",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-12-11T21:21:54Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "a302502a_ed6f7f41",
+      "range": {
+        "startLine": 107,
+        "startChar": 75,
+        "endLine": 107,
+        "endChar": 76
+      },
+      "revId": "fc08e5100e6546ec5365e8ac8e1229798161a337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
