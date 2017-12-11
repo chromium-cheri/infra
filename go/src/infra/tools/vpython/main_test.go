@@ -24,8 +24,6 @@ import (
 	"go.chromium.org/luci/common/system/filesystem"
 	"go.chromium.org/luci/common/testing/testfs"
 
-	"go.chromium.org/luci/vpython"
-
 	"golang.org/x/net/context"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -47,7 +45,6 @@ func TestMain(t *testing.T) {
 
 	// Are we a spawned subprocess of TestMain?
 	env := environ.System()
-	env.Remove(vpython.EnvironmentStampPathENV)
 	if v := env.GetEmpty(testMainRunScriptENV); v != "" {
 		os.Exit(testMainRunDelegate(self, v))
 		return
