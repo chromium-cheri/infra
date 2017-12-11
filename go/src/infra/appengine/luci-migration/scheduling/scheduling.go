@@ -62,6 +62,7 @@ type Build struct {
 // OutputProperties is used for parsing Build.Output.Properties.
 type OutputProperties struct {
 	GotRevision string `json:"got_revision"`
+	DryRun      string `json:"dry_run,omitempty"`
 }
 
 // HandleNotification retries builds on LUCI.
@@ -109,6 +110,7 @@ func handleCompletedBuildbotBuild(c context.Context, build *Build, bbService *bb
 	// Prepare new build request.
 	newParamsJSON, err := setProps(build.ParametersJSON, map[string]interface{}{
 		"revision": (build.Output.Properties).(*OutputProperties).GotRevision,
+		"dry_run":  (build.Output.Properties).(*OutputProperties).DryRun,
 		// Mark the build as experimental, so it does not confuse users of Rietveld and Gerrit.
 		"category": "cq_experimental",
 	})
