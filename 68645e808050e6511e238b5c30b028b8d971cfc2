@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6436e65b_767b42c4",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-11T22:21:33Z",
+      "side": 1,
+      "message": "Use the instance version of CreateInputObjectInstance, not the module-level function.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 56
+      },
+      "revId": "68645e808050e6511e238b5c30b028b8d971cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25ca6b24_10f2ad04",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-11T22:21:33Z",
+      "side": 1,
+      "message": "Same as above, use the instance self.CreateInputObjectInstance (which means moving this back to the pipeline).",
+      "range": {
+        "startLine": 289,
+        "startChar": 2,
+        "endLine": 295,
+        "endChar": 48
+      },
+      "revId": "68645e808050e6511e238b5c30b028b8d971cfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
