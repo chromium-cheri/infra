@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7876b88_29e519dd",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_analyzer_stats.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-11T07:57:31Z",
+      "side": 1,
+      "message": "nit: 1-line summary, then more details in a separate line?",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 69
+      },
+      "revId": "2141a1019beebbcdfeb3d3bcc64b34daddb1ebf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fad02bb2_2baded5b",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_analyzer_stats.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-11T07:57:31Z",
+      "side": 1,
+      "message": "what?",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 28
+      },
+      "revId": "2141a1019beebbcdfeb3d3bcc64b34daddb1ebf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
