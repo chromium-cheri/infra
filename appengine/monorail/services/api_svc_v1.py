@@ -134,7 +134,8 @@ def monorail_api_method(
             'The requester has exceeded API quotas limit')
       except (usergroup_svc.GroupExistsException,
               config_svc.InvalidComponentNameException,
-              ratelimiter.ApiRateLimitExceeded) as e:
+              ratelimiter.ApiRateLimitExceeded,
+              oauth.InvalidOAuthTokenError) as e:
         approximate_http_status = 400
         raise endpoints.BadRequestException(str(e))
       except Exception as e:
