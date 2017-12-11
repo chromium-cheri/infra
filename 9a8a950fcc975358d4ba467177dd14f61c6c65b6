@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c32d3db_bd32f308",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-11T20:10:49Z",
+      "side": 1,
+      "message": "now we have multiple (3) reads from Output.Properties. Let\u0027s make a variable for this",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 49
+      },
+      "revId": "9a8a950fcc975358d4ba467177dd14f61c6c65b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
