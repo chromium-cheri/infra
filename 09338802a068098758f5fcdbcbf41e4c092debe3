@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c7fea50_f7dac151",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-12-11T17:38:41Z",
+      "side": 1,
+      "message": "Can you add to the CL description to say why this is the right kind of metric to use?",
+      "revId": "09338802a068098758f5fcdbcbf41e4c092debe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
