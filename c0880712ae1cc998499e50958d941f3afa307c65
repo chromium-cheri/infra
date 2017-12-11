@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d141d4ae_e720c6e7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/testresults.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-12-11T23:13:02Z",
+      "side": 1,
+      "message": "Nit: chronology",
+      "range": {
+        "startLine": 148,
+        "startChar": 61,
+        "endLine": 148,
+        "endChar": 70
+      },
+      "revId": "c0880712ae1cc998499e50958d941f3afa307c65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
