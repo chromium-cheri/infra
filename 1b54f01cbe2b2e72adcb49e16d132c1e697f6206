@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64f00bb2_86745ece",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-11T17:00:07Z",
+      "side": 1,
+      "message": "In my previous comment, I was referring to this commit: https://chromium.googlesource.com/infra/infra/+/7294ddb4b30fac802e2d653acd45ae5daa5a08a1\n\nThis effectively makes it so that if no \"wheels_re\" is specified, the regex \"^$\" (empty string) is tested, and will, of course, select nothing. Consequently, I don\u0027t think this \"if\" is needed at all.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18150489_4b1ee2fe",
+        "filename": "infra/tools/dockerbuild/markdown.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-11T17:00:07Z",
+      "side": 1,
+      "message": "I believe \"system\" is no longer used in this function. You fixed this in a few other places, but looks like you missed this one!",
+      "range": {
+        "startLine": 91,
+        "startChar": 16,
+        "endLine": 91,
+        "endChar": 45
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44f67246_a0365e6f",
+        "filename": "infra/tools/dockerbuild/runtime.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-11T17:00:07Z",
+      "side": 1,
+      "message": "I\u0027m not really a fan of including full STDOUT in the Exception message, since that can be really long/messy when dumped. Did you just add this for debugging?",
+      "range": {
+        "startLine": 39,
+        "startChar": 34,
+        "endLine": 39,
+        "endChar": 48
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9cdb2a6_0c68665f",
+        "filename": "infra/tools/dockerbuild/source.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-11T17:00:07Z",
+      "side": 1,
+      "message": "In the CL that I added, I named this function this way b/c it automatically probed the version from the associated Git repository. I think it\u0027s since change to not do that (here), but the function name still says \"_git\". I recommend renaming this and the blocks below to remove the \"_git\" suffix, e.g. maybe \"local_directory\" and \"_download_local_directory\"? I\u0027ll mark up other sites accordingly.\n\nSorry I should have updated this in the patch you copied this from, but I made that fairly quickly and forgot.",
+      "range": {
+        "startLine": 270,
+        "startChar": 19,
+        "endLine": 270,
+        "endChar": 23
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55757b85_c7cda019",
+        "filename": "infra/tools/dockerbuild/source.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-11T17:00:07Z",
+      "side": 1,
+      "message": "nit: local_directory",
+      "range": {
+        "startLine": 277,
+        "startChar": 4,
+        "endLine": 277,
+        "endChar": 23
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7612d676_85038b02",
+        "filename": "infra/tools/dockerbuild/source.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-11T17:00:07Z",
+      "side": 1,
+      "message": "nit: local_directory",
+      "range": {
+        "startLine": 281,
+        "startChar": 21,
+        "endLine": 281,
+        "endChar": 30
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32ff2884_49b700d4",
+        "filename": "infra/tools/dockerbuild/source.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-11T17:00:07Z",
+      "side": 1,
+      "message": "nit: local_directory",
+      "range": {
+        "startLine": 283,
+        "startChar": 26,
+        "endLine": 283,
+        "endChar": 35
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "847ce0be_5e029feb",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-11T17:00:07Z",
+      "side": 1,
+      "message": "Is this needed? This is sort of scary, since a CIPD tag with just a name will only be able to have one instance ever.",
+      "range": {
+        "startLine": 97,
+        "startChar": 47,
+        "endLine": 97,
+        "endChar": 77
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a668e476_75dff456",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-11T17:00:07Z",
+      "side": 1,
+      "message": "Are these used anywhere?",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 32
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb548cdc_6b716ed3",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-11T17:00:07Z",
+      "side": 1,
+      "message": "This won\u0027t work, since the function will be accepting \"system\" as an argument. Needs to be: \"(lambda _system: self._spec.version)\".",
+      "range": {
+        "startLine": 229,
+        "startChar": 38,
+        "endLine": 229,
+        "endChar": 45
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46653c25_8484c283",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2017-12-11T17:00:07Z",
+      "side": 1,
+      "message": "nit: local_directory",
+      "range": {
+        "startLine": 665,
+        "startChar": 17,
+        "endLine": 665,
+        "endChar": 36
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
