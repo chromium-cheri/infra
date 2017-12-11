@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f91591ef_14aedbe6",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-11T17:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64f00bb2_86745ece",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18150489_4b1ee2fe",
         "filename": "infra/tools/dockerbuild/markdown.py",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d45025f3_6b44274b",
+        "filename": "infra/tools/dockerbuild/markdown.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-11T17:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18150489_4b1ee2fe",
+      "range": {
+        "startLine": 91,
+        "startChar": 16,
+        "endLine": 91,
+        "endChar": 45
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44f67246_a0365e6f",
         "filename": "infra/tools/dockerbuild/runtime.py",
         "patchSetId": 9
@@ -59,6 +107,30 @@
       "writtenOn": "2017-12-11T17:00:07Z",
       "side": 1,
       "message": "I\u0027m not really a fan of including full STDOUT in the Exception message, since that can be really long/messy when dumped. Did you just add this for debugging?",
+      "range": {
+        "startLine": 39,
+        "startChar": 34,
+        "endLine": 39,
+        "endChar": 48
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe0f1c05_28c6674a",
+        "filename": "infra/tools/dockerbuild/runtime.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-11T17:10:52Z",
+      "side": 1,
+      "message": "Nope, I thought it was helpful. I can remove it if you prefer though.",
+      "parentUuid": "44f67246_a0365e6f",
       "range": {
         "startLine": 39,
         "startChar": 34,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ca7714b2_30c8b36a",
+        "filename": "infra/tools/dockerbuild/source.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-11T17:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9cdb2a6_0c68665f",
+      "range": {
+        "startLine": 270,
+        "startChar": 19,
+        "endLine": 270,
+        "endChar": 23
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55757b85_c7cda019",
         "filename": "infra/tools/dockerbuild/source.py",
         "patchSetId": 9
@@ -114,6 +210,30 @@
       "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e43a58b0_c7931ba6",
+        "filename": "infra/tools/dockerbuild/source.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-11T17:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55757b85_c7cda019",
+      "range": {
+        "startLine": 277,
+        "startChar": 4,
+        "endLine": 277,
+        "endChar": 23
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "8954bd8c_d1d9ca3b",
+        "filename": "infra/tools/dockerbuild/source.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-11T17:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7612d676_85038b02",
+      "range": {
+        "startLine": 281,
+        "startChar": 21,
+        "endLine": 281,
+        "endChar": 30
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32ff2884_49b700d4",
         "filename": "infra/tools/dockerbuild/source.py",
         "patchSetId": 9
@@ -160,6 +304,30 @@
       "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c8cbe6_0ed4db92",
+        "filename": "infra/tools/dockerbuild/source.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-11T17:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32ff2884_49b700d4",
+      "range": {
+        "startLine": 283,
+        "startChar": 26,
+        "endLine": 283,
+        "endChar": 35
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "6e04bd9b_792c4594",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-11T17:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "847ce0be_5e029feb",
+      "range": {
+        "startLine": 97,
+        "startChar": 47,
+        "endLine": 97,
+        "endChar": 77
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a668e476_75dff456",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 9
@@ -206,6 +398,30 @@
       "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "748bb220_ee862da1",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-11T17:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a668e476_75dff456",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 32
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "1bc59fce_2c6b4b4f",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-11T17:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb548cdc_6b716ed3",
+      "range": {
+        "startLine": 229,
+        "startChar": 38,
+        "endLine": 229,
+        "endChar": 45
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46653c25_8484c283",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 9
@@ -252,6 +492,30 @@
       "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a87dae6a_c8d8f0bf",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-11T17:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46653c25_8484c283",
+      "range": {
+        "startLine": 665,
+        "startChar": 17,
+        "endLine": 665,
+        "endChar": 36
+      },
+      "revId": "1b54f01cbe2b2e72adcb49e16d132c1e697f6206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
