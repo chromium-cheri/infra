@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a302502a_ed6f7f41",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2017-12-11T21:02:20Z",
+      "side": 1,
+      "message": "do we want to make this retries \u003d retries - 1, so this entire if statement works for any number of retries not just retries\u003d1?",
+      "range": {
+        "startLine": 107,
+        "startChar": 75,
+        "endLine": 107,
+        "endChar": 76
+      },
+      "revId": "fc08e5100e6546ec5365e8ac8e1229798161a337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
