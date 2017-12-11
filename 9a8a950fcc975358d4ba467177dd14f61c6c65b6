@@ -22,6 +22,30 @@
       "revId": "9a8a950fcc975358d4ba467177dd14f61c6c65b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9176360_186eda98",
+        "filename": "go/src/infra/appengine/luci-migration/scheduling/scheduling.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-12-11T20:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c32d3db_bd32f308",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 49
+      },
+      "revId": "9a8a950fcc975358d4ba467177dd14f61c6c65b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
