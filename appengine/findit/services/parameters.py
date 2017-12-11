@@ -163,6 +163,11 @@ class IdentifyTestTryJobCulpritParameters(StructuredObject):
   result = TestTryJobResult
 
 
+class TestLocation(StructuredObject):
+  file = basestring
+  line = int
+
+
 class RunFlakeTryJobParameters(StructuredObject):
   """Input for RunFlakeTryJobPipeline to compile and isolate only."""
   analysis_urlsafe_key = basestring
