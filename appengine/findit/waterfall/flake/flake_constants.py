@@ -56,6 +56,9 @@ DEFAULT_UPPER_FLAKE_THRESHOLD = 0.98
 # Epsilon for floating point comparison.
 EPSILON = 0.001
 
+# The git repository to pull revisions and blame info from.
+GIT_REPOSITORY_URL = 'https://chromium.googlesource.com/chromium/src.git'
+
 # Maximum iterations allowed per swarming task.
 MAX_ITERATIONS_PER_TASK = 200
 
