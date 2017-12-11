@@ -11,14 +11,18 @@ from model.flake.flake_culprit import FlakeCulprit
 from model.flake.flake_analysis_request import FlakeAnalysisRequest
 from model.flake.master_flake_analysis import DataPoint
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
+
 from pipelines.flake_failure import create_bug_for_flake_pipeline
 from pipelines.flake_failure.create_bug_for_flake_pipeline import (
     CreateBugForFlakePipeline)
 from pipelines.flake_failure.create_bug_for_flake_pipeline import (
     CreateBugForFlakePipelineInputObject)
+
 from services.flake_failure import issue_tracking_service
-from waterfall import swarming_util
+from services.parameters import TestLocation
+
 from waterfall import build_util
+from waterfall import swarming_util
 from waterfall.flake.analyze_flake_for_build_number_pipeline import (
     AnalyzeFlakeForBuildNumberPipeline)
 from waterfall.test.wf_testcase import WaterfallTestCase
@@ -58,8 +62,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     create_bug_input = CreateInputObjectInstance(
         CreateBugForFlakePipelineInputObject,
         analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
-        test_location={'file': '/foo/bar',
-                       'line': '1'})
+        test_location=TestLocation(file='foo/bar', line=1))
     pipeline_job = CreateBugForFlakePipeline(create_bug_input)
 
     self.MockPipeline(
@@ -111,8 +114,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     create_bug_input = CreateInputObjectInstance(
         CreateBugForFlakePipelineInputObject,
         analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
-        test_location={'file': '/foo/bar',
-                       'line': '1'})
+        test_location=TestLocation(file='/foo/bar', line=2))
     pipeline_job = CreateBugForFlakePipeline(create_bug_input)
     pipeline_job.start()
 
@@ -150,8 +152,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     create_bug_input = CreateInputObjectInstance(
         CreateBugForFlakePipelineInputObject,
         analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
-        test_location={'file': '/foo/bar',
-                       'line': '1'})
+        test_location=TestLocation(file='/foo/bar', line=1))
     pipeline_job = CreateBugForFlakePipeline(create_bug_input)
     pipeline_job.start()
 
@@ -197,8 +198,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     create_bug_input = CreateInputObjectInstance(
         CreateBugForFlakePipelineInputObject,
         analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
-        test_location={'file': '/foo/bar',
-                       'line': '1'})
+        test_location=TestLocation(file='/foo/bar', line=1))
     pipeline_job = CreateBugForFlakePipeline(create_bug_input)
 
     self.MockPipeline(
@@ -235,8 +235,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     create_bug_input = CreateInputObjectInstance(
         CreateBugForFlakePipelineInputObject,
         analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
-        test_location={'file': '/foo/bar',
-                       'line': '1'})
+        test_location=TestLocation(file='/foo/bar', line=1))
     pipeline_job = CreateBugForFlakePipeline(create_bug_input)
     pipeline_job.start()
     self.execute_queued_tasks()
@@ -272,8 +271,7 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     create_bug_input = CreateInputObjectInstance(
         CreateBugForFlakePipelineInputObject,
         analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
-        test_location={'file': '/foo/bar',
-                       'line': '1'})
+        test_location=TestLocation(file='/foo/bar', line=1))
     pipeline_job = CreateBugForFlakePipeline(create_bug_input)
     pipeline_job.start()
     self.execute_queued_tasks()
