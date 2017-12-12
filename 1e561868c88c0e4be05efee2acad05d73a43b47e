@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1abfb1d_07de4ad2",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-12-12T17:06:03Z",
+      "side": 1,
+      "message": "project-specific",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 24
+      },
+      "revId": "1e561868c88c0e4be05efee2acad05d73a43b47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4838d92c_d1827abb",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-12-12T17:06:03Z",
+      "side": 1,
+      "message": "need one piece of data and produce one piece of data?\n\nOR: All functions have an input and an output.",
+      "range": {
+        "startLine": 15,
+        "startChar": 23,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "1e561868c88c0e4be05efee2acad05d73a43b47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cad27912_49572e0f",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-12-12T17:06:03Z",
+      "side": 1,
+      "message": "among Tricium functions\n\nOR: among Tricium functions for a given Tricium instance?",
+      "range": {
+        "startLine": 33,
+        "startChar": 47,
+        "endLine": 33,
+        "endChar": 69
+      },
+      "revId": "1e561868c88c0e4be05efee2acad05d73a43b47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e4e0e42_658cf55d",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-12-12T17:06:03Z",
+      "side": 1,
+      "message": "Path filters",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "1e561868c88c0e4be05efee2acad05d73a43b47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61f81164_c22157d1",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-12-12T17:06:03Z",
+      "side": 1,
+      "message": "Email address of the owner",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "1e561868c88c0e4be05efee2acad05d73a43b47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b3d65ed_0ba3ebd5",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-12-12T17:06:03Z",
+      "side": 1,
+      "message": "Nit: ASCII single quotes for consistency",
+      "range": {
+        "startLine": 80,
+        "startChar": 24,
+        "endLine": 80,
+        "endChar": 32
+      },
+      "revId": "1e561868c88c0e4be05efee2acad05d73a43b47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f59276ea_395cf2b9",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-12-12T17:06:03Z",
+      "side": 1,
+      "message": "Nit: ASCII double quotes for consistency",
+      "range": {
+        "startLine": 85,
+        "startChar": 48,
+        "endLine": 85,
+        "endChar": 53
+      },
+      "revId": "1e561868c88c0e4be05efee2acad05d73a43b47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a94211a_98ebac11",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-12-12T17:06:03Z",
+      "side": 1,
+      "message": "must be",
+      "range": {
+        "startLine": 101,
+        "startChar": 38,
+        "endLine": 101,
+        "endChar": 48
+      },
+      "revId": "1e561868c88c0e4be05efee2acad05d73a43b47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6549759d_c22d6215",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-12-12T17:06:03Z",
+      "side": 1,
+      "message": "CIPD",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 9
+      },
+      "revId": "1e561868c88c0e4be05efee2acad05d73a43b47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
