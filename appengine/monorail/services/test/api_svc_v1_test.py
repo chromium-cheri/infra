@@ -158,7 +158,7 @@ class MonorailApiTest(testing.EndpointsTestCase):
           'projectId': 'test-project',
           'issueId': 1}
     self.mock(api_svc_v1.MonorailApi, 'mar_factory',
-              lambda x, y: FakeMonorailApiRequest(
+              lambda x, y, z: FakeMonorailApiRequest(
                   self.request, self.services))
 
     # api_base_checks is tested in AllBaseChecksTest,
@@ -762,7 +762,7 @@ class MonorailApiTest(testing.EndpointsTestCase):
         'ext_group_type': ext_group_type}
     self.request.pop("userId", None)
     self.mock(api_svc_v1.MonorailApi, 'mar_factory',
-              lambda x, y: FakeMonorailApiRequest(
+              lambda x, y, z: FakeMonorailApiRequest(
                   request, self.services, perms=perms))
     return request
 
