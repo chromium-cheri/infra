@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df622250_a4ebe50c",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-12T19:19:49Z",
+      "side": 1,
+      "message": "double check: if this will become the name of the table, it\u0027s better to shorten it. Same for the test failure table.",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 6,
+        "endChar": 38
+      },
+      "revId": "fbdf35a2d3f3811e7504ebc51b52499e6c700303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
