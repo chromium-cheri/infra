@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3785854e_7a8dc367",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/testresults.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-12-12T00:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d141d4ae_e720c6e7",
+      "range": {
+        "startLine": 148,
+        "startChar": 61,
+        "endLine": 148,
+        "endChar": 70
+      },
+      "revId": "c0880712ae1cc998499e50958d941f3afa307c65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa1cfc7e_7c170ace",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/testresults_test.go",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-11T23:16:03Z",
       "side": 1,
       "message": "Any reason you aren\u0027t asserting the whole contents? Maybe put a comment in there?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 6
+      },
+      "revId": "c0880712ae1cc998499e50958d941f3afa307c65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2f6e2ac_a75d7311",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/testresults_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-12-12T00:21:48Z",
+      "side": 1,
+      "message": "expanded it out to cover them all explicitly. And uncovered an off-by-one bug! Thanks :)",
+      "parentUuid": "aa1cfc7e_7c170ace",
       "range": {
         "startLine": 107,
         "startChar": 0,
