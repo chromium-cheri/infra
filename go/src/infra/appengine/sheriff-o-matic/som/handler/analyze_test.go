@@ -12,6 +12,7 @@ import (
 	"golang.org/x/net/context"
 
 	"infra/appengine/sheriff-o-matic/som/analyzer"
+	"infra/appengine/sheriff-o-matic/som/analyzer/step"
 	"infra/appengine/sheriff-o-matic/som/client"
 	"infra/appengine/sheriff-o-matic/som/client/mock"
 	testhelper "infra/appengine/sheriff-o-matic/som/client/test"
@@ -490,4 +491,42 @@ func (a annList) Less(i, j int) bool {
 
 func (a annList) Swap(i, j int) {
 	a[i], a[j] = a[j], a[i]
+}
+
+func TestAttachTestResults(t *testing.T) {
+	Convey("basic", t, func() {
+
+		ctx := newTestContext()
+		fakeTRServer := testhelper.NewFakeServer()
+		defer fakeTRServer.Server.Close()
+
+		ctx = client.WithTestResults(ctx, fakeTRServer.Server.URL)
+		Convey("empty alert", func() {
+			alert := &messages.Alert{}
+			err := attachTestResults(ctx, alert)
+			So(err, ShouldNotBeNil)
+		})
+
+		Convey("with test failure", func() {
+			alert := &messages.Alert{
+				Extension: messages.BuildFailure{
+					StepAtFault: &messages.BuildStep{
+						Step: &messages.Step{
+							Name: "test",
+						},
+					},
+					Reason: &messages.Reason{
+						Raw: &step.TestFailure{
+							TestNames: []string{"test 1", "test 2"},
+							StepName:  "test",
+						},
+					},
+				},
+			}
+			err := attachTestResults(ctx, alert)
+			So(err, ShouldBeNil)
+			So(alert.Extension.(messages.BuildFailure).Reason.Raw.(*step.TestFailure).AlertTestResults,
+				ShouldNotBeEmpty)
+		})
+	})
 }
