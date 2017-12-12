@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "7a67b947_2f1d81b0",
+        "filename": "go/src/infra/tricium/api/v1/config_helpers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2017-12-12T18:12:17Z",
+      "side": 1,
+      "message": "Should validation really be part of lookup? That\u0027s confusing two different tasks. Then you don\u0027t need to return an error.",
+      "revId": "69fe35b86168b1e730a4b0a45d65b8011bad2c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d50059e9_120c3e08",
         "filename": "go/src/infra/tricium/api/v1/config_helpers_test.go",
         "patchSetId": 4
