@@ -765,6 +765,30 @@
     },
     {
       "key": {
+        "uuid": "43809348_be1df3ea",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-13T18:43:23Z",
+      "side": 1,
+      "message": "See my comment below.",
+      "parentUuid": "412f73d7_34499883",
+      "range": {
+        "startLine": 277,
+        "startChar": 4,
+        "endLine": 277,
+        "endChar": 42
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d166184_ad54e8ba",
         "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
         "patchSetId": 4
@@ -800,6 +824,30 @@
       "side": 1,
       "message": "This is in services, not a pipeline, so there is no self.CreateInputObjectInstance",
       "parentUuid": "6d166184_ad54e8ba",
+      "range": {
+        "startLine": 289,
+        "startChar": 2,
+        "endLine": 295,
+        "endChar": 48
+      },
+      "revId": "fc70698a846e80f55616ee4b89368a0e322cdf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6bdc060_fb969b2e",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-13T18:43:23Z",
+      "side": 1,
+      "message": "That function is a bridge between a \u0027not pipeline\u0027 and a pipeline. It\u0027s supposed to be used to start off the calling of a pipeline chain. You\u0027re already in the middle of a chain of pipeline calls.\n\nIt\u0027s my mistake to not comment the module-level function with this. I see it already included in the codebase in this way, but that\u0027s not how it should be used.\n\nYou can see the TODO on the function saying it goes away when all the pipelines are new style.",
+      "parentUuid": "668e2c66_5919d806",
       "range": {
         "startLine": 289,
         "startChar": 2,
