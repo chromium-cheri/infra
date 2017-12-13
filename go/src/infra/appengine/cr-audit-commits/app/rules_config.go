@@ -63,18 +63,25 @@ var RuleMap = map[string]*RepoConfig{
 		// ones. TBD.
 		MonorailComponent: "Tools>Test>Findit>Autorevert",
 		MonorailLabels:    []string{"CommitLog-Audit-Violation", "Restrict-View-Google"},
-		Rules: []RuleSet{AccountRules{
-			Account: "findit-for-me@appspot.gserviceaccount.com",
-			Funcs: []RuleFunc{
-				AutoCommitsPerDay,
-				AutoRevertsPerDay,
-				CulpritAge,
-				CulpritInBuild,
-				FailedBuildIsCompileFailure,
-				RevertOfCulprit,
-				OnlyCommitsOwnChange,
+		Rules: []RuleSet{
+			AccountRules{
+				Account: "findit-for-me@appspot.gserviceaccount.com",
+				Funcs: []RuleFunc{
+					AutoCommitsPerDay,
+					AutoRevertsPerDay,
+					CulpritAge,
+					CulpritInBuild,
+					FailedBuildIsCompileFailure,
+					RevertOfCulprit,
+					OnlyCommitsOwnChange,
+				}},
+			AccountRules{
+				Account: "chrome-release-bot@chromium.org",
+				Funcs: []RuleFunc{
+					OnlyTouchesVersionFile,
+				},
 			},
-		}},
+		},
 	},
 }
 
