@@ -216,6 +216,30 @@
     },
     {
       "key": {
+        "uuid": "d8eac76d_74f26c04",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2017-12-13T23:29:24Z",
+      "side": 1,
+      "message": "Also to be clear, if you\u0027re querying repo data via HTTP requests (as opposed to downloading the repo and running local git commands), you\u0027re already \"querying gerrit\". You\u0027re just using a different (less full-featured) API, provided by the gitiles UI (i.e. the gerrit GUI).",
+      "parentUuid": "470d9d13_3f6d869d",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "569535326d8783100a9243401ed8f468438cf985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d42803b5_f5b3ce9d",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 1
