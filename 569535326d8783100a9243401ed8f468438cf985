@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "7acdb7e5_74dec2f8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-13T22:39:34Z",
+      "side": 1,
+      "message": "The design goal of the audit app was to make sure that automated accounts could not commit changes to the git repo outside of a narrow set of parameters. For that reason we decided to treat the git repo as the source of truth rather than Gerrit. Monitoring all the branches (i.e. refs/branch-heads/* ) is possible, but not in the current state of the app.\n\nOne possible solution would be to accept BranchName: \"*\", and map it to a list of branches in the datastore, which would be updated by a new cron job that gets them from gitiles.\nThis would require about a week\u0027s worth of work to refactor the scanner and the data model (relevant commits would need to be associated with a branch, the scanner would have to iterate over multiple branch names and keep track of the last known commit for each branch)",
+      "parentUuid": "2d14ac1d_8dcacbff",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "569535326d8783100a9243401ed8f468438cf985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d42803b5_f5b3ce9d",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 1
