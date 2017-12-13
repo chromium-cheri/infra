@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e996dec2_017573e8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-13T20:37:35Z",
+      "side": 1,
+      "message": "The audit app is designed to monitor a hardcoded ref periodically.\n\nIt is possible to poll gitiles for the list of tags (through a thoroughly undocumented feature: see https://chromium.googlesource.com/chromium/src.git/+refs/tags/.?format\u003djson and note that it doesn\u0027t work without the json foramt param) But it will need several non-trivial changes to the audit app.\n\nDo we have a fixed-name ref that we could use as proxy instead? Like lkgr for example.",
+      "parentUuid": "2230b43d_43f940b5",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "569535326d8783100a9243401ed8f468438cf985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d42803b5_f5b3ce9d",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2017-12-13T17:59:22Z",
       "side": 1,
       "message": "Should this be used for both accounts?",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 52
+      },
+      "revId": "569535326d8783100a9243401ed8f468438cf985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c2f300d_2bfeda66",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-13T20:37:35Z",
+      "side": 1,
+      "message": "We haven\u0027t agreed on a new component to be used by the app. Last time I checked with sshruthi, she said that while the app only monitors findit, we should use this component, as a follow-up to this CL I will pick up that thread again and see if we can come up with a new component for audit failures.",
+      "parentUuid": "d42803b5_f5b3ce9d",
       "range": {
         "startLine": 64,
         "startChar": 2,
