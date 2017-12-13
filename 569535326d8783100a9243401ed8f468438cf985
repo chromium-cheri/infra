@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "2aa6a3a0_ee5fcb95",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2017-12-13T22:47:40Z",
+      "side": 1,
+      "message": "\u003e we decided to treat the git repo as the source of truth rather than Gerrit. \n\nI\u0027m not sure I understand this distinction, insofar as gerrit is \"the source of truth\" for our git repos. Using the gerrit API is just another way (and generally a more powerful and complete way) of getting at the same data as the gitiles API.\n\n\u003e One possible solution would be to accept BranchName: \"*\", and map it to a list of branches in the datastore, which would be updated by a new cron job that gets them from gitiles.\n\u003e This would require about a week\u0027s worth of work to refactor the scanner and the data model (relevant commits would need to be associated with a branch, the scanner would have to iterate over multiple branch names and keep track of the last known commit for each branch)\n\nThat sounds like a bit of a nightmare. Probably better to just ignore the branch change than try to implement, and maintain, all that.",
+      "parentUuid": "7acdb7e5_74dec2f8",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "569535326d8783100a9243401ed8f468438cf985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d42803b5_f5b3ce9d",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 1
