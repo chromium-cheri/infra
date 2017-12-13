@@ -192,6 +192,30 @@
     },
     {
       "key": {
+        "uuid": "470d9d13_3f6d869d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2017-12-13T23:20:37Z",
+      "side": 1,
+      "message": "\u003e We\u0027d not use Gerrit because it is a code-review tool rather than the Git repo itself:\n\nThat\u0027s not entirely accurate. Gerrit describes itself as \"web based code review and repository management\". That second part is what\u0027s relevant here.\n\n\u003e someone with committer permission could land a commit without uploading it to Gerrit. Example of the release-bot: https://chromium.googlesource.com/chromium/src/+/9d8fbbd04c54aeb0efab702bb1912ed968dd7ca4\n\nJust because it doesn\u0027t go through code review doesn\u0027t mean gerrit doesn\u0027t know about it and can\u0027t be queried for it. If that was the case, then that URL wouldn\u0027t work either. Gerrit manages our repos. If it\u0027s in our repos, it\u0027s in gerrit.\n \n\u003e For the purpose of this change, I\u0027d suggest starting with \"master\" branch first.\n\nYeah, and to be clear, I\u0027m not saying you should switch to the gerrit API, just that that\u0027s a possibility if you want to monitor all branches (in a clean, supported way).",
+      "parentUuid": "b6139f3f_f1303c86",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "569535326d8783100a9243401ed8f468438cf985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d42803b5_f5b3ce9d",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 1
