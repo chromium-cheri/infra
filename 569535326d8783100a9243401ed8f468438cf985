@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "2d14ac1d_8dcacbff",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2017-12-13T21:41:57Z",
+      "side": 1,
+      "message": "There is no fixed ref. It\u0027s basically a constantly changing combination of trunk, new branches (canary), and active, old branches (the current release channels), that get updated at least once, and sometimes several times, a day.\n\nI don\u0027t know much about the structure of this auditing tool, so I don\u0027t know how feasible this is, but if what you really care about here is making sure a particular user isn\u0027t doing anything wrong, what about using the gerrit API to query changes by user, rather than by branch? That should give you something similar to:\n\nhttps://chromium-review.googlesource.com/dashboard/chrome-release-bot\n\nand would include changes across all branches.",
+      "parentUuid": "e996dec2_017573e8",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "569535326d8783100a9243401ed8f468438cf985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d42803b5_f5b3ce9d",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 1
