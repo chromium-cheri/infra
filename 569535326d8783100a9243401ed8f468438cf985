@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "70096e90_81e47404",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-12-13T21:27:32Z",
+      "side": 1,
+      "message": "nit: write package doc only in one file of the package. If your package has \u003e1 file, we often create extra doc.go to store doc.",
+      "range": {
+        "startLine": 5,
+        "startChar": 3,
+        "endLine": 5,
+        "endChar": 75
+      },
+      "revId": "569535326d8783100a9243401ed8f468438cf985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "922a6216_b119a67b",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 1
