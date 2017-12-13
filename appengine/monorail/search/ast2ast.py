@@ -401,6 +401,37 @@ def _PreprocessCommentByCond(
       [query2ast.BUILTIN_ISSUE_FIELDS['commentby_id']])
 
 
+def _PreprocessHotlistCond(
+    cnxn, cond, _project_ids, services, _harmonized_config):
+  """Preprocess hotlist=user:hotlist-name cond into hotlist_id=IDs, if exact."""
+  users_to_hotlists = {}
+  for val in cond.str_values:
+    user, hotlists_str = val.split(':')
+    hotlist_names = [name.strip() for name in hotlists_str.split(',')]
+    if user:
+      try:
+        users_to_hotlists[int(user)] = hotlist_names
+      except ValueError:
+        try:
+          user_id = services.user.LookupUserID(cnxn, user)
+          users_to_hotlists[user_id] = hotlist_names
+        except user_svc.NoSuchUserException:
+          logging.info('could not convert user %r to int ID', val)
+          return cond
+  hotlist_ids = []
+  for user_id, hotlists in users_to_hotlists.items():
+    user_to_hotlist = services.features.LookupHotlistIDs(
+        cnxn, hotlists, [user_id])
+    hotlist_ids.extend(
+        [hotlist.hotlist_id for hotlist in user_to_hotlist.values() if
+         hotlist.hotlist_id not in hotlist_ids])
+  hotlist_ids = list(set(hotlist_ids))
+  return ast_pb2.Condition(
+      op=_TextOpToIntOp(cond.op),
+      field_defs=[query2ast.BUILTIN_ISSUE_FIELDS['hotlist_id']],
+      int_values=hotlist_ids)
+
+
 def _PreprocessCustomCond(cnxn, cond, services):
   """Preprocess a custom_user_field=emails cond into IDs, if exact matches."""
   # TODO(jrobbins): better support for ambiguous fields.
@@ -431,6 +462,7 @@ _PREPROCESSORS = {
     'reporter': _PreprocessReporterCond,
     'starredby': _PreprocessStarredByCond,
     'commentby': _PreprocessCommentByCond,
+    'hotlist': _PreprocessHotlistCond,
     }
 
 
