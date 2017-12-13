@@ -264,6 +264,30 @@
     },
     {
       "key": {
+        "uuid": "60eca322_6bdcc27d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2017-12-13T23:39:34Z",
+      "side": 1,
+      "message": "General info about using the Gerrit API is in:\nhttps://gerrit-documentation.storage.googleapis.com/Documentation/2.14.5.1/rest-api.html\n\nand I think the \"changes\" query is what you would want for this:\nhttps://gerrit-documentation.storage.googleapis.com/Documentation/2.14.5.1/rest-api-changes.html#list-changes\n\nThere might even be some infra modules for the gerrit API already. I know there\u0027s stuff for python, but I\u0027m not sure about go.",
+      "parentUuid": "0d23fa09_9e786810",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "569535326d8783100a9243401ed8f468438cf985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d42803b5_f5b3ce9d",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 1
