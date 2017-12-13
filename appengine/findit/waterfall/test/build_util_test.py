@@ -258,6 +258,39 @@ class BuildUtilTest(wf_testcase.WaterfallTestCase):
                                                            50).build_number)
 
   @mock.patch.object(build_util, 'GetBuildInfo', _MockedGetBuildInfo)
+  @mock.patch.object(build_util, 'GetLatestBuildNumber', return_value=100)
+  def testGetNearestBuild(self, *_):
+    # Test exact match.
+    self.assertEqual(2,
+                     build_util.GetNearestBuild('m', 'b', 2, 2,
+                                                30).build_number)
+
+    # Test round down.
+    self.assertEqual(1,
+                     build_util.GetNearestBuild('m', 'b', 0, 10,
+                                                21).build_number)
+
+    # Test round up.
+    self.assertEqual(3,
+                     build_util.GetNearestBuild('m', 'b', 0, 10,
+                                                35).build_number)
+
+  @mock.patch.object(
+      build_util, 'GetEarliestContainingBuild', return_value=None)
+  @mock.patch.object(build_util, 'GetBuildInfo', return_value=None)
+  @mock.patch.object(build_util, 'GetLatestBuildNumber', return_value=100)
+  def testGetNearestBuildNoUpperBoundBuild(self, *_):
+    self.assertIsNone(build_util.GetNearestBuild('m', 'b', 0, 100, 123))
+
+  @mock.patch.object(
+      build_util,
+      'GetEarliestContainingBuild',
+      return_value=BuildInfo('m', 'b', 123))
+  @mock.patch.object(build_util, 'GetLatestBuildNumber', return_value=100)
+  def testGetNearestBuildNoPreviousBuild(self, *_):
+    self.assertIsNone(build_util.GetNearestBuild('m', 'b', 0, 100, 123))
+
+  @mock.patch.object(build_util, 'GetBuildInfo', _MockedGetBuildInfo)
   @mock.patch.object(build_util, 'GetLatestBuildNumber', return_value=None)
   def testGetEarliestContainingBuildNoLatestBuild(self, *_):
     self.assertIsNone(
