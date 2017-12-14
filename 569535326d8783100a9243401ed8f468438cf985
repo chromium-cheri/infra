@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9db5d4f4_15f0a56f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-12-14T00:12:45Z",
+      "side": 1,
+      "message": "nit: OnlyModifiesVersionFile\n\nbecause in unix jargon, you mean modify, not just touch. if you agree(but you don\u0027t have to), ditto for onlyTouches below.",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "569535326d8783100a9243401ed8f468438cf985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70096e90_81e47404",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules_test.go",
         "patchSetId": 1
@@ -18,6 +41,121 @@
         "startChar": 3,
         "endLine": 5,
         "endChar": 75
+      },
+      "revId": "569535326d8783100a9243401ed8f468438cf985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0a1d9d5_b6e83046",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-12-14T00:12:45Z",
+      "side": 1,
+      "message": "nit: this should be typically named as as the test func, say \"Release bot rules work\".\nWhy: since Convey UI shows tree structure, this is what will be shown at top-level, so \"initialize configuration\" won\u0027t be meaningful there.",
+      "range": {
+        "startLine": 23,
+        "startChar": 9,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "569535326d8783100a9243401ed8f468438cf985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b12638d3_5cefdff7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-12-14T00:12:45Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to call this here - indexes are up to date because your test DB is empty.\nYou may need this after you insert a commit to DB if afterwards you query DB based on index and no primary key.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "569535326d8783100a9243401ed8f468438cf985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd8adbd6_5ad57258",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-12-14T00:12:45Z",
+      "side": 1,
+      "message": "suggestion, potentially as follow up: you may choose to initialize all of these in helper function, which will be shared later on for tests of other rules:\n\nctx, rc, testClients, ap :\u003d initEnvironment(committerEmail\u003d\u0027...\u0027, commitHash\u003d\u0027...\u0027)",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 26
+      },
+      "revId": "569535326d8783100a9243401ed8f468438cf985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a32290d2_f7edaab7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-12-14T00:12:45Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 53,
+        "startChar": 30,
+        "endLine": 53,
+        "endChar": 35
+      },
+      "revId": "569535326d8783100a9243401ed8f468438cf985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b38ac81f_65e450ab",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-12-14T00:12:45Z",
+      "side": 1,
+      "message": "nit: Touches other files",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 35
       },
       "revId": "569535326d8783100a9243401ed8f468438cf985",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -300,6 +438,30 @@
       "side": 1,
       "message": "Many thanks Michael! But maybe I failed to figure out the right query:\n\nIf there is a review, it works https://chromium-review.googlesource.com/q/commit:b50bae8d0708d3fad311fcf58a8ad320d0164cdd\nIf there is no review, it doesn\u0027t work https://chromium-review.googlesource.com/q/commit:9d8fbbd04c54aeb0efab702bb1912ed968dd7ca4\n\nrobertocn@, can you email the Gerrit team to figure out this?",
       "parentUuid": "60eca322_6bdcc27d",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "569535326d8783100a9243401ed8f468438cf985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df63488d_ce982361",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-12-14T00:12:45Z",
+      "side": 1,
+      "message": "Gerrit doesn\u0027t index all Git commits last time I checked ~2016, and I\u0027m not aware of any Gerrit API that allows to search by author/committer email over all commits, not all of which are CLs, as Shuotao correctly wrote. I\u0027d be happy to learn that i\u0027m wrong, though.\n\nFor now, I\u0027m afraid predator have to scan for new commits in most refs perhaps under refs/heads/master and refs/branch-heads/*.\nLuckily, you can use git sha1 to avoid duplicate work, so after initial backfill of datastore, it should be pretty quick and not much different in performance from Gerrit. In fact, given that current Gerrit API for querying changes is broken by design*\n\n* due to use of limit + offset parameters instead of cursors, which makes it very hard to correctly use w/o accidentally missing commits while paging through result.",
+      "parentUuid": "0d23fa09_9e786810",
       "range": {
         "startLine": 57,
         "startChar": 2,
