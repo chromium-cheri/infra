@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "367cbdb0_03533445",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-14T23:45:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74b80986_4bc8d99c",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "bf6cf35e34729a1d89b6b4e9847bb771e79fb97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d6df5bd_4faf96fc",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "bf6cf35e34729a1d89b6b4e9847bb771e79fb97a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95fabfa4_1d3ff30f",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-14T23:45:55Z",
+      "side": 1,
+      "message": "I think we want that to happen (fail fast and all). Incomplete analyses should never get here.",
+      "parentUuid": "0d6df5bd_4faf96fc",
+      "range": {
+        "startLine": 30,
+        "startChar": 22,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "bf6cf35e34729a1d89b6b4e9847bb771e79fb97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1863c43c_5d5c6dfa",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-14T23:45:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc508883_d5936015",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 6
+      },
+      "revId": "bf6cf35e34729a1d89b6b4e9847bb771e79fb97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e7477ae_6377522d",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "7b2bb6a0_86f25783",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-14T23:45:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e7477ae_6377522d",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 79
+      },
+      "revId": "bf6cf35e34729a1d89b6b4e9847bb771e79fb97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ed1eab5_8c6e07a8",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "bf6cf35e34729a1d89b6b4e9847bb771e79fb97a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42bcbc46_037e3017",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-14T23:45:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ed1eab5_8c6e07a8",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 29
+      },
+      "revId": "bf6cf35e34729a1d89b6b4e9847bb771e79fb97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "6488b71c_e79499c9",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-14T23:45:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9201867a_39d4f763",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "bf6cf35e34729a1d89b6b4e9847bb771e79fb97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efbc123f_1c435aec",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 2
@@ -252,6 +396,30 @@
       "revId": "bf6cf35e34729a1d89b6b4e9847bb771e79fb97a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c19e83e_f0aff74d",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-14T23:45:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a9e2742_ba125917",
+      "range": {
+        "startLine": 124,
+        "startChar": 7,
+        "endLine": 124,
+        "endChar": 15
+      },
+      "revId": "bf6cf35e34729a1d89b6b4e9847bb771e79fb97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
