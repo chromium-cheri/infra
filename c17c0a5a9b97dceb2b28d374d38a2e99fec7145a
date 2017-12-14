@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26751a75_f6cb9e62",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-14T00:38:47Z",
+      "side": 1,
+      "message": "Is it possible to merge with GetEarliestContainingBuild by returning two builds with their commit positions? Caller code could decide to use which one.",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 19
+      },
+      "revId": "c17c0a5a9b97dceb2b28d374d38a2e99fec7145a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9b54295_784362a9",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-14T00:38:47Z",
+      "side": 1,
+      "message": "Are they included or excluded?",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 70
+      },
+      "revId": "c17c0a5a9b97dceb2b28d374d38a2e99fec7145a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
