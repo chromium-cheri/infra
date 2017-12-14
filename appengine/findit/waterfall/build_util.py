@@ -180,6 +180,53 @@ def GetEarliestContainingBuild(
   return GetBuildInfo(master_name, builder_name, upper_bound)
 
 
+def GetNearestBuild(master_name, builder_name, lower_bound_build_number,
+                    upper_bound_build_number, requested_commit_position):
+  """Returns the build whose commit position is closest to the requested one.
+
+  Args:
+    master_name (str): The name of the master.
+    builder_name (str): The name of the builder.
+    lower_bound_build_number (int): The earliest build number to search.
+    upper_bound_build_number (int): The latest build number to search.
+    requested_commit_position (int): The specified commit_position to find the
+        containing build number.
+
+  Returns:
+    (BuildInfo): The nearest build to the requested_commit_position, or None
+        due to unexpected errors.
+  """
+  earliest_containing_build = GetEarliestContainingBuild(
+      master_name, builder_name, lower_bound_build_number,
+      upper_bound_build_number, requested_commit_position)
+
+  if earliest_containing_build is None:
+    # An unexpected error occurred trying to get the earliest build containing
+    # the requested commit position.
+    return None
+
+  earliest_containing_build_number = earliest_containing_build.build_number
+
+  if earliest_containing_build_number == 0:
+    # The nearest build is the first build.
+    return earliest_containing_build
+
+  previous_build = GetBuildInfo(master_name, builder_name,
+                                earliest_containing_build_number - 1)
+
+  if previous_build is None:
+    return None
+
+  assert (previous_build.commit_position is not None and
+          previous_build.commit_position < requested_commit_position)
+
+  if (requested_commit_position - previous_build.commit_position <
+      earliest_containing_build.commit_position - requested_commit_position):
+    return previous_build
+
+  return earliest_containing_build
+
+
 def FindValidBuildNumberForStepNearby(master_name,
                                       builder_name,
                                       step_name,
