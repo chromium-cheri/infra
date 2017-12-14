@@ -888,6 +888,14 @@ def AssignWarmCacheHost(tryjob, cache_name, http_client):
   request_dimensions = dict([x.split(':', 1) for x in tryjob.dimensions])
   bots_with_cache = OnlyAvailable(
       GetAllBotsWithCache(request_dimensions, cache_name, http_client))
+
+  # Flake tryjobs check out older code, so there's little benefit in trying to
+  # optimize the way we do for non-flake tryjobs.
+  if cache_name and cache_name.endswith('_flake'):
+    selected_bot = _GetBotWithFewestNamedCaches(bots_with_cache)['bot_id']
+    tryjob.dimensions.append('id:' + selected_bot)
+    return
+
   if bots_with_cache:
     git_repo = CachedGitilesRepository(
         http_client, 'https://chromium.googlesource.com/chromium/src.git')

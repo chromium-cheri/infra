@@ -1427,6 +1427,18 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
     swarming_util.AssignWarmCacheHost(tryjob, cache_name, self.http_client)
     mock_changelog.assert_called_once_with('def01234')
 
+  @mock.patch('waterfall.swarming_util._GetBotWithFewestNamedCaches',
+              lambda x: x[0])
+  @mock.patch(
+      'waterfall.swarming_util.GetAllBotsWithCache', return_value=ALL_BOTS)
+  @mock.patch('waterfall.swarming_util.OnlyAvailable', return_value=SOME_BOTS)
+  def testAssignWarmCacheHostFlake(self, *_):
+    cache_name = 'cache_name_flake'
+    tryjob = MockTryJob()
+    tryjob.revision = 'def01234'
+    swarming_util.AssignWarmCacheHost(tryjob, cache_name, self.http_client)
+    self.assertIn('id:' + SOME_BOTS[0]['bot_id'], tryjob.dimensions)
+
   @mock.patch(
       'waterfall.swarming_util.GetAllBotsWithCache', return_value=ALL_BOTS)
   @mock.patch('waterfall.swarming_util.logging.error')
