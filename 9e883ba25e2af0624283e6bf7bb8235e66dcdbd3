@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9d40922_fcb44fc2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-14T18:16:19Z",
+      "side": 1,
+      "message": "What\u0027s the consideration to have a component for a repo and separate components for different robot accounts? What\u0027s the use case we are expecting here?",
+      "range": {
+        "startLine": 288,
+        "startChar": 8,
+        "endLine": 288,
+        "endChar": 92
+      },
+      "revId": "9e883ba25e2af0624283e6bf7bb8235e66dcdbd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c559f84_bca10f3f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-14T18:16:19Z",
+      "side": 1,
+      "message": "nit: next time, such refactoring stuff should go in a separate and self-contained CL.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 22
+      },
+      "revId": "9e883ba25e2af0624283e6bf7bb8235e66dcdbd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aaa8b35_623f6ccf",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-14T18:16:19Z",
+      "side": 1,
+      "message": "Why we need to store the components here?",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 32
+      },
+      "revId": "9e883ba25e2af0624283e6bf7bb8235e66dcdbd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
