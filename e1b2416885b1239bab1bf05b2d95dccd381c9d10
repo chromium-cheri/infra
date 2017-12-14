@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c254a453_a2f222a2",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-14T23:00:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b04e7b5c_d60b6d24",
+      "range": {
+        "startLine": 246,
+        "startChar": 22,
+        "endLine": 247,
+        "endChar": 80
+      },
+      "revId": "e1b2416885b1239bab1bf05b2d95dccd381c9d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7fd31d0_0d7145e3",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "def7b1d6_4f13b009",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-14T23:00:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7fd31d0_0d7145e3",
+      "range": {
+        "startLine": 894,
+        "startChar": 40,
+        "endLine": 894,
+        "endChar": 47
+      },
+      "revId": "e1b2416885b1239bab1bf05b2d95dccd381c9d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98b90f30_1c03091b",
         "filename": "appengine/findit/waterfall/swarming_util.py",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "e1b2416885b1239bab1bf05b2d95dccd381c9d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "775065e5_6fd53add",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-14T23:00:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98b90f30_1c03091b",
+      "range": {
+        "startLine": 896,
+        "startChar": 29,
+        "endLine": 896,
+        "endChar": 49
+      },
+      "revId": "e1b2416885b1239bab1bf05b2d95dccd381c9d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
