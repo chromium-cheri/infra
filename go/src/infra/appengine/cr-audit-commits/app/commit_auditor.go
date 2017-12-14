@@ -2,7 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Package crauditcommits implements cr-audit-commits.appspot.com services.
 package crauditcommits
 
 import (
@@ -275,6 +274,21 @@ func runRules(ctx context.Context, rc *RelevantCommit, ap AuditParams, wp *worke
 					currentRuleResult := *f(ctx, &ap, rc, wp.clients)
 					rc.Result = append(rc.Result, currentRuleResult)
 					if currentRuleResult.RuleResultStatus == ruleFailed {
+						// The rule set may define its own monorail component.
+						if ars.MonorailComponent != "" {
+							match := false
+
+							for _, component := range rc.NotificationComponents {
+								if component == ars.MonorailComponent {
+									match = true
+									break
+								}
+							}
+							if !match {
+								rc.NotificationComponents = append(rc.NotificationComponents, ars.MonorailComponent)
+
+							}
+						}
 						rc.Status = auditCompletedWithViolation
 					}
 				}

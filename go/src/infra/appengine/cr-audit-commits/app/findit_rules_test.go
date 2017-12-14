@@ -2,7 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Package crauditcommits implements cr-audit-commits.appspot.com services.
 package crauditcommits
 
 import (
@@ -23,9 +22,8 @@ import (
 )
 
 func TestFinditRules(t *testing.T) {
-	t.Parallel()
 
-	Convey("Initialize configuration", t, func() {
+	Convey("Findit rules work", t, func() {
 		ctx := memory.Use(context.Background())
 		datastore.GetTestable(ctx).CatchupIndexes()
 		// Mock gerrit query, details (inner map)
