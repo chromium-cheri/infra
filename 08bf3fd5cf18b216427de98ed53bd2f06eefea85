@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5547f0c_79cfd131",
+        "filename": "appengine/monorail/search/ast2ast.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-12-14T00:42:09Z",
+      "side": 1,
+      "message": "I think you need a defaultdict(list) here and then always call extend() rather than setting an item.  The reason is that there could be multiple values that explicitly give the same user email address.  E.g., [hotlist:jrobbins@chromium.org:urgent,jrobbins@chromium.org:nice-to-have].",
+      "revId": "08bf3fd5cf18b216427de98ed53bd2f06eefea85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37c76e51_0eca7d2f",
+        "filename": "appengine/monorail/search/ast2ast.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-12-14T00:42:09Z",
+      "side": 1,
+      "message": "What if an invalid val is given that has more than one colon?",
+      "revId": "08bf3fd5cf18b216427de98ed53bd2f06eefea85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7373ba3_dd8d990a",
+        "filename": "appengine/monorail/search/ast2ast.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-12-14T00:42:09Z",
+      "side": 1,
+      "message": "It would probably be more clear if hotlist_ids was a set().  That also avoids duplicates in the case of a query term like [hotlist:jrobbins@chromium.org:urgent,nice-to-have].",
+      "revId": "08bf3fd5cf18b216427de98ed53bd2f06eefea85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ad29ae0_c04c8e1d",
+        "filename": "appengine/monorail/search/test/ast2ast_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-12-14T00:42:09Z",
+      "side": 1,
+      "message": "A real user query could not have a space in it.",
+      "revId": "08bf3fd5cf18b216427de98ed53bd2f06eefea85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ee2dcb5_150a453c",
+        "filename": "appengine/monorail/search/test/ast2ast_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-12-14T00:42:09Z",
+      "side": 1,
+      "message": "For test cases, I like to use the variable name \"actual\" for the result of the call to the method being tested.  Following that convention here would make the code easier to scan.",
+      "revId": "08bf3fd5cf18b216427de98ed53bd2f06eefea85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04cf99ec_35fd1716",
+        "filename": "appengine/monorail/search/test/ast2ast_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-12-14T00:42:09Z",
+      "side": 1,
+      "message": "Same: A real user query could not have a space in it.",
+      "revId": "08bf3fd5cf18b216427de98ed53bd2f06eefea85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ca3c786_8c52b118",
+        "filename": "appengine/monorail/search/test/ast2ast_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-12-14T00:42:09Z",
+      "side": 1,
+      "message": "Same: actual.",
+      "revId": "08bf3fd5cf18b216427de98ed53bd2f06eefea85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
