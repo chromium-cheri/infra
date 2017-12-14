@@ -288,6 +288,30 @@
     },
     {
       "key": {
+        "uuid": "777b7d9c_fc5a47b6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-14T00:04:06Z",
+      "side": 1,
+      "message": "Many thanks Michael! But maybe I failed to figure out the right query:\n\nIf there is a review, it works https://chromium-review.googlesource.com/q/commit:b50bae8d0708d3fad311fcf58a8ad320d0164cdd\nIf there is no review, it doesn\u0027t work https://chromium-review.googlesource.com/q/commit:9d8fbbd04c54aeb0efab702bb1912ed968dd7ca4\n\nrobertocn@, can you email the Gerrit team to figure out this?",
+      "parentUuid": "60eca322_6bdcc27d",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "569535326d8783100a9243401ed8f468438cf985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d42803b5_f5b3ce9d",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 1
