@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b04e7b5c_d60b6d24",
+        "filename": "appengine/findit/waterfall/flake/initialize_flake_try_job_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-14T22:22:16Z",
+      "side": 1,
+      "message": "nit: is it better to use \u0027%s_flake\u0027 % swarming_util.GetCacheName()?\n\nAlso what if instead of changing this way we were to change GetCacheName to ensure \u0027_flake\u0027 is there instead?",
+      "range": {
+        "startLine": 246,
+        "startChar": 22,
+        "endLine": 247,
+        "endChar": 80
+      },
+      "revId": "e1b2416885b1239bab1bf05b2d95dccd381c9d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7fd31d0_0d7145e3",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-14T22:22:16Z",
+      "side": 1,
+      "message": "it seems this is being used quite often, how about move it to flake_constants.py?\n\nFLAKE_CACHE_NAME_MARKER \u003d \u0027_flake\u0027",
+      "range": {
+        "startLine": 894,
+        "startChar": 40,
+        "endLine": 894,
+        "endChar": 47
+      },
+      "revId": "e1b2416885b1239bab1bf05b2d95dccd381c9d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98b90f30_1c03091b",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-14T22:22:16Z",
+      "side": 1,
+      "message": "use \u0027id:%s\u0027 % selected_bot instead?",
+      "range": {
+        "startLine": 896,
+        "startChar": 29,
+        "endLine": 896,
+        "endChar": 49
+      },
+      "revId": "e1b2416885b1239bab1bf05b2d95dccd381c9d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
