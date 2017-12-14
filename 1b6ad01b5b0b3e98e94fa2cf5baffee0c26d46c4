@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5bc2c22_81a070b0",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-12-14T04:24:34Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 259,
+        "startChar": 5,
+        "endLine": 259,
+        "endChar": 8
+      },
+      "revId": "1b6ad01b5b0b3e98e94fa2cf5baffee0c26d46c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21d75bfa_b3aadeb0",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2017-12-14T04:24:34Z",
+      "side": 1,
+      "message": "non-edited copy-pasta?",
+      "range": {
+        "startLine": 274,
+        "startChar": 4,
+        "endLine": 275,
+        "endChar": 22
+      },
+      "revId": "1b6ad01b5b0b3e98e94fa2cf5baffee0c26d46c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
