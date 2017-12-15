@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8ce2e567_6b2c295a",
+        "filename": "appengine/findit/dto/flake_try_job_report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-15T20:25:05Z",
+      "side": 1,
+      "message": "double check: is it a mapping from the binary name to the isolate sha ?",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0889f3b8_2bd19767",
         "filename": "appengine/findit/dto/flake_try_job_report.py",
         "patchSetId": 6
@@ -13,6 +36,30 @@
       "writtenOn": "2017-12-15T19:40:47Z",
       "side": 1,
       "message": "Might need a subtype here if possible.\n\nIf not, maybe just a comment w a todo to investigate?",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92692c23_028d0b54",
+        "filename": "appengine/findit/dto/flake_try_job_report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-15T20:25:05Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "0889f3b8_2bd19767",
       "range": {
         "startLine": 14,
         "startChar": 13,
@@ -41,6 +88,144 @@
         "startChar": 2,
         "endLine": 16,
         "endChar": 46
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f94de4c0_d4da5194",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-15T20:25:05Z",
+      "side": 1,
+      "message": "Double check: do we need to pass the test name if we just want it to compile only?",
+      "range": {
+        "startLine": 100,
+        "startChar": 40,
+        "endLine": 100,
+        "endChar": 50
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9a85277_9ca0ab12",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-15T20:25:05Z",
+      "side": 1,
+      "message": "Roberto, could you review all these callback logic?",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 53
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da107d7b_59e8a5ba",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-15T20:25:05Z",
+      "side": 1,
+      "message": "We might only have one code-path now. Roberto could suggest.",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 51
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb72bf06_f50067c1",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-15T20:25:05Z",
+      "side": 1,
+      "message": "Does completed above include failure in try-job?",
+      "range": {
+        "startLine": 183,
+        "startChar": 17,
+        "endLine": 183,
+        "endChar": 49
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef016a1_9524b973",
+        "filename": "appengine/findit/pipelines/flake_failure/test/run_flake_try_job_pipeline_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-15T20:25:05Z",
+      "side": 1,
+      "message": "How this works?",
+      "range": {
+        "startLine": 109,
+        "startChar": 21,
+        "endLine": 109,
+        "endChar": 33
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "becde97f_2f99ac5a",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-15T20:25:05Z",
+      "side": 1,
+      "message": "Could we use isinstance instead?",
+      "range": {
+        "startLine": 763,
+        "startChar": 52,
+        "endLine": 763,
+        "endChar": 77
       },
       "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
