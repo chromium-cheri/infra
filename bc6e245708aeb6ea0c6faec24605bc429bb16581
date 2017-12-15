@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec03d48e_3f4871a4",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-15T04:58:59Z",
+      "side": 1,
+      "message": "does pylint not complain about multiple imports?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 63
+      },
+      "revId": "bc6e245708aeb6ea0c6faec24605bc429bb16581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e34cf5c_008134c3",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-15T04:58:59Z",
+      "side": 1,
+      "message": "Nit: how about call out each of the analysis types that are supported? the * looks weird here",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 6
+      },
+      "revId": "bc6e245708aeb6ea0c6faec24605bc429bb16581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a4882df_c35b4129",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-15T04:58:59Z",
+      "side": 1,
+      "message": "nit: add lines between these ifs so it doesn\u0027t look like an if-else block",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 48
+      },
+      "revId": "bc6e245708aeb6ea0c6faec24605bc429bb16581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a4f912_7f1ff5ee",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-15T04:58:59Z",
+      "side": 1,
+      "message": "nit: add .",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 11
+      },
+      "revId": "bc6e245708aeb6ea0c6faec24605bc429bb16581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
