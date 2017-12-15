@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dbfe5a77_64b2cffb",
+        "filename": "appengine/monorail/tools/spam/setup.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-15T20:54:53Z",
+      "side": 1,
+      "message": "Whoops! Done",
+      "parentUuid": "540ddef0_014b8e89",
+      "range": {
+        "startLine": 12,
+        "startChar": 15,
+        "endLine": 12,
+        "endChar": 46
+      },
+      "revId": "94781c91f35bbe72c2664e2cafa562da9c738180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca9ce3db_0ff5b158",
         "filename": "appengine/monorail/tools/spam/trainer.egg-info/PKG-INFO",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2017-12-15T20:01:23Z",
       "side": 1,
       "message": "was this file generated, or copied from somewhere?",
+      "revId": "94781c91f35bbe72c2664e2cafa562da9c738180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed8e2e78_519c41fc",
+        "filename": "appengine/monorail/tools/spam/trainer.egg-info/PKG-INFO",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-15T20:54:53Z",
+      "side": 1,
+      "message": "This one was generated",
+      "parentUuid": "ca9ce3db_0ff5b158",
       "revId": "94781c91f35bbe72c2664e2cafa562da9c738180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
