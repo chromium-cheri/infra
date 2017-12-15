@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6262d5f_92bb9885",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T00:33:36Z",
+      "side": 1,
+      "message": "Could you add comment in how to make sure that this exists locally? i.e. if I check out findit in a new machine, what do I have to do to get protoc. (gclient runhooks?)",
+      "revId": "1b246307a7d31f2de59175e81d03cc2de06e008f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
