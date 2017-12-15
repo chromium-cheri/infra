@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0889f3b8_2bd19767",
+        "filename": "appengine/findit/dto/flake_try_job_report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-15T19:40:47Z",
+      "side": 1,
+      "message": "Might need a subtype here if possible.\n\nIf not, maybe just a comment w a todo to investigate?",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48e1c054_1f9a0a02",
+        "filename": "appengine/findit/dto/flake_try_job_report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-15T19:40:47Z",
+      "side": 1,
+      "message": "Comments?",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 46
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
