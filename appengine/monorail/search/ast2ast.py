@@ -425,8 +425,8 @@ def _PreprocessHotlistCond(
   for user_id, hotlists in users_to_hotlists.items():
     user_to_hotlist = services.features.LookupHotlistIDs(
         cnxn, hotlists, [user_id])
-    for hotlist in user_to_hotlist.values():
-      hotlist_ids.add(hotlist.hotlist_id)
+    for hotlist_id in user_to_hotlist.values():
+      hotlist_ids.add(int(hotlist_id))
   return ast_pb2.Condition(
       op=_TextOpToIntOp(cond.op),
       field_defs=[query2ast.BUILTIN_ISSUE_FIELDS['hotlist_id']],
