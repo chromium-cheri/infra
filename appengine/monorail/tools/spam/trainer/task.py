@@ -5,14 +5,23 @@
 
 import argparse
 import os
+import re
+import logging
 
 import numpy as np
 import tensorflow as tf
+from googleapiclient import discovery
+from googleapiclient import errors
+from oauth2client.client import GoogleCredentials
 from sklearn.model_selection import train_test_split
 from tensorflow.contrib.learn.python.learn import learn_runner
 from tensorflow.contrib.learn.python.learn.estimators import run_config
 from tensorflow.contrib.learn.python.learn.utils import saved_model_export_utils
 from tensorflow.contrib.training.python.training import hparam
+
+from google.cloud import storage
+#from google.cloud.storage import bucket, blob, client
+
 
 import trainer.dataset
 import trainer.model
@@ -69,6 +78,19 @@ def generate_experiment_fn(**experiment_args):
       **experiment_args
     )
   return _experiment_fn
+
+
+def store_eval(job_dir, results):
+  #credentials = GoogleCredentials.get_application_default()
+  print("job dir" + job_dir)
+  client_obj = storage.client.Client(project="monorail-staging")
+  bucket_name = "monorail-staging-mlengine"
+  bucket_obj = storage.bucket.Bucket(client_obj, bucket_name)
+
+  job_name = re.search('.*(spam_trainer_\d+)', job_dir).group(1)
+  bucket_obj.blob = storage.blob.Blob(job_name + "/eval_data.json", bucket_obj)
+  bucket_obj.blob.upload_from_string(str(results[0]),
+                                     content_type="application/json")
 
 
 if __name__ == '__main__':
@@ -172,11 +194,12 @@ if __name__ == '__main__':
   os.environ['TF_CPP_MIN_LOG_LEVEL'] = str(
     tf.logging.__dict__[args.verbosity] / 10)
 
+  
   # Run the training job
   # learn_runner pulls configuration information from environment
   # variables using tf.learn.RunConfig and uses this configuration
   # to conditionally execute Experiment, or param server code.
-  learn_runner.run(
+  eval_results = learn_runner.run(
     generate_experiment_fn(
       min_eval_frequency=args.min_eval_frequency,
       eval_delay_secs=args.eval_delay_secs,
@@ -191,3 +214,7 @@ if __name__ == '__main__':
     run_config=run_config.RunConfig(model_dir=args.job_dir),
     hparams=hparam.HParams(**args.__dict__)
   )
+
+  print("server software: " + str(os.environ))
+  if os.getenv('HOME' == '/root'):
+    store_eval(args.job_dir, eval_results)
