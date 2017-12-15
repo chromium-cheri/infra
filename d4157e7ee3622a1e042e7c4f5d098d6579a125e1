@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3e878f47_f7553a45",
+        "filename": "appengine/monorail/services/spam_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-12-15T21:05:05Z",
+      "side": 1,
+      "message": "spam_helpers.py is symlinked into the ML Engine trainer, which can\u0027t import settings.py (we can\u0027t also symlink settings.py into the trainer because it has imports that aren\u0027t available in the MLE runtime)",
+      "parentUuid": "8d56e282_497c7830",
+      "revId": "d4157e7ee3622a1e042e7c4f5d098d6579a125e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0df4fe8f_02721f4c",
         "filename": "appengine/monorail/services/spam_helpers.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-12-15T18:59:27Z",
       "side": 1,
       "message": "this fits on one line,  no?",
+      "revId": "d4157e7ee3622a1e042e7c4f5d098d6579a125e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad0f09ef_f919bc3e",
+        "filename": "appengine/monorail/services/spam_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-12-15T21:05:05Z",
+      "side": 1,
+      "message": "This was copied over, I\u0027ll try putting it on one line and see if it passes lint.",
+      "parentUuid": "0df4fe8f_02721f4c",
       "revId": "d4157e7ee3622a1e042e7c4f5d098d6579a125e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
