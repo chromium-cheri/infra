@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "479abb58_d2247c86",
+        "filename": "appengine/findit/dto/flake_try_job_report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T22:25:23Z",
+      "side": 1,
+      "message": "# The recipe keeps track of the revisions that were checked out on the bot\u0027s work directory and local git cache with the purpose of selecting a bot that has the revision we want to test if possible s.t. we reduce the amount of data that needs to be downloaded before the recipe starts performing useful work.",
+      "parentUuid": "48e1c054_1f9a0a02",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 46
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f94de4c0_d4da5194",
         "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
         "patchSetId": 6
@@ -118,6 +142,52 @@
     },
     {
       "key": {
+        "uuid": "c78ee8eb_37e09f17",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T22:25:23Z",
+      "side": 1,
+      "message": "I appreciate that this is well grouped and easy to read, but... what are our conventions for such grouping?\n\nI never know for sure how to do this properly",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6280ea4c_3b1de244",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T22:25:23Z",
+      "side": 1,
+      "message": "Do we have a list of strings type?",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9a85277_9ca0ab12",
         "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
         "patchSetId": 6
@@ -129,6 +199,30 @@
       "writtenOn": "2017-12-15T20:25:05Z",
       "side": 1,
       "message": "Roberto, could you review all these callback logic?",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 53
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe55b7a2_465ece6d",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T22:25:23Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "f9a85277_9ca0ab12",
       "range": {
         "startLine": 97,
         "startChar": 6,
@@ -164,6 +258,30 @@
     },
     {
       "key": {
+        "uuid": "7b731a16_bb152506",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T22:25:23Z",
+      "side": 1,
+      "message": "I think we can assume that this will come in as a string that needs to be deserialized.\n\nThe line above (147), however seems to no longer be necessary.",
+      "parentUuid": "da107d7b_59e8a5ba",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 51
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb72bf06_f50067c1",
         "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
         "patchSetId": 6
@@ -187,6 +305,64 @@
     },
     {
       "key": {
+        "uuid": "74c8e00c_80a24c39",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T22:25:23Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "cb72bf06_f50067c1",
+      "range": {
+        "startLine": 183,
+        "startChar": 17,
+        "endLine": 183,
+        "endChar": 49
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1c5c3ee_01606a80",
+        "filename": "appengine/findit/pipelines/flake_failure/test/run_flake_try_job_pipeline_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T22:25:23Z",
+      "side": 1,
+      "message": "Does this give us full coverage of the pipeline?",
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34b34fe9_d97574bd",
+        "filename": "appengine/findit/pipelines/flake_failure/test/run_flake_try_job_pipeline_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T22:25:23Z",
+      "side": 1,
+      "message": "order:\n\nservices.try_job\ncomes after\nservices.flake_failure.flake_try_job",
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ef016a1_9524b973",
         "filename": "appengine/findit/pipelines/flake_failure/test/run_flake_try_job_pipeline_test.py",
         "patchSetId": 6
@@ -203,6 +379,53 @@
         "startChar": 21,
         "endLine": 109,
         "endChar": 33
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "426e2667_0e62ac01",
+        "filename": "appengine/findit/pipelines/flake_failure/test/run_flake_try_job_pipeline_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T22:25:23Z",
+      "side": 1,
+      "message": "I don\u0027t remember exactly, but this was one of the quirks of testing asynchronous pipelines, (along with the # Reload from ID.. block below)",
+      "parentUuid": "1ef016a1_9524b973",
+      "range": {
+        "startLine": 109,
+        "startChar": 21,
+        "endLine": 109,
+        "endChar": 33
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28a57546_c880b4af",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T22:25:23Z",
+      "side": 1,
+      "message": "What is runner_id?",
+      "range": {
+        "startLine": 242,
+        "startChar": 66,
+        "endLine": 242,
+        "endChar": 75
       },
       "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
