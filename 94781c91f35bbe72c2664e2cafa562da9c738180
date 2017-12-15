@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "540ddef0_014b8e89",
+        "filename": "appengine/monorail/tools/spam/setup.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-12-15T20:01:23Z",
+      "side": 1,
+      "message": "maybe something more descriptive? :)",
+      "range": {
+        "startLine": 12,
+        "startChar": 15,
+        "endLine": 12,
+        "endChar": 46
+      },
+      "revId": "94781c91f35bbe72c2664e2cafa562da9c738180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca9ce3db_0ff5b158",
+        "filename": "appengine/monorail/tools/spam/trainer.egg-info/PKG-INFO",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-12-15T20:01:23Z",
+      "side": 1,
+      "message": "was this file generated, or copied from somewhere?",
+      "revId": "94781c91f35bbe72c2664e2cafa562da9c738180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
