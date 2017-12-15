@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d71f954_3c8c440c",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-15T19:41:29Z",
+      "side": 1,
+      "message": "is this supposed to be here? if so use logging? same as the other files",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "30a679093084629f9f7d47d0c842ba0ba18e8c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
