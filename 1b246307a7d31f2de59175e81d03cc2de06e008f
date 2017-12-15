@@ -16,6 +16,172 @@
       "revId": "1b246307a7d31f2de59175e81d03cc2de06e008f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10fe56f7_cbf3faa1",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T00:46:27Z",
+      "side": 1,
+      "message": "Host of the git repo for the project? Or for the code review system?\nWould it be chromium.googlesource.com or chromium-review.googlesource.com?",
+      "revId": "1b246307a7d31f2de59175e81d03cc2de06e008f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0b98a1c_875f7268",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T00:46:27Z",
+      "side": 1,
+      "message": "culprit was contributed to?",
+      "range": {
+        "startLine": 54,
+        "startChar": 41,
+        "endLine": 54,
+        "endChar": 60
+      },
+      "revId": "1b246307a7d31f2de59175e81d03cc2de06e008f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c08fdb92_a154982a",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T00:46:27Z",
+      "side": 1,
+      "message": "If it has a beginning and an end, it might not be a timestamp, but an interval.",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "1b246307a7d31f2de59175e81d03cc2de06e008f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d22ccb2c_8e93642a",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T00:46:27Z",
+      "side": 1,
+      "message": "// Whether the failure is flaky (did not consistently pass or fail over 3? attempts)",
+      "revId": "1b246307a7d31f2de59175e81d03cc2de06e008f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d1155d8_b4f558d6",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T00:46:27Z",
+      "side": 1,
+      "message": "Consider trying these imports of generated code, and should they fail, provide info about how to build them.\n\ne.g. If someone uses test.py directly instead of using `make test` the generated files may not be there.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 63
+      },
+      "revId": "1b246307a7d31f2de59175e81d03cc2de06e008f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1eff5f4_dd96c175",
+        "filename": "appengine/findit/services/test/event_reporting_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T00:46:27Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 14,
+        "startChar": 24,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "1b246307a7d31f2de59175e81d03cc2de06e008f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e092a8e_89bfb0c1",
+        "filename": "appengine/findit/services/test/event_reporting_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T00:46:27Z",
+      "side": 1,
+      "message": "It seems like there\u0027s a few chunks of repeated code, is there no way to factor those out for ease of reviewing/maintenance?",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 5
+      },
+      "revId": "1b246307a7d31f2de59175e81d03cc2de06e008f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc1e7bb4_4663bd49",
+        "filename": "appengine/findit/util_scripts/remote_queries/bq_event_example.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2017-12-15T00:46:27Z",
+      "side": 1,
+      "message": "Add shebang line and copyright.",
+      "revId": "1b246307a7d31f2de59175e81d03cc2de06e008f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
