@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "bbee921d_70618480",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-15T00:48:49Z",
+      "side": 1,
+      "message": "What is the situation where this would be used over GetEarliestContainingBuild?",
+      "revId": "c17c0a5a9b97dceb2b28d374d38a2e99fec7145a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9b54295_784362a9",
         "filename": "appengine/findit/waterfall/build_util.py",
         "patchSetId": 2
