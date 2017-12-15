@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8fa8be0_bbd914a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-15T18:20:38Z",
+      "side": 1,
+      "message": "It might help others if you provide the steps on how to set this up for an appengine app, e.g. what libs to symlink and be added to sys.path.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "332d4f90075c92d28ec1fcbe4e3199b128f8dce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94168182_d999593b",
+        "filename": "appengine/third_party/google-cloud-bigquery/cachetools/__init__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-15T18:20:38Z",
+      "side": 1,
+      "message": "Based on https://chromium-review.googlesource.com/c/infra/infra/+/819975, some libs here seem not a must. Should we remove them for now?\n\nNot sure, but just double check.",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 51
+      },
+      "revId": "332d4f90075c92d28ec1fcbe4e3199b128f8dce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
