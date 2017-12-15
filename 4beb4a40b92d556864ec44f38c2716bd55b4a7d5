@@ -69,6 +69,24 @@
       "revId": "4beb4a40b92d556864ec44f38c2716bd55b4a7d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b3eda7b_4f3ec480",
+        "filename": "appengine/monorail/doc/api.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2017-12-15T20:37:06Z",
+      "side": 1,
+      "message": "Are you sure? This is exactly how I found this bug.\n\nThe following snippet works:\n\n  monorail.issues().insert(projectId\u003d\u0027chromium\u0027, body\u003d{\n    \u0027summary\u0027: \u0027test test test\u0027,\n    \u0027status\u0027: \u0027Untriaged\u0027,\n    \u0027cc\u0027: [{\u0027name\u0027: \u0027robertma@chromium.org\u0027}]}\n  ).execute()\n\nYet this one gives me HTTP 503:\n\n  monorail.issues().insert(projectId\u003d\u0027chromium\u0027, body\u003d{\n    \u0027summary\u0027: \u0027test test test\u0027,\n    \u0027status\u0027: \u0027Untriaged\u0027,\n    \u0027cc\u0027: [\u0027robertma@chromium.org\u0027]}\n  ).execute()\n\nTraceback: https://pastebin.mozilla.org/9074730",
+      "parentUuid": "e5162c6d_1a54e178",
+      "revId": "4beb4a40b92d556864ec44f38c2716bd55b4a7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
