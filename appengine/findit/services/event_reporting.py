@@ -15,7 +15,7 @@ try:
   from model.proto.compile_analysis_pb2 import CompileAnalysisCompletionEvent
   from model.proto.test_analysis_pb2 import TestAnalysisCompletionEvent
 except ImportError as e:  # pragma: no cover
-  print '`$ make proto` will build proto files.'
+  print 'run `$ make proto` to build proto files'
 from model.wf_try_job import WfTryJob
 from model.wf_suspected_cl import WfSuspectedCL
 
@@ -37,6 +37,11 @@ def ReportTestFlakeAnalysisCompletionEvent(analysis):
   proto = CreateTestFlakeAnalysisCompletionEvent(analysis)
   helper.send_rows(bigquery_client, 'events', 'test', [proto])
 
+def ReportTestFailureAnalysisCompletionEvent(analysis):
+  """Create a proto from analysis and send to to Bigquery."""
+  bigquery_client = _CreateBigQueryClient()
+  protos = CreateTestFailureAnalysisCompletionEvent(analysis)
+  helper.send_rows(bigquery_client, 'events', 'test', protos)
 
 def ReportCompileFailureAnalysisCompletionEvent(analysis):
   """Create a proto from analysis and send to to Bigquery."""
@@ -155,6 +160,66 @@ def _ExtractSuspectsForWfAnalysis(analysis, event):
 
   return event
 
+
+def CreateTestFailureAnalysisCompletionEvent(analysis):
+  """Transforms an analysis to an event proto.
+
+  Args:
+    analysis (WfAnalysis): The analysis to be transformed.
+
+  Returns:
+    (TestAnalysisCompletionEvent) Proto used to report to BQ table.
+  """
+  events = []
+
+  for step in analysis.failure_info['failed_steps']:
+    for test in analysis.failure_info['failed_steps'][step]['tests']:
+      event = TestAnalysisCompletionEvent()
+      _ExtractGeneralAnalysisInfo(analysis, event)
+
+      event.step_name = step
+      event.test_name = test
+
+      event.culprit_build_id = str(analysis.failure_info['failed_steps'][step][
+          'tests'][test]['first_failure'])
+
+      try_job = WfTryJob.Get(analysis.master_name, analysis.builder_name,
+                             analysis.build_number)
+      # Culprit.
+      if 'culprit' in try_job.test_results:
+        event.culprit.host = _DEFAULT_HOST
+        event.culprit.project = try_job.test_results['culprit']['repo_name']
+        event.culprit.ref = _DEFAULT_REF
+        event.culprit.revision = try_job.test_results['culprit']['revision']
+
+      event = _ExtractSuspectsForWfAnalysis(analysis, event)
+
+      # Outcomes are mutually exclusive.
+      if event.culprit.host:
+        event.outcome = findit_pb2.CULPRIT
+      elif event.suspects:
+        event.outcome = findit_pb2.SUSPECT
+      else:
+        # Assumption: Test failure always has a suspected build (unless error).
+        # No reporting on error.
+        event.outcome = findit_pb2.REPRODUCIBLE
+
+      if event.culprit.host:
+        culprit_cl = WfSuspectedCL.Get(event.culprit.project,
+                                       event.culprit.revision)
+        if culprit_cl.revert_submission_status == analysis_status.COMPLETED:
+          event.actions.append(findit_pb2.REVERT_SUBMITTED)
+
+        if culprit_cl.revert_status == analysis_status.COMPLETED:
+          event.actions.append(findit_pb2.REVERT_CREATED)
+
+        if (culprit_cl and
+            culprit_cl.cr_notification_status == analysis_status.COMPLETED):
+          event.actions.append(findit_pb2.CL_COMMENTED)
+
+      events.append(event)
+
+  return events
 
 def CreateCompileFailureAnalysisCompletionEvent(analysis):
   """Transforms an analysis to an event proto.
