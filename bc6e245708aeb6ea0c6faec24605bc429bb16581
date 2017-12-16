@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "14cd5cae_c14be296",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-16T01:45:51Z",
+      "side": 1,
+      "message": "Not sure, but Roberto suggested adding just in case.",
+      "parentUuid": "d2a0ed20_4c9d4eaf",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "bc6e245708aeb6ea0c6faec24605bc429bb16581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec03d48e_3f4871a4",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 7
@@ -1128,6 +1152,30 @@
     },
     {
       "key": {
+        "uuid": "66542b36_404d92a1",
+        "filename": "appengine/findit/services/test/event_reporting_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-16T01:45:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a331815a_bf659522",
+      "range": {
+        "startLine": 43,
+        "startChar": 42,
+        "endLine": 43,
+        "endChar": 50
+      },
+      "revId": "bc6e245708aeb6ea0c6faec24605bc429bb16581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0c6e3b7_4b88f8dd",
         "filename": "appengine/findit/services/test/event_reporting_test.py",
         "patchSetId": 7
@@ -1139,6 +1187,30 @@
       "writtenOn": "2017-12-15T19:08:03Z",
       "side": 1,
       "message": "It is possible to compare in a structural way?",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 28
+      },
+      "revId": "bc6e245708aeb6ea0c6faec24605bc429bb16581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a23c754_36efe061",
+        "filename": "appengine/findit/services/test/event_reporting_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-16T01:45:51Z",
+      "side": 1,
+      "message": "Since these are protos, I\u0027m not sure of a better way than this? We could create one inline and compare it to that, but that doesn\u0027t seem much better.",
+      "parentUuid": "d0c6e3b7_4b88f8dd",
       "range": {
         "startLine": 83,
         "startChar": 8,
@@ -1171,6 +1243,30 @@
       "revId": "bc6e245708aeb6ea0c6faec24605bc429bb16581",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa54ddbf_4e7a598d",
+        "filename": "appengine/findit/services/test/event_reporting_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-16T01:45:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "600adf8c_487d25d6",
+      "range": {
+        "startLine": 99,
+        "startChar": 37,
+        "endLine": 99,
+        "endChar": 58
+      },
+      "revId": "bc6e245708aeb6ea0c6faec24605bc429bb16581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
