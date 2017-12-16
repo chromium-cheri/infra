@@ -35,4 +35,4 @@ deploy_prod_run:
 	appcfg.py -A tree-status -V ${VERS} update app.yaml
 
 devserver:
-	dev_appserver.py app.yaml
+	gae.py devserver -A tree-status
