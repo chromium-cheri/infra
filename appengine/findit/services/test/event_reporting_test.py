@@ -19,7 +19,7 @@ try:
   from model.proto.compile_analysis_pb2 import CompileAnalysisCompletionEvent
   from model.proto.test_analysis_pb2 import TestAnalysisCompletionEvent
 except ImportError as e:  # pragma: no cover
-  print '`$ make proto` will build proto files.'
+  print 'run `$ make proto` to build proto files'
 
 from model import suspected_cl_status
 from model.wf_try_job import WfTryJob
@@ -51,6 +51,23 @@ class EventReportingTest(wf_testcase.WaterfallTestCase):
     mock_create_proto_fn.return_value = proto
 
     event_reporting.ReportTestFlakeAnalysisCompletionEvent(None)
+    self.assertTrue(mock_create_proto_fn.called)
+    self.assertTrue(mock_client_fn.called)
+    self.assertTrue(bq_helper_fn.called)
+
+  @mock.patch.object(helper, 'send_rows')
+  @mock.patch.object(event_reporting, '_CreateBigQueryClient')
+  @mock.patch.object(event_reporting,
+                     'CreateTestFailureAnalysisCompletionEvent')
+  def testReportTestFailureAnalysisCompletionEvent(
+      self, mock_create_proto_fn, mock_client_fn, bq_helper_fn):
+    mock_client = mock.Mock()
+    mock_client_fn.return_value = mock_client
+
+    proto = TestAnalysisCompletionEvent()
+    mock_create_proto_fn.return_value = [proto]
+
+    event_reporting.ReportTestFailureAnalysisCompletionEvent(None)
     self.assertTrue(mock_create_proto_fn.called)
     self.assertTrue(mock_client_fn.called)
     self.assertTrue(bq_helper_fn.called)
@@ -405,6 +422,492 @@ class EventReportingTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(event.detected_build_id, str(build_number))
 
     self.assertEqual(event.outcome, findit_pb2.NOT_REPRODUCIBLE)
+
+  def testCreateTestFailureAnalysisCompletionEvent(self):
+    master = 'm'
+    builder = 'b'
+    build_number = 10
+    step = 'step'
+    test = 'test'
+
+    suspected_build_number = 1
+
+    failure_info = {
+        'failed': True,
+        'master_name': 'm',
+        'builder_name': 'b',
+        'build_number': 2,
+        'chromium_revision': None,
+        'builds': {
+            2: {
+                'blame_list': [],
+                'chromium_revision': None
+            }
+        },
+        'failed_steps': {
+            step: {
+                'current_failure': 2,
+                'first_failure': suspected_build_number,
+                'last_pass': 0,
+                'tests': {
+                    test: {
+                        'current_failure': 2,
+                        'first_failure': suspected_build_number,
+                        'last_pass': 1,
+                        'base_test_name': 'Unittest2.Subtest1'
+                    }
+                }
+            }
+        }
+    }
+    repo_name = 'chromium'
+    revision = 'rev1'
+    commit_position = 1
+
+    try_job = WfTryJob.Create(master, builder, build_number)
+    try_job.test_results = {
+        'culprit': {
+            'repo_name': repo_name,
+            'revision': revision,
+            'commit_position': commit_position,
+            'url': 'https://codereview.chromium.org/123',
+            'status': suspected_cl_status.CORRECT
+        }
+    }
+    try_job.put()
+
+    culprit_cl = WfSuspectedCL.Create(repo_name, revision, commit_position)
+    culprit_cl.revert_submission_status = analysis_status.COMPLETED
+    culprit_cl.put()
+
+    analysis = WfAnalysis.Create(master, builder, build_number)
+    analysis.start_time = datetime.datetime(2017, 1, 1)
+    analysis.end_time = datetime.datetime(2017, 1, 2)
+    analysis.failure_info = failure_info
+    analysis.suspected_cls = [{
+        'repo_name': repo_name,
+        'revision': revision,
+        'commit_position': commit_position,
+        'url': 'https://codereview.chromium.org/123',
+        'status': suspected_cl_status.CORRECT
+    }]
+    analysis.put()
+
+    event = event_reporting.CreateTestFailureAnalysisCompletionEvent(analysis)[
+        0]
+    self.assertEqual(event.bucket_name, 'master.' + master)
+    self.assertEqual(event.builder_name, builder)
+    self.assertEqual(event.step_name, step)
+
+    start = timestamp_pb2.Timestamp()
+    start.FromDatetime(analysis.start_time)
+    self.assertEqual(event.timestamp.started, start)
+
+    complete = timestamp_pb2.Timestamp()
+    complete.FromDatetime(analysis.end_time)
+    self.assertEqual(event.timestamp.completed, complete)
+
+    self.assertEqual(event.detected_build_id, str(build_number))
+    self.assertEqual(event.culprit_build_id, str(suspected_build_number))
+
+    self.assertEqual(
+        str(event.suspects),
+        '[host: "chromium-review.googlesource.com"\nproject: "chromium"\nref: '
+        '"refs/heads/master"\nrevision: "rev1"\n]')
+    self.assertEqual(
+        str(event.culprit),
+        'host: "chromium-review.googlesource.com"\nproject: "chromium"\nref: '
+        '"refs/heads/master"\nrevision: "rev1"\n')
+
+    self.assertEqual(event.outcome, findit_pb2.CULPRIT)
+    self.assertEqual(event.actions, [findit_pb2.REVERT_SUBMITTED])
+
+  def testCreateTestFailureAnalysisCompletionEventCreatedNotSubmitted(self):
+    master = 'm'
+    builder = 'b'
+    build_number = 10
+    step = 'step'
+    test = 'test'
+
+    suspected_build_number = 1
+
+    failure_info = {
+        'failed': True,
+        'master_name': 'm',
+        'builder_name': 'b',
+        'build_number': 2,
+        'chromium_revision': None,
+        'builds': {
+            2: {
+                'blame_list': [],
+                'chromium_revision': None
+            }
+        },
+        'failed_steps': {
+            step: {
+                'current_failure': 2,
+                'first_failure': suspected_build_number,
+                'last_pass': 0,
+                'tests': {
+                    test: {
+                        'current_failure': 2,
+                        'first_failure': suspected_build_number,
+                        'last_pass': 1,
+                        'base_test_name': 'Unittest2.Subtest1'
+                    }
+                }
+            }
+        }
+    }
+    repo_name = 'chromium'
+    revision = 'rev1'
+    commit_position = 1
+
+    try_job = WfTryJob.Create(master, builder, build_number)
+    try_job.test_results = {
+        'culprit': {
+            'repo_name': repo_name,
+            'revision': revision,
+            'commit_position': commit_position,
+            'url': 'https://codereview.chromium.org/123',
+            'status': suspected_cl_status.CORRECT
+        }
+    }
+    try_job.put()
+
+    culprit_cl = WfSuspectedCL.Create(repo_name, revision, commit_position)
+    culprit_cl.revert_status = analysis_status.COMPLETED
+    culprit_cl.put()
+
+    analysis = WfAnalysis.Create(master, builder, build_number)
+    analysis.start_time = datetime.datetime(2017, 1, 1)
+    analysis.end_time = datetime.datetime(2017, 1, 2)
+    analysis.failure_info = failure_info
+    analysis.suspected_cls = [{
+        'repo_name': repo_name,
+        'revision': revision,
+        'commit_position': commit_position,
+        'url': 'https://codereview.chromium.org/123',
+        'status': suspected_cl_status.CORRECT
+    }]
+    analysis.put()
+
+    event = event_reporting.CreateTestFailureAnalysisCompletionEvent(analysis)[
+        0]
+    self.assertEqual(event.bucket_name, 'master.' + master)
+    self.assertEqual(event.builder_name, builder)
+    self.assertEqual(event.step_name, step)
+
+    start = timestamp_pb2.Timestamp()
+    start.FromDatetime(analysis.start_time)
+    self.assertEqual(event.timestamp.started, start)
+
+    complete = timestamp_pb2.Timestamp()
+    complete.FromDatetime(analysis.end_time)
+    self.assertEqual(event.timestamp.completed, complete)
+
+    self.assertEqual(event.detected_build_id, str(build_number))
+    self.assertEqual(event.culprit_build_id, str(suspected_build_number))
+
+    self.assertEqual(
+        str(event.suspects),
+        '[host: "chromium-review.googlesource.com"\nproject: "chromium"\nref: '
+        '"refs/heads/master"\nrevision: "rev1"\n]')
+    self.assertEqual(
+        str(event.culprit),
+        'host: "chromium-review.googlesource.com"\nproject: "chromium"\nref: '
+        '"refs/heads/master"\nrevision: "rev1"\n')
+
+    self.assertEqual(event.outcome, findit_pb2.CULPRIT)
+    self.assertEqual(event.actions, [findit_pb2.REVERT_CREATED])
+
+  def testCreateTestFailureAnalysisCompletionEventClComment(self):
+    master = 'm'
+    builder = 'b'
+    build_number = 10
+    step = 'step'
+    test = 'test'
+
+    suspected_build_number = 1
+
+    failure_info = {
+        'failed': True,
+        'master_name': 'm',
+        'builder_name': 'b',
+        'build_number': 2,
+        'chromium_revision': None,
+        'builds': {
+            2: {
+                'blame_list': [],
+                'chromium_revision': None
+            }
+        },
+        'failed_steps': {
+            step: {
+                'current_failure': 2,
+                'first_failure': suspected_build_number,
+                'last_pass': 0,
+                'tests': {
+                    test: {
+                        'current_failure': 2,
+                        'first_failure': suspected_build_number,
+                        'last_pass': 1,
+                        'base_test_name': 'Unittest2.Subtest1'
+                    }
+                }
+            }
+        }
+    }
+    repo_name = 'chromium'
+    revision = 'rev1'
+    commit_position = 1
+
+    try_job = WfTryJob.Create(master, builder, build_number)
+    try_job.test_results = {
+        'culprit': {
+            'repo_name': repo_name,
+            'revision': revision,
+            'commit_position': commit_position,
+            'url': 'https://codereview.chromium.org/123',
+            'status': suspected_cl_status.CORRECT
+        }
+    }
+    try_job.put()
+
+    culprit_cl = WfSuspectedCL.Create(repo_name, revision, commit_position)
+    culprit_cl.cr_notification_status = analysis_status.COMPLETED
+    culprit_cl.put()
+
+    analysis = WfAnalysis.Create(master, builder, build_number)
+    analysis.start_time = datetime.datetime(2017, 1, 1)
+    analysis.end_time = datetime.datetime(2017, 1, 2)
+    analysis.failure_info = failure_info
+    analysis.suspected_cls = [{
+        'repo_name': repo_name,
+        'revision': revision,
+        'commit_position': commit_position,
+        'url': 'https://codereview.chromium.org/123',
+        'status': suspected_cl_status.CORRECT
+    }]
+    analysis.put()
+
+    event = event_reporting.CreateTestFailureAnalysisCompletionEvent(analysis)[
+        0]
+    self.assertEqual(event.bucket_name, 'master.' + master)
+    self.assertEqual(event.builder_name, builder)
+    self.assertEqual(event.step_name, step)
+
+    start = timestamp_pb2.Timestamp()
+    start.FromDatetime(analysis.start_time)
+    self.assertEqual(event.timestamp.started, start)
+
+    complete = timestamp_pb2.Timestamp()
+    complete.FromDatetime(analysis.end_time)
+    self.assertEqual(event.timestamp.completed, complete)
+
+    self.assertEqual(event.detected_build_id, str(build_number))
+    self.assertEqual(event.culprit_build_id, str(suspected_build_number))
+
+    self.assertEqual(
+        str(event.suspects),
+        '[host: "chromium-review.googlesource.com"\nproject: "chromium"\nref: '
+        '"refs/heads/master"\nrevision: "rev1"\n]')
+    self.assertEqual(
+        str(event.culprit),
+        'host: "chromium-review.googlesource.com"\nproject: "chromium"\nref: '
+        '"refs/heads/master"\nrevision: "rev1"\n')
+
+    self.assertEqual(event.outcome, findit_pb2.CULPRIT)
+    self.assertEqual(event.actions, [findit_pb2.CL_COMMENTED])
+
+  def testCreateTestFailureAnalysisCompletionEventNoCulprit(self):
+    master = 'm'
+    builder = 'b'
+    build_number = 10
+    step = 'step'
+    test = 'test'
+
+    suspected_build_number = 1
+
+    failure_info = {
+        'failed': True,
+        'master_name': 'm',
+        'builder_name': 'b',
+        'build_number': 2,
+        'chromium_revision': None,
+        'builds': {
+            2: {
+                'blame_list': [],
+                'chromium_revision': None
+            }
+        },
+        'failed_steps': {
+            step: {
+                'current_failure': 2,
+                'first_failure': suspected_build_number,
+                'last_pass': 0,
+                'tests': {
+                    test: {
+                        'current_failure': 2,
+                        'first_failure': suspected_build_number,
+                        'last_pass': 1,
+                        'base_test_name': 'Unittest2.Subtest1'
+                    }
+                }
+            }
+        }
+    }
+    repo_name = 'chromium'
+    revision = 'rev1'
+    commit_position = 1
+
+    try_job = WfTryJob.Create(master, builder, build_number)
+    try_job.test_results = {}
+    try_job.put()
+
+    analysis = WfAnalysis.Create(master, builder, build_number)
+    analysis.start_time = datetime.datetime(2017, 1, 1)
+    analysis.end_time = datetime.datetime(2017, 1, 2)
+    analysis.failure_info = failure_info
+    analysis.suspected_cls = [{
+        'repo_name': repo_name,
+        'revision': revision,
+        'commit_position': commit_position,
+        'url': 'https://codereview.chromium.org/123'
+    }]
+    analysis.put()
+
+    event = event_reporting.CreateTestFailureAnalysisCompletionEvent(analysis)[
+        0]
+    self.assertEqual(event.bucket_name, 'master.' + master)
+    self.assertEqual(event.builder_name, builder)
+    self.assertEqual(event.step_name, step)
+
+    start = timestamp_pb2.Timestamp()
+    start.FromDatetime(analysis.start_time)
+    self.assertEqual(event.timestamp.started, start)
+
+    complete = timestamp_pb2.Timestamp()
+    complete.FromDatetime(analysis.end_time)
+    self.assertEqual(event.timestamp.completed, complete)
+
+    self.assertEqual(event.detected_build_id, str(build_number))
+    self.assertEqual(event.culprit_build_id, str(suspected_build_number))
+
+    self.assertEqual(
+        str(event.suspects),
+        '[host: "chromium-review.googlesource.com"\nproject: "chromium"\nref: '
+        '"refs/heads/master"\nrevision: "rev1"\n]')
+
+    self.assertEqual(event.outcome, findit_pb2.SUSPECT)
+    self.assertEqual(event.actions, [])
+
+  def testCreateTestFailureAnalysisCompletionEventNoSuspects(self):
+    master = 'm'
+    builder = 'b'
+    build_number = 10
+    step = 'step'
+    test = 'test'
+
+    suspected_build_number = 1
+
+    failure_info = {
+        'failed': True,
+        'master_name': 'm',
+        'builder_name': 'b',
+        'build_number': 2,
+        'chromium_revision': None,
+        'builds': {
+            2: {
+                'blame_list': [],
+                'chromium_revision': None
+            }
+        },
+        'failed_steps': {
+            step: {
+                'current_failure': 2,
+                'first_failure': suspected_build_number,
+                'last_pass': 0,
+                'tests': {
+                    test: {
+                        'current_failure': 2,
+                        'first_failure': suspected_build_number,
+                        'last_pass': 1,
+                        'base_test_name': 'Unittest2.Subtest1'
+                    }
+                }
+            }
+        }
+    }
+
+    try_job = WfTryJob.Create(master, builder, build_number)
+    try_job.test_results = {}
+    try_job.put()
+
+    analysis = WfAnalysis.Create(master, builder, build_number)
+    analysis.start_time = datetime.datetime(2017, 1, 1)
+    analysis.end_time = datetime.datetime(2017, 1, 2)
+    analysis.failure_info = failure_info
+    analysis.put()
+
+    event = event_reporting.CreateTestFailureAnalysisCompletionEvent(analysis)[
+        0]
+    self.assertEqual(event.bucket_name, 'master.' + master)
+    self.assertEqual(event.builder_name, builder)
+    self.assertEqual(event.step_name, step)
+
+    start = timestamp_pb2.Timestamp()
+    start.FromDatetime(analysis.start_time)
+    self.assertEqual(event.timestamp.started, start)
+
+    complete = timestamp_pb2.Timestamp()
+    complete.FromDatetime(analysis.end_time)
+    self.assertEqual(event.timestamp.completed, complete)
+
+    self.assertEqual(event.detected_build_id, str(build_number))
+    self.assertEqual(event.culprit_build_id, str(suspected_build_number))
+
+    self.assertEqual(event.outcome, findit_pb2.REPRODUCIBLE)
+
+  def testCreateTestFailureAnalysisCompletionEventNoRegressionRange(self):
+    master = 'm'
+    builder = 'b'
+    build_number = 10
+    step = 'step'
+
+    suspected_build_number = 1
+
+    failure_info = {
+        'failed': True,
+        'master_name': 'm',
+        'builder_name': 'b',
+        'build_number': 2,
+        'chromium_revision': None,
+        'builds': {
+            2: {
+                'blame_list': [],
+                'chromium_revision': None
+            }
+        },
+        'failed_steps': {
+            step: {
+                'current_failure': 2,
+                'first_failure': suspected_build_number,
+                'last_pass': 0,
+                'tests': {}
+            }
+        }
+    }
+
+    try_job = WfTryJob.Create(master, builder, build_number)
+    try_job.test_results = {}
+    try_job.put()
+
+    analysis = WfAnalysis.Create(master, builder, build_number)
+    analysis.start_time = datetime.datetime(2017, 1, 1)
+    analysis.end_time = datetime.datetime(2017, 1, 2)
+    analysis.failure_info = failure_info
+    analysis.put()
 
   def testCreateCompileFailureAnalysisCompletionEvent(self):
     master = 'm'
