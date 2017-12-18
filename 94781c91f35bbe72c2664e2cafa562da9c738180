@@ -260,6 +260,24 @@
     },
     {
       "key": {
+        "uuid": "ccdb8e93_4cc96a02",
+        "filename": "appengine/monorail/tools/spam/trainer/task.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-12-18T18:54:32Z",
+      "side": 1,
+      "message": "Ah got it, thanks",
+      "parentUuid": "567be926_edf7e47c",
+      "revId": "94781c91f35bbe72c2664e2cafa562da9c738180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d15f6026_98ea8112",
         "filename": "appengine/monorail/tools/spam/trainer/task.py",
         "patchSetId": 3

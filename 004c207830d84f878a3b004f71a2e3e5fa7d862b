@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72fb2717_cd9e56c1",
+        "filename": "appengine/monorail/tools/spam/setup.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-12-18T18:54:32Z",
+      "side": 1,
+      "message": "Just to clarify so I can wrap my head around this - is this file necessary so that we can import google.cloud.storage in the trainer?",
+      "revId": "004c207830d84f878a3b004f71a2e3e5fa7d862b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3e1ab6b_73858fe2",
+        "filename": "appengine/monorail/tools/spam/setup.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2017-12-18T18:54:32Z",
+      "side": 1,
+      "message": "s/measuremnets/measurements/\n\nAlso - doesn\u0027t this package up the whole trainer, not just the accuracy storage parts? In that case the description could mention that, e.g. something like \"Trainer application package for training a spam model in ML Engine and storing the saved model and accuracy results in GCS.\"",
+      "revId": "004c207830d84f878a3b004f71a2e3e5fa7d862b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
