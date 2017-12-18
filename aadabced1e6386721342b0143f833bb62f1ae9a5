@@ -39,6 +39,30 @@
       "revId": "aadabced1e6386721342b0143f833bb62f1ae9a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdeeb263_8e6ea775",
+        "filename": "appengine/monorail/features/commitlogcommands.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2017-12-18T23:59:00Z",
+      "side": 1,
+      "message": "Ah, I see what you mean.  But, we don\u0027t support issue creation via inbound email in general, so what you have here seems fine.",
+      "parentUuid": "2e07ab98_099d4d90",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "aadabced1e6386721342b0143f833bb62f1ae9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
