@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c922a9e8_39d4269d",
+        "filename": "go/src/infra/appengine/tree-status/elements/ts-app/ts-app.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-12-18T17:51:06Z",
+      "side": 1,
+      "message": "Should this be something besides filler text?",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "3aeec268e0d02bc39bb92e80538a74df47d79081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
