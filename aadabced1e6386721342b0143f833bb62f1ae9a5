@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7da9db15_464b349c",
+        "filename": "appengine/monorail/features/commitlogcommands.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-12-18T23:52:12Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure whether I should return a boolean for this or create an instance variable that stores a boolean here.",
+      "revId": "aadabced1e6386721342b0143f833bb62f1ae9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e07ab98_099d4d90",
+        "filename": "appengine/monorail/features/commitlogcommands.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-12-18T23:52:12Z",
+      "side": 1,
+      "message": "I considered adding a \"CreateIssueAction\" action subclass here to avoid extra comments altogether but wasn\u0027t sure if that was the right approach. I\u0027ll probably explore that change in a later CL if that change makes sense.",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "aadabced1e6386721342b0143f833bb62f1ae9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
