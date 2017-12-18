@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "97c82b58_d8828235",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-18T18:28:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cb68bb2_62496c88",
+      "revId": "94781c91f35bbe72c2664e2cafa562da9c738180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "540ddef0_014b8e89",
         "filename": "appengine/monorail/tools/spam/setup.py",
         "patchSetId": 3
@@ -83,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "99eb3d20_e5de070c",
+        "filename": "appengine/monorail/tools/spam/spam.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-18T18:28:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad80fe7d_19609d3e",
+      "revId": "94781c91f35bbe72c2664e2cafa562da9c738180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca9ce3db_0ff5b158",
         "filename": "appengine/monorail/tools/spam/trainer.egg-info/PKG-INFO",
         "patchSetId": 3
@@ -136,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "4e1c36b7_5d700d41",
+        "filename": "appengine/monorail/tools/spam/trainer.egg-info/PKG-INFO",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-18T18:28:54Z",
+      "side": 1,
+      "message": "It looks like it worked without that folder, so I guess it doesn\u0027t!",
+      "parentUuid": "91cab09c_0f46acb4",
+      "revId": "94781c91f35bbe72c2664e2cafa562da9c738180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82b3156c_001c6bc7",
         "filename": "appengine/monorail/tools/spam/trainer/task.py",
         "patchSetId": 3
@@ -150,6 +204,24 @@
       "revId": "94781c91f35bbe72c2664e2cafa562da9c738180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5300ac77_ae4f3d09",
+        "filename": "appengine/monorail/tools/spam/trainer/task.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-18T18:28:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82b3156c_001c6bc7",
+      "revId": "94781c91f35bbe72c2664e2cafa562da9c738180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -170,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "567be926_edf7e47c",
+        "filename": "appengine/monorail/tools/spam/trainer/task.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-18T18:28:54Z",
+      "side": 1,
+      "message": "I added an error log for that case-- this check is being used to see if the trainer is being run locally or gcs, therefore only trying to write to the bucket if it isn\u0027t run locally.",
+      "parentUuid": "0e0e20b4_de1d08ad",
+      "revId": "94781c91f35bbe72c2664e2cafa562da9c738180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d15f6026_98ea8112",
         "filename": "appengine/monorail/tools/spam/trainer/task.py",
         "patchSetId": 3
@@ -184,6 +274,24 @@
       "revId": "94781c91f35bbe72c2664e2cafa562da9c738180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea1b848c_a3bd1212",
+        "filename": "appengine/monorail/tools/spam/trainer/task.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2017-12-18T18:28:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d15f6026_98ea8112",
+      "revId": "94781c91f35bbe72c2664e2cafa562da9c738180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
