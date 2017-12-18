@@ -154,19 +154,6 @@ def process_new_flakes():
     _create_issue(project, sorted(new_flakes))
 
 
-class ProcessNewFlakes(webapp2.RequestHandler):
-  def get(self):
-    data_interface.update_cache()
-    process_new_flakes()
-    self.response.write("SUCCESS!")
-
-# TODO(ehmaldonado): Remove.
-# For testing.
-class OnlyUpdateCache(webapp2.RequestHandler):  # pragma: no cover
-  def get(self):
-    data_interface.update_cache()
-    self.response.write("SUCCESS!")
-
 class OnlyProcessFlakes(webapp2.RequestHandler):  # pragma: no cover
   def get(self):
     process_new_flakes()

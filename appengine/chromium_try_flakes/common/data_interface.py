@@ -17,31 +17,6 @@ import oauth2client.appengine
 from model.flake import Cache, CacheAncestor
 
 
-NEW_FLAKES_QUERY = (
-    'SELECT'
-    '  project,'
-    '  step_name,'
-    '  test_name,'
-    '  config,'
-    '  ARRAY_AGG('
-    '    STRUCT('
-    '      failure_utc_msec,'
-    '      master_name,'
-    '      builder_name,'
-    '      fail_build_id,'
-    '      pass_build_id,'
-    '      patch_url '
-    '    )'
-    '  ) '
-    'FROM'
-    '  plx.google.chrome_infra.cq_flaky_failures.all '
-    'GROUP BY'
-    '  project,'
-    '  step_name,'
-    '  test_name,'
-    '  config;'
-)
-
 N_SLICES = 100
 
 # Ignore FlakeTypes with less than MIN_NUMBER_OF_FLAKES occurrences.
@@ -171,14 +146,6 @@ def _update_cache(data, slice_size):
       for slice_index, i in enumerate(range(0, len(data), slice_size))
   ]
   ndb.put_multi(slices)
-
-
-def update_cache():
-  bq_service = _build_bigquery_service()
-  data = _execute_query(bq_service, NEW_FLAKES_QUERY)
-  flakes_cache = zlib.compress(json.dumps([_sanitize_row(row) for row in data]))
-  slice_size = int(math.ceil(len(flakes_cache) / float(N_SLICES)))
-  _update_cache(flakes_cache, slice_size)
 
 
 @ndb.transactional
