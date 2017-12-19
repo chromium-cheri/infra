@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f5a630e_0d441389",
+        "filename": "glyco/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-12-19T01:03:31Z",
+      "side": 1,
+      "message": "this doesn\u0027t show up correctly in the presubmit bot :/",
+      "range": {
+        "startLine": 9,
+        "startChar": 35,
+        "endLine": 9,
+        "endChar": 40
+      },
+      "revId": "0bc6cf30aa9a003512cea6d58fa5134e45746934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
