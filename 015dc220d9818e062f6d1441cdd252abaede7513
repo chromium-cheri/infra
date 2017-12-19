@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0504b38_44a9cd63",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-19T18:58:24Z",
+      "side": 1,
+      "message": "is print supposed to be used here? why not logging? If so feel free to ignore",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 49
+      },
+      "revId": "015dc220d9818e062f6d1441cdd252abaede7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5518dff0_7c5695e3",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-19T18:58:24Z",
+      "side": 1,
+      "message": "nit: remove 1 empty line",
+      "revId": "015dc220d9818e062f6d1441cdd252abaede7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
