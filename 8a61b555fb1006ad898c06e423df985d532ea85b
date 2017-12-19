@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22d16484_9aa95e40",
+        "filename": "glyco/PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-12-19T01:11:26Z",
+      "side": 1,
+      "message": "you use output_api?\n\nAlso, doesn\u0027t this need a CheckChangeOnCommit too (or whatever the other one is)?",
+      "revId": "8a61b555fb1006ad898c06e423df985d532ea85b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
