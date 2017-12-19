@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5c16db0f_4da56df1",
+        "filename": "appengine/monorail/features/commitlogcommands.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-12-19T00:00:19Z",
+      "side": 1,
+      "message": "(Marking as resolved)",
+      "parentUuid": "7da9db15_464b349c",
+      "revId": "aadabced1e6386721342b0143f833bb62f1ae9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e07ab98_099d4d90",
         "filename": "appengine/monorail/features/commitlogcommands.py",
         "patchSetId": 1
@@ -63,6 +81,30 @@
       "revId": "aadabced1e6386721342b0143f833bb62f1ae9a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "716dab9a_0e3c272f",
+        "filename": "appengine/monorail/features/commitlogcommands.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2017-12-19T00:00:19Z",
+      "side": 1,
+      "message": "Makes sense. Thanks!",
+      "parentUuid": "fdeeb263_8e6ea775",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "aadabced1e6386721342b0143f833bb62f1ae9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
