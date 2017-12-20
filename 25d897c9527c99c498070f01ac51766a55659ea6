@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "338f22a9_6ea12414",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-20T21:40:03Z",
+      "side": 1,
+      "message": "nit: I think create_time and start_time would be more readable in queries.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da53c25c_b93d4977",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-20T21:40:03Z",
+      "side": 1,
+      "message": "Just to be clear, when you reference the status being changed, that happens in Buildbucket and whatever the status is at the time of event submission is the status we see here? And the status stored in BQ is never updated?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ad52461_da63f527",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-20T21:40:03Z",
+      "side": 1,
+      "message": "Is there a format to these tags?",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eee7f085_9d5e2004",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-20T21:40:03Z",
+      "side": 1,
+      "message": "nit: not terribly helpful and also repeats below.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d489b35a_dd45be51",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-20T21:40:03Z",
+      "side": 1,
+      "message": "An example would be nice, for output properties below",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
