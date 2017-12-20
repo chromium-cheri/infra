@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1a3464c_7f1ee8bf",
+        "filename": "appengine/monorail/tools/components/generate_dataset.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-12-20T18:25:57Z",
+      "side": 1,
+      "message": "The",
+      "range": {
+        "startLine": 18,
+        "startChar": 14,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "8472fac0f792da5658b967ec1f99274a9ede59a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "971afb01_77be91e7",
+        "filename": "appengine/monorail/tools/components/generate_dataset.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-12-20T18:25:57Z",
+      "side": 1,
+      "message": "This query should limit the dataset to just chromium project issues/comments (later we may expand it to other projects but for replacing current functionality it\u0027s just chromium). I think you can do that by adding Issue.project_id \u003d 16 to the WHERE clause.  Check the \"Project\" table in mysql to be sure that\u0027s the right ID though.",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "8472fac0f792da5658b967ec1f99274a9ede59a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
