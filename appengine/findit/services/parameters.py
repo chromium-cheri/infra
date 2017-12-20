@@ -5,12 +5,13 @@
     * pipeline inputs and outputs
     * Parameters for service functions."""
 
-from libs.structured_object import StructuredObject, TypedDict, TypedList
+from libs.structured_object import StructuredObject
+from libs.structured_object import TypedDict
+from libs.structured_object import TypedList
 
 
 class BuildKey(StructuredObject):
   """Key to a build, an analysis or a try job."""
-
   # Use basestring to make the attribute to accept value of both type
   # str and unicode.
   master_name = basestring
@@ -161,11 +162,3 @@ class IdentifyCompileTryJobCulpritParameters(StructuredObject):
 class IdentifyTestTryJobCulpritParameters(StructuredObject):
   build_key = BuildKey
   result = TestTryJobResult
-
-
-class RunFlakeTryJobParameters(StructuredObject):
-  """Input for RunFlakeTryJobPipeline to compile and isolate only."""
-  analysis_urlsafe_key = basestring
-  revision = basestring
-  flake_cache_name = basestring
-  dimensions = list

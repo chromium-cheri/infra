@@ -1297,7 +1297,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     build_data = {
         'id': try_job_id,
         'url': 'https://ci.chromium.org/p/chromium/builders/'
-        'luci.chromium.findit/findit_variable/102',
+               'luci.chromium.findit/findit_variable/102',
         'status': 'COMPLETED',
         'completed_ts': '1454367574000000',
         'created_ts': '1454367570000000',
@@ -1342,7 +1342,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     build_data = {
         'id': try_job_id,
         'url': 'https://ci.chromium.org/p/chromium/builders/'
-        'luci.chromium.findit/findit_variable/102',
+               'luci.chromium.findit/findit_variable/102',
         'status': 'COMPLETED',
         'completed_ts': '1454367574000000',
         'created_ts': '1454367570000000',
@@ -1378,7 +1378,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     build_data = {
         'id': try_job_id,
         'url': 'https://ci.chromium.org/p/chromium/builders/'
-        'luci.chromium.findit/findit_variable/102',
+               'luci.chromium.findit/findit_variable/102',
         'status': 'COMPLETED',
         'completed_ts': '1454367574000000',
         'created_ts': '1454367570000000',
@@ -1393,7 +1393,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
         'Failed to load result report for tryjob/%s due to exception %s.' %
         (try_job_id, TypeError().message))
 
-  def testGetCurrentWaterfallTryJobID(self):
+  def testGetCurrentTryJobID(self):
     try_job = WfTryJob.Create('m', 'b', '54321')
     try_job.try_job_ids = ['1', '2', '3', '4']
     try_job.put()
@@ -1406,20 +1406,19 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     try_job_data.runner_id = 'pipeline_id3'
     try_job_data.put()
     self.assertEqual('2',
-                     try_job_service.GetCurrentWaterfallTryJobID(
-                         try_job.key.urlsafe(), 'pipeline_id'))
+                     try_job_service.GetCurrentTryJobID(try_job.key.urlsafe(),
+                                                        'pipeline_id'))
 
-  def testGetCurrentWaterfallTryJobIDNoTryJob(self):
-    self.assertIsNone(
-        try_job_service.GetCurrentWaterfallTryJobID(None, 'pipeline_id'))
+  def testGetCurrentTryJobIDNoTryJob(self):
+    self.assertIsNone(try_job_service.GetCurrentTryJobID(None, 'pipeline_id'))
 
-  def testGetCurrentWaterfallTryJobIDNoTryJobData(self):
+  def testGetCurrentTryJobIDNoTryJobData(self):
     try_job = WfTryJob.Create('m', 'b', '54321')
     try_job.try_job_ids = ['1', '2', '3']
     try_job.put()
     self.assertIsNone(
-        try_job_service.GetCurrentWaterfallTryJobID(try_job.key.urlsafe(),
-                                                    'pipeline_id'))
+        try_job_service.GetCurrentTryJobID(try_job.key.urlsafe(),
+                                           'pipeline_id'))
 
   def testGetCulpritsWithoutNoBlameAccountsCLS(self):
     culprit_info_1 = {
