@@ -368,6 +368,15 @@ func (at *AggregateTest) constructTree(m map[string]interface{}) error {
 		if *at == nil {
 			*at = AggregateTest{}
 		}
+		if child["artifacts"] != nil {
+			// Whelp, child is actually a AggregateTestLeaf pretending to be an AggregateTest
+			// because it was parsed incorrectly by bugs in older code. Hoist its contents
+			// up to the parent level. The actual artifacts field contents have been lost
+			// so we don't bother trying to reconstruct them.
+			actualLeaf := child["artifacts"].(*AggregateTestLeaf)
+			(*at)[k] = actualLeaf
+			continue
+		}
 		(*at)[k] = child
 	}
 
@@ -639,6 +648,9 @@ func (at *AggregateTest) Merge(other AggregateTest) error {
 		}
 		at2, ok := v.(AggregateTest)
 		if !ok {
+			// v is from otherCopy, which is full_results.json.
+			// So this happens when results.json has a branch at k, but full_results.json has a leaf at k.
+			//
 			return fmt.Errorf("model: Merge (v) %q: expected AggregateTest, but got: %#v", k, v)
 		}
 		if err := at1.Merge(at2); err != nil {
