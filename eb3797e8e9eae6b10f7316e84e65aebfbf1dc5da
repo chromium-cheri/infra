@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1ea85f9_99c30288",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-20T23:54:33Z",
+      "side": 1,
+      "message": "this seems to do a lot of stuff we do\u0027t need: \ntried to read a file (there is no file)\ncreates a wrong auth.Authenticator (should use https://cs.chromium.org/chromium/infra/go/src/infra/tools/kitchen/auth.go?l\u003d268\u0026rcl\u003d206b4474cb712bdad8b7b3f213880cfbf03f120c)\n\ni think we should use tsmon.Initialize instead",
+      "revId": "eb3797e8e9eae6b10f7316e84e65aebfbf1dc5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f9f9676_fba4f354",
+        "filename": "go/src/infra/tools/kitchen/cookflags/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-20T23:54:33Z",
+      "side": 1,
+      "message": "looks like tsmon has a lot of assumptions about how it is being used, which are incorrect and some times go against how LUCI does things. Specifically, i see Credentials flag there. LUCI has moved away form that, see auth.go\n\nI see there is some JSON config file and it also accepts credentials. I don\u0027t think we should pass that either. \n\n-ts-mon-endpoint flag is fine.\n\n-ts-mon-credentials is not OK.\n\n-ts-mon-act-as: not OK, should not be configured. There is already system service account present in kitchen, see auth.go\n\n-ts-mon-flush: should not configurable. We should simply flush in the end\n\n-ts-mon-flush-interval should not be configurable\n\n--\n\nso looks like endpoint is the only flag we need to provide. Thus, please just add the flag like other flags in this function. no need to have TsmonFlags in CookFlags",
+      "revId": "eb3797e8e9eae6b10f7316e84e65aebfbf1dc5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9927165_9c4f0066",
+        "filename": "go/src/infra/tools/kitchen/cookflags/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-20T23:54:33Z",
+      "side": 1,
+      "message": "should probably use the const: target.TaskType",
+      "range": {
+        "startLine": 157,
+        "startChar": 34,
+        "endLine": 157,
+        "endChar": 40
+      },
+      "revId": "eb3797e8e9eae6b10f7316e84e65aebfbf1dc5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b94e6dcd_0a8b136b",
+        "filename": "go/src/infra/tools/kitchen/cookflags/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-20T23:54:33Z",
+      "side": 1,
+      "message": "i think hostname is not read until https://godoc.org/go.chromium.org/luci/common/tsmon/target#Flags.SetDefaultsFromHostname is called\nbut see my another comment, i think we should use swarming bot id in swarming mode.\nSee also cook_mode.go",
+      "revId": "eb3797e8e9eae6b10f7316e84e65aebfbf1dc5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ee417bd_b9f545ab",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-20T23:54:33Z",
+      "side": 1,
+      "message": "this \"_name\" seems inconsistent with \"master\" and \"builder\", i.e. they aren\u0027t master_name and builder_name.\n\nmaybe just \"step\"?",
+      "range": {
+        "startLine": 53,
+        "startChar": 20,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "eb3797e8e9eae6b10f7316e84e65aebfbf1dc5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "565d734e_7b23e92b",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-20T23:54:33Z",
+      "side": 1,
+      "message": "let\u0027s flush tsmon right here",
+      "revId": "eb3797e8e9eae6b10f7316e84e65aebfbf1dc5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
