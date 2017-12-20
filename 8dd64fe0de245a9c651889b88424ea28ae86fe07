@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dbba0966_d60d3f4a",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-12-20T03:38:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2d3142d8_e2569503",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 22
+      },
+      "revId": "8dd64fe0de245a9c651889b88424ea28ae86fe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "434bd877_b88ccbd3",
         "filename": "build/build.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-20T03:26:49Z",
       "side": 1,
       "message": "we are bootstrapping locally running toolset, need host native environment\n\n(though in practice env.py purposefully ignores GOOS/GOARCH)",
+      "range": {
+        "startLine": 403,
+        "startChar": 38,
+        "endLine": 403,
+        "endChar": 61
+      },
+      "revId": "8dd64fe0de245a9c651889b88424ea28ae86fe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc6334a_c1f8f71c",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-12-20T03:38:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "434bd877_b88ccbd3",
       "range": {
         "startLine": 403,
         "startChar": 38,
@@ -71,6 +119,53 @@
     },
     {
       "key": {
+        "uuid": "3b4cc570_ef62492a",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-12-20T03:38:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "932ac71c_83ac377d",
+      "range": {
+        "startLine": 509,
+        "startChar": 19,
+        "endLine": 509,
+        "endChar": 45
+      },
+      "revId": "8dd64fe0de245a9c651889b88424ea28ae86fe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba0cf0b0_f1e8ac31",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-12-20T03:38:21Z",
+      "side": 1,
+      "message": "low importance: could also use normal dict and do\n\n  packages_per_env.setdefault(pkg_env, []).append(name)\n\n(I\u0027ve started doing this so that I don\u0027t end up passing non-dict types around)",
+      "range": {
+        "startLine": 537,
+        "startChar": 4,
+        "endLine": 537,
+        "endChar": 42
+      },
+      "revId": "8dd64fe0de245a9c651889b88424ea28ae86fe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9baf3da1_f96e9bef",
         "filename": "build/build.py",
         "patchSetId": 1
@@ -94,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "46fc17fd_af1188ea",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-12-20T03:38:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9baf3da1_f96e9bef",
+      "range": {
+        "startLine": 890,
+        "startChar": 6,
+        "endLine": 890,
+        "endChar": 29
+      },
+      "revId": "8dd64fe0de245a9c651889b88424ea28ae86fe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77b51356_53336969",
         "filename": "build/packages/cipd_client.yaml",
         "patchSetId": 1
@@ -105,6 +224,30 @@
       "writtenOn": "2017-12-20T03:26:49Z",
       "side": 1,
       "message": "\u0027go_build_environ\u0027 is formatted this way to hint the user that it essentially sets an env var, and user should RTFM to figure out what it means, if they must.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "8dd64fe0de245a9c651889b88424ea28ae86fe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5aecb17_481d3031",
+        "filename": "build/packages/cipd_client.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2017-12-20T03:38:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "77b51356_53336969",
       "range": {
         "startLine": 10,
         "startChar": 0,
