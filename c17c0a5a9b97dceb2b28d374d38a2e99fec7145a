@@ -42,6 +42,48 @@
     },
     {
       "key": {
+        "uuid": "1ec78d30_f49afd0f",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T01:14:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26751a75_f6cb9e62",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 19
+      },
+      "revId": "c17c0a5a9b97dceb2b28d374d38a2e99fec7145a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e4e6a38_3e140d07",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T01:14:56Z",
+      "side": 1,
+      "message": "The calling code can decide which of the two it wants. In general I prefer using the later of the two, since it actually contains the effects of having the requested commit in it, but say for large-range analysis when a stable point isn\u0027t found yet and a requested commit position is closer to a build from the left instead of the right, it should be safe to use that build since the lookback algorithm just keeps guessing back at commits until it finds a build anyway",
+      "parentUuid": "bbee921d_70618480",
+      "revId": "c17c0a5a9b97dceb2b28d374d38a2e99fec7145a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9b54295_784362a9",
         "filename": "appengine/findit/waterfall/build_util.py",
         "patchSetId": 2
@@ -62,6 +104,30 @@
       "revId": "c17c0a5a9b97dceb2b28d374d38a2e99fec7145a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7740245e_5e1548d2",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T01:14:56Z",
+      "side": 1,
+      "message": "Merged with GetNearestContainingBuild. They are included.",
+      "parentUuid": "f9b54295_784362a9",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 70
+      },
+      "revId": "c17c0a5a9b97dceb2b28d374d38a2e99fec7145a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
