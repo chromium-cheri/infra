@@ -1,0 +1,25 @@
+// Copyright 2017 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by the Apache v2.0 license that can be
+// found in the LICENSE file.
+
+// This file defines buildbucket events persisted in BigQuery.
+
+syntax = "proto3";
+
+package buildbucket.events;
+
+import "build.proto";
+
+// Defines build completion event.
+message BuildCompleted {
+  // Time of the event.
+  google.protobuf.Timestamp timestamp = 1;
+  // The state of the build at the completion time.
+  // Status cannot be SCHEDULED or STARTED.
+  // Completion time must be set.
+  Build build = 1;
+
+
+  // TODO(nodir): include steps in the same event as a repeated field
+  // either inside Build or here.
+}

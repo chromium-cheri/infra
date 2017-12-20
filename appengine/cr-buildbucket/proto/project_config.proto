@@ -4,6 +4,7 @@
 
 // Schemas for project configs.
 
+// TODO(nodir): convert to proto3,
 syntax = "proto2";
 
 package buildbucket;
