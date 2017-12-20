@@ -33,6 +33,24 @@
       "revId": "136e46570b30c065e95e5f6799f3c88c50c76ae0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "287a1b17_e9c9b5f5",
+        "filename": "appengine/monorail/tools/components/generate_dataset.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2017-12-20T22:09:46Z",
+      "side": 1,
+      "message": "Yes - the reasoning is that issues that are still open may not have the correct component assignment yet.",
+      "parentUuid": "d95c4fce_4e0612d2",
+      "revId": "136e46570b30c065e95e5f6799f3c88c50c76ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
