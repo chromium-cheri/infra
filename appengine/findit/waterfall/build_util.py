@@ -105,7 +105,7 @@ def GetLatestBuildNumber(master_name, builder_name):
   return recent_builds[0]
 
 
-def GetEarliestContainingBuild(
+def GetBoundingBuilds(
     master_name, builder_name, lower_bound_build_number,
     upper_bound_build_number, requested_commit_position):
   """Finds the earliest build that contains the requested commit position.
@@ -127,35 +127,42 @@ def GetEarliestContainingBuild(
         containing build number.
 
   Returns:
-    (BuildInfo): The earliest build that contains the requested commit position,
-        or None if not determined due to unexpected errors.
+    (BuildInfo, Buildinfo): The two nearest builds that bound the requested
+        commit position, with the first being earlier of the two. For example,
+        if build_1 has commit position 100, build_2 has commit position 110,
+        and 105 is requested, returns (build_1, build_2). Returns None for
+        either or both of the builds if they cannot be determined.
   """
-  if lower_bound_build_number is None:
-    lower_bound_build_number = 0
-    earliest_build_info = GetBuildInfo(master_name, builder_name,
-                                       lower_bound_build_number)
-    if requested_commit_position <= earliest_build_info.commit_position:
-      # The requested commit position is before the earliest available build.
-      # Fallback to the earliest build. The calling code should compare the
-      # requested commit position to what is returned here and raise an alert
-      # accordingly.
-      return earliest_build_info
+  lower_bound_build_number = lower_bound_build_number or 0
+  earliest_build_info = GetBuildInfo(master_name, builder_name,
+                                     lower_bound_build_number)
+  assert earliest_build_info
+  assert earliest_build_info.commit_position is not None
+
+  if requested_commit_position <= earliest_build_info.commit_position:
+    # The requested commit position is before the earliest available build
+    # within range. The neighboring builds cannot be determined accurately.
+    # The calling code should check for this if using the lower bound and
+    # decide what to do accordingly.
+    return None, earliest_build_info
 
   if upper_bound_build_number is None:
     upper_bound_build_number = GetLatestBuildNumber(master_name, builder_name)
 
-    if upper_bound_build_number is None:
-      logging.error('Failed to detect latest build number')
-      return None
+  if upper_bound_build_number is None:
+    logging.error('Failed to detect latest build number')
+    return None, None
 
-    latest_build_info = GetBuildInfo(master_name, builder_name,
-                                     upper_bound_build_number)
-    if requested_commit_position >= latest_build_info.commit_position:
-      # If the requested commit is beyond what has actually been committed.
-      # Fallback to the latest build. The calling code should compare the
-      # requested commit position to what is returned here and raise an alert
-      # accordingly.
-      return latest_build_info
+  latest_build_info = GetBuildInfo(master_name, builder_name,
+                                   upper_bound_build_number)
+  assert latest_build_info
+  assert latest_build_info.commit_position is not None
+
+  if requested_commit_position >= latest_build_info.commit_position:
+    # The requested commit is beyond what has actually been committed.
+    # The calling code should check for this and decide what to do with
+    # the returned values accordingly.
+    return latest_build_info, None
 
   # Bisect the build number range and search for the earliest build whose
   # commit position >= requested_commit_position.
@@ -166,10 +173,15 @@ def GetEarliestContainingBuild(
     candidate_build_number = (upper_bound - lower_bound) / 2 + lower_bound
     candidate_build = GetBuildInfo(master_name, builder_name,
                                    candidate_build_number)
+    assert candidate_build
 
     if candidate_build.commit_position == requested_commit_position:
       # Exact match.
-      return candidate_build
+      lower_bound_build = GetBuildInfo(
+          master_name, builder_name, candidate_build_number - 1)
+      assert lower_bound_build
+      return lower_bound_build, candidate_build
+
     if candidate_build.commit_position > requested_commit_position:
       # Go left.
       upper_bound = candidate_build_number
@@ -177,7 +189,12 @@ def GetEarliestContainingBuild(
       # Go right.
       lower_bound = candidate_build_number
 
-  return GetBuildInfo(master_name, builder_name, upper_bound)
+  lower_bound_build = GetBuildInfo(master_name, builder_name, lower_bound)
+  upper_bound_build = GetBuildInfo(master_name, builder_name, upper_bound)
+  assert lower_bound_build
+  assert upper_bound_build
+
+  return lower_bound_build, upper_bound_build
 
 
 def FindValidBuildNumberForStepNearby(master_name,
@@ -202,7 +219,8 @@ def FindValidBuildNumberForStepNearby(master_name,
     search_distance (int): Distance to search on either side of the build.
 
   Returns:
-    (int) Valid nearby build if any, else None."""
+    (int) Valid nearby build if any, else None.
+  """
   builds_to_look_at = [build_number]
   for x in range(1, search_distance + 1):
     builds_to_look_at.append(build_number + x)
