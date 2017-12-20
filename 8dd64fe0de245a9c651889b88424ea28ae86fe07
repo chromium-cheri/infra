@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d3142d8_e2569503",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-12-20T03:26:49Z",
+      "side": 1,
+      "message": "This part if why I can\u0027t just pick up any random variables from go_build_environ: we need a way to \"guess\" defaults for them. \n\nIt is possible to generalize this code by shelling out to \u0027go env\u0027, but I decided not to do it for now, since there\u0027s no real need for anything other than CGO_ENABLED.",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 22
+      },
+      "revId": "8dd64fe0de245a9c651889b88424ea28ae86fe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "434bd877_b88ccbd3",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-12-20T03:26:49Z",
+      "side": 1,
+      "message": "we are bootstrapping locally running toolset, need host native environment\n\n(though in practice env.py purposefully ignores GOOS/GOARCH)",
+      "range": {
+        "startLine": 403,
+        "startChar": 38,
+        "endLine": 403,
+        "endChar": 61
+      },
+      "revId": "8dd64fe0de245a9c651889b88424ea28ae86fe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "932ac71c_83ac377d",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-12-20T03:26:49Z",
+      "side": 1,
+      "message": "I really hope we would be able to just call \"go install\" (or at least \"go build\") and be done with it :(",
+      "range": {
+        "startLine": 509,
+        "startChar": 19,
+        "endLine": 509,
+        "endChar": 45
+      },
+      "revId": "8dd64fe0de245a9c651889b88424ea28ae86fe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9baf3da1_f96e9bef",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-12-20T03:26:49Z",
+      "side": 1,
+      "message": "we are building cipd client we are going to use on the build host to upload stuff. It must be native. CGO_ENABLED is not very important for it. We don\u0027t upload this client itself anywhere (we build a separate \"proper\" copy of the client later per cipd_client.yaml package definition).",
+      "range": {
+        "startLine": 890,
+        "startChar": 6,
+        "endLine": 890,
+        "endChar": 29
+      },
+      "revId": "8dd64fe0de245a9c651889b88424ea28ae86fe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77b51356_53336969",
+        "filename": "build/packages/cipd_client.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-12-20T03:26:49Z",
+      "side": 1,
+      "message": "\u0027go_build_environ\u0027 is formatted this way to hint the user that it essentially sets an env var, and user should RTFM to figure out what it means, if they must.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "8dd64fe0de245a9c651889b88424ea28ae86fe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
