@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "df0d05ce_90801dc4",
+        "filename": "appengine/findit/dto/flake_try_job_report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T22:58:20Z",
+      "side": 1,
+      "message": "Oops you are right, I don\u0027t know why I thought I saw it as a string in the recipe. It\u0027s a dict\n\n{\n    step_name: [basestring]\n}",
+      "parentUuid": "6a19f73b_89c9ce61",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0889f3b8_2bd19767",
         "filename": "appengine/findit/dto/flake_try_job_report.py",
         "patchSetId": 6
@@ -333,6 +357,30 @@
     },
     {
       "key": {
+        "uuid": "1cbb1c58_949188b2",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T22:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e88a876_5f79727d",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6280ea4c_3b1de244",
         "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
         "patchSetId": 6
@@ -401,6 +449,30 @@
       "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d9bd3fb_be1011af",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T22:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f97c9949_075637f5",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -558,6 +630,30 @@
       "side": 1,
       "message": "Unittests are for the code here. But the question is why we need the code here? If we don\u0027t need the code like above, we don\u0027t need the corresponding unittests.\n\nIsn\u0027t callback_params encoded as a string in #103 above?",
       "parentUuid": "6ffb9b50_45cd7c00",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 51
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8b06260_d7c35bf4",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T22:58:20Z",
+      "side": 1,
+      "message": "After further investigation 147 is still necessary. If we remove it (along with 132 to pass params\u003dcallback_params directly), this still comes back in as\n\n{\n    \u0027callback_params\u0027: {\n        ... actual callback params\n    }\n}\n\nThe unit tests don\u0027t actually craft \u0027callback_params\u0027 so they should remain unchanged, unless there\u0027s something else I\u0027m still missing?",
+      "parentUuid": "98af73fd_c952d2d3",
       "range": {
         "startLine": 149,
         "startChar": 4,

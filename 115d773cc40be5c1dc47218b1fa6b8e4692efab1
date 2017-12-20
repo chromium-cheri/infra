@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "823f07f4_3ca4abf0",
+        "filename": "appengine/findit/dto/flake_try_job_result.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T22:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0ae9ba4_5f9e1ff9",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "115d773cc40be5c1dc47218b1fa6b8e4692efab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca7cff27_3a84bbfd",
         "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "dc018b68_c34249f0",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T22:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca7cff27_3a84bbfd",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 54
+      },
+      "revId": "115d773cc40be5c1dc47218b1fa6b8e4692efab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0e55567_8e0b6240",
         "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2017-12-20T18:47:49Z",
       "side": 1,
       "message": "Could we get rid of this and also this constructor?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "115d773cc40be5c1dc47218b1fa6b8e4692efab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15afa212_fea258db",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T22:58:20Z",
+      "side": 1,
+      "message": "We had better keep this, pylint will complian that last_params is being used without being initialized within a constructor. The other alternative is to put this init in AsynchronousPipeline",
+      "parentUuid": "c0e55567_8e0b6240",
       "range": {
         "startLine": 60,
         "startChar": 4,
@@ -105,6 +177,30 @@
       "writtenOn": "2017-12-20T18:47:49Z",
       "side": 1,
       "message": "service layer code should have no concept of pipeline.",
+      "range": {
+        "startLine": 242,
+        "startChar": 66,
+        "endLine": 242,
+        "endChar": 77
+      },
+      "revId": "115d773cc40be5c1dc47218b1fa6b8e4692efab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "269b3e93_9b81f627",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T22:58:20Z",
+      "side": 1,
+      "message": "Technically this service indeed has no concept of pipelines. This is just some piece of information that\u0027s necessary to store in the try job, and this function service only to populate it in the newly created try job data entity in 1 go. This is how try_job_service.py stores it as well.",
+      "parentUuid": "24f7cf47_51ceae81",
       "range": {
         "startLine": 242,
         "startChar": 66,
