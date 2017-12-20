@@ -9,6 +9,7 @@ import (
 	"strconv"
 
 	"go.chromium.org/luci/common/flag/stringlistflag"
+	"go.chromium.org/luci/common/tsmon"
 )
 
 const (
@@ -45,6 +46,7 @@ type CookFlags struct {
 	KnownGerritHost stringlistflag.Flag `json:"known_gerrit_host"`
 
 	LogDogFlags LogDogFlags `json:"logdog_flags"`
+	TsmonFlags  tsmon.Flags `json:"tsmon_flags"`
 }
 
 // Register the CookFlags with the provided FlagSet.
@@ -150,6 +152,12 @@ func (c *CookFlags) Register(fs *flag.FlagSet) {
 			"to them.")
 
 	c.LogDogFlags.register(fs)
+
+	c.TsmonFlags = tsmon.NewFlags()
+	c.TsmonFlags.Target.TargetType = "task"
+	c.TsmonFlags.Target.TaskServiceName = "kitchen"
+	c.TsmonFlags.Flush = "auto"
+	c.TsmonFlags.Register(fs)
 }
 
 // Dump returns a []string command line argument which matches this CookFlags.

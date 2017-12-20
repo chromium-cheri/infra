@@ -7,6 +7,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"net/url"
 	"strings"
 	"sync/atomic"
@@ -24,6 +25,10 @@ import (
 	"go.chromium.org/luci/common/proto/google"
 	"go.chromium.org/luci/common/proto/milo"
 	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/common/tsmon/distribution"
+	"go.chromium.org/luci/common/tsmon/field"
+	"go.chromium.org/luci/common/tsmon/metric"
+	tsmon_types "go.chromium.org/luci/common/tsmon/types"
 
 	"cloud.google.com/go/bigquery"
 	"google.golang.org/api/option"
@@ -35,6 +40,17 @@ const (
 	bqDatasetID   = "raw_events"
 	buildsTableID = "completed_builds_legacy"
 	stepsTableID  = "completed_step_legacy"
+)
+
+var (
+	stepDurationMetric = metric.NewCumulativeDistribution(
+		"luci/build/step/durations",
+		"distribution of step durations in seconds",
+		&tsmon_types.MetricMetadata{Units: tsmon_types.Seconds},
+		distribution.GeometricBucketer(math.Pow(10, 0.04), 100),
+		field.String("master"),
+		field.String("builder"),
+		field.String("step_name"))
 )
 
 // monitoringEventSender is an interface for a concurrency-safe object that can
@@ -261,6 +277,9 @@ func (m *Monitoring) sendLegacyStepCompletedEvents(ctx context.Context, es monit
 		stepNumber++
 
 		events = append(events, event)
+
+		// Also update tsmon step duration
+		stepDurationMetric.Add(ctx, event.StepDurationS, p.master(), p.builder(), st.Name)
 	})
 
 	return es.Put(ctx, bqDatasetID, stepsTableID, events)

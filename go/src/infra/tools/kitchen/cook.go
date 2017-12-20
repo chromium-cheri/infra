@@ -25,6 +25,7 @@ import (
 	"go.chromium.org/luci/common/system/environ"
 	"go.chromium.org/luci/common/system/exitcode"
 	"go.chromium.org/luci/common/system/filesystem"
+	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/lucictx"
 
 	"infra/tools/kitchen/build"
@@ -382,6 +383,8 @@ func (c *cookRun) Run(a subcommands.Application, args []string, env subcommands.
 func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *build.BuildRunResult {
 	mon := Monitoring{}
 	mon.beginExecution(ctx)
+
+	tsmon.InitializeFromFlags(ctx, &c.TsmonFlags)
 
 	fail := func(err error) *build.BuildRunResult {
 		return &build.BuildRunResult{InfraFailure: infraFailure(err)}
