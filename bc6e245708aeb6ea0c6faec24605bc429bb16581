@@ -1129,6 +1129,30 @@
     },
     {
       "key": {
+        "uuid": "e45287bf_09e055f2",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T21:18:55Z",
+      "side": 1,
+      "message": "This is a bit hard. If the try-job rerun pass at all revisions, it is not reproducible. If it is reproducible, we usually should identify the culprit.",
+      "parentUuid": "6304223d_c322842e",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 43
+      },
+      "revId": "bc6e245708aeb6ea0c6faec24605bc429bb16581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a331815a_bf659522",
         "filename": "appengine/findit/services/test/event_reporting_test.py",
         "patchSetId": 7
@@ -1173,6 +1197,30 @@
       "revId": "bc6e245708aeb6ea0c6faec24605bc429bb16581",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6fc763f_32e36b3c",
+        "filename": "appengine/findit/services/test/event_reporting_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T21:18:55Z",
+      "side": 1,
+      "message": "hm, seems not really resolved.",
+      "parentUuid": "66542b36_404d92a1",
+      "range": {
+        "startLine": 43,
+        "startChar": 42,
+        "endLine": 43,
+        "endChar": 50
+      },
+      "revId": "bc6e245708aeb6ea0c6faec24605bc429bb16581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -1267,6 +1315,30 @@
       "revId": "bc6e245708aeb6ea0c6faec24605bc429bb16581",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abd4ca1c_4880ab57",
+        "filename": "appengine/findit/services/test/event_reporting_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T21:18:55Z",
+      "side": 1,
+      "message": "Not really resolved.",
+      "parentUuid": "aa54ddbf_4e7a598d",
+      "range": {
+        "startLine": 99,
+        "startChar": 37,
+        "endLine": 99,
+        "endChar": 58
+      },
+      "revId": "bc6e245708aeb6ea0c6faec24605bc429bb16581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

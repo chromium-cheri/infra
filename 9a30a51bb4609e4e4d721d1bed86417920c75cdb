@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d639bec9_becce60e",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T21:18:55Z",
+      "side": 1,
+      "message": "As we check-in those definitions, this seems not needed anymore.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "9a30a51bb4609e4e4d721d1bed86417920c75cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f806bb4d_cdf2d3b1",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T21:18:55Z",
+      "side": 1,
+      "message": "nit: Returns.\nSame for all others below.",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 11
+      },
+      "revId": "9a30a51bb4609e4e4d721d1bed86417920c75cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52933a00_8c4cbb50",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T21:18:55Z",
+      "side": 1,
+      "message": "types",
+      "range": {
+        "startLine": 35,
+        "startChar": 43,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "9a30a51bb4609e4e4d721d1bed86417920c75cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6afcc1c_f79e28ef",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T21:18:55Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 42,
+        "startChar": 43,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "9a30a51bb4609e4e4d721d1bed86417920c75cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a22254d3_c62b4db3",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T21:18:55Z",
+      "side": 1,
+      "message": "This is not necessarily true, because we don\u0027t comment on a bug if the finding is in low confidence.",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 50
+      },
+      "revId": "9a30a51bb4609e4e4d721d1bed86417920c75cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a714c779_f5f528bb",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T21:18:55Z",
+      "side": 1,
+      "message": "Only the first analysis of the test will created the bug, right?\nFor subsequent analysis of the same test, we won\u0027t create the bug anymore.",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 48
+      },
+      "revId": "9a30a51bb4609e4e4d721d1bed86417920c75cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c470fc51_e6d56551",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T21:18:55Z",
+      "side": 1,
+      "message": "Could we add a TODO to capture both suspect and culprit for all the 3 types of failures?",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 193,
+        "endChar": 38
+      },
+      "revId": "9a30a51bb4609e4e4d721d1bed86417920c75cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
