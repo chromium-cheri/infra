@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6a19f73b_89c9ce61",
+        "filename": "appengine/findit/dto/flake_try_job_report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T18:47:49Z",
+      "side": 1,
+      "message": "If it should be a mapping, shouldn\u0027t it be a dict instead of a basestring?",
+      "parentUuid": "b5441b87_f92f8729",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0889f3b8_2bd19767",
         "filename": "appengine/findit/dto/flake_try_job_report.py",
         "patchSetId": 6
@@ -285,6 +309,30 @@
     },
     {
       "key": {
+        "uuid": "1e88a876_5f79727d",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T18:47:49Z",
+      "side": 1,
+      "message": "For code within Findit, no need for linebreaks like this.",
+      "parentUuid": "a80b5b67_cfff6edf",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6280ea4c_3b1de244",
         "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
         "patchSetId": 6
@@ -329,6 +377,30 @@
       "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f97c9949_075637f5",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T18:47:49Z",
+      "side": 1,
+      "message": "I think Roberto\u0027s suggestion is to convert it into a TypedList.",
+      "parentUuid": "0a261af3_cccc2fea",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -462,6 +534,30 @@
       "side": 1,
       "message": "Based on the unit tests (adapted from compile/test) it seems 147 is still needed, but I am quite unfamiliar with this part of the callback_params caveats. Seeing as callback_params will come in first as either a dict or string, 147 will break. Can someone please help confirm?",
       "parentUuid": "7b731a16_bb152506",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 51
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98af73fd_c952d2d3",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T18:47:49Z",
+      "side": 1,
+      "message": "Unittests are for the code here. But the question is why we need the code here? If we don\u0027t need the code like above, we don\u0027t need the corresponding unittests.\n\nIsn\u0027t callback_params encoded as a string in #103 above?",
+      "parentUuid": "6ffb9b50_45cd7c00",
       "range": {
         "startLine": 149,
         "startChar": 4,

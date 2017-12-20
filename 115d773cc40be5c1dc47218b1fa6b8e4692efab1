@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0ae9ba4_5f9e1ff9",
+        "filename": "appengine/findit/dto/flake_try_job_result.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T18:47:49Z",
+      "side": 1,
+      "message": "Add a TODO with a bug to convert this into master/builder/build_number/buildbucket_build_id record ?\n\nThis is general to all tryjobs we trigger, not just those for flaky tests.",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "115d773cc40be5c1dc47218b1fa6b8e4692efab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca7cff27_3a84bbfd",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T18:47:49Z",
+      "side": 1,
+      "message": "nit: these are the same group.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 54
+      },
+      "revId": "115d773cc40be5c1dc47218b1fa6b8e4692efab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0e55567_8e0b6240",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T18:47:49Z",
+      "side": 1,
+      "message": "Could we get rid of this and also this constructor?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "115d773cc40be5c1dc47218b1fa6b8e4692efab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "551f4f28_d390929d",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T18:47:49Z",
+      "side": 1,
+      "message": "See comments in patchset 6.",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 38
+      },
+      "revId": "115d773cc40be5c1dc47218b1fa6b8e4692efab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24f7cf47_51ceae81",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T18:47:49Z",
+      "side": 1,
+      "message": "service layer code should have no concept of pipeline.",
+      "range": {
+        "startLine": 242,
+        "startChar": 66,
+        "endLine": 242,
+        "endChar": 77
+      },
+      "revId": "115d773cc40be5c1dc47218b1fa6b8e4692efab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
