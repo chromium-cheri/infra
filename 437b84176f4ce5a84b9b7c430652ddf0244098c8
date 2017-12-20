@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8c4441a_5b62bc23",
+        "filename": "appengine/findit/dto/flake_try_job_report.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T23:58:32Z",
+      "side": 1,
+      "message": "Could it be a typed dict instead of a raw dict which we try to avoid?",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 23
+      },
+      "revId": "437b84176f4ce5a84b9b7c430652ddf0244098c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff1bc5ae_4603f7d0",
+        "filename": "appengine/findit/dto/flake_try_job_report.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T23:58:32Z",
+      "side": 1,
+      "message": "Make sure it is fixed soon. Untyped dict might cause bugs hard to debug.",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "437b84176f4ce5a84b9b7c430652ddf0244098c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ab6bd3_61592453",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T23:58:32Z",
+      "side": 1,
+      "message": "Is it a list of string or a list of dict? You may want to read the code.",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "437b84176f4ce5a84b9b7c430652ddf0244098c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

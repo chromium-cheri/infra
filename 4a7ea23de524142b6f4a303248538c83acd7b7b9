@@ -476,6 +476,75 @@
     },
     {
       "key": {
+        "uuid": "01e7c9d3_a2ebbb4e",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T23:58:32Z",
+      "side": 1,
+      "message": "Where it is read so that it can\u0027t be removed?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71f9a0c6_559a36c2",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T23:58:32Z",
+      "side": 1,
+      "message": "Can we keep it a scoped var in this function instead?",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 97,
+        "endChar": 22
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d44c196_140c7960",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T23:58:32Z",
+      "side": 1,
+      "message": "Let\u0027s rename \"callback_params\" to something else to avoid the confusion in #150 below.",
+      "range": {
+        "startLine": 103,
+        "startChar": 10,
+        "endLine": 103,
+        "endChar": 25
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9a85277_9ca0ab12",
         "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
         "patchSetId": 6
@@ -659,6 +728,53 @@
         "startChar": 4,
         "endLine": 150,
         "endChar": 51
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3732c6c9_23f58790",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T23:58:32Z",
+      "side": 1,
+      "message": "One implication in #147 is that \u0027callback_params\u0027 might not exist as a key. Is it still valid?\n\nIs #149 still needed?",
+      "parentUuid": "a8b06260_d7c35bf4",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 51
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9762612b_8a19babc",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T23:58:32Z",
+      "side": 1,
+      "message": "Why do we set this? Is it read anywhere?",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 38
       },
       "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

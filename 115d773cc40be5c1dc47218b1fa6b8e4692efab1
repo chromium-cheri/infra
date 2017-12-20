@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "a8b41023_0b5f39c6",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T23:58:32Z",
+      "side": 1,
+      "message": "I don\u0027t believe it must be kept as is. See my other comments.",
+      "parentUuid": "15afa212_fea258db",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "115d773cc40be5c1dc47218b1fa6b8e4692efab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "551f4f28_d390929d",
         "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
         "patchSetId": 7
@@ -201,6 +225,30 @@
       "side": 1,
       "message": "Technically this service indeed has no concept of pipelines. This is just some piece of information that\u0027s necessary to store in the try job, and this function service only to populate it in the newly created try job data entity in 1 go. This is how try_job_service.py stores it as well.",
       "parentUuid": "24f7cf47_51ceae81",
+      "range": {
+        "startLine": 242,
+        "startChar": 66,
+        "endLine": 242,
+        "endChar": 77
+      },
+      "revId": "115d773cc40be5c1dc47218b1fa6b8e4692efab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed5e48b4_62446e56",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-20T23:58:32Z",
+      "side": 1,
+      "message": "Could we replace it with runner_id? It would still work if we swap out GAE pipeline framework out.",
+      "parentUuid": "269b3e93_9b81f627",
       "range": {
         "startLine": 242,
         "startChar": 66,
