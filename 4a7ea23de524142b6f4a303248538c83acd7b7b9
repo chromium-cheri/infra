@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b5441b87_f92f8729",
+        "filename": "appengine/findit/dto/flake_try_job_report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T02:28:53Z",
+      "side": 1,
+      "message": "It should be, it\u0027s the field \u0027isolated_tests\u0027 returned in the try job result",
+      "parentUuid": "8ce2e567_6b2c295a",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0889f3b8_2bd19767",
         "filename": "appengine/findit/dto/flake_try_job_report.py",
         "patchSetId": 6
@@ -69,6 +93,30 @@
       "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbdc2972_a4d9e64e",
+        "filename": "appengine/findit/dto/flake_try_job_report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T02:28:53Z",
+      "side": 1,
+      "message": "I am not sure what goes in this field, so I will leave a TODO to investigate and replace appropriately. Seems to impact compile and test too so those should all be taken care of in a separate CL.",
+      "parentUuid": "92692c23_028d0b54",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "6753732c_46b215b7",
+        "filename": "appengine/findit/dto/flake_try_job_report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T02:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "479abb58_d2247c86",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 46
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f94de4c0_d4da5194",
         "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
         "patchSetId": 6
@@ -139,6 +211,30 @@
       "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ae8533c_611a6c0f",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T02:28:53Z",
+      "side": 1,
+      "message": "Are all tests under the step compiled to the same binary? If so then we can actually get rid of test_name altogether and consolidate to a single try job that can handle analyses of multiple tests that may have flaked in the same build cycle.\n\nThe old try job pipelines will still rely on test_name, so I think this is out of the scope of this CL, so I will leave this as a TODO to create a new flake try job entity independent of test_name until we can confirm they\u0027re the same binary.",
+      "parentUuid": "f94de4c0_d4da5194",
+      "range": {
+        "startLine": 100,
+        "startChar": 40,
+        "endLine": 100,
+        "endChar": 50
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -165,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "a80b5b67_cfff6edf",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T02:28:53Z",
+      "side": 1,
+      "message": "So far there are no conventions AFAIK, I just started adding some whitespace between our imports as they tend to get unruly otherwise. For now how about let\u0027s keep the ordering the same as we know it, but for each root level add an empty line? We can discuss more in the next team meeting when everyone\u0027s back from the holidays",
+      "parentUuid": "c78ee8eb_37e09f17",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6280ea4c_3b1de244",
         "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
         "patchSetId": 6
@@ -185,6 +305,30 @@
       "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a261af3_cccc2fea",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T02:28:53Z",
+      "side": 1,
+      "message": "I think it would have to be implemented AFAIK",
+      "parentUuid": "6280ea4c_3b1de244",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -235,6 +379,30 @@
     },
     {
       "key": {
+        "uuid": "a9a2445f_87b8f834",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T02:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe55b7a2_465ece6d",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 53
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da107d7b_59e8a5ba",
         "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
         "patchSetId": 6
@@ -270,6 +438,30 @@
       "side": 1,
       "message": "I think we can assume that this will come in as a string that needs to be deserialized.\n\nThe line above (147), however seems to no longer be necessary.",
       "parentUuid": "da107d7b_59e8a5ba",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 51
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ffb9b50_45cd7c00",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T02:28:53Z",
+      "side": 1,
+      "message": "Based on the unit tests (adapted from compile/test) it seems 147 is still needed, but I am quite unfamiliar with this part of the callback_params caveats. Seeing as callback_params will come in first as either a dict or string, 147 will break. Can someone please help confirm?",
+      "parentUuid": "7b731a16_bb152506",
       "range": {
         "startLine": 149,
         "startChar": 4,
@@ -329,6 +521,30 @@
     },
     {
       "key": {
+        "uuid": "5160f684_4cacd0b3",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T02:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74c8e00c_80a24c39",
+      "range": {
+        "startLine": 183,
+        "startChar": 17,
+        "endLine": 183,
+        "endChar": 49
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1c5c3ee_01606a80",
         "filename": "appengine/findit/pipelines/flake_failure/test/run_flake_try_job_pipeline_test.py",
         "patchSetId": 6
@@ -346,6 +562,24 @@
     },
     {
       "key": {
+        "uuid": "be837d7d_9925e933",
+        "filename": "appengine/findit/pipelines/flake_failure/test/run_flake_try_job_pipeline_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T02:28:53Z",
+      "side": 1,
+      "message": "I believe so",
+      "parentUuid": "c1c5c3ee_01606a80",
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34b34fe9_d97574bd",
         "filename": "appengine/findit/pipelines/flake_failure/test/run_flake_try_job_pipeline_test.py",
         "patchSetId": 6
@@ -360,6 +594,24 @@
       "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc1c41e2_9c8758bc",
+        "filename": "appengine/findit/pipelines/flake_failure/test/run_flake_try_job_pipeline_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T02:28:53Z",
+      "side": 1,
+      "message": "Are you sure? I thought it\u0027s services import \u003canything\u003e would come before services.\u003canything\u003e import \u003canything\u003e, pylint seems not to bring this one up",
+      "parentUuid": "34b34fe9_d97574bd",
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -410,6 +662,30 @@
     },
     {
       "key": {
+        "uuid": "24e71bb8_96558799",
+        "filename": "appengine/findit/pipelines/flake_failure/test/run_flake_try_job_pipeline_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T02:28:53Z",
+      "side": 1,
+      "message": "Not sure myself either, but per Roberto\u0027s suggestion this doesn\u0027t work without it.",
+      "parentUuid": "426e2667_0e62ac01",
+      "range": {
+        "startLine": 109,
+        "startChar": 21,
+        "endLine": 109,
+        "endChar": 33
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28a57546_c880b4af",
         "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
         "patchSetId": 6
@@ -433,6 +709,30 @@
     },
     {
       "key": {
+        "uuid": "66d6147c_e9f17a75",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T02:28:53Z",
+      "side": 1,
+      "message": "I believe this is the pipeline id that is to wait for the corresponding try job to finish. Renamed pipeline_id.",
+      "parentUuid": "28a57546_c880b4af",
+      "range": {
+        "startLine": 242,
+        "startChar": 66,
+        "endLine": 242,
+        "endChar": 75
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "becde97f_2f99ac5a",
         "filename": "appengine/findit/services/try_job.py",
         "patchSetId": 6
@@ -453,6 +753,30 @@
       "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c96620b1_77481062",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2017-12-20T02:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "becde97f_2f99ac5a",
+      "range": {
+        "startLine": 763,
+        "startChar": 52,
+        "endLine": 763,
+        "endChar": 77
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
