@@ -1,0 +1,95 @@
+// Copyright 2017 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by the Apache v2.0 license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package buildbucket;
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/struct.proto";
+
+// A buildbucket build.
+//
+// Basis for Buildbucket API v2.
+message Build {
+  // Buildbucket build id.
+  int64 build_id = 1;
+  // ID of the project containing the bucket that contains this build.
+  string project = 2;
+  // The bucket containing the build.
+  string bucket = 3;
+  // The builder name of the bucket.
+  // In Buildbucket API v1, comes from the "builder_name" build parameter.
+  string builder = 4;
+  // Build number.
+  // NULL if build numbers are not enabled.
+  int32 number = 5;
+  // True if this build used canary version of the infrastructure.
+  bool canary = 6;
+  // Time of the build creation.
+  google.protobuf.Timestamp creation = 7;
+  // Time of the build start.
+  google.protobuf.Timestamp started = 8;
+  // Time of the build completion.
+  // Close to the time when this event was published.
+  google.protobuf.Timestamp completed = 9;
+  // The host name of the machine that ran the build.
+  string host_name = 10;
+  // Current state of the build.
+  Status status = 11;
+  // Time of the most recent status change.
+  google.protobuf.Timestamp status_changed = 12;
+  // Buildsets, see go/buildbucket-buildset for format.
+  // Identifies a patchset or commit.
+  repeated string buildsets = 13;
+  // Build tags.
+  repeated string tags = 14;
+  // Build input.
+  Input input = 15;
+  // Build output.
+  Output output = 16;
+}
+
+// Build input.
+message Input {
+  // User-defined input properties.
+  google.protobuf.Struct properties = 1;
+}
+
+// Build output.
+message Output {
+  // Properties at the end of the build.
+  google.protobuf.Struct properties = 1;
+
+  // TODO(nodir, iannucci): add source manifests.
+}
+
+// Status is state of a build.
+// Inpsired by https://godoc.org/go.chromium.org/luci/buildbucket#Status
+enum Status {
+  // Build was created, but did not start or finish.
+  SCHEDULED = 0;
+  // Build has started.
+  STARTED = 1;
+  // Build has completed successfully.
+  SUCCESS = 2;
+  // Build has failed due to its input,
+  // for example input source code was incorrect.
+  FAILURE = 4;
+  // Build has failed NOT due to its input,
+  // for example build infrastructure was unavailable.
+  //
+  // Combines Buildbucket API v1's failure reasons "INFRA_FAILURE",
+  // "BUILDBUCKET_FAILURE" and "INVALID_BUILD_DEFINITION".
+  ERROR = 8;
+  // Build was cancelled.
+  //
+  // Equivalent to buildbucket API v1's cancelation reason
+  // "CANCELED_EXPLICITLY".
+  CANCELED = 16;
+  // Build did not reach other final status in time.
+  //
+  // Equivalent to buildbucket API v1's cancelation reason "TIMEOUT".
+  TIMEOUT = 32;
+}
