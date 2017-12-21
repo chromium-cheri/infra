@@ -131,6 +131,16 @@ message GerritDetails {
   //
   // Whether to send progress and results to Gerrit.
   bool disable_reporting = 3;
+
+  // Whitelisted groups.
+  //
+  // The owner of a change will be checked for membership of a whitelisted
+  // group. Note that whitelisting specific groups effectively blacklists
+  // other groups, that is, no whitelisted group means all groups are
+  // whitelisted.
+  //
+  // Group names should be known to the Chrome infra auth service.
+  repeated string whitelisted_group = 4;
 }
 
 // Access control rules.
