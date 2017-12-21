@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bd842e8a_2cb1dc40",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-21T17:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1ea85f9_99c30288",
+      "revId": "eb3797e8e9eae6b10f7316e84e65aebfbf1dc5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f9f9676_fba4f354",
         "filename": "go/src/infra/tools/kitchen/cookflags/flags.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "eb3797e8e9eae6b10f7316e84e65aebfbf1dc5da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89c576c3_49fbc9e0",
+        "filename": "go/src/infra/tools/kitchen/cookflags/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-21T17:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f9f9676_fba4f354",
+      "revId": "eb3797e8e9eae6b10f7316e84e65aebfbf1dc5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "4eee2e71_f55fc70a",
+        "filename": "go/src/infra/tools/kitchen/cookflags/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-21T17:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9927165_9c4f0066",
+      "range": {
+        "startLine": 157,
+        "startChar": 34,
+        "endLine": 157,
+        "endChar": 40
+      },
+      "revId": "eb3797e8e9eae6b10f7316e84e65aebfbf1dc5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b94e6dcd_0a8b136b",
         "filename": "go/src/infra/tools/kitchen/cookflags/flags.go",
         "patchSetId": 1
@@ -73,6 +133,24 @@
       "revId": "eb3797e8e9eae6b10f7316e84e65aebfbf1dc5da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c2901d1_29432671",
+        "filename": "go/src/infra/tools/kitchen/cookflags/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-21T17:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b94e6dcd_0a8b136b",
+      "revId": "eb3797e8e9eae6b10f7316e84e65aebfbf1dc5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "d2ece677_e0d39a5a",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-21T17:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ee417bd_b9f545ab",
+      "range": {
+        "startLine": 53,
+        "startChar": 20,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "eb3797e8e9eae6b10f7316e84e65aebfbf1dc5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "565d734e_7b23e92b",
         "filename": "go/src/infra/tools/kitchen/monitoring.go",
         "patchSetId": 1
@@ -113,6 +215,24 @@
       "revId": "eb3797e8e9eae6b10f7316e84e65aebfbf1dc5da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff479366_2f75c0fd",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-21T17:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "565d734e_7b23e92b",
+      "revId": "eb3797e8e9eae6b10f7316e84e65aebfbf1dc5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
