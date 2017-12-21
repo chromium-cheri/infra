@@ -49,6 +49,29 @@
     },
     {
       "key": {
+        "uuid": "a273428f_b40f1b67",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-21T00:16:42Z",
+      "side": 1,
+      "message": "nit: completion_time?",
+      "range": {
+        "startLine": 36,
+        "startChar": 28,
+        "endLine": 36,
+        "endChar": 37
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da53c25c_b93d4977",
         "filename": "appengine/cr-buildbucket/proto/build.proto",
         "patchSetId": 9
@@ -182,6 +205,29 @@
         "startChar": 0,
         "endLine": 56,
         "endChar": 35
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2103ccb_da3cacd2",
+        "filename": "appengine/cr-buildbucket/proto/events.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-21T00:16:42Z",
+      "side": 1,
+      "message": "Does this mean to replace chrome_infra.completed_steps?",
+      "range": {
+        "startLine": 23,
+        "startChar": 26,
+        "endLine": 23,
+        "endChar": 31
       },
       "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
