@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io/ioutil"
+	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -25,6 +26,10 @@ import (
 	"go.chromium.org/luci/common/system/environ"
 	"go.chromium.org/luci/common/system/exitcode"
 	"go.chromium.org/luci/common/system/filesystem"
+	"go.chromium.org/luci/common/tsmon"
+	"go.chromium.org/luci/common/tsmon/monitor"
+	"go.chromium.org/luci/common/tsmon/store"
+	"go.chromium.org/luci/common/tsmon/target"
 	"go.chromium.org/luci/lucictx"
 
 	"infra/tools/kitchen/build"
@@ -386,6 +391,7 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *buil
 	fail := func(err error) *build.BuildRunResult {
 		return &build.BuildRunResult{InfraFailure: infraFailure(err)}
 	}
+
 	// Process input.
 	if len(args) != 0 {
 		return fail(inputError("unexpected arguments: %v", args))
@@ -473,6 +479,11 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *buil
 	defer c.recipeAuth.Close()
 	defer c.systemAuth.Close()
 
+	err = initializeTsmon(ctx, c.systemAuth, env)
+	if err != nil {
+		fail(err)
+	}
+
 	// Run the recipe.
 	result := c.ensureAndRunRecipe(ctx, env)
 
@@ -487,6 +498,29 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *buil
 
 	bootstrapSuccess = result.InfraFailure == nil
 	return result
+}
+
+func initializeTsmon(ctx context.Context, ac *AuthContext, env environ.Env) error {
+	endpointURL, err := url.Parse("https://prodxmon-pa.googleapis.com/v1:insert")
+	if err != nil {
+		return err
+	}
+	client, err := ac.authenticator.Client()
+	if err != nil {
+		return err
+	}
+	m, err := monitor.NewHTTPMonitor(ctx, client, endpointURL)
+	if err != nil {
+		return err
+	}
+	botID, ok := env.Get("SWARMING_BOT_ID")
+	if !ok {
+		return inputError("no Swarming bot ID in $SWARMING_BOT_ID")
+	}
+	t := target.Task{ServiceName: "kitchen", HostName: botID}
+	s := store.NewInMemory(&t)
+	tsmon.Initialize(ctx, m, s)
+	return nil
 }
 
 // flushResult writes the result to c.OutputResultJSOPath file
