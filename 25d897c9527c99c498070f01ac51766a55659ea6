@@ -232,6 +232,30 @@
       "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d905c88_187980fb",
+        "filename": "appengine/cr-buildbucket/proto/events.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-21T00:20:16Z",
+      "side": 1,
+      "message": "yes. I was thinking about this I see no good reasons to have a separate table for this very related data. Making steps a sub-table means one won\u0027t have to do JOINS if they need data from both steps builds. Also, due to how BQ works, a query that is not interested in steps, won\u0027t read them, so having steps here does not affect those who don\u0027t care about them",
+      "parentUuid": "e2103ccb_da3cacd2",
+      "range": {
+        "startLine": 23,
+        "startChar": 26,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
