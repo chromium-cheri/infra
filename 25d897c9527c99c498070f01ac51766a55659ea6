@@ -280,6 +280,30 @@
       "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acfcf196_379e6262",
+        "filename": "appengine/cr-buildbucket/proto/events.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2017-12-21T00:53:22Z",
+      "side": 1,
+      "message": "Thanks for the clarification! This lgtm from the perspective of flakiness analysis. We care more about joining completed_builds with cq_attempts and test_results.",
+      "parentUuid": "4c2871e6_edbdd94d",
+      "range": {
+        "startLine": 23,
+        "startChar": 26,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
