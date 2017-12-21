@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c5db746a_2ddb88aa",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-21T00:04:16Z",
+      "side": 1,
+      "message": "how \"creation_time\" sounds? i like it more than \"create_time\" because \"creation time\" is how human say it",
+      "parentUuid": "338f22a9_6ea12414",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da53c25c_b93d4977",
         "filename": "appengine/cr-buildbucket/proto/build.proto",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "db0fa51e_392206f8",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-21T00:04:16Z",
+      "side": 1,
+      "message": "yes. The event will be sent after Build reached a completed state (anything that is not SCHEDULED or STARTED) after which status may not change. So in BQ status_changed (or should I say \"status_change_time\") is going to be the final value.\n\nIt is not very useful in BQ, i.e. I don\u0027t anticipate anyone using it. It is useful only in APIs. This message is planned to be used for both APIs an BQ (for consistency and simplicity), unless we find a problem in this approach",
+      "parentUuid": "da53c25c_b93d4977",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5ad52461_da63f527",
         "filename": "appengine/cr-buildbucket/proto/build.proto",
         "patchSetId": 9
@@ -59,6 +107,30 @@
       "writtenOn": "2017-12-20T21:40:03Z",
       "side": 1,
       "message": "Is there a format to these tags?",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70bc5064_2d9d07e5",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2017-12-21T00:04:16Z",
+      "side": 1,
+      "message": "good catch! will add after gathering more feedback from others",
+      "parentUuid": "5ad52461_da63f527",
       "range": {
         "startLine": 46,
         "startChar": 11,
