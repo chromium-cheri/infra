@@ -22,6 +22,75 @@
       "revId": "42c201baa5489077dc0e478e376ec0aebf89fddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec34856e_21531cf4",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-12-21T17:35:12Z",
+      "side": 1,
+      "message": "It seems like this could also be phrased as: if there are no whitelisted groups, then all groups are whitelisted. Or the rule could be changed so that no whitelisted groups means nobody is whitelisted, and a \"*\" entry means everyone is whitelisted.\n\nOn chrome-infra-auth.appspot.com now, there\u0027s a group called \"all\" that could also be used, perhaps.",
+      "range": {
+        "startLine": 138,
+        "startChar": 12,
+        "endLine": 140,
+        "endChar": 17
+      },
+      "revId": "42c201baa5489077dc0e478e376ec0aebf89fddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f26a1dff_5297ac8c",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-12-21T17:35:12Z",
+      "side": 1,
+      "message": "Searching for Chrome infra auth service or \"CRIA\" doesn\u0027t turn up many helpful results now, would it be helpful to link to https://chrome-infra-auth.appspot.com/? And basically, if you want to create or change a group you need to contact Chrome infra administrators (\u003dtroopers)?",
+      "range": {
+        "startLine": 142,
+        "startChar": 40,
+        "endLine": 142,
+        "endChar": 65
+      },
+      "revId": "42c201baa5489077dc0e478e376ec0aebf89fddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "042c0792_95f22a4d",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2017-12-21T17:35:12Z",
+      "side": 1,
+      "message": "Elsewhere we were avoiding the word \"should\". Maybe it should be \"must\"? Or just \"Group names are Chrome infra auth group names\"?",
+      "range": {
+        "startLine": 142,
+        "startChar": 17,
+        "endLine": 142,
+        "endChar": 26
+      },
+      "revId": "42c201baa5489077dc0e478e376ec0aebf89fddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
