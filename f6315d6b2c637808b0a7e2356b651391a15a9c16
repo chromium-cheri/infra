@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9460bda_f9587eb9",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2017-12-22T21:14:31Z",
+      "side": 1,
+      "message": "yeah, use\n\n // \"user:\" is important here. Identities are \"\u003ckind\u003e:\u003cvalue\u003e\" pairs. This is used to represent anonymous users, for example (with \"anonymous:\" kind).\n ident, err :\u003d identity.MakeIdentity(\"user:\"+c.Owner.Email)\n ...\n authOk, err :\u003d auth.GetState(ctx).DB().IsMember(ctx, ident, []string{gerritDetails.WhitelistedGroup})\n ...\n\nIt is intentionally kind of hidden, to discourage usage, since I suspect it may complicate future refactorings if it is widely used. But since it\u0027s available via public API, it is allowed.",
+      "range": {
+        "startLine": 316,
+        "startChar": 3,
+        "endLine": 316,
+        "endChar": 103
+      },
+      "revId": "f6315d6b2c637808b0a7e2356b651391a15a9c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
