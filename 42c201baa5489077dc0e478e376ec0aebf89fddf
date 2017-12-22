@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5ee8d07_ddef1dd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-12-22T10:30:46Z",
+      "side": 1,
+      "message": "Ah :) more is coming. Just sent this out to get your thoughts on how to configure this.",
+      "parentUuid": "2432fe3b_859fd281",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "42c201baa5489077dc0e478e376ec0aebf89fddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec34856e_21531cf4",
         "filename": "go/src/infra/tricium/api/v1/config.proto",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-21T17:35:12Z",
       "side": 1,
       "message": "It seems like this could also be phrased as: if there are no whitelisted groups, then all groups are whitelisted. Or the rule could be changed so that no whitelisted groups means nobody is whitelisted, and a \"*\" entry means everyone is whitelisted.\n\nOn chrome-infra-auth.appspot.com now, there\u0027s a group called \"all\" that could also be used, perhaps.",
+      "range": {
+        "startLine": 138,
+        "startChar": 12,
+        "endLine": 140,
+        "endChar": 17
+      },
+      "revId": "42c201baa5489077dc0e478e376ec0aebf89fddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16f522f8_18e7cc4b",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-12-22T10:30:46Z",
+      "side": 1,
+      "message": "Yes :) I sent a comment about \"*\" on the review thread but didn\u0027t upload an updated patch set yet. I\u0027m not sure about the all group, and that is mostly because it may mean the user must be known to the service which probably won\u0027t be the case for, for instance, Gerrit.",
+      "parentUuid": "ec34856e_21531cf4",
       "range": {
         "startLine": 138,
         "startChar": 12,
@@ -82,6 +130,54 @@
       "writtenOn": "2017-12-21T17:35:12Z",
       "side": 1,
       "message": "Elsewhere we were avoiding the word \"should\". Maybe it should be \"must\"? Or just \"Group names are Chrome infra auth group names\"?",
+      "range": {
+        "startLine": 142,
+        "startChar": 17,
+        "endLine": 142,
+        "endChar": 26
+      },
+      "revId": "42c201baa5489077dc0e478e376ec0aebf89fddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5217f0_bf8e5331",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-12-22T10:30:46Z",
+      "side": 1,
+      "message": "Yes, good point. Updated.",
+      "parentUuid": "f26a1dff_5297ac8c",
+      "range": {
+        "startLine": 142,
+        "startChar": 40,
+        "endLine": 142,
+        "endChar": 65
+      },
+      "revId": "42c201baa5489077dc0e478e376ec0aebf89fddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77ba3de2_c85fab7a",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2017-12-22T10:30:46Z",
+      "side": 1,
+      "message": "Yes, we should be as clear as we can :) Updated.",
+      "parentUuid": "042c0792_95f22a4d",
       "range": {
         "startLine": 142,
         "startChar": 17,
