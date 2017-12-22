@@ -13,8 +13,11 @@ import (
 	"golang.org/x/net/context"
 
 	"go.chromium.org/gae/service/info"
+	"go.chromium.org/luci/appengine/gaeauth/server"
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
+	"go.chromium.org/luci/common/auth/identity"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/xsrf"
 	"go.chromium.org/luci/server/router"
 )
@@ -22,6 +25,7 @@ import (
 const (
 	productionAnalyticsID = "UA-55762617-27"
 	stagingAnalyticsID    = "UA-55762617-27"
+	authGroup             = "tree-status-access"
 )
 
 var (
@@ -35,11 +39,46 @@ var errStatus = func(c context.Context, w http.ResponseWriter, status int, msg s
 }
 
 func base(includeCookie bool) router.MiddlewareChain {
-	return standard.Base()
+	a := auth.Authenticator{
+		Methods: []auth.Method{
+			&server.OAuth2Method{Scopes: []string{server.EmailScope}},
+			&server.InboundAppIDAuthMethod{},
+		},
+	}
+	if includeCookie {
+		a.Methods = append(a.Methods, server.CookieAuth)
+	}
+	return standard.Base().Extend(a.GetMiddleware())
 }
 
 func indexPage(ctx *router.Context) {
-	c, w, _, _ := ctx.Context, ctx.Writer, ctx.Request, ctx.Params
+	c, w, r, _ := ctx.Context, ctx.Writer, ctx.Request, ctx.Params
+
+	user := auth.CurrentIdentity(c)
+
+	loginURL, err := auth.LoginURL(c, "/")
+	if err != nil {
+		errStatus(c, w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	// TODO(zhangtiff): Replace authentication requirement for main page with API
+	// endpoints that serve different data based on ACLs.
+	if user.Kind() == identity.Anonymous {
+		if err != nil {
+			errStatus(c, w, http.StatusInternalServerError, err.Error())
+		} else {
+			http.Redirect(w, r, loginURL, http.StatusFound)
+		}
+		return
+	}
+
+	logoutURL, err := auth.LogoutURL(c, "/")
+
+	if err != nil {
+		errStatus(c, w, http.StatusInternalServerError, err.Error())
+		return
+	}
 
 	tok, err := xsrf.Token(c)
 	if err != nil {
@@ -59,6 +98,9 @@ func indexPage(ctx *router.Context) {
 		"IsStaging":      isStaging,
 		"XsrfToken":      tok,
 		"AnalyticsID":    AnalyticsID,
+		"User":           user.Email(),
+		"LogoutUrl":      logoutURL,
+		"LoginUrl":       loginURL,
 	}
 
 	err = mainPage.Execute(w, data)
@@ -88,12 +130,30 @@ func getXSRFToken(ctx *router.Context) {
 	w.Write(txt)
 }
 
+func requireGoogler(c *router.Context, next router.Handler) {
+	isGoogler, err := auth.IsMember(c.Context, authGroup)
+	switch {
+	case err != nil:
+		errStatus(c.Context, c.Writer, http.StatusInternalServerError, err.Error())
+	case !isGoogler:
+		errStatus(c.Context, c.Writer, http.StatusForbidden, "Access denied")
+	default:
+		next(c)
+	}
+}
+
 //// Routes.
 func init() {
+	r := router.New()
 	basemw := base(true)
+	// protected := basemw.Extend(requireGoogler)
+	standard.InstallHandlers(r)
 
 	rootRouter := router.New()
 	rootRouter.GET("/*path", basemw, indexPage)
+
+	http.DefaultServeMux.Handle("/_ah/", r)
+	http.DefaultServeMux.Handle("/auth/", r)
 
 	http.DefaultServeMux.Handle("/", rootRouter)
 }
