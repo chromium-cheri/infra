@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8375da89_536f34e2",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-22T23:14:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0bf28fc_330b29dd",
+      "range": {
+        "startLine": 484,
+        "startChar": 2,
+        "endLine": 484,
+        "endChar": 11
+      },
+      "revId": "6003fc1114633b3677361eb32f8b5d92b3ae985b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2922fbf_78af4964",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0feddea3_68264337",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-22T23:14:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2922fbf_78af4964",
+      "range": {
+        "startLine": 504,
+        "startChar": 31,
+        "endLine": 504,
+        "endChar": 77
+      },
+      "revId": "6003fc1114633b3677361eb32f8b5d92b3ae985b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08cccad7_9c169415",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2017-12-21T23:11:45Z",
       "side": 1,
       "message": "in this patchset, cannot happen because the hardcoded URL is valid",
+      "range": {
+        "startLine": 505,
+        "startChar": 8,
+        "endLine": 505,
+        "endChar": 14
+      },
+      "revId": "6003fc1114633b3677361eb32f8b5d92b3ae985b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cef82013_8b99e196",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-22T23:14:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "08cccad7_9c169415",
       "range": {
         "startLine": 505,
         "startChar": 8,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "00ca231f_74c2ac56",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-22T23:14:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e6d75b7_66d6030b",
+      "range": {
+        "startLine": 516,
+        "startChar": 1,
+        "endLine": 519,
+        "endChar": 2
+      },
+      "revId": "6003fc1114633b3677361eb32f8b5d92b3ae985b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8d9cb80_3780ba38",
         "filename": "go/src/infra/tools/kitchen/monitoring.go",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "6003fc1114633b3677361eb32f8b5d92b3ae985b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "487fcd6e_27387086",
+        "filename": "go/src/infra/tools/kitchen/monitoring.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2017-12-22T23:14:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8d9cb80_3780ba38",
+      "range": {
+        "startLine": 52,
+        "startChar": 16,
+        "endLine": 52,
+        "endChar": 22
+      },
+      "revId": "6003fc1114633b3677361eb32f8b5d92b3ae985b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
