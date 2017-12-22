@@ -37,6 +37,8 @@ type cookMode interface {
 
 	allowCustomGitAuth() bool
 	allowDevShell() bool
+
+	sendTsMonMetrics() bool
 }
 
 // readSwarmingEnv reads relevent data out of the environment.
@@ -88,6 +90,8 @@ func (m swarmingCookMode) addLogDogGlobalTags(tags map[string]string, props map[
 func (m swarmingCookMode) allowCustomGitAuth() bool { return true }
 func (m swarmingCookMode) allowDevShell() bool      { return true }
 
+func (m swarmingCookMode) sendTsMonMetrics() bool { return true }
+
 type buildBotCookMode struct{}
 
 func (m buildBotCookMode) needsIOKeepAlive() bool         { return true }
@@ -125,3 +129,5 @@ func (m buildBotCookMode) addLogDogGlobalTags(tags map[string]string, props map[
 
 func (m buildBotCookMode) allowCustomGitAuth() bool { return false }
 func (m buildBotCookMode) allowDevShell() bool      { return false }
+
+func (m buildBotCookMode) sendTsMonMetrics() bool { return false }

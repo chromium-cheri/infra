@@ -44,6 +44,8 @@ type CookFlags struct {
 
 	KnownGerritHost stringlistflag.Flag `json:"known_gerrit_host"`
 
+	TsMonEndpoint string `json:"tsmon_endpoint"`
+
 	LogDogFlags LogDogFlags `json:"logdog_flags"`
 }
 
@@ -148,6 +150,11 @@ func (c *CookFlags) Register(fs *flag.FlagSet) {
 			"hosts are accessed anonymously, and the anonymous access has very low quota. Kitchen "+
 			"needs to know all such hostnames in advance to be able to force authenticated access "+
 			"to them.")
+	fs.StringVar(
+		&c.TsMonEndpoint,
+		"ts-mon-endpoint",
+		"",
+		"Endpoint where tsmon should export metrics.")
 
 	c.LogDogFlags.register(fs)
 }

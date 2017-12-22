@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io/ioutil"
+	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -25,6 +26,10 @@ import (
 	"go.chromium.org/luci/common/system/environ"
 	"go.chromium.org/luci/common/system/exitcode"
 	"go.chromium.org/luci/common/system/filesystem"
+	"go.chromium.org/luci/common/tsmon"
+	"go.chromium.org/luci/common/tsmon/monitor"
+	"go.chromium.org/luci/common/tsmon/store"
+	"go.chromium.org/luci/common/tsmon/target"
 	"go.chromium.org/luci/lucictx"
 
 	"infra/tools/kitchen/build"
@@ -87,6 +92,9 @@ func (c *cookRun) normalizeFlags() error {
 	}
 
 	c.mode = cookModeSelector[c.Mode]
+	if !c.testRun && c.mode.sendTsMonMetrics() && c.CookFlags.TsMonEndpoint == "" {
+		return inputError("a tsmon endpoint is required")
+	}
 	c.engine.workDir = c.WorkDir
 	c.engine.recipeName = c.RecipeName
 
@@ -480,6 +488,12 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *buil
 	// the failure, but it is non-fatal.
 	mon.endExecution(ctx, result)
 	if !c.testRun {
+		if c.mode.sendTsMonMetrics() {
+			err = initializeTsmon(ctx, c.systemAuth, c.CookFlags.TsMonEndpoint, env)
+			if err != nil {
+				return fail(err)
+			}
+		}
 		if err := mon.SendBuildCompletedReport(ctx, c.systemAuth); err != nil {
 			log.Errorf(ctx, "Failed to send 'build completed' monitoring report: %s", err)
 		}
@@ -487,6 +501,29 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *buil
 
 	bootstrapSuccess = result.InfraFailure == nil
 	return result
+}
+
+func initializeTsmon(ctx context.Context, ac *AuthContext, endpoint string, env environ.Env) error {
+	endpointURL, err := url.Parse(endpoint)
+	if err != nil {
+		return err
+	}
+	client, err := ac.authenticator.Client()
+	if err != nil {
+		return err
+	}
+	m, err := monitor.NewHTTPMonitor(ctx, client, endpointURL)
+	if err != nil {
+		return err
+	}
+	botID, ok := env.Get("SWARMING_BOT_ID")
+	if !ok {
+		return inputError("no Swarming bot ID in $SWARMING_BOT_ID")
+	}
+	t := target.Task{ServiceName: "kitchen", HostName: botID}
+	s := store.NewInMemory(&t)
+	tsmon.Initialize(ctx, m, s)
+	return nil
 }
 
 // flushResult writes the result to c.OutputResultJSOPath file
