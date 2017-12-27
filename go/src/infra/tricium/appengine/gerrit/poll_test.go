@@ -85,15 +85,17 @@ func (*mockConfigProvider) GetServiceConfig(c context.Context) (*tricium.Service
 			{
 				Name: "playground",
 				GerritDetails: &tricium.GerritDetails{
-					Host:    "https://chromium-review.googlesource.com",
-					Project: "project/tricium-gerrit",
+					Host:             "https://chromium-review.googlesource.com",
+					Project:          "project/tricium-gerrit",
+					WhitelistedGroup: []string{"*"},
 				},
 			},
 			{
 				Name: "infra",
 				GerritDetails: &tricium.GerritDetails{
-					Host:    "https://chromium-review.googlesource.com",
-					Project: "infra/infra",
+					Host:             "https://chromium-review.googlesource.com",
+					Project:          "infra/infra",
+					WhitelistedGroup: []string{"*"},
 				},
 			},
 			{
@@ -168,12 +170,16 @@ func TestPoll(t *testing.T) {
 		Convey("First poll (changes)", func() {
 			api := &mockPollRestAPI{}
 			lastChangeTs := clock.Now(ctx)
+			owner := &gr.AccountInfo{
+				Email: "emso@chromium.org",
+			}
 			// Fill up with a change per project
 			for _, gd := range gerritProjects {
 				api.addChanges(gd.Host, gd.Project, []gr.ChangeInfo{
 					{
 						Project: gd.Project,
 						Updated: gr.TimeStamp(lastChangeTs),
+						Owner:   owner,
 					},
 				})
 			}
@@ -190,6 +196,9 @@ func TestPoll(t *testing.T) {
 			rev := "abcdefg"
 			changeID := "project~branch~Ideadc0de"
 			file := "README.md"
+			owner := &gr.AccountInfo{
+				Email: "emso@chromium.org",
+			}
 			for _, gd := range gerritProjects {
 				files := make(map[string]*gr.FileInfo)
 				files[file] = &gr.FileInfo{Status: "A"}
@@ -202,6 +211,7 @@ func TestPoll(t *testing.T) {
 						CurrentRevision: rev,
 						Updated:         gr.TimeStamp(lastChangeTs),
 						Revisions:       revisions,
+						Owner:           owner,
 					},
 				})
 			}
@@ -238,6 +248,9 @@ func TestPoll(t *testing.T) {
 			branch := "master"
 			changeIDFooter := "Ideadc0de"
 			file := "README.md"
+			owner := &gr.AccountInfo{
+				Email: "emso@chromium.org",
+			}
 			for _, gd := range gerritProjects {
 				var changes []gr.ChangeInfo
 				for i := 0; i < numChanges; i++ {
@@ -254,6 +267,7 @@ func TestPoll(t *testing.T) {
 						CurrentRevision: rev,
 						Updated:         gr.TimeStamp(tc.Now().UTC()),
 						Revisions:       revisions,
+						Owner:           owner,
 					})
 				}
 				api.addChanges(gd.Host, gd.Project, changes)
