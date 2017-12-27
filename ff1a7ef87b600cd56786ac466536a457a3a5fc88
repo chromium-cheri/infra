@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4af0fc8_6d6d6713",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-27T23:59:18Z",
+      "side": 1,
+      "message": "Quadratic search name doesn\u0027t seem very helpful. Maybe we should just keep Exponential? It\u0027s not technically correct, but it\u0027s a bit more helpful for someone to identify what this search is used for.\n\nLooks like this actually does a step size of one in some cases? GetStepSize sounds like a decent name to me.",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 20
+      },
+      "revId": "ff1a7ef87b600cd56786ac466536a457a3a5fc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8407a75d_07a15689",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-27T23:59:18Z",
+      "side": 1,
+      "message": "Can you give a bit more detail here like when this will be used vs sequential search.",
+      "revId": "ff1a7ef87b600cd56786ac466536a457a3a5fc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82d23bd1_671f7d1e",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2017-12-27T23:59:18Z",
+      "side": 1,
+      "message": "for idx, val in enumerate(ints):\n    print(idx, val)",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 36
+      },
+      "revId": "ff1a7ef87b600cd56786ac466536a457a3a5fc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
