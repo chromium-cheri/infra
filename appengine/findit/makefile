@@ -6,6 +6,8 @@ INFRAPYTHON := "../../ENV/bin/python"
 GAE_PY := "gae.py"
 APPID := "findit-for-me"
 STAGING_APPID := "findit-for-me-staging"
+# Should come with infra repository, if this step fails run
+# ...$ gclient sync
 PROTOC := "../../cipd/protoc"
 MODULES := default waterfall-frontend waterfall-backend
 LOCAL_VERSION := `$(INFRAPYTHON) $(GAE_PY) version`
