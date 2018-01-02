@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "660fe3b0_774ea610",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-02T23:30:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "232e8091_6e9f9308",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "f96e36e20461688202d6635e9e29548a8cacaa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00abdef1_b5202c66",
         "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
         "patchSetId": 7
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "8537752d_1b23ded5",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-02T23:30:21Z",
+      "side": 1,
+      "message": "Let\u0027s keep it so other modules can use it too, it also makes it testable for off by one errors",
+      "parentUuid": "dc640119_6a53f3f0",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 54
+      },
+      "revId": "f96e36e20461688202d6635e9e29548a8cacaa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59604815_74710e34",
         "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
         "patchSetId": 7
@@ -91,6 +139,30 @@
       "revId": "f96e36e20461688202d6635e9e29548a8cacaa42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b335f62_f75a0858",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-02T23:30:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59604815_74710e34",
+      "range": {
+        "startLine": 212,
+        "startChar": 4,
+        "endLine": 212,
+        "endChar": 12
+      },
+      "revId": "f96e36e20461688202d6635e9e29548a8cacaa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
