@@ -208,6 +208,12 @@ def compare_deps(before, after):
       print '  * %s' % p
     print '-'*74
 
+  # Package name => repo URL (possibly a mirror).
+  repos = {
+    p['name']: p.get('repo', 'https://' + p['name'])
+    for p in after['imports']
+  }
+
   # Print a list of what have been bumped.
   def revisions(deps):
     return {p['name']: p['version'] for p in deps['imports']}
@@ -222,7 +228,7 @@ def compare_deps(before, after):
     print '-'*74
     print 'Updated repos:'
     for pkg, sha1_before, sha1_after in sorted(bumps):
-      print '%s: %s => %s' % (pkg, sha1_before, sha1_after)
+      print '%s/+log/%s..%s' % (repos[pkg], sha1_before[:12], sha1_after[:12])
     print '-'*74
 
   # Print a list of packages that need git mirrors. All of them do, so it just
@@ -680,7 +686,11 @@ def update(workspace):
   """
   lock_path = os.path.join(workspace.vendor_root, 'glide.lock')
   with unhack_vendor(workspace):
-    # For some mysterious reason Glide doesn't update all dependencies on
+    # For some mysterious reasons Glide sometimes skips fetching commits for
+    # repos in its cache. Delete the cache. We are not really benefiting from
+    # it, since 'update' is infrequent operation.
+    shutil.rmtree(os.path.join(workspace.gobase, '.glide'))
+    # For another mysterious reason Glide doesn't update all dependencies on
     # a first try. Run it until it reports there's nothing to update.
     deps = parse_glide_lock(read_file(lock_path))
     while True:
