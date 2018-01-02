@@ -342,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "5bf65b38_a231e450",
+        "filename": "appengine/findit/services/test/event_reporting_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-02T02:35:27Z",
+      "side": 1,
+      "message": "+1 to the self-contained approach, though it takes more lines it does makes modifying individual tests easier and more clear exactly what\u0027s going on making debugging them easier",
+      "parentUuid": "8b9ae9c8_4ad10dc3",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 5
+      },
+      "revId": "1b246307a7d31f2de59175e81d03cc2de06e008f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc1e7bb4_4663bd49",
         "filename": "appengine/findit/util_scripts/remote_queries/bq_event_example.py",
         "patchSetId": 5
