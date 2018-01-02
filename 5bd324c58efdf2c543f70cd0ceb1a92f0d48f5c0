@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "868e431b_72c90caf",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-01-02T22:17:18Z",
+      "side": 1,
+      "message": "Fine. Skipping +log URL for non-googlesource packages or packages without explicit \u0027repo\u0027.",
+      "parentUuid": "a1657f4d_98d133b1",
+      "range": {
+        "startLine": 213,
+        "startChar": 29,
+        "endLine": 213,
+        "endChar": 51
+      },
+      "revId": "5bd324c58efdf2c543f70cd0ceb1a92f0d48f5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdb05274_f2789269",
         "filename": "go/deps.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bddd9f79_8c2c065c",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-01-02T22:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdb05274_f2789269",
+      "range": {
+        "startLine": 231,
+        "startChar": 16,
+        "endLine": 231,
+        "endChar": 27
+      },
+      "revId": "5bd324c58efdf2c543f70cd0ceb1a92f0d48f5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6088c193_03be2d68",
         "filename": "go/deps.py",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "5bd324c58efdf2c543f70cd0ceb1a92f0d48f5c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a0f31c4_5e9d3f31",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-01-02T22:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6088c193_03be2d68",
+      "range": {
+        "startLine": 692,
+        "startChar": 4,
+        "endLine": 692,
+        "endChar": 59
+      },
+      "revId": "5bd324c58efdf2c543f70cd0ceb1a92f0d48f5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
