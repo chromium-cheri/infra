@@ -7,6 +7,7 @@ import itertools
 import json
 import logging
 import os
+import random
 import sys
 import time
 import urllib2
@@ -163,8 +164,11 @@ def update_issue_tracker():
 def update_stale_issues():
   for flake in Flake.query(Flake.issue_id > 0, projection=[Flake.issue_id],
                            distinct=True):
+    # Smooth requests to Monorail into a 1 hour window.
+    delayed_seconds = random.randint(0, 60 * 60)
     taskqueue.add(queue_name='issue-updates',
-                  url='/issues/update-if-stale/%s' % flake.issue_id)
+                  url='/issues/update-if-stale/%s' % flake.issue_id,
+                  countdown=delayed_seconds)
 
 
 def delete_old_flake_occurrences():

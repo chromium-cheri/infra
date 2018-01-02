@@ -354,9 +354,17 @@ class CQStatusTestCase(testing.AppengineTestCase):
 
     tasks = self.taskqueue_stub.get_filtered_tasks(queue_names='issue-updates')
     self.assertEqual(len(tasks), 3)
-    self.assertEqual(tasks[0].url, '/issues/update-if-stale/123')
-    self.assertEqual(tasks[1].url, '/issues/update-if-stale/234')
-    self.assertEqual(tasks[2].url, '/issues/update-if-stale/345')
+
+    # Random countdown delays are added to each task, so order is undetermined.
+    urls = [task.url for task in tasks]
+    urls.sort()
+    expected_urls = [
+        '/issues/update-if-stale/123',
+        '/issues/update-if-stale/234',
+        '/issues/update-if-stale/345',
+    ]
+    self.assertEqual(expected_urls, urls)
+
 
   def _mock_response(self, content):
     m = mock.Mock()
