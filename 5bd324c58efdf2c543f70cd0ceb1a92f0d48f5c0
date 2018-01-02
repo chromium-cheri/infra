@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1657f4d_98d133b1",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-02T21:36:36Z",
+      "side": 1,
+      "message": "this is correct only to top-level Github repo packages and does not appear to be needed: all imports in https://chromium.googlesource.com/infra/infra/+/91ca088ec80539f5b371d15ef6294f238078365f/go/deps.lock have repo. Can we require repo key here?",
+      "range": {
+        "startLine": 213,
+        "startChar": 29,
+        "endLine": 213,
+        "endChar": 51
+      },
+      "revId": "5bd324c58efdf2c543f70cd0ceb1a92f0d48f5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdb05274_f2789269",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-02T21:36:36Z",
+      "side": 1,
+      "message": "this is correct only if repo URL is gitiles. Maybe keep the old code if repo does not end with .googlesource.com?",
+      "range": {
+        "startLine": 231,
+        "startChar": 16,
+        "endLine": 231,
+        "endChar": 27
+      },
+      "revId": "5bd324c58efdf2c543f70cd0ceb1a92f0d48f5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6088c193_03be2d68",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-02T21:36:36Z",
+      "side": 1,
+      "message": "can it not exist? if so, this will crash with OSError",
+      "range": {
+        "startLine": 692,
+        "startChar": 4,
+        "endLine": 692,
+        "endChar": 59
+      },
+      "revId": "5bd324c58efdf2c543f70cd0ceb1a92f0d48f5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
