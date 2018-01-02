@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "232e8091_6e9f9308",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-02T18:35:52Z",
+      "side": 1,
+      "message": "Are you meaning to evaluate an int as a bool? If that\u0027s the case, might want to be specific about it. \nflakes_in_a_row \u003e 0?",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "f96e36e20461688202d6635e9e29548a8cacaa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00abdef1_b5202c66",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-02T18:35:52Z",
+      "side": 1,
+      "message": "Docstring",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 21
+      },
+      "revId": "f96e36e20461688202d6635e9e29548a8cacaa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc640119_6a53f3f0",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-02T18:35:52Z",
+      "side": 1,
+      "message": "I don\u0027t think this needs to be in a function",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 54
+      },
+      "revId": "f96e36e20461688202d6635e9e29548a8cacaa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59604815_74710e34",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-02T18:35:52Z",
+      "side": 1,
+      "message": "Docstring",
+      "range": {
+        "startLine": 212,
+        "startChar": 4,
+        "endLine": 212,
+        "endChar": 12
+      },
+      "revId": "f96e36e20461688202d6635e9e29548a8cacaa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
