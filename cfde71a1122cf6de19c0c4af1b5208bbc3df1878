@@ -22,6 +22,30 @@
       "revId": "cfde71a1122cf6de19c0c4af1b5208bbc3df1878",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9be5d93b_4fe66eb0",
+        "filename": "appengine/findit/ui/elements/components/expandable-card.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-02T23:51:31Z",
+      "side": 1,
+      "message": "Yes, it\u0027s strict equals. See \nhttps://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness",
+      "parentUuid": "900191b2_f52cc41f",
+      "range": {
+        "startLine": 97,
+        "startChar": 37,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "cfde71a1122cf6de19c0c4af1b5208bbc3df1878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
