@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eda57d21_963d3a5e",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-02T00:26:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4af0fc8_6d6d6713",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 20
+      },
+      "revId": "ff1a7ef87b600cd56786ac466536a457a3a5fc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8407a75d_07a15689",
         "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "ff1a7ef87b600cd56786ac466536a457a3a5fc88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3336537_46566b8c",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-02T00:26:09Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "8407a75d_07a15689",
+      "revId": "ff1a7ef87b600cd56786ac466536a457a3a5fc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "ff1a7ef87b600cd56786ac466536a457a3a5fc88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b3abc9b_8fd88982",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-02T00:26:09Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "82d23bd1_671f7d1e",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 36
+      },
+      "revId": "ff1a7ef87b600cd56786ac466536a457a3a5fc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
