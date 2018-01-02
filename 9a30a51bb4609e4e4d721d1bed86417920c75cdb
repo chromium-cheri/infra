@@ -328,6 +328,30 @@
       "revId": "9a30a51bb4609e4e4d721d1bed86417920c75cdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2fc1721_f110bc74",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-02T18:19:39Z",
+      "side": 1,
+      "message": "I added a todo, but still curious why we need this. Can you elaborate on why we would need to track culprit and suspect? If we have a culprit, that implies that suspects were found. If there\u0027s suspects only, that implies that there was no culprit found.",
+      "parentUuid": "93738179_610a09ee",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 193,
+        "endChar": 38
+      },
+      "revId": "9a30a51bb4609e4e4d721d1bed86417920c75cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
