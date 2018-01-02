@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d8ebe0e_b77df926",
+        "filename": "appengine/findit/model/proto/compile_analysis_pb2.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-02T23:19:54Z",
+      "side": 1,
+      "message": "Not quite sure, but I\u0027d still raise the question: do we want to keep both the *.proto files and these generated ones together in the same directory?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 58
+      },
+      "revId": "0f839ac7e1af3d9684fa88e0cce9e9b9a4079eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d23aa52_fab67ad8",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-02T23:19:54Z",
+      "side": 1,
+      "message": "nit: Creates.\n\nSame for other comments below.",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "0f839ac7e1af3d9684fa88e0cce9e9b9a4079eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2de3b26_fe280073",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-02T23:19:54Z",
+      "side": 1,
+      "message": "After a second thought, it seems better to keep both build_id as string and build_number as integer separately. This could avoid confusion.\nbuild_id: the build id in buildbucket\nbuild_number: the build number in buildbot. Later, it would be increased by 50 or 100 instead of 1 as Dirk said.\n\nFor example: https://bigquery.cloud.google.com/table/test-results-hrd:events.test_results keeps both build_id and build_number.\n\nWDYS?",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 25
+      },
+      "revId": "0f839ac7e1af3d9684fa88e0cce9e9b9a4079eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f72e77_35897204",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-02T23:19:54Z",
+      "side": 1,
+      "message": "of a test flake occurrence",
+      "range": {
+        "startLine": 75,
+        "startChar": 16,
+        "endLine": 75,
+        "endChar": 27
+      },
+      "revId": "0f839ac7e1af3d9684fa88e0cce9e9b9a4079eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9e56bcb_bdba9125",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-02T23:19:54Z",
+      "side": 1,
+      "message": "Same as detected_build_id above.",
+      "range": {
+        "startLine": 90,
+        "startChar": 10,
+        "endLine": 90,
+        "endChar": 26
+      },
+      "revId": "0f839ac7e1af3d9684fa88e0cce9e9b9a4079eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a4e9d66_c7520e3a",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-02T23:19:54Z",
+      "side": 1,
+      "message": "No regression range !\u003d not reproducible\n\nExample: https://findit-for-me.appspot.com/waterfall/flake?key\u003dag9zfmZpbmRpdC1mb3ItbWVyrAELEhdNYXN0ZXJGbGFrZUFuYWx5c2lzUm9vdCJ2Y2hyb21pdW0ubGludXgvTGludXggVGVzdHMvNjYwMzYvdml6X2NvbnRlbnRfYnJvd3NlcnRlc3RzL1UybDBaVkJsY2xCeWIyTmxjM05DY205M2MyVnlWR1Z6ZEM1T1lYWnBaMkYwWlZKbGJXOTBaVVp5WVcxbAwLEhNNYXN0ZXJGbGFrZUFuYWx5c2lzGAEM",
+      "range": {
+        "startLine": 127,
+        "startChar": 20,
+        "endLine": 127,
+        "endChar": 47
+      },
+      "revId": "0f839ac7e1af3d9684fa88e0cce9e9b9a4079eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e664b669_de8b234a",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-02T23:19:54Z",
+      "side": 1,
+      "message": "\u003e ?",
+      "range": {
+        "startLine": 139,
+        "startChar": 45,
+        "endLine": 139,
+        "endChar": 46
+      },
+      "revId": "0f839ac7e1af3d9684fa88e0cce9e9b9a4079eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17d7c8e4_08e9765d",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-02T23:19:54Z",
+      "side": 1,
+      "message": "I think the most reliable way would be pass over these actions from the bug filing/updating pipeline into the report function.\nIf two analyses are for the same tests in two close builds, the second one won\u0027t file/comment on the bug?\n\nBut this is fine for now.",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 48
+      },
+      "revId": "0f839ac7e1af3d9684fa88e0cce9e9b9a4079eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd282157_aecaa96a",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-02T23:19:54Z",
+      "side": 1,
+      "message": "Need updating.",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 150,
+        "endChar": 59
+      },
+      "revId": "0f839ac7e1af3d9684fa88e0cce9e9b9a4079eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90574c7d_1b844a83",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-02T23:19:54Z",
+      "side": 1,
+      "message": "of a compile failure",
+      "range": {
+        "startLine": 170,
+        "startChar": 16,
+        "endLine": 170,
+        "endChar": 27
+      },
+      "revId": "0f839ac7e1af3d9684fa88e0cce9e9b9a4079eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "985beab8_36c9886d",
+        "filename": "appengine/findit/third_party/appengine",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-02T23:19:54Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 46
+      },
+      "revId": "0f839ac7e1af3d9684fa88e0cce9e9b9a4079eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ad77f1c_93010054",
+        "filename": "appengine/findit/util_scripts/remote_queries/bq_event_example.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-02T23:19:54Z",
+      "side": 1,
+      "message": "no need to save into datastore. (And should not save, because it is not a valid data entry)",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 16
+      },
+      "revId": "0f839ac7e1af3d9684fa88e0cce9e9b9a4079eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
