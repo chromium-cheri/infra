@@ -22,9 +22,8 @@ import (
 )
 
 func TestFinditRules(t *testing.T) {
-	t.Parallel()
 
-	Convey("Initialize configuration", t, func() {
+	Convey("Findit rules work", t, func() {
 		ctx := memory.Use(context.Background())
 		datastore.GetTestable(ctx).CatchupIndexes()
 		// Mock gerrit query, details (inner map)
