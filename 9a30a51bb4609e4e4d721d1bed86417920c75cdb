@@ -352,6 +352,30 @@
       "revId": "9a30a51bb4609e4e4d721d1bed86417920c75cdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06e470ad_940f1c0b",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T00:12:41Z",
+      "side": 1,
+      "message": "suspects by heuristic analysis and culprit by try-job-based analysis are two different and independent analyses. Either doesn\u0027t imply the other.\n\nThis is true for all three types of analyses: compile, test, and flake.\n\nHere is one example: no suspect, but culprit is found.\nhttps://findit-for-me.appspot.com/waterfall/failure?url\u003dhttps://luci-milo.appspot.com/buildbot/chromium.linux/Linux%20Builder%20(dbg)(32)/76294",
+      "parentUuid": "c2fc1721_f110bc74",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 193,
+        "endChar": 38
+      },
+      "revId": "9a30a51bb4609e4e4d721d1bed86417920c75cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
