@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "7aafa19e_afebb92b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-03T22:23:03Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "39252a8a_1eb07ca6",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "37532cf50dca16d15a8ace2a78f6b71ca55d6494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a984f0e_1ad94c75",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules_test.go",
         "patchSetId": 2
@@ -93,6 +117,30 @@
       "revId": "37532cf50dca16d15a8ace2a78f6b71ca55d6494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfed9598_a62ce047",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-03T22:23:03Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "4a984f0e_1ad94c75",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "37532cf50dca16d15a8ace2a78f6b71ca55d6494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
