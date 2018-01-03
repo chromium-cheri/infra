@@ -26,57 +26,53 @@ import trainer.model
 import trainer.spam_helpers
 
 
-def generate_experiment_fn(**experiment_args):
-  """Create an experiment function.
+def run_experiment(hparams):
+  """Run training and evaluate."""
+  if hparams.train_file:
+    with open(hparams.train_file) as f:
+      training_data, _ = trainer.spam_helpers.from_file(f)
+  else:
+    training_data = trainer.dataset.fetch_training_data(hparams.gcs_bucket,
+      hparams.gcs_prefix)
 
-  Args:
-    experiment_args: keyword arguments to be passed through to experiment
-      See `tf.contrib.learn.Experiment` for full args.
-  Returns:
-    A function:
-      (tf.contrib.learn.RunConfig, tf.contrib.training.HParams) -> Experiment
+  tf.logging.info('Training data received. Len: %d' % len(training_data))
 
-    This function is used by learn_runner to create an Experiment which
-    executes model code provided in the form of an Estimator and
-    input functions.
-  """
-  def _experiment_fn(config, hparams):
-    if hparams.train_file:
+  X, y = trainer.spam_helpers.transform_csv_to_features(training_data)
+  X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2,
+    random_state=42)
 
-      with open(hparams.train_file) as f:
-        training_data, _ = trainer.spam_helpers.from_file(f)
-    else:
-      training_data = trainer.dataset.fetch_training_data(hparams.gcs_bucket,
-        hparams.gcs_prefix)
+  train_input_fn = tf.estimator.inputs.numpy_input_fn(
+    x=trainer.model.feature_list_to_dict(X_train),
+    y=np.array(y_train),
+    num_epochs=hparams.num_epochs,
+    batch_size=hparams.train_batch_size,
+    shuffle=True
+  )
+  eval_input_fn = tf.estimator.inputs.numpy_input_fn(
+    x=trainer.model.feature_list_to_dict(X_test),
+    y=np.array(y_test),
+    num_epochs=None,
+    batch_size=hparams.eval_batch_size,
+    shuffle=False # Don't shuffle evaluation data
+  )
 
-    tf.logging.info('Training data received. Len: %d' % len(training_data))
+  train_spec = tf.estimator.TrainSpec(train_input_fn,
+    max_steps=hparams.train_steps)
+  exporter = tf.estimator.FinalExporter('spam',
+    trainer.model.SERVING_FUNCTIONS[hparams.export_format])
+  eval_spec = tf.estimator.EvalSpec(eval_input_fn,
+    steps=hparams.eval_steps,
+    exporters=[exporter],
+    name='spam-eval')
 
-    X, y = trainer.spam_helpers.transform_csv_to_features(training_data)
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2,
-      random_state=42)
+  config = tf.estimator.RunConfig()
+  config = config.replace(model_dir=hparams.job_dir)
 
-    train_input_fn = tf.estimator.inputs.numpy_input_fn(
-      x=trainer.model.feature_list_to_dict(X_train),
-      y=np.array(y_train),
-      num_epochs=hparams.num_epochs,
-      batch_size=hparams.train_batch_size,
-      shuffle=True
-    )
-    eval_input_fn = tf.estimator.inputs.numpy_input_fn(
-      x=trainer.model.feature_list_to_dict(X_test),
-      y=np.array(y_test),
-      num_epochs=None,
-      batch_size=hparams.eval_batch_size,
-      shuffle=False # Don't shuffle evaluation data
-    )
+  tf.logging.info('Model dir: {}'.format(config.model_dir))
 
-    return tf.contrib.learn.Experiment(
-      trainer.model.build_estimator(config=config),
-      train_input_fn=train_input_fn,
-      eval_input_fn=eval_input_fn,
-      **experiment_args
-    )
-  return _experiment_fn
+  estimator = trainer.model.build_estimator(config)
+
+  return tf.estimator.train_and_evaluate(estimator, train_spec, eval_spec)
 
 
 def store_eval(job_dir, results):
@@ -210,26 +206,8 @@ if __name__ == '__main__':
   os.environ['TF_CPP_MIN_LOG_LEVEL'] = str(
     tf.logging.__dict__[args.verbosity] / 10)
 
-  # Run the training job
-  # learn_runner pulls configuration information from environment
-  # variables using tf.learn.RunConfig and uses this configuration
-  # to conditionally execute Experiment, or param server code.
-  eval_results = learn_runner.run(
-    generate_experiment_fn(
-      min_eval_frequency=args.min_eval_frequency,
-      eval_delay_secs=args.eval_delay_secs,
-      train_steps=args.train_steps,
-      eval_steps=args.eval_steps,
-      export_strategies=[saved_model_export_utils.make_export_strategy(
-        trainer.model.SERVING_FUNCTIONS[args.export_format],
-        exports_to_keep=1,
-        default_output_alternative_key=None,
-      )]
-    ),
-    run_config=run_config.RunConfig(model_dir=args.job_dir),
-    hparams=hparam.HParams(**args.__dict__)
-  )
+  eval_results = run_experiment(hparam.HParams(**args.__dict__))
 
-  # Store a json blob in GCS with the results of training job (AUC of
+  # Store a JSON blob in GCS with the results of training job (AUC of
   # precision/recall, etc).
   store_eval(args.job_dir, eval_results)
