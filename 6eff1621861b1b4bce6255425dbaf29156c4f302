@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5f21345_8eababc3",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T02:52:13Z",
+      "side": 1,
+      "message": "What if there are many commits (like 100+) in between, and there are still some existing build artifacts available from Waterfall?\n\nIMO, we should always use waterfall build artifacts if available.\nWDYT?",
+      "range": {
+        "startLine": 40,
+        "startChar": 41,
+        "endLine": 40,
+        "endChar": 73
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0233ef6_be55219f",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T02:52:13Z",
+      "side": 1,
+      "message": "to be more specific: descending",
+      "range": {
+        "startLine": 48,
+        "startChar": 25,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9948ea8_884b08df",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T02:52:13Z",
+      "side": 1,
+      "message": "does it mean that the flakiness was introduced in the culprit commit position?",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 63
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10698d9f_95463480",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T02:52:13Z",
+      "side": 1,
+      "message": "could get rid of it, or move close to usage.",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f501d58_87cbb7ed",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T02:52:13Z",
+      "side": 1,
+      "message": "linear search? See my comment above.",
+      "range": {
+        "startLine": 95,
+        "startChar": 18,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78456449_8b3d108e",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T02:52:13Z",
+      "side": 1,
+      "message": "1 is too small for commit-position-based lookback as we discussed in last meeting. It is better to start with ~10.",
+      "range": {
+        "startLine": 106,
+        "startChar": 21,
+        "endLine": 106,
+        "endChar": 22
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8067b08c_7408a78a",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T02:52:13Z",
+      "side": 1,
+      "message": "After looking around, I understand that this is set in the for loop, but could we set it here to be more clear instead?\n\nAnd it is obvious which data point it is for.",
+      "range": {
+        "startLine": 111,
+        "startChar": 49,
+        "endLine": 111,
+        "endChar": 64
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef9e934d_e6c03ae2",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T02:52:13Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 117,
+        "startChar": 25,
+        "endLine": 117,
+        "endChar": 40
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdc004a4_522857e1",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T02:52:13Z",
+      "side": 1,
+      "message": "Could we be consistent on the ordering? In the functions above, we have \"reverse order\" which is descending order IIUC.\n\nHopefully, the caller code only need to sort the data points once.",
+      "range": {
+        "startLine": 126,
+        "startChar": 71,
+        "endLine": 127,
+        "endChar": 32
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d3d430_a44cf724",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T02:52:13Z",
+      "side": 1,
+      "message": "Should we also assert the other end is flaky data point?",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 44
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "451c5e73_636c0c8b",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T02:52:13Z",
+      "side": 1,
+      "message": "Since pass rate is a float, better to not use \u003d\u003d.\nInstead, we could try: pass_rate \u003c flake_constants.PASS_RATE_TEST_NOT_FOUND + 0.001 or something.",
+      "range": {
+        "startLine": 170,
+        "startChar": 19,
+        "endLine": 170,
+        "endChar": 62
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b27b3fd3_dea12697",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T02:52:13Z",
+      "side": 1,
+      "message": "Reuse logic in IsStable below with the strict lower/upper threshold here?",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 50
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e681e4ab_c20a5eff",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T02:52:13Z",
+      "side": 1,
+      "message": "nit: Determines",
+      "range": {
+        "startLine": 213,
+        "startChar": 5,
+        "endLine": 213,
+        "endChar": 14
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
