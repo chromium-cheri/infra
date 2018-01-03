@@ -1,0 +1,457 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ddb7789_479cbb86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "Specifics here?",
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9fc2d76_e7cbf844",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "We don\u0027t need this at the top level pipeline because futures will only be generated from GeneratorPipelines.",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 51
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "040306c1_554796ba",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "Why do we need to track this status? Afaik it\u0027s not a long-running process.",
+      "range": {
+        "startLine": 479,
+        "startChar": 2,
+        "endLine": 479,
+        "endChar": 64
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3339186a_743e99fa",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "Are you adding or removing a space here?",
+      "range": {
+        "startLine": 480,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 2
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d478b938_263271e4",
+        "filename": "appengine/findit/pipelines/flake_failure/next_commit_position_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "Ordering of imports should probably follow \ngoogle\ngae_libs\nlibs\n...\nour stuff (dto, services, waterfall)",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d5c91ed_e448ccac",
+        "filename": "appengine/findit/pipelines/flake_failure/next_commit_position_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "Follow naming convention of NextCommitPositionInput",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cecb62ce_f702a715",
+        "filename": "appengine/findit/pipelines/flake_failure/next_commit_position_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "We\u0027re going to be using lower \u0026 upper all over the place. You should factor it out into an object on its own, say IntRange?",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fd5efb7_559cf303",
+        "filename": "appengine/findit/pipelines/flake_failure/next_commit_position_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "Remove these unnecessary pylint disables.",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75058336_a75497ea",
+        "filename": "appengine/findit/pipelines/flake_failure/next_commit_position_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "Just get the static config parameters using the available utilities in waterfall_config.",
+      "range": {
+        "startLine": 45,
+        "startChar": 25,
+        "endLine": 45,
+        "endChar": 54
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43ca7d52_b0a8d1a4",
+        "filename": "appengine/findit/pipelines/flake_failure/next_commit_position_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "You can just use NextCommitPositionOutput(a\u003da, b\u003db)",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 58
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b287c40_913e649e",
+        "filename": "appengine/findit/pipelines/flake_failure/next_commit_position_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "You can just use NextCommitPositionOutput(a\u003da, b\u003db)",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 39
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27b4852a_14befb1d",
+        "filename": "appengine/findit/pipelines/flake_failure/next_commit_position_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "Why are you passing None, None here? You have an upper and lower bound here.",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de30ca70_19f75724",
+        "filename": "appengine/findit/pipelines/flake_failure/next_commit_position_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "You can just use NextCommitPositionOutput(a\u003da, b\u003db)",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ace7db7_a5600fc8",
+        "filename": "appengine/findit/pipelines/flake_failure/test/next_commit_position_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "I don\u0027t see test cases for the branches if your CommitPositionPipeline. One example would be when the commit position is over the cutoff. If you\u0027re testing this implicitly, I\u0027d suggest testing it explicitly.",
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7184ae47_1f247a6c",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "This belongs to MasterFlakeAnalysis.",
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47350f80_71b371ab",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "?",
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20e01b05_8b4be9ab",
+        "filename": "appengine/findit/services/flake_failure/next_commit_position.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "I would change the name to commit_position_helper or something. Having a 1:1 service --\u003e pipeline relationship instead of grouping them logically sort of defeats the purpose.",
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e856353f_4abcc7af",
+        "filename": "appengine/findit/services/flake_failure/next_commit_position.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "Split these up to\n1 get config\n2 access prop",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 68
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aad74895_27ecd111",
+        "filename": "appengine/findit/services/flake_failure/next_commit_position.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "You should define what a bounding build is here.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "303aee6e_c608efbc",
+        "filename": "appengine/findit/services/flake_failure/next_commit_position.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "This probably doesn\u0027t belong here as it\u0027s not related to commit positions.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 39
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ababb5e9_cfad18ac",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T21:58:30Z",
+      "side": 1,
+      "message": "Add to config or add todo.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
