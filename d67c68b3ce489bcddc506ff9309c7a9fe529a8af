@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c5433d6_e29b3331",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T03:05:58Z",
+      "side": 1,
+      "message": "Optional to get automatic notification of analysis result?",
+      "range": {
+        "startLine": 73,
+        "startChar": 95,
+        "endLine": 73,
+        "endChar": 103
+      },
+      "revId": "d67c68b3ce489bcddc506ff9309c7a9fe529a8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
