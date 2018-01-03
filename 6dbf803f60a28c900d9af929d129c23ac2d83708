@@ -22,6 +22,30 @@
       "revId": "6dbf803f60a28c900d9af929d129c23ac2d83708",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "064e1662_57b22b10",
+        "filename": "appengine/findit/.gitignore",
+        "patchSetId": 15
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T18:23:57Z",
+      "side": 0,
+      "message": "These lines are removed. Not sure why they\u0027re showing in the diff.",
+      "parentUuid": "fcb920e8_21c678f7",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "6dbf803f60a28c900d9af929d129c23ac2d83708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
