@@ -22,6 +22,29 @@
       "revId": "d3e53ac2e1f1f6d3859b814fea91c56a52e0303a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c71b87b_bd0ef0aa",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-01-03T00:53:42Z",
+      "side": 1,
+      "message": "how about limiting rate of tasks being processed in task queue instead?",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 44
+      },
+      "revId": "d3e53ac2e1f1f6d3859b814fea91c56a52e0303a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
