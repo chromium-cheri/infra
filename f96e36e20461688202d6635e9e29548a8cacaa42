@@ -72,6 +72,29 @@
     },
     {
       "key": {
+        "uuid": "14377e07_56fe27a6",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-03T01:26:59Z",
+      "side": 1,
+      "message": "Docstring",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 173,
+        "endChar": 15
+      },
+      "revId": "f96e36e20461688202d6635e9e29548a8cacaa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc640119_6a53f3f0",
         "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
         "patchSetId": 7
