@@ -22,6 +22,30 @@
       "revId": "37532cf50dca16d15a8ace2a78f6b71ca55d6494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63fc7735_d26fad60",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-03T19:26:47Z",
+      "side": 0,
+      "message": "Some test was racy and I couldn\u0027t quite figure out why after a few hours :(\nSerializing the tests (I know it sucks) fixed the issue.\n\nI think this happened when I added the tests for the new rules, but decided to keep the removal of the t.Parallel() here to keep the CL with the new rules clean of any kruft (after all we want it to serve as a reference on how to add new rules)",
+      "parentUuid": "9c272e50_0a784eed",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "37532cf50dca16d15a8ace2a78f6b71ca55d6494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
