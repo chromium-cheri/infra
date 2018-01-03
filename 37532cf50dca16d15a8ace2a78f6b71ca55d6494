@@ -70,6 +70,29 @@
       "revId": "37532cf50dca16d15a8ace2a78f6b71ca55d6494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a984f0e_1ad94c75",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T20:15:51Z",
+      "side": 0,
+      "message": "Comment it out with an explanation on why it won\u0027t work and maybe a bug as well?",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "37532cf50dca16d15a8ace2a78f6b71ca55d6494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
