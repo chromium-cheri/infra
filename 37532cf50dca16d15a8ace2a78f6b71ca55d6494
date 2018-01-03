@@ -46,6 +46,30 @@
       "revId": "37532cf50dca16d15a8ace2a78f6b71ca55d6494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39252a8a_1eb07ca6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-01-03T19:55:56Z",
+      "side": 0,
+      "message": "i see, consider writing a comment to this extent where t.Parallel was, perhaps with a TODO to figure it out at some point later.",
+      "parentUuid": "63fc7735_d26fad60",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "37532cf50dca16d15a8ace2a78f6b71ca55d6494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
