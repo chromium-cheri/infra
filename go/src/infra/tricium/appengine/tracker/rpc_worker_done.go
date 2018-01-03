@@ -74,8 +74,8 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 	}
 
 	// Process isolated output and collect comments.
-	// NB! This only applies to analyzers outputting comments.
-	comments, err := collectComments(c, req.Provides, isolator, run.IsolateServerURL,
+	// NB! This only applies to successful analyzer functions outputting comments.
+	comments, err := collectComments(c, req.ExitCode, req.Provides, isolator, run.IsolateServerURL,
 		req.IsolatedOutputHash, analyzerName, workerKey)
 	if err != nil {
 		return fmt.Errorf("failed to get worker results: %v", err)
@@ -308,9 +308,13 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 	return nil
 }
 
-func collectComments(c context.Context, t tricium.Data_Type, isolator common.IsolateAPI,
+func collectComments(c context.Context, exitCode int64, t tricium.Data_Type, isolator common.IsolateAPI,
 	isolateServerURL, isolatedOutputHash, analyzer string, workerKey *ds.Key) ([]*track.Comment, error) {
 	comments := []*track.Comment{}
+	// Only collect comments if analyzer function completed successfully.
+	if exitCode != 0 {
+		return comments, nil
+	}
 	switch t {
 	case tricium.Data_RESULTS:
 		resultsStr, err := isolator.FetchIsolatedResults(c, isolateServerURL, isolatedOutputHash)
