@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44de6042_cf479ab6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-01-03T18:23:24Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "01815bd720d880c6a28d0f182319905bb3d594c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ff31bf2_34969143",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-01-03T18:23:24Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "01815bd720d880c6a28d0f182319905bb3d594c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
