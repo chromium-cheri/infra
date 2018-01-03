@@ -354,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "d3151efb_1b60b3bb",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T19:55:23Z",
+      "side": 1,
+      "message": "Mind a comment with this explanation?",
+      "parentUuid": "1bd2aeec_53e5807f",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 48
+      },
+      "revId": "0f839ac7e1af3d9684fa88e0cce9e9b9a4079eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd282157_aecaa96a",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 15
