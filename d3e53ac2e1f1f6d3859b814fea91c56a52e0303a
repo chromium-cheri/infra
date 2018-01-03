@@ -45,6 +45,30 @@
       "revId": "d3e53ac2e1f1f6d3859b814fea91c56a52e0303a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c0a9da3_3ba9ce71",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T19:39:20Z",
+      "side": 1,
+      "message": "Many thanks for the suggestion! Was also looking further into this solution after uploading the 1st patch :)\n\nThat would mislimit https://cs.chromium.org/chromium/infra/appengine/chromium_try_flakes/handlers/flake_issues.py?q\u003dCreateFlakyRun\u0026l\u003d588 which doesn\u0027t update any issues.\n\nBut after checking the log, /issues/create_flaky_run is triggered once or twice per minute, so it seems fine.",
+      "parentUuid": "2c71b87b_bd0ef0aa",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 44
+      },
+      "revId": "d3e53ac2e1f1f6d3859b814fea91c56a52e0303a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
