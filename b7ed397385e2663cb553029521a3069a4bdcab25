@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2447d60f_c09b5ed2",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-01-03T15:18:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "697ffbba_b5dd4307",
+      "range": {
+        "startLine": 43,
+        "startChar": 53,
+        "endLine": 43,
+        "endChar": 61
+      },
+      "revId": "b7ed397385e2663cb553029521a3069a4bdcab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ff17fac_7a46ba2b",
         "filename": "infra/libs/bigquery/helper.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "81a132b3_8c3c87f2",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-01-03T15:18:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ff17fac_7a46ba2b",
+      "range": {
+        "startLine": 59,
+        "startChar": 15,
+        "endLine": 59,
+        "endChar": 26
+      },
+      "revId": "b7ed397385e2663cb553029521a3069a4bdcab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17b3952b_3fadbf31",
         "filename": "infra/libs/bigquery/helper.py",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "b7ed397385e2663cb553029521a3069a4bdcab25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b526aec_9fdaeb31",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-01-03T15:18:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17b3952b_3fadbf31",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 9
+      },
+      "revId": "b7ed397385e2663cb553029521a3069a4bdcab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
