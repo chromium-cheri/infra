@@ -49,7 +49,9 @@ def Predict(args):
   project_ID = 'projects/%s' % args.project
   full_model_name = '%s/models/%s' % (project_ID, MODEL_NAME)
   request = ml.projects().predict(name=full_model_name, body={
-    'instances': [{'inputs': instance['word_hashes']}]
+    # TODO(CL): IF THIS KEY DOES NEED TO BE CHANGED, IT MUST
+    # ALSO BE CHANGED IN PRODUCTION
+    'instances': [{'word_hashes': instance['word_hashes']}]
   })
 
   try:
@@ -72,7 +74,8 @@ def LocalPredict(_):
     SPAM_FEATURE_HASHES)
 
   with open('/tmp/instances.json', 'w') as f:
-    json.dump({'inputs': instance['word_hashes']}, f)
+    # TODO(CL) Same here
+    json.dump({'word_hashes': instance['word_hashes']}, f)
 
 
 def get_auc(model_name, bucket_obj):
