@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "dd6f74e6_73fff396",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T07:01:27Z",
+      "side": 1,
+      "message": "Since we check in the generated proto model files, this seems not needed anymore.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "015dc220d9818e062f6d1441cdd252abaede7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0504b38_44a9cd63",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 3
@@ -25,6 +48,52 @@
     },
     {
       "key": {
+        "uuid": "64799a09_62833987",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T07:01:27Z",
+      "side": 1,
+      "message": "of test failure",
+      "range": {
+        "startLine": 165,
+        "startChar": 16,
+        "endLine": 165,
+        "endChar": 27
+      },
+      "revId": "015dc220d9818e062f6d1441cdd252abaede7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a59867ac_838150f9",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T07:01:27Z",
+      "side": 1,
+      "message": "@chanli, is it correct to use this try-job\u0027s finding for all test failures in the build? IIRC, it seems incorrect for non-fist-time failures.",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 47
+      },
+      "revId": "015dc220d9818e062f6d1441cdd252abaede7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5518dff0_7c5695e3",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 3
@@ -36,6 +105,52 @@
       "writtenOn": "2017-12-19T18:58:24Z",
       "side": 1,
       "message": "nit: remove 1 empty line",
+      "revId": "015dc220d9818e062f6d1441cdd252abaede7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b87e1f66_79562dcb",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T07:01:27Z",
+      "side": 1,
+      "message": "Add a TODO to track both culprit and suspects.",
+      "range": {
+        "startLine": 198,
+        "startChar": 6,
+        "endLine": 198,
+        "endChar": 40
+      },
+      "revId": "015dc220d9818e062f6d1441cdd252abaede7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0d6b3be_849b2001",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-03T07:01:27Z",
+      "side": 1,
+      "message": "For test failures, it has 3 states: reliable failure, flaky failure, and unknown.\n\nThis is unrelated to the culprit/suspect.",
+      "range": {
+        "startLine": 204,
+        "startChar": 8,
+        "endLine": 206,
+        "endChar": 47
+      },
       "revId": "015dc220d9818e062f6d1441cdd252abaede7513",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
