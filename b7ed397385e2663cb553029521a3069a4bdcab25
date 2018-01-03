@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "697ffbba_b5dd4307",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-03T14:45:57Z",
+      "side": 1,
+      "message": "why not\n\n  batch_size\u003dBATCH_DEFAULT\n\n? kwargs makes sense when keyword args are arbitrary, but here they are used only for batch_size\n\nthen batch_size can be documented same as other args",
+      "range": {
+        "startLine": 43,
+        "startChar": 53,
+        "endLine": 43,
+        "endChar": 61
+      },
+      "revId": "b7ed397385e2663cb553029521a3069a4bdcab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ff17fac_7a46ba2b",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-03T14:45:57Z",
+      "side": 1,
+      "message": "nit: \"a default\" or BATCH_DEFAULT",
+      "range": {
+        "startLine": 59,
+        "startChar": 15,
+        "endLine": 59,
+        "endChar": 26
+      },
+      "revId": "b7ed397385e2663cb553029521a3069a4bdcab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17b3952b_3fadbf31",
+        "filename": "infra/libs/bigquery/helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-03T14:45:57Z",
+      "side": 1,
+      "message": "please make it private by renaming to _batch. It is unlikely that it will be used outside of this module, and if it is, it should be documented and one might argue that the \u003c\u003d0 logic should be here",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 9
+      },
+      "revId": "b7ed397385e2663cb553029521a3069a4bdcab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
