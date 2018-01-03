@@ -296,6 +296,7 @@ class MasterFlakeAnalysis(BaseAnalysis, BaseBuildModel, VersionedModel,
         return data_point.commit_position
     return None
 
+  # TODO(crbug.com/798231): Remove once build level analysis is removed.
   def GetDataPointsWithinBuildNumberRange(self, lower_bound_build_number,
                                           upper_bound_build_number):
     """Filters data_points by lower and upper bound build numbers.
@@ -322,6 +323,7 @@ class MasterFlakeAnalysis(BaseAnalysis, BaseBuildModel, VersionedModel,
 
     return self.GetDataPointsWithinCommitPositionRange(lower_bound, upper_bound)
 
+  # TODO(crbug.com/798231): Remove once build level analysis is removed.
   def GetDataPointsWithinCommitPositionRange(self, lower_bound_commit_position,
                                              upper_bound_commit_position):
     """Filters data_points by lower and upper bound commit positions.
@@ -406,7 +408,7 @@ class MasterFlakeAnalysis(BaseAnalysis, BaseBuildModel, VersionedModel,
       result_status (int): The triage result status of this analysis.
       status (int): The status of the regression-range identification analysis.
       start_time (datetime): The timestamp that the overall analysis started.
-      suspected_builld (int): The suspected build number.
+      suspected_build (int): The suspected build number.
       try_job_status (int): The status of try job/culprit analysis.
     """
     any_changes = False
@@ -472,6 +474,10 @@ class MasterFlakeAnalysis(BaseAnalysis, BaseBuildModel, VersionedModel,
   # A list of url-safe keys to FlakeCulprits identified by heuristic analysis.
   suspect_urlsafe_keys = ndb.StringProperty(repeated=True)
 
+  # Heuristic anlysis status. Can be PENDING if not yet ran, SKIPPED if wil not
+  # be run, COMPLETED or ERROR if already ran.
+  heuristic_analysis_status = ndb.IntegerProperty(indexed=False)
+  
   # The status of try jobs, if any. None if analysis is still performing
   # swarming reruns, SKIPPED if try jobs will not be triggered, RUNNING when
   # the first try job is triggered, COMPLETED when the last one finishes, and
