@@ -19,7 +19,6 @@ commands = {
   'update_flake_week_counter': cq_status.update_flake_week_counter,
   'update_flake_month_counter': cq_status.update_flake_month_counter,
   'delete_old_flake_occurrences': cq_status.delete_old_flake_occurrences,
-  'process_new_flakes': lemur_test.process_new_flakes,
 }
 
 class CronDispatch(webapp2.RequestHandler):
