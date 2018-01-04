@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a58a0fab_a6fc4b30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T23:49:05Z",
+      "side": 1,
+      "message": "Is there a way to do that without actually removing the old lookback_algorithm? This version\u0027s not exactly compatible with the existing pipelines without touching them.",
+      "parentUuid": "4631092f_0d80b26c",
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c6367b1_c7792879",
         "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
         "patchSetId": 11
@@ -30,6 +48,24 @@
       "writtenOn": "2018-01-04T23:41:32Z",
       "side": 1,
       "message": "Let\u0027s stop relying on algorithm parameters in this file, and use the static config instead.",
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd70f2cb_47dbb1a0",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T23:49:05Z",
+      "side": 1,
+      "message": "I have the same comment in my other CL that\u0027s not published yet, but it\u0027s better to use the algorithm parameters associated with the analysis rather than the config. Historically we were making a lot of changes to config to tweak flake analyzer, with each version doing things slightly differently to yield different lookback results, so we saved a copy of the config each analysis so we didn\u0027t have to worry about there being a config mismatch when debugging",
+      "parentUuid": "9c6367b1_c7792879",
       "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
