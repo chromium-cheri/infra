@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "4631092f_0d80b26c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-04T23:41:32Z",
+      "side": 1,
+      "message": "This will actually lose the diff between the old lookback_algorithm file and this file. Since it\u0027s mostly duplicated code, you should have the git diff include a rename from the old lookback_algorithim in waterfall/... so history is preserved here.\n\nWdys?",
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c6367b1_c7792879",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-04T23:41:32Z",
+      "side": 1,
+      "message": "Let\u0027s stop relying on algorithm parameters in this file, and use the static config instead.",
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5f21345_8eababc3",
         "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
         "patchSetId": 11
