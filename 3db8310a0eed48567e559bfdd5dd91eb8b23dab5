@@ -16,6 +16,24 @@
       "revId": "3db8310a0eed48567e559bfdd5dd91eb8b23dab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eab222e1_49ac6b3a",
+        "filename": "go/src/infra/appengine/tree-status/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-01-04T18:08:52Z",
+      "side": 1,
+      "message": "This looks fine to me. And it looks like it\u0027s set up on chrome-infra-auth so that\u0027s *probably* not the issue. There is also https://chrome-infra-auth-dev.appspot.com (the dev server) and it doesn\u0027t have tree-status-access configured. I can\u0027t tell if you\u0027re hitting that instead of prod though.\n\nDo you see this error only in local dev? Are you running with the correct GOOGLE_APPLICATION_CREDENTIALS env var set?",
+      "parentUuid": "2cea3fc6_85a40709",
+      "revId": "3db8310a0eed48567e559bfdd5dd91eb8b23dab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
