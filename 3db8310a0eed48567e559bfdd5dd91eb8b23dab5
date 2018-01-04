@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cea3fc6_85a40709",
+        "filename": "go/src/infra/appengine/tree-status/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-01-04T03:36:30Z",
+      "side": 1,
+      "message": "I believe the cause of the authentication error is somewhere in the middleware though it seems to happen regardless of which Methods are defined. This seems to be the error path triggered: https://chromium.googlesource.com/infra/luci/luci-go/+/master/server/auth/auth.go#134 \n\nI wondered if I might be missing some sort of basic setup step or something of the like to get authentication working.",
+      "revId": "3db8310a0eed48567e559bfdd5dd91eb8b23dab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
