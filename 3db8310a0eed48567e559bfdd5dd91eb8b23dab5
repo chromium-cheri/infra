@@ -52,6 +52,24 @@
       "revId": "3db8310a0eed48567e559bfdd5dd91eb8b23dab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c343161_a08850e2",
+        "filename": "go/src/infra/appengine/tree-status/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-01-04T22:23:33Z",
+      "side": 1,
+      "message": "Haha, so this is a bit silly but it turns out there was a setup step you had to complete by visiting /admin/portal/auth_service of your app, and I found an error about this in the logs. But I had only just seen that now because I\u0027d been browsing the logs for tree-status\u0027s service account instead of the app itself this whole time. \n\nNow I set the auth service hostname but I\u0027m getting \"Can\u0027t generate authentication URI - openid: not configured\". Different error, progress!",
+      "parentUuid": "c897fbcc_dfc1a72e",
+      "revId": "3db8310a0eed48567e559bfdd5dd91eb8b23dab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
