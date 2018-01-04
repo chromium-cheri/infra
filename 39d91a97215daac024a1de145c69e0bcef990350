@@ -22,6 +22,30 @@
       "revId": "39d91a97215daac024a1de145c69e0bcef990350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b74a2338_548f1fac",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-04T00:47:53Z",
+      "side": 0,
+      "message": "What about this:\n\n[Optional] 123456 (Click Monorail link to search for an existing bug before creating a new bug)\n\nThe difficult part here is fitting it all in.",
+      "parentUuid": "b4c6c701_0a1eb0d1",
+      "range": {
+        "startLine": 73,
+        "startChar": 104,
+        "endLine": 73,
+        "endChar": 179
+      },
+      "revId": "39d91a97215daac024a1de145c69e0bcef990350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
