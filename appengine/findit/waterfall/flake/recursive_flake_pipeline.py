@@ -266,7 +266,9 @@ class RecursiveFlakePipeline(BasePipeline):
               status=analysis_status.ERROR,
               error={'error': error_msg,
                      'message': error_msg})
-          return
+          analysis.LogError(error_msg)
+          raise pipeline.Abort(error_msg)
+
         yield DetermineTruePassRatePipeline(analysis_urlsafe_key,
                                             valid_build_number, force)
 

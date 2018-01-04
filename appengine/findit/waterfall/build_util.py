@@ -215,6 +215,9 @@ def FindValidBuildNumberForStepNearby(master_name,
     builds_to_look_at.append(build_number + x)
     builds_to_look_at.append(build_number - x)
 
+  logging.info('Examining build numbers %s for a valid build',
+               builds_to_look_at)
+
   http_client = FinditHttpClient()
   for build in builds_to_look_at:
     if exclude_list and build in exclude_list:
