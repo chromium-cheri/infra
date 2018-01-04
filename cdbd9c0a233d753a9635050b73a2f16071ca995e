@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "524c7eda_ad5842af",
+        "filename": "appengine/findit/README.md",
+        "patchSetId": 18
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-04T02:00:57Z",
+      "side": 1,
+      "message": "how about adding you here as the contact point for such operations? More for consultation instead of the real work.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 7
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ab3a153_41b15403",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-04T02:00:57Z",
+      "side": 1,
+      "message": "actually, len(analysis.data_points) \u003c\u003d 1 is better.\n\nIf it is a long-standing flaky test, with a limit of 500 builds back, we can\u0027t find the suspected flake build.",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 50
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c94dd773_7bf90630",
+        "filename": "appengine/findit/util_scripts/remote_queries/bq_event_example.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-04T02:00:57Z",
+      "side": 1,
+      "message": "It\u0027s great that we delete the dummy data.\n\nHowever, if we need to save dummy data for compile failures, it still seems better to use -staging version instead.\n\nAnother option is to pick some analysis results of real data in the prod version so that we don\u0027t have to write data.",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 25
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
