@@ -70,6 +70,30 @@
       "revId": "39d91a97215daac024a1de145c69e0bcef990350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75499023_e8f9e24f",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-04T18:53:56Z",
+      "side": 0,
+      "message": "It\u0027s fine to remove the original wording. As we give the link there, people should click it if they want to file a bug. But it might worth it to make it clear about the intended usage of the bug with something like \"Optional to get automatic notification of analysis result\".",
+      "parentUuid": "edd1d025_6769d087",
+      "range": {
+        "startLine": 73,
+        "startChar": 104,
+        "endLine": 73,
+        "endChar": 179
+      },
+      "revId": "39d91a97215daac024a1de145c69e0bcef990350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
