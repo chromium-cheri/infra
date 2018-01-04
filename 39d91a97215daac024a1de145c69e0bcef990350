@@ -46,6 +46,30 @@
       "revId": "39d91a97215daac024a1de145c69e0bcef990350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edd1d025_6769d087",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T18:00:24Z",
+      "side": 0,
+      "message": "Not a fan of long descriptions in general, shouldn\u0027t sheriffs/developers instinctively know to search for existing bugs before filing new ones? If so we may not need such a long description in there as it clutters the UI quite a bit",
+      "parentUuid": "b74a2338_548f1fac",
+      "range": {
+        "startLine": 73,
+        "startChar": 104,
+        "endLine": 73,
+        "endChar": 179
+      },
+      "revId": "39d91a97215daac024a1de145c69e0bcef990350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
