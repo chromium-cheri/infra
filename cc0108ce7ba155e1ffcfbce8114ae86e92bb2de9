@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a3d462d_b2cfdbcc",
+        "filename": "infra/libs/bigquery/test/helper_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-04T22:39:30Z",
+      "side": 1,
+      "message": "note that it adds tech debt: tuples as rows are deprecated. It is fine for this particular CL though, because other tests use tuples.",
+      "revId": "cc0108ce7ba155e1ffcfbce8114ae86e92bb2de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
