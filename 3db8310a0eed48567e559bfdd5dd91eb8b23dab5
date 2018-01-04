@@ -34,6 +34,24 @@
       "revId": "3db8310a0eed48567e559bfdd5dd91eb8b23dab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c897fbcc_dfc1a72e",
+        "filename": "go/src/infra/appengine/tree-status/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-01-04T18:25:37Z",
+      "side": 1,
+      "message": "Hmm, weirdly enough I see this error only on prod but not locally. \n\nAdding tree-status-access to chrome-infra-auth-dev doesn\u0027t seem to have changed anything. Though I never explicitly set it up to use either chrome-infra-auth or chrome-infra-auth-dev, so I guessed it\u0027d probably default to chrome-infra-auth",
+      "parentUuid": "eab222e1_49ac6b3a",
+      "revId": "3db8310a0eed48567e559bfdd5dd91eb8b23dab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
