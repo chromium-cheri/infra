@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "02a7db94_c0fdae24",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T23:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00abdef1_b5202c66",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 21
+      },
+      "revId": "f96e36e20461688202d6635e9e29548a8cacaa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14377e07_56fe27a6",
         "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
         "patchSetId": 7
@@ -92,6 +116,30 @@
       "revId": "f96e36e20461688202d6635e9e29548a8cacaa42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b51dd49_451b0bf2",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T23:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14377e07_56fe27a6",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 173,
+        "endChar": 15
+      },
+      "revId": "f96e36e20461688202d6635e9e29548a8cacaa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

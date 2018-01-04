@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "26ceac8a_1185d457",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T23:37:04Z",
+      "side": 1,
+      "message": "Changed to exponential lookback as well, but even if it\u0027s linear with 100s of commits between builds this is still fine as the calling code rounds off the calculated commit position to both builds on either side, and picks the one that hasn\u0027t run yet. This should always yield a build until the builds are adjacent.",
+      "parentUuid": "e5f21345_8eababc3",
+      "range": {
+        "startLine": 40,
+        "startChar": 41,
+        "endLine": 40,
+        "endChar": 73
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0233ef6_be55219f",
         "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80473c6e_0a2d07b5",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T23:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0233ef6_be55219f",
+      "range": {
+        "startLine": 48,
+        "startChar": 25,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7651f0ba_ba07c72b",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T23:37:04Z",
+      "side": 1,
+      "message": "Yes, sorry for the typo.",
+      "parentUuid": "c9948ea8_884b08df",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 63
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10698d9f_95463480",
         "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
         "patchSetId": 11
@@ -91,6 +163,30 @@
       "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7f6f795_b0e329c7",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T23:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10698d9f_95463480",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3adfe11e_5e97212e",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T23:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f501d58_87cbb7ed",
+      "range": {
+        "startLine": 95,
+        "startChar": 18,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78456449_8b3d108e",
         "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
         "patchSetId": 11
@@ -137,6 +257,30 @@
       "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4470d729_6f0ffe8f",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T23:37:04Z",
+      "side": 1,
+      "message": "This is fine as is. The calling code in NextCommitPositionPipeline rounds off the returned commit position to both builds on both ends and decides which one to use:\n\n1. Try the one on the right first, which chances are is already analyzed (but not necessarily as some builds have only 1 commit)\n2. Fall back to the one on the left if the one on the right is already analyzed.\n\nThis ensures not too many builds are skipped over, and keeps this algorithm as agnostic to any sort of concept of build as possible. Adding a default minimum hints that this module is still considering the build level which we\u0027d better avoid.",
+      "parentUuid": "78456449_8b3d108e",
+      "range": {
+        "startLine": 106,
+        "startChar": 21,
+        "endLine": 106,
+        "endChar": 22
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "6864d5fa_caaef2a9",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T23:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8067b08c_7408a78a",
+      "range": {
+        "startLine": 111,
+        "startChar": 49,
+        "endLine": 111,
+        "endChar": 64
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef9e934d_e6c03ae2",
         "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
         "patchSetId": 11
@@ -183,6 +351,30 @@
       "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "825a0370_644277b5",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T23:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef9e934d_e6c03ae2",
+      "range": {
+        "startLine": 117,
+        "startChar": 25,
+        "endLine": 117,
+        "endChar": 40
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "d9d0503c_6737a5ea",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T23:37:04Z",
+      "side": 1,
+      "message": "Done. Using descending throughout.",
+      "parentUuid": "bdc004a4_522857e1",
+      "range": {
+        "startLine": 126,
+        "startChar": 71,
+        "endLine": 127,
+        "endChar": 32
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12d3d430_a44cf724",
         "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
         "patchSetId": 11
@@ -229,6 +445,30 @@
       "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fd3b2ff_7e58e7b0",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T23:37:04Z",
+      "side": 1,
+      "message": "This method is now refactored to return the latest regression range so these checks are not necessary.",
+      "parentUuid": "12d3d430_a44cf724",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 44
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "a042b5e5_3fc5e6b0",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T23:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "451c5e73_636c0c8b",
+      "range": {
+        "startLine": 170,
+        "startChar": 19,
+        "endLine": 170,
+        "endChar": 62
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b27b3fd3_dea12697",
         "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
         "patchSetId": 11
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "9ff74344_ad97b388",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T23:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b27b3fd3_dea12697",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 50
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e681e4ab_c20a5eff",
         "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
         "patchSetId": 11
@@ -298,6 +586,30 @@
       "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5248406_716f4218",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-04T23:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e681e4ab_c20a5eff",
+      "range": {
+        "startLine": 213,
+        "startChar": 5,
+        "endLine": 213,
+        "endChar": 14
+      },
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
