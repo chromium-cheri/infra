@@ -86,7 +86,7 @@ JOB_NAME=spam_trainer_$TIMESTAMP
 gcloud ml-engine jobs submit training $JOB_NAME \
     --package-path trainer/ \
     --module-name trainer.task \
-    --runtime-version 1.2 \
+    --runtime-version 1.4 \
     --job-dir gs://monorail-prod-mlengine/$JOB_NAME \
     --region us-central1 \
     -- \
@@ -112,7 +112,7 @@ VERSION=v_$TIMESTAMP
 gcloud ml-engine versions create $VERSION \
     --model spam_only_words \
     --origin $MODEL_BINARIES \
-    --runtime-version 1.2
+    --runtime-version 1.4
 ```
 
 To promote to production, set that model as default.
