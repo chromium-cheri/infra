@@ -55,6 +55,64 @@ func TestGetNext(t *testing.T) {
 	})
 }
 
+func TestGetWithDescendants(t *testing.T) {
+	Convey("Workflow with single worker, returns worker", t, func() {
+		cw := "Single"
+		wf := &Workflow{
+			Workers: []*Worker{
+				{
+					Name: cw,
+				},
+			},
+		}
+		sw := wf.GetWithDescendants(cw)
+		So(len(sw), ShouldEqual, 1)
+		So(sw[0], ShouldEqual, cw)
+	})
+
+	Convey("Workflow with descending workers, returns worker with descendants", t, func() {
+		cw := "First"
+		s := "Next1"
+		s2 := "Next2"
+		t := "Next1Next1"
+		t2 := "Next1Next2"
+		wf := &Workflow{
+			Workers: []*Worker{
+				{
+					Name: cw,
+					Next: []string{
+						s,
+						s2,
+					},
+				},
+				{
+					Name: s,
+					Next: []string{
+						t,
+						t2,
+					},
+				},
+				{
+					Name: s2,
+				},
+				{
+					Name: t,
+				},
+				{
+					Name: t2,
+				},
+			},
+		}
+		sw := wf.GetWithDescendants(cw)
+		So(len(sw), ShouldEqual, 5)
+		So(sw[0], ShouldEqual, cw)
+		So(sw[1], ShouldEqual, s)
+		So(sw[2], ShouldEqual, t)
+		So(sw[3], ShouldEqual, t2)
+		So(sw[4], ShouldEqual, s2)
+	})
+}
+
 func TestRootWorkers(t *testing.T) {
 	Convey("Workflow with no root workers, returns no root workers", t, func() {
 		cw := "First"

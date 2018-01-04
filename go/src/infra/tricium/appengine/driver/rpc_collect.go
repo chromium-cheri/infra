@@ -69,6 +69,34 @@ func collect(c context.Context, req *admin.CollectRequest, wp config.WorkflowCac
 		return fmt.Errorf("failed to enqueue track request: %v", err)
 	}
 
+	// Abort here if worker failed and mark descendants as failures.
+	if exitCode > 0 {
+		logging.Warningf(c, "Execution of worker failed, exit code: %d, worker: %s, run ID: %s", exitCode, req.Worker, req.RunId)
+		var tasks []*tq.Task
+		for _, worker := range wf.GetWithDescendants(req.Worker) {
+			if worker == req.Worker {
+				continue
+			}
+			// Mark descendant worker as done and failed.
+			b, err := proto.Marshal(&admin.WorkerDoneRequest{
+				RunId:              req.RunId,
+				Worker:             worker,
+				IsolatedOutputHash: "",
+				ExitCode:           -1, // Using negative exit code to distinguish this as a task aborted due to a failing dependency.
+			})
+			if err != nil {
+				return fmt.Errorf("failed to encode worker done request: %v", err)
+			}
+			t := tq.NewPOSTTask("/tracker/internal/worker-done", nil)
+			t.Payload = b
+			tasks = append(tasks, t)
+		}
+		if err := tq.Add(c, common.TrackerQueue, tasks...); err != nil {
+			return fmt.Errorf("failed to enqueue track request: %v", err)
+		}
+		return nil
+	}
+
 	// Create layered isolated input, include the input in the collect request and
 	// massage the isolated output into new isolated input.
 	isolatedInput, err := isolator.LayerIsolates(c, wf.IsolateServer, req.IsolatedInputHash, isolatedOutput)
