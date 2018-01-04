@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e98f992_ed1ea3d3",
+        "filename": "go/src/infra/tricium/api/admin/v1/workflow_helpers_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-01-04T14:44:56Z",
+      "side": 1,
+      "message": "optional: you could single-line these for compactness.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 1
+      },
+      "revId": "b244e7e1f26fa2e3c1e91983739c27d42806eb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "590368ad_56b529f1",
+        "filename": "go/src/infra/tricium/appengine/common/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-01-04T14:44:56Z",
+      "side": 1,
+      "message": "if res.ExitCode !\u003d 0 {",
+      "revId": "b244e7e1f26fa2e3c1e91983739c27d42806eb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c03ecb21_e53f0903",
+        "filename": "go/src/infra/tricium/appengine/driver/rpc_collect.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-01-04T14:44:56Z",
+      "side": 1,
+      "message": "same",
+      "revId": "b244e7e1f26fa2e3c1e91983739c27d42806eb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
