@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "65500c96_c6dac509",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-04T19:33:29Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "a9fc2d76_e7cbf844",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 51
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "040306c1_554796ba",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 1
@@ -99,6 +123,30 @@
       "writtenOn": "2018-01-03T21:58:30Z",
       "side": 1,
       "message": "Ordering of imports should probably follow \ngoogle\ngae_libs\nlibs\n...\nour stuff (dto, services, waterfall)",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cebaf89_26adfb73",
+        "filename": "appengine/findit/pipelines/flake_failure/next_commit_position_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-04T19:33:29Z",
+      "side": 1,
+      "message": "To make it simple, we could treat gae_libs and libs as normal app-specific code and they are the same as dto/services/waterfall/etc.",
+      "parentUuid": "d478b938_263271e4",
       "range": {
         "startLine": 5,
         "startChar": 0,
@@ -180,6 +228,30 @@
     },
     {
       "key": {
+        "uuid": "31c31d5e_72727494",
+        "filename": "appengine/findit/pipelines/flake_failure/next_commit_position_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-04T19:33:29Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "5fd5efb7_559cf303",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75058336_a75497ea",
         "filename": "appengine/findit/pipelines/flake_failure/next_commit_position_pipeline.py",
         "patchSetId": 1
@@ -214,6 +286,30 @@
       "writtenOn": "2018-01-03T21:58:30Z",
       "side": 1,
       "message": "You can just use NextCommitPositionOutput(a\u003da, b\u003db)",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 58
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63209eca_04ee3baa",
+        "filename": "appengine/findit/pipelines/flake_failure/next_commit_position_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-04T19:33:29Z",
+      "side": 1,
+      "message": "+1 as there is no future as value.",
+      "parentUuid": "43ca7d52_b0a8d1a4",
       "range": {
         "startLine": 49,
         "startChar": 13,
