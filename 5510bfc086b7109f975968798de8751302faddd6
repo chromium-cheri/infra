@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a09fe338_a1929ecd",
+        "filename": "packages/dataflow/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-01-04T20:01:20Z",
+      "side": 1,
+      "message": "Perhaps link to cloud docs for how to create buckets?",
+      "range": {
+        "startLine": 12,
+        "startChar": 42,
+        "endLine": 12,
+        "endChar": 54
+      },
+      "revId": "5510bfc086b7109f975968798de8751302faddd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68680598_73688023",
+        "filename": "packages/dataflow/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-01-04T20:01:20Z",
+      "side": 1,
+      "message": "Also link to this? I think you can link to a version of the console that will pop up the project picker.",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "5510bfc086b7109f975968798de8751302faddd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
