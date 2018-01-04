@@ -29,7 +29,7 @@ def build_estimator(config):
   Returns:
     A LinearClassifier
   """
-  return tf.contrib.learn.DNNClassifier(
+  return tf.estimator.DNNClassifier(
     config=config,
     feature_columns=INPUT_COLUMNS,
     hidden_units=[1024, 512, 256]
@@ -69,7 +69,7 @@ def json_serving_input_fn():
   Returns:
     An InputFnOps containing features with placeholders.
   """
-  features_placeholders = {}
+  placeholders = {}
   for column in INPUT_COLUMNS:
     name = '%s_placeholder' % column.name
 
@@ -80,11 +80,9 @@ def json_serving_input_fn():
       shape = [None]
 
     placeholder = tf.placeholder(tf.float32, shape, name=name)
-    features_placeholders[column.name] = placeholder
+    placeholders[column.name] = placeholder
 
-  labels = None # Unknown at serving time
-  return tf.contrib.learn.InputFnOps(features_placeholders, labels,
-    features_placeholders)
+  return tf.estimator.export.ServingInputReceiver(placeholders, placeholders)
 
 
 SERVING_FUNCTIONS = {

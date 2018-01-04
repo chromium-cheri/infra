@@ -86,7 +86,7 @@ JOB_NAME=spam_trainer_$TIMESTAMP
 gcloud ml-engine jobs submit training $JOB_NAME \
     --package-path trainer/ \
     --module-name trainer.task \
-    --runtime-version 1.2 \
+    --runtime-version 1.4 \
     --job-dir gs://monorail-prod-mlengine/$JOB_NAME \
     --region us-central1 \
     -- \
@@ -94,6 +94,14 @@ gcloud ml-engine jobs submit training $JOB_NAME \
     --verbosity DEBUG \
     --gcs-bucket monorail-prod.appspot.com \
     --gcs-prefix spam_training_data
+```
+
+After a model is successfully trained you can access the evaluation data here:
+
+```sh
+gsutil cat gs://monorail-prod-mlengine/$JOB_NAME/export/eval_results/eval_data.json
+
+>> {"loss": 3.813863754272461, "accuracy_baseline": 0.5845000147819519, "global_step": 1000, "auc": 0.9940405488014221, "prediction/mean": 0.5964808464050293, "label/mean": 0.5845000147819519, "average_loss": 0.0953465923666954, "auc_precision_recall": 0.9955727458000183, "accuracy": 0.9639999866485596}
 ```
 
 ### Uploading a model and and promoting it to production
@@ -112,7 +120,7 @@ VERSION=v_$TIMESTAMP
 gcloud ml-engine versions create $VERSION \
     --model spam_only_words \
     --origin $MODEL_BINARIES \
-    --runtime-version 1.2
+    --runtime-version 1.4
 ```
 
 To promote to production, set that model as default.
