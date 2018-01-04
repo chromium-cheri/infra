@@ -43,7 +43,7 @@ class TrainSpamModelCron(webapp2.RequestHandler):
         ],
         'region': 'us-central1',
         'jobDir': 'gs://%s-mlengine/%s' % (app_id, job_id),
-        'runtimeVersion': '1.2'
+        'runtimeVersion': '1.4'
     }
     job_info = {
         'jobId': job_id,
