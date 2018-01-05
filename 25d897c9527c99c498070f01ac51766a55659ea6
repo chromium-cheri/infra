@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "8d62a5fa_7215cc7f",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-05T21:20:15Z",
+      "side": 1,
+      "message": "apparently there is a guideline on names https://cloud.google.com/apis/design/standard_fields and it is awesome. I am going to use create_time and start_time here",
+      "parentUuid": "0b3ac8f4_1379c478",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a273428f_b40f1b67",
         "filename": "appengine/cr-buildbucket/proto/build.proto",
         "patchSetId": 9
@@ -117,6 +141,30 @@
       "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1fe1a71_949c34ea",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-05T21:20:15Z",
+      "side": 1,
+      "message": "used end_time from https://cloud.google.com/apis/design/standard_fields\npersonally, not super happy with the name, but it matches the description of the standardized name, so sticking to the guide",
+      "parentUuid": "a273428f_b40f1b67",
+      "range": {
+        "startLine": 36,
+        "startChar": 28,
+        "endLine": 36,
+        "endChar": 37
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -191,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "259f3432_da589142",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-05T21:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "121bb009_f087d407",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ad52461_da63f527",
         "filename": "appengine/cr-buildbucket/proto/build.proto",
         "patchSetId": 9
@@ -238,6 +310,30 @@
     },
     {
       "key": {
+        "uuid": "9e41eb77_40f94f37",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-05T21:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70bc5064_2d9d07e5",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eee7f085_9d5e2004",
         "filename": "appengine/cr-buildbucket/proto/build.proto",
         "patchSetId": 9
@@ -249,6 +345,30 @@
       "writtenOn": "2017-12-20T21:40:03Z",
       "side": 1,
       "message": "nit: not terribly helpful and also repeats below.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8f76dba_f76b1de0",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-05T21:20:15Z",
+      "side": 1,
+      "message": "i tried to improve it. I could also delete it? what would you prefer",
+      "parentUuid": "eee7f085_9d5e2004",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -281,6 +401,30 @@
       "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "173d5ce8_9e69f271",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-05T21:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d489b35a_dd45be51",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -400,6 +544,30 @@
       "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfea3f64_af262fdd",
+        "filename": "appengine/cr-buildbucket/proto/events.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-05T21:20:15Z",
+      "side": 1,
+      "message": "of course",
+      "parentUuid": "88e4aa04_76e5ae2b",
+      "range": {
+        "startLine": 23,
+        "startChar": 26,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "25d897c9527c99c498070f01ac51766a55659ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
