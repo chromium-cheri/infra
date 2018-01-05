@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "170c0912_b32c8440",
+        "filename": "go/src/infra/appengine/tree-status/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-01-05T22:31:59Z",
+      "side": 1,
+      "message": "Thanks! I changed this to use the helper.",
+      "parentUuid": "2d346929_07421f92",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "3db8310a0eed48567e559bfdd5dd91eb8b23dab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cea3fc6_85a40709",
         "filename": "go/src/infra/appengine/tree-status/main.go",
         "patchSetId": 4
@@ -111,6 +135,24 @@
       "revId": "3db8310a0eed48567e559bfdd5dd91eb8b23dab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c15b16c_e79e72b3",
+        "filename": "go/src/infra/appengine/tree-status/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-01-05T22:31:59Z",
+      "side": 1,
+      "message": "Awesome, thanks, Vadim! I got it to work now. And I was able to find the consent screen Sean mentioned by searching for \"Oauth\" in the cloud console.",
+      "parentUuid": "2a17880d_4be4d29e",
+      "revId": "3db8310a0eed48567e559bfdd5dd91eb8b23dab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
