@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93c15bc0_ec659e56",
+        "filename": "go/src/infra/appengine/tree-status/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-01-05T23:32:28Z",
+      "side": 1,
+      "message": "eh.. let\u0027s drop this, no one actually uses this for real (OAuth2 is can be used instead)",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "7dea81aa517f1663fb2686124b6ddfc262540ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57f26ed2_7eaab4d4",
+        "filename": "go/src/infra/appengine/tree-status/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-01-05T23:32:28Z",
+      "side": 1,
+      "message": "Don\u0027t forget to configure it: https://13385-662a047-tainted-zhangtiff-dot-tree-status.appspot.com/admin/portal/analytics",
+      "range": {
+        "startLine": 108,
+        "startChar": 20,
+        "endLine": 108,
+        "endChar": 36
+      },
+      "revId": "7dea81aa517f1663fb2686124b6ddfc262540ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2df54bb_31912d34",
+        "filename": "go/src/infra/appengine/tree-status/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-01-05T23:32:28Z",
+      "side": 1,
+      "message": "please make sure cron.yaml is configured with a bunch of service crons: https://godoc.org/go.chromium.org/luci/appengine/gaemiddleware#hdr-Cron_setup",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 28
+      },
+      "revId": "7dea81aa517f1663fb2686124b6ddfc262540ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49404436_fb2f4424",
+        "filename": "go/src/infra/appengine/tree-status/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-01-05T23:32:28Z",
+      "side": 1,
+      "message": "also \u0027/internal/\u0027",
+      "range": {
+        "startLine": 150,
+        "startChar": 1,
+        "endLine": 153,
+        "endChar": 41
+      },
+      "revId": "7dea81aa517f1663fb2686124b6ddfc262540ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
