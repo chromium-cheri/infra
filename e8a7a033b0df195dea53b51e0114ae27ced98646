@@ -155,6 +155,30 @@
     },
     {
       "key": {
+        "uuid": "47234762_48b3faa0",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-05T18:11:34Z",
+      "side": 1,
+      "message": "Hueristic analysis is really just part of culprit analysis which we already have a status for?",
+      "parentUuid": "89a4a536_28bbde00",
+      "range": {
+        "startLine": 479,
+        "startChar": 2,
+        "endLine": 479,
+        "endChar": 64
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3339186a_743e99fa",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 1
@@ -294,6 +318,30 @@
       "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b80008f_633c952f",
+        "filename": "appengine/findit/pipelines/flake_failure/next_commit_position_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-05T18:11:34Z",
+      "side": 1,
+      "message": "google\ngae_libs\nstructured objects\nservices watefall",
+      "parentUuid": "81c4d961_a4ceba57",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -874,6 +922,24 @@
     },
     {
       "key": {
+        "uuid": "5b24dba2_746f4b7b",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-05T18:11:34Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "9d4b1b1b_e893782a",
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20e01b05_8b4be9ab",
         "filename": "appengine/findit/services/flake_failure/next_commit_position.py",
         "patchSetId": 1
@@ -991,6 +1057,30 @@
       "side": 1,
       "message": "It\u0027s already in the docstring what upper and lower bound builds are.",
       "parentUuid": "aad74895_27ecd111",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a37b95d_42602859",
+        "filename": "appengine/findit/services/flake_failure/next_commit_position.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-05T18:11:34Z",
+      "side": 1,
+      "message": "Rename to GetNextCommitPositionFromBuildRange and pass a range in place of the lower/upper?",
+      "parentUuid": "828680f3_f03ec046",
       "range": {
         "startLine": 34,
         "startChar": 4,
