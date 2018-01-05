@@ -1,6 +1,9 @@
 application: tree-status
+
 runtime: go
 api_version: go1
+instance_class: F4
+service: default
 
 handlers:
 - url: /elements
