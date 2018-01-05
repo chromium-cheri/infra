@@ -94,6 +94,76 @@
     },
     {
       "key": {
+        "uuid": "d17b87d3_70aea5dc",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T22:04:18Z",
+      "side": 1,
+      "message": "You are correct. \n\nWe only trigger try jobs for the first failure. So there may be several try jobs link to one analysis, because the tests start to fail in different builds.\n\nThe right way to get all try jobs is to use analysis.failure_result_map. It looks like \n{\n  \u0027step1\u0027: {\n    \u0027test1\u0027: \u0027m/b/123\u0027,\n    \u0027test2\u0027: \u0027m/b/124\u0027\n  },\n  \u0027step2\u0027: {\n     \u0027test3\u0027: \u0027m/b/123\u0027\n  }\n}",
+      "parentUuid": "a59867ac_838150f9",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 47
+      },
+      "revId": "015dc220d9818e062f6d1441cdd252abaede7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "867f5038_95b94ec2",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T22:04:18Z",
+      "side": 1,
+      "message": "\u0027tests\u0027 key might be missing if the step doesn\u0027t have test level info, I would suggest using get(\u0027tests\u0027, {}) here.",
+      "range": {
+        "startLine": 178,
+        "startChar": 59,
+        "endLine": 178,
+        "endChar": 68
+      },
+      "revId": "015dc220d9818e062f6d1441cdd252abaede7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7d68536_8681ee5b",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T22:04:18Z",
+      "side": 1,
+      "message": "or use failure_result_map.",
+      "range": {
+        "startLine": 185,
+        "startChar": 31,
+        "endLine": 186,
+        "endChar": 42
+      },
+      "revId": "015dc220d9818e062f6d1441cdd252abaede7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5518dff0_7c5695e3",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 3
@@ -105,6 +175,52 @@
       "writtenOn": "2017-12-19T18:58:24Z",
       "side": 1,
       "message": "nit: remove 1 empty line",
+      "revId": "015dc220d9818e062f6d1441cdd252abaede7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fa1c9c6_1af8cd7f",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T22:04:18Z",
+      "side": 1,
+      "message": "test_results[-1]",
+      "range": {
+        "startLine": 190,
+        "startChar": 30,
+        "endLine": 190,
+        "endChar": 42
+      },
+      "revId": "015dc220d9818e062f6d1441cdd252abaede7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f775a1d_6498c6d2",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T22:04:18Z",
+      "side": 1,
+      "message": "The format for test try job culprit is different: \n{\n  \u0027culprit\u0027: {\n    \u0027step_1\u0027: {\n      \u0027tests\u0027: {\n        \u0027test1\u0027: {\n           \u0027revision\u0027: \u0027rev\u0027\n        },\n        \u0027test2\u0027: {\n           \u0027revision\u0027: \u0027rev\u0027\n        },\n        ...\n      }\n    },\n    ...\n  }\n}",
+      "range": {
+        "startLine": 190,
+        "startChar": 10,
+        "endLine": 190,
+        "endChar": 17
+      },
       "revId": "015dc220d9818e062f6d1441cdd252abaede7513",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -150,6 +266,29 @@
         "startChar": 8,
         "endLine": 206,
         "endChar": 47
+      },
+      "revId": "015dc220d9818e062f6d1441cdd252abaede7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9742c652_d20c4f32",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T22:04:18Z",
+      "side": 1,
+      "message": "It seems this part is shareable.",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 55
       },
       "revId": "015dc220d9818e062f6d1441cdd252abaede7513",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
