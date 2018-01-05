@@ -25,6 +25,247 @@
     },
     {
       "key": {
+        "uuid": "ccbcf180_6b915833",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T21:33:29Z",
+      "side": 1,
+      "message": "Sorry if this question has been asked before: for this field and the next one, why use _bbucket_id instead of directly using _build_id?",
+      "range": {
+        "startLine": 17,
+        "startChar": 18,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f261d91b_804218de",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T21:33:29Z",
+      "side": 1,
+      "message": "Shouldn\u0027t outcomes be mutually exclusive? Why repeated? Or I missed a discussion again?",
+      "range": {
+        "startLine": 38,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca7edc7_9a22dca8",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T21:33:29Z",
+      "side": 1,
+      "message": "13?",
+      "range": {
+        "startLine": 46,
+        "startChar": 39,
+        "endLine": 46,
+        "endChar": 41
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7b0741_54775e5c",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T21:33:29Z",
+      "side": 1,
+      "message": "test?",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "920a8a0d_9334c20c",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T21:33:29Z",
+      "side": 1,
+      "message": "test",
+      "range": {
+        "startLine": 25,
+        "startChar": 34,
+        "endLine": 25,
+        "endChar": 41
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6d98f94_a44e7a42",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T21:33:29Z",
+      "side": 1,
+      "message": "Same as compile. Why repeated?",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 10
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7688cd1_d4dec295",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T21:33:29Z",
+      "side": 1,
+      "message": "So the number don\u0027t need to be continuous?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b435159_a9045095",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T21:33:29Z",
+      "side": 1,
+      "message": "How about have separated event_reporting module for each failure type? And keep the shared logic in this top level module.",
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fb95daa_5d02b4cd",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T21:33:29Z",
+      "side": 1,
+      "message": "nit: empty line before this.",
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42edff9f_0b62f663",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T21:33:29Z",
+      "side": 1,
+      "message": "nit: remove Proto?",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2095a279_f19c83e6",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T21:33:29Z",
+      "side": 1,
+      "message": "Based on https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/findit/model/proto/findit.proto#29, shouldn\u0027t outcomes be mutually exclusive?",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 50
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ab3a153_41b15403",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 18
@@ -41,6 +282,75 @@
         "startChar": 5,
         "endLine": 128,
         "endChar": 50
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9033792b_bc684a18",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T21:33:29Z",
+      "side": 1,
+      "message": "We only trigger try jobs on first failures, so you should always use the first failed build number to get try job.",
+      "range": {
+        "startLine": 190,
+        "startChar": 34,
+        "endLine": 190,
+        "endChar": 46
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db5aed82_01da0ab6",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T21:33:29Z",
+      "side": 1,
+      "message": "compile_results is a list of dict. where each dict is the result of a try job run (we may rerun try jobs for some reason). I would suggest you to use compile_results[-1] here.",
+      "range": {
+        "startLine": 192,
+        "startChar": 26,
+        "endLine": 192,
+        "endChar": 41
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce288d20_4226d1c9",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-05T21:33:29Z",
+      "side": 1,
+      "message": "elif?",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 4
       },
       "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
