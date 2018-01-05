@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "780a67ab_5360054d",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-05T21:53:51Z",
+      "side": 1,
+      "message": "Good catch, thanks",
+      "parentUuid": "fd469f2b_337261c7",
+      "range": {
+        "startLine": 953,
+        "startChar": 40,
+        "endLine": 953,
+        "endChar": 45
+      },
+      "revId": "4615499eb3e55c736b084a8adb3e1d33683d3681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fdcd823_20465c37",
         "filename": "appengine/monorail/framework/servlet.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-05T21:47:47Z",
       "side": 1,
       "message": "We\u0027re 100% sure that /AccountChooser is the correct replacement url? It doesn\u0027t still need to be /accounts/AccountChooser?",
+      "range": {
+        "startLine": 954,
+        "startChar": 40,
+        "endLine": 954,
+        "endChar": 55
+      },
+      "revId": "4615499eb3e55c736b084a8adb3e1d33683d3681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc201002_21605cbc",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-05T21:53:51Z",
+      "side": 1,
+      "message": "I deployed this CL to staging and account switching works:\nhttps://13453-95bc591-tainted-jeffcarp-dot-monorail-staging.appspot.com/\n\nI assumed if the /accounts/ was truncated from one URL it\u0027d be natural to truncate it from the other.",
+      "parentUuid": "0fdcd823_20465c37",
       "range": {
         "startLine": 954,
         "startChar": 40,
