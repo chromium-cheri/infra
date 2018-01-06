@@ -77,6 +77,25 @@ func TestProgress(t *testing.T) {
 			NumComments: 1,
 		}), ShouldBeNil)
 
+		Convey("Request with valid run ID", func() {
+			req := &tricium.ProgressRequest{
+				RunId: "1",
+			}
+			runID, err := validateProgressRequest(ctx, req)
+			So(err, ShouldBeNil)
+			So(runID, ShouldEqual, 1)
+		})
+
+		Convey("Request with invalid run ID", func() {
+			req := &tricium.ProgressRequest{
+				RunId: "x",
+			}
+			_, err := validateProgressRequest(ctx, req)
+			So(err, ShouldNotBeNil)
+		})
+
+		// TODO: Test with valid and invalid consumer details, with or without run ID.
+
 		Convey("Progress request", func() {
 			ctx = auth.WithState(ctx, &authtest.FakeState{
 				Identity: identity.Identity(okACLUser),
