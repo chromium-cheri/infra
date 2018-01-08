@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f15f5931_030bdd09",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-08T20:57:16Z",
+      "side": 1,
+      "message": "not lgtm.\n\nbuildbucket_client.TryJob.revision is not the test_revision in https://cs.chromium.org/chromium/build/scripts/slave/recipes/findit/chromium/flake.py\n\n``test_revision`` is specific to the flake recipe only. It should be passed over in the same approach as ``skip_tests``.",
+      "range": {
+        "startLine": 333,
+        "startChar": 51,
+        "endLine": 333,
+        "endChar": 59
+      },
+      "revId": "ed87a99d1b628a2365da67c8c584d436f97f6ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
