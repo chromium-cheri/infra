@@ -331,3 +331,4 @@ class AsynchronousPipeline(BasePipeline):
     arg = _ConvertPipelineParametersToInputObject(self.input_type, self.args,
                                                   self.kwargs)
     return self.CallbackImpl(arg, additional_parameters)
+
