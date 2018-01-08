@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "7e911fb7_4e97c9d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-08T06:29:09Z",
+      "side": 1,
+      "message": "seems the git cp trick doesn\u0027t work without also deleting the original. For now I think it\u0027s better to treat this as an entirely new module, as it has more of it has changed than is still intact from the original.",
+      "parentUuid": "070d8354_9f4500ec",
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c6367b1_c7792879",
         "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
         "patchSetId": 11
@@ -105,6 +123,24 @@
       "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1e5a909_8aea6df2",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-08T06:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d595cbdb_7cd6e0fa",
+      "revId": "6eff1621861b1b4bce6255425dbaf29156c4f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
