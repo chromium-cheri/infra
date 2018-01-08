@@ -93,16 +93,13 @@
       "gs://dataflow-chrome-infra/events/staging",
       "--temp_location",
       "gs://dataflow-chrome-infra/events/temp",
-      "--save_main_session",
-      "--numWorkers",
-      "5"
+      "--save_main_session"
     ],
     "env": {
       "GOOGLE_APPLICATION_CREDENTIALS": "/creds/service_accounts/service-account-dataflow-launcher.json",
       "PYTHONPATH": ""
     },
-    "name": "Remote execute",
-    "timeout": 60
+    "name": "Remote execute"
   },
   {
     "name": "$result",
