@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "11519e80_3bdd077f",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-08T19:33:09Z",
+      "side": 1,
+      "message": "In that case comments in https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/findit/model/proto/findit.proto#29 should be updated.",
+      "parentUuid": "f25634b5_e3797648",
+      "range": {
+        "startLine": 38,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ca7edc7_9a22dca8",
         "filename": "appengine/findit/model/proto/compile_analysis.proto",
         "patchSetId": 18
