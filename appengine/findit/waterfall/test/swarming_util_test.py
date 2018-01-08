@@ -53,6 +53,15 @@ class MockTryJob(object):
     self.revision = None
 
 
+class MockFlakeTryJob(object):
+
+  def __init__(self):
+    self.is_swarmbucket_build = True
+    self.dimensions = ['os:OS', 'cpu:CPU']
+    self.properties = {'bad_revision': 'a1b2c3d4'}
+    self.revision = None
+
+
 class SwarmingHttpClient(RetryHttpClient):
 
   def __init__(self, interceptor=None):
@@ -1440,8 +1449,7 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
   @mock.patch('waterfall.swarming_util.OnlyAvailable', return_value=SOME_BOTS)
   def testAssignWarmCacheHostFlake(self, *_):
     cache_name = 'cache_name_flake'
-    tryjob = MockTryJob()
-    tryjob.revision = 'def01234'
+    tryjob = MockFlakeTryJob()
     swarming_util.AssignWarmCacheHost(tryjob, cache_name, self.http_client)
     self.assertIn('id:' + SOME_BOTS[0]['bot_id'], tryjob.dimensions)
 

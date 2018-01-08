@@ -909,7 +909,9 @@ def AssignWarmCacheHost(tryjob, cache_name, http_client):
         http_client, 'https://chromium.googlesource.com/chromium/src.git')
     # The bad revision in a tryjob is the later one, use that, unless the tryjob
     # specifies a specific one
-    revision = tryjob.revision or tryjob.properties.get('bad_revision')
+    revision = (tryjob.revision or
+                tryjob.properties.get('bad_revision') or
+                tryjob.properties.get('test_revision'))
     if not revision:
       logging.error('Tryjob %s does not have a specified revision.' % tryjob)
       return
