@@ -179,6 +179,30 @@
     },
     {
       "key": {
+        "uuid": "13465065_9a5bb1fc",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-08T04:29:51Z",
+      "side": 1,
+      "message": "Not quite, heuristic analysis is separate from culprit analysis. Heuristic analysis is run when a suspected build is identified (but can really run at any time a regression range is identified, regardless of how many build cycles are in beteween, but that may yield false positives so we don\u0027t do it). Culprit analysis is the actually process of triggering/monitoring/waiting for try jobs until the regression range has been fully bisected. With this merged nextcommitpositionpipeline culprit analysis status can actually be deprecated entirely since the concept of try jobs will happen behind the scenes as part of determining the isolate sha that swarming tasks will run against. The upper layer pipelines should have no idea try jobs are even happening.",
+      "parentUuid": "47234762_48b3faa0",
+      "range": {
+        "startLine": 479,
+        "startChar": 2,
+        "endLine": 479,
+        "endChar": 64
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3339186a_743e99fa",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 1
@@ -333,6 +357,30 @@
       "side": 1,
       "message": "google\ngae_libs\nstructured objects\nservices watefall",
       "parentUuid": "81c4d961_a4ceba57",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34f532e2_3958bdb8",
+        "filename": "appengine/findit/pipelines/flake_failure/next_commit_position_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-08T04:29:51Z",
+      "side": 1,
+      "message": "Based on @stgao\u0027s comment gae_libs can be treated the same as waterfall/services/etc.",
+      "parentUuid": "7b80008f_633c952f",
       "range": {
         "startLine": 5,
         "startChar": 0,
@@ -578,6 +626,30 @@
       "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "779fed0e_2cb351cd",
+        "filename": "appengine/findit/pipelines/flake_failure/next_commit_position_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-08T04:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4a77d0a_502121ae",
+      "range": {
+        "startLine": 45,
+        "startChar": 25,
+        "endLine": 45,
+        "endChar": 54
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -940,6 +1012,24 @@
     },
     {
       "key": {
+        "uuid": "39a96832_5c38135b",
+        "filename": "appengine/findit/services/flake_failure/lookback_algorithm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-08T04:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b24dba2_746f4b7b",
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20e01b05_8b4be9ab",
         "filename": "appengine/findit/services/flake_failure/next_commit_position.py",
         "patchSetId": 1
@@ -1081,6 +1171,30 @@
       "side": 1,
       "message": "Rename to GetNextCommitPositionFromBuildRange and pass a range in place of the lower/upper?",
       "parentUuid": "828680f3_f03ec046",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e58e80c0_8f4df45f",
+        "filename": "appengine/findit/services/flake_failure/next_commit_position.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-08T04:29:51Z",
+      "side": 1,
+      "message": "good idea",
+      "parentUuid": "3a37b95d_42602859",
       "range": {
         "startLine": 34,
         "startChar": 4,
