@@ -310,8 +310,9 @@ def GetBuildProperties(pipeline_input, try_job_type):
 
 
 def TriggerTryJob(master_name, builder_name, tryserver_mastername,
-                  tryserver_buildername, properties, additional_parameters,
-                  try_job_type, cache_name, dimensions, notification_id):
+                  tryserver_buildername, revision, properties,
+                  additional_parameters, try_job_type, cache_name, dimensions,
+                  notification_id):
 
   # Certain parts of the recipe depend on the 'mastername' property being set
   # to values like `tryserver.chromium.linux` etc., these values should
@@ -329,7 +330,7 @@ def TriggerTryJob(master_name, builder_name, tryserver_mastername,
         master_name, builder_name, force_buildbot=True)[0]
 
   try_job = buildbucket_client.TryJob(
-      tryserver_mastername, tryserver_buildername, None, properties, [],
+      tryserver_mastername, tryserver_buildername, revision, properties, [],
       additional_parameters, cache_name, dimensions)
   # This is a no-op if the tryjob is not on swarmbucket.
   swarming_util.AssignWarmCacheHost(try_job, cache_name, FinditHttpClient())
@@ -642,8 +643,10 @@ def GetOrCreateTryJobData(try_job_type, try_job_id, urlsafe_try_job_key):
 
   if not try_job_data:
     logging.warning('%(kind)s entity does not exist for id %(id)s: creating it',
-                    {'kind': try_job_kind,
-                     'id': try_job_id})
+                    {
+                        'kind': try_job_kind,
+                        'id': try_job_id
+                    })
     try_job_data = try_job_kind.Create(try_job_id)
     try_job_data.try_job_key = ndb.Key(urlsafe=urlsafe_try_job_key)
 
@@ -700,8 +703,9 @@ def OnTryJobCompleted(params, try_job_data, build, error):
 
   # We want to retry 404s due to logdog's propagation delay (inherent to
   # pubsub) of up to 3 minutes.
-  http_client = FinditHttpClient(interceptor=HttpClientMetricsInterceptor(
-      no_retry_codes=[200, 302, 401, 403, 409, 501]))
+  http_client = FinditHttpClient(
+      interceptor=HttpClientMetricsInterceptor(
+          no_retry_codes=[200, 302, 401, 403, 409, 501]))
 
   try:
     report = swarming_util.GetStepLog(try_job_id, 'report', http_client,
@@ -751,8 +755,9 @@ def OnTryJobRunning(params, try_job_data, build, error):
 
 
 def GetCurrentWaterfallTryJobID(urlsafe_try_job_key, runner_id):
-  try_job = (ndb.Key(urlsafe=urlsafe_try_job_key).get()
-             if urlsafe_try_job_key else None)
+  try_job = (
+      ndb.Key(urlsafe=urlsafe_try_job_key).get()
+      if urlsafe_try_job_key else None)
   if not try_job or not try_job.try_job_ids:
     return None
 

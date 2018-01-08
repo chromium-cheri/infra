@@ -52,9 +52,9 @@ class ScheduleFlakeTryJobPipeline(BasePipeline):
             master_name, builder_name, force_buildbot=False))
     build_id, error = try_job_service.TriggerTryJob(
         master_name, builder_name, tryserver_mastername, tryserver_buildername,
-        properties, {},
-        failure_type.GetDescriptionForFailureType(failure_type.FLAKY_TEST),
-        cache_name, dimensions, self.pipeline_id)
+        git_hash, properties, {},
+        failure_type.GetDescriptionForFailureType(
+            failure_type.FLAKY_TEST), cache_name, dimensions, self.pipeline_id)
 
     if error:  # pragma: no cover
       raise pipeline.Retry('Error "%s" occurred. Reason: "%s"' % (error.message,
