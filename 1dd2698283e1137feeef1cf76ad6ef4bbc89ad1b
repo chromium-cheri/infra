@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cafd09ec_16919e59",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-01-08T21:26:39Z",
+      "side": 0,
+      "message": "strings.toLower(td[0].Type) for robustness",
+      "range": {
+        "startLine": 41,
+        "startChar": 24,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "1dd2698283e1137feeef1cf76ad6ef4bbc89ad1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
