@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5285ed78_6a1e6e6d",
+        "filename": "appengine/findit/README.md",
+        "patchSetId": 18
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-08T19:17:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "524c7eda_ad5842af",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 7
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccbcf180_6b915833",
         "filename": "appengine/findit/model/proto/compile_analysis.proto",
         "patchSetId": 18
@@ -45,6 +69,30 @@
       "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3ba9b91_1b36d40e",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-08T19:17:59Z",
+      "side": 1,
+      "message": "We\u0027ll want to track both eventually.",
+      "parentUuid": "ccbcf180_6b915833",
+      "range": {
+        "startLine": 17,
+        "startChar": 18,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f25634b5_e3797648",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-08T19:17:59Z",
+      "side": 1,
+      "message": "We want to track suspects and culprits now so it\u0027s repeated. There was a convo in the group chat about it if you want to scroll up and read it.",
+      "parentUuid": "f261d91b_804218de",
+      "range": {
+        "startLine": 38,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ca7edc7_9a22dca8",
         "filename": "appengine/findit/model/proto/compile_analysis.proto",
         "patchSetId": 18
@@ -91,6 +163,30 @@
       "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a33a9c5f_e2e7e8c1",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-08T19:17:59Z",
+      "side": 1,
+      "message": "Left padding to add more general fields.",
+      "parentUuid": "4ca7edc7_9a22dca8",
+      "range": {
+        "startLine": 46,
+        "startChar": 39,
+        "endLine": 46,
+        "endChar": 41
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c41c0688_571e449c",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-08T19:17:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f7b0741_54775e5c",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "920a8a0d_9334c20c",
         "filename": "appengine/findit/model/proto/test_analysis.proto",
         "patchSetId": 18
@@ -137,6 +257,30 @@
       "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4a4c6c9_60ac3174",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-08T19:17:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "920a8a0d_9334c20c",
+      "range": {
+        "startLine": 25,
+        "startChar": 34,
+        "endLine": 25,
+        "endChar": 41
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "a12a2e6a_061b77ab",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-08T19:17:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d6d98f94_a44e7a42",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 10
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7688cd1_d4dec295",
         "filename": "appengine/findit/model/proto/test_analysis.proto",
         "patchSetId": 18
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "476cd945_960f87f4",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-08T19:17:59Z",
+      "side": 1,
+      "message": "No, the lower numbers are for \u0027hot spots\u0027. I used the low numbers to have the general fields used. Left a gap so I could add more general fields there.",
+      "parentUuid": "d7688cd1_d4dec295",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b435159_a9045095",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 18
@@ -197,6 +389,24 @@
       "writtenOn": "2018-01-05T21:33:29Z",
       "side": 1,
       "message": "How about have separated event_reporting module for each failure type? And keep the shared logic in this top level module.",
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0e14eb4_97765897",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-08T19:17:59Z",
+      "side": 1,
+      "message": "Not sure there\u0027s enough test/compile specific logic to require this. There\u0027s really only 50 lines or so of each, is it worth another file for this?",
+      "parentUuid": "4b435159_a9045095",
       "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -217,6 +427,24 @@
       "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6e967dc_9928de01",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-08T19:17:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fb95daa_5d02b4cd",
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -243,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "4faffc50_aeb5009e",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-08T19:17:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42edff9f_0b62f663",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2095a279_f19c83e6",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 18
@@ -263,6 +515,30 @@
       "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9464ff58_e6f94a90",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-08T19:17:59Z",
+      "side": 1,
+      "message": "Spoke about this before -- we changed it to be repeated.",
+      "parentUuid": "2095a279_f19c83e6",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 50
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -289,6 +565,30 @@
     },
     {
       "key": {
+        "uuid": "472124bf_7cfac6d2",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-08T19:17:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ab3a153_41b15403",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 50
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9033792b_bc684a18",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 18
@@ -309,6 +609,30 @@
       "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb59c0f6_efc274a9",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-08T19:17:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9033792b_bc684a18",
+      "range": {
+        "startLine": 190,
+        "startChar": 34,
+        "endLine": 190,
+        "endChar": 46
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -335,6 +659,30 @@
     },
     {
       "key": {
+        "uuid": "20bcedc1_03c18171",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-08T19:17:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db5aed82_01da0ab6",
+      "range": {
+        "startLine": 192,
+        "startChar": 26,
+        "endLine": 192,
+        "endChar": 41
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce288d20_4226d1c9",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 18
@@ -358,6 +706,30 @@
     },
     {
       "key": {
+        "uuid": "df28eea6_442fe921",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-08T19:17:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ce288d20_4226d1c9",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 4
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c94dd773_7bf90630",
         "filename": "appengine/findit/util_scripts/remote_queries/bq_event_example.py",
         "patchSetId": 18
@@ -378,6 +750,30 @@
       "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "034ab627_293000fd",
+        "filename": "appengine/findit/util_scripts/remote_queries/bq_event_example.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-08T19:17:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c94dd773_7bf90630",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 25
+      },
+      "revId": "cdbd9c0a233d753a9635050b73a2f16071ca995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
