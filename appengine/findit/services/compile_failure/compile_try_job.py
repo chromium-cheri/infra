@@ -228,8 +228,9 @@ def CompileFailureIsFlaky(result):
     return False
 
   try_job_result = result.report.result
-  sub_ranges = (result.report.metadata.get('sub_ranges', [])
-                if result.report.metadata else [])
+  sub_ranges = (
+      result.report.metadata.get('sub_ranges', [])
+      if result.report.metadata else [])
 
   if (not try_job_result or  # There is some issue with try job, cannot decide.
       not sub_ranges or  # Missing range information.
@@ -350,7 +351,7 @@ def ScheduleCompileTryJob(parameters, notification_id):
 
   build_id, error = try_job_service.TriggerTryJob(
       master_name, builder_name, tryserver_mastername, tryserver_buildername,
-      properties, additional_parameters,
+      None, properties, additional_parameters,
       failure_type.GetDescriptionForFailureType(failure_type.COMPILE),
       parameters.cache_name, parameters.dimensions, notification_id)
 

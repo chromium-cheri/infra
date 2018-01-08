@@ -506,7 +506,7 @@ def ScheduleTestTryJob(parameters, notification_id):
 
   build_id, error = try_job_service.TriggerTryJob(
       master_name, builder_name, tryserver_mastername, tryserver_buildername,
-      properties, additional_parameters,
+      None, properties, additional_parameters,
       failure_type.GetDescriptionForFailureType(failure_type.TEST),
       parameters.cache_name, parameters.dimensions, notification_id)
 
