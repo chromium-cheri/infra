@@ -30,7 +30,6 @@ pipeline_status_handler_mappings = [
 ]
 pipeline_status_application = webapp2.WSGIApplication(
     pipeline_status_handler_mappings, debug=False)
-gae_ts_mon.initialize(pipeline_status_application)
 
 
 frontend_web_pages_handler_mappings = [
