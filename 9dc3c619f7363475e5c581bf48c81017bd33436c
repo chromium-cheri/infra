@@ -16,6 +16,24 @@
       "revId": "9dc3c619f7363475e5c581bf48c81017bd33436c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5347c4b5_eaca317c",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-08T23:29:54Z",
+      "side": 1,
+      "message": "It seems for flake try jobs though this branch was indeed being reached, according to logs https://pantheon.corp.google.com/logs/viewer?project\u003dfindit-for-me\u0026organizationId\u003d433637338589\u0026minLogLevel\u003d500\u0026expandAll\u003dfalse\u0026timestamp\u003d2018-01-08T14:43:08.187009000Z\u0026dateRangeStart\u003d2018-01-01T16:21:08.931Z\u0026dateRangeEnd\u003d2018-01-08T16:21:08.931Z\u0026interval\u003dP7D\u0026resource\u003dgae_app\u0026logName\u003dprojects%2Ffindit-for-me%2Flogs%2Fappengine.googleapis.com%252Frequest_log\u0026filters\u003dtext:PasswordManagerBrowserTestBase.AutofillSuggestionsForProblematicAmbiguousPasswordForm\n\nis this expected?",
+      "parentUuid": "f24ffb66_e19726bd",
+      "revId": "9dc3c619f7363475e5c581bf48c81017bd33436c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
