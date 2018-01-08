@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f24ffb66_e19726bd",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-08T23:26:02Z",
+      "side": 1,
+      "message": "This codepath may not be reached if we return in line 909 (as all flake tryjobs are expected to do)",
+      "revId": "9dc3c619f7363475e5c581bf48c81017bd33436c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
