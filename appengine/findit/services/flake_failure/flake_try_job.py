@@ -266,6 +266,9 @@ def ScheduleFlakeTryJob(parameters, pipeline_id):
   builder_name = analysis.builder_name
   step_name = analysis.canonical_step_name
   test_name = analysis.test_name
+  revision = parameters.revision
+
+  assert revision
 
   # TODO(crbug.com/786518): Remove iterations_to_rerun and skip_tests.
   properties = GetBuildProperties(
@@ -282,7 +285,7 @@ def ScheduleFlakeTryJob(parameters, pipeline_id):
 
   build_id, error = try_job_service.TriggerTryJob(
       master_name, builder_name, tryserver_mastername, tryserver_buildername,
-      properties, {},
+      revision, properties, {},
       failure_type.GetDescriptionForFailureType(failure_type.FLAKY_TEST),
       parameters.flake_cache_name, parameters.dimensions, pipeline_id)
 

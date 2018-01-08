@@ -225,8 +225,9 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
                      analysis_2.failure_group_key)
 
   def testGetMatchingFailureGroups(self):
-    self.assertEqual(
-        [], try_job_service.GetMatchingFailureGroups(failure_type.UNKNOWN))
+    self.assertEqual([],
+                     try_job_service.GetMatchingFailureGroups(
+                         failure_type.UNKNOWN))
 
   @mock.patch.object(try_job_service, '_BlameListsIntersection')
   def testGetMatchingGroup(self, mock_fn):
@@ -280,19 +281,17 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
 
   def testGetSuspectsFromHeuristicResult(self):
     heuristic_result = {
-        'failures': [
-            {
-                'step_name': 'compile',
-                'suspected_cls': [
-                    {
-                        'revision': 'r1',
-                    },
-                    {
-                        'revision': 'r2',
-                    },
-                ],
-            },
-        ]
+        'failures': [{
+            'step_name': 'compile',
+            'suspected_cls': [
+                {
+                    'revision': 'r1',
+                },
+                {
+                    'revision': 'r2',
+                },
+            ],
+        },]
     }
     expected_suspected_revisions = ['r1', 'r2']
     self.assertEqual(
@@ -463,33 +462,25 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
   def testGetUpdatedAnalysisResult(self):
     analysis = WfAnalysis.Create('m', 'b', 1)
     analysis.result = {
-        'failures': [
-            {
-                'step_name': 'compile',
-                'suspected_cls': [
-                    {
-                        'revision': 'r1',
-                    },
-                ],
-            },
-        ]
+        'failures': [{
+            'step_name': 'compile',
+            'suspected_cls': [{
+                'revision': 'r1',
+            },],
+        },]
     }
     analysis.put()
 
     flaky_failures = {'compile': []}
 
     expected_result = {
-        'failures': [
-            {
-                'step_name': 'compile',
-                'suspected_cls': [
-                    {
-                        'revision': 'r1',
-                    },
-                ],
-                'flaky': True
-            },
-        ]
+        'failures': [{
+            'step_name': 'compile',
+            'suspected_cls': [{
+                'revision': 'r1',
+            },],
+            'flaky': True
+        },]
     }
 
     result, flaky = try_job_service.GetUpdatedAnalysisResult(
@@ -534,6 +525,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     master_name = 'm'
     builder_name = 'b'
     build_number = 1
+    revision = 'r1'
     build = WfBuild.Create(master_name, builder_name, build_number)
     build.data = {
         'properties': {
@@ -553,7 +545,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     mock_module.TriggerTryJobs.return_value = results
 
     build_id, error = try_job_service.TriggerTryJob(
-        master_name, builder_name, master_name, builder_name, {}, [],
+        master_name, builder_name, master_name, builder_name, revision, {}, [],
         failure_type.GetDescriptionForFailureType(failure_type.FLAKY_TEST),
         None, None, 'pipeline_id')
 
@@ -566,6 +558,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     master_name = 'm'
     builder_name = 'findit_variable'
     build_number = 1
+    revision = 'r1'
     build = WfBuild.Create(master_name, builder_name, build_number)
     build.data = {
         'properties': {
@@ -586,7 +579,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     mock_waterfall.return_value = ('legacy_try_master', 'ignored_bot_name')
 
     build_id, error = try_job_service.TriggerTryJob(
-        master_name, builder_name, master_name, builder_name, {}, [],
+        master_name, builder_name, master_name, builder_name, revision, {}, [],
         failure_type.GetDescriptionForFailureType(failure_type.FLAKY_TEST),
         None, None, 'pipeline_id')
 
@@ -600,6 +593,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     master_name = 'm'
     builder_name = 'b'
     build_number = 1
+    revision = 'r1'
     build = WfBuild.Create(master_name, builder_name, build_number)
     build.data = {
         'properties': {
@@ -612,7 +606,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     mock_module.TriggerTryJobs.return_value = results
 
     build_id, error = try_job_service.TriggerTryJob(
-        master_name, builder_name, master_name, builder_name, {}, [],
+        master_name, builder_name, master_name, builder_name, revision, {}, [],
         failure_type.GetDescriptionForFailureType(failure_type.FLAKY_TEST),
         None, None, 'pipeline_id')
 
@@ -860,8 +854,8 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
             })
     }
     self.assertEqual(
-        try_job_service._GetError(build_response, None, False, False), (None,
-                                                                        None))
+        try_job_service._GetError(build_response, None, False, False),
+        (None, None))
     self.assertEqual(
         try_job_service._GetError({}, None, False, False), (None, None))
 
@@ -1297,7 +1291,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     build_data = {
         'id': try_job_id,
         'url': 'https://ci.chromium.org/p/chromium/builders/'
-        'luci.chromium.findit/findit_variable/102',
+               'luci.chromium.findit/findit_variable/102',
         'status': 'COMPLETED',
         'completed_ts': '1454367574000000',
         'created_ts': '1454367570000000',
@@ -1342,7 +1336,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     build_data = {
         'id': try_job_id,
         'url': 'https://ci.chromium.org/p/chromium/builders/'
-        'luci.chromium.findit/findit_variable/102',
+               'luci.chromium.findit/findit_variable/102',
         'status': 'COMPLETED',
         'completed_ts': '1454367574000000',
         'created_ts': '1454367570000000',
@@ -1378,7 +1372,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     build_data = {
         'id': try_job_id,
         'url': 'https://ci.chromium.org/p/chromium/builders/'
-        'luci.chromium.findit/findit_variable/102',
+               'luci.chromium.findit/findit_variable/102',
         'status': 'COMPLETED',
         'completed_ts': '1454367574000000',
         'created_ts': '1454367570000000',
