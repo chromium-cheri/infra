@@ -1,3 +1,6 @@
+<script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+<link rel="import" href="/elements/approval-tab.html">
+
 [define title][issue.local_id][end]
 [define category_css]css/ph_detail.css[end]
 [include "../framework/master-header.ezt" "showtabs"]
@@ -17,6 +20,7 @@
   [define offer_make_changes][end]
 [end]
 
+<approval-tab></approval-tab>
 <div id="color_control" class="[if-any issue.is_open][else]closed_colors[end]">
 
 <table width="100%" cellpadding="0" cellspacing="0" border="0" class="issuepage" id="meta-container">
