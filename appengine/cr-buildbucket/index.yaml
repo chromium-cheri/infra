@@ -1,11 +1,13 @@
 indexes:
 
 # Popular searches.
+
 - kind: Build
   properties:
     - name: bucket
     - name: status
     - name: tags
+  # service._query_search() assumes this index exists.
 
 # Peeking.
 - kind: Build

@@ -781,13 +781,16 @@ def _query_search(q):
   elif q.status is not None:
     s = model.BuildStatus.lookup_by_number(q.status.number)
     expected_statuses = (s,)
-    if s == model.BuildStatus.COMPLETED:
+    if s == model.BuildStatus.COMPLETED and not (q.tags and q.buckets):
       # Vast majority of builds in the datastore are COMPLETED b/c
       # that's the ultimate final state of any build.
       # It is very inefficient to filter by status=COMPLETED using datastore
-      # because datastore merge-joins indexes for other filtering properties
-      # with huge list of completed builds.
-      # Omit the status in the query filter and filter in application.
+      # without an suitable composite index, because datastore merge-joins
+      # indexes for other filtering properties with huge (millions) list of
+      # completed builds.
+      # We do have a composite index [bucket, status, tags], so unless the query
+      # also filters by bucket and tags, omit the status in the query filter and
+      # filter in application.
       pass
     else:
       dq = filter_if(model.Build.status, s)
