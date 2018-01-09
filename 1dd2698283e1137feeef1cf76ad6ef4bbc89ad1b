@@ -22,6 +22,30 @@
       "revId": "1dd2698283e1137feeef1cf76ad6ef4bbc89ad1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f09e747_56cd3aae",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-09T00:16:55Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "cafd09ec_16919e59",
+      "range": {
+        "startLine": 41,
+        "startChar": 24,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "1dd2698283e1137feeef1cf76ad6ef4bbc89ad1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
