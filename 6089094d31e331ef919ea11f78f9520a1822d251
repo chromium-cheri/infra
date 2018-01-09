@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3eadce0_4ffff17d",
+        "filename": "appengine/monorail/doc/triage.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-09T21:41:18Z",
+      "side": 1,
+      "message": "go/monorail-triage",
+      "revId": "6089094d31e331ef919ea11f78f9520a1822d251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa50f19a_cb34e7f5",
+        "filename": "appengine/monorail/doc/triage.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-09T21:41:18Z",
+      "side": 1,
+      "message": "s/mnorail/monorail/\n\nAlso there\u0027s a trailing space on this line",
+      "revId": "6089094d31e331ef919ea11f78f9520a1822d251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "327fdbef_8aad26f1",
+        "filename": "appengine/monorail/doc/triage.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-09T21:41:18Z",
+      "side": 1,
+      "message": "Tiny tiny nit: I think the period should be inside the quotes, e.g. \"Ban as spammer.\"",
+      "revId": "6089094d31e331ef919ea11f78f9520a1822d251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6f1cf67_4c1ae683",
+        "filename": "appengine/monorail/doc/triage.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-09T21:41:18Z",
+      "side": 1,
+      "message": "It looks like this period has 3 spaces after it \"   \"",
+      "revId": "6089094d31e331ef919ea11f78f9520a1822d251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
