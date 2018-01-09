@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4c94e6c_811482fb",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-01-09T22:42:18Z",
+      "side": 0,
+      "message": "Is buckets[i - 1].name guaranteed to exist? Is it safe to remove the third condition here?",
+      "revId": "b855867bdc450b4476d3e86afa9644fa568818cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
