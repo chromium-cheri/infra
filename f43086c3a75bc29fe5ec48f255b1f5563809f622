@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e916d5a_17266e8d",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-01-09T18:41:18Z",
+      "side": 1,
+      "message": "so, actually... datastore may be much more efficient if you do this filter LAST. I believe it will try to merge-join in the order of fields you use. Might be worth a try?",
+      "range": {
+        "startLine": 784,
+        "startChar": 30,
+        "endLine": 784,
+        "endChar": 39
+      },
+      "revId": "f43086c3a75bc29fe5ec48f255b1f5563809f622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
