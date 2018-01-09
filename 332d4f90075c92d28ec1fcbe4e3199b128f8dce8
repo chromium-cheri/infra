@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f34206fb_cc115d07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-09T21:21:13Z",
+      "side": 1,
+      "message": "Added a bug with directions.",
+      "parentUuid": "d8fa8be0_bbd914a7",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "332d4f90075c92d28ec1fcbe4e3199b128f8dce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94168182_d999593b",
         "filename": "appengine/third_party/google-cloud-bigquery/cachetools/__init__.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "332d4f90075c92d28ec1fcbe4e3199b128f8dce8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aba71127_adedd6d5",
+        "filename": "appengine/third_party/google-cloud-bigquery/cachetools/__init__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-09T21:21:13Z",
+      "side": 1,
+      "message": "So these are probably dependencies that the bigquery library has. I don\u0027t really want to mess with it because there\u0027s some code somewhere in this directory that relies on this stuff.",
+      "parentUuid": "94168182_d999593b",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 51
+      },
+      "revId": "332d4f90075c92d28ec1fcbe4e3199b128f8dce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
