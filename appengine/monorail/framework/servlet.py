@@ -666,6 +666,10 @@ class Servlet(webapp2.RequestHandler):
         'grid_cell_mode': mr.cells,
         'grid_mode': None,
 
+        # DEBUG
+        'chart_mode': None,
+        'list_mode': None,
+
         'issue_entry_url': issue_entry_url,
         'canned_queries': canned_query_views,
         'saved_queries': saved_query_views,

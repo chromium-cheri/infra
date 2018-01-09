@@ -119,6 +119,13 @@ input[type=button], input[type=reset], input[type=submit], .buttonify {
     text-decoration: none;
 }
 
+.button_set {
+    float: right;
+    margin-left: 2em;
+    font-size: 95%;
+    display: flex;
+}
+
 .buttonify {
     color: #000 !important;
 }
