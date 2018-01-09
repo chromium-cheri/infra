@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed46983d_bcdcd4fd",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-01-09T17:55:00Z",
+      "side": 0,
+      "message": "Actually, upon looking at this again, I\u0027m not sure why it wouldn\u0027t work before...\n\nI think `comment` here should be the unserialized tricium.Data_Comment, which was originally serialized here: https://cs.chromium.org/chromium/infra/go/src/infra/tricium/appengine/tracker/rpc_worker_done.go?l\u003d327 where the Id field was set to the UUID, which should be the same as the UUID field of the track.Comment entity.",
+      "revId": "0d93e99ac0667f8af2cacc64435b77507e29db5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
