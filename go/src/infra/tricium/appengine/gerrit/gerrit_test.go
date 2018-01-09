@@ -52,25 +52,27 @@ func TestCreateRobotComment(t *testing.T) {
 	Convey("Test Enviroinment", t, func() {
 		runID := int64(1234567)
 		uuid := "7ae6f43d-22e9-4350-ace4-1fee9014509a"
+		Convey("Comment ID is UUID", func() {
+			roco := createRobotComment(runID, tricium.Data_Comment{}, uuid)
+			So(roco.ID, ShouldEqual, uuid)
+		})
 		Convey("File comment has no position info", func() {
 			roco := createRobotComment(runID, tricium.Data_Comment{
-				Id:       uuid,
 				Path:     "README.md",
 				Message:  "Message",
 				Category: "Hello",
-			})
+			}, uuid)
 			So(roco.Line, ShouldEqual, 0)
 			So(roco.Range, ShouldBeNil)
 		})
 		Convey("Line comment has no range info", func() {
 			line := int32(10)
 			roco := createRobotComment(runID, tricium.Data_Comment{
-				Id:        uuid,
 				Path:      "README.md",
 				Message:   "Message",
 				Category:  "Hello",
 				StartLine: line,
-			})
+			}, uuid)
 			So(roco.Line, ShouldEqual, line)
 			So(roco.Range, ShouldBeNil)
 		})
@@ -80,7 +82,6 @@ func TestCreateRobotComment(t *testing.T) {
 			startChar := int32(2)
 			endChar := int32(18)
 			roco := createRobotComment(runID, tricium.Data_Comment{
-				Id:        uuid,
 				Path:      "README.md",
 				Message:   "Message",
 				Category:  "Hello",
@@ -88,7 +89,7 @@ func TestCreateRobotComment(t *testing.T) {
 				EndLine:   endLine,
 				StartChar: startChar,
 				EndChar:   endChar,
-			})
+			}, uuid)
 			So(roco.Line, ShouldEqual, startLine)
 			So(roco.Range, ShouldNotBeNil)
 			So(roco.Range.StartLine, ShouldEqual, startLine)

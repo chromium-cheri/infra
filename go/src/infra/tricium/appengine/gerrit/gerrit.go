@@ -131,7 +131,7 @@ func (g gerritServer) PostRobotComments(ctx context.Context, host, change, revis
 		if _, ok := robos[comment.Path]; !ok {
 			robos[comment.Path] = []*robotCommentInput{}
 		}
-		robos[comment.Path] = append(robos[comment.Path], createRobotComment(runID, comment))
+		robos[comment.Path] = append(robos[comment.Path], createRobotComment(runID, comment, c.UUID))
 	}
 	return g.setReview(ctx, host, change, revision, &reviewInput{RobotComments: robos})
 }
@@ -140,9 +140,9 @@ func (g gerritServer) PostRobotComments(ctx context.Context, host, change, revis
 //
 // Checks for presence of position info to distinguish file comments,
 // line comments, and comments with character ranges.
-func createRobotComment(runID int64, comment tricium.Data_Comment) *robotCommentInput {
+func createRobotComment(runID int64, comment tricium.Data_Comment, uuid string) *robotCommentInput {
 	roco := &robotCommentInput{
-		ID:         comment.Id,
+		ID:         uuid,
 		Message:    comment.Message,
 		RobotID:    comment.Category,
 		RobotRunID: strconv.FormatInt(runID, 10),
