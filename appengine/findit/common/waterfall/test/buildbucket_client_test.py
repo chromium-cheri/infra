@@ -12,7 +12,6 @@ from gae_libs.http import auth_util
 from gae_libs.http import http_client_appengine
 from common.waterfall import buildbucket_client
 
-
 _Result = collections.namedtuple('Result',
                                  ['content', 'status_code', 'headers'])
 
@@ -42,16 +41,7 @@ class BuildBucketClientTest(testing.AppengineTestCase):
         }
     })
     expceted_parameters = {
-        'builder_name':
-            'b',
-        'changes': [
-            {
-                'author': {
-                    'email': buildbucket_client._ROLE_EMAIL,
-                },
-                'revision': 'r',
-            },
-        ],
+        'builder_name': 'b',
         'properties': {
             'a': '1',
         },
@@ -77,16 +67,7 @@ class BuildBucketClientTest(testing.AppengineTestCase):
         }
     }, 'builder_abc123')
     expceted_parameters = {
-        'builder_name':
-            'b',
-        'changes': [
-            {
-                'author': {
-                    'email': buildbucket_client._ROLE_EMAIL,
-                },
-                'revision': 'r',
-            },
-        ],
+        'builder_name': 'b',
         'swarming': {
             'override_builder_cfg': {
                 'caches': [{
@@ -121,16 +102,7 @@ class BuildBucketClientTest(testing.AppengineTestCase):
         'a_tests': ['Test.One', 'Test.Two'],
     }}, 'builder_abc123', ['os:Linux'])
     expceted_parameters = {
-        'builder_name':
-            'b',
-        'changes': [
-            {
-                'author': {
-                    'email': buildbucket_client._ROLE_EMAIL,
-                },
-                'revision': 'r',
-            },
-        ],
+        'builder_name': 'b',
         'swarming': {
             'override_builder_cfg': {
                 'caches': [{
@@ -165,16 +137,7 @@ class BuildBucketClientTest(testing.AppengineTestCase):
   def testTryJobToBuildbucketRequestWithRevision(self):
     try_job = buildbucket_client.TryJob('m', 'b', 'r', {'a': '1'}, ['a'], {})
     expceted_parameters = {
-        'builder_name':
-            'b',
-        'changes': [
-            {
-                'author': {
-                    'email': buildbucket_client._ROLE_EMAIL,
-                },
-                'revision': 'r',
-            },
-        ],
+        'builder_name': 'b',
         'properties': {
             'a': '1',
         },
@@ -205,8 +168,8 @@ class BuildBucketClientTest(testing.AppengineTestCase):
     parameters = json.loads(request_json['parameters_json'])
     self.assertEqual(expceted_parameters, parameters)
 
-  @mock.patch.object(buildbucket_client.auth_util, 'GetAuthToken',
-                     return_value='token')
+  @mock.patch.object(
+      buildbucket_client.auth_util, 'GetAuthToken', return_value='token')
   @mock.patch.object(http_client_appengine.urlfetch, 'fetch')
   def testTriggerTryJobsSuccess(self, mocked_fetch, _):
     response = {
@@ -228,8 +191,8 @@ class BuildBucketClientTest(testing.AppengineTestCase):
     self.assertEqual('url', build.url)
     self.assertEqual('SCHEDULED', build.status)
 
-  @mock.patch.object(buildbucket_client.auth_util, 'GetAuthToken',
-                     return_value='token')
+  @mock.patch.object(
+      buildbucket_client.auth_util, 'GetAuthToken', return_value='token')
   @mock.patch.object(http_client_appengine.urlfetch, 'fetch')
   def testTriggerTryJobsFailure(self, mocked_fetch, _):
     response = {
@@ -249,8 +212,8 @@ class BuildBucketClientTest(testing.AppengineTestCase):
     self.assertEqual('message', error.message)
     self.assertIsNone(build)
 
-  @mock.patch.object(buildbucket_client.auth_util, 'GetAuthToken',
-                     return_value='token')
+  @mock.patch.object(
+      buildbucket_client.auth_util, 'GetAuthToken', return_value='token')
   @mock.patch.object(http_client_appengine.urlfetch, 'fetch')
   def testTriggerTryJobsRequestFailure(self, mocked_fetch, _):
     response = 'Not Found'
@@ -265,8 +228,8 @@ class BuildBucketClientTest(testing.AppengineTestCase):
     self.assertEqual('Not Found', error.message)
     self.assertIsNone(build)
 
-  @mock.patch.object(buildbucket_client.auth_util, 'GetAuthToken',
-                     return_value='token')
+  @mock.patch.object(
+      buildbucket_client.auth_util, 'GetAuthToken', return_value='token')
   @mock.patch.object(http_client_appengine.urlfetch, 'fetch')
   def testGetTryJobsSuccess(self, mocked_fetch, _):
     response = {'build': {'id': '1', 'url': 'url', 'status': 'STARTED'}}
@@ -281,8 +244,8 @@ class BuildBucketClientTest(testing.AppengineTestCase):
     self.assertEqual('url', build.url)
     self.assertEqual('STARTED', build.status)
 
-  @mock.patch.object(buildbucket_client.auth_util, 'GetAuthToken',
-                     return_value='token')
+  @mock.patch.object(
+      buildbucket_client.auth_util, 'GetAuthToken', return_value='token')
   @mock.patch.object(http_client_appengine.urlfetch, 'fetch')
   def testGetTryJobsFailure(self, mocked_fetch, _):
     response = {
@@ -301,8 +264,8 @@ class BuildBucketClientTest(testing.AppengineTestCase):
     self.assertEqual('message', error.message)
     self.assertIsNone(build)
 
-  @mock.patch.object(buildbucket_client.auth_util, 'GetAuthToken',
-                     return_value='token')
+  @mock.patch.object(
+      buildbucket_client.auth_util, 'GetAuthToken', return_value='token')
   @mock.patch.object(http_client_appengine.urlfetch, 'fetch')
   def testGetTryJobsRequestFailure(self, mocked_fetch, _):
     response = 'Not Found'
