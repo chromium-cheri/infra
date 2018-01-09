@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02bf3f0d_e020a497",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-09T02:06:31Z",
+      "side": 0,
+      "message": "Your changes quite often include no-op formatting changes. Are you using make format every time? You might have an improperly configured yapf if you\u0027re using it via vscode or something. Make sure you have your format settings set to project\u003dchromium.",
+      "revId": "62dd842127b4ab27c795ef1b467c6976c85e346a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

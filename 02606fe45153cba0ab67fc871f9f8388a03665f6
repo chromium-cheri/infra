@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f7cf13c_281ade11",
+        "filename": "appengine/findit/dto/int_range.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-09T02:06:31Z",
+      "side": 1,
+      "message": "Docstring",
+      "range": {
+        "startLine": 8,
+        "startChar": 6,
+        "endLine": 8,
+        "endChar": 14
+      },
+      "revId": "02606fe45153cba0ab67fc871f9f8388a03665f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0b15cad_1b0b23a4",
+        "filename": "appengine/findit/dto/next_commit_position_output.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-09T02:06:31Z",
+      "side": 1,
+      "message": "Since this is is pipeline output, I\u0027d suggest coupling it with the pipeline itself.",
+      "revId": "02606fe45153cba0ab67fc871f9f8388a03665f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a415987_c665bcee",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-09T02:06:31Z",
+      "side": 1,
+      "message": "This statement might be cleaner with simple comparisons",
+      "range": {
+        "startLine": 231,
+        "startChar": 11,
+        "endLine": 234,
+        "endChar": 4
+      },
+      "revId": "02606fe45153cba0ab67fc871f9f8388a03665f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e35f05d_0e5ec0c8",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-09T02:06:31Z",
+      "side": 1,
+      "message": "IntRange?",
+      "range": {
+        "startLine": 335,
+        "startChar": 51,
+        "endLine": 336,
+        "endChar": 72
+      },
+      "revId": "02606fe45153cba0ab67fc871f9f8388a03665f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e021a8c_7495400b",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-09T02:06:31Z",
+      "side": 1,
+      "message": "IntRange?",
+      "range": {
+        "startLine": 400,
+        "startChar": 35,
+        "endLine": 400,
+        "endChar": 71
+      },
+      "revId": "02606fe45153cba0ab67fc871f9f8388a03665f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "834fc766_daad0965",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-09T02:06:31Z",
+      "side": 1,
+      "message": "Where did this number come from, can you explain it a bit in a comment?",
+      "range": {
+        "startLine": 38,
+        "startChar": 44,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "02606fe45153cba0ab67fc871f9f8388a03665f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
