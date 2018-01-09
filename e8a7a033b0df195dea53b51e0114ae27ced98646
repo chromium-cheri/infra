@@ -227,6 +227,30 @@
     },
     {
       "key": {
+        "uuid": "9709586a_235d3b01",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-09T07:50:01Z",
+      "side": 1,
+      "message": "Correct, though heuristic analysis and culprit analysis is not designed to be a 1:1 relationship so a data migration wouldn\u0027t be accurate. Rather, it\u0027s more accurate to think of it as deprecating culprit-level analysis (as it\u0027ll just be plain analysis status), and quite separately introduce heuristic_analysis_status to indicate that a suspected build cycle\u0027s commits are to be, have already been, or failed to be analyzed.\n\nTechnically we can actually run heuristic analysis even when a large regression range is identified, but it just so happens we only do it on a single build cycle to avoid false positives. An overall analysis should have no concept of whether it\u0027s doing build vs commit level analysis, it\u0027s just doing \"analysis\".\n\nI don\u0027t think it\u0027s necessary to support future-legacy queries that don\u0027t exist yet for something that\u0027s to be deprecated. If we do choose to write a legacy script it\u0027s still possible to query using hasattr or something like that",
+      "parentUuid": "139b0868_82604a78",
+      "range": {
+        "startLine": 479,
+        "startChar": 2,
+        "endLine": 479,
+        "endChar": 64
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3339186a_743e99fa",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 1
