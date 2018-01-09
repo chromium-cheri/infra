@@ -251,6 +251,30 @@
     },
     {
       "key": {
+        "uuid": "b04a998f_d578a244",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-09T21:42:26Z",
+      "side": 1,
+      "message": "I get it, but we should still preserve data here I think. Losing data makes us unable to write queries which is really really bad especially in this case where we\u0027ll want stats on this for sure (error rate of culprit analysis tryjobs involved or not).",
+      "parentUuid": "9709586a_235d3b01",
+      "range": {
+        "startLine": 479,
+        "startChar": 2,
+        "endLine": 479,
+        "endChar": 64
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3339186a_743e99fa",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 1
