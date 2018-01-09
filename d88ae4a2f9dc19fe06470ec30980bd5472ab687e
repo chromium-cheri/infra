@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17c1a758_d71bc8d2",
+        "filename": "appengine/findit/util_scripts/remote_queries/plot_flake_analysis_elapsed_over_time.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-09T02:36:46Z",
+      "side": 1,
+      "message": "I think \"nothing_found\" can be further broken down into 2 categories, those that are long standing flakes and those that are not reproducible, as the long standing flakes will have tons of data points and the not reproducible ones will have only 1",
+      "revId": "d88ae4a2f9dc19fe06470ec30980bd5472ab687e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b38a3a5_43526dd8",
+        "filename": "appengine/findit/util_scripts/remote_queries/plot_flake_analysis_elapsed_over_time.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-09T02:36:46Z",
+      "side": 1,
+      "message": "this may not be sufficient for the analyses that ended error which i think we should filter out, just to be safe also check for analysis.error too",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 16
+      },
+      "revId": "d88ae4a2f9dc19fe06470ec30980bd5472ab687e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
