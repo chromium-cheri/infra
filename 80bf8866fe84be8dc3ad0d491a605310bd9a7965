@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6bb6774_2a942fbf",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-01-09T17:20:56Z",
+      "side": 1,
+      "message": "Would it theoretically also work to set comment.Id \u003d c.UUID here and leave createRobotComment alone?",
+      "revId": "80bf8866fe84be8dc3ad0d491a605310bd9a7965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
