@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93ef862a_77b06e2b",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-09T18:11:04Z",
+      "side": 1,
+      "message": "It is not clear what will be removed, line 531?\n\nDo we have the next CL already? Do you have a link to it? If not, could you file a bug?",
+      "revId": "8c2330acf1971294f310dd0e6a8b6919142cf57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "604fddd5_51c7f979",
+        "filename": "appengine/findit/services/compile_failure/extract_compile_signal.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-09T18:11:04Z",
+      "side": 1,
+      "message": "why not:\n\n```if step_name not in (failure_info.failed_steps or {}):``` \n\nseems a little easier to read imo",
+      "revId": "8c2330acf1971294f310dd0e6a8b6919142cf57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
