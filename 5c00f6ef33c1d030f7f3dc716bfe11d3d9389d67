@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f43558eb_cf027cb3",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-test-info-demo.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-09T00:46:22Z",
+      "side": 1,
+      "message": "I assume this should be long? So that you have short -\u003e really short -\u003e long -\u003e really long. Although I\u0027m more comfortable with sequence like really short -\u003e short -\u003e long -\u003e really long.  But no big deal.",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "5c00f6ef33c1d030f7f3dc716bfe11d3d9389d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
