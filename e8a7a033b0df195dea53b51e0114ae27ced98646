@@ -275,6 +275,30 @@
     },
     {
       "key": {
+        "uuid": "05260567_05c43928",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-10T06:57:34Z",
+      "side": 1,
+      "message": "Why is error rate of culprit analysis with try jobs any different from any other type of error? Isn\u0027t that what we have ts_mon for?\n\nI can\u0027t think of a scenario where we\u0027d want to specifically query for culprit_analysis_status on existing data, let alone on future data. An analysis isn\u0027t complete until everything is complete, we shouldn\u0027t be using analysis.status as a \"checkpoint\" status and \"try_job_status\" as the final status, it should just be analysis.status that\u0027s in charge of everything.\n\nWe can keep try_job_status lying around and just never set it since it\u0027ll be vestigial, not worth it to support querying in the future as far as i can tell.\n\nThe other way I can think of since historically heuristic analysis is only run when a suspected build is identified we can treat this as a rename of try_job_status -\u003e heuristic_analysis_status and migrate data that way, but this is totally a hack and not true for analyses that ran before we had heuristic analysis.",
+      "parentUuid": "b04a998f_d578a244",
+      "range": {
+        "startLine": 479,
+        "startChar": 2,
+        "endLine": 479,
+        "endChar": 64
+      },
+      "revId": "e8a7a033b0df195dea53b51e0114ae27ced98646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3339186a_743e99fa",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 1
