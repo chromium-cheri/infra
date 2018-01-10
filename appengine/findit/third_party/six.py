@@ -1,1 +1,1 @@
-../../third_party/six/six.py
+../../third_party/google-cloud-bigquery/six.py
