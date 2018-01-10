@@ -16,6 +16,41 @@
       "revId": "8a43323b06e5975b7f11c32efcdd8c826ffed70b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58784600_9b70d7c6",
+        "filename": "go/src/infra/appengine/test-results/frontend/static/dashboards/js/flakiness_dashboard.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-01-10T20:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3b6a56e_7e0f3cdb",
+      "revId": "8a43323b06e5975b7f11c32efcdd8c826ffed70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efa6ce79_21ef9aac",
+        "filename": "go/src/infra/appengine/test-results/frontend/static/dashboards/js/flakiness_dashboard.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-01-10T20:09:35Z",
+      "side": 1,
+      "message": "removed this too",
+      "revId": "8a43323b06e5975b7f11c32efcdd8c826ffed70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
