@@ -1,3 +1,6 @@
+<link class="polymer-import" poly-name="approval-tab" rel="import" href="/elements/approval-tab.vulcanized.html" nonce="[nonce]">
+<script src="/elements/approval-tab.vulcanized.js" nonce="[nonce]"></script>
+
 [define title][issue.local_id][end]
 [define category_css]css/ph_detail.css[end]
 [include "../framework/master-header.ezt" "showtabs"]
@@ -17,6 +20,7 @@
   [define offer_make_changes][end]
 [end]
 
+<approval-tab></approval-tab>
 <div id="color_control" class="[if-any issue.is_open][else]closed_colors[end]">
 
 <table width="100%" cellpadding="0" cellspacing="0" border="0" class="issuepage" id="meta-container">
@@ -345,7 +349,7 @@ runOnLoad(function() {
    '[projectname]', [issue.local_id],
    [user_can_comment], [user_can_star], '[set_star_token]');
 });
-</script>
 
+</script>
 
 [include "../framework/master-footer.ezt"]
