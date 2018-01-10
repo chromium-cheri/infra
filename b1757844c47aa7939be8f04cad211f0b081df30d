@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94aac300_9add6128",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-01-10T09:09:16Z",
+      "side": 1,
+      "message": "o_O takes 30 seconds to read, but looks correct.",
+      "range": {
+        "startLine": 392,
+        "startChar": 2,
+        "endLine": 392,
+        "endChar": 55
+      },
+      "revId": "b1757844c47aa7939be8f04cad211f0b081df30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1437b6cc_4cee47a0",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs_template.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-01-10T09:09:16Z",
+      "side": 1,
+      "message": "s/tab/space",
+      "revId": "b1757844c47aa7939be8f04cad211f0b081df30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb0c4c69_5bf39626",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-01-10T09:09:16Z",
+      "side": 1,
+      "message": "for readability,\n  patchset :\u003d i+1\n  ...mkey(patchset), time.Hour, ...",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 54
+      },
+      "revId": "b1757844c47aa7939be8f04cad211f0b081df30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e94dfc3_60c5c4ce",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-01-10T09:09:16Z",
+      "side": 1,
+      "message": "perhaps 0?\nah, i see now - mkey(i) \u003d\u003e patchset i.",
+      "range": {
+        "startLine": 88,
+        "startChar": 44,
+        "endLine": 88,
+        "endChar": 46
+      },
+      "revId": "b1757844c47aa7939be8f04cad211f0b081df30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52d5cda7_ef6e2527",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-01-10T09:09:16Z",
+      "side": 1,
+      "message": "this i don\u0027t get, what does len(buildsets) have to do with patchsets?\nupdate: i see now.",
+      "range": {
+        "startLine": 88,
+        "startChar": 48,
+        "endLine": 88,
+        "endChar": 62
+      },
+      "revId": "b1757844c47aa7939be8f04cad211f0b081df30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7d32260_923f1eb4",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-01-10T09:09:16Z",
+      "side": 1,
+      "message": "nit: start from 1 will be easier to comprehend, because patchsets start from 1, left suggestion above to that extent.",
+      "range": {
+        "startLine": 205,
+        "startChar": 22,
+        "endLine": 205,
+        "endChar": 23
+      },
+      "revId": "b1757844c47aa7939be8f04cad211f0b081df30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
