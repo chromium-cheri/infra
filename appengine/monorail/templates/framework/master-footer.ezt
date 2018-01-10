@@ -10,6 +10,21 @@
   <script type="text/javascript" defer src="/static/js/framework/framework-stars.js?version=[app_version]" nonce="[nonce]"></script>
   <script type="text/javascript" defer src="/static/js/framework/project-name-check.js?version=[app_version]" nonce="[nonce]"></script>
   <script type="text/javascript" defer src="/static/js/graveyard/xmlhttp.js?version=[app_version]" nonce="[nonce]"></script>
+  <script type="text/javascript" nonce="[nonce]">
+    runOnLoad(function() {
+      function loadNonVulcanized(compName) {
+        let link = document.createElement('link');
+        link.rel = 'import';
+        link.href = `/elements/${compName}.html`;
+        document.documentElement.appendChild(link);
+      }
+      let polymerLinks = document.getElementsByClassName("polymer-import");
+      Array.prototype.forEach.call(polymerLinks, function(link) {
+        let name = link.getAttribute('poly-name');
+        link.addEventListener('error', loadNonVulcanized(name));
+      });
+    });
+  </script>
 
   <script type="text/javascript" nonce="[nonce]">
 runOnLoad(function() {
