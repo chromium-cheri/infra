@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78c45def_fa591296",
+        "filename": "appengine/chrome_infra_packages/cipd/impl.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-01-10T23:24:00Z",
+      "side": 1,
+      "message": "wdyt about just forbidding all paths consisting entirely of \u0027.\u0027? `c.replace(\u0027.\u0027, \u0027\u0027) !\u003d \u0027\u0027` ? zsh, for example, frequently lets more-than-two dots keep going up the hierarchy.",
+      "range": {
+        "startLine": 888,
+        "startChar": 10,
+        "endLine": 888,
+        "endChar": 32
+      },
+      "revId": "c962ea45d893cb2ae4d685e3786ac746abb3a3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
