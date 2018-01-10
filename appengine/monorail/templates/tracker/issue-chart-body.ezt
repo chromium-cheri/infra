@@ -1,0 +1,89 @@
+<!-- TODO(CL): vendor in our own version of gcharts -->
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js" nonce="[nonce]"></script>
+
+<div>
+  <div id="chart_div"></div>
+</div>
+
+
+<!-- TODO(CL): move this out of the template -->
+<!--
+<script type="text/javascript" nonce="[nonce]">
+
+var _hacky_charts_data = [format "raw"][chart_statuses_json][end];
+
+google.charts.load('current', {packages: ['corechart', 'bar']});
+google.charts.setOnLoadCallback(drawAxisTickColors);
+
+function drawAxisTickColors() {
+  var data = google.visualization.arrayToDataTable([
+    ['Status', 'Number of issues']
+  ].concat(_hacky_charts_data))
+  /*
+    ['Accepted', 34],
+    ['Started', 19],
+    ['Fixed', 67],
+    ['Verified', 29],
+  ]);
+  */
+
+  var options = {
+    title: 'Issues by status',
+    legend: 'none',
+    hAxis: {
+      minValue: 0,
+      textStyle: {
+        bold: true,
+        fontSize: 12,
+        color: '#4d4d4d'
+      }
+    },
+    vAxis: {
+      textStyle: {
+        fontSize: 14,
+        bold: true,
+        color: '#4d4d4d'
+      }
+    }
+  };
+  var chart = new google.visualization.BarChart(document.getElementById('chart_div'));
+  chart.draw(data, options);
+}
+</script>
+-->
+
+<script type="text/javascript" nonce="[nonce]">
+
+var _hacky_burndown_data = [format "raw"][burndown_data_json][end];
+var _hacky_unique_labels = [format "raw"][unique_labels_json][end];
+
+google.charts.load('current', {packages: ['corechart', 'line']});
+google.charts.setOnLoadCallback(drawAxisTickColors);
+
+function drawAxisTickColors() {
+  var data = google.visualization.arrayToDataTable([
+    ['Day'].concat(_hacky_unique_labels)
+  ].concat(_hacky_burndown_data))
+
+  var options = {
+    title: 'Issues by label',
+    hAxis: {
+      minValue: 0,
+      textStyle: {
+        bold: true,
+        fontSize: 12,
+        color: '#4d4d4d'
+      }
+    },
+    vAxis: {
+      textStyle: {
+        fontSize: 14,
+        bold: true,
+        color: '#4d4d4d'
+      }
+    }
+  };
+  var chart = new google.visualization.LineChart(document.getElementById('chart_div'));
+  chart.draw(data, options);
+}
+</script>
