@@ -31,6 +31,8 @@ from waterfall import waterfall_config
 from waterfall.flake import step_mapper
 from waterfall.flake import triggering_sources
 
+import six
+
 
 class FinditApiTest(testing.EndpointsTestCase):
   api_service_cls = findit_api.FindItApi
@@ -94,6 +96,8 @@ class FinditApiTest(testing.EndpointsTestCase):
     response = self.call_api('AnalyzeBuildFailures', body=builds)
     self.assertEqual(200, response.status_int)
     self.assertEqual(expected_results, response.json_body.get('results', []))
+    print six.__version__
+    self.assertTrue(False)
 
   @mock.patch.object(
       findit_api, '_ValidateOauthUser', return_value=('email', False))
