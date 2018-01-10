@@ -15,6 +15,9 @@ DEV_APPSERVER_FLAGS?=
 FRONTEND_MODULES?= default
 BACKEND_MODULES?= besearch
 
+VULCANIZE_PATH = ./node_modules/vulcanize/bin/vulcanize
+CRISPER_PATH = ./node_modules/crisper/bin/crisper
+
 default: help
 
 check:
@@ -57,21 +60,32 @@ serve_remote_email:
 
 run: serve
 
+deps:
+	bower install
+	npm install
+
+vulcanize: deps
+	$(VULCANIZE_PATH) elements/approval-tab.html --inline-script | $(CRISPER_PATH) --html elements/approval-tab.vulcanized.html --js elements/approval-tab.vulcanized.js --only-split
+
+clean:
+	rm elements/approval-tab.vulcanized.js
+	rm elements/approval-tab.vulcanized.html
+
 
 # AppEngine apps can be tested locally and in non-default versions upload to
 # the main app-id, but it is still sometimes useful to have a completely
 # separate app-id.  E.g., for testing inbound email, load testing, or using
 # throwaway databases.
-deploy_staging:
+deploy_staging: vulcanize
 	@echo "---[Staging $(STAGEID)]---"
 	$(GAE_PY) upload -A $(STAGEID) $(FRONTEND_MODULES) $(BACKEND_MODULES)
-
+	clean
 
 # This is our production server that users actually use.
-deploy_prod:
+deploy_prod: vulcanize
 	@echo "---[Deploying prod instance $(PRODID)]---"
 	$(GAE_PY) upload -A $(PRODID) $(FRONTEND_MODULES) $(BACKEND_MODULES)
-
+	clean
 
 # Note that we do not provide a command-line way to make the newly-uploaded
 # version the default version. This is for two reasons: a) You should be using
