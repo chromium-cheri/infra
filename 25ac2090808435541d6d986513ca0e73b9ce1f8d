@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3607b164_87eaed5f",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-01-11T18:30:50Z",
+      "side": 1,
+      "message": "What do you (Emma or M-A) think about renaming this field to `name`?\n\nI think calling it name makes it clear that it\u0027s a string, and I think it should be clear from context that it\u0027s a function name. Another possible field name would be \"function_name\".",
+      "revId": "25ac2090808435541d6d986513ca0e73b9ce1f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
