@@ -4,8 +4,10 @@
 
 import mock
 
+from dto.list_of_basestring import ListOfBasestring
 from gae_libs.pipeline_wrapper import pipeline_handlers
 from gae_libs.pipelines import CreateInputObjectInstance
+from model.flake.flake_try_job import FlakeTryJob
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from pipelines.flake_failure.get_isolate_sha_pipeline import (
     GetIsolateShaForBuildParameters)
@@ -16,8 +18,9 @@ from pipelines.flake_failure.get_isolate_sha_pipeline import (
 from pipelines.flake_failure.get_isolate_sha_pipeline import (
     GetIsolateShaForCommitPositionPipeline)
 from pipelines.flake_failure.run_flake_try_job_pipeline import (
+    RunFlakeTryJobParameters)
+from pipelines.flake_failure.run_flake_try_job_pipeline import (
     RunFlakeTryJobPipeline)
-from services.parameters import RunFlakeTryJobParameters
 from waterfall import build_util
 from waterfall import swarming_util
 from waterfall.build_info import BuildInfo
@@ -108,20 +111,25 @@ class GetIsolateShaPipelineTest(WaterfallTestCase):
                                           build_number, step_name, test_name)
     analysis.Save()
 
+    try_job = FlakeTryJob.Create(master_name, builder_name, step_name,
+                                 test_name, requested_revision)
+    try_job.put()
+
     run_flake_try_job_parameters = CreateInputObjectInstance(
         RunFlakeTryJobParameters,
         analysis_urlsafe_key=analysis.key.urlsafe(),
         revision=requested_revision,
         flake_cache_name=None,
-        dimensions=[])
+        dimensions=ListOfBasestring(),
+        urlsafe_try_job_key=try_job.key.urlsafe())
 
     get_sha_input = GetIsolateShaForCommitPositionParameters(
         analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
         commit_position=requested_commit_position,
         revision=requested_revision)
 
-    self.MockSynchronousPipeline(RunFlakeTryJobPipeline,
-                                 run_flake_try_job_parameters, expected_sha)
+    self.MockAsynchronousPipeline(RunFlakeTryJobPipeline,
+                                  run_flake_try_job_parameters, expected_sha)
 
     pipeline_job = GetIsolateShaForCommitPositionPipeline(get_sha_input)
     pipeline_job.start()
