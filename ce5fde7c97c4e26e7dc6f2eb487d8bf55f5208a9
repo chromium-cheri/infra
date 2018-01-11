@@ -22,6 +22,30 @@
       "revId": "ce5fde7c97c4e26e7dc6f2eb487d8bf55f5208a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abcd306a_483807bb",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-11T21:05:45Z",
+      "side": 1,
+      "message": "Yes, it still works.",
+      "parentUuid": "f2dab651_e25c7c5a",
+      "range": {
+        "startLine": 93,
+        "startChar": 42,
+        "endLine": 93,
+        "endChar": 71
+      },
+      "revId": "ce5fde7c97c4e26e7dc6f2eb487d8bf55f5208a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
