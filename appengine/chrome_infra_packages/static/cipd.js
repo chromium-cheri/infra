@@ -2,6 +2,9 @@
  * @fileoverview Common functions needed by cipd frontend components.
  */
 
+
+// TODO(zhangtiff): Change this into class mixins.
+
 var cipd = cipd || {};
 
 (function() {
