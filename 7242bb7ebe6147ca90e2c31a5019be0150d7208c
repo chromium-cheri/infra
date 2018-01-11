@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cd31824_0f9ce93b",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-11T20:51:34Z",
+      "side": 1,
+      "message": "How much should this be increased by?",
+      "revId": "7242bb7ebe6147ca90e2c31a5019be0150d7208c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19b84620_6418ac62",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-11T20:51:34Z",
+      "side": 1,
+      "message": "Currently the error shows up as \"ValueError: No JSON object could be decoded\" in Pantheon. This won\u0027t suppress the error but iiuc this will change the name to \"Fast fail\" which should be less confusing to anyone triaging recent errors.",
+      "revId": "7242bb7ebe6147ca90e2c31a5019be0150d7208c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
