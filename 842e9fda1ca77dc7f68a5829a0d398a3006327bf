@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d0973ecd_940e8b87",
+        "filename": "go/src/infra/tricium/api/v1/config.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-01-11T17:38:34Z",
+      "side": 1,
+      "message": "I would also expect that any changes in config.pb.go would be accompanied by changes in config.proto too, but apparently that\u0027s not the case.\n\nMy guess is that this comment here is meant to be the package level godoc, not specifically related to config. `cproto` probably inserts the generated package level godoc into the (lexicographically) first .pb.go file that it generates, and this comment actually doesn\u0027t have any corresponding changes in config.proto.",
+      "parentUuid": "d6bed7f2_3d5710e6",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "842e9fda1ca77dc7f68a5829a0d398a3006327bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63c12e6e_764ff8e9",
         "filename": "go/src/infra/tricium/api/v1/tricium.proto",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "842e9fda1ca77dc7f68a5829a0d398a3006327bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b9c847_f20f37d0",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-01-11T17:38:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63c12e6e_764ff8e9",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 23
+      },
+      "revId": "842e9fda1ca77dc7f68a5829a0d398a3006327bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
