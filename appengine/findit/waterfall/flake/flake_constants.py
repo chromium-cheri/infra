@@ -48,6 +48,9 @@ DEFAULT_MINIMUM_CONFIDENCE_SCORE_TO_UPDATE_CR = 0.7
 # Default iterations to rerun if our config is empty.
 DEFAULT_SWARMING_TASK_ITERATIONS_TO_RERUN = 100
 
+# Default list of unsupported masters for running try jobs.
+DEFAULT_UNSUPPORTED_MASTERS_FOR_TRY_JOBS = ['chromium.sandbox']
+
 # Default swarming task length, one hour.
 DEFAULT_TIMEOUT_PER_SWARMING_TASK_SECONDS = 60 * 60
 
