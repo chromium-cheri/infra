@@ -16,8 +16,11 @@ import collections
 import json
 import logging
 import os
+import sys
 import time
 import uuid
+
+from time import mktime
 
 from google.appengine.api import app_identity
 from google.appengine.api import images
@@ -57,6 +60,8 @@ ISSUEUPDATE_TABLE_NAME = 'IssueUpdate'
 ISSUEFORMERLOCATIONS_TABLE_NAME = 'IssueFormerLocations'
 REINDEXQUEUE_TABLE_NAME = 'ReindexQueue'
 LOCALIDCOUNTER_TABLE_NAME = 'LocalIDCounter'
+ISSUESNAPSHOT_TABLE_NAME = 'IssueSnapshot'
+ISSUESNAPSHOT2LABEL_TABLE_NAME = 'IssueSnapshot2Label'
 
 ISSUE_COLS = [
     'id', 'project_id', 'local_id', 'status_id', 'owner_id', 'reporter_id',
@@ -92,6 +97,9 @@ ISSUEUPDATE_COLS = [
     'added_user_id', 'removed_user_id', 'custom_field_name']
 ISSUEFORMERLOCATIONS_COLS = ['issue_id', 'project_id', 'local_id']
 REINDEXQUEUE_COLS = ['issue_id', 'created']
+ISSUESNAPSHOT_COLS = ['id', 'issue_id', 'shard', 'project_id', 'local_id',
+    'reporter_id', 'owner_id', 'status_id', 'start', 'end', 'is_open']
+ISSUESNAPSHOT2LABEL_COLS = ['issuesnapshot_id', 'label_id']
 
 CHUNK_SIZE = 1000
 
@@ -361,6 +369,9 @@ class IssueService(object):
     self.danglingrelation_tbl = sql.SQLTableManager(DANGLINGRELATION_TABLE_NAME)
     self.issueformerlocations_tbl = sql.SQLTableManager(
         ISSUEFORMERLOCATIONS_TABLE_NAME)
+    self.issuesnapshot_tbl = sql.SQLTableManager(ISSUESNAPSHOT_TABLE_NAME)
+    self.issuesnapshot2label_tbl = sql.SQLTableManager(
+        ISSUESNAPSHOT2LABEL_TABLE_NAME)
 
     # Tables that represent comments.
     self.comment_tbl = sql.SQLTableManager(COMMENT_TABLE_NAME)
@@ -869,6 +880,9 @@ class IssueService(object):
         self._UpdateIssuesSummary(cnxn, issues, commit=False)
         self._UpdateIssuesRelation(cnxn, issues, commit=False)
 
+    # TODO(CL): Is this the only place issues can be updated?
+    self._StoreIssueSnapshots(cnxn, issues, commit=False)
+
     iids_to_invalidate = [issue.issue_id for issue in issues]
     if just_derived and invalidate:
       self.issue_2lc.InvalidateAllKeys(cnxn, iids_to_invalidate)
@@ -1147,6 +1161,90 @@ class IssueService(object):
           cnxn, [issue], services.user_service, self, self._config_service)
 
     return amendments, comment_pb
+
+  def _StoreIssueSnapshots(self, cnxn, issues, commit=True):
+    """Adds an IssueSnapshot and updates the previous one for each issue."""
+
+    for issue in issues:
+      print issue.issue_id
+
+      # Look for an existing (latest) IssueSnapshot with this issue_id
+
+      right_now = time.time()
+
+      previous_snapshots = self.issuesnapshot_tbl.Select(
+          cnxn, cols=ISSUESNAPSHOT_COLS,
+          issue_id=issue.issue_id,
+          limit=1,
+          order_by=[('start DESC', [])])
+
+      if len(previous_snapshots) > 0:
+        previous_snapshot_id = previous_snapshots[0][0]
+        print 'PREVIOUS_SNAPSHOT ID', previous_snapshot_id
+        # Update previous snapshot's end time to right now
+        delta = { 'end': right_now }
+        where = [('IssueSnapshot.id = %s', [previous_snapshot_id])]
+        self.issuesnapshot_tbl.Update(cnxn, delta, where=where)
+
+      end = sys.maxint # TODO(CL): Verify this is platform independent
+      is_open = bool(issue.closed_timestamp) # TODO: Is this Kosher?
+      shard = 0 # TODO: how to get shard from issue? (do we even need shard?)
+      print '-------------------------------->', issue.issue_id
+      issuesnapshot_rows = [(issue.issue_id, shard, issue.project_id,
+        issue.local_id, issue.reporter_id, issue.owner_id, issue.status,
+        right_now, end, is_open)]
+
+      # TODO: if we have the issue_id can't we just join this stuff in?
+      # No because an issue could change project_ids (although not shards
+      # or reporter_ids)
+
+      # TODO: modify this to take all rows at once
+      ids = self.issuesnapshot_tbl.InsertRows(
+          cnxn, ISSUESNAPSHOT_COLS[1:],
+          issuesnapshot_rows,
+          replace=True, commit=commit,
+          return_generated_ids=True)
+      issuesnapshot_id = ids[0]
+
+      # Add all labels to IssueSnapshot2Label
+      label_rows = []
+      for label in issue.labels:
+        print 'label:', label
+        label_rows.extend(
+            (issuesnapshot_id,
+             self._config_service.LookupLabelID(cnxn, issue.project_id, label))
+            for label in issue.labels)
+
+      print 'label_rows:', label_rows
+      self.issuesnapshot2label_tbl.InsertRows(
+          cnxn, ISSUESNAPSHOT2LABEL_COLS,
+          label_rows,
+          replace=True, commit=commit)
+
+      # TODO Add rows to IssueSnapshot2Cc
+      # TODO Add rows to IssueSnapshot2Component
+
+  def QueryIssueSnapshots(self, cnxn, day):
+    """Queries historical issue counts for each day."""
+    # TODO add query params
+    timestamp = int(mktime(day.timetuple()))
+    print 'timestamp'*100, timestamp
+    cursor = cnxn.Execute('''
+      SELECT l.label, COUNT(l.label)
+      FROM IssueSnapshot snap
+      LEFT JOIN IssueSnapshot2Label is2l ON is2l.issuesnapshot_id = snap.id
+      LEFT JOIN LabelDef l ON is2l.label_id = l.id
+      LEFT JOIN Issue i ON snap.issue_id = i.id
+      WHERE
+        snap.start <= %s
+        AND snap.end > %s
+      GROUP BY l.label
+    ''', [
+      timestamp, timestamp
+    ])
+    result = cursor.fetchall()
+    cursor.close()
+    return result
 
   def InvalidateIIDs(self, cnxn, iids_to_invalidate):
     """Invalidate the specified issues in the Invalidate table and memcache."""

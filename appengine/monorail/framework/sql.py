@@ -390,6 +390,25 @@ class SQLTableManager(object):
     cursor.close()
     return result
 
+  def Count(self, cnxn, where=None):
+    """Count rows with query.
+
+    Args:
+      cnxn: MonorailConnection object.
+      where: Optional list of WHERE conditions to count.
+
+    Returns:
+      Int row count
+    """
+    stmt = Statement.MakeCount(self.table_name)
+    stmt.AddWhereTerms(where)
+    stmt_str, stmt_args = stmt.Generate()
+
+    cursor = cnxn.Execute(stmt_str, stmt_args)
+    result = cursor.fetchall()
+    cursor.close()
+    return result
+
 
 class Statement(object):
   """A class to help build complex SQL statements w/ full escaping.
@@ -475,6 +494,13 @@ class Statement(object):
     """Constuct a DELETE statement."""
     assert _IsValidTableName(table_name)
     main_clause = 'DELETE FROM %s' % table_name
+    return cls(main_clause)
+
+  @classmethod
+  def MakeCount(cls, table_name):
+    """Constuct a COUNT statement."""
+    assert _IsValidTableName(table_name)
+    main_clause = 'SELECT COUNT(*) FROM %s' % table_name
     return cls(main_clause)
 
   def __init__(

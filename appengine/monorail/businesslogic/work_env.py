@@ -41,6 +41,8 @@ Responsibilities of the Services layer:
 
 import logging
 
+from datetime import date, datetime, timedelta
+
 from framework import exceptions
 from search import frontendsearchpipeline
 from services import project_svc
@@ -457,6 +459,24 @@ class WorkEnv(object):
       return self.services.issue_star.LookupStarredItemIDs(
           self.mr.cnxn, self.mr.auth.user_id)
 
+  # TODO(CL): Move this & date imports into new file?
+  def BurndownQuery(self, start_date, end_date):
+    """Query IssueSnapshots for daily counts."""
+
+    daily_results = []
+
+    def daterange(start_date, end_date):
+      for n in range(int ((end_date - start_date).days)):
+          yield start_date + timedelta(n)
+
+    # TODO(CL): Put a hard timeout on this query
+    with self.mr.profiler.Phase('querying for burndown chart'):
+      for day in daterange(start_date, end_date):
+        counts = self.services.issue.QueryIssueSnapshots(self.mr.cnxn, day)
+        print 'day snapshot query:', counts
+        daily_results.append((day.strftime('%Y-%m-%d'), counts))
+
+    return daily_results
 
   ### User methods
 
