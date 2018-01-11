@@ -126,8 +126,8 @@ class DataPoint(ndb.Model):
     length = len(self.blame_list)
     assert (commit_position > self.commit_position - length and
             commit_position <= self.commit_position)
-    return self.blame_list[length
-                           - (self.commit_position - commit_position) - 1]
+    return self.blame_list[length - (self.commit_position - commit_position) -
+                           1]
 
   def GetDictOfCommitPositionAndRevision(self):
     """Gets a dict of commit_position:revision items for this data_point."""
@@ -268,6 +268,7 @@ class MasterFlakeAnalysis(BaseAnalysis, BaseBuildModel, VersionedModel,
     self.correct_culprit = None
     self.algorithm_parameters = None
     self.suspected_flake_build_number = None
+    self.suspect_urlsafe_keys = []
     self.culprit_urlsafe_key = None
     self.try_job_status = None
     self.data_points = []
