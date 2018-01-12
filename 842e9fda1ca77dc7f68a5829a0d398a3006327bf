@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "dc81ff73_c55bdc5a",
+        "filename": "go/src/infra/tricium/api/v1/config.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2018-01-12T07:53:11Z",
+      "side": 1,
+      "message": "Ah, I see. Thanks for the explanation.",
+      "parentUuid": "d0973ecd_940e8b87",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "842e9fda1ca77dc7f68a5829a0d398a3006327bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63c12e6e_764ff8e9",
         "filename": "go/src/infra/tricium/api/v1/tricium.proto",
         "patchSetId": 2

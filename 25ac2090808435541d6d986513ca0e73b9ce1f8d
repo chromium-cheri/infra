@@ -34,6 +34,24 @@
       "revId": "25ac2090808435541d6d986513ca0e73b9ce1f8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2748b065_d3417334",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1159394
+      },
+      "writtenOn": "2018-01-12T07:53:11Z",
+      "side": 1,
+      "message": "Yes, fine with me as well. Feels natural after renaming to FunctionProgress. Make sure to propagate to the frontend module.",
+      "parentUuid": "20e039f5_35e2c702",
+      "revId": "25ac2090808435541d6d986513ca0e73b9ce1f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
