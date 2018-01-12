@@ -22,6 +22,30 @@
       "revId": "57bf528f044fa382402184c27ea7888a6cf6164c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "009c3c4a_4ce46cf0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-12T22:37:30Z",
+      "side": 1,
+      "message": "I only found .Seconds() as a float64 and .Nanoseconds() as an int64.\n\nSince .Seconds() is a float I don\u0027t see a problem with multiplying it by 1000 to get a float representing milliseconds, as there is no loss of precision.",
+      "parentUuid": "cc87c952_1ad9828d",
+      "range": {
+        "startLine": 244,
+        "startChar": 57,
+        "endLine": 244,
+        "endChar": 71
+      },
+      "revId": "57bf528f044fa382402184c27ea7888a6cf6164c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
