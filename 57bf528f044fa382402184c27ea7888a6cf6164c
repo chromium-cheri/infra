@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc87c952_1ad9828d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-01-12T22:24:14Z",
+      "side": 1,
+      "message": "seconds * 1000? that doesn\u0027t seem right... I think there\u0027s a way to get milliseconds out directly",
+      "range": {
+        "startLine": 244,
+        "startChar": 57,
+        "endLine": 244,
+        "endChar": 71
+      },
+      "revId": "57bf528f044fa382402184c27ea7888a6cf6164c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
