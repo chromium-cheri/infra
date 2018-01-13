@@ -49,11 +49,11 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 	// Get keys for entities.
 	requestKey := ds.NewKey(c, "AnalyzeRequest", "", req.RunId, nil)
 	runKey := ds.NewKey(c, "WorkflowRun", "", 1, requestKey)
-	analyzerName, platformName, err := track.ExtractAnalyzerPlatform(req.Worker)
+	functionName, platformName, err := track.ExtractAnalyzerPlatform(req.Worker)
 	if err != nil {
 		return fmt.Errorf("failed to extract analyzer name: %v", err)
 	}
-	analyzerKey := ds.NewKey(c, "AnalyzerRun", analyzerName, 0, runKey)
+	analyzerKey := ds.NewKey(c, "FunctionRun", functionName, 0, runKey)
 	workerKey := ds.NewKey(c, "WorkerRun", req.Worker, 0, analyzerKey)
 
 	// If this worker is already marked as done, abort.
@@ -75,15 +75,15 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 	// Process isolated output and collect comments.
 	// NB! This only applies to successful analyzer functions outputting comments.
 	comments, err := collectComments(c, req.State, req.Provides, isolator, run.IsolateServerURL,
-		req.IsolatedOutputHash, analyzerName, workerKey)
+		req.IsolatedOutputHash, functionName, workerKey)
 	if err != nil {
 		return fmt.Errorf("failed to get worker results: %v", err)
 	}
 
 	// Compute state of parent analyzer.
-	analyzer := &track.AnalyzerRun{ID: analyzerName, Parent: runKey}
+	analyzer := &track.FunctionRun{ID: functionName, Parent: runKey}
 	if err := ds.Get(c, analyzer); err != nil {
-		return fmt.Errorf("failed to get AnalyzerRun entity: %v", err)
+		return fmt.Errorf("failed to get FunctionRun entity: %v", err)
 	}
 	workerResults := []*track.WorkerRunResult{}
 	for _, workerName := range analyzer.Workers {
@@ -117,7 +117,7 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 
 	// If analyzer is done then we should merge results if needed.
 	if tricium.IsDone(analyzerState) {
-		logging.Infof(c, "Analyzer %s completed with %d comments", analyzerName, analyzerNumComments)
+		logging.Infof(c, "Analyzer %s completed with %d comments", functionName, analyzerNumComments)
 		// TODO(emso): merge results.
 		// Review comments in this invocation and stored comments from sibling workers.
 		// Comments are included by default. For conflicting comments, select which comments
@@ -125,18 +125,18 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 	}
 
 	// Compute run state.
-	var analyzerResults []*track.AnalyzerRunResult
-	for _, analyzerName := range run.Analyzers {
-		analyzerKey := ds.NewKey(c, "AnalyzerRun", analyzerName, 0, runKey)
-		analyzerResults = append(analyzerResults, &track.AnalyzerRunResult{ID: 1, Parent: analyzerKey})
+	var analyzerResults []*track.FunctionRunResult
+	for _, name := range run.Functions {
+		analyzerKey := ds.NewKey(c, "FunctionRun", name, 0, runKey)
+		analyzerResults = append(analyzerResults, &track.FunctionRunResult{ID: 1, Parent: analyzerKey})
 	}
 	if err := ds.Get(c, analyzerResults); err != nil {
-		return fmt.Errorf("failed to retrieve AnalyzerRunResult entities: %v", err)
+		return fmt.Errorf("failed to retrieve FunctionRunResult entities: %v", err)
 	}
 	runState := tricium.State_SUCCESS
 	runNumComments := analyzerNumComments
 	for _, ar := range analyzerResults {
-		if ar.Name == analyzerName {
+		if ar.Name == functionName {
 			ar.State = analyzerState // Setting state to what will be stored in the below transaction.
 		} else {
 			runNumComments += ar.NumComments
@@ -157,7 +157,7 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 
 	// Write state changes and results in parallel in a transaction.
 	logging.Infof(c, "Updating state: worker %s: %s, analyzer %s: %s, run %d, %s",
-		req.Worker, req.State, analyzerName, analyzerState, req.RunId, runState)
+		req.Worker, req.State, functionName, analyzerState, req.RunId, runState)
 
 	// Now that all prerequisite data was loaded, run the mutations in a transaction.
 	ops := []func() error{
@@ -186,7 +186,7 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 				return fmt.Errorf("failed to add CommentSelection/CommentFeedback entries: %v", err)
 			}
 			// Monitor comment count per category.
-			commentCount.Set(c, int64(len(comments)), analyzerName, platformName)
+			commentCount.Set(c, int64(len(comments)), functionName, platformName)
 			return nil
 		},
 		// Update worker state, isolated output, and number of result comments.
@@ -199,24 +199,24 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 			}
 			// Monitor worker success/failure.
 			if req.State == tricium.State_SUCCESS {
-				workerSuccessCount.Add(c, 1, analyzerName, platformName)
+				workerSuccessCount.Add(c, 1, functionName, platformName)
 			} else {
-				workerFailureCount.Add(c, 1, analyzerName, platformName, req.State)
+				workerFailureCount.Add(c, 1, functionName, platformName, req.State)
 			}
 			return nil
 		},
 		// Update analyzer state.
 		func() error {
-			ar := &track.AnalyzerRunResult{ID: 1, Parent: analyzerKey}
+			ar := &track.FunctionRunResult{ID: 1, Parent: analyzerKey}
 			if err := ds.Get(c, ar); err != nil {
-				return fmt.Errorf("failed to get AnalyzerRunResult (analyzer:%s): %v", analyzerName, err)
+				return fmt.Errorf("failed to get FunctionRunResult (analyzer:%s): %v", functionName, err)
 			}
 			if ar.State != analyzerState {
 				ar.State = analyzerState
 				ar.NumComments = analyzerNumComments
 				logging.Debugf(c, "[tracker] Updating state of analyzer %s, num comments: %d", ar.Name, ar.NumComments)
 				if err := ds.Put(c, ar); err != nil {
-					return fmt.Errorf("failed to update AnalyzerRunResult: %v", err)
+					return fmt.Errorf("failed to update FunctionRunResult: %v", err)
 				}
 			}
 			return nil
