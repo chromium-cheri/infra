@@ -7,9 +7,11 @@
 import copy
 import re
 from monorail_api.change_tracking_list import ChangeTrackingList
+from monorail_api.customized_field import CustomizedField
+
 from monorail_api.utils import parseDateTime
 
-_LIST_FIELDS = ['blocked_on', 'blocking', 'labels', 'components', 'cc']
+_LIST_FIELDS = ['blocked_on', 'blocking', 'cc', 'components', 'field_values', 'labels']
 
 class Issue(object):
   def __init__(self, issue_entry):
@@ -40,6 +42,9 @@ class Issue(object):
     self.components = ChangeTrackingList(issue_entry.get('components', []))
     self.cc = ChangeTrackingList([e['name'] for e in issue_entry.get('cc', [])])
     self.project_id = issue_entry.get('projectId')
+    self.field_values = ChangeTrackingList(
+        [CustomizedField.ConvertIfNecessary(field) 
+         for field in issue_entry.get('fieldValues', [])])
 
     self.setClean()
 
@@ -67,3 +72,26 @@ class Issue(object):
     self.__dict__[name] = value
     self.__dict__['_dirty'] = True
     self.__dict__['_changed'].add(name)
+
+  def to_dict(self):
+    return self._to_dict(self.__dict__)
+
+  def _to_dict(self, obj, classkey=None):
+    if isinstance(obj, dict):
+        data = {}
+        for (k, v) in obj.items():
+            data[k] = self._to_dict(v, classkey)
+        return data
+    elif hasattr(obj, "_ast"):
+        return self._to_dict(obj._ast())
+    elif hasattr(obj, "__iter__"):
+        return [self._to_dict(v, classkey) for v in obj]
+    elif hasattr(obj, "__dict__"):
+        data = dict([(key, self._to_dict(value, classkey)) 
+            for key, value in obj.__dict__.iteritems() 
+            if not callable(value) and not key.startswith('_')])
+        if classkey is not None and hasattr(obj, "__class__"):
+            data[classkey] = obj.__class__.__name__
+        return data
+    else:
+        return obj
