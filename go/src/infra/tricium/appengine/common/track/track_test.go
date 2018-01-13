@@ -12,13 +12,13 @@ import (
 
 func TestExtractAnalyzerPlatform(t *testing.T) {
 	Convey("Test Environment", t, func() {
-		analyzerName := "Lint"
+		functionName := "Lint"
 		platform := "UBUNTU"
-		a, p, err := ExtractAnalyzerPlatform(analyzerName + workerSeparator + platform)
+		a, p, err := ExtractAnalyzerPlatform(functionName + workerSeparator + platform)
 		So(err, ShouldBeNil)
-		So(a, ShouldEqual, analyzerName)
+		So(a, ShouldEqual, functionName)
 		So(p, ShouldEqual, platform)
-		_, _, err = ExtractAnalyzerPlatform(analyzerName)
+		_, _, err = ExtractAnalyzerPlatform(functionName)
 		So(err, ShouldNotBeNil)
 	})
 }

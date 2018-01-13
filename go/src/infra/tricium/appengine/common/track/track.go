@@ -21,15 +21,15 @@
 //                               +----------------------+
 //                               |                      |
 //                           +---+-------------+ +---+-------------+
-//                           |WorkflowRunResult| |AnalyzerRun      |
-//                           |id=1             | |id=<analyzerName>|
+//                           |WorkflowRunResult| |FunctionRun      |
+//                           |id=1             | |id=<functionName>|
 //                           +-----------------+ +---+-------------+
 //                                                   |
 //                               +-------------------+
 //                               |                   |
 //                           +---+-------------+ +---+----------------------+
-//                           |AnalyzerRunResult| |WorkerRun                 |
-//                           |id=1             | |id=<analyzerName_platform>|
+//                           |FunctionRunResult| |WorkerRun                 |
+//                           |id=1             | |id=<functionName_platform>|
 //                           +-----------------+ +---+----------------------+
 //                                                   |
 //                                          +--------+---------+
@@ -108,7 +108,7 @@ type WorkflowRun struct {
 	// Name of analyzers included in this workflow.
 	//
 	// Included here to allow for direct access without queries.
-	Analyzers []string `gae:",noindex"`
+	Functions []string `gae:",noindex"`
 	// Isolate server URL.
 	IsolateServerURL string `gae:",noindex"`
 	// Swarming server URL.
@@ -133,11 +133,11 @@ type WorkflowRunResult struct {
 	HasMergedResults bool
 }
 
-// AnalyzerRun declares a request to execute an analyzer.
+// FunctionRun declares a request to execute an analyzer.
 //
 // Immutable entity.
 // LUCI datastore ID (="AnalyzerName") and parent (=key to WorkflowRun entity) fields.
-type AnalyzerRun struct {
+type FunctionRun struct {
 	ID     string  `gae:"$id"`
 	Parent *ds.Key `gae:"$parent"`
 	// Name of workers launched for this analyzer.
@@ -146,11 +146,11 @@ type AnalyzerRun struct {
 	Workers []string `gae:",noindex"`
 }
 
-// AnalyzerRunResult tracks the state of an analyzer run.
+// FunctionRunResult tracks the state of an analyzer run.
 //
 // Mutable entity.
-// LUCI datastore ID (=1) and parent (=key to AnalyzerRun entity) fields.
-type AnalyzerRunResult struct {
+// LUCI datastore ID (=1) and parent (=key to FunctionRun entity) fields.
+type FunctionRunResult struct {
 	ID     int64   `gae:"$id"`
 	Parent *ds.Key `gae:"$parent"`
 	// Name of analyzer.
@@ -174,7 +174,7 @@ type AnalyzerRunResult struct {
 // WorkerRun declare a request to execute an analyzer worker.
 //
 // Immutable entity.
-// LUCI datastore ID (="WorkerName") and parent (=key to AnalyzerRun entity) fields.
+// LUCI datastore ID (="WorkerName") and parent (=key to FunctionRun entity) fields.
 type WorkerRun struct {
 	ID     string  `gae:"$id"`
 	Parent *ds.Key `gae:"$parent"`
