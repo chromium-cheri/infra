@@ -666,31 +666,6 @@ def GetStepLog(try_job_id, full_step_name, http_client, log_type='stdout'):
   return data
 
 
-def UpdateAnalysisResult(analysis_result, flaky_failures):
-  """Updates WfAnalysis' result and result_analysis on flaky failures.
-
-  If found flaky tests from swarming reruns, or flaky tests or compile from
-  try jobs, updates WfAnalysis.
-  """
-  all_flaked = True
-  for failure in analysis_result.get('failures', {}):
-    step_name = failure.get('step_name')
-    if step_name in flaky_failures:
-      failure['flaky'] = True
-      for test in failure.get('tests', []):
-        if test.get('test_name') in flaky_failures[step_name]:
-          test['flaky'] = True
-        else:
-          all_flaked = False
-          failure['flaky'] = False
-    else:
-      # Checks all other steps to see if all failed steps/ tests are flaky.
-      if not failure.get('flaky'):
-        all_flaked = False
-
-  return all_flaked
-
-
 def GetETAToStartAnalysis(manually_triggered):
   """Returns an ETA as of a UTC datetime.datetime to start the analysis.
 
