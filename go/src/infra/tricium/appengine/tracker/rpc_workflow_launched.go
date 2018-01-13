@@ -55,7 +55,7 @@ func workflowLaunched(c context.Context, req *admin.WorkflowLaunchedRequest, wp 
 			Parent:            requestKey,
 			IsolateServerURL:  wf.IsolateServer,
 			SwarmingServerURL: wf.SwarmingServer,
-			Analyzers:         analyzers,
+			Functions:         analyzers,
 		}
 		if err := ds.Put(c, run); err != nil {
 			return fmt.Errorf("failed to store WorkflowRun entity (run ID: %d): %v", run.ID, err)
@@ -94,7 +94,7 @@ func workflowLaunched(c context.Context, req *admin.WorkflowLaunchedRequest, wp 
 					analyzerKey := ds.KeyForObj(c, v.Analyzer)
 					entities = append(entities, []interface{}{
 						v.Analyzer,
-						&track.AnalyzerRunResult{
+						&track.FunctionRunResult{
 							ID:     1,
 							Parent: analyzerKey,
 							Name:   v.Analyzer.ID,
@@ -148,7 +148,7 @@ func workflowLaunched(c context.Context, req *admin.WorkflowLaunchedRequest, wp 
 }
 
 type analyzerToWorkers struct {
-	Analyzer *track.AnalyzerRun
+	Analyzer *track.FunctionRun
 	Workers  []*track.WorkerRun
 }
 
@@ -163,7 +163,7 @@ func extractAnalyzerWorkerStructure(c context.Context, wf *admin.Workflow) (map[
 		}
 		a, ok := m[analyzer]
 		if !ok {
-			a = &analyzerToWorkers{Analyzer: &track.AnalyzerRun{ID: analyzer}}
+			a = &analyzerToWorkers{Analyzer: &track.FunctionRun{ID: analyzer}}
 			m[analyzer] = a
 		}
 		aw := &track.WorkerRun{ID: w.Name, Platform: w.ProvidesForPlatform}

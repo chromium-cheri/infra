@@ -45,11 +45,11 @@ func workerLaunched(c context.Context, req *admin.WorkerLaunchedRequest) error {
 	// Compute needed keys.
 	requestKey := ds.NewKey(c, "AnalyzeRequest", "", req.RunId, nil)
 	runKey := ds.NewKey(c, "WorkflowRun", "", 1, requestKey)
-	analyzerName, _, err := track.ExtractAnalyzerPlatform(req.Worker)
+	name, _, err := track.ExtractAnalyzerPlatform(req.Worker)
 	if err != nil {
 		return fmt.Errorf("failed to extract analyzer name: %v", err)
 	}
-	analyzerKey := ds.NewKey(c, "AnalyzerRun", analyzerName, 0, runKey)
+	analyzerKey := ds.NewKey(c, "FunctionRun", name, 0, runKey)
 	workerKey := ds.NewKey(c, "WorkerRun", req.Worker, 0, analyzerKey)
 	ops := []func() error{
 		// Update worker state to launched.
@@ -72,14 +72,14 @@ func workerLaunched(c context.Context, req *admin.WorkerLaunchedRequest) error {
 		},
 		// Maybe update analyzer state to launched.
 		func() error {
-			ar := &track.AnalyzerRunResult{ID: 1, Parent: analyzerKey}
+			ar := &track.FunctionRunResult{ID: 1, Parent: analyzerKey}
 			if err := ds.Get(c, ar); err != nil {
-				return fmt.Errorf("failed to get AnalyzerRunResult: %v", err)
+				return fmt.Errorf("failed to get FunctionRunResult: %v", err)
 			}
 			if ar.State == tricium.State_PENDING {
 				ar.State = tricium.State_RUNNING
 				if err := ds.Put(c, ar); err != nil {
-					return fmt.Errorf("failed to update AnalyzerRunResult to launched: %v", err)
+					return fmt.Errorf("failed to update FunctionRunResult to launched: %v", err)
 				}
 			}
 			return nil

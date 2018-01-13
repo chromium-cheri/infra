@@ -78,7 +78,7 @@ func TestWorkflowLaunchedRequest(t *testing.T) {
 			}, mockWorkflowProvider{})
 			So(err, ShouldBeNil)
 
-			analyzerName, _, err := track.ExtractAnalyzerPlatform(fileIsolator)
+			name, _, err := track.ExtractAnalyzerPlatform(fileIsolator)
 
 			Convey("Marks workflow run as launched", func() {
 				// Run entry is marked as launched.
@@ -88,17 +88,17 @@ func TestWorkflowLaunchedRequest(t *testing.T) {
 
 			Convey("Adds list of analyzers to WorkflowRun", func() {
 				So(ds.Get(ctx, run), ShouldBeNil)
-				So(len(run.Analyzers), ShouldEqual, 3)
+				So(len(run.Functions), ShouldEqual, 3)
 			})
 
 			Convey("Worker and analyzer is marked pending", func() {
 				So(err, ShouldBeNil)
-				analyzerKey := ds.NewKey(ctx, "AnalyzerRun", analyzerName, 0, runKey)
-				workerKey := ds.NewKey(ctx, "WorkerRun", fileIsolator, 0, analyzerKey)
+				functionRunKey := ds.NewKey(ctx, "FunctionRun", name, 0, runKey)
+				workerKey := ds.NewKey(ctx, "WorkerRun", fileIsolator, 0, functionRunKey)
 				wr := &track.WorkerRunResult{ID: 1, Parent: workerKey}
 				So(ds.Get(ctx, wr), ShouldBeNil)
 				So(wr.State, ShouldEqual, tricium.State_PENDING)
-				ar := &track.AnalyzerRunResult{ID: 1, Parent: analyzerKey}
+				ar := &track.FunctionRunResult{ID: 1, Parent: functionRunKey}
 				So(ds.Get(ctx, ar), ShouldBeNil)
 				So(ar.State, ShouldEqual, tricium.State_PENDING)
 			})

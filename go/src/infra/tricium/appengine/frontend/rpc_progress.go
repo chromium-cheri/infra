@@ -95,14 +95,14 @@ func progress(c context.Context, runID int64) (tricium.State, []*tricium.Functio
 		return tricium.State_PENDING, nil, fmt.Errorf("failed to get AnalyzeRequestResult: %v", err)
 	}
 	runKey := ds.KeyForObj(c, run)
-	// TODO(emso): extract a common GetAnalyzerRunsForWorkflowRun function
-	var analyzers []*track.AnalyzerRun
-	for _, analyzerName := range run.Analyzers {
-		analyzers = append(analyzers, &track.AnalyzerRun{ID: analyzerName, Parent: runKey})
+	// TODO(emso): extract a common GetFunctionRunsForWorkflowRun function
+	var analyzers []*track.FunctionRun
+	for _, name := range run.Functions {
+		analyzers = append(analyzers, &track.FunctionRun{ID: name, Parent: runKey})
 	}
 	logging.Debugf(c, "Reading results for analyzers: %v, run: %v", analyzers, run)
 	if err := ds.Get(c, analyzers); err != nil {
-		return tricium.State_PENDING, nil, fmt.Errorf("failed to get AnalyzerRun entities: %v", err)
+		return tricium.State_PENDING, nil, fmt.Errorf("failed to get FunctionRun entities: %v", err)
 	}
 	var workerResults []*track.WorkerRunResult
 	for _, analyzer := range analyzers {
