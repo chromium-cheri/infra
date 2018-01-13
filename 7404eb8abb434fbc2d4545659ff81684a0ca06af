@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd8c58e0_cd64c027",
+        "filename": "appengine/findit/services/test_failure/test/test_failure_analysis_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-13T01:49:03Z",
+      "side": 1,
+      "message": "autoformat to remove whitespace",
+      "range": {
+        "startLine": 461,
+        "startChar": 2,
+        "endLine": 461,
+        "endChar": 3
+      },
+      "revId": "7404eb8abb434fbc2d4545659ff81684a0ca06af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
