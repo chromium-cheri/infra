@@ -16,6 +16,24 @@
       "revId": "b1aa87b988d3f6a4183dc61002c3c0b94f303996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51ff8f4c_08a3f3b9",
+        "filename": "appengine/monorail/templates/tracker/issue-approval-page.ezt",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-01-16T17:48:23Z",
+      "side": 1,
+      "message": "There\u0027s an optional google html style guide I\u0027m following here:\nhttps://google.github.io/styleguide/htmlcssguide.html#Optional_Tags\n\nI don\u0027t think we benefit much from file size optimization but I like the improved scannability it provides",
+      "parentUuid": "b76d1eee_a67ae462",
+      "revId": "b1aa87b988d3f6a4183dc61002c3c0b94f303996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
