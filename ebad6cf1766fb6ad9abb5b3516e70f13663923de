@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7dc4893c_30c34c36",
+        "filename": "appengine/third_party/monorail_api/customized_field.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-16T23:00:57Z",
+      "side": 1,
+      "message": "here too?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 4
+      },
+      "revId": "ebad6cf1766fb6ad9abb5b3516e70f13663923de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3fe8b20_f50cd302",
+        "filename": "appengine/third_party/monorail_api/test/issue_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-16T23:00:57Z",
+      "side": 1,
+      "message": "nit: too many lines",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "ebad6cf1766fb6ad9abb5b3516e70f13663923de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
