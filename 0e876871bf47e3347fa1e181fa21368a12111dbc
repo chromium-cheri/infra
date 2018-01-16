@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "82d9b981_461f0db5",
+        "filename": "appengine/third_party/monorail_api/__init__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-16T17:34:17Z",
+      "side": 1,
+      "message": "not uploaded?",
+      "range": {
+        "startLine": 8,
+        "startChar": 18,
+        "endLine": 8,
+        "endChar": 34
+      },
+      "revId": "0e876871bf47e3347fa1e181fa21368a12111dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b81fbab_c143c7ee",
         "filename": "appengine/third_party/monorail_api/issue.py",
         "patchSetId": 2
@@ -13,6 +36,29 @@
       "writtenOn": "2018-01-16T16:33:58Z",
       "side": 1,
       "message": "nit: remove extra whitespace",
+      "range": {
+        "startLine": 46,
+        "startChar": 50,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "0e876871bf47e3347fa1e181fa21368a12111dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50233bb2_d4ec5432",
+        "filename": "appengine/third_party/monorail_api/issue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-16T17:34:17Z",
+      "side": 1,
+      "message": "empty space?\n\nSame for others in purple below.",
       "range": {
         "startLine": 46,
         "startChar": 50,
@@ -41,6 +87,52 @@
         "startChar": 3,
         "endLine": 74,
         "endChar": 39
+      },
+      "revId": "0e876871bf47e3347fa1e181fa21368a12111dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "480d8d7e_06fa2fdb",
+        "filename": "appengine/third_party/monorail_api/issue_tracker_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-16T17:34:17Z",
+      "side": 1,
+      "message": "\u003e80 chars",
+      "range": {
+        "startLine": 48,
+        "startChar": 80,
+        "endLine": 48,
+        "endChar": 81
+      },
+      "revId": "0e876871bf47e3347fa1e181fa21368a12111dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80cfcc06_820640ba",
+        "filename": "appengine/third_party/monorail_api/issue_tracker_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-16T17:34:17Z",
+      "side": 1,
+      "message": "\u003e80 chars",
+      "range": {
+        "startLine": 82,
+        "startChar": 80,
+        "endLine": 82,
+        "endChar": 90
       },
       "revId": "0e876871bf47e3347fa1e181fa21368a12111dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
