@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70fc0859_122d7c2c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-16T18:06:19Z",
+      "side": 1,
+      "message": "gitilespb with one s\n\nsame in other files",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 11
+      },
+      "revId": "503bc634bb3ebcc0f42b12900057c4ab47369263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b5824b4_29072e1a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-16T18:06:19Z",
+      "side": 1,
+      "message": "this assumes that the cs.gitiles\u0027s Host matches this. At the very least, document the assumption in the code. Ideally, cs should have a factory to create gitiles client, not the client itself\nsee https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/milo/git/client.go",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "503bc634bb3ebcc0f42b12900057c4ab47369263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d0cec35_23d22bba",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-16T18:06:19Z",
+      "side": 1,
+      "message": "not for this CL. I bet this line is copied in many other handlers too. Consider a wrapper that allows your handler to return an error\nhttps://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/milo/frontend/routes.go?rcl\u003d3af4a9bfbe9cbf8cf4bf9bfa3f0e01d19c5332fb\u0026l\u003d237\n\nbesides, this error is not logged, so if it happens, you probably won\u0027t know what happened, because clients probably do not record response body",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 36
+      },
+      "revId": "503bc634bb3ebcc0f42b12900057c4ab47369263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97f532b4_fb601c88",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-16T18:06:19Z",
+      "side": 1,
+      "message": "not for this CL: consider using a ref instead of a branch name, i.e. \"refs/heads/master\" instead of \"master\"",
+      "range": {
+        "startLine": 98,
+        "startChar": 12,
+        "endLine": 98,
+        "endChar": 26
+      },
+      "revId": "503bc634bb3ebcc0f42b12900057c4ab47369263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2807df1a_7d140312",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-16T18:06:19Z",
+      "side": 1,
+      "message": "ptypes.Timestamp comment says \n\n\u003e Unlike most Go functions, if Timestamp returns an error, the first return value is not the zero time.Time. Instead, it is the value obtained from the time.Unix function when passed the contents of the Timestamp, in the UTC locale. This may or may not be a meaningful time; many invalid Timestamps do map to valid time.Times.\n\n\nso a converted as-is time in repoState.LastknownCommitTime might be better than zero time",
+      "range": {
+        "startLine": 135,
+        "startChar": 22,
+        "endLine": 135,
+        "endChar": 25
+      },
+      "revId": "503bc634bb3ebcc0f42b12900057c4ab47369263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f47347a8_12ddc270",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-16T18:06:19Z",
+      "side": 1,
+      "message": "i think, code should not panic if externally-controlled data is malformed. Why not return error? Or ignore it (see above). I recommend read ptypes.Timestamp comment",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 2
+      },
+      "revId": "503bc634bb3ebcc0f42b12900057c4ab47369263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e70c934_65335888",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-16T18:06:19Z",
+      "side": 1,
+      "message": "same comments here",
+      "range": {
+        "startLine": 153,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 2
+      },
+      "revId": "503bc634bb3ebcc0f42b12900057c4ab47369263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78501904_60159f7f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-16T18:06:19Z",
+      "side": 1,
+      "message": "nit: inline",
+      "range": {
+        "startLine": 158,
+        "startChar": 1,
+        "endLine": 158,
+        "endChar": 4
+      },
+      "revId": "503bc634bb3ebcc0f42b12900057c4ab47369263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e511e8a_eb02f900",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-16T18:06:19Z",
+      "side": 1,
+      "message": "IMO we should not panic here, this is not how panics should be used in Go code, but I see that panics are used all over the place, including on Milo responses (no no), so I recommend fixing in another CL. Since you are not recovering from panic, your entire server process dies because of a panic, while handling other requests",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 12
+      },
+      "revId": "503bc634bb3ebcc0f42b12900057c4ab47369263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "626053e5_40ce69a4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-16T18:06:19Z",
+      "side": 1,
+      "message": "https://godoc.org/github.com/golang/protobuf/ptypes#TimestampProto",
+      "range": {
+        "startLine": 171,
+        "startChar": 15,
+        "endLine": 174,
+        "endChar": 2
+      },
+      "revId": "503bc634bb3ebcc0f42b12900057c4ab47369263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63db86a8_e5979cb4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-16T18:06:19Z",
+      "side": 1,
+      "message": "nit: inline",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 4
+      },
+      "revId": "503bc634bb3ebcc0f42b12900057c4ab47369263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3af3753b_0c3418ad",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-16T18:06:19Z",
+      "side": 1,
+      "message": "nit: this variable is used only twice. Does it deserve a variable? Consider inlining",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "503bc634bb3ebcc0f42b12900057c4ab47369263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ecd6c44_8eb41109",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-16T18:06:19Z",
+      "side": 1,
+      "message": "c.GetCommitter().GetEmail() would be shorter and won\u0027t fail on nil committer\n\nsame for author",
+      "range": {
+        "startLine": 111,
+        "startChar": 9,
+        "endLine": 111,
+        "endChar": 48
+      },
+      "revId": "503bc634bb3ebcc0f42b12900057c4ab47369263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bf31096_9bc699bc",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/test_utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-16T18:06:19Z",
+      "side": 1,
+      "message": "please use https://godoc.org/go.chromium.org/luci/common/proto/gitiles#NewMockGitilesClient",
+      "revId": "503bc634bb3ebcc0f42b12900057c4ab47369263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
