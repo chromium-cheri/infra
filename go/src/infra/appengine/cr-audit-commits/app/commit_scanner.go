@@ -10,9 +10,12 @@ import (
 
 	"golang.org/x/net/context"
 
+	"github.com/golang/protobuf/ptypes"
 	ds "go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/proto/git"
+	gitilesspb "go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
@@ -83,11 +86,26 @@ func CommitScanner(rc *router.Context) {
 		return
 	}
 
-	fl, err := cs.gitiles.LogForward(ctx, cfg.BaseRepoURL, rev, cfg.BranchName)
+	_, project, err := gitiles.ParseRepoURL(cfg.BaseRepoURL)
+	if err != nil {
+		http.Error(resp, err.Error(), 500)
+		return
+	}
+
+	logReq := gitilesspb.LogRequest{
+		Project:  project,
+		Ancestor: rev,
+		Treeish:  cfg.BranchName,
+	}
+
+	fl, err := gitiles.PagingLog(ctx, cs.gitiles, logReq, 100)
 	if err != nil {
 		logging.WithError(err).Errorf(ctx, "Could not get gitiles log from revision %s", rev)
 		http.Error(resp, err.Error(), 500)
 		return
+	}
+	for i, j := 0, len(fl)-1; i < j; i, j = i+1, j-1 {
+		fl[i], fl[j] = fl[j], fl[i]
 	}
 	// TODO(robertocn): Make sure that we break out of this for loop if we
 	// reach a deadline of ~5 mins (Since cron job have a 10 minute
@@ -111,9 +129,14 @@ func CommitScanner(rc *router.Context) {
 			}
 		}
 		ScannedCommits.Add(ctx, 1, relevant, repo)
-		repoState.LastKnownCommit = commit.Commit
+		repoState.LastKnownCommit = commit.Id
 		// Ignore possible error, this time is used for display purposes only.
-		repoState.LastKnownCommitTime = commit.Committer.Time.Time
+		if commit.Committer != nil {
+			newLastCommitTime, err := ptypes.Timestamp(commit.Committer.Time)
+			if err == nil {
+				repoState.LastKnownCommitTime = newLastCommitTime
+			}
+		}
 	}
 	// If this Put or the one in saveNewRelevantCommit fail, we risk
 	// auditing the same commit twice.
@@ -124,15 +147,19 @@ func CommitScanner(rc *router.Context) {
 	}
 }
 
-func saveNewRelevantCommit(ctx context.Context, state *RepoState, commit gitiles.Commit) (*RelevantCommit, error) {
+func saveNewRelevantCommit(ctx context.Context, state *RepoState, commit *git.Commit) (*RelevantCommit, error) {
 	rk := ds.KeyForObj(ctx, state)
 
+	commitTime, err := ptypes.Timestamp(commit.Committer.Time)
+	if err != nil {
+		panic(err)
+	}
 	rc := &RelevantCommit{
 		RepoStateKey:           rk,
-		CommitHash:             commit.Commit,
+		CommitHash:             commit.Id,
 		PreviousRelevantCommit: state.LastRelevantCommit,
 		Status:                 auditScheduled,
-		CommitTime:             commit.Committer.Time.Time,
+		CommitTime:             commitTime,
 		CommitterAccount:       commit.Committer.Email,
 		AuthorAccount:          commit.Author.Email,
 		CommitMessage:          commit.Message,

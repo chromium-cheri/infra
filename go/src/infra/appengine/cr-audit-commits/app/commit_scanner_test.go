@@ -9,22 +9,35 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
 
 	"golang.org/x/net/context"
 
+	"github.com/golang/protobuf/ptypes"
+	google_protobuf "github.com/golang/protobuf/ptypes/timestamp"
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/gae/impl/memory"
 	"go.chromium.org/gae/service/datastore"
-	"go.chromium.org/luci/common/api/gitiles"
+	"go.chromium.org/luci/common/proto/git"
 	"go.chromium.org/luci/server/router"
 )
 
-func mustGitilesTime(v string) gitiles.Time {
-	var gt gitiles.Time
-	if err := gt.UnmarshalJSON([]byte(fmt.Sprintf(`"%s"`, v))); err != nil {
-		panic(fmt.Errorf("could not parse time %q: %v", v, err))
+func mustGitilesTime(v string) *google_protobuf.Timestamp {
+	var t time.Time
+	t, err := time.Parse(time.ANSIC, v)
+	if err != nil {
+		t, err = time.Parse(time.ANSIC+" -0700", v)
 	}
-	return gt
+	if err != nil {
+		panic(fmt.Errorf("could not parse time %q: %v", v, err))
+
+	}
+	r, err := ptypes.TimestampProto(t)
+	if err != nil {
+		panic(fmt.Errorf("could not convert time %s to google_protobuf.Timestamp: %v", t, err))
+
+	}
+	return r
 }
 
 func TestCommitScanner(t *testing.T) {
@@ -76,7 +89,7 @@ func TestCommitScanner(t *testing.T) {
 			})
 			Convey("No interesting revisions", func() {
 				testClients.gitiles = mockGitilesClient{
-					r: []gitiles.Commit{{Commit: "abcdef000123123"}},
+					r: []*git.Commit{{Id: "abcdef000123123"}},
 				}
 				resp, err := client.Get(srv.URL + scannerPath + "?repo=new-repo")
 				So(err, ShouldBeNil)
@@ -88,30 +101,30 @@ func TestCommitScanner(t *testing.T) {
 			})
 			Convey("Interesting revisions", func() {
 				testClients.gitiles = mockGitilesClient{
-					r: []gitiles.Commit{
+					r: []*git.Commit{
+						{Id: "deadbeef"},
 						{
-							Commit: "006a006a",
-							Author: gitiles.User{
+							Id: "c001c0de",
+							Author: &git.Commit_User{
 								Email: "new@test.com",
 								Time:  mustGitilesTime("Sun Sep 03 00:56:34 2017"),
 							},
-							Committer: gitiles.User{
+							Committer: &git.Commit_User{
 								Email: "new@test.com",
 								Time:  mustGitilesTime("Sun Sep 03 00:56:34 2017"),
 							},
 						},
 						{
-							Commit: "c001c0de",
-							Author: gitiles.User{
+							Id: "006a006a",
+							Author: &git.Commit_User{
 								Email: "new@test.com",
 								Time:  mustGitilesTime("Sun Sep 03 00:56:34 2017"),
 							},
-							Committer: gitiles.User{
+							Committer: &git.Commit_User{
 								Email: "new@test.com",
 								Time:  mustGitilesTime("Sun Sep 03 00:56:34 2017"),
 							},
 						},
-						{Commit: "deadbeef"},
 					},
 				}
 				resp, err := client.Get(srv.URL + scannerPath + "?repo=new-repo")
@@ -152,7 +165,7 @@ func TestCommitScanner(t *testing.T) {
 
 			Convey("No interesting revisions", func() {
 				testClients.gitiles = mockGitilesClient{
-					r: []gitiles.Commit{{Commit: "abcdef000123123"}},
+					r: []*git.Commit{{Id: "abcdef000123123"}},
 				}
 				resp, err := client.Get(srv.URL + scannerPath + "?repo=old-repo")
 				So(err, ShouldBeNil)
@@ -165,19 +178,19 @@ func TestCommitScanner(t *testing.T) {
 			})
 			Convey("Interesting revisions", func() {
 				testClients.gitiles = mockGitilesClient{
-					r: []gitiles.Commit{
+					r: []*git.Commit{
+						{Id: "deadbeef"},
 						{
-							Commit: "c001c0de",
-							Author: gitiles.User{
+							Id: "c001c0de",
+							Author: &git.Commit_User{
 								Email: "old@test.com",
 								Time:  mustGitilesTime("Sun Sep 03 00:56:34 2017"),
 							},
-							Committer: gitiles.User{
+							Committer: &git.Commit_User{
 								Email: "old@test.com",
 								Time:  mustGitilesTime("Sun Sep 03 00:56:34 2017"),
 							},
 						},
-						{Commit: "deadbeef"},
 					},
 				}
 				resp, err := client.Get(srv.URL + scannerPath + "?repo=old-repo")

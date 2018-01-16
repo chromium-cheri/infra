@@ -17,6 +17,7 @@ import (
 	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/logging"
+	gitilesspb "go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 
@@ -41,23 +42,8 @@ type gerritClientInterface interface {
 	IsChangePureRevert(context.Context, string) (bool, error)
 }
 
-type gitilesClientInterface interface {
-	LogForward(context.Context, string, string, string, ...gitiles.LogOption) ([]gitiles.Commit, error)
-	Log(context.Context, string, string, ...gitiles.LogOption) ([]gitiles.Commit, error)
-}
-
 type miloClientInterface interface {
 	GetBuildInfo(context.Context, string) (*buildbot.Build, error)
-}
-
-// getGitilesClient creates a new gitiles client bound to a new http client
-// that is bound to an authenticated transport.
-func getGitilesClient(ctx context.Context) (*gitiles.Client, error) {
-	httpClient, err := getAuthenticatedHTTPClient(ctx, gerritScope, emailScope)
-	if err != nil {
-		return nil, err
-	}
-	return &gitiles.Client{Client: httpClient}, nil
 }
 
 // TODO(robertocn): move this into a dedicated file for authentication, and
@@ -215,7 +201,7 @@ type Clients struct {
 	// Instead of actual clients, use interfaces so that tests
 	// can inject mock clients as needed.
 	gerrit  gerritClientInterface
-	gitiles gitilesClientInterface
+	gitiles gitilesspb.GitilesClient
 	milo    miloClientInterface
 
 	// This is already an interface so we use it as exported.
@@ -224,8 +210,7 @@ type Clients struct {
 
 // ConnectAll creates the clients so the rules can use them.
 func (c *Clients) ConnectAll(ctx context.Context, cfg *RepoConfig) error {
-	var err error
-	c.gitiles, err = getGitilesClient(ctx)
+	host, _, err := gitiles.ParseRepoURL(cfg.BaseRepoURL)
 	if err != nil {
 		return err
 	}
@@ -234,6 +219,12 @@ func (c *Clients) ConnectAll(ctx context.Context, cfg *RepoConfig) error {
 	if err != nil {
 		return err
 	}
+
+	c.gitiles, err = gitiles.NewRESTClient(httpClient, host, true)
+	if err != nil {
+		return err
+	}
+
 	c.gerrit, err = gerrit.NewClient(httpClient, cfg.GerritURL)
 	if err != nil {
 		return err
