@@ -16,7 +16,7 @@ import (
 	"go.chromium.org/gae/impl/memory"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/api/gerrit"
-	"go.chromium.org/luci/common/api/gitiles"
+	"go.chromium.org/luci/common/proto/git"
 
 	buildbot "infra/monitoring/messages"
 )
@@ -81,10 +81,10 @@ func TestFinditRules(t *testing.T) {
 
 		Convey("Culprit age Pass", func() {
 			// Inject gitiles log response
-			r := []gitiles.Commit{
+			r := []*git.Commit{
 				{
-					Commit: "badc0de",
-					Committer: gitiles.User{
+					Id: "badc0de",
+					Committer: &git.Commit_User{
 						Time: mustGitilesTime("Fri Aug 25 07:00:00 2017"),
 					},
 				},
@@ -98,10 +98,10 @@ func TestFinditRules(t *testing.T) {
 		})
 		Convey("Culprit age Fail", func() {
 			// Inject gitiles log response
-			r := []gitiles.Commit{
+			r := []*git.Commit{
 				{
-					Commit: "badc0de",
-					Committer: gitiles.User{
+					Id: "badc0de",
+					Committer: &git.Commit_User{
 						Time: mustGitilesTime("Fri Aug 18 07:00:00 2017"),
 					},
 				},

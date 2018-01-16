@@ -15,6 +15,7 @@ import (
 	ds "go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/api/gitiles"
+	gitilesspb "go.chromium.org/luci/common/proto/gitiles"
 )
 
 // Role is an enum describing the relationship between an email account and a
@@ -149,18 +150,32 @@ func CulpritAge(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Cl
 		panic(fmt.Errorf("Commit %q does not appear to be a revert according to gerrit", rc.CommitHash))
 	}
 
-	c, err := cs.gitiles.Log(ctx, ap.RepoCfg.BaseRepoURL, culprit.CurrentRevision, gitiles.Limit(1))
+	_, project, err := gitiles.ParseRepoURL(ap.RepoCfg.BaseRepoURL)
+	if err != nil {
+		panic(fmt.Sprintf("The repo url %s somehow became invalid.", ap.RepoCfg.BaseRepoURL))
+	}
+
+	req := gitilesspb.LogRequest{
+		Project:  project,
+		Treeish:  culprit.CurrentRevision,
+		PageSize: 1,
+	}
+	resp, err := cs.gitiles.Log(ctx, &req)
 	if err != nil {
 		panic(err)
 	}
+	c := resp.Log
 	if len(c) == 0 {
 		panic(fmt.Sprintf("commit %s not found in repo.", culprit.CurrentRevision))
 	}
-	commitTime := c[0].Committer.Time.Time
+	commitTime := time.Unix(
+		c[0].Committer.Time.GetSeconds(),
+		int64(c[0].Committer.Time.GetNanos()),
+	)
 	if rc.CommitTime.Sub(commitTime) > MaxCulpritAge {
 		result.RuleResultStatus = ruleFailed
 		result.Message = fmt.Sprintf("The revert %s landed more than %s after the culprit %s landed",
-			rc.CommitHash, MaxCulpritAge, c[0].Commit)
+			rc.CommitHash, MaxCulpritAge, c[0].Id)
 
 	} else {
 		result.RuleResultStatus = rulePassed

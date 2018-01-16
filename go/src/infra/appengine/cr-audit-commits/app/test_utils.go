@@ -15,23 +15,25 @@ import (
 
 	ds "go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/api/gerrit"
-	"go.chromium.org/luci/common/api/gitiles"
+	"go.chromium.org/luci/common/proto/git"
+	gitilesspb "go.chromium.org/luci/common/proto/gitiles"
 
 	buildbot "infra/monitoring/messages"
 	mr "infra/monorail"
 )
 
 type mockGitilesClient struct {
-	r []gitiles.Commit
+	r []*git.Commit
 	e error
 }
 
-func (c mockGitilesClient) LogForward(ctx context.Context, baseURL, rev, branch string, opts ...gitiles.LogOption) ([]gitiles.Commit, error) {
-	return c.r, c.e
+func (c mockGitilesClient) Log(ctx context.Context, req *gitilesspb.LogRequest, opts ...grpc.CallOption) (*gitilesspb.LogResponse, error) {
+	resp := &gitilesspb.LogResponse{}
+	resp.Log = c.r
+	return resp, c.e
 }
-
-func (c mockGitilesClient) Log(ctx context.Context, baseURL, treeish string, opts ...gitiles.LogOption) ([]gitiles.Commit, error) {
-	return c.r, c.e
+func (c mockGitilesClient) Refs(ctx context.Context, req *gitilesspb.RefsRequest, opts ...grpc.CallOption) (*gitilesspb.RefsResponse, error) {
+	return nil, fmt.Errorf("Unexpected call to mockGitilesClient.Refs")
 }
 
 type mockGerritClient struct {

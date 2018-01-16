@@ -13,7 +13,7 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/gae/impl/memory"
 	"go.chromium.org/gae/service/datastore"
-	"go.chromium.org/luci/common/api/gitiles"
+	"go.chromium.org/luci/common/proto/git"
 )
 
 func TestReleaseBotRules(t *testing.T) {
@@ -47,12 +47,12 @@ func TestReleaseBotRules(t *testing.T) {
 
 		Convey("Only modifies version", func() {
 			// Inject gitiles log response
-			r := []gitiles.Commit{
+			r := []*git.Commit{
 				{
-					Commit: "b07c0de",
-					TreeDiff: []gitiles.TreeDiff{
+					Id: "b07c0de",
+					TreeDiff: []*git.Commit_TreeDiff{
 						{
-							Type:    "modify",
+							Type:    git.Commit_TreeDiff_MODIFY,
 							OldPath: "chrome/VERSION",
 							NewPath: "chrome/VERSION",
 						},
@@ -68,17 +68,17 @@ func TestReleaseBotRules(t *testing.T) {
 		})
 		Convey("Introduces unexpected changes", func() {
 			Convey("Modifies other file", func() {
-				r := []gitiles.Commit{
+				r := []*git.Commit{
 					{
-						Commit: "b07c0de",
-						TreeDiff: []gitiles.TreeDiff{
+						Id: "b07c0de",
+						TreeDiff: []*git.Commit_TreeDiff{
 							{
-								Type:    "modify",
+								Type:    git.Commit_TreeDiff_MODIFY,
 								OldPath: "chrome/VERSION",
 								NewPath: "chrome/VERSION",
 							},
 							{
-								Type:    "add",
+								Type:    git.Commit_TreeDiff_ADD,
 								NewPath: "other/path",
 							},
 						},
@@ -91,12 +91,12 @@ func TestReleaseBotRules(t *testing.T) {
 				So(rr.RuleResultStatus, ShouldEqual, ruleFailed)
 			})
 			Convey("Renames VERSION", func() {
-				r := []gitiles.Commit{
+				r := []*git.Commit{
 					{
-						Commit: "b07c0de",
-						TreeDiff: []gitiles.TreeDiff{
+						Id: "b07c0de",
+						TreeDiff: []*git.Commit_TreeDiff{
 							{
-								Type:    "rename",
+								Type:    git.Commit_TreeDiff_RENAME,
 								OldPath: "chrome/VERSION",
 								NewPath: "chrome/VERSION.bak",
 							},
