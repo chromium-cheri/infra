@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b76d1eee_a67ae462",
+        "filename": "appengine/monorail/templates/tracker/issue-approval-page.ezt",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-16T17:02:10Z",
+      "side": 1,
+      "message": "Not a blocker for this CL, but since you are not including master-header here, I would assume that you need all the page-level HTML elements like \u003chtml\u003e, \u003chead\u003e, and \u003cbody\u003e.",
+      "revId": "b1aa87b988d3f6a4183dc61002c3c0b94f303996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
