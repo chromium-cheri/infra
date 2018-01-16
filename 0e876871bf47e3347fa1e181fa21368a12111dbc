@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b81fbab_c143c7ee",
+        "filename": "appengine/third_party/monorail_api/issue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-16T16:33:58Z",
+      "side": 1,
+      "message": "nit: remove extra whitespace",
+      "range": {
+        "startLine": 46,
+        "startChar": 50,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "0e876871bf47e3347fa1e181fa21368a12111dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1e4881e_b1e05dc0",
+        "filename": "appengine/third_party/monorail_api/issue.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-16T16:33:58Z",
+      "side": 1,
+      "message": "nit: move this line above like it is in SetClean()",
+      "range": {
+        "startLine": 74,
+        "startChar": 3,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "revId": "0e876871bf47e3347fa1e181fa21368a12111dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4b28a54_3ac36079",
+        "filename": "appengine/third_party/monorail_api/issue_tracker_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-16T16:33:58Z",
+      "side": 1,
+      "message": "nit: cleanup. be sure to run pylint/gpylint before submitting code which catches these for you.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 4
+      },
+      "revId": "0e876871bf47e3347fa1e181fa21368a12111dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69f87a2c_546d4199",
+        "filename": "appengine/third_party/monorail_api/test/issue_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-16T16:33:58Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 4
+      },
+      "revId": "0e876871bf47e3347fa1e181fa21368a12111dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
