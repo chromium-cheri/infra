@@ -95,20 +95,20 @@ func progress(c context.Context, runID int64) (tricium.State, []*tricium.Functio
 		return tricium.State_PENDING, nil, fmt.Errorf("failed to get AnalyzeRequestResult: %v", err)
 	}
 	runKey := ds.KeyForObj(c, run)
-	// TODO(emso): extract a common GetAnalyzerRunsForWorkflowRun function
-	var analyzers []*track.AnalyzerRun
-	for _, analyzerName := range run.Analyzers {
-		analyzers = append(analyzers, &track.AnalyzerRun{ID: analyzerName, Parent: runKey})
+	// TODO(emso): extract a common GetFunctionRunsForWorkflowRun function
+	var functions []*track.FunctionRun
+	for _, name := range run.Functions {
+		functions = append(functions, &track.FunctionRun{ID: name, Parent: runKey})
 	}
-	logging.Debugf(c, "Reading results for analyzers: %v, run: %v", analyzers, run)
-	if err := ds.Get(c, analyzers); err != nil {
-		return tricium.State_PENDING, nil, fmt.Errorf("failed to get AnalyzerRun entities: %v", err)
+	logging.Debugf(c, "Reading results for functions: %v, run: %v", functions, run)
+	if err := ds.Get(c, functions); err != nil {
+		return tricium.State_PENDING, nil, fmt.Errorf("failed to get FunctionRun entities: %v", err)
 	}
 	var workerResults []*track.WorkerRunResult
-	for _, analyzer := range analyzers {
-		analyzerKey := ds.KeyForObj(c, analyzer)
-		for _, workerName := range analyzer.Workers {
-			workerKey := ds.NewKey(c, "WorkerRun", workerName, 0, analyzerKey)
+	for _, function := range functions {
+		functionKey := ds.KeyForObj(c, function)
+		for _, workerName := range function.Workers {
+			workerKey := ds.NewKey(c, "WorkerRun", workerName, 0, functionKey)
 			workerResults = append(workerResults, &track.WorkerRunResult{ID: 1, Parent: workerKey})
 		}
 	}
@@ -119,7 +119,7 @@ func progress(c context.Context, runID int64) (tricium.State, []*tricium.Functio
 	res := []*tricium.FunctionProgress{}
 	for _, wr := range workerResults {
 		p := &tricium.FunctionProgress{
-			Name:        wr.Analyzer,
+			Name:        wr.Function,
 			Platform:    wr.Platform,
 			State:       wr.State,
 			NumComments: int32(wr.NumComments),
