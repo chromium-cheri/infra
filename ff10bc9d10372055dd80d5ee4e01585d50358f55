@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e88b31b_63a5333d",
+        "filename": "packages/dataflow/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-01-16T23:50:46Z",
+      "side": 1,
+      "message": "Since this is the top-level Dataflow README file, it would be cool to start it off with a background/glossary/intro section for people who are seeing this flavor of code for the very first time. Don\u0027t care if you do that in this CL or a separate one.",
+      "revId": "ff10bc9d10372055dd80d5ee4e01585d50358f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4bccd81_cb990f7f",
+        "filename": "packages/dataflow/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-01-16T23:50:46Z",
+      "side": 1,
+      "message": "Consider putting a heading above this first section, it looks a little odd without one to match the large headings below: https://chromium.googlesource.com/infra/infra/+/ff10bc9d10372055dd80d5ee4e01585d50358f55/packages/dataflow/README.md",
+      "revId": "ff10bc9d10372055dd80d5ee4e01585d50358f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "547a967a_5e89fb0e",
+        "filename": "packages/dataflow/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-01-16T23:50:46Z",
+      "side": 1,
+      "message": "Consider linking to beam docs here as well.",
+      "range": {
+        "startLine": 8,
+        "startChar": 60,
+        "endLine": 8,
+        "endChar": 64
+      },
+      "revId": "ff10bc9d10372055dd80d5ee4e01585d50358f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75ad3210_f9fe3f7a",
+        "filename": "packages/dataflow/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-01-16T23:50:46Z",
+      "side": 1,
+      "message": "Is there a list of standard packages you could link to from here?",
+      "range": {
+        "startLine": 8,
+        "startChar": 43,
+        "endLine": 8,
+        "endChar": 51
+      },
+      "revId": "ff10bc9d10372055dd80d5ee4e01585d50358f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
