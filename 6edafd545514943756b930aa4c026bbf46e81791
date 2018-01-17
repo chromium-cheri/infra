@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0076b981_3284691c",
+        "filename": "appengine/third_party/monorail_api/customized_field.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-17T01:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70850885_e14616e1",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "6edafd545514943756b930aa4c026bbf46e81791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22e0cf45_496c465a",
         "filename": "appengine/third_party/monorail_api/customized_field.py",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-17T00:09:54Z",
       "side": 1,
       "message": "seems we don\u0027t need this for the single usage in the code.\n\nHow about naming this function ConvertFromDict?",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "6edafd545514943756b930aa4c026bbf46e81791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5adbcc3b_f34e5aa3",
+        "filename": "appengine/third_party/monorail_api/customized_field.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-17T01:36:39Z",
+      "side": 1,
+      "message": "Since this is actually called for everything in the dict passed to issues.py I think it\u0027s necessary. The customized fields that are constructed client side will be Customized fields. The response from the server is passed to init for issue.py as well.",
+      "parentUuid": "22e0cf45_496c465a",
       "range": {
         "startLine": 11,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "19a1100b_28936fb2",
+        "filename": "appengine/third_party/monorail_api/customized_field.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-17T01:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "506b6e11_6eb984a2",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "6edafd545514943756b930aa4c026bbf46e81791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dc1ec00_f0b29873",
         "filename": "appengine/third_party/monorail_api/customized_field.py",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "6edafd545514943756b930aa4c026bbf46e81791",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3d7391e_bb391f30",
+        "filename": "appengine/third_party/monorail_api/customized_field.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-17T01:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dc1ec00_f0b29873",
+      "range": {
+        "startLine": 42,
+        "startChar": 23,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "6edafd545514943756b930aa4c026bbf46e81791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
