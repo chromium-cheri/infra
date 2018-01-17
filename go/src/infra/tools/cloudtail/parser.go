@@ -5,9 +5,11 @@
 package cloudtail
 
 import (
+	"encoding/json"
 	"fmt"
 	"regexp"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -332,17 +334,26 @@ func (p *glogLogsParser) ParseLogLine(line string) *Entry {
 		line, _ := strconv.Atoi(matches[7])
 		message := matches[8]
 
-		return &Entry{
-			Timestamp:   timestamp,
-			Severity:    glogSeverities[severity],
-			TextPayload: fmt.Sprintf("[tid:%s %s:%d] %s", threadID, module, line, message),
-			ParsedBy:    p,
+		entry := &Entry{
+			Timestamp: timestamp,
+			Severity:  glogSeverities[severity],
+			ParsedBy:  p,
 			Labels: map[string]string{
 				"threadID": threadID,
 				"module":   module,
 				"caller":   fmt.Sprintf("%s:%d", module, line),
 			},
 		}
+
+		var JSONPayload interface{}
+		jsonPrefix := "jsonPayload:"
+		if strings.HasPrefix(message, jsonPrefix) && json.Unmarshal([]byte(message[len(jsonPrefix):]), &JSONPayload) == nil {
+			entry.JSONPayload = JSONPayload
+		} else {
+			entry.TextPayload = fmt.Sprintf("[tid:%s %s:%d] %s", threadID, module, line, message)
+		}
+		return entry
+
 	}
 	return nil
 }
