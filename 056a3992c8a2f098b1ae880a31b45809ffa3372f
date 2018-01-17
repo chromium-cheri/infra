@@ -70,6 +70,30 @@
       "revId": "056a3992c8a2f098b1ae880a31b45809ffa3372f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ee0f02e_d46dc543",
+        "filename": "go/src/infra/tricium/appengine/common/track/track.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-01-17T23:10:45Z",
+      "side": 1,
+      "message": "I meant removing the `gae:\"Analyzer\"` part.",
+      "parentUuid": "af296744_efeb67e9",
+      "range": {
+        "startLine": 209,
+        "startChar": 1,
+        "endLine": 209,
+        "endChar": 33
+      },
+      "revId": "056a3992c8a2f098b1ae880a31b45809ffa3372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
