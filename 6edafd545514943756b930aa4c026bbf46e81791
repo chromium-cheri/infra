@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70850885_e14616e1",
+        "filename": "appengine/third_party/monorail_api/customized_field.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-17T00:09:54Z",
+      "side": 1,
+      "message": "2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "6edafd545514943756b930aa4c026bbf46e81791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e0cf45_496c465a",
+        "filename": "appengine/third_party/monorail_api/customized_field.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-17T00:09:54Z",
+      "side": 1,
+      "message": "seems we don\u0027t need this for the single usage in the code.\n\nHow about naming this function ConvertFromDict?",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "6edafd545514943756b930aa4c026bbf46e81791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "506b6e11_6eb984a2",
+        "filename": "appengine/third_party/monorail_api/customized_field.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-17T00:09:54Z",
+      "side": 1,
+      "message": "to_dict?",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "6edafd545514943756b930aa4c026bbf46e81791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dc1ec00_f0b29873",
+        "filename": "appengine/third_party/monorail_api/customized_field.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-17T00:09:54Z",
+      "side": 1,
+      "message": "nit: add an ending \",\"",
+      "range": {
+        "startLine": 42,
+        "startChar": 23,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "6edafd545514943756b930aa4c026bbf46e81791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6f55845_d2376e24",
+        "filename": "appengine/third_party/monorail_api/issue_tracker_api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-17T00:09:54Z",
+      "side": 1,
+      "message": "make it a constant in customized_field.py ?",
+      "range": {
+        "startLine": 87,
+        "startChar": 26,
+        "endLine": 87,
+        "endChar": 32
+      },
+      "revId": "6edafd545514943756b930aa4c026bbf46e81791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
