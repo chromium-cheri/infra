@@ -11,6 +11,14 @@ for an overview of the components of the pipeline, with pictures!
 
 [TOC]
 
+# Exploring Tables
+
+[bqschemaupdater](https://chromium.googlesource.com/infra/luci/luci-go/+/master/tools/cmd/bqschemaupdater/README.md)
+generates lists of tables and their descriptions by project (e.g. infra or
+infra_internal) which are available at doc/bigquery_tables.md
+
+[infra tables](../bigquery_tables.md)
+
 # Step 1: Create a BigQuery table
 
 ## Table Organization
