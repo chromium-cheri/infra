@@ -4,12 +4,17 @@
 import argparse
 import string
 from bs4 import BeautifulSoup
+import sys
+sys.path.append('/usr/local/google/home/carapew/monorailenv/lib/python2.7/site-'
+                + 'packages/')
+print(sys.path)
 import MySQLdb as mdb
 import csv
 import re
 import logging
+import time
 
-def build_component_dataset(host, user, password, data_path):
+def build_component_dataset(host, user, password, data_path, begin, end):
   """Main function to build dataset for training models.
 
   Args:
@@ -25,7 +30,8 @@ def build_component_dataset(host, user, password, data_path):
 
   csv_file = open(data_path, "w+")
 
-  csv_writer = csv.writer(csv_file)
+#  csv_file = data_path
+  csv_writer = csv.writer(csv_file, delimiter=',', quotechar='"')
 
   logging.info("Downloading the dataset.")
 
@@ -39,8 +45,9 @@ def build_component_dataset(host, user, password, data_path):
                    AND ComponentDef.id = Issue2Component.component_id
                    AND Comment.issue_id = Issue.id
                    AND Comment.commentcontent_id = CommentContent.id
-                   AND Issue.closed != 0
-                   AND Issue.project_id = 16
+                   AND Issue.closed >= """  + str(begin)
+                   + """ AND Issue.closed < """ + str(end)
+                   + """ AND Issue.project_id = 16
                    GROUP BY Issue.id""")
 
   results = connection.use_result()
@@ -68,4 +75,9 @@ if __name__ == "__main__":
   parser.add_argument("data_path")
   args = parser.parse_args()
 
-  build_component_dataset(args.host, args.user, args.password, args.data_path)
+  build_component_dataset(args.host,
+                          args.user,
+                          args.password,
+                          args.data_path,
+                          0,
+                          time.time())
