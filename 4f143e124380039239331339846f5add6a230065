@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9700a72d_623ff3bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T19:23:38Z",
+      "side": 1,
+      "message": "i suspect there is an incorrect assumption, see my another comment",
+      "range": {
+        "startLine": 10,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 57
+      },
+      "revId": "4f143e124380039239331339846f5add6a230065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7bc7f48_860050f6",
+        "filename": "appengine/chromium_rietveld/codereview/buildbucket.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T19:23:38Z",
+      "side": 1,
+      "message": "this file is no longer used. please delete it",
+      "revId": "4f143e124380039239331339846f5add6a230065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db9f48c9_5c89463e",
+        "filename": "appengine/chromium_rietveld/codereview/views.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T19:23:38Z",
+      "side": 1,
+      "message": "this function combines patchset.try_job_results and ones from buildbucket. Given that we don\u0027t load buildbucket ones any more, I believe all this function needs to do is just return patchset.try_job_results. Or perhaps this function should be simply removed and its calls should be replaced with patchset.try_job_results. See also how this function was born https://codereview.chromium.org/948553002\n\nstepping back:\n1) rietveld does not cache buildbucket\u0027s builds, but queries them every time\n2) for the past 2yrs, all tryjobs were scheduled on buildbucket, so if we stop fetching builds from buildbucket, it means we practically stop returning builds at all. Perhaps we can delete all tryjobs-related code. Up to you.",
+      "range": {
+        "startLine": 1041,
+        "startChar": 4,
+        "endLine": 1041,
+        "endChar": 33
+      },
+      "revId": "4f143e124380039239331339846f5add6a230065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
