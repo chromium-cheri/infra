@@ -11,8 +11,9 @@ import (
 	"path/filepath"
 	"time"
 
+	fsnotify "gopkg.in/fsnotify.v1"
+
 	"golang.org/x/net/context"
-	"gopkg.in/fsnotify.v1"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
@@ -58,6 +59,10 @@ type TailerOptions struct {
 	// initializedSignal is used for synchronization in unit tests. It is closed
 	// after poller has initialized it's state and starts polling.
 	initializedSignal chan struct{}
+
+	// If this flag is true and glog log starts with "jsonPayload:",
+	// try to recognize as JSON in following content.
+	RecognizeJSON bool
 }
 
 // Tailer watches a file for changes and pushes new lines to a the buffer.
@@ -76,7 +81,7 @@ func NewTailer(opts TailerOptions) (*Tailer, error) {
 		return nil, err
 	}
 	if opts.Parser == nil {
-		opts.Parser = StdParser()
+		opts.Parser = StdParser(opts.RecognizeJSON)
 	}
 	if opts.RotationCheckPeriod == 0 {
 		opts.RotationCheckPeriod = DefaultRotationCheckPeriod
