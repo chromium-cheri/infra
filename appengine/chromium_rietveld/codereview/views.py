@@ -61,7 +61,6 @@ from oauth2client.client import OAuth2WebServerFlow
 from oauth2client import xsrfutil
 
 from codereview import auth_utils
-from codereview import buildbucket
 from codereview import engine
 from codereview import library
 from codereview import models
@@ -1039,29 +1038,16 @@ def show(request):
   })
 
 
-def _get_patchset_try_job_results(patchset, swallow_exceptions=True):
+def _get_patchset_try_job_results(patchset):
   """Returns a list of try job results for the |patchset|.
 
-  Combines try job results stored in datastore and in buildbucket. Deduplicates
-  builds that have same buildbucket build id.
+  Returns only those results that are already stored in the datastore,
+  does not fetch any new results from buildbucket.
   """
-  issue = patchset.issue_key.get()
-  # Fetch try job results from NDB and Buildbucket in parallel.
-  buildbucket_results_future = (
-      buildbucket.get_try_job_results_for_patchset_async(
-          issue.project, patchset.issue_key.id(), patchset.key.id()))
   local_try_job_results = patchset.try_job_results
 
   try_job_results = []
-  buildbucket_build_ids = set()
-  try:
-    for result in buildbucket_results_future.get_result():
-      try_job_results.append(result)
-      buildbucket_build_ids.add(result.build_id)
-  except net.AuthError:
-    logging.exception('Could not load buildbucket builds')
-    if not swallow_exceptions:
-      raise
+  build_ids = set()
 
   def try_get_build_id(try_job_result):
     if not try_job_result.build_properties:
@@ -1090,8 +1076,9 @@ def _get_patchset_try_job_results(patchset, swallow_exceptions=True):
 
   for result in local_try_job_results:
     build_id = try_get_build_id(result)
-    if build_id is None or build_id not in buildbucket_build_ids:
+    if build_id is None or build_id not in build_ids:
       try_job_results.append(result)
+      build_ids.add(build_id)
 
   return try_job_results
 
@@ -1387,8 +1374,7 @@ def _issue_as_dict(issue, messages, request=None):
   return values
 
 
-def _patchset_as_dict(
-    patchset, comments, try_jobs, request, swallow_exceptions=True):
+def _patchset_as_dict(patchset, comments, try_jobs, request):
   """Converts a patchset into a dict."""
   issue = patchset.issue_key.get()
   values = {
@@ -1406,8 +1392,7 @@ def _patchset_as_dict(
     'files': {},
   }
   if try_jobs:
-    try_job_results = _get_patchset_try_job_results(
-        patchset, swallow_exceptions=swallow_exceptions)
+    try_job_results = _get_patchset_try_job_results(patchset)
     values['try_job_results'] = [t.to_dict() for t in try_job_results]
 
   all_no_base_file_keys_future = models.Content.query(
@@ -1496,8 +1481,7 @@ def api_patchset(request):
   """
   comments = request.GET.get('comments', 'false').lower() == 'true'
   try_jobs = request.GET.get('try_jobs', 'true').lower() == 'true'
-  values = _patchset_as_dict(
-      request.patchset, comments, try_jobs, request, swallow_exceptions=False)
+  values = _patchset_as_dict(request.patchset, comments, try_jobs, request)
 
   # Add the current datetime as seen by AppEngine (it should always be UTC).
   # This makes it possible to reliably compare try job timestamps (also based
@@ -1516,8 +1500,7 @@ def api_patchset_try_job_results(request):
   """/api/<issue>/<patchset>/try_job_results - Gets a patchset's try job
   results as a JSON-encoded list of dictionaries.
   """
-  try_job_results = _get_patchset_try_job_results(
-      request.patchset, swallow_exceptions=False)
+  try_job_results = _get_patchset_try_job_results(request.patchset)
   return [r.to_dict() for r in try_job_results]
 
 
