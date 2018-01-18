@@ -16,6 +16,24 @@
       "revId": "13a218cb538c2adb78228578bada77de1a7bdebd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73458c7a_b84e8937",
+        "filename": "appengine/predator/analysis/clusterfuzz_parser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-01-18T23:24:25Z",
+      "side": 1,
+      "message": "Yes, order matters here, I assume the higher the rank is the more likely it can detect the stack, so the order can make the detection more efficient.",
+      "parentUuid": "345ceffb_c4c9452f",
+      "revId": "13a218cb538c2adb78228578bada77de1a7bdebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
