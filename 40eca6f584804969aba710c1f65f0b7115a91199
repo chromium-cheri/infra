@@ -16,6 +16,24 @@
       "revId": "40eca6f584804969aba710c1f65f0b7115a91199",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdc31838_f080dc82",
+        "filename": "appengine/monorail/package-lock.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-18T01:14:52Z",
+      "side": 1,
+      "message": "I can\u0027t give a great explanation but the docs page says \"This file is intended to be committed into source repositories.\" https://docs.npmjs.com/files/package-lock.json\n\nI\u0027m not sure what the difference would be between locking all version numbers in package.json and saving package-lock.json... but this seems to be the right way to do things for now.",
+      "parentUuid": "410326ca_9bfa1492",
+      "revId": "40eca6f584804969aba710c1f65f0b7115a91199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
