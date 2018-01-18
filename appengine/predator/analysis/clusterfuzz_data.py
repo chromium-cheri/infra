@@ -158,6 +158,7 @@ class ClusterfuzzData(CrashData):
       logging.warning('Failed to parse the stacktrace %s',
                       self._raw_stacktrace)
 
+    print stacktrace
     return stacktrace
 
   @cached_property
