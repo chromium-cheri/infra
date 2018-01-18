@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecf5e06d_2a443628",
+        "filename": "appengine/findit/util_scripts/remote_queries/findit_groups.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-18T00:02:08Z",
+      "side": 1,
+      "message": "Why not make this into a function that is called at the end of this file?",
+      "revId": "27f2a8544ab38834a8378c6f2f18d72206a17388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a030d2_c88e60b6",
+        "filename": "appengine/findit/util_scripts/remote_queries/findit_groups.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-18T00:02:08Z",
+      "side": 1,
+      "message": "Comment that diffs are groups that have multiple culprits, and maybe shouldn\u0027t have been grouped together.",
+      "revId": "27f2a8544ab38834a8378c6f2f18d72206a17388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1dd5b72_5a54e5f8",
+        "filename": "appengine/findit/util_scripts/remote_queries/findit_groups.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-18T00:02:08Z",
+      "side": 1,
+      "message": "How does this work?",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 57
+      },
+      "revId": "27f2a8544ab38834a8378c6f2f18d72206a17388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed804c44_85c09ea3",
+        "filename": "appengine/findit/util_scripts/remote_queries/findit_groups.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-18T00:02:08Z",
+      "side": 1,
+      "message": "Maybe move display into a function, create a single dict and a print a single json dump of that. (so that it is easier to modify if we ever want to export the data produced by this script as json)",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "27f2a8544ab38834a8378c6f2f18d72206a17388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
