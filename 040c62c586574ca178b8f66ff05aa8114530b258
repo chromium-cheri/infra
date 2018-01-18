@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a80b036b_3e96d417",
+        "filename": "doc/bigquery_tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T18:14:21Z",
+      "side": 1,
+      "message": "nit: maybe warp it in `` so it looks like code",
+      "range": {
+        "startLine": 3,
+        "startChar": 13,
+        "endLine": 3,
+        "endChar": 43
+      },
+      "revId": "040c62c586574ca178b8f66ff05aa8114530b258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71cefda6_287c22c5",
+        "filename": "doc/bigquery_tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T18:14:21Z",
+      "side": 1,
+      "message": "please provide a short description of this and other tables, like you do for sheriff-o-matic.events.alerts",
+      "revId": "040c62c586574ca178b8f66ff05aa8114530b258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8064808d_a61796ce",
+        "filename": "doc/bigquery_tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T18:14:21Z",
+      "side": 1,
+      "message": "in Google SQL (aka Standard SQL), as opposed to Legacy SQL, this is period, not colon",
+      "range": {
+        "startLine": 5,
+        "startChar": 24,
+        "endLine": 5,
+        "endChar": 25
+      },
+      "revId": "040c62c586574ca178b8f66ff05aa8114530b258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50755289_08311423",
+        "filename": "doc/bigquery_tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T18:14:21Z",
+      "side": 1,
+      "message": "IMO this part is redundant",
+      "range": {
+        "startLine": 7,
+        "startChar": 104,
+        "endLine": 7,
+        "endChar": 119
+      },
+      "revId": "040c62c586574ca178b8f66ff05aa8114530b258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4660581f_e45d3b1b",
+        "filename": "doc/bigquery_tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T18:14:21Z",
+      "side": 1,
+      "message": "take a look at how it is rendered in https://chromium.googlesource.com/infra/infra/+/refs/changes/24/871524/2/doc/bigquery_tables.md\nthat is \"gitiles\" link above\n\nplease follow https://github.com/google/styleguide/blob/gh-pages/docguide/style.md",
+      "revId": "040c62c586574ca178b8f66ff05aa8114530b258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
