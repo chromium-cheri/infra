@@ -303,6 +303,8 @@ func cmdPipe(defaultAuthOpts auth.Options) *subcommands.Command {
 			c.Flags.IntVar(&c.lineBufferSize, "line-buffer-size", 100000,
 				"Number of log lines to buffer in-memory.  0 disables buffering and "+
 					"makes cloudtail block while flushing lines to the API.")
+			c.Flags.BoolVar(&c.recognizeJSON, "recognize-json", false,
+				"If set, will try to recognize json in glog parser.")
 			return c
 		},
 	}
@@ -313,6 +315,7 @@ type pipeRun struct {
 	commonOptions
 
 	lineBufferSize int
+	recognizeJSON  bool
 }
 
 func (c *pipeRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -345,7 +348,7 @@ func (c *pipeRun) Run(a subcommands.Application, args []string, env subcommands.
 		ClientID:       state.id,
 		Source:         pipeR,
 		PushBuffer:     state.buffer,
-		Parser:         cloudtail.StdParser(),
+		Parser:         cloudtail.StdParser(c.recognizeJSON),
 		LineBufferSize: c.lineBufferSize,
 	}
 
@@ -389,6 +392,8 @@ func cmdTail(defaultAuthOpts auth.Options) *subcommands.Command {
 			c := &tailRun{}
 			c.commonOptions.registerFlags(&c.Flags, defaultAuthOpts, true)
 			c.Flags.StringVar(&c.path, "path", "", "Path to a file to tail")
+			c.Flags.BoolVar(&c.recognizeJSON, "recognize-json", false,
+				"If set, will try to recognize json in glog parser.")
 			return c
 		},
 	}
@@ -398,7 +403,8 @@ type tailRun struct {
 	subcommands.CommandRunBase
 	commonOptions
 
-	path string
+	path          string
+	recognizeJSON bool
 }
 
 func (c *tailRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -423,7 +429,7 @@ func (c *tailRun) Run(a subcommands.Application, args []string, env subcommands.
 
 	tailer, err := cloudtail.NewTailer(cloudtail.TailerOptions{
 		Path:       c.path,
-		Parser:     cloudtail.StdParser(),
+		Parser:     cloudtail.StdParser(c.recognizeJSON),
 		PushBuffer: state.buffer,
 		SeekToEnd:  true,
 	})

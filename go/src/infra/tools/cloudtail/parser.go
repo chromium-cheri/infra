@@ -5,9 +5,11 @@
 package cloudtail
 
 import (
+	"encoding/json"
 	"fmt"
 	"regexp"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -46,13 +48,13 @@ func (c LogParserChain) MergeLogLine(line string, e *Entry) bool {
 }
 
 // StdParser returns a parser that recognizes common types of logs.
-func StdParser() LogParser {
+func StdParser(recognizeJSON bool) LogParser {
 	return LogParserChain{
 		&infraLogsParser{},
 		&twistedLogsParser{},
 		&puppetLogsParser{},
 		&apacheErrorLogsParser{time.Local},
-		&glogLogsParser{},
+		&glogLogsParser{recognizeJSON: recognizeJSON},
 	}
 }
 
@@ -299,6 +301,10 @@ var (
 type glogLogsParser struct {
 	// Inject current time for testing.
 	now *time.Time
+
+	// If this flag is true and glog log starts with "jsonPayload:",
+	// try to recognize as JSON in following content.
+	recognizeJSON bool
 }
 
 func (p *glogLogsParser) fromMonthDayHMS(month, day, hms string) (time.Time, error) {
@@ -332,17 +338,26 @@ func (p *glogLogsParser) ParseLogLine(line string) *Entry {
 		line, _ := strconv.Atoi(matches[7])
 		message := matches[8]
 
-		return &Entry{
-			Timestamp:   timestamp,
-			Severity:    glogSeverities[severity],
-			TextPayload: fmt.Sprintf("[tid:%s %s:%d] %s", threadID, module, line, message),
-			ParsedBy:    p,
+		entry := &Entry{
+			Timestamp: timestamp,
+			Severity:  glogSeverities[severity],
+			ParsedBy:  p,
 			Labels: map[string]string{
 				"threadID": threadID,
 				"module":   module,
 				"caller":   fmt.Sprintf("%s:%d", module, line),
 			},
 		}
+
+		var JSONPayload interface{}
+		jsonPrefix := "jsonPayload:"
+		if p.recognizeJSON && strings.HasPrefix(message, jsonPrefix) && json.Unmarshal([]byte(message[len(jsonPrefix):]), &JSONPayload) == nil {
+			entry.JSONPayload = JSONPayload
+		} else {
+			entry.TextPayload = fmt.Sprintf("[tid:%s %s:%d] %s", threadID, module, line, message)
+		}
+		return entry
+
 	}
 	return nil
 }

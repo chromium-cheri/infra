@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"golang.org/x/net/context"
-	"gopkg.in/fsnotify.v1"
+	fsnotify "gopkg.in/fsnotify.v1"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
@@ -76,7 +76,7 @@ func NewTailer(opts TailerOptions) (*Tailer, error) {
 		return nil, err
 	}
 	if opts.Parser == nil {
-		opts.Parser = StdParser()
+		opts.Parser = StdParser(false)
 	}
 	if opts.RotationCheckPeriod == 0 {
 		opts.RotationCheckPeriod = DefaultRotationCheckPeriod
