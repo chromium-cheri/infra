@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a067339c_b0595fe3",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T02:14:27Z",
+      "side": 1,
+      "message": "maybe plural _GetHeaders() ? the left operand is plural and there are multiple headers",
+      "range": {
+        "startLine": 193,
+        "startChar": 8,
+        "endLine": 193,
+        "endChar": 26
+      },
+      "revId": "7c6abb308e074c2d12fa9aa18a9fca3b8020ee46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecd3ea2a_35322d77",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T02:14:27Z",
+      "side": 1,
+      "message": "iteritems",
+      "range": {
+        "startLine": 239,
+        "startChar": 31,
+        "endLine": 239,
+        "endChar": 36
+      },
+      "revId": "7c6abb308e074c2d12fa9aa18a9fca3b8020ee46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c11a6996_64c3dbe0",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T02:14:27Z",
+      "side": 1,
+      "message": "it might be cleaner to use urllib.urlencode with a list of (\u0027tag\u0027, \u0027%s:%s\u0027 % (tag, value)) tuples",
+      "range": {
+        "startLine": 237,
+        "startChar": 12,
+        "endLine": 240,
+        "endChar": 4
+      },
+      "revId": "7c6abb308e074c2d12fa9aa18a9fca3b8020ee46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dbd16b8_6f17f004",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T02:14:27Z",
+      "side": 1,
+      "message": "json.loads accepts as string, but this is not a string",
+      "range": {
+        "startLine": 245,
+        "startChar": 32,
+        "endLine": 245,
+        "endChar": 37
+      },
+      "revId": "7c6abb308e074c2d12fa9aa18a9fca3b8020ee46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5418c2e8_5644e925",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T02:14:27Z",
+      "side": 1,
+      "message": "if you use logging.exception, this is unnecessary and also you will have a stack trace",
+      "range": {
+        "startLine": 249,
+        "startChar": 19,
+        "endLine": 249,
+        "endChar": 28
+      },
+      "revId": "7c6abb308e074c2d12fa9aa18a9fca3b8020ee46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e290f9f_3425bb29",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T02:14:27Z",
+      "side": 1,
+      "message": "s/luci_master_name/bucket_name/\n\nthere are no masters in luci",
+      "range": {
+        "startLine": 177,
+        "startChar": 27,
+        "endLine": 177,
+        "endChar": 43
+      },
+      "revId": "7c6abb308e074c2d12fa9aa18a9fca3b8020ee46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa93a221_074054a9",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T02:14:27Z",
+      "side": 1,
+      "message": "nit: inline?",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 6
+      },
+      "revId": "7c6abb308e074c2d12fa9aa18a9fca3b8020ee46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88eb2528_017fa6fd",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T02:14:27Z",
+      "side": 1,
+      "message": "nit: this is not builds, builds are inside. Consider \"res\" or \"response\"",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 8
+      },
+      "revId": "7c6abb308e074c2d12fa9aa18a9fca3b8020ee46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e913be9_2596a1d5",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T02:14:27Z",
+      "side": 1,
+      "message": "nit: s/SearchBuild/SearchBuilds/ because it may return many builds",
+      "range": {
+        "startLine": 181,
+        "startChar": 30,
+        "endLine": 181,
+        "endChar": 41
+      },
+      "revId": "7c6abb308e074c2d12fa9aa18a9fca3b8020ee46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e26e621_827a1a6d",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T02:14:27Z",
+      "side": 1,
+      "message": "consider logging.exception",
+      "range": {
+        "startLine": 190,
+        "startChar": 12,
+        "endLine": 190,
+        "endChar": 17
+      },
+      "revId": "7c6abb308e074c2d12fa9aa18a9fca3b8020ee46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "180220ec_34570813",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T02:14:27Z",
+      "side": 1,
+      "message": "bucket_name",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 18
+      },
+      "revId": "7c6abb308e074c2d12fa9aa18a9fca3b8020ee46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be6794f0_af3d0d6d",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-18T02:14:27Z",
+      "side": 1,
+      "message": "nit: it is a bit weird to pass a build number as str. Consider converting to int",
+      "range": {
+        "startLine": 205,
+        "startChar": 39,
+        "endLine": 205,
+        "endChar": 51
+      },
+      "revId": "7c6abb308e074c2d12fa9aa18a9fca3b8020ee46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
