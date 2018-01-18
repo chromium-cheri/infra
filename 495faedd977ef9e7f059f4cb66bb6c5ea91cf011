@@ -22,6 +22,30 @@
       "revId": "495faedd977ef9e7f059f4cb66bb6c5ea91cf011",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc92ef57_666da30e",
+        "filename": "go/src/infra/third_party/govanityurls/handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2018-01-18T01:08:17Z",
+      "side": 1,
+      "message": "I saw that but it feels wrong to fix it here :P Maybe I\u0027ll do it upstream since it\u0027s one character.",
+      "parentUuid": "6f527c31_b7dc0b20",
+      "range": {
+        "startLine": 56,
+        "startChar": 32,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "495faedd977ef9e7f059f4cb66bb6c5ea91cf011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
