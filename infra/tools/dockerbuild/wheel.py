@@ -851,6 +851,13 @@ SPECS = {s.spec.tag: s for s in (
       only_plat=['manylinux-x64', 'mac-x64'],
   ),
 
+  BuildWheel('simplejson', '3.13.2',
+      packaged=(
+        'windows-x86',
+        'windows-x64',
+      ),
+  ),
+
   Universal('appdirs', '1.4.3'),
   UniversalSource('apache-beam', '2.0.0'),
   UniversalSource('Appium_Python_Client', '0.24',
