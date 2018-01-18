@@ -1,11 +1,76 @@
 <link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/paper-listbox/paper-listbox.html">
+<link rel="import" href="../bower_components/paper-item/paper-item.html">
+<link rel="import" href="../bower_components/paper-button/paper-button.html">
 
 <dom-module id="approval-page">
   <template>
     <style>
+      .tab {
+        display: none;
+      }
+      .visible {
+        display: inline-block !important;
+      }
     </style>
     <div>
-      hoppityHop
+      <div style="width: 25%;background-color: #eef8ee; display:inline-block">
+        <p><b> Status:</b> Assigned
+        <p><b> Owner:</b> jojwang@chromium.org
+        <p><b> TL:</b> jrobbins@chromium.org
+        <p><b> PM:</b> amineer@chromium.org
+        <p><b> OS:</b> Mac
+        <p><b> Pri:</b> 1
+        <p><b> Launch-Target:</b> 65-Stable
+        <p><b> Product-Review:</b> Yes
+        <p><b> DesignDoc:</b> go/designdoc
+        <p><b> LinkToMock:</b> go/mocks
+        <p><b> LinkToMetrics:</b> go/metrics
+        <paper-listbox id="tabsSection" on-selected-changed="doThis">
+          <paper-item>Overview</paper-item>
+          <paper-item style="background-color: green">Acessibility: Approved</paper-item>
+          <paper-item style="background-color: yellow">Test: In Progress</paper-item>
+        </paper-listbox>
+      </div>
+      <div style="float: right; width: 73%; display:inline-block">
+        <div>
+          <p><b>Credit Card Autofill Touch Bar Support</b>
+          <p>Display credit card autofill items on the touch bar
+        </div>
+        <div id="tab0" class="tab">
+          <p>general comment 1
+          <p>general comment 2
+          <p>general comment 3
+        </div>
+        <div id="tab1" class="tab" style="width: 73%; position: absolute">
+          <div style="background-color: #eceff1">
+            <p><b> Are you modifying or adding UI:</b> No
+            <p><b> What platforms are these modifications on:</b> Windows, mac
+            <p><b> Give instrucions on how to test this:</b> Make sure screenreaders read stuff
+            <p><b> Mocks:</b> Preview of mocks go here. Eventually some carousel pops up on click.</p>
+            <paper-button raised style="background-color: #9fa8da; float: right">Edit</paper-button>
+          </div>
+          <p>ACC Comment1
+          <p>ACC Comment2
+          <p>ACC Comment3
+          <p>ACC Comment4
+          <p>ACC Comment5
+        </div>
+        <div id="tab2" class="tab" style="width: 73%; position: absolute">
+          <div style="background-color: #eceff1">
+            <p><b> What is the implementation status:</b> All dev work is done.
+            <p><b> Link to tests here:</b> go/tests
+            <p><b> Is there a mechanism to turn off the feature:</b> Yes
+            <p><b> What UMA stats will be observed:</b> idk</p>
+              <paper-button raised style="background-color: #9fa8da; float: right">Edit</paper-button>
+          </div>
+          <p>Test Comment1
+          <p>Test Comment2
+          <p>Test Comment3
+          <p>Test Comment4
+          <p>Test Comment5
+        </div>
+      </div>
     </div>
   </template>
   <script>
@@ -16,7 +81,22 @@
 
       ready() {
         super.ready();
+        this.$.tab0.classList.add("visible");
       }
+
+      doThis() {
+        let tabs = this.shadowRoot.querySelectorAll('.tab');
+        tabs.forEach( tab => {
+          tab.classList.remove('visible');
+        });
+
+        let tabNum = this.$.tabsSection.selected;
+        let tab = `tab${tabNum}`;
+        this.$[tab].classList.add("visible");
+
+
+      }
+
     }
     customElements.define(ApprovalPage.is, ApprovalPage);
   </script>
