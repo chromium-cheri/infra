@@ -70,6 +70,30 @@
       "revId": "ed172b7f02b61276e3daf218715891f644f9fa51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0c1e124_52677347",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-19T18:53:38Z",
+      "side": 1,
+      "message": "Why is this a hack exactly? Doesn\u0027t seem that bad to me",
+      "parentUuid": "bfbcb39b_8684ef74",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 58
+      },
+      "revId": "ed172b7f02b61276e3daf218715891f644f9fa51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
