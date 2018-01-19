@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ad2dfcf_a9b0b40f",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-19T17:31:33Z",
+      "side": 1,
+      "message": "nit: this looks like a duplicate of the change in check_flake.py, how about make a function in flake_analysis_utils.py or something? Then add a TODO in that function to transform it into a more permanent solution?",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 58
+      },
+      "revId": "ed172b7f02b61276e3daf218715891f644f9fa51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
