@@ -20,8 +20,6 @@ enum AnalysisAction {
 
   // A revert was created and submitted.
   REVERT_SUBMITTED = 4;
-
-
 }
 
 
@@ -33,10 +31,10 @@ enum AnalysisOutcome {
   // Findit couldn't reproduce the failure.
   NOT_REPRODUCIBLE = 1;
 
-  // Findit could reproduce the results, but no suspect or culprit was found.
+  // Findit could reproduce the results.
   REPRODUCIBLE = 2;
 
-  // Findit could reproduce the results, a suspect was identified but no culprit was found.
+  // Findit could reproduce the results and suspects were identified.
   SUSPECT = 3;
 
   // Findit could reproduce the results and a culprit was found.
