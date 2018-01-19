@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9bbbbcc5_b27cfe86",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-19T17:40:39Z",
+      "side": 1,
+      "message": "why are we switching back to detected_build_number over detected_build_id? Will it have to change back again later?",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 34
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbe4c4d8_616cb0f6",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 1
@@ -18,6 +41,29 @@
         "startChar": 0,
         "endLine": 12,
         "endChar": 0
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30d11c5b_4fac46b4",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-19T17:40:39Z",
+      "side": 1,
+      "message": "nit: move this to a constant at the top of the file?",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 54
       },
       "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
