@@ -15,7 +15,6 @@ from model.wf_build import WfBuild
 from waterfall import buildbot
 from waterfall import swarming_util
 
-HTTP_CLIENT_LOGGING_ERRORS = FinditHttpClient()
 HTTP_CLIENT_NO_404_ERROR = FinditHttpClient(no_error_logging_statuses=[404])
 
 
@@ -31,15 +30,16 @@ def DownloadBuildData(master_name, builder_name, build_number):
   if not build:
     build = WfBuild.Create(master_name, builder_name, build_number)
 
+  status_code = None
   # Cache the data to avoid pulling from master again.
   if _BuildDataNeedUpdating(build):
     # Retrieve build data from milo.
-    build.data = buildbot.GetBuildDataFromMilo(
-        master_name, builder_name, build_number, HTTP_CLIENT_LOGGING_ERRORS)
+    status_code, build.data = buildbot.GetBuildDataFromMilo(
+        master_name, builder_name, build_number, HTTP_CLIENT_NO_404_ERROR)
     build.last_crawled_time = time_util.GetUTCNow()
     build.put()
 
-  return build
+  return status_code, build
 
 
 def GetBuildInfo(master_name, builder_name, build_number):
@@ -53,7 +53,7 @@ def GetBuildInfo(master_name, builder_name, build_number):
   Returns:
     Build information as an instance of BuildInfo.
   """
-  build = DownloadBuildData(master_name, builder_name, build_number)
+  _, build = DownloadBuildData(master_name, builder_name, build_number)
 
   if not build.data:
     return None
@@ -63,7 +63,7 @@ def GetBuildInfo(master_name, builder_name, build_number):
 
 
 def GetBuildEndTime(master_name, builder_name, build_number):
-  build = DownloadBuildData(master_name, builder_name, build_number)
+  _, build = DownloadBuildData(master_name, builder_name, build_number)
   build_info = buildbot.ExtractBuildInfo(master_name, builder_name,
                                          build_number, build.data)
   return build_info.build_end_time
@@ -226,7 +226,9 @@ def FindValidBuildNumberForStepNearby(master_name,
     if exclude_list and build in exclude_list:
       continue
     swarming_task_items = swarming_util.ListSwarmingTasksDataByTags(
-        master_name, builder_name, build, http_client, {'stepname': step_name})
+        master_name, builder_name, build, http_client, {
+            'stepname': step_name
+        })
     if swarming_task_items:
       return build
 
