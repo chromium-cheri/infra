@@ -16,6 +16,24 @@
       "revId": "b67ec7d619150878bc2f0a15760d58f88fed08a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b137dd0_f0f94465",
+        "filename": "appengine/monorail/new-element.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-01-19T17:09:52Z",
+      "side": 1,
+      "message": "Moved to tools/.\nI wrote these files for when I was developing ChopsUI, I just copied them over here. I\u0027d much rather have only one copy in some infra/infra directory. So I\u0027ll look into that but submit for now so I can start using them in my next CL.",
+      "parentUuid": "51796d1b_ce9b4106",
+      "revId": "b67ec7d619150878bc2f0a15760d58f88fed08a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
