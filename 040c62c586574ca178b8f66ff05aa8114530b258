@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f0d1559e_777fadcc",
+        "filename": "doc/bigquery_tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-01-19T19:00:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a80b036b_3e96d417",
+      "range": {
+        "startLine": 3,
+        "startChar": 13,
+        "endLine": 3,
+        "endChar": 43
+      },
+      "revId": "040c62c586574ca178b8f66ff05aa8114530b258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71cefda6_287c22c5",
         "filename": "doc/bigquery_tables.md",
         "patchSetId": 2
@@ -65,6 +89,48 @@
     },
     {
       "key": {
+        "uuid": "733d4c6e_a86b157a",
+        "filename": "doc/bigquery_tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-01-19T19:00:29Z",
+      "side": 1,
+      "message": "Done\n\nI actually don\u0027t know about the annotations tables. When this lands I\u0027ll ping sean to update it.",
+      "parentUuid": "71cefda6_287c22c5",
+      "revId": "040c62c586574ca178b8f66ff05aa8114530b258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dcc90934_d18db7b1",
+        "filename": "doc/bigquery_tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-01-19T19:00:29Z",
+      "side": 1,
+      "message": "Correct. I was using the key for the URL. Agree that a period would be more useful for copy and paste into a query. Will change it.",
+      "parentUuid": "8064808d_a61796ce",
+      "range": {
+        "startLine": 5,
+        "startChar": 24,
+        "endLine": 5,
+        "endChar": 25
+      },
+      "revId": "040c62c586574ca178b8f66ff05aa8114530b258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50755289_08311423",
         "filename": "doc/bigquery_tables.md",
         "patchSetId": 2
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "282b0a56_d9a21930",
+        "filename": "doc/bigquery_tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-01-19T19:00:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50755289_08311423",
+      "range": {
+        "startLine": 7,
+        "startChar": 104,
+        "endLine": 7,
+        "endChar": 119
+      },
+      "revId": "040c62c586574ca178b8f66ff05aa8114530b258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4660581f_e45d3b1b",
         "filename": "doc/bigquery_tables.md",
         "patchSetId": 2
@@ -102,6 +192,24 @@
       "revId": "040c62c586574ca178b8f66ff05aa8114530b258",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d27ee059_0630d01e",
+        "filename": "doc/bigquery_tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-01-19T19:00:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4660581f_e45d3b1b",
+      "revId": "040c62c586574ca178b8f66ff05aa8114530b258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
