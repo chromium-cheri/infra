@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4db6920a_f5d88857",
+        "filename": "appengine/findit/util_scripts/remote_queries/findit_results_classification.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-19T20:53:18Z",
+      "side": 1,
+      "message": "nit, remove duplicate code:\n\nif culprit and suspect:\n  classification \u003d \u0027both\u0027\nelif culprit:\n  classification \u003d \u0027only_culprit\u0027\nelif suspect:\n  classification \u003d \u0027only_suspect\u0027\nelse:\n  classification \u003d \u0027neither\u0027\n\nresults_classifications[classifcation][\u0027count\u0027] +\u003d 1\nresults_classifications[classifcation][\u0027builds\u0027].append(...)",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "26e8bc80e7eaa7fe7c8214648a8fc3f3b2b6f59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
