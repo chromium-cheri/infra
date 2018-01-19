@@ -16,6 +16,24 @@
       "revId": "1fdbfc4d3bca932a678d6956a9c3f3da0f92821d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "026771e6_0ca6da37",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-19T23:25:08Z",
+      "side": 1,
+      "message": "eventupload Go package and bqhelper module do not use BigQuery\u0027s REST API, but language-specific libraries provided by bigquery team: https://godoc.org/cloud.google.com/go/bigquery and google.cloud.bigquery.client. Those libs do not accept raw JSON like REST does, so eventupload/bqhelper cannot use JSONPB like you do here. It is possible that eventupload/bqhelper should use direct REST api instead of libs if libs are not helpful. \n\nI\u0027ve noticed two problems in this code that eventupload/bqhelper is trying to solve:\n- this code forgot to add insert id, which means you will have dups in the table\n- potential: if the number of events \u003e 1e5, this call will break.\n\nBoth cases are handled by the eventupload/bqhelper.\n\nIdeally we either use bqhelper or not have it. ATM I don\u0027t see reasons not to use it (except the bug enum-as-string bug, but that should be just fixed. I think the fix is less code than the code-that-reinvents-bqhelper in this file).",
+      "parentUuid": "b3ca9a54_71a7cfb6",
+      "revId": "1fdbfc4d3bca932a678d6956a9c3f3da0f92821d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
