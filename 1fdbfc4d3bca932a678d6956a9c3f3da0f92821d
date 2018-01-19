@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3ca9a54_71a7cfb6",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-01-19T22:58:26Z",
+      "side": 1,
+      "message": "katthomas, nodir: this apparently just Does The Right Thing with proto enum values. Is there some reason eventupload doesn\u0027t use this same API? Looks like you can just json serialize a proto and send it using the stock bigquery API.",
+      "revId": "1fdbfc4d3bca932a678d6956a9c3f3da0f92821d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
