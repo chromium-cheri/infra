@@ -22,6 +22,30 @@
       "revId": "9499383116dd16098b55a4ba5fac36669d3ed391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22978650_22aab128",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2018-01-19T01:06:57Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with the api.trigger module, so I\u0027m not sure. Can you ping an owner of that module?",
+      "parentUuid": "9006ccc6_0913845e",
+      "range": {
+        "startLine": 237,
+        "startChar": 4,
+        "endLine": 237,
+        "endChar": 69
+      },
+      "revId": "9499383116dd16098b55a4ba5fac36669d3ed391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
