@@ -233,6 +233,9 @@ def RunSteps(api):
         'chromium-%s.tar.xz' % version,
         'chromium-%s.tar.xz' % version)
 
+    # Trigger a tarball build now that the full tarball has been uploaded.
+    api.trigger({'buildername': 'build_tarball', 'version': version})
+
     # Export test data.
     export_tarball(
         api,
