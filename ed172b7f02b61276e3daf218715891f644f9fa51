@@ -46,6 +46,30 @@
       "revId": "ed172b7f02b61276e3daf218715891f644f9fa51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfbcb39b_8684ef74",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-19T18:20:52Z",
+      "side": 1,
+      "message": "I\u0027m a bit hesitant to do that just because this is a hack. Having a function encapsulate this based off the code looking similar might encourage other usages in the codebase which is probably not what we want.\n\nwdys?",
+      "parentUuid": "a7aa6a1f_21af0bd7",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 58
+      },
+      "revId": "ed172b7f02b61276e3daf218715891f644f9fa51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
