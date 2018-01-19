@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9006ccc6_0913845e",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1166470
+      },
+      "writtenOn": "2018-01-19T00:58:04Z",
+      "side": 1,
+      "message": "I don\u0027t know how to test this.  Is this code correct? (Build Tarball is on a different master btw, chromium.fyi)",
+      "range": {
+        "startLine": 237,
+        "startChar": 4,
+        "endLine": 237,
+        "endChar": 69
+      },
+      "revId": "9499383116dd16098b55a4ba5fac36669d3ed391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
