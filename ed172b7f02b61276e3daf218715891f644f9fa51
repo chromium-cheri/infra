@@ -22,6 +22,30 @@
       "revId": "ed172b7f02b61276e3daf218715891f644f9fa51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7aa6a1f_21af0bd7",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-19T17:55:49Z",
+      "side": 1,
+      "message": "Alternative is to add a function to rebuild the ndb.Key from urlsafe_key in https://cs.chromium.org/chromium/infra/appengine/findit/model/base_suspected_cl.py ?\n\nAnd also add a comment why we rebuild it?",
+      "parentUuid": "4ad2dfcf_a9b0b40f",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 58
+      },
+      "revId": "ed172b7f02b61276e3daf218715891f644f9fa51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
