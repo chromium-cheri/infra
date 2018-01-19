@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "25544b3d_68e46da3",
+        "filename": "appengine/chromium_rietveld/codereview/views_chromium.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-01-19T18:56:25Z",
+      "side": 1,
+      "message": "Yeah, I thought about that, but I\u0027m trying to keep my rietveld work to deletions-only, no refactoring, for the sake of later archaeology. So I\u0027ll leave this as-is for now.",
+      "parentUuid": "4b854c07_585eeeab",
+      "revId": "eeb1a796f1d5b64661c0c754ae2662465a59e3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2dacec43_7a2c73bd",
         "filename": "appengine/chromium_rietveld/static/styles.css",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "eeb1a796f1d5b64661c0c754ae2662465a59e3ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "903eeeae_1ad0b66c",
+        "filename": "appengine/chromium_rietveld/static/styles.css",
+        "patchSetId": 3
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-01-19T18:56:25Z",
+      "side": 1,
+      "message": "good catch, thanks",
+      "parentUuid": "2dacec43_7a2c73bd",
+      "range": {
+        "startLine": 866,
+        "startChar": 0,
+        "endLine": 897,
+        "endChar": 1
+      },
+      "revId": "eeb1a796f1d5b64661c0c754ae2662465a59e3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
