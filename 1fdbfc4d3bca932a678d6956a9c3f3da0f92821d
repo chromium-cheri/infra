@@ -52,6 +52,24 @@
       "revId": "1fdbfc4d3bca932a678d6956a9c3f3da0f92821d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "102827d5_b30f8797",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-19T23:35:40Z",
+      "side": 1,
+      "message": "I omitted that optional argument on purpose here since \u0027duplicate\u0027 doesn\u0027t really make sense in the context of reporting events (to me, at least).\n\nDo you mean 100000 events being reported all at once? Or do you mean when the table exceeds 100000 entries?\n\nFyi there is definitely an option in the python bq client lib that accepts json! Seems not too helpful as you\u0027ve addressed the bug already. Important to note here that this also saves the space of the entire client library dependencies along with the space of the eventupload library itself (although these aren\u0027t really a huge deal).",
+      "parentUuid": "026771e6_0ca6da37",
+      "revId": "1fdbfc4d3bca932a678d6956a9c3f3da0f92821d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
