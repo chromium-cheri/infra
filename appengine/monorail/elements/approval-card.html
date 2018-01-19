@@ -1,0 +1,85 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/paper-card/paper-card.html">
+<link rel="import" href="../bower_components/paper-input/paper-textarea.html">
+<link rel="import" href="../bower_components/iron-collapse/iron-collapse.html">
+
+<dom-module id="approval-card">
+  <template>
+    <style>
+      button.link {
+        background: none;
+        border: none;
+        color: grey;
+      }
+      button.link:hover {
+        cursor: pointer;
+        text-decoration: underline;
+      }
+      .card-container {
+        padding: 10px;
+      }
+      .card-comment {
+        border-bottom: thin dashed #d3d3d3;
+      }
+      .comment-section {
+        font-size: 80%;
+      }
+      paper-card.approval {
+        width: 100%;
+        --paper-card-header-color: grey;
+        --paper-card-header-text: { font-size: 1.2em; };
+        --paper-card-content: {};
+        --paper-card-actions: {}
+      }
+    </style>
+    <div class="card-container">
+      <paper-card class="approval" heading="[[teamTitle]]">
+        <div class="card-content">
+          <div class="status">Status: Approved</div>
+          <div class="survey">Survey goes here</div>
+        </div>
+        <div class="card-actions">
+          <button on-click="toggleComments" class="link">Toggle comments</button>
+          <iron-collapse id="collapse" class="comment-section">
+            <template is="dom-repeat" items="[[approvalComments]]">
+              <div class="card-comment">
+                <p>[[item]]
+              </div>
+            </template>
+            <paper-textarea label="Add a comment"></paper-textarea>
+          </iron-collapse>
+        </div>
+      </paper-card>
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    /**
+     * `<approval-card>` ....
+     *
+     *   Element description here.
+     *
+     * @customElement
+     * @polymer
+     * @demo
+     */
+    class ApprovalCard extends Polymer.Element {
+      static get is() { return 'approval-card'; }
+
+      static get properties() {
+        return {
+          teamTitle: String,
+          approvalComments: Array,
+        };
+      }
+
+      toggleComments() {
+        this.$.collapse.toggle();
+
+      }
+
+    }
+    customElements.define(ApprovalCard.is, ApprovalCard);
+  </script>
+<dom-module>

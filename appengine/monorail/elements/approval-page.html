@@ -1,11 +1,15 @@
 <link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../elements/approval-card.html">
 
 <dom-module id="approval-page">
   <template>
     <style>
     </style>
     <div>
-      hoppityHop
+      <approval-card team-title="Legal" approval-comments="[[comments]]"></approval-card>
+      <approval-card team-title="Test" approval-comments="[[comments]]"></approval-card>
+      <approval-card team-title="Accessibility" approval-comments="[[comments]]"></approval-card>
+      <approval-card team-title="UI" approval-comments="[[comments]]"></approval-card>
     </div>
   </template>
   <script>
@@ -17,6 +21,20 @@
       ready() {
         super.ready();
       }
+
+      static get properties() {
+        return {
+          comments: {
+            type: Array,
+            value: ['Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+                    'Pellentesque nec vulputate enim. Vestibulum vitae tempor elementum.',
+                    'ivamus vitae libero vitae nisl hendrerit iaculis sit amet nec lacus.',
+                    'Mauris ornare nec nunc id posuere.'
+            ],
+          },
+        };
+      }
+
     }
     customElements.define(ApprovalPage.is, ApprovalPage);
   </script>
