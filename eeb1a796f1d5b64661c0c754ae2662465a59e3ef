@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b854c07_585eeeab",
+        "filename": "appengine/chromium_rietveld/codereview/views_chromium.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-19T17:11:28Z",
+      "side": 1,
+      "message": "optional: this is the only function left in this module I it does not seems to be chromium-specific. Perhaps it can be moved to views.py and this file can be deleted",
+      "revId": "eeb1a796f1d5b64661c0c754ae2662465a59e3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dacec43_7a2c73bd",
+        "filename": "appengine/chromium_rietveld/static/styles.css",
+        "patchSetId": 3
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-19T17:11:28Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 866,
+        "startChar": 0,
+        "endLine": 897,
+        "endChar": 1
+      },
+      "revId": "eeb1a796f1d5b64661c0c754ae2662465a59e3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
