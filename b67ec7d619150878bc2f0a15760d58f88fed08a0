@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51796d1b_ce9b4106",
+        "filename": "appengine/monorail/new-element.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-19T01:31:17Z",
+      "side": 1,
+      "message": "Would it make more sense for this file to live in tools/?\n\nOr since it\u0027s generalizable outside of monorail, is there a tooling directory in infra/infra where it could live?",
+      "revId": "b67ec7d619150878bc2f0a15760d58f88fed08a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
