@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa9b1415_0cf0775a",
+        "filename": "doc/bigquery_tables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-19T20:54:49Z",
+      "side": 1,
+      "message": "let\u0027s make a go link for this file, something like go/chops-bq-tables?",
+      "revId": "b8612f52c0e03f1bd37e803065d4f81bba51a999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69368c5c_21702046",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-19T20:54:49Z",
+      "side": 1,
+      "message": "maybe just a go link in the same paragraph?",
+      "range": {
+        "startLine": 18,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "b8612f52c0e03f1bd37e803065d4f81bba51a999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
