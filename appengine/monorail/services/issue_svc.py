@@ -16,8 +16,11 @@ import collections
 import json
 import logging
 import os
+import sys
 import time
 import uuid
+
+from time import mktime
 
 from google.appengine.api import app_identity
 from google.appengine.api import images
@@ -57,6 +60,10 @@ ISSUEUPDATE_TABLE_NAME = 'IssueUpdate'
 ISSUEFORMERLOCATIONS_TABLE_NAME = 'IssueFormerLocations'
 REINDEXQUEUE_TABLE_NAME = 'ReindexQueue'
 LOCALIDCOUNTER_TABLE_NAME = 'LocalIDCounter'
+ISSUESNAPSHOT_TABLE_NAME = 'IssueSnapshot'
+ISSUESNAPSHOT2CC_TABLE_NAME = 'IssueSnapshot2Cc'
+ISSUESNAPSHOT2COMPONENT_TABLE_NAME = 'IssueSnapshot2Component'
+ISSUESNAPSHOT2LABEL_TABLE_NAME = 'IssueSnapshot2Label'
 
 ISSUE_COLS = [
     'id', 'project_id', 'local_id', 'status_id', 'owner_id', 'reporter_id',
@@ -92,6 +99,11 @@ ISSUEUPDATE_COLS = [
     'added_user_id', 'removed_user_id', 'custom_field_name']
 ISSUEFORMERLOCATIONS_COLS = ['issue_id', 'project_id', 'local_id']
 REINDEXQUEUE_COLS = ['issue_id', 'created']
+ISSUESNAPSHOT_COLS = ['id', 'issue_id', 'shard', 'project_id', 'local_id',
+    'reporter_id', 'owner_id', 'status_id', 'start', 'end', 'is_open']
+ISSUESNAPSHOT2CC_COLS = ['issuesnapshot_id', 'cc_id']
+ISSUESNAPSHOT2COMPONENT_COLS = ['issuesnapshot_id', 'component_id']
+ISSUESNAPSHOT2LABEL_COLS = ['issuesnapshot_id', 'label_id']
 
 CHUNK_SIZE = 1000
 
@@ -361,6 +373,13 @@ class IssueService(object):
     self.danglingrelation_tbl = sql.SQLTableManager(DANGLINGRELATION_TABLE_NAME)
     self.issueformerlocations_tbl = sql.SQLTableManager(
         ISSUEFORMERLOCATIONS_TABLE_NAME)
+    self.issuesnapshot_tbl = sql.SQLTableManager(ISSUESNAPSHOT_TABLE_NAME)
+    self.issuesnapshot2cc_tbl = sql.SQLTableManager(
+        ISSUESNAPSHOT2CC_TABLE_NAME)
+    self.issuesnapshot2component_tbl = sql.SQLTableManager(
+        ISSUESNAPSHOT2COMPONENT_TABLE_NAME)
+    self.issuesnapshot2label_tbl = sql.SQLTableManager(
+        ISSUESNAPSHOT2LABEL_TABLE_NAME)
 
     # Tables that represent comments.
     self.comment_tbl = sql.SQLTableManager(COMMENT_TABLE_NAME)
@@ -869,6 +888,9 @@ class IssueService(object):
         self._UpdateIssuesSummary(cnxn, issues, commit=False)
         self._UpdateIssuesRelation(cnxn, issues, commit=False)
 
+    # TODO(CL): Is this the only place issues can be updated?
+    self._StoreIssueSnapshots(cnxn, issues, commit=False)
+
     iids_to_invalidate = [issue.issue_id for issue in issues]
     if just_derived and invalidate:
       self.issue_2lc.InvalidateAllKeys(cnxn, iids_to_invalidate)
@@ -1147,6 +1169,144 @@ class IssueService(object):
           cnxn, [issue], services.user_service, self, self._config_service)
 
     return amendments, comment_pb
+
+  def _StoreIssueSnapshots(self, cnxn, issues, commit=True):
+    """Adds an IssueSnapshot and updates the previous one for each issue."""
+
+    for issue in issues:
+      print issue.issue_id
+
+      # Look for an existing (latest) IssueSnapshot with this issue_id
+
+      right_now = time.time()
+
+      previous_snapshots = self.issuesnapshot_tbl.Select(
+          cnxn, cols=ISSUESNAPSHOT_COLS,
+          issue_id=issue.issue_id,
+          limit=1,
+          order_by=[('start DESC', [])])
+
+      if len(previous_snapshots) > 0:
+        previous_snapshot_id = previous_snapshots[0][0]
+        print 'PREVIOUS_SNAPSHOT ID', previous_snapshot_id
+        # Update previous snapshot's end time to right now
+        delta = { 'end': right_now }
+        where = [('IssueSnapshot.id = %s', [previous_snapshot_id])]
+        self.issuesnapshot_tbl.Update(cnxn, delta, where=where)
+
+      end = sys.maxint # TODO(CL): Verify this is platform independent
+      is_open = bool(issue.closed_timestamp) # TODO(CL): Is this Kosher?
+      shard = 0 # TODO(CL): how to get shard from issue? (do we even need shard?)
+      print '-------------------------------->', issue.issue_id
+      issuesnapshot_rows = [(issue.issue_id, shard, issue.project_id,
+        issue.local_id, issue.reporter_id, issue.owner_id, issue.status,
+        right_now, end, is_open)]
+
+      # TODO(jeffcarp): modify this to take all issue rows at once
+      ids = self.issuesnapshot_tbl.InsertRows(
+          cnxn, ISSUESNAPSHOT_COLS[1:],
+          issuesnapshot_rows,
+          replace=True, commit=commit,
+          return_generated_ids=True)
+      issuesnapshot_id = ids[0]
+
+      # Add all labels to IssueSnapshot2Label
+      label_rows = [
+          (issuesnapshot_id,
+           self._config_service.LookupLabelID(cnxn, issue.project_id, label))
+          for label in issue.labels
+      ]
+      print 'label_rows:', label_rows
+      self.issuesnapshot2label_tbl.InsertRows(
+          cnxn, ISSUESNAPSHOT2LABEL_COLS,
+          label_rows,
+          replace=True, commit=commit)
+
+      # Add all CCs to IssueSnapshot2Cc
+      cc_rows = [
+        (issuesnapshot_id, cc_id)
+        for cc_id in issue.cc_ids
+      ]
+      print 'cc_rows:', cc_rows
+      self.issuesnapshot2cc_tbl.InsertRows(
+          cnxn, ISSUESNAPSHOT2CC_COLS,
+          cc_rows,
+          replace=True, commit=commit)
+
+      # Add all components to IssueSnapshot2Component
+      component_rows = [
+        (issuesnapshot_id, component_id)
+        for component_id in issue.component_ids
+      ]
+      print 'component_rows:', component_rows
+      self.issuesnapshot2component_tbl.InsertRows(
+          cnxn, ISSUESNAPSHOT2COMPONENT_COLS,
+          component_rows,
+          replace=True, commit=commit)
+
+  def QueryIssueSnapshots(self, cnxn, day, effective_ids, project):
+    """Queries historical issue counts for one point in time."""
+    timestamp = int(mktime(day.timetuple()))
+    effective_ids_strs = [str(id) for id in effective_ids]
+
+    # TODO(CL): Get view-restrict label IDs
+    # TODO(CL): Make a new function that calls permissions.GetExtraPerms()
+    #   for user_id in mr.auth.effective_ids.
+
+    for user_id in effective_ids:
+      extra_perms = permissions.GetExtraPerms(project, user_id)
+      print extra_perms
+    # TODO(CL): Wait shouldn't this be returning the core team permission?
+    import sys; sys.exit()
+
+    all_restricted_label_ids = ['35'] # 35 == Restrict-View-CoreTeam
+    users_restricted_label_ids = ['35'] # fake one
+    print 'all_restricted_label_ids' * 10, all_restricted_label_ids
+    print 'users_restricted_label_ids' * 10, users_restricted_label_ids
+
+    # TODO(CL) Add query params from list page
+    # TODO(CL): We probably want to snapshot Issue.project_id in IssueSnapshot since that can change
+    # TODO(CL): "find all Restrict-View-X labels defined in the project and then call mr.perms.HasPerm() with each X"
+    # TODO(CL): Disable permissions checking for project owners
+    # TODO(CL): Handle case where there are issues with no labels
+    cursor = cnxn.Execute('''
+      SELECT l.label, COUNT(l.id)
+      FROM IssueSnapshot snap
+      LEFT JOIN IssueSnapshot2Label is2l ON snap.id = is2l.issuesnapshot_id
+      LEFT JOIN LabelDef l ON is2l.label_id = l.id
+      LEFT JOIN IssueSnapshot2Cc AS is2cc ON snap.id = is2cc.issuesnapshot_id
+        AND is2cc.cc_id IN (%s)
+      LEFT JOIN IssueSnapshot2Label AS unfulfilled_restriction
+        ON snap.id = unfulfilled_restriction.issuesnapshot_id
+        AND unfulfilled_restriction.label_id IN (%s)
+        AND unfulfilled_restriction.label_id NOT IN (%s)
+      WHERE
+        snap.start <= %s
+        AND snap.end > %s
+        AND snap.project_id = %s
+        -- Query (TODO)
+        -- Permissions
+        AND (
+          snap.reporter_id in (%s)
+          OR snap.owner_id in (%s)
+          OR is2cc.cc_id IS NOT NULL
+          OR unfulfilled_restriction.label_id IS NULL
+        )
+      GROUP BY l.label
+    ''', [
+      ', '.join(effective_ids_strs),
+      ', '.join(all_restricted_label_ids),
+      ', '.join(users_restricted_label_ids),
+      timestamp,
+      timestamp,
+      project.id,
+      ', '.join(effective_ids_strs),
+      ', '.join(effective_ids_strs),
+    ])
+
+    result = cursor.fetchall()
+    cursor.close()
+    return result
 
   def InvalidateIIDs(self, cnxn, iids_to_invalidate):
     """Invalidate the specified issues in the Invalidate table and memcache."""

@@ -9,7 +9,11 @@ Summary of page classes:
   IssueList: Shows a table of issue that satisfy search criteria.
 """
 
+import json
 import logging
+
+from datetime import date, datetime, timedelta
+
 from third_party import ezt
 
 import settings
@@ -74,8 +78,51 @@ class IssueList(servlet.Servlet):
         else:
           config = tracker_bizobj.MakeDefaultProjectIssueConfig(None)
 
+      # TODO(CL): don't do this in chart mode
       pipeline = we.ListIssues()
       starred_iid_set = set(we.ListStarredIssueIDs())
+
+      if pipeline.chart_mode:
+        # ============================================
+        # TODO(CL): Parameterize date window
+        end_date = date.today()
+        start_date = end_date - timedelta(days=30)
+
+        # TODO(CL): Add query params from page query
+        burndown_data = we.BurndownQuery(start_date, end_date)
+        print 'burndown_data' * 30
+        for dat in burndown_data:
+          print dat
+        # import sys; sys.exit()
+
+        unique_labels = set()
+        for day, label_counts in burndown_data:
+          for label_name, count in label_counts:
+            if not label_name:
+              continue
+            unique_labels.add(label_name)
+        print 'unique_labels' * 30
+        print unique_labels
+        unique_labels = list(unique_labels)
+
+        day_label_counts = []
+        for day, label_counts in burndown_data:
+          day_counts = [day] + [0] * len(unique_labels)
+          for label_name, count in label_counts:
+            if not label_name:
+              continue
+            index = unique_labels.index(label_name) + 1
+            day_counts[index] = count
+
+          day_label_counts.append(day_counts)
+
+        print burndown_data
+        # import sys; sys.exit()
+        # ============================================
+      else:
+        burndown_data = None
+        day_label_counts = None
+        unique_labels = None
 
     with mr.profiler.Phase('computing col_spec'):
       mr.ComputeColSpec(config)
@@ -112,10 +159,12 @@ class IssueList(servlet.Servlet):
             mr, pipeline.allowed_results or [], pipeline.harmonized_config,
             pipeline.users_by_id, starred_iid_set, pipeline.grid_limited,
             related_issues)
-      else:
+      elif pipeline.list_mode:
         page_data = self.GetTableViewData(
             mr, pipeline.visible_results or [], pipeline.harmonized_config,
             pipeline.users_by_id, starred_iid_set, related_issues)
+      elif pipeline.chart_mode:
+        page_data = self.GetChartData(pipeline.visible_results or [])
 
     # We show a special message when no query will every produce any results
     # because the project has no issues in it.
@@ -152,6 +201,16 @@ class IssueList(servlet.Servlet):
         'colspec': mr.col_spec,
         'page_perms': page_perms,
         'grid_mode': ezt.boolean(pipeline.grid_mode),
+
+        # DEBUG
+        'chart_mode': ezt.boolean(pipeline.chart_mode),
+        'list_mode': ezt.boolean(pipeline.list_mode),
+
+        # TODO(CL): Figure out the proper way of passing JSON to template,
+        # or wait until APIv2 is done
+        'burndown_data_json': json.dumps(day_label_counts),
+        'unique_labels_json': json.dumps(unique_labels),
+
         'panel_id': mr.panel_id,
         'set_star_token': xsrf.GenerateToken(
             mr.auth.user_id, '/p/%s%s.do' % (
@@ -227,6 +286,36 @@ class IssueList(servlet.Servlet):
             _ShouldPreviewOnHover(mr.auth.user_pb)),
         }
     return table_view_data
+
+  def GetChartData(self, results):
+    print('------------------------' * 30)
+    print(results)
+    print('------------------------' * 30)
+
+    # TODO use 100% of results, these are just from this page
+    statuses = {}
+    for issue in results:
+      status = issue.status
+      if status not in statuses:
+        statuses[status] = 0
+      statuses[status] += 1
+
+    # TODO this isn't going to work. what if the search returns 100K issues?
+
+    print('------------------------' * 30)
+    print(statuses)
+    print('------------------------' * 30)
+
+    # Hacking this up
+    return {
+      'chart_statuses_json': json.dumps(statuses.items()),
+
+      # TODO Get rid of these
+      'column_values': [],
+      'default_colspec': tracker_constants.DEFAULT_COL_SPEC,
+      'default_results_per_page': tracker_constants.DEFAULT_RESULTS_PER_PAGE,
+      'table_data': [],
+    }
 
   def GatherHelpData(self, mr, page_data):
     """Return a dict of values to drive on-page user help.
