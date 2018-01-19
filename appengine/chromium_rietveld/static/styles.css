@@ -521,40 +521,6 @@ table#queues div.subject a:visited {
   color:  #a32a91;
 }
 
-#trybot-popup {
-  position: fixed;
-  overflow: hidden;
-  padding: 8px;
-  background-color: #E5ECF9;
-  border: 1px solid  #93b7fa;
-  border-radius: 4px;
-  -webkit-border-radius: 4px;
-  -moz-border-radius: 4px;
-  overflow-x: hidden;
-  overflow-y: scroll;
-  max-height: 550px;
-}
-
-.trybot-popup-builders {
-  columns: 4;
-  -webkit-columns: 4;
-  width: 150ex;
-  padding: 3px;
-  margin: 3px;
-}
-
-.trybot-popup-checkboxes-with-categories {
-  columns: 1;
-  -webkit-columns: 1;
-  width: 150ex;
-  padding: 3px;
-  margin: 3px;
-}
-
-div.trybot-popup-input {
-  margin-right: 8px;
-}
-
 
 /* --- keyboard shortcuts help --- */
 
