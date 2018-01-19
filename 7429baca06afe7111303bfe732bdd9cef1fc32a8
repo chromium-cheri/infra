@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbe4c4d8_616cb0f6",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-19T16:24:41Z",
+      "side": 1,
+      "message": "order.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee77279c_2c63ba16",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-19T16:24:41Z",
+      "side": 1,
+      "message": "Could we add an test case instead?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 18
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "827a366d_0607d851",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-19T16:24:41Z",
+      "side": 1,
+      "message": "Why not? If not included, what happens to the data inserted into BQ?",
+      "range": {
+        "startLine": 55,
+        "startChar": 18,
+        "endLine": 55,
+        "endChar": 54
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7002d721_0284d199",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-19T16:24:41Z",
+      "side": 1,
+      "message": "Move this into a separate module in gae_libs/bigquery_helper.py so that it is more reusable and add docstrings.\n\nLater you may work with Katie to make it more accessible for other apps.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf2ffbfc_f28222f1",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-19T16:24:41Z",
+      "side": 1,
+      "message": "Should we return the error if there is?",
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a66e53c7_e469aaa1",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-19T16:24:41Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 24
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab0f54fb_f06184aa",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-19T16:24:41Z",
+      "side": 1,
+      "message": "fit in one line?",
+      "range": {
+        "startLine": 75,
+        "startChar": 25,
+        "endLine": 77,
+        "endChar": 42
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e33deef3_91ab2562",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-19T16:24:41Z",
+      "side": 1,
+      "message": "How about adding a new outcome named \"REGRESSION_IDENTIFIED\"?",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 50
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c27cd3fb_9d641ca8",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-19T16:24:41Z",
+      "side": 1,
+      "message": "These two are exclusive to each other.\n\nlen(data_points) \u003c\u003d1  --\u003e not repro; otherwises, repro.",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 54
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a69a533_b35e10fe",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-19T16:24:41Z",
+      "side": 1,
+      "message": "The logic here seems more like a workaround. It might be better to save those metadata directly into MasterFlakeAnalysis explicitly, and then read them directly without the if/condition logic here.\n\nIt\u0027s better to be handled in a separate CL. Mind a TODO?",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4045a447_85d74890",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-19T16:24:41Z",
+      "side": 1,
+      "message": "This is in FlakeAnalysisRequest instead of MasterFlakeAnalysis.\n\nhttps://cs.chromium.org/chromium/infra/appengine/findit/model/flake/flake_analysis_request.py?type\u003dcs\u0026q\u003dbug_reported_by+file:%5Einfra/appengine/findit/+package:%5Echromium$\u0026l\u003d94",
+      "range": {
+        "startLine": 177,
+        "startChar": 25,
+        "endLine": 177,
+        "endChar": 40
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83545c95_8a963918",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-19T16:24:41Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 183,
+        "startChar": 25,
+        "endLine": 183,
+        "endChar": 40
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "211a3d84_ccb7b5f3",
+        "filename": "appengine/findit/services/test/event_reporting_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-19T16:24:41Z",
+      "side": 1,
+      "message": "order",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "488bd945_5585b4b1",
+        "filename": "appengine/findit/util_scripts/remote_queries/bq_event_example.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-19T16:24:41Z",
+      "side": 1,
+      "message": "Use fetch_page instead as fetch might run into dead loop if there are too much data.\n\nSame for below.",
+      "range": {
+        "startLine": 56,
+        "startChar": 28,
+        "endLine": 56,
+        "endChar": 33
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
