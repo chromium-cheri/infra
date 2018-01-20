@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "702f09ce_c671322a",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-20T01:25:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "129023c8_c0397785",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 11
+      },
+      "revId": "1fdbfc4d3bca932a678d6956a9c3f3da0f92821d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3ca9a54_71a7cfb6",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 3
@@ -170,6 +194,30 @@
       "revId": "1fdbfc4d3bca932a678d6956a9c3f3da0f92821d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9841d8a_0a171b0a",
+        "filename": "appengine/findit/util_scripts/remote_queries/bq_event_example.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-20T01:25:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dc02e40_4c06d1ee",
+      "range": {
+        "startLine": 77,
+        "startChar": 28,
+        "endLine": 77,
+        "endChar": 33
+      },
+      "revId": "1fdbfc4d3bca932a678d6956a9c3f3da0f92821d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
