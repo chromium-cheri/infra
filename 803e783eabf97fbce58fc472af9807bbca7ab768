@@ -25,6 +25,76 @@
     },
     {
       "key": {
+        "uuid": "5bc7486d_572ed411",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-20T16:49:34Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "07f6f42e_6a4e5fa8",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 6
+      },
+      "revId": "803e783eabf97fbce58fc472af9807bbca7ab768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a4144dd_ec28695b",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-20T16:49:34Z",
+      "side": 1,
+      "message": "nit: add an empty line after here to separate the ifs",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 20
+      },
+      "revId": "803e783eabf97fbce58fc472af9807bbca7ab768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ad43d3d_26771757",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-20T16:49:34Z",
+      "side": 1,
+      "message": "is it possible for there to be other error codes and do they need to be handled? or at least log a warning and skip as well?",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 20
+      },
+      "revId": "803e783eabf97fbce58fc472af9807bbca7ab768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fac6e88e_62d0d3a2",
         "filename": "appengine/findit/services/test/ci_failure_test.py",
         "patchSetId": 4
@@ -40,6 +110,29 @@
         "startLine": 406,
         "startChar": 2,
         "endLine": 406,
+        "endChar": 3
+      },
+      "revId": "803e783eabf97fbce58fc472af9807bbca7ab768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddb3988b_cbc1d557",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-20T16:49:34Z",
+      "side": 1,
+      "message": "what if there\u0027s a status code returned here? is it necessary to handle? or will the caller only care about build_info being None vs having a value?",
+      "range": {
+        "startLine": 403,
+        "startChar": 2,
+        "endLine": 403,
         "endChar": 3
       },
       "revId": "803e783eabf97fbce58fc472af9807bbca7ab768",
