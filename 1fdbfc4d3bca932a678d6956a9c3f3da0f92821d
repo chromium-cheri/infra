@@ -192,6 +192,24 @@
     },
     {
       "key": {
+        "uuid": "63d65055_276225ac",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-20T01:33:52Z",
+      "side": 1,
+      "message": "Good points all around. Thanks for your input, I\u0027ve given an insert_id and activated the retries.",
+      "parentUuid": "4f3e15ec_c9ac8ed3",
+      "revId": "1fdbfc4d3bca932a678d6956a9c3f3da0f92821d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6dc02e40_4c06d1ee",
         "filename": "appengine/findit/util_scripts/remote_queries/bq_event_example.py",
         "patchSetId": 3
