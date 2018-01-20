@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4602886_60bee1cf",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_analyzer_stats.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-20T16:58:42Z",
+      "side": 1,
+      "message": "nit: 2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 15,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "f4a18b937d9eabb51ffe4a9175a7a0353e86d3fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d666145a_c2a52ada",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_analyzer_stats.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-20T16:58:42Z",
+      "side": 1,
+      "message": "nit: since this is only used in the context of data points \u003c\u003d 1, rename it not_reproducible?",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 17
+      },
+      "revId": "f4a18b937d9eabb51ffe4a9175a7a0353e86d3fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1902d65_2587765c",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_analyzer_stats.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-20T16:58:42Z",
+      "side": 1,
+      "message": "looks like the long-standing flakes are getting filtered out, e.g. multiple data points, but no suspected build and no culprit",
+      "range": {
+        "startLine": 212,
+        "startChar": 4,
+        "endLine": 212,
+        "endChar": 22
+      },
+      "revId": "f4a18b937d9eabb51ffe4a9175a7a0353e86d3fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d25474d7_f1d18e2c",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_analyzer_stats.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-20T16:58:42Z",
+      "side": 1,
+      "message": "nit: Are there analyses with 0 data points? e.g. ones that ended in error early on in the analysis, looks like they\u0027re being included in this data. We should probably filter those out or add them to a separate list",
+      "range": {
+        "startLine": 218,
+        "startChar": 35,
+        "endLine": 218,
+        "endChar": 39
+      },
+      "revId": "f4a18b937d9eabb51ffe4a9175a7a0353e86d3fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
