@@ -210,6 +210,24 @@
     },
     {
       "key": {
+        "uuid": "bb348c55_58b18bac",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-20T01:41:39Z",
+      "side": 1,
+      "message": "BTW your reasoning of not using bqhelper can be applied to apiclient as well. Each time you call _CreateBigqueryClient, it loads 19 Kb https://content.googleapis.com/discovery/v1/apis/bigquery/v2/rest discovery document to build a BQ client where you use only one method.\n\nYou may want to consider just sending a POST request directly to insert_all API, it is not that hard if you use a lib that makes requests with retries\nhttps://cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/insertAll",
+      "parentUuid": "4f3e15ec_c9ac8ed3",
+      "revId": "1fdbfc4d3bca932a678d6956a9c3f3da0f92821d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6dc02e40_4c06d1ee",
         "filename": "appengine/findit/util_scripts/remote_queries/bq_event_example.py",
         "patchSetId": 3
