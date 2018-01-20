@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b53dc543_3157bdfa",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-01-20T00:14:07Z",
+      "side": 1,
+      "message": "Stepping back a bit: You could try to use the same approach as the spam training data exporter:\nhttps://cs.chromium.org/chromium/infra/appengine/monorail/services/spam_svc.py?l\u003d527\n\nIt uses the sql table helper classes used by the rest of the application to construct and execute queries. It\u0027s a bit more work to write the code that way though. There may be other reasons to use those (like maybe they know how to use memcache, or request sharding/replicas for faster results).",
+      "revId": "51ce8bf4332bf9af197501a0173c479bd9c4c779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25a03f73_d82dfdff",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-01-20T00:14:07Z",
+      "side": 1,
+      "message": "Have you tried using Monorail\u0027s framework method for getting a connection?: https://cs.chromium.org/chromium/infra/appengine/monorail/framework/sql.py?l\u003d63\n\nIt uses some fields from settings.py to specify the db and instance.\n\nThough, looking through that framework code again briefly, if the above doesn\u0027t work I think it might be safer to use the sql table helpers since MonorailConnection seems to know how to shard db requests.\n\nMight want to chat with jrobbins about this, but it might not be such a big deal if the mysql read replicas are all full copies of the master (i.e. they don\u0027t have 1/10th of the data on each of 10 replicas).",
+      "revId": "51ce8bf4332bf9af197501a0173c479bd9c4c779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
