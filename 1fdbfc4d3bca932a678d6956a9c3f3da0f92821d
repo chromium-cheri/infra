@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "129023c8_c0397785",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-20T00:37:42Z",
+      "side": 1,
+      "message": "pass it in instead",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 11
+      },
+      "revId": "1fdbfc4d3bca932a678d6956a9c3f3da0f92821d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3ca9a54_71a7cfb6",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 3
@@ -103,6 +126,47 @@
       "side": 1,
       "message": "Didn\u0027t mean to say your libraries aren\u0027t worth while or offend you. I wrote this because the helper library stack isn\u0027t available to me at the moment of writing this. We already had apiclient dependency and this implementation seems like an quick solution that we can get running soon. Context on this: was digging into the test_results table \u0026 inquired if there were plans to have strings instead of numbers for the enums.\n\nRE: id \nGood point, there\u0027s potential for the pipelines to retry on our side. I\u0027ll hash something and set it so that it\u0027s not duplicated on BQ side.\n\nre: retries and backoff\nYes, the apiclient.discovery has this built in.\n\nre: bq python client\nYeah, looks like there\u0027s a method available that will accept json in the form of a python dict (a json.loads will accomplish this). There\u0027s no reason why you couldn\u0027t do the same thing with the python bq client in your helper (which would solve my usecase, not having the bq client dependency).",
       "parentUuid": "ee22769f_000547d8",
+      "revId": "1fdbfc4d3bca932a678d6956a9c3f3da0f92821d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84b3e70c_da95a043",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-20T00:37:42Z",
+      "side": 1,
+      "message": "Many thanks for your input nodir@!\n\nOn appengine, I believe this approach is better (there is still room to improve in patch):\n* Less lib dependencies to import.\n* Brandon attempted to use the infra/libs/bigquery/helper.py, and wired failures (lib dependencies) on CQ were too difficult to debug. The functional code works locally with AppEngine remote API; the test works locally, on Mac, but not on Linux x64. The original solution https://chromium-review.googlesource.com/c/infra/infra/+/819975 and https://bugs.chromium.org/p/chromium/issues/detail?id\u003d802357\n\nWe\u0027d not like to reinvent the functionality, but at the moment we\u0027d prefer to unblock ourselves on the event reporting first, because we went nowhere while we spent too much time on trying to resolve the dependency issues.\n\nwylieb@, you may use https://cs.chromium.org/chromium/infra/appengine/third_party/endpoints_client/endpoints.py for retries with backoff and please also add insert-id as nodir@ pointed out.",
+      "parentUuid": "ee22769f_000547d8",
+      "revId": "1fdbfc4d3bca932a678d6956a9c3f3da0f92821d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dc02e40_4c06d1ee",
+        "filename": "appengine/findit/util_scripts/remote_queries/bq_event_example.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-20T00:37:42Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 77,
+        "startChar": 28,
+        "endLine": 77,
+        "endChar": 33
+      },
       "revId": "1fdbfc4d3bca932a678d6956a9c3f3da0f92821d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

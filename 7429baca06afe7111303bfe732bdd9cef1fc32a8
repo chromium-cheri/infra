@@ -460,6 +460,30 @@
     },
     {
       "key": {
+        "uuid": "460f45ab_b9bf21a1",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-20T00:37:42Z",
+      "side": 1,
+      "message": "Not necessary. For long-standing flaky test, it is repro but a suspected build might not be available because all analyzed revisions are all flaky points -- no stable point found.",
+      "parentUuid": "e953f2a7_0cf2d527",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 50
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c27cd3fb_9d641ca8",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 1
@@ -507,6 +531,30 @@
     },
     {
       "key": {
+        "uuid": "1512a586_fd6c8381",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-20T00:37:42Z",
+      "side": 1,
+      "message": "We should still go with this:\n\nlen(data_points) \u003d\u003d 1 and data_points[0] is a stable point \u003d\u003d\u003e not repro\notherwise repro",
+      "parentUuid": "10c7a45d_1a8b35f7",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 54
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a69a533_b35e10fe",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 1
@@ -542,6 +590,30 @@
       "side": 1,
       "message": "We have the property has_attempted filing which is a good indication if the bug was filed or commented. wdyt? still need more info and a todo?",
       "parentUuid": "2a69a533_b35e10fe",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "7429baca06afe7111303bfe732bdd9cef1fc32a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4758a21_930f6613",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-20T00:37:42Z",
+      "side": 1,
+      "message": "that\u0027s great. But could we also have has_bug_commmented and get rid of all other checkings like bug_id and bug_reported_by?",
+      "parentUuid": "9dbc172c_529f9aa3",
       "range": {
         "startLine": 170,
         "startChar": 0,
