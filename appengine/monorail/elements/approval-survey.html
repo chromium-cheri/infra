@@ -1,0 +1,54 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+
+<dom-module id="approval-survey">
+  <template>
+    <style>
+      .border-box {
+        border-top: thin solid  #d3d3d3;
+      }
+      paper-card.survey {
+        width: 100%;
+      }
+    </style>
+    <div class="card-content">
+      <template is="dom-repeat" items="[[surveyDicts]]">
+        <div>
+          <p><b>[[item.question]]</b>
+          <p>[[item.answer]]<p>
+        </div>
+      </template>
+    </div>
+    <!---
+        <div class="card-actions">
+          Edit survey response
+        </div>
+        -->
+  </template>
+  <script>
+    'use strict';
+
+    /**
+     * `<approval-survey>` ....
+     *
+     *   Element description here.
+     *
+     * @customElement
+     * @polymer
+     * @demo
+     */
+    class ApprovalSurvey extends Polymer.Element {
+      static get is() { return 'approval-survey'; }
+
+      static get properties() {
+        return {
+          surveyDicts: {
+            type: Array,
+          },
+
+        }
+      }
+
+    }
+    customElements.define(ApprovalSurvey.is, ApprovalSurvey);
+  </script>
+<dom-module>

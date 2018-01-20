@@ -1,0 +1,46 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+
+<dom-module id="approval-status">
+  <template>
+    <style>
+      .light-background {
+        background-color: white;
+      }
+      .slight-padding {
+        padding: 1px 7px;
+      }
+    </style>
+    <div class="light-background slight-padding">
+      <p><b>Status</b>: NotApproved</p>
+      <p><b>Approver(s)</b>: approver@chromium.org, approver-group@hchromium.org</p>
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    /**
+     * `<approval-status>` ....
+     *
+     *   Element description here.
+     *
+     * @customElement
+     * @polymer
+     * @demo
+     */
+    class ApprovalStatus extends Polymer.Element {
+      static get is() { return 'approval-status'; }
+
+      static get properties() {
+        return {
+
+
+
+
+
+        }
+      }
+
+    }
+    customElements.define(ApprovalStatus.is, ApprovalStatus);
+  </script>
+<dom-module>
