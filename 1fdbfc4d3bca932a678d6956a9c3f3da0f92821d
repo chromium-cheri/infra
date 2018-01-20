@@ -70,6 +70,24 @@
       "revId": "1fdbfc4d3bca932a678d6956a9c3f3da0f92821d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee22769f_000547d8",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-20T00:01:14Z",
+      "side": 1,
+      "message": "\u003e I omitted that optional argument on purpose here since \u0027duplicate\u0027 doesn\u0027t really make sense in the context of reporting events (to me, at least).\n\nlet me explain. In a distributed system like this, when an RPC fails, usually it is retried right after failure (ideally with exponential backoff) or later (if you run this function in a push task which has retries, or it is a cron job that reads and updates common state). Also in any distributed system any successful RPC may appear to be failed, but properly processed on the remote side. These two problems are the reason why all mutation RPCs in general must be idempotent. Without insert id, this insert is not idempotent. The impact is findit may be reporting duplicate events \u003d\u003e bigquery-based analysis are incorrect, and it will be hard to notice.\n\nIs this call retried on failure? Is there an exponential backoff? I forgot to mention in prev comment that bqhelper has both.\n\n\u003e \n\u003e Do you mean 100000 events being reported all at once? Or do you mean when the table exceeds 100000 entries?\n\nI meant at once. Also actually it is 1e4, not 1e5\n\n\u003e \n\u003e Fyi there is definitely an option in the python bq client lib that accepts json! \n\nAre you referring to the REST API you are using in this CL or google.cloud.bigquery used by bqhelper?\ngoogle.cloud.bigquery docs: https://googlecloudplatform.github.io/google-cloud-python/latest/bigquery/reference.html\nI don\u0027t see a method that accepts raw JSON and inserts rows.\nI see insert_rows_json, but accepts list of dicts, not JSON strings.",
+      "parentUuid": "102827d5_b30f8797",
+      "revId": "1fdbfc4d3bca932a678d6956a9c3f3da0f92821d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
