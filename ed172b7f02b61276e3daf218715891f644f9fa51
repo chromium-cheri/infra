@@ -166,6 +166,30 @@
       "revId": "ed172b7f02b61276e3daf218715891f644f9fa51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9116de37_36aff6c3",
+        "filename": "appengine/findit/handlers/flake/list_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-22T23:59:27Z",
+      "side": 1,
+      "message": "From the perspective of a true fix, we still need a function to deal with both legacy data (using urlsafe_key string) and new data (using KeyProperty).\n\nSo we either have a function to hide the detail now or later.",
+      "parentUuid": "69b406f2_503e5d87",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 58
+      },
+      "revId": "ed172b7f02b61276e3daf218715891f644f9fa51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
