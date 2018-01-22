@@ -263,24 +263,32 @@ class Builder(object):
       util.LOGGER.info('Package is already built: %s', pkg_path)
       return pkg_path
 
-    # Rebuild the wheel, if necessary.
-    wheel_path = wheel.path(system)
-    if rebuild or not os.path.isfile(wheel_path):
-      self._build_fn(system, wheel)
-    else:
-      util.LOGGER.info('Wheel is already built: %s', wheel_path)
+    # Rebuild the wheel, if necessary. Get their ".whl" file paths.
+    built_wheels = self.build_wheel(wheel, system, rebuild=rebuild)
+    wheel_paths = [w.path(system) for w in built_wheels]
 
     # Create a CIPD package for the wheel.
-    util.LOGGER.info('Creating CIPD package: %r => %r', wheel_path, pkg_path)
+    util.LOGGER.info('Creating CIPD package: %r => %r', wheel_paths, pkg_path)
     with system.temp_subdir('cipd_%s_%s' % wheel.spec.tuple) as tdir:
       # Give the wheel a universal filename within the CIPD package.
       #
       # See "A Note on Universiality" at the top.
-      universal_wheel_path = os.path.join(tdir, wheel.universal_filename())
-      shutil.copy(wheel_path, universal_wheel_path)
+      for w in built_wheels:
+        universal_wheel_path = os.path.join(tdir, w.universal_filename())
+        shutil.copy(w.path(system), universal_wheel_path)
       system.cipd.create_package(wheel.cipd_package(), tdir, pkg_path)
 
     return pkg_path
+
+  def build_wheel(self, wheel, system, rebuild=False):
+    built_wheels = [wheel]
+    wheel_path = wheel.path(system)
+    if rebuild or not os.path.isfile(wheel_path):
+      # The build_fn may return an alternate list of wheels.
+      built_wheels = self._build_fn(system, wheel) or built_wheels
+    else:
+      util.LOGGER.info('Wheel is already built: %s', wheel_path)
+    return built_wheels
 
 
 def check_run(system, dx, work_root, cmd, cwd=None):
@@ -548,6 +556,30 @@ def BuildWheel(name, version, **kwargs):
     return _build_source(system, wheel, pypi_src)
 
   return Builder(spec, build_fn, **kwargs)
+
+
+def Bundle(name, version, wheels, only_plat=None):
+  """Builds a wheel consisting of multiple other wheels.
+
+  Bundles can be useful when a user always wants a common set of packages.
+
+  Args:
+    name (str): The name of the bundle wheel.
+    version (str): The bundle wheel version.
+    wheels (iterable): A set of embedded wheel rules to add to the bundle.
+    only_plat: (See Builder's "only_plat" argument.)
+  """
+  spec = Spec(name=name, version=version, universal=None)
+
+  def build_fn(system, wheel):
+    sub_wheels = []
+    for w in wheels:
+      sub_wheel = w.wheel(system, wheel.plat)
+      util.LOGGER.info('Building sub-wheel: %s', sub_wheel)
+      sub_wheels += w.build_wheel(sub_wheel, system)
+    return sub_wheels
+
+  return Builder(spec, build_fn, only_plat=only_plat)
 
 
 def BuildCryptographyWheel(name, crypt_src, openssl_src, packaged=None,
@@ -849,6 +881,53 @@ SPECS = {s.spec.tag: s for s in (
   BuildWheel('pycrypto', '2.6.1',
       packaged=(),
       only_plat=['manylinux-x64', 'mac-x64'],
+  ),
+
+  Bundle('pyobjc', '2.5.1', (
+    [BuildWheel(name, '2.5.1') for name in ['pyobjc-core'] +
+      ['pyobjc-framework-%s' % (v,) for v in [
+        'AVFoundation', 'AVKit', 'Accounts', 'AddressBook', 'AppleScriptKit',
+        'AppleScriptObjC', 'ApplicationServices', 'Automator', 'CFNetwork',
+        'CalendarStore', 'CloudKit', 'Cocoa', 'Collaboration', 'Contacts',
+        'ContactsUI', 'CoreBluetooth', 'CoreData', 'CoreLocation', 'CoreText',
+        'CoreWLAN', 'CryptoTokenKit', 'DictionaryServices', 'DiskArbitration',
+        'EventKit', 'ExceptionHandling', 'FSEvents', 'FinderSync', 'GameCenter',
+        'GameController', 'IMServicePlugIn', 'IOSurface', 'ImageCaptureCore',
+        'InputMethodKit', 'InstallerPlugins', 'InstantMessage', 'Intents',
+        'LatentSemanticMapping', 'LaunchServices', 'LocalAuthentication',
+        'MapKit', 'MediaAccessibility', 'MediaLibrary', 'MediaPlayer',
+        'ModelIO', 'MultipeerConnectivity', 'NetFS', 'NetworkExtension',
+        'NotificationCenter', 'OpenDirectory', 'Photos', 'PhotosUI',
+        'PreferencePanes', 'PubSub', 'QTKit', 'Quartz', 'SafariServices',
+        'SceneKit', 'ScreenSaver', 'ScriptingBridge', 'SearchKit',
+        'ServiceManagement', 'Social', 'SpriteKit', 'StoreKit', 'SyncServices',
+        'SystemConfiguration', 'WebKit',
+      ]]
+    ]),
+    only_plat=['mac-x64'],
+  ),
+  Bundle('pyobjc', '4.1', (
+    [BuildWheel(name, '4.1') for name in ['pyobjc-core'] +
+      ['pyobjc-framework-%s' % (v,) for v in [
+        'AVFoundation', 'AVKit', 'Accounts', 'AddressBook', 'AppleScriptKit',
+        'AppleScriptObjC', 'ApplicationServices', 'Automator', 'CFNetwork',
+        'CalendarStore', 'CloudKit', 'Cocoa', 'Collaboration', 'Contacts',
+        'ContactsUI', 'CoreBluetooth', 'CoreData', 'CoreLocation', 'CoreText',
+        'CoreWLAN', 'CryptoTokenKit', 'DictionaryServices', 'DiskArbitration',
+        'EventKit', 'ExceptionHandling', 'FSEvents', 'FinderSync', 'GameCenter',
+        'GameController', 'IMServicePlugIn', 'IOSurface', 'ImageCaptureCore',
+        'InputMethodKit', 'InstallerPlugins', 'InstantMessage', 'Intents',
+        'LatentSemanticMapping', 'LaunchServices', 'LocalAuthentication',
+        'MapKit', 'MediaAccessibility', 'MediaLibrary', 'MediaPlayer',
+        'ModelIO', 'MultipeerConnectivity', 'NetFS', 'NetworkExtension',
+        'NotificationCenter', 'OpenDirectory', 'Photos', 'PhotosUI',
+        'PreferencePanes', 'PubSub', 'QTKit', 'Quartz', 'SafariServices',
+        'SceneKit', 'ScreenSaver', 'ScriptingBridge', 'SearchKit',
+        'ServiceManagement', 'Social', 'SpriteKit', 'StoreKit', 'SyncServices',
+        'SystemConfiguration', 'WebKit',
+      ]]
+    ]),
+    only_plat=['mac-x64'],
   ),
 
   Universal('appdirs', '1.4.3'),
