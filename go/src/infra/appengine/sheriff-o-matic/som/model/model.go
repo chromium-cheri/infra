@@ -15,7 +15,6 @@ import (
 	"time"
 
 	"infra/appengine/sheriff-o-matic/som/model/gen"
-	"infra/libs/eventupload"
 
 	"cloud.google.com/go/bigquery"
 	"github.com/golang/protobuf/ptypes"
@@ -24,6 +23,7 @@ import (
 
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/gae/service/info"
+	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
@@ -353,7 +353,7 @@ func writeAnnotationEvent(c context.Context, evt *gen.SOMAnnotationEvent) error 
 	if err != nil {
 		return err
 	}
-	up := eventupload.NewUploader(c, client, bqDatasetID, bqTableID)
+	up := bq.NewUploader(c, client, bqDatasetID, bqTableID)
 	up.SkipInvalidRows = true
 	up.IgnoreUnknownValues = true
 

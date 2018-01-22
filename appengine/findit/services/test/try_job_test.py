@@ -27,11 +27,12 @@ from model.wf_build import WfBuild
 from model.wf_failure_group import WfFailureGroup
 from model.wf_try_job import WfTryJob
 from model.wf_try_job_data import WfTryJobData
+from services import swarmbot_util
 from services import try_job as try_job_service
 from services.parameters import BuildKey
 from services.parameters import CompileTryJobResult
 from services.parameters import RunCompileTryJobParameters
-from waterfall import swarming_util
+from waterfall import build_util
 from waterfall import waterfall_config
 from waterfall.test import wf_testcase
 
@@ -43,7 +44,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
 
   def setUp(self):
     super(TryJobTest, self).setUp()
-    self.patcher = mock.patch('waterfall.swarming_util.GetBotsByDimension')
+    self.patcher = mock.patch('services.swarmbot_util.GetBotsByDimension')
     self.patcher.start()
 
   def tearDown(self):
@@ -455,48 +456,6 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
         analysis, CompileTryJobResult.FromSerializable(result))
     self.assertEqual(status, result_status.NOT_FOUND_INCORRECT)
 
-  def testGetUpdatedAnalysisResultNoAnalysis(self):
-    result, flaky = try_job_service.GetUpdatedAnalysisResult(None, None)
-    self.assertEqual({}, result)
-    self.assertFalse(flaky)
-
-  def testGetUpdatedAnalysisResult(self):
-    analysis = WfAnalysis.Create('m', 'b', 1)
-    analysis.result = {
-        'failures': [
-            {
-                'step_name': 'compile',
-                'suspected_cls': [
-                    {
-                        'revision': 'r1',
-                    },
-                ],
-            },
-        ]
-    }
-    analysis.put()
-
-    flaky_failures = {'compile': []}
-
-    expected_result = {
-        'failures': [
-            {
-                'step_name': 'compile',
-                'suspected_cls': [
-                    {
-                        'revision': 'r1',
-                    },
-                ],
-                'flaky': True
-            },
-        ]
-    }
-
-    result, flaky = try_job_service.GetUpdatedAnalysisResult(
-        analysis, flaky_failures)
-    self.assertEqual(expected_result, result)
-    self.assertTrue(flaky)
-
   def testGetBuildPropertiesWithSuspectedRevision(self):
     master_name = 'm'
     builder_name = 'b'
@@ -775,9 +734,9 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(try_job_data.error, expected_error_dict)
     self.assertEqual(try_job_data.error_code, try_job_error.TIMEOUT)
 
-  @mock.patch('waterfall.swarming_util.GetBot', return_value='BotName')
+  @mock.patch('services.swarmbot_util.GetBot', return_value='BotName')
   @mock.patch(
-      'waterfall.swarming_util.GetBuilderCacheName', return_value='CacheName')
+      'services.swarmbot_util.GetBuilderCacheName', return_value='CacheName')
   @mock.patch.object(CachedGitilesRepository, 'GetChangeLog')
   def testRecordCacheStats(self, mock_cl, *_):
     cases = [(None, None, '100', 100), ('100', '100', '200', 200),
@@ -812,8 +771,8 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
                                              if checked_out_revision else None,
                                              synced_revision)
 
-  @mock.patch.object(swarming_util, 'GetBot', return_value=None)
-  @mock.patch.object(swarming_util, 'GetBuilderCacheName', return_value=None)
+  @mock.patch.object(swarmbot_util, 'GetBot', return_value=None)
+  @mock.patch.object(swarmbot_util, 'GetBuilderCacheName', return_value=None)
   @mock.patch.object(CachedGitilesRepository, 'GetChangeLog')
   def testRecordCacheStatsNotEnoughInfo(self, mock_fn, *_):
     try_job_service._RecordCacheStats(None, None)
@@ -1197,7 +1156,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(try_job_service, 'UpdateTryJobMetadata')
   @mock.patch.object(
       try_job_service, '_UpdateTryJobEntity', return_value=['result'])
-  @mock.patch.object(swarming_util, 'GetStepLog')
+  @mock.patch.object(build_util, 'GetTryJobStepLog')
   def testOnTryJobCompletedBuildbot(self, mock_report, *_):
     try_job_id = '1'
     params = {
@@ -1240,7 +1199,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(try_job_service, 'UpdateTryJobMetadata')
   @mock.patch.object(
       try_job_service, '_UpdateTryJobEntity', return_value=['result'])
-  @mock.patch.object(swarming_util, 'GetStepLog', side_effect=TypeError)
+  @mock.patch.object(build_util, 'GetTryJobStepLog', side_effect=TypeError)
   @mock.patch.object(logging, 'exception')
   def testOnTryJobCompletedBuildbotNoReport(self, mock_log, *_):
     try_job_id = '1'
@@ -1278,7 +1237,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(try_job_service, 'UpdateTryJobMetadata')
   @mock.patch.object(
       try_job_service, '_UpdateTryJobEntity', return_value=['result'])
-  @mock.patch.object(swarming_util, 'GetStepLog')
+  @mock.patch.object(build_util, 'GetTryJobStepLog')
   def testOnTryJobCompletedSwarmingbot(self, mock_report, *_):
     try_job_id = '1'
     params = {
@@ -1297,7 +1256,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     build_data = {
         'id': try_job_id,
         'url': 'https://ci.chromium.org/p/chromium/builders/'
-        'luci.chromium.findit/findit_variable/102',
+               'luci.chromium.findit/findit_variable/102',
         'status': 'COMPLETED',
         'completed_ts': '1454367574000000',
         'created_ts': '1454367570000000',
@@ -1322,7 +1281,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(try_job_service, 'UpdateTryJobMetadata')
   @mock.patch.object(
       try_job_service, '_UpdateTryJobEntity', return_value=['result'])
-  @mock.patch.object(swarming_util, 'GetStepLog', return_value=None)
+  @mock.patch.object(build_util, 'GetTryJobStepLog', return_value=None)
   @mock.patch.object(try_job_service, '_RecordCacheStats')
   def testOnTryJobCompletedSwarmingbotNoReport(self, mock_fn, *_):
     try_job_id = '1'
@@ -1342,7 +1301,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     build_data = {
         'id': try_job_id,
         'url': 'https://ci.chromium.org/p/chromium/builders/'
-        'luci.chromium.findit/findit_variable/102',
+               'luci.chromium.findit/findit_variable/102',
         'status': 'COMPLETED',
         'completed_ts': '1454367574000000',
         'created_ts': '1454367570000000',
@@ -1358,7 +1317,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(try_job_service, 'UpdateTryJobMetadata')
   @mock.patch.object(
       try_job_service, '_UpdateTryJobEntity', return_value=['result'])
-  @mock.patch.object(swarming_util, 'GetStepLog', side_effect=TypeError)
+  @mock.patch.object(build_util, 'GetTryJobStepLog', side_effect=TypeError)
   @mock.patch.object(logging, 'exception')
   def testOnTryJobCompletedSwarmingbotException(self, mock_log, *_):
     try_job_id = '1'
@@ -1378,7 +1337,7 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     build_data = {
         'id': try_job_id,
         'url': 'https://ci.chromium.org/p/chromium/builders/'
-        'luci.chromium.findit/findit_variable/102',
+               'luci.chromium.findit/findit_variable/102',
         'status': 'COMPLETED',
         'completed_ts': '1454367574000000',
         'created_ts': '1454367570000000',

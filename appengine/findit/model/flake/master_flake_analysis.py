@@ -281,6 +281,7 @@ class MasterFlakeAnalysis(BaseAnalysis, BaseBuildModel, VersionedModel,
     self.correct_culprit = None
     self.algorithm_parameters = None
     self.suspected_flake_build_number = None
+    self.suspect_urlsafe_keys = []
     self.culprit_urlsafe_key = None
     self.try_job_status = None
     self.data_points = []
@@ -504,9 +505,11 @@ class MasterFlakeAnalysis(BaseAnalysis, BaseBuildModel, VersionedModel,
   # The confidence in the suspected CL to have introduced the flakiness.
   confidence_in_culprit = ndb.FloatProperty(indexed=False)
 
+  # TODO(crbug.com/799308): Use KeyProperty instead.
   # The urlsafe key to a FlakeCulprit associated with the try job results.
   culprit_urlsafe_key = ndb.StringProperty(indexed=False)
 
+  # TODO(crbug.com/799308): Use KeyProperty instead.
   # A list of url-safe keys to FlakeCulprits identified by heuristic analysis.
   suspect_urlsafe_keys = ndb.StringProperty(repeated=True)
 

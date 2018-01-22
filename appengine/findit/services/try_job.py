@@ -44,8 +44,9 @@ from model.wf_try_bot_cache import WfTryBotCache
 from model.wf_try_job_data import WfTryJobData
 from services import gtest
 from services import monitoring
+from services import swarmbot_util
 from waterfall import buildbot
-from waterfall import swarming_util
+from waterfall import build_util
 from waterfall import waterfall_config
 
 UNKNOWN = 'UNKNOWN'
@@ -277,17 +278,6 @@ def GetResultAnalysisStatus(analysis, result):
   return old_result_status
 
 
-def GetUpdatedAnalysisResult(analysis, flaky_failures):
-  if not analysis or not analysis.result or not analysis.result.get('failures'):
-    return {}, False
-
-  analysis_result = copy.deepcopy(analysis.result)
-  all_flaky = swarming_util.UpdateAnalysisResult(analysis_result,
-                                                 flaky_failures)
-
-  return analysis_result, all_flaky
-
-
 def GetBuildProperties(pipeline_input, try_job_type):
   master_name, builder_name, build_number = pipeline_input.build_key.GetParts()
   properties = {
@@ -332,7 +322,7 @@ def TriggerTryJob(master_name, builder_name, tryserver_mastername,
       tryserver_mastername, tryserver_buildername, None, properties, [],
       additional_parameters, cache_name, dimensions)
   # This is a no-op if the tryjob is not on swarmbucket.
-  swarming_util.AssignWarmCacheHost(try_job, cache_name, FinditHttpClient())
+  swarmbot_util.AssignWarmCacheHost(try_job, cache_name, FinditHttpClient())
   error, build = buildbucket_client.TriggerTryJobs([try_job],
                                                    notification_id)[0]
 
@@ -566,8 +556,8 @@ def _RecordCacheStats(build, report):
   These are saved as commit positions rather than revision hashes for faster
   comparisons when selecting a bot for new tryjobs.
   """
-  bot = swarming_util.GetBot(build)
-  cache_name = swarming_util.GetBuilderCacheName(build)
+  bot = swarmbot_util.GetBot(build)
+  cache_name = swarmbot_util.GetBuilderCacheName(build)
   if bot and cache_name:
     git_repo = CachedGitilesRepository(
         FinditHttpClient(),
@@ -704,8 +694,8 @@ def OnTryJobCompleted(params, try_job_data, build, error):
       no_retry_codes=[200, 302, 401, 403, 409, 501]))
 
   try:
-    report = swarming_util.GetStepLog(try_job_id, 'report', http_client,
-                                      'report')
+    report = build_util.GetTryJobStepLog(try_job_id, 'report', http_client,
+                                         'report')
     if report:
       _RecordCacheStats(build, report)
   except (ValueError, TypeError) as e:
