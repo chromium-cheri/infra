@@ -319,7 +319,7 @@ class Image(collections.namedtuple('_Image', (
       # Build arguments to run natively.
       if cmd[0] == 'python':
         # Use current Python interpreter if requested.
-        cmd[0] = sys.executable
+        cmd[0] = self.system.native_python
 
     args += cmd
     return self.system.run(args, cwd=cwd, **kwargs)
