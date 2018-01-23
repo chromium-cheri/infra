@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "449962ca_7b67dd66",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-23T19:43:04Z",
+      "side": 1,
+      "message": "Can you be a bit more specific on what you mean by use commit here? \n\nIIUC right now we don\u0027t have access to the revision associated with a build. Would we have to wait for the new API for that? If so, how far is that out?",
+      "parentUuid": "24ca60e1_ee9e06fd",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e15d15d3_f5fe9f91",
         "filename": "appengine/findit/model/proto/compile_analysis.proto",
         "patchSetId": 5
@@ -92,6 +116,30 @@
       "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3588eaad_96354883",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-23T19:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e15d15d3_f5fe9f91",
+      "range": {
+        "startLine": 35,
+        "startChar": 27,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
