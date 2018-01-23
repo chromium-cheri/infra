@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce85ad0e_da5ed30c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-23T16:06:10Z",
+      "side": 1,
+      "message": "nit: correct the format to make it a link",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "effee87fed2209983ed04f5f4ac92171b3fdc298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9a79461_13d2c29e",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-23T16:06:10Z",
+      "side": 1,
+      "message": "We\u0027d better try to stay away from build numbers as part of API if possible.\n\nCould we do something like below?\nCreate a new module named build.py, and within it add an API like below:\n\ndef IteratePreviousBuildsFrom(build_number):\n  while has_more_previous_build:\n     builds \u003d query_previous_builds(...)\n     for b in builds:\n       yield b\n\nWith this, we only need to switch from build_number to a commit and add a page_size later for the new Luci build API.\n\nThis workaround could be used by mapping a commit position to a build too in FlakeAnalyzer.\n\n@lijeffrey: what do you think?",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 28
+      },
+      "revId": "effee87fed2209983ed04f5f4ac92171b3fdc298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
