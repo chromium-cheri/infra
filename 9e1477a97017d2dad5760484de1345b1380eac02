@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b05b12b8_a6271cae",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-01-23T17:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec508f15_3724517c",
+      "revId": "9e1477a97017d2dad5760484de1345b1380eac02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac514c77_fcafddfd",
         "filename": "appengine/monorail/schema/tracker.sql",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3b99d027_75ee31ea",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-01-23T17:50:19Z",
+      "side": 1,
+      "message": "Also added \n INDEX (setter_id, field_id, issue_shard)\n INDEX (set_on, field_id, issue_shard)",
+      "parentUuid": "ac514c77_fcafddfd",
+      "revId": "9e1477a97017d2dad5760484de1345b1380eac02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4252b58_31d6b0b1",
         "filename": "appengine/monorail/schema/tracker.sql",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "9e1477a97017d2dad5760484de1345b1380eac02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3af656ed_abf6a1c8",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-01-23T17:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4252b58_31d6b0b1",
+      "revId": "9e1477a97017d2dad5760484de1345b1380eac02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
