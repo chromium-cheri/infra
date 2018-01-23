@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4d6493b2_dfa12ce9",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-23T01:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bc7486d_572ed411",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 6
+      },
+      "revId": "803e783eabf97fbce58fc472af9807bbca7ab768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a4144dd_ec28695b",
         "filename": "appengine/findit/services/ci_failure.py",
         "patchSetId": 4
@@ -95,6 +119,54 @@
     },
     {
       "key": {
+        "uuid": "7944c7c5_b9716124",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-23T01:56:27Z",
+      "side": 1,
+      "message": "Other status_code has been handled in if condition below (line 180).\n\n404 is a special case to handle.",
+      "parentUuid": "5ad43d3d_26771757",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 20
+      },
+      "revId": "803e783eabf97fbce58fc472af9807bbca7ab768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb9f65ae_caf50d24",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-23T01:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a4144dd_ec28695b",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 20
+      },
+      "revId": "803e783eabf97fbce58fc472af9807bbca7ab768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fac6e88e_62d0d3a2",
         "filename": "appengine/findit/services/test/ci_failure_test.py",
         "patchSetId": 4
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "6ad0b323_53d8a46f",
+        "filename": "appengine/findit/services/test/ci_failure_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-23T01:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fac6e88e_62d0d3a2",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 406,
+        "endChar": 3
+      },
+      "revId": "803e783eabf97fbce58fc472af9807bbca7ab768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddb3988b_cbc1d557",
         "filename": "appengine/findit/waterfall/buildbot.py",
         "patchSetId": 4
@@ -138,6 +234,30 @@
       "revId": "803e783eabf97fbce58fc472af9807bbca7ab768",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bab1fa4b_3ba14114",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-23T01:56:27Z",
+      "side": 1,
+      "message": "Status code handled, just I haven\u0027t seen any logic calling this function needs status code.",
+      "parentUuid": "ddb3988b_cbc1d557",
+      "range": {
+        "startLine": 403,
+        "startChar": 2,
+        "endLine": 403,
+        "endChar": 3
+      },
+      "revId": "803e783eabf97fbce58fc472af9807bbca7ab768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
