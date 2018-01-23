@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec508f15_3724517c",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-23T16:55:07Z",
+      "side": 1,
+      "message": "Style: Two blank lines between top-level elements.  Also, HotlistVisitHistory needs another blank line above.",
+      "revId": "9e1477a97017d2dad5760484de1345b1380eac02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac514c77_fcafddfd",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-23T16:55:07Z",
+      "side": 1,
+      "message": "You have issue_shard here and in Approval2Approvers.  However, that column would only be useful if you have an INDEX (status_id, field_id, issue_shard) for this table, and INDEX (approver_id, field_id, issue_shard) for the Approval2Approvers table.",
+      "revId": "9e1477a97017d2dad5760484de1345b1380eac02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4252b58_31d6b0b1",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-23T16:55:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be PRIMARY KEY (issue_id, field_id, approver_id)?  As it is, each approver could only approve each kind of approval once on the whole site.",
+      "revId": "9e1477a97017d2dad5760484de1345b1380eac02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
