@@ -21,7 +21,13 @@ _SUPPORTED_FAILURE_TYPE = [failure_type.COMPILE, failure_type.TEST]
 
 def _ExtractBuildInfo(master_name, builder_name, build_number):
   """Returns a BuildInfo instance for the specified build."""
-  build = build_util.DownloadBuildData(master_name, builder_name, build_number)
+  status_code, build = build_util.DownloadBuildData(master_name, builder_name,
+                                                    build_number)
+
+  if status_code == 404:
+    # It is acceptable if we got 404 when requesting for a build.
+    # In that case, it means we hit a gap between build numbers.
+    return status_code, None
 
   if build is None or not build.data:
     raise Exception('Failed to download build data for build %s/%s/%d',
@@ -36,7 +42,7 @@ def _ExtractBuildInfo(master_name, builder_name, build_number):
     build.result = build_info.result
     build.put()
 
-  return build_info
+  return status_code, build_info
 
 
 def _GetBlameListAndRevisionForBuild(build_info):
@@ -46,6 +52,7 @@ def _GetBlameListAndRevisionForBuild(build_info):
     build_info (BuildInfo): a BuildInfo instance which contains blame list and
         chromium revision.
   """
+  print build_info
   return {
       'chromium_revision': build_info.chromium_revision,
       'blame_list': build_info.blame_list
@@ -85,6 +92,12 @@ def _UpdateStringTypedBuildKeyToInt(builds):
   return updated_builds
 
 
+# TODO(crbug/804617): Modify this function to use new LUCI API when it's ready.
+def _GetPreviousBuildNumbers(build_number):
+  earliest_build_number = max(0, build_number - 1 - _MAX_BUILDS_TO_CHECK)
+  return range(build_number - 1, earliest_build_number - 1, -1)
+
+
 def CheckForFirstKnownFailure(master_name, builder_name, build_number,
                               failure_info):
   """Checks for first known failures of the given failed steps.
@@ -101,10 +114,14 @@ def CheckForFirstKnownFailure(master_name, builder_name, build_number,
   failed_steps = failure_info.failed_steps
   failure_info.builds = _UpdateStringTypedBuildKeyToInt(failure_info.builds)
   # Look back for first known failures.
-  earliest_build_number = max(0, build_number - 1 - _MAX_BUILDS_TO_CHECK)
-  for n in range(build_number - 1, earliest_build_number - 1, -1):
+  previous_build_numbers = _GetPreviousBuildNumbers(build_number)
+  for n in previous_build_numbers:
     # Extraction should stop when we reach to the first build.
-    build_info = _ExtractBuildInfo(master_name, builder_name, n)
+    status_code, build_info = _ExtractBuildInfo(master_name, builder_name, n)
+    if status_code == 404:
+      # TODO(crbug/804617): Remove this when new LUCI API is ready.
+      # Cannot get build info. Possibly because hit a gap between build numbers.
+      continue
     if not build_info:
       # Failed to extract the build information, bail out.
       return failure_info
@@ -156,10 +173,19 @@ def GetBuildFailureInfo(master_name, builder_name, build_number):
   Returns:
     A dict of failure info and a flag for should start analysis.
   """
-  build_info = _ExtractBuildInfo(master_name, builder_name, build_number)
+  status_code, build_info = _ExtractBuildInfo(master_name, builder_name,
+                                              build_number)
   analysis = WfAnalysis.Get(master_name, builder_name, build_number)
   assert analysis
 
+  # TODO(crbug/804617): Remove this when new LUCI API is ready.
+  if status_code == 404:
+    # Hits a build number gap. Should skip the analysis.
+    analysis.status = analysis_status.SKIPPED
+    analysis.result_status = result_status.NOT_FOUND_UNTRIAGED
+    analysis.put()
+    return {}, False
+  
   if not build_info:
     logging.error('Failed to extract build info for build %s/%s/%d',
                   master_name, builder_name, build_number)
@@ -169,8 +195,8 @@ def GetBuildFailureInfo(master_name, builder_name, build_number):
     return {}, False
 
   build_failure_type = build_util.GetFailureType(build_info)
-  failed = (build_info.result != buildbot.SUCCESS and
-            bool(build_info.failed_steps))
+  failed = (
+      build_info.result != buildbot.SUCCESS and bool(build_info.failed_steps))
 
   failure_info = {
       'failed': failed,
@@ -201,8 +227,8 @@ def GetBuildFailureInfo(master_name, builder_name, build_number):
 
   analysis.not_passed_steps = build_info.not_passed_steps
   analysis.build_failure_type = build_failure_type
-  analysis.build_start_time = (analysis.build_start_time or
-                               build_info.build_start_time)
+  analysis.build_start_time = (
+      analysis.build_start_time or build_info.build_start_time)
   analysis.put()
 
   return failure_info, True
