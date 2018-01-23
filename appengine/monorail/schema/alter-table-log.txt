@@ -1130,3 +1130,13 @@ ALTER TABLE Issue2FieldValue ADD INDEX (field_id, url_value);
 2017-11-22: Add url_value column to Template2FieldValue table.
 
 ALTER TABLE Template2FieldValue ADD COLUMN url_value VARCHAR(1024);
+
+
+================================================================
+2018-01-22: Add table to keep track of the latest timestamp that issues with
+their component data were collected and uploaded to GCS.
+
+CREATE TABLE ComponentIssueClosedIndex (
+  closed_index INT NOT NULL,
+  PRIMARY KEY (closed_index),
+) ENGINE=INNODB;
