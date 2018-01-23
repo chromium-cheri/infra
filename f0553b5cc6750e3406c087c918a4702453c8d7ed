@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2e5a37d6_c09c0abe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-01-23T16:16:02Z",
+      "side": 1,
+      "message": "Could you add an explanation of why you aren\u0027t using the helper library?",
+      "range": {
+        "startLine": 9,
+        "startChar": 53,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e15d15d3_f5fe9f91",
         "filename": "appengine/findit/model/proto/compile_analysis.proto",
         "patchSetId": 5
@@ -85,6 +108,75 @@
       "range": {
         "startLine": 50,
         "startChar": 27,
+        "endLine": 50,
+        "endChar": 45
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b41d414f_4fd63f3f",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-01-23T16:16:02Z",
+      "side": 1,
+      "message": "Shouldn\u0027t method names be lowercase and camel case?",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "697e8817_04a95ad9",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-01-23T16:16:02Z",
+      "side": 1,
+      "message": "Should these be camel case? project_id, dataset_id, etc.",
+      "range": {
+        "startLine": 50,
+        "startChar": 47,
+        "endLine": 50,
+        "endChar": 56
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ff73797_a29d0613",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-01-23T16:16:02Z",
+      "side": 1,
+      "message": "Could you generate the insert ids here so the client doesn\u0027t have to worry about that?",
+      "range": {
+        "startLine": 50,
+        "startChar": 35,
         "endLine": 50,
         "endChar": 45
       },
