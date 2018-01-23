@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e15d15d3_f5fe9f91",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-23T01:11:48Z",
+      "side": 1,
+      "message": "nit: Should it be timestamps? Same for test_analysis.proto if applicable.",
+      "range": {
+        "startLine": 35,
+        "startChar": 27,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48402583_74ebf81d",
+        "filename": "appengine/findit/model/proto/test_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-23T01:11:48Z",
+      "side": 1,
+      "message": "timestamps?",
+      "range": {
+        "startLine": 35,
+        "startChar": 27,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "295215b8_a5b421f2",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-23T01:11:48Z",
+      "side": 1,
+      "message": "10 seems pretty high though.",
+      "range": {
+        "startLine": 19,
+        "startChar": 19,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a16a1c7_a8d456e1",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-23T01:11:48Z",
+      "side": 1,
+      "message": "How about making it a list of tuples (event, insert_id)?",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 45
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c7c5297_e58330d1",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-23T01:11:48Z",
+      "side": 1,
+      "message": "nit: Reports",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc6b562_628f6bc4",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-23T01:11:48Z",
+      "side": 1,
+      "message": "See my previous comments here https://chromium-review.googlesource.com/c/infra/infra/+/875308/1/appengine/findit/services/event_reporting.py#160",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 48
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "819b1682_526834eb",
+        "filename": "appengine/findit/services/test/bigquery_helper_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-23T01:11:48Z",
+      "side": 1,
+      "message": "logic in ReportEventsToBigquery is not verified.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 71
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53a290cb_8022135b",
+        "filename": "appengine/findit/services/test/bigquery_helper_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-23T01:11:48Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be a list?",
+      "range": {
+        "startLine": 47,
+        "startChar": 51,
+        "endLine": 47,
+        "endChar": 58
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
