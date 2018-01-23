@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "31ce8ed7_e2c14d42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-23T17:20:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e5a37d6_c09c0abe",
+      "range": {
+        "startLine": 9,
+        "startChar": 53,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24ca60e1_ee9e06fd",
         "filename": "appengine/findit/model/proto/compile_analysis.proto",
         "patchSetId": 5
@@ -302,6 +326,30 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "3ff73797_a29d0613",
+      "range": {
+        "startLine": 50,
+        "startChar": 35,
+        "endLine": 50,
+        "endChar": 45
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e2c6946_20267081",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-23T17:20:43Z",
+      "side": 1,
+      "message": "Since we can actually determine the uniqueness of an analysis based on it\u0027s database key, it\u0027s simple. Generating a unique id for any given proto might be a trickier question.\n\nIf the intention is to roll this into Katie\u0027s bigquery helper library, that sounds good. We could probably take it in steps though, since we want to get this up and running asap. We can target \u0027general use\u0027 for a later date (maybe when it\u0027s needed).",
+      "parentUuid": "91605ea0_66e02cd2",
       "range": {
         "startLine": 50,
         "startChar": 35,
