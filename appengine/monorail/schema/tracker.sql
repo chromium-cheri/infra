@@ -175,6 +175,7 @@ CREATE TABLE Issue (
   UNIQUE KEY (project_id, local_id),
   INDEX (shard, status_id),
   INDEX (shard, project_id),
+  INDEX (closed, project_id)
 
   FOREIGN KEY (project_id) REFERENCES Project(project_id),
   FOREIGN KEY (reporter_id) REFERENCES User(user_id),

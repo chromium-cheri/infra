@@ -1130,3 +1130,9 @@ ALTER TABLE Issue2FieldValue ADD INDEX (field_id, url_value);
 2017-11-22: Add url_value column to Template2FieldValue table.
 
 ALTER TABLE Template2FieldValue ADD COLUMN url_value VARCHAR(1024);
+
+================================================================
+2018-01-23: Add index on closed column of Issue table to make component/issue
+query faster.
+
+ALTER TABLE Issue ADD INDEX (closed, project_id);
