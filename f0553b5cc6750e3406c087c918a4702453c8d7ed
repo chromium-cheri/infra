@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "24ca60e1_ee9e06fd",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-23T17:08:38Z",
+      "side": 1,
+      "message": "+Chan Li, yesterday we discussed that FindIt probably should think of the builds in the order of commits, not time creation. Build number order is creation order. FWIU when blamelist API is available, FindIt will stop working with build numbers.\n\nIs it possible to make this BQ future-proof now? Can we use commit here and below? Note that it is impossible to delete a BQ column without re-creating an entire table.",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e15d15d3_f5fe9f91",
         "filename": "appengine/findit/model/proto/compile_analysis.proto",
         "patchSetId": 5
@@ -87,6 +110,63 @@
         "startChar": 19,
         "endLine": 19,
         "endChar": 21
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e976dc29_0dd4634f",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-23T17:08:38Z",
+      "side": 1,
+      "message": "both _CreateBigqueryClient and _CLIENT are both internal? Why not inline _CreateBigqueryClient?",
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a2aa4f7_0420b692",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-23T17:08:38Z",
+      "side": 1,
+      "message": "both _CreateBigqueryClient and _CLIENT are both internal? Why not inline _CreateBigqueryClient?",
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22cf5cf2_d0d84057",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-23T17:08:38Z",
+      "side": 1,
+      "message": "nit: this entire file is about BigQuery. Why not just _InsertRequest. Same below.",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 13
       },
       "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -174,6 +254,54 @@
       "writtenOn": "2018-01-23T16:16:02Z",
       "side": 1,
       "message": "Could you generate the insert ids here so the client doesn\u0027t have to worry about that?",
+      "range": {
+        "startLine": 50,
+        "startChar": 35,
+        "endLine": 50,
+        "endChar": 45
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98ba0e66_5146f546",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-23T17:08:38Z",
+      "side": 1,
+      "message": "+1, casing should be consistent across the project",
+      "parentUuid": "697e8817_04a95ad9",
+      "range": {
+        "startLine": 50,
+        "startChar": 47,
+        "endLine": 50,
+        "endChar": 56
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91605ea0_66e02cd2",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-23T17:08:38Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "3ff73797_a29d0613",
       "range": {
         "startLine": 50,
         "startChar": 35,
