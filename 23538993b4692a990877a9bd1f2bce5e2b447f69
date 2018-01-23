@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eee5d10_dfcb79d3",
+        "filename": "appengine/monorail/proto/tracker_pb2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-23T16:40:34Z",
+      "side": 1,
+      "message": "Style: You need two blank lines before each top-level definition.",
+      "revId": "23538993b4692a990877a9bd1f2bce5e2b447f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
