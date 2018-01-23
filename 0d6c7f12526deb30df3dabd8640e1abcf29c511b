@@ -16,6 +16,24 @@
       "revId": "0d6c7f12526deb30df3dabd8640e1abcf29c511b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7290fb39_ea56e025",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-23T18:52:54Z",
+      "side": 0,
+      "message": "Eventually, I think it\u0027s feasible.",
+      "parentUuid": "8f471bdf_a670b41f",
+      "revId": "0d6c7f12526deb30df3dabd8640e1abcf29c511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
