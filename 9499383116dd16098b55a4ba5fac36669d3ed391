@@ -117,6 +117,54 @@
       "revId": "9499383116dd16098b55a4ba5fac36669d3ed391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b373d6c6_918209a8",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1166470
+      },
+      "writtenOn": "2018-01-23T00:48:41Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s what I was looking for.  Although dpranke@ suggested moving the bot to the same waterfall, so I think this is no longer necessary.",
+      "parentUuid": "96c99226_6319d265",
+      "range": {
+        "startLine": 237,
+        "startChar": 4,
+        "endLine": 237,
+        "endChar": 69
+      },
+      "revId": "9499383116dd16098b55a4ba5fac36669d3ed391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c0a780a_1141f048",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1166470
+      },
+      "writtenOn": "2018-01-23T00:48:41Z",
+      "side": 1,
+      "message": "Yes, it\u0027s a property.  done.",
+      "parentUuid": "1b576bda_4ed3b271",
+      "range": {
+        "startLine": 237,
+        "startChar": 49,
+        "endLine": 237,
+        "endChar": 67
+      },
+      "revId": "9499383116dd16098b55a4ba5fac36669d3ed391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
