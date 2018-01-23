@@ -362,6 +362,54 @@
     },
     {
       "key": {
+        "uuid": "22ec5076_cba662f0",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-23T18:09:46Z",
+      "side": 1,
+      "message": "deriving insert id from a database key SGTM.",
+      "parentUuid": "2e2c6946_20267081",
+      "range": {
+        "startLine": 50,
+        "startChar": 35,
+        "endLine": 50,
+        "endChar": 45
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a0cb09_509ddbac",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-23T18:09:46Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "1a16a1c7_a8d456e1",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 45
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c7c5297_e58330d1",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 5
