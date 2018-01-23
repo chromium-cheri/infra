@@ -14,25 +14,31 @@ message TestAnalysisCompletionEvent {
   string step_name = 3;
 
   // Build id which Findit started the analysis at.
-  string detected_build_id = 4;
+  string detected_bbucket_id = 4;
 
   // Build id which broke the test.
-  string culprit_build_id = 5;
+  string culprit_bbucket_id = 5;
+
+  // Build number which Findit started the analysis at.
+  int32 detected_build_number = 6;
+
+  // Build number which broke the test.
+  int32 culprit_build_number = 7;
 
   // Suspects.
-  repeated findit.Culprit suspects = 6;
+  repeated findit.Culprit suspects = 8;
 
   // Culprit responsible.
-  findit.Culprit culprit = 7;
+  findit.Culprit culprit = 9;
 
-  // Collections of relevant timestamps, see findit.proto for more info.
-  findit.AnalysisTimestamp timestamp = 8;
+  // Timestamp for the analysis, see findit.proto for more info.
+  findit.AnalysisTimestamp timestamp = 10;
 
   // The outcome of this analysis, see findit.proto for more info.
-  findit.AnalysisOutcome outcome = 9;
+  repeated findit.AnalysisOutcome outcomes = 11;
 
   // The action taken by Findit, see findit.proto for more info.
-  repeated findit.AnalysisAction actions = 10;
+  repeated findit.AnalysisAction actions = 12;
 
   // Test Analysis specific fields.
 
