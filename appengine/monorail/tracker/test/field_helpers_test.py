@@ -51,6 +51,10 @@ class FieldHelpersTest(unittest.TestCase):
         (label_def.label, label_def.label_docstring, False)
         for label_def in self.config.well_known_labels]
     self.assertEqual(unchanged_labels, parsed.revised_labels)
+    self.assertEqual('', parsed.lenient_states)
+    self.assertEqual('', parsed.strict_states)
+    self.assertEqual('', parsed.approvers)
+    self.assertEqual('', parsed.survey)
 
   def testParseFieldDefRequest_Normal(self):
     post_data = fake.PostData(
@@ -67,7 +71,12 @@ class FieldHelpersTest(unittest.TestCase):
         is_multivalued=['Yes'],
         docstring=['It is just some field'],
         choices=['Hot = Lots of activity\nCold = Not much activity'],
-        applicable_type=['Defect'])
+        applicable_type=['Defect'],
+        lenient_states=['Ready = Ready for review'],
+        strict_states=['Started = Review work started'],
+        approver_names=['approver@chromium.org'],
+        survey=['Are there UX changes?']
+    )
     parsed = field_helpers.ParseFieldDefRequest(post_data, self.config)
     self.assertEqual('somefield', parsed.field_name)
     self.assertEqual('INT_TYPE', parsed.field_type_str)
@@ -93,6 +102,10 @@ class FieldHelpersTest(unittest.TestCase):
         ('somefield-Hot', 'Lots of activity', False),
         ('somefield-Cold', 'Not much activity', False)]
     self.assertEqual(unchanged_labels + new_labels, parsed.revised_labels)
+    self.assertEqual('Ready = Ready for review', parsed.lenient_states)
+    self.assertEqual('Started = Review work started', parsed.strict_states)
+    self.assertEqual('approver@chromium.org', parsed.approvers)
+    self.assertEqual('Are there UX changes?', parsed.survey)
 
   def testParseChoicesIntoWellKnownLabels_NewFieldDef(self):
     choices_text = 'Hot = Lots of activity\nCold = Not much activity'

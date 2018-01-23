@@ -67,6 +67,10 @@ class FieldCreate(servlet.Servlet):
         'initial_notify_on': 0,
         'initial_date_action': 'no_action',
         'well_known_issue_types': well_known_issue_types,
+        'initial_lenient_states': '',
+        'initial_strict_states': '',
+        'initial_approvers': '',
+        'initial_survey': '',
         }
 
   def ProcessFormData(self, mr, post_data):
