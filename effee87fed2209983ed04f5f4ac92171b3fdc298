@@ -45,6 +45,30 @@
       "revId": "effee87fed2209983ed04f5f4ac92171b3fdc298",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04fe24a7_273c0d06",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-23T17:47:24Z",
+      "side": 1,
+      "message": "With the current buildbot API:\n\nwhile build_number \u003e\u003d 0:\n  while build_number \u003e\u003d 0:\n     build \u003d query_build_info(build_number)\n     if build is not 404:\n        yield build\n     build_number -\u003d 1\n\n-------------------\nWith the new build API:\n\nwhile has_more_previous_builds:\n   build_ids \u003d query_previous_build_ids(...)\n   for build_id in build_ids:\n     build \u003d query_build_inf(build_id)\n     yield build",
+      "parentUuid": "d9a79461_13d2c29e",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 28
+      },
+      "revId": "effee87fed2209983ed04f5f4ac92171b3fdc298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
