@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ce962927_7ab20595",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1166470
+      },
+      "writtenOn": "2018-01-24T00:15:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc5b5b4d_06b669b5",
+      "range": {
+        "startLine": 242,
+        "startChar": 9,
+        "endLine": 242,
+        "endChar": 20
+      },
+      "revId": "fbeb06864ff90ea811d2c799ea577cb06e1febc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "616da7cc_aa20cb03",
         "filename": "recipes/recipes/publish_tarball.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "fbeb06864ff90ea811d2c799ea577cb06e1febc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be248cb9_b3d37d0e",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1166470
+      },
+      "writtenOn": "2018-01-24T00:15:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "616da7cc_aa20cb03",
+      "range": {
+        "startLine": 243,
+        "startChar": 41,
+        "endLine": 243,
+        "endChar": 42
+      },
+      "revId": "fbeb06864ff90ea811d2c799ea577cb06e1febc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
