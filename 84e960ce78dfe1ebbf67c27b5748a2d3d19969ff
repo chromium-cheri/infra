@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a4bf5c3_d993096e",
+        "filename": "appengine/monorail/tools/backfill-issue-snapshots.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-24T21:56:01Z",
+      "side": 1,
+      "message": "So, this would select all 800,000+ issues on the site?  I think we need a way to chunk it so that we can specify a start and end issue ID so that we can try smaller operations and resume or redo a range if something goes wrong.  I think there are example of chunking in the other SQL procedures.",
+      "revId": "84e960ce78dfe1ebbf67c27b5748a2d3d19969ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "615b880d_0fcacc3b",
+        "filename": "appengine/monorail/tools/backfill-issue-snapshots.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-24T21:56:01Z",
+      "side": 1,
+      "message": "Can closed be allowed to be NULL?",
+      "revId": "84e960ce78dfe1ebbf67c27b5748a2d3d19969ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "769c7605_16ee08f6",
+        "filename": "appengine/monorail/tools/backfill-issue-snapshots.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-24T21:56:01Z",
+      "side": 1,
+      "message": "This definition of closed would count all reopened issues as closed.  It would be better to do a join with StatusDef and use means_open.",
+      "revId": "84e960ce78dfe1ebbf67c27b5748a2d3d19969ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
