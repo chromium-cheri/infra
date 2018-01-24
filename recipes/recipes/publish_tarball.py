@@ -203,10 +203,11 @@ def RunSteps(api):
       ['touch', api.path['checkout'].join(
           'chrome', 'test', 'data', 'webui', 'i18n_process_css_test.html')])
 
-  api.step('dowload clang sources', [
-      api.path['checkout'].join('tools', 'clang', 'scripts', 'update.py'),
-      '--force-local-build', '--without-android', '--use-system-cmake',
-      '--if-needed', '--gcc-toolchain=/usr', '--skip-build'])
+  if int(version.split('.')[0]) >= 65:
+    api.step('download clang sources', [
+        api.path['checkout'].join('tools', 'clang', 'scripts', 'update.py'),
+        '--force-local-build', '--without-android', '--use-system-cmake',
+        '--if-needed', '--gcc-toolchain=/usr', '--skip-build'])
 
   node_modules_sha_path = api.path['checkout'].join(
       'third_party', 'node', 'node_modules.tar.gz.sha1')
