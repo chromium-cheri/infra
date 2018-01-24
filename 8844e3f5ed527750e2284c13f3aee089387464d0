@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "881f60f1_d78d5742",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-24T01:17:19Z",
+      "side": 1,
+      "message": "should be deleted.",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 0
+      },
+      "revId": "8844e3f5ed527750e2284c13f3aee089387464d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "063b1ff7_5437789b",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-24T01:17:19Z",
+      "side": 1,
+      "message": "This is not correct. The build numbers are still fixed ones (e.g. 10..30), but the API should iterate over the previous N (\u003dentry_limit) builds before the given build_number (30, 20, 19, ..., 2).\n\nAlso add docs for this function as well.",
+      "range": {
+        "startLine": 306,
+        "startChar": 18,
+        "endLine": 306,
+        "endChar": 69
+      },
+      "revId": "8844e3f5ed527750e2284c13f3aee089387464d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
