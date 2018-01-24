@@ -16,6 +16,41 @@
       "revId": "0a611db58fe431f499337839e4491874fc83e888",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "354499d5_b1fb7e72",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-24T21:27:54Z",
+      "side": 1,
+      "message": "When I tried it, it said that it could not drop that index because it was needed for a foreign key.\n\nI tried this locally and it seems to have worked right:\nALTER TABLE ComponentDef ADD INDEX project_id2 (project_id, path);\nALTER TABLE ComponentDef DROP INDEX project_id;",
+      "parentUuid": "c873d644_eaa8d412",
+      "revId": "0a611db58fe431f499337839e4491874fc83e888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "595a65fc_e15ea059",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-24T21:27:54Z",
+      "side": 1,
+      "message": "You can also do a keyword parameter is_deleted\u003dFalse.  That is a little cleaner syntactically.",
+      "revId": "0a611db58fe431f499337839e4491874fc83e888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
