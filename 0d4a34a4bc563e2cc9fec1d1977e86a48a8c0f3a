@@ -16,6 +16,24 @@
       "revId": "0d4a34a4bc563e2cc9fec1d1977e86a48a8c0f3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f75289d_d7b69879",
+        "filename": "appengine/predator/app/common/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-01-24T23:56:38Z",
+      "side": 1,
+      "message": "I think it\u0027s something like suspected cl detection rate per crash_type or per platform",
+      "parentUuid": "3636d288_2ace23d1",
+      "revId": "0d4a34a4bc563e2cc9fec1d1977e86a48a8c0f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
