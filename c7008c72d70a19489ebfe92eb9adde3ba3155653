@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "854d3757_b530af06",
+        "filename": "appengine/monorail/templates/tracker/field-create-page.ezt",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-24T20:58:04Z",
+      "side": 1,
+      "message": "The indentation and line-breaks of this EZT code caused white-space to be in the text area.  You could do it all on one line, or you could move the \"\u003e\" down and the close tag up to be like:\n    \u003e[Initial_lenient_statuses]\u003c/textarea\u003e\nso that the white-space is inside the opening HTML tag.",
+      "revId": "c7008c72d70a19489ebfe92eb9adde3ba3155653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67d718a0_2fe7f3d9",
+        "filename": "appengine/monorail/templates/tracker/field-create-page.ezt",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-24T20:58:04Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "c7008c72d70a19489ebfe92eb9adde3ba3155653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
