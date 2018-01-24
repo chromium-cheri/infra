@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3636d288_2ace23d1",
+        "filename": "appengine/predator/app/common/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2018-01-24T23:51:40Z",
+      "side": 1,
+      "message": "Just so I can make sure we have everything we need here, what are the current plans for graphs/alerts we want to set up based on this?",
+      "revId": "0d4a34a4bc563e2cc9fec1d1977e86a48a8c0f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
