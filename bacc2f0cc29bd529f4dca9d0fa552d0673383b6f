@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75cb46da_e13e1457",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-01-24T01:03:56Z",
+      "side": 1,
+      "message": "Does the order matter here? I would expect project_id to be lower cardinality than closed (though, if closed is nullable then maybe it shouldn\u0027t go first?).",
+      "revId": "bacc2f0cc29bd529f4dca9d0fa552d0673383b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
