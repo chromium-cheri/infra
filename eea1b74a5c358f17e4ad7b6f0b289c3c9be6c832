@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77e175b9_4a5b3457",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-24T21:41:46Z",
+      "side": 1,
+      "message": "No, because closed is still set on an issue that has been reopened.  \nTo be more precise you need to call: \ntracker_helpers.MeansOpenInProject(tracker_bizobj.GetStatus(issue), config)",
+      "revId": "eea1b74a5c358f17e4ad7b6f0b289c3c9be6c832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b55f8e9_12acd994",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-24T21:41:46Z",
+      "side": 1,
+      "message": "Should be % settings.num_logical_shards.",
+      "revId": "eea1b74a5c358f17e4ad7b6f0b289c3c9be6c832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a4e92bd_ab236bde",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-24T21:41:46Z",
+      "side": 1,
+      "message": "Use tracker_bizobj.GetStatus(issue) to also consider the derived status.",
+      "revId": "eea1b74a5c358f17e4ad7b6f0b289c3c9be6c832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eebb6b0_280304cc",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-24T21:41:46Z",
+      "side": 1,
+      "message": "Use tracker_bizobj.GetOwnerId(issue) to consider the derived owner.",
+      "revId": "eea1b74a5c358f17e4ad7b6f0b289c3c9be6c832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "522086f9_b2ec7452",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-24T21:41:46Z",
+      "side": 1,
+      "message": "Use tracker_bizobj.GetLabels(issue) to consider any derived labels.",
+      "revId": "eea1b74a5c358f17e4ad7b6f0b289c3c9be6c832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9964708a_fb7bcafc",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-24T21:41:46Z",
+      "side": 1,
+      "message": "Use tacker_bizobj.GetCcIDs(issue) to consider any derived CCs.",
+      "revId": "eea1b74a5c358f17e4ad7b6f0b289c3c9be6c832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
