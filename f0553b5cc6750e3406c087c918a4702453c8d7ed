@@ -49,6 +49,23 @@
     },
     {
       "key": {
+        "uuid": "2b91fff7_6a10e0d0",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-24T00:12:41Z",
+      "side": 1,
+      "message": "this field rename makes it specific to buildbucket (as opposed to general/univiersal build id) which defeats the purpose of using string here (as opposed to int64). What was the motivation for the rename? \n\nI think it should be either \n\n- `int64 detected_buildbucket_id`, which would make it inconsistent with the current recommendation to use universal string ids\n- `string detected_build_id`, which is a universal build id, like \"buildbucket/cr-buildbucket.appspot.com/1234567890\"",
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24ca60e1_ee9e06fd",
         "filename": "appengine/findit/model/proto/compile_analysis.proto",
         "patchSetId": 5
@@ -117,6 +134,30 @@
       "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "840e0787_b3b8fc21",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-24T00:12:41Z",
+      "side": 1,
+      "message": "i just noticed buildbucket build ids above. If having that is OK, than this field is ok too.",
+      "parentUuid": "886c5505_2ffb63fa",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
