@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c873d644_eaa8d412",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-24T20:44:25Z",
+      "side": 1,
+      "message": "Do you know how to correctly delete this unique constraint? If I do the following:\n\nALTER TABLE ComponentDef DROP INDEX project_id;\n\nIt drops 2 indexes (the unique constraint and another unrelated one).",
+      "revId": "0a611db58fe431f499337839e4491874fc83e888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
