@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "3e41c18f_000be2e9",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-24T02:11:01Z",
+      "side": 1,
+      "message": "I renamed this to *_build_id.",
+      "parentUuid": "2b91fff7_6a10e0d0",
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24ca60e1_ee9e06fd",
         "filename": "appengine/findit/model/proto/compile_analysis.proto",
         "patchSetId": 5
@@ -685,6 +703,30 @@
     },
     {
       "key": {
+        "uuid": "de570ccb_5a3f96c4",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-24T02:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22ec5076_cba662f0",
+      "range": {
+        "startLine": 50,
+        "startChar": 35,
+        "endLine": 50,
+        "endChar": 45
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c7c5297_e58330d1",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 5
@@ -752,6 +794,30 @@
       "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c81add8f_3fb6a3e7",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-24T02:11:01Z",
+      "side": 1,
+      "message": "Addressed the comments I see there.",
+      "parentUuid": "1cc6b562_628f6bc4",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 48
+      },
+      "revId": "f0553b5cc6750e3406c087c918a4702453c8d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
