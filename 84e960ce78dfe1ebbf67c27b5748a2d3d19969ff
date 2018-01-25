@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4f914c9_bd92c9f9",
+        "filename": "appengine/monorail/tools/backfill-issue-snapshots.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-25T23:27:40Z",
+      "side": 1,
+      "message": "Added chunking modeled after backfill-issue-timestamps.sql",
+      "parentUuid": "0a4bf5c3_d993096e",
+      "revId": "84e960ce78dfe1ebbf67c27b5748a2d3d19969ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "615b880d_0fcacc3b",
         "filename": "appengine/monorail/tools/backfill-issue-snapshots.sql",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "094ab641_e2c8331b",
+        "filename": "appengine/monorail/tools/backfill-issue-snapshots.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-25T23:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "615b880d_0fcacc3b",
+      "revId": "84e960ce78dfe1ebbf67c27b5748a2d3d19969ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "769c7605_16ee08f6",
         "filename": "appengine/monorail/tools/backfill-issue-snapshots.sql",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "84e960ce78dfe1ebbf67c27b5748a2d3d19969ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db09b29a_d9728df1",
+        "filename": "appengine/monorail/tools/backfill-issue-snapshots.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-25T23:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "769c7605_16ee08f6",
+      "revId": "84e960ce78dfe1ebbf67c27b5748a2d3d19969ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
