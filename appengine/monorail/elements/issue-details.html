@@ -1,0 +1,40 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/paper-card/paper-card.html">
+
+<dom-module id="issue-details">
+  <template>
+    <style>
+    </style>
+    <paper-card>
+    </paper-card>
+  </template>
+  <script>
+    'use strict';
+
+    /**
+     * `<issue-details>` ....
+     *
+     *   Element description here.
+     *
+     * @customElement
+     * @polymer
+     * @demo
+     */
+    class IssueDetails extends Polymer.Element {
+      static get is() { return 'issue-details'; }
+
+      static get properties() {
+        return {
+          summary: String,
+          description: String,
+          tl: String,
+          pm: String,
+          cc: Array,
+          milestones: String
+        }
+      }
+
+    }
+    customElements.define(IssueDetails.is, IssueDetails);
+  </script>
+<dom-module>

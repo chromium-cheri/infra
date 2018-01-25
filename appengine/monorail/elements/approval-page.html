@@ -1,12 +1,35 @@
 <link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/paper-dialog/paper-dialog.html">
+<link rel="import" href="../bower_components/paper-button/paper-button.html">
+<link rel="import" href="../elements/approval-card.html">
+<link rel="import" href="../elements/issue-details.html">
 
 <dom-module id="approval-page">
   <template>
     <style>
     </style>
+    <issue-details>
+    </issue-details>
     <div>
-      hoppityHop
+      <approval-card team-title="Legal" approval-comments="[[comments]]"
+                     survey-dicts="[[surveyDict]]"></approval-card>
+      <approval-card team-title="Test" approval-comments="[[comments]]"
+                     survey-dicts="[[surveyDict]]"></approval-card>
+      <approval-card team-title="Accessibility" approval-comments="[[comments]]"
+                     survey-dicts="[[surveyDict]]"></approval-card>
+      <approval-card team-title="UI" approval-comments="[[comments]]"
+                     survey-dicts="[[surveyDict]]"></approval-card>
     </div>
+    <!--- add dom-if for permissions -->
+    <paper-dialog>
+      <h2>Edit survey response</h2>
+      <div class="buttons">
+
+        <paper-button dialog-dismiss>Cancel</paper-button>
+        <paper-button dialog-confirm>Save</paper-button>
+      </div>
+    </paper-dialog>
+
   </template>
   <script>
     'use strict';
@@ -17,6 +40,27 @@
       ready() {
         super.ready();
       }
+
+      static get properties() {
+        return {
+          comments: {
+            type: Array,
+            value: ['Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+                    'Pellentesque nec vulputate enim. Vestibulum vitae tempor elementum.',
+                    'ivamus vitae libero vitae nisl hendrerit iaculis sit amet nec lacus.',
+                    'Mauris ornare nec nunc id posuere.'
+            ],
+          },
+          surveyDict: {
+            type: Array,
+            value: [{question: "Question 1?", answer: "Answer 1?"}, {question: "Question 2?", answer: "Answer 2?"}, {question: "What's going on? Just flip the bits!", answer: "Don't ask me as Garfield! This is all his fault."}]
+
+
+
+          },
+        };
+      }
+
     }
     customElements.define(ApprovalPage.is, ApprovalPage);
   </script>
