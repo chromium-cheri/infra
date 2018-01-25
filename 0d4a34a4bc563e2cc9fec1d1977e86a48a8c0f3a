@@ -34,6 +34,24 @@
       "revId": "0d4a34a4bc563e2cc9fec1d1977e86a48a8c0f3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04a3912a_f8b7b0b4",
+        "filename": "appengine/predator/app/common/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2018-01-25T00:08:30Z",
+      "side": 1,
+      "message": "That makes sense. When querying these, is it possible to get the counts for unique values of (crash_type, crash_state, security)? When we mentioned the problem of only tracking the unique values of this I was under the impression we\u0027d just want to avoid creating entries for the repeats.\n\nEither way, I\u0027m not sure that this matters any more after my change to stop sending duplicate issues. Would we ever want to query for any of those 3 values given that?",
+      "parentUuid": "7f75289d_d7b69879",
+      "revId": "0d4a34a4bc563e2cc9fec1d1977e86a48a8c0f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
