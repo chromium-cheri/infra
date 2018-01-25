@@ -1,0 +1,92 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/paper-card/paper-card.html">
+<link rel="import" href="../bower_components/iron-collapse/iron-collapse.html">
+<link rel="import" href="../elements/meta-data.html">
+
+<dom-module id="issue-details">
+  <template>
+    <style>
+      button.link {
+        background: none;
+        border: none;
+        color: grey;
+      }
+      button.link:hover {
+        cursor: pointer;
+        text-decoration: underline;
+      }
+      .card-container {
+        padding: 10px;
+        width: 100%;
+        max-width: 600px;
+        min-width: 300px;
+      }
+      .description {
+        background-color: #E1E2E1;
+        padding: 3px;
+      }
+      paper-card.details {
+        width: 100%;
+        --paper-card-content: { background-color: white; font-size: 85%; };
+        --paper-card-background-color: #40c4ff;
+      }
+    </style>
+    <div class="card-container">
+      <paper-card class="details" heading="[[summary]]">
+        <div class="card-content">
+          <div class="description">
+            <p>[[description]]</p>
+          </div>
+          <meta-data links="[[links]]" strings="[[strings]]" labels="[[labels]]"></meta-data>
+        </div>
+        <div class="card-actions">
+          <button on-click="toggleComments" class="link">Toggle comments</button>
+          <iron-collapse id="collapse" class="comment-section">
+            <template is="dom-repeat" items="[[approvalComments]]">
+              <div class="card-comment">
+                <p>[[item]]
+              </div>
+            </template>
+            <paper-textarea label="Add a comment"></paper-textarea>
+          </iron-collapse>
+        </div>
+      </paper-card>
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    /**
+     * `<issue-details>` ....
+     *
+     *   Element description here.
+     *
+     * @customElement
+     * @polymer
+     * @demo
+     */
+    class IssueDetails extends Polymer.Element {
+      static get is() { return 'issue-details'; }
+
+      static get properties() {
+        return {
+          summary: String,
+          description: String,
+          tl: String,
+          pm: String,
+          cc: Array,
+          milestones: String,
+          strings: Array,
+          labels: Array,
+          links: Array
+        }
+      }
+
+      toggleComments() {
+        this.$.collapse.toggle();
+      }
+
+    }
+    customElements.define(IssueDetails.is, IssueDetails);
+  </script>
+<dom-module>

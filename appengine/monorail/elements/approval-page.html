@@ -1,12 +1,67 @@
 <link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/app-layout/app-header/app-header.html">
+<link rel="import" href="../bower_components/app-layout/app-toolbar/app-toolbar.html">
+<link rel="import" href="../bower_components/paper-dialog/paper-dialog.html">
+<link rel="import" href="../bower_components/paper-button/paper-button.html">
+<link rel="import" href="../bower_components/iron-flex-layout/iron-flex-layout-classes.html">
+<link rel="import" href="../bower_components/iron-media-query/iron-media-query.html">
+<link rel="import" href="../elements/approval-card.html">
+<link rel="import" href="../elements/issue-details.html">
 
 <dom-module id="approval-page">
   <template>
+    <style is="custom-style" include="iron-flex"></style>
     <style>
+      #page {
+        background-color: #f4f4f4;
+        font-family: 'Roboto', 'Noto', sans-serif;
+      }
+      app-header {
+        --app-header-shadow: {
+          box-shadow: inset 0px 5px 2px -3px rgba(0, 0, 0, 0.9);
+        };
+        background-color: #0094cc;
+        color: white;
+      }
+      div[wide-layout] {
+        position: sticky;
+        float: right;
+        left: 700;
+        top: 10px;
+      }
     </style>
-    <div>
-      hoppityHop
+    <iron-media-query query="(min-width: 880px)" query-matches="{{wide}}"></iron-media-query>
+    <div id="page">
+    <app-header reveals>
+      <app-toolbar>
+        <div main-title>Feature Launch Issue</div>
+      </app-toolbar>
+    </app-header>
+    <div wide-layout$="{{wide}}">
+      <issue-details summary="Autofill credit card icons"
+                     description="More detailed description of what this feautre is."
+                     links="[[url_types]]" strings="[[str_types]]" labels="[[enum_types]]">
+      </issue-details>
     </div>
+    <approval-card team-title="Legal"
+                   approval-comments="[[comments]]" survey-dicts="[[surveyDict]]"></approval-card>
+    <approval-card team-title="Test"
+                   approval-comments="[[comments]]" survey-dicts="[[surveyDict]]"></approval-card>
+    <approval-card team-title="Accessibility"
+                   approval-comments="[[comments]]" survey-dicts="[[surveyDict]]"></approval-card>
+    <approval-card team-title="UI"
+                   approval-comments="[[comments]]" survey-dicts="[[surveyDict]]"></approval-card>
+    </div>
+    <!--- add dom-if for permissions -->
+    <paper-dialog>
+      <h2>Edit survey response</h2>
+      <div class="buttons">
+
+        <paper-button dialog-dismiss>Cancel</paper-button>
+        <paper-button dialog-confirm>Save</paper-button>
+      </div>
+    </paper-dialog>
+
   </template>
   <script>
     'use strict';
@@ -17,6 +72,39 @@
       ready() {
         super.ready();
       }
+
+      static get properties() {
+        return {
+          url_types: {
+            type: Array,
+            value: [{name: "DesignDoc", values: ["go/design-doc"]}],
+          },
+          str_types: {
+            type: Array,
+            value: [{name: "RandomString", values: ["useful string"]}],
+          },
+          enum_types: {
+            type: Array,
+            value: [{name: "M-Target", values: ["66-Dev", "66-Beta", "66-Stable"]}, {name: "M-Approved", values: ["66-Dev"]}],
+          },
+          comments: {
+            type: Array,
+            value: ['Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+                    'Pellentesque nec vulputate enim. Vestibulum vitae tempor elementum.',
+                    'ivamus vitae libero vitae nisl hendrerit iaculis sit amet nec lacus.',
+                    'Mauris ornare nec nunc id posuere.'
+            ],
+          },
+          surveyDict: {
+            type: Array,
+            value: [{question: "Question 1?", answer: "Answer 1?"}, {question: "Question 2?", answer: "Answer 2?"}, {question: "What's going on? Just flip the bits!", answer: "Don't ask me as Garfield! This is all his fault."}]
+
+
+
+          },
+        };
+      }
+
     }
     customElements.define(ApprovalPage.is, ApprovalPage);
   </script>
