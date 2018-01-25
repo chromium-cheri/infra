@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "772484be_ab456916",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-25T07:12:13Z",
+      "side": 1,
+      "message": "How about move this function into waterfall/flake/flake_analysis_util.py? Eventually that file needs to move to services/flake_failure/flake_analysis_util.py but that should be a separate CL",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "8eb6ece5b6ea95bf21be1d7df0a3bb911f248009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32677200_3cb9c2fc",
+        "filename": "appengine/findit/services/flake_failure/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-25T07:12:13Z",
+      "side": 1,
+      "message": "maybe not name this the same as waterfall\u0027s swarming_util? This way if something needs to import both there\u0027s no confusion.\n\nIn my change https://chromium-review.googlesource.com/c/infra/infra/+/882462 I introduce a services/flake_failure/run_swarming_util.py that I think can be combined with this file, but that CL is still pending review",
+      "range": {
+        "startLine": 4,
+        "startChar": 1,
+        "endLine": 4,
+        "endChar": 66
+      },
+      "revId": "8eb6ece5b6ea95bf21be1d7df0a3bb911f248009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9fde09d_de0c0a9c",
+        "filename": "appengine/findit/services/monitoring.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-25T07:12:13Z",
+      "side": 1,
+      "message": "seems not used?",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "8eb6ece5b6ea95bf21be1d7df0a3bb911f248009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
