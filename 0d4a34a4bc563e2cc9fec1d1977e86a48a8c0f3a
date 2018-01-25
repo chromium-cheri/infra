@@ -52,6 +52,24 @@
       "revId": "0d4a34a4bc563e2cc9fec1d1977e86a48a8c0f3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b05c4f73_d1e4908c",
+        "filename": "appengine/predator/app/common/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-01-25T00:31:11Z",
+      "side": 1,
+      "message": "We can get the counts for unique values of (crash_type, crash_state, security).\nbut it doesn\u0027t matter any more after clusterfuzz stop sending duplicate issues. so in that case, we don\u0027t want to query it.\n\nI think the main purpose of the metrics is to discover some problems by computing graphs like \u0027suspected cl detection rate per change_type, per job_type, per platform... etc.",
+      "parentUuid": "04a3912a_f8b7b0b4",
+      "revId": "0d4a34a4bc563e2cc9fec1d1977e86a48a8c0f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
