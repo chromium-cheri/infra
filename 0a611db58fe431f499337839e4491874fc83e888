@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "3babee35_70325103",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-25T00:20:16Z",
+      "side": 1,
+      "message": "\u003e Aren\u0027t we trying to drop the index on (project_id, path) and preserve the index \"FOREIGN KEY (project_id) REFERENCES Project(project_id)\"? If I understand correctly, won\u0027t the above two lines to the opposite?\n\nThe DROP command takes the name of the index, which is an identifier separate from the name of the column that is being indexed.  We never specify index names when we create them, so the DB chooses a name that happens to be like the name of the column, which can be pretty confusing.  You can see the exact index names by using SHOW CREATE TABLE ComponentDef.  In this case, the UNIQUE index got the name \"project_id\" first, and then the FOREIGN_KEY index got some long and messy name.",
+      "parentUuid": "a840d965_18a56baa",
+      "revId": "0a611db58fe431f499337839e4491874fc83e888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "595a65fc_e15ea059",
         "filename": "appengine/monorail/services/config_svc.py",
         "patchSetId": 1
