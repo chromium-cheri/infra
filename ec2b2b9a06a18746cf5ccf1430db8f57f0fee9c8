@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2428da34_c6e6b2d0",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-25T00:56:04Z",
+      "side": 1,
+      "message": "does this comment need to be updated?",
+      "range": {
+        "startLine": 321,
+        "startChar": 14,
+        "endLine": 321,
+        "endChar": 40
+      },
+      "revId": "ec2b2b9a06a18746cf5ccf1430db8f57f0fee9c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a514f56a_306cd724",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-25T00:56:04Z",
+      "side": 1,
+      "message": "consider moving this comment into the loop",
+      "range": {
+        "startLine": 276,
+        "startChar": 13,
+        "endLine": 276,
+        "endChar": 22
+      },
+      "revId": "ec2b2b9a06a18746cf5ccf1430db8f57f0fee9c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
