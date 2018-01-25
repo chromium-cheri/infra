@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9353a7c6_83ad71f1",
+        "filename": "appengine/monorail/tools/backfill-issue-snapshots.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-25T23:43:45Z",
+      "side": 1,
+      "message": "Having these progress messages in each of the sub-routines may generate a flood of messages that slows down the whole thing and makes it harder to see what is happening.  The one inside the loop in BackfillIssueSnapshotsChunk() might be enough.",
+      "revId": "24440be6b969af2fc9b9d5140ebaa525e7f55b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3538d181_1c1f6150",
+        "filename": "appengine/monorail/tools/backfill-issue-snapshots.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-25T23:43:45Z",
+      "side": 1,
+      "message": "Rather than use LIMIT and OFFSET, it would probably be saver to use WHERE id \u003e\u003d chunk_offset AND id \u003c chink_offset + chunk_size.  The reason is that the DB can use the primary index to find the first row to consider with those conditions, whereas I don\u0027t think that it can use an index to speed up an OFFSET.  Also, with no ORDER BY clause, you can\u0027t be sure that the overall result will have the issues in the same order, so the ones at a given OFFSET might not be the same between different runs.",
+      "revId": "24440be6b969af2fc9b9d5140ebaa525e7f55b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a533449_585b45a1",
+        "filename": "appengine/monorail/tools/backfill-issue-snapshots.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-25T23:43:45Z",
+      "side": 1,
+      "message": "OK, sure.  You can check replication time by using two Cloud SQL shells to do some simple query on the master and a replica.  E.g., what is the highest ID of a snapshot?  They should give the same answer, if not, wait until they do.",
+      "revId": "24440be6b969af2fc9b9d5140ebaa525e7f55b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
