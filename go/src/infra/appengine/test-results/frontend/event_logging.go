@@ -73,6 +73,11 @@ func createTestResultEvents(c context.Context, f *model.FullResult, p *UploadPar
 			return nil, err
 		}
 
+		rev := ""
+		if f.ChromiumRev != nil {
+			rev = *f.ChromiumRev
+		}
+
 		evt := &gen.TestResultEvent{
 			BuildbotInfo: &gen.BuildbotInfo{
 				MasterName:  p.Master,
@@ -80,13 +85,14 @@ func createTestResultEvents(c context.Context, f *model.FullResult, p *UploadPar
 				BuildNumber: int64(f.BuildNumber),
 			},
 			// TODO: plumb build_id all the way through the test results upload scripts.
-			BuildId:     p.BuildID,
-			Path:        name,
-			TestType:    p.TestType,
-			StepName:    p.StepName,
-			Interrupted: i,
-			StartTime:   startTime,
-			Run:         testRun,
+			BuildId:          p.BuildID,
+			Path:             name,
+			TestType:         p.TestType,
+			StepName:         p.StepName,
+			Interrupted:      i,
+			StartTime:        startTime,
+			Run:              testRun,
+			ChromiumRevision: rev,
 		}
 
 		tres = append(tres, evt)
