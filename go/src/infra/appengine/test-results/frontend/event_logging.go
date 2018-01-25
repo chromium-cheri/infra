@@ -80,13 +80,14 @@ func createTestResultEvents(c context.Context, f *model.FullResult, p *UploadPar
 				BuildNumber: int64(f.BuildNumber),
 			},
 			// TODO: plumb build_id all the way through the test results upload scripts.
-			BuildId:     p.BuildID,
-			Path:        name,
-			TestType:    p.TestType,
-			StepName:    p.StepName,
-			Interrupted: i,
-			StartTime:   startTime,
-			Run:         testRun,
+			BuildId:          p.BuildID,
+			Path:             name,
+			TestType:         p.TestType,
+			StepName:         p.StepName,
+			Interrupted:      i,
+			StartTime:        startTime,
+			Run:              testRun,
+			ChromiumRevision: f.ChromiumRevision,
 		}
 
 		tres = append(tres, evt)
