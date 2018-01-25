@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a0d64ed0_88bbf3ad",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-25T19:23:46Z",
+      "side": 1,
+      "message": "when i recommended to use bucket_name, I forgot about project id.\ni\u0027ve just wrote up go/chops-builder-id\nPTAL, sorry for short notice",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 26
+      },
+      "revId": "0cb49b1ad54fc4e8f1f323bacd792bff263ef9cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8aace5f0_f633c150",
         "filename": "appengine/findit/model/proto/compile_analysis.proto",
         "patchSetId": 9
