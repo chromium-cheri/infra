@@ -7,6 +7,8 @@ It provides functions to:
   * Monitor when try job is triggered.
 """
 
+from urlparse import urlparse
+
 from common import monitoring
 
 
