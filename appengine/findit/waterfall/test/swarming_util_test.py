@@ -3,9 +3,7 @@
 # found in the LICENSE file.
 
 import collections
-from datetime import datetime
 import json
-import logging
 import mock
 import os
 import urllib
@@ -16,8 +14,6 @@ from google.appengine.api.urlfetch_errors import DownloadError
 from google.appengine.api.urlfetch_errors import ConnectionClosedError
 
 from common.findit_http_client import FinditHttpClient
-from common.waterfall import buildbucket_client
-from infra_api_clients import logdog_util
 from libs.http.retry_http_client import RetryHttpClient
 from model.wf_config import FinditConfig
 from waterfall import swarming_util
@@ -177,7 +173,7 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
     }
     task_id = '1'
     url = ('https://chromium-swarm.appspot.com/api/swarming/v1/task/%s/request'
-        % task_id)
+           % task_id)
     self.logged_http_client.SetResponse('get', url,
                                         json.dumps(task_request_json), 200)
 
@@ -216,10 +212,9 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
     request.io_timeout_secs = 3
 
     url = 'https://chromium-swarm.appspot.com/api/swarming/v1/tasks/new'
-    self.logged_http_client.SetResponse('post', url,
-                                        json.dumps({
-                                            'task_id': '1'
-                                        }), 200)
+    self.logged_http_client.SetResponse('post', url, json.dumps({
+        'task_id': '1'
+    }), 200)
 
     expected_task_request_json = {
         'expiration_secs': 72000,
@@ -779,43 +774,6 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
         zlib.decompress(self.http_client._GetData('isolated', 'shard1')))
     self.assertEqual(expected_result, result)
 
-  def testGetSwarmingBotCountsNodimentsions(self):
-    self.assertEqual({}, swarming_util.GetSwarmingBotCounts(None, None))
-
-  @mock.patch.object(
-      swarming_util,
-      'SendRequestToServer',
-      return_value=(None, {
-          'code': 1,
-          'message': 'error'
-      }))
-  def testGetSwarmingBotCountsError(self, _):
-
-    dimensions = {'os': 'OS', 'cpu': 'cpu'}
-    self.assertEqual({},
-                     swarming_util.GetSwarmingBotCounts(dimensions,
-                                                        self.http_client))
-
-  @mock.patch.object(swarming_util, 'SendRequestToServer')
-  def testGetSwarmingBotCounts(self, mock_fn):
-
-    dimensions = {'os': 'OS', 'cpu': 'cpu'}
-
-    content_data = {'count': '10', 'dead': '1', 'quarantined': '0', 'busy': '5'}
-    mock_fn.return_value = (json.dumps(content_data), None)
-
-    expected_counts = {
-        'count': 10,
-        'dead': 1,
-        'quarantined': 0,
-        'busy': 5,
-        'available': 4
-    }
-
-    self.assertEqual(expected_counts,
-                     swarming_util.GetSwarmingBotCounts(dimensions,
-                                                        self.http_client))
-
   def testDimensionsToQueryString(self):
     self.assertEqual(
         swarming_util.DimensionsToQueryString({
@@ -825,66 +783,12 @@ class SwarmingUtilTest(wf_testcase.WaterfallTestCase):
         '?dimensions=bot_id:slave1&dimensions=cpu:x86_64&dimensions=os:Mac',
         # Use Ordered dict to preserve the order of the dimensions.
         swarming_util.DimensionsToQueryString(
-            collections.OrderedDict([('bot_id', 'slave1'), ('cpu', 'x86_64'), (
-                'os', 'Mac')])))
+            collections.OrderedDict([('bot_id', 'slave1'), ('cpu', 'x86_64'),
+                                     ('os', 'Mac')])))
     self.assertEqual(
         '?dimensions=bot_id:slave1&dimensions=cpu:x86_64&dimensions=os:Mac',
         swarming_util.DimensionsToQueryString(
             ['bot_id:slave1', 'cpu:x86_64', 'os:Mac']))
-
-  def testGetETAToStartAnalysisWhenManuallyTriggered(self):
-    mocked_utcnow = datetime.utcnow()
-    self.MockUTCNow(mocked_utcnow)
-    self.assertEqual(mocked_utcnow, swarming_util.GetETAToStartAnalysis(True))
-
-  def testGetETAToStartAnalysisWhenTriggeredOnPSTWeekend(self):
-    # Sunday 1pm in PST, and Sunday 8pm in UTC.
-    mocked_pst_now = datetime(2016, 9, 04, 13, 0, 0, 0)
-    mocked_utc_now = datetime(2016, 9, 04, 20, 0, 0, 0)
-    self.MockUTCNow(mocked_utc_now)
-    with mock.patch('libs.time_util.GetPSTNow') as timezone_func:
-      timezone_func.side_effect = [mocked_pst_now, None]
-      self.assertEqual(mocked_utc_now,
-                       swarming_util.GetETAToStartAnalysis(False))
-
-  def testGetETAToStartAnalysisWhenTriggeredOffPeakHoursOnPSTWeekday(self):
-    # Tuesday 1am in PST, and Tuesday 8am in UTC.
-    mocked_pst_now = datetime(2016, 9, 20, 1, 0, 0, 0)
-    mocked_utc_now = datetime(2016, 9, 20, 8, 0, 0, 0)
-    self.MockUTCNow(mocked_utc_now)
-    with mock.patch('libs.time_util.GetPSTNow') as timezone_func:
-      timezone_func.side_effect = [mocked_pst_now, None]
-      self.assertEqual(mocked_utc_now,
-                       swarming_util.GetETAToStartAnalysis(False))
-
-  def testGetETAToStartAnalysisWhenTriggeredInPeakHoursOnPSTWeekday(self):
-    # Tuesday 12pm in PST, and Tuesday 8pm in UTC.
-    seconds_delay = 10
-    mocked_utc_now = datetime(2016, 9, 21, 20, 0, 0, 0)
-    mocked_pst_now = datetime(2016, 9, 21, 12, 0, 0, 0)
-    mocked_utc_eta = datetime(2016, 9, 22, 2, 0, seconds_delay)
-    self.MockUTCNow(mocked_utc_now)
-    with mock.patch('libs.time_util.GetPSTNow') as (
-        timezone_func), mock.patch('random.randint') as random_func:
-      timezone_func.side_effect = [mocked_pst_now, mocked_utc_eta]
-      random_func.side_effect = [seconds_delay, None]
-      self.assertEqual(mocked_utc_eta,
-                       swarming_util.GetETAToStartAnalysis(False))
-
-  @mock.patch.object(swarming_util, 'GetSwarmingBotCounts')
-  def testCheckBotsAvailability(self, mock_fn):
-    step_metadata = {'dimensions': {'os': 'OS'}}
-
-    mock_fn.return_value = {
-        'count': 20,
-        'dead': 1,
-        'quarantined': 0,
-        'busy': 5,
-        'available': 14
-    }
-
-    self.assertFalse(swarming_util.BotsAvailableForTask(None))
-    self.assertTrue(swarming_util.BotsAvailableForTask(step_metadata))
 
   @mock.patch.object(swarming_util, 'GetIsolatedOutputForTask')
   def testIsTestEnabledWhenDisabled(self, isolate_fn):

@@ -14,9 +14,10 @@ from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from pipelines.delay_pipeline import DelayPipeline
 from services import swarmbot_util
+from services.flake_failure import swarming_util
 from waterfall import build_util
-from waterfall import swarming_util
 from waterfall import waterfall_config
+from waterfall.flake import flake_analysis_util
 from waterfall.flake import flake_constants
 from waterfall.flake import recursive_flake_pipeline
 from waterfall.flake.determine_true_pass_rate_pipeline import (
@@ -92,7 +93,7 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
     self.execute_queued_tasks()
 
   @mock.patch.object(
-      swarming_util,
+      flake_analysis_util,
       'GetETAToStartAnalysis',
       return_value=datetime(2017, 12, 10, 0, 0, 0, 0))
   @mock.patch.object(
@@ -170,7 +171,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(
       waterfall_config,
       'GetCheckFlakeSettings',
-      return_value={'throttle_flake_analyses': True})
+      return_value={
+          'throttle_flake_analyses': True
+      })
   @mock.patch.object(flake_constants, 'BASE_COUNT_DOWN_SECONDS', 0)
   @mock.patch.object(swarming_util, 'BotsAvailableForTask')
   def testRecursiveFlakePipelineWithUpperLowerBoundsThrottled(self, *_):
@@ -226,10 +229,14 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(
       waterfall_config,
       'GetCheckFlakeSettings',
-      return_value={'throttle_flake_analyses': True})
+      return_value={
+          'throttle_flake_analyses': True
+      })
   @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(1, 1, 1))
   @mock.patch.object(
-      swarming_util, 'GetETAToStartAnalysis', return_value=datetime(1, 1, 1))
+      flake_analysis_util,
+      'GetETAToStartAnalysis',
+      return_value=datetime(1, 1, 1))
   @mock.patch.object(swarming_util, 'BotsAvailableForTask', return_value=False)
   @mock.patch.object(FlakeSwarmingTask, 'Get')
   def testRetriesExceedMaxThrottled(self, mock_flake_swarming_task, *_):
@@ -553,7 +560,9 @@ class RecursiveFlakePipelineTest(wf_testcase.WaterfallTestCase):
       build_util, 'FindValidBuildNumberForStepNearby', return_value=100)
   @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(1, 1, 1))
   @mock.patch.object(
-      swarming_util, 'GetETAToStartAnalysis', return_value=datetime(1, 1, 1))
+      flake_analysis_util,
+      'GetETAToStartAnalysis',
+      return_value=datetime(1, 1, 1))
   @mock.patch.object(swarming_util, 'BotsAvailableForTask', return_value=False)
   @mock.patch.object(FlakeSwarmingTask, 'Get')
   def testRetriesExceedMax(self, mock_flake_swarming_task, *_):

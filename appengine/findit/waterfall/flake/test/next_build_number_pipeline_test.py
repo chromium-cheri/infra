@@ -7,12 +7,10 @@ import mock
 from common import constants
 from gae_libs.pipelines import pipeline_handlers
 from libs import analysis_status
-
 from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.flake.master_flake_analysis import DataPoint
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
-
-from waterfall import swarming_util
+from services.flake_failure import swarming_util
 from waterfall.flake import lookback_algorithm
 from waterfall.flake import next_build_number_pipeline
 from waterfall.flake.next_build_number_pipeline import NextBuildNumberPipeline
