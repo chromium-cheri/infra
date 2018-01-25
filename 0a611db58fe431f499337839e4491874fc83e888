@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a840d965_18a56baa",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-25T00:14:16Z",
+      "side": 1,
+      "message": "Ah - I forgot I had turned off foreign key checking for unrelated IssueSnapshot testing.\n\nAren\u0027t we trying to drop the index on (project_id, path) and preserve the index \"FOREIGN KEY (project_id) REFERENCES Project(project_id)\"? If I understand correctly, won\u0027t the above two lines to the opposite?\n\nIf adding a new index with a new name is an option, I\u0027ll implement it that way. Also I forgot to add these changes to schema/tracker.sql, so I\u0027ll do that in the next patch as well.",
+      "parentUuid": "354499d5_b1fb7e72",
+      "revId": "0a611db58fe431f499337839e4491874fc83e888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "595a65fc_e15ea059",
         "filename": "appengine/monorail/services/config_svc.py",
         "patchSetId": 1
@@ -51,6 +69,24 @@
       "revId": "0a611db58fe431f499337839e4491874fc83e888",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7490ac35_f946d22c",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-25T00:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "595a65fc_e15ea059",
+      "revId": "0a611db58fe431f499337839e4491874fc83e888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
