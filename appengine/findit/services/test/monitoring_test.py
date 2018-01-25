@@ -47,3 +47,13 @@ class MonitoringTest(wf_testcase.WaterfallTestCase):
         'builder_name': builder_name
     }
     mock_mo.assert_called_once_with(parameters)
+
+  @mock.patch.object(mo.outgoing_http_errors, 'increment')
+  def testOnConnectionFailed(self, mock_mo):
+    url = 'https://chromium-swarm.appspot.com/api/swarming/v1/tasks/new'
+    monitoring.OnConnectionFailed(url, 'Unknown Exception')
+    parameters = {
+        'host': 'chromium-swarm.appspot.com',
+        'exception': 'Unknown Exception'
+    }
+    mock_mo.assert_called_once_with(parameters)

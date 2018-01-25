@@ -9,8 +9,9 @@ from common import acl
 from common import constants
 from gae_libs.pipelines import pipeline_handlers
 from model.flake.flake_swarming_task import FlakeSwarmingTask
+from services.flake_failure import flake_analysis
+from services.flake_failure import swarming_util
 from waterfall import build_util
-from waterfall import swarming_util
 from waterfall.flake import trigger_flake_swarming_task_service_pipeline
 from waterfall.flake.trigger_flake_swarming_task_service_pipeline import (
     TriggerFlakeSwarmingTaskServicePipeline)
@@ -54,7 +55,9 @@ class TriggerFlakeSwarmingTaskServicePipelineTest(
   @mock.patch.object(build_util, 'GetWaterfallBuildStepLog', return_value={})
   @mock.patch.object(swarming_util, 'BotsAvailableForTask', return_value=False)
   @mock.patch.object(
-      swarming_util, 'GetETAToStartAnalysis', return_value=datetime(2017, 7, 5))
+      flake_analysis,
+      'GetETAToStartAnalysis',
+      return_value=datetime(2017, 7, 5))
   def testScheduleFlakeSwarmingTaskOffPeakHours(self, *_):
     master_name = 'm'
     builder_name = 'b'

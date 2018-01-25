@@ -7,6 +7,8 @@ It provides functions to:
   * Monitor when try job is triggered.
 """
 
+from urlparse import urlparse
+
 from common import monitoring
 
 
@@ -34,4 +36,13 @@ def OnTryJobError(try_job_type, error_dict, master_name, builder_name):
       'error': error_dict.get('message', 'unknown'),
       'master_name': master_name,
       'builder_name': builder_name
+  })
+
+
+def OnConnectionFailed(url, exception_type):
+  host = urlparse(url).hostname
+  assert host
+  monitoring.outgoing_http_errors.increment({
+      'host': host,
+      'exception': exception_type
   })
