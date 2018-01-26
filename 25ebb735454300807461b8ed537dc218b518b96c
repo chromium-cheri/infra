@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "83a2ecd5_3a49dc3d",
+        "filename": "appengine/monorail/features/componentexport.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-01-26T21:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7e80d0f_e2a34c26",
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f726316_397eebc1",
         "filename": "appengine/monorail/features/componentexport.py",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "25ebb735454300807461b8ed537dc218b518b96c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4b35ccc_6b91c776",
+        "filename": "appengine/monorail/features/componentexport.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-01-26T21:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f726316_397eebc1",
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "980b0b84_be82a45b",
+        "filename": "appengine/monorail/features/componentexport.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-01-26T21:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0cb87cb_45d55fa6",
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fb357d7_f691071c",
         "filename": "appengine/monorail/schema/alter-table-log.txt",
         "patchSetId": 8
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "d3de4d79_5f908e64",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-01-26T21:04:54Z",
+      "side": 1,
+      "message": "Yeah, Jason and I had talked about it and this is what we came up with. I agree that it feels like a weird way to do it.\n\nThe issue with grabbing the most recent export is that we don\u0027t want the most recently exported issue, but rather, the latest close time of the most recently exported issues, which isn\u0027t stored in the gcs file. We could read the last issue in the latest file and then read the database to get the close time on that issue, but right now the gcs files\u0027 contents aren\u0027t sorted by close date, so we would need to add that.",
+      "parentUuid": "0fb357d7_f691071c",
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d3729ec_06672dfd",
         "filename": "recipes/recipes/publish_tarball.expected/basic.json",
         "patchSetId": 8
@@ -84,6 +156,24 @@
       "revId": "25ebb735454300807461b8ed537dc218b518b96c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1314c4fd_8b98b1ac",
+        "filename": "recipes/recipes/publish_tarball.expected/basic.json",
+        "patchSetId": 8
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-01-26T21:04:54Z",
+      "side": 1,
+      "message": "Whoops! Nope. Fixed the version... having trouble deleting the file from the cl but it should be identical?",
+      "parentUuid": "9d3729ec_06672dfd",
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
