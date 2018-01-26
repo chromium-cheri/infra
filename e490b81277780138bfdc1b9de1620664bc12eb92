@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5aca2f8e_46e2b716",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-26T01:22:15Z",
+      "side": 1,
+      "message": "Correct, we no longer have a LogForward, but is functionally equivalent to calling PagingLog and reversing the result.\n\nI added a comment above the reversal to clarify.",
+      "parentUuid": "3ba60d3e_99b354ef",
+      "range": {
+        "startLine": 100,
+        "startChar": 12,
+        "endLine": 100,
+        "endChar": 15
+      },
+      "revId": "e490b81277780138bfdc1b9de1620664bc12eb92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ad63c33_204932d7",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "e490b81277780138bfdc1b9de1620664bc12eb92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d56b91b0_aa245525",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-26T01:22:15Z",
+      "side": 1,
+      "message": "Good point. I just changed it to use .GetCommitter() that will not return a nil.",
+      "parentUuid": "5ad63c33_204932d7",
+      "range": {
+        "startLine": 160,
+        "startChar": 37,
+        "endLine": 160,
+        "endChar": 53
+      },
+      "revId": "e490b81277780138bfdc1b9de1620664bc12eb92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
