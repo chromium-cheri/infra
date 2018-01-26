@@ -72,6 +72,23 @@
     },
     {
       "key": {
+        "uuid": "ef48fb7b_178dd753",
+        "filename": "appengine/monorail/features/componentexport.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-01-26T21:25:34Z",
+      "side": 1,
+      "message": "should this be bucket_name + \u0027/component_training_data/\u0027 ?",
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0cb87cb_45d55fa6",
         "filename": "appengine/monorail/features/componentexport.py",
         "patchSetId": 8
@@ -104,6 +121,46 @@
       "revId": "25ebb735454300807461b8ed537dc218b518b96c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b34b87f7_d2afbb03",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-01-26T21:25:34Z",
+      "side": 1,
+      "message": "and",
+      "range": {
+        "startLine": 58,
+        "startChar": 21,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d76244c6_171ab2f5",
+        "filename": "appengine/monorail/queue.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-01-26T21:25:34Z",
+      "side": 1,
+      "message": "once a week? (just checking)",
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
