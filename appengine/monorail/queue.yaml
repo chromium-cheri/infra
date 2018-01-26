@@ -20,3 +20,7 @@ queue:
 - name: spamexport
   rate: 1/d
   max_concurrent_requests: 1
+
+- name: componentexport
+  rate: 1/d
+  max_concurrent_requests: 1
