@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7e80d0f_e2a34c26",
+        "filename": "appengine/monorail/features/componentexport.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-26T19:25:49Z",
+      "side": 1,
+      "message": "Should be 2018",
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f726316_397eebc1",
+        "filename": "appengine/monorail/features/componentexport.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-26T19:25:49Z",
+      "side": 1,
+      "message": "Should have 2 spaces in-between top-level things in a Python file (https://www.python.org/dev/peps/pep-0008/)",
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0cb87cb_45d55fa6",
+        "filename": "appengine/monorail/features/componentexport.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-26T19:25:49Z",
+      "side": 1,
+      "message": "Should use single or double quotes in the file - I think Monorail generally uses single quotes but don\u0027t quote me on that",
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fb357d7_f691071c",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-26T19:25:49Z",
+      "side": 1,
+      "message": "Does this create a table to store only one row? It feels a little weird but the only alternative I can think of is using a file in GCS for coordination, which doesn\u0027t feel super great either.\n\nCould the uploader grab the most recent export from GCS and look at the latest issue id from that?",
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d3729ec_06672dfd",
+        "filename": "recipes/recipes/publish_tarball.expected/basic.json",
+        "patchSetId": 8
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-26T19:25:49Z",
+      "side": 1,
+      "message": "Should this be part of the CL too? (not sure what this does)",
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
