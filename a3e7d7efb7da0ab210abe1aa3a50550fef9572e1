@@ -22,6 +22,30 @@
       "revId": "a3e7d7efb7da0ab210abe1aa3a50550fef9572e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "514c3523_d5b579fa",
+        "filename": "appengine/predator/app/common/monitoring.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-01-26T23:37:03Z",
+      "side": 1,
+      "message": "Yes, we only have these many crash_types.\nhttps://cs.chromium.org/chromium/infra/appengine/predator/analysis/type_enums.py?q\u003dtype_enum\u0026sq\u003dpackage:chromium\u0026l\u003d33",
+      "parentUuid": "dfa0ff4c_123a165b",
+      "range": {
+        "startLine": 41,
+        "startChar": 27,
+        "endLine": 41,
+        "endChar": 41
+      },
+      "revId": "a3e7d7efb7da0ab210abe1aa3a50550fef9572e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
