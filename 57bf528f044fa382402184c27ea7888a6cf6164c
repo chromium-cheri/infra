@@ -70,6 +70,30 @@
       "revId": "57bf528f044fa382402184c27ea7888a6cf6164c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a6279ce_21735856",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-26T01:14:28Z",
+      "side": 1,
+      "message": "We don\u0027t do this on defer because we want to do it for each commit (defer runs only once during the lifetime of the bot).\n\nIf runRules panics, it will be handled in the defer() inside runRules. I have added a metric field to use the short string for the status. (\u0027passed\u0027, \u0027failed\u0027, \u0027pending\u0027, \u0027violation\u0027) so we can filter out panics (they\u0027d be \u0027failed\u0027 for the final retry and \u0027pending\u0027 for the previous attempts)",
+      "parentUuid": "199eb271_1ada142c",
+      "range": {
+        "startLine": 244,
+        "startChar": 57,
+        "endLine": 244,
+        "endChar": 71
+      },
+      "revId": "57bf528f044fa382402184c27ea7888a6cf6164c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
