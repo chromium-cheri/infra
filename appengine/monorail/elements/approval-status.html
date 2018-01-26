@@ -1,0 +1,54 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../elements/meta-data.html">
+
+<dom-module id="approval-status">
+  <template>
+    <style>
+      .light-background {
+        background-color: white;
+      }
+      .slight-padding {
+        padding: 1px 7px;
+      }
+    </style>
+    <div class="light-background slight-padding">
+      <meta-data users="[[users]]" links="[[links]]" labels="[[labels]]">
+      </meta-data>
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    /**
+     * `<approval-status>` ....
+     *
+     *   Element description here.
+     *
+     * @customElement
+     * @polymer
+     * @demo
+     */
+    class ApprovalStatus extends Polymer.Element {
+      static get is() { return 'approval-status'; }
+
+      static get properties() {
+        return {
+          users: {
+            type: Array,
+            value: [{name: "Approver(s)", values: ["approver@chromium.org", "approver-group@chromium.org"]}]
+          },
+          links: {
+            type: Array,
+            value: [{name: "ReadMe", values: ["go/review-process"]}]
+          },
+          labels: {
+            type: Array,
+            value: [{name: "Status", values: ["Approved"]}]
+          },
+        }
+      }
+
+    }
+    customElements.define(ApprovalStatus.is, ApprovalStatus);
+  </script>
+<dom-module>
