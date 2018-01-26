@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "592a5867_7f563746",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-26T23:58:13Z",
+      "side": 1,
+      "message": "Yeah, I agree. Change it back.",
+      "parentUuid": "a733aaf2_24d3f5ec",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 76
+      },
+      "revId": "74a5c90bfce8783e35ee0ef82c3140e556502a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec11ba99_1541b28a",
         "filename": "appengine/findit/services/try_job.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "74a5c90bfce8783e35ee0ef82c3140e556502a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41ed93f9_6bd4dda0",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-01-26T23:58:13Z",
+      "side": 1,
+      "message": "This change is because of formatting... So I\u0027ll just keep it as is.",
+      "parentUuid": "ec11ba99_1541b28a",
+      "range": {
+        "startLine": 747,
+        "startChar": 2,
+        "endLine": 749,
+        "endChar": 39
+      },
+      "revId": "74a5c90bfce8783e35ee0ef82c3140e556502a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
