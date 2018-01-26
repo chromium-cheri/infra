@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2a6bb18a_09d8dd69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-26T19:46:56Z",
+      "side": 1,
+      "message": "Description/solution summary should be added to each CL.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "0d4a34a4bc563e2cc9fec1d1977e86a48a8c0f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3636d288_2ace23d1",
         "filename": "appengine/predator/app/common/monitoring.py",
         "patchSetId": 1
@@ -103,6 +126,29 @@
       "side": 1,
       "message": "I think those information are useful when we only deep into the problem and investigate. So I will keep them :)",
       "parentUuid": "b0e06b28_ec124c2e",
+      "revId": "0d4a34a4bc563e2cc9fec1d1977e86a48a8c0f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50503254_2e0f7f9b",
+        "filename": "appengine/predator/app/common/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-26T19:46:56Z",
+      "side": 1,
+      "message": "How many unique crash state could there be?\n\nAs discussed in the meeting, we might not add it because values of each field should be limited.",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 42
+      },
       "revId": "0d4a34a4bc563e2cc9fec1d1977e86a48a8c0f3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
