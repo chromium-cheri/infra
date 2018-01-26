@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4ecd4c13_825ccf5a",
+        "filename": "appengine/findit/dto/swarming_task_error.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-26T18:35:22Z",
+      "side": 1,
+      "message": "We may consider an enum with these errors in it that this object can refer to?\n\nIf not, mention where the codes come from.",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6235bd3a_93914102",
         "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
         "patchSetId": 4
