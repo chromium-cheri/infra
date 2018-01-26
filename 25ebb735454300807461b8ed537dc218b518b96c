@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7ab183fe_a9f19c99",
+        "filename": "appengine/monorail/features/componentexport.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-01-26T21:45:08Z",
+      "side": 1,
+      "message": "Whoops, yes, forgot to change it back after testing it. Fixed",
+      "parentUuid": "ef48fb7b_178dd753",
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0cb87cb_45d55fa6",
         "filename": "appengine/monorail/features/componentexport.py",
         "patchSetId": 8
@@ -147,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "713e8e53_780e81ba",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-01-26T21:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b34b87f7_d2afbb03",
+      "range": {
+        "startLine": 58,
+        "startChar": 21,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d76244c6_171ab2f5",
         "filename": "appengine/monorail/queue.yaml",
         "patchSetId": 8
@@ -161,6 +203,24 @@
       "revId": "25ebb735454300807461b8ed537dc218b518b96c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8d88f77_f1e84631",
+        "filename": "appengine/monorail/queue.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-01-26T21:45:08Z",
+      "side": 1,
+      "message": "Yes, the queue can\u0027t be set to run weekly like a cron job can, so I was doing a fraction of a day. Though now that I think about it, I\u0027m not confident that this will ensure once per week, so I\u0027m just going to change it to 1/d (since the cron job that calls this only runs once per week anyways, it shouldn\u0027t be a problem.)",
+      "parentUuid": "d76244c6_171ab2f5",
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
