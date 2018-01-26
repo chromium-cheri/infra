@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a733aaf2_24d3f5ec",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-26T23:48:25Z",
+      "side": 1,
+      "message": "is this part necessary? I can understand for the dicts if key is present but the value is set to None, but this seems like a bug in config?",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 76
+      },
+      "revId": "74a5c90bfce8783e35ee0ef82c3140e556502a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec11ba99_1541b28a",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-26T23:48:25Z",
+      "side": 1,
+      "message": "nit: is it expected that urlsafe_try_job_key is ever None? If it\u0027s supposed to be set, how about use assert? else this is fine as is",
+      "range": {
+        "startLine": 747,
+        "startChar": 2,
+        "endLine": 749,
+        "endChar": 39
+      },
+      "revId": "74a5c90bfce8783e35ee0ef82c3140e556502a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
