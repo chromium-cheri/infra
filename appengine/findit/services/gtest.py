@@ -10,6 +10,7 @@ It provides functions to:
 """
 
 import base64
+from collections import defaultdict
 import cStringIO
 
 _PRE_TEST_PREFIX = 'PRE_'
@@ -21,6 +22,8 @@ WRONG_FORMAT_LOG = 'not_in_gtest_result_format'
 # Invalid gtest result error codes.
 # TODO(crbug.com/785463): Use enum for error codes.
 RESULTS_INVALID = 10
+
+_NON_FAILURE_STATUSES = ['SUCCESS', 'SKIPPED', 'UNKNOWN']
 
 
 def RemoveAllPrefixes(test):
@@ -79,7 +82,7 @@ def GetConsistentTestFailureLog(gtest_result):
   Returns:
     A string contains the names of reliable test failures and related
     log content.
-    If gtest_results in gtest json result is 'invalid', we will return
+    If gtest_results_log in gtest json result is 'invalid', we will return
     'invalid' as the result.
     If we find out that all the test failures in this step are flaky, we will
     return 'flaky' as result.
@@ -181,3 +184,66 @@ def DoesTestExist(gtest_result, test_name):
     True if the test exists according to gtest_result, False otherwise.
   """
   return test_name in gtest_result.get('all_tests', [])
+
+
+def IsTestEnabled(test_name, gtest_result):
+  """Returns True if the test is enabled, False otherwise."""
+  # Get the isolated outputs from the test that was just run.
+  all_tests = gtest_result.get('all_tests', [])
+  disabled_tests = gtest_result.get('disabled_tests', [])
+
+  # Check if the analysis' test is disabled in the current build.
+  # If the disabled tests array is empty, we assume the test is enabled.
+  return test_name in all_tests and test_name not in disabled_tests
+
+
+def _MergeListsOfDicts(merged, shard):
+  output = []
+  for i in xrange(max(len(merged), len(shard))):
+    merged_dict = merged[i] if i < len(merged) else {}
+    shard_dict = shard[i] if i < len(shard) else {}
+    output_dict = merged_dict.copy()
+    output_dict.update(shard_dict)
+    output.append(output_dict)
+  return output
+
+
+def GetMergedTestResults(shard_results):
+  """Merges the shards into one.
+
+  Args:
+    shard_results (list): A list of dicts with individual shard results.
+
+  Returns:
+    A dict with the following form:
+    {
+      'all_tests':[
+        'AllForms/FormStructureBrowserTest.DataDrivenHeuristics/0',
+        'AllForms/FormStructureBrowserTest.DataDrivenHeuristics/1',
+        'AllForms/FormStructureBrowserTest.DataDrivenHeuristics/10',
+        ...
+      ]
+      'per_iteration_data':[
+        {
+          'AllForms/FormStructureBrowserTest.DataDrivenHeuristics/109': [
+            {
+              'elapsed_time_ms': 4719,
+              'losless_snippet': true,
+              'output_snippet': '[ RUN      ] run outputs\\n',
+              'output_snippet_base64': 'WyBSVU4gICAgICBdIEFsbEZvcm1zL0Zvcm1T'
+              'status': 'SUCCESS'
+            }
+          ],
+        },
+        ...
+      ]
+    }
+  """
+  merged_results = {'all_tests': set(), 'per_iteration_data': []}
+  for shard_result in shard_results:
+    merged_results['all_tests'].update(shard_result.get('all_tests', []))
+    merged_results['per_iteration_data'] = _MergeListsOfDicts(
+        merged_results['per_iteration_data'],
+        shard_result.get('per_iteration_data', []))
+  merged_results['all_tests'] = sorted(merged_results['all_tests'])
+  return merged_results

@@ -130,3 +130,59 @@ class GtestTest(wf_testcase.WaterfallTestCase):
     }
     self.assertTrue(gtest.DoesTestExist(gtest_result, existing_test_name))
     self.assertFalse(gtest.DoesTestExist(gtest_result, nonexistent_test_name))
+
+  def testIsTestEnabledWhenDisabled(self):
+    test_name = 'test'
+
+    isolate_output = {
+        'all_tests': ['a_test', 'test'],
+        'disabled_tests': [test_name]
+    }
+    self.assertFalse(gtest.IsTestEnabled(test_name, isolate_output))
+
+  def testIsTestEnabledWhenNotInAllTests(self):
+    test_name = 'test'
+    isolate_output = {'all_tests': [], 'disabled_tests': [test_name]}
+    self.assertFalse(gtest.IsTestEnabled(test_name, isolate_output))
+
+  def testIsTestEnabledWhenEnabled(self):
+    test_name = 'test'
+    isolate_output = {'all_tests': ['test'], 'disabled_tests': []}
+    self.assertTrue(gtest.IsTestEnabled(test_name, isolate_output))
+
+  def testGetMergedTestResults(self):
+    shard_results = [{
+        'all_tests': ['test1', 'test2'],
+        'per_iteration_data': [{
+            'test1': [{
+                'output_snippet': '[ RUN ] test1.\\r\\n',
+                'output_snippet_base64': 'WyBSVU4gICAgICBdIEFjY291bnRUcm',
+                'status': 'SUCCESS'
+            }]
+        }]
+    }, {
+        'all_tests': ['test1', 'test2'],
+        'per_iteration_data': [{
+            'test2': [{
+                'output_snippet': '[ RUN ] test2.\\r\\n',
+                'output_snippet_base64': 'WyBSVU4gICAgICBdIEFjY291bnRUcm',
+                'status': 'SUCCESS'
+            }]
+        }]
+    }]
+    expected_result = {
+        'all_tests': ['test1', 'test2'],
+        'per_iteration_data': [{
+            'test1': [{
+                'output_snippet': '[ RUN ] test1.\\r\\n',
+                'output_snippet_base64': 'WyBSVU4gICAgICBdIEFjY291bnRUcm',
+                'status': 'SUCCESS'
+            }],
+            'test2': [{
+                'output_snippet': '[ RUN ] test2.\\r\\n',
+                'output_snippet_base64': 'WyBSVU4gICAgICBdIEFjY291bnRUcm',
+                'status': 'SUCCESS'
+            }]
+        }]
+    }
+    self.assertEqual(expected_result, gtest.GetMergedTestResults(shard_results))
