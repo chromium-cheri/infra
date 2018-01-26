@@ -19,6 +19,7 @@ Most of the documentation relates to
 * [Logging](../infra_libs/logs/README.md)
 * [Flags](flags.md)
 * [Buildbot master authentication to Cloud Endpoints](master_auth.md)
+* [Front-end development](front_end.md)
 
 TBD:
 
