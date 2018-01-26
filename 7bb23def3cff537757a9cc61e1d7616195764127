@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "832a9e8e_1eae05d2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-26T23:01:04Z",
+      "side": 1,
+      "message": "This should be safe for most cases, but there is still a risk to miss some commits in this corner case:\n7000 commits are landed within the scan window, this call only return 6000 commits, the 1000 commits starting from last_scanned_commit are skipped.\n\nWorkaround: add an assertion that the oldest commit of the returned list has the last scanned commit as one of its parent.",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 52
+      },
+      "revId": "7bb23def3cff537757a9cc61e1d7616195764127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
