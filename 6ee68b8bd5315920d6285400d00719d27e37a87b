@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6235bd3a_93914102",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-26T18:32:42Z",
+      "side": 1,
+      "message": "So is this a placeholder for the existing pipeline, which is planned to be moved to a service?\n\nWhy not just call the existing pipeline and put a TODO by the call?",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 43
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a534577_d916ed2a",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-26T18:32:42Z",
+      "side": 1,
+      "message": "Do you get a warning if you leave this out? I though the parameters arg was expected.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 75
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdc784a1_b274e1c8",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-26T18:32:42Z",
+      "side": 1,
+      "message": "Use the variable you set in the line above.",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 66,
+        "endChar": 62
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1e5d642_d73cc627",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-26T18:32:42Z",
+      "side": 1,
+      "message": "What happens if something happens upstream and this isn\u0027t set? This was the cause some looping we saw.",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4de539ae_9a7b9b35",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-26T18:32:42Z",
+      "side": 1,
+      "message": "Delete the else and move this before the if. I think it\u0027s better to consider these \u0027default values\u0027 rather than another case.",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31321e05_e4f12456",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-26T18:32:42Z",
+      "side": 1,
+      "message": "We should consider using .format for new code as it\u0027s much more powerful and generally the preferred method moving forward.\n\nHere\u0027s an example of a good feature of it: https://stackoverflow.com/questions/3228865/how-do-i-format-a-number-with-a-variable-number-of-digits-in-python/3228928#3228928",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 97,
+        "endChar": 50
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03ee62e1_829d7d03",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-26T18:32:42Z",
+      "side": 1,
+      "message": "Mention the bug again here to replace with a service level function.",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 41
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7f5f16d_0514548b",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-26T18:32:42Z",
+      "side": 1,
+      "message": "If this pipeline is just for testing -- move it to the testing code",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 51
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
