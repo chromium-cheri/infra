@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "43d4923b_a1694d0a",
+        "filename": "appengine/findit/dto/swarming_task_error.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-26T20:46:08Z",
+      "side": 1,
+      "message": "Good idea, added a comment these are from swarming_util.py",
+      "parentUuid": "4ecd4c13_825ccf5a",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6235bd3a_93914102",
         "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-26T18:32:42Z",
       "side": 1,
       "message": "So is this a placeholder for the existing pipeline, which is planned to be moved to a service?\n\nWhy not just call the existing pipeline and put a TODO by the call?",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 43
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec11ec11_1d6c1701",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-26T20:46:08Z",
+      "side": 1,
+      "message": "Yeah that an be done, but the existing pipeline doesn\u0027t have the input object style that we\u0027re moving towards which this one will. I think the resulting service call will still need to be wrapped in a pipeline since the results aren\u0027t available until RunFlakeSwarmingTaskPipeline finishes afaik)",
+      "parentUuid": "6235bd3a_93914102",
       "range": {
         "startLine": 33,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0df812e4_1eba92b2",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-26T20:46:08Z",
+      "side": 1,
+      "message": "copy paste fail :)",
+      "parentUuid": "7a534577_d916ed2a",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 75
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdc784a1_b274e1c8",
         "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a87b059d_0de94826",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-26T20:46:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdc784a1_b274e1c8",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 66,
+        "endChar": 62
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1e5d642_d73cc627",
         "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
         "patchSetId": 4
@@ -105,6 +201,30 @@
       "writtenOn": "2018-01-26T18:32:42Z",
       "side": 1,
       "message": "What happens if something happens upstream and this isn\u0027t set? This was the cause some looping we saw.",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cfe981d_2b51db65",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-26T20:46:08Z",
+      "side": 1,
+      "message": "This should only ever be explicitly set to None for the first call to DTPR, in which case because there hasn\u0027t been a swarming task run yet, then every subsequent call should have this value set in line 139 which I don\u0027t think should ever be None. I don\u0027t think it\u0027s possible for this to be None on the subsequent calls as RunFlakeSwarmingTaskPipeline should always return an explicitly populated RunFlakeSwarmingTaskOutput",
+      "parentUuid": "d1e5d642_d73cc627",
       "range": {
         "startLine": 74,
         "startChar": 7,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "d6fb4cb7_52b7147d",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-26T20:46:08Z",
+      "side": 1,
+      "message": "I kind of feel this looks cleaner visually, rather than \u0027default_values\u0027 it explicitly sets them as \u0027first-run\u0027 values, which I think the if-else statement makes it more obvious that\u0027s what\u0027s happening, rather than values being overridden. wdys?",
+      "parentUuid": "4de539ae_9a7b9b35",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31321e05_e4f12456",
         "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
         "patchSetId": 4
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "0af2d983_8b060d6e",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-26T20:46:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31321e05_e4f12456",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 97,
+        "endChar": 50
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03ee62e1_829d7d03",
         "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
         "patchSetId": 4
@@ -174,6 +342,30 @@
       "writtenOn": "2018-01-26T18:32:42Z",
       "side": 1,
       "message": "Mention the bug again here to replace with a service level function.",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 41
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "601ae78d_b02df094",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-26T20:46:08Z",
+      "side": 1,
+      "message": "I actually plan to keep this one as-is, my understanding is that because update_flake_data_points_input isn\u0027t available yet we can\u0027t call the service directly in this context, so it needs to be wrapped in a pipeline as defined in line 33",
+      "parentUuid": "03ee62e1_829d7d03",
       "range": {
         "startLine": 142,
         "startChar": 6,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "109e5c98_33c10eb4",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-26T20:46:08Z",
+      "side": 1,
+      "message": "Perhaps my wording is off, but this pipeline needs to exist here to make the overall pipeline testable due to mocking. We want to verify the recursive call to DetermineTruePassRatePipleine gets called with certain parameters, which we do using the MockGeneratorPipeline. However if pass DetermineTruePassRatePipeline as-is to that mocking function, the whole pipeline gets mocked and the other pipelines don\u0027t get called. Does that make sense, or is there a better way to do this?",
+      "parentUuid": "a7f5f16d_0514548b",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 51
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d76a8f7b_8538ad13",
         "filename": "appengine/findit/services/flake_failure/run_swarming_util.py",
         "patchSetId": 4
@@ -229,6 +445,30 @@
       "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2378125b_0fbb349c",
+        "filename": "appengine/findit/services/flake_failure/run_swarming_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-26T20:46:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d76a8f7b_8538ad13",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 4
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
