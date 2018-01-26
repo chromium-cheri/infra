@@ -224,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "dbb0bd9e_f9e15647",
+        "filename": "appengine/monorail/queue.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-01-26T22:03:01Z",
+      "side": 1,
+      "message": "Ok the cron job is already set to run only once a week: https://chromium-review.googlesource.com/c/infra/infra/+/874598/8/appengine/monorail/cron.yaml#43\n\nThese settings are about the worker queue tasks created by the cron task.\n\nThe rate: line here is to set a limit on the maximum number of worker queue requests per unit of time.  Once a week is probably fine since that\u0027s all we expect, but a higher limit like 1/h or 1/d is probably fine too.\n\nAnd retries! Because sometimes tasks fail. Please add a couple of lines to limit those:\n\n  retry_parameters:\n    task_retry_limit: 6\n    task_age_limit: 24h\n    min_backoff_seconds: 60\n\nThat way it just gives up after a day in the worst case.",
+      "parentUuid": "e8d88f77_f1e84631",
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fb357d7_f691071c",
         "filename": "appengine/monorail/schema/alter-table-log.txt",
         "patchSetId": 8
