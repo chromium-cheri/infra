@@ -88,6 +88,24 @@
       "revId": "0d4a34a4bc563e2cc9fec1d1977e86a48a8c0f3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91b5749c_a6a6fc91",
+        "filename": "appengine/predator/app/common/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-01-26T19:33:45Z",
+      "side": 1,
+      "message": "I think those information are useful when we only deep into the problem and investigate. So I will keep them :)",
+      "parentUuid": "b0e06b28_ec124c2e",
+      "revId": "0d4a34a4bc563e2cc9fec1d1977e86a48a8c0f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
