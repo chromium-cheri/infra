@@ -49,6 +49,23 @@
     },
     {
       "key": {
+        "uuid": "34d691e8_dd49658f",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-26T21:12:04Z",
+      "side": 1,
+      "message": "We should rename this to FindApproximatePassRatePipeline, now or later. Totally optional, but since this is new code, might be useful to disambiguate between the old one if we plan to do it anyway.",
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6235bd3a_93914102",
         "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
         "patchSetId": 4
@@ -93,6 +110,30 @@
       "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdc0e417_5dd103c3",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-26T21:12:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec11ec11_1d6c1701",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 43
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -237,6 +278,30 @@
     },
     {
       "key": {
+        "uuid": "03331f3f_a8187c96",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-26T21:12:04Z",
+      "side": 1,
+      "message": "Fair enough, mind putting some asserts where you see fit either here or where you set the inpur parameter?",
+      "parentUuid": "1cfe981d_2b51db65",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4de539ae_9a7b9b35",
         "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
         "patchSetId": 4
@@ -281,6 +346,30 @@
       "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "797154ca_1c378eed",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-26T21:12:04Z",
+      "side": 1,
+      "message": "fair enough",
+      "parentUuid": "d6fb4cb7_52b7147d",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -378,6 +467,30 @@
     },
     {
       "key": {
+        "uuid": "1c53bf23_b1c695b0",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-26T21:12:04Z",
+      "side": 1,
+      "message": "good point",
+      "parentUuid": "601ae78d_b02df094",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 41
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7f5f16d_0514548b",
         "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
         "patchSetId": 4
@@ -413,6 +526,30 @@
       "side": 1,
       "message": "Perhaps my wording is off, but this pipeline needs to exist here to make the overall pipeline testable due to mocking. We want to verify the recursive call to DetermineTruePassRatePipleine gets called with certain parameters, which we do using the MockGeneratorPipeline. However if pass DetermineTruePassRatePipeline as-is to that mocking function, the whole pipeline gets mocked and the other pipelines don\u0027t get called. Does that make sense, or is there a better way to do this?",
       "parentUuid": "a7f5f16d_0514548b",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 51
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95d18a53_49f26356",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-26T21:12:04Z",
+      "side": 1,
+      "message": "Maybe I\u0027 misunderstanding. \n\nIs your intention to use this for all calls to DetermineTruePassRatePipeline?\nIf so I\u0027d say this is a problem, and we should find a way to fix this.\n\nIf your intention is to use this for testing the recursive behavior of the pipeline in testing code, I\u0027d say this is probably a good idea. My only suggestion is to consider this pipeline a mock pipeline, and to define it in determine_true_pass_rate_pipeline_test.py",
+      "parentUuid": "109e5c98_33c10eb4",
       "range": {
         "startLine": 161,
         "startChar": 0,
