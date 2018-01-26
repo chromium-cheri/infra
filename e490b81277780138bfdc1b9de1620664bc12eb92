@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ba60d3e_99b354ef",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-26T00:59:01Z",
+      "side": 1,
+      "message": "In the original code, the returned commits are right after this revision.\nWith the new code, is the still true but in different order (so that we are adding #116-117 for reversing)?",
+      "range": {
+        "startLine": 100,
+        "startChar": 12,
+        "endLine": 100,
+        "endChar": 15
+      },
+      "revId": "e490b81277780138bfdc1b9de1620664bc12eb92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ad63c33_204932d7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-26T00:59:01Z",
+      "side": 1,
+      "message": "Do we need to do the same as #143 above?",
+      "range": {
+        "startLine": 160,
+        "startChar": 37,
+        "endLine": 160,
+        "endChar": 53
+      },
+      "revId": "e490b81277780138bfdc1b9de1620664bc12eb92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
