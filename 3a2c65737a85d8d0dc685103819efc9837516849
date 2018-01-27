@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "03006ff5_a59c67a6",
+        "filename": "doc/front_end.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-27T01:57:04Z",
+      "side": 1,
+      "message": "I figured individual services could define a superset of these browsers/platforms to support. Does that sound reasonable?",
+      "parentUuid": "38bd59b7_81a0350a",
+      "revId": "3a2c65737a85d8d0dc685103819efc9837516849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b3809d1_4e8aef6a",
         "filename": "doc/front_end.md",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-01-26T23:43:45Z",
       "side": 1,
       "message": "macOS + iOS?",
+      "revId": "3a2c65737a85d8d0dc685103819efc9837516849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10532fe6_13b5faf8",
+        "filename": "doc/front_end.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-27T01:57:04Z",
+      "side": 1,
+      "message": "Adding this suggestion to the line but it might raise more questions i.e. do we support Firefox and Edge on Android?",
+      "parentUuid": "5b3809d1_4e8aef6a",
       "revId": "3a2c65737a85d8d0dc685103819efc9837516849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
