@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1b5d588_b845d71b",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-27T00:07:38Z",
+      "side": 1,
+      "message": "You can remove `delimiter\u003d\u0027,\u0027, quotechar\u003d\u0027\"\u0027` since they\u0027re the default parameters for csv.writer (that would be my vote but I could be convinced otherwise).",
+      "revId": "b215abb69a10dbc74062caa1196934627b265f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0356e17b_a9ded2cb",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-27T00:07:38Z",
+      "side": 1,
+      "message": "For consistency I think this should be named closed_index_table",
+      "revId": "b215abb69a10dbc74062caa1196934627b265f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fd23605_938ad489",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-27T00:07:38Z",
+      "side": 1,
+      "message": "Is the component predictor only for /p/chromium? If that\u0027s the case I think it\u0027d be clearer if there was a constant COMPONENT_PREDICTOR_PROJECT \u003d 16.",
+      "revId": "b215abb69a10dbc74062caa1196934627b265f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1068e895_b7912a10",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-27T00:07:38Z",
+      "side": 1,
+      "message": "This might break in dev mode if there are fewer than 5000 issues in the local database (I don\u0027t think that means anything should be changed, although maybe you could add a comment.",
+      "revId": "b215abb69a10dbc74062caa1196934627b265f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa0d677_f4af009d",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-27T00:07:38Z",
+      "side": 1,
+      "message": "I think this would be clearer if it were \"issue_ids\"",
+      "revId": "b215abb69a10dbc74062caa1196934627b265f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a858e55_7d72924d",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-27T00:07:38Z",
+      "side": 1,
+      "message": "Does this shard_id control which database this is talking to or does it act like a WHERE clause and only select issues where Issue.shard_id \u003d shard_id?",
+      "revId": "b215abb69a10dbc74062caa1196934627b265f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e4d358b_171f4d6a",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-27T00:07:38Z",
+      "side": 1,
+      "message": "If this is a list of tuples you could do:\n\nfor issue_id, component_id in components:",
+      "revId": "b215abb69a10dbc74062caa1196934627b265f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e11e0c3c_3ac26200",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-27T00:07:38Z",
+      "side": 1,
+      "message": "Does this mean all training data is lowercased? Would case ever come in useful as a feature?",
+      "revId": "b215abb69a10dbc74062caa1196934627b265f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f558f52_c893cae7",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-27T00:07:38Z",
+      "side": 1,
+      "message": "Double quotes",
+      "revId": "b215abb69a10dbc74062caa1196934627b265f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

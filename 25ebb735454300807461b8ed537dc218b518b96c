@@ -295,6 +295,24 @@
     },
     {
       "key": {
+        "uuid": "8b08f130_b720d202",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-01-27T00:07:38Z",
+      "side": 1,
+      "message": "Got it, thanks for the explanation",
+      "parentUuid": "d3de4d79_5f908e64",
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d3729ec_06672dfd",
         "filename": "recipes/recipes/publish_tarball.expected/basic.json",
         "patchSetId": 8
