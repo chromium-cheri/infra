@@ -9,7 +9,7 @@ Most of the documentation relates to
 * [Using the infra.git repository](usage.md)
 * [Deployment of infra.git services](deployment.md)
 
-## Contributer's Guides
+## Contributor's Guides
 
 * [Contributing to infra.git](contributing.md)
 * [Creating AppEngine
