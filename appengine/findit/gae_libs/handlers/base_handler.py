@@ -188,7 +188,8 @@ class BaseHandler(webapp2.RequestHandler):
         return_code = result.get('return_code', 200)
         cache_expiry = result.get('cache_expiry', None)
     except Exception as e:
-      logging.exception(e)
+      if 'GoogleSecurityScanner' not in self.request.headers.get('user-agent'):
+        logging.exception(e)
 
       template = 'error.html'
       data = {'error_message': 'An internal error occurred.'}
