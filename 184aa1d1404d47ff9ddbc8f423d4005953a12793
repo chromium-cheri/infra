@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50e110bf_80a3f829",
+        "filename": "appengine/findit/services/test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-29T21:54:11Z",
+      "side": 1,
+      "message": "This could be further split.\n\noutput.json is part of test results instead of something related to Swarming or Isolate.\nYou may add a TODO here.\n\nOriginally I was planning to add those conceptional modules, but I\u0027d mention it here and leave it to you to make the change as it is closely related to your work.\n\n1. test-results: hide the difference between gtest and the other json format as used by webkit layout test. Its interface includes:\n   * given a master/builder/build# and step name, return the test results\n   * Returned test results would include all the details about test execution -- each iteration.\n   * caller code knows nothing about the output.json file and its format.\n   * Internally, we could use some heuristics to tell which format the test result is in. Example for gtest: https://cs.chromium.org/chromium/infra/appengine/findit/waterfall/flake/step_mapper.py?sq\u003dpackage:chromium\u0026dr\u0026l\u003d134\n   * Each format will have a different impl for parser, but their interface should stay the same expect that some info is not available -- test execution time for webkit layout test, etc.\n\nYou may talk to Sean on this as well to get some input. There is an effort to unify test-results.\n\n2. Swarming: serve as a client of existing APIs on Swarming server. Only knows about isolated input and output sha1, but nothing beyond that about Isolate.\n   * list Swarming tasks of a given master/builder/build# (optionally step-name, etc)\n   * trigger a new Swarming task with a set of parameters\n   * read info of a given Swarming task\n\n3. Isolate: serve as a client of existing APIs on Isolate server\n   * Read content of a file as defined by a given isolated sha1.\n   * Knows nothing about the content of the file.\n\n\nThe above are the rough ideas about the border between those modules, and there might be some more fine-grained stuff to map out.\nIf needed, we could also create new clients (leaving swarming_util.py untouched) and switch existing code to the new clients in multiple steps/CLs instead of a huge CL.",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 34
+      },
+      "revId": "184aa1d1404d47ff9ddbc8f423d4005953a12793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7d375d5_4bbeab87",
+        "filename": "appengine/findit/services/test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-29T21:54:11Z",
+      "side": 1,
+      "message": "Better hide away step name from test result. See my comment above regarding test-results.",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "184aa1d1404d47ff9ddbc8f423d4005953a12793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
