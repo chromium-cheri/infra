@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "0c27fdd7_aab8d0a2",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-29T09:09:50Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "91738b05_b09e6bd4",
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6235bd3a_93914102",
         "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
         "patchSetId": 4
@@ -649,6 +667,30 @@
       "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0de846e_7a2d4801",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-29T09:09:50Z",
+      "side": 1,
+      "message": "I think your approach is valid, and you make good points here. I was just saying it might be better if the wrapper pipeline code lives in the test itself? If it\u0027s do-able, I think it\u0027s something to consider. Other than that, as long as there\u0027s a comment \u0027only for testing\u0027 sgtm.",
+      "parentUuid": "615a7a3b_23fca737",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 51
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
