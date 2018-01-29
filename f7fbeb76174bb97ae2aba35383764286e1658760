@@ -16,6 +16,24 @@
       "revId": "f7fbeb76174bb97ae2aba35383764286e1658760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b6a2c28_7b57728c",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-01-29T22:44:13Z",
+      "side": 1,
+      "message": "I was wondering about this -- might it ever be intentional to have no whitelisted groups, i.e. in order to disable actual analysis for some project while keeping polling for that project?\n\nIf it might be intentional, then I would think this could even be Debug-level logging. But if that\u0027s not likely to ever be a normal circumstance, then Error seems reasonable to me.",
+      "parentUuid": "18a397a8_deec51fa",
+      "revId": "f7fbeb76174bb97ae2aba35383764286e1658760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
