@@ -42,9 +42,9 @@ from model.wf_failure_group import WfFailureGroup
 from model.wf_try_job import WfTryJob
 from model.wf_try_bot_cache import WfTryBotCache
 from model.wf_try_job_data import WfTryJobData
-from services import gtest
 from services import monitoring
 from services import swarmbot_util
+from services import test_results
 from waterfall import buildbot
 from waterfall import build_util
 from waterfall import waterfall_config
@@ -89,13 +89,13 @@ def _GetSuspectedCLsWithFailures(heuristic_result):
       for test in failure['tests']:
         for suspected_cl in test.get('suspected_cls') or []:
           suspected_cls_with_failures.append([
-              gtest.RemovePlatformFromStepName(failure['step_name']),
+              test_results.RemovePlatformFromStepName(failure['step_name']),
               suspected_cl['revision'], test['test_name']
           ])
     else:
       for suspected_cl in failure['suspected_cls']:
         suspected_cls_with_failures.append([
-            gtest.RemovePlatformFromStepName(failure['step_name']),
+            test_results.RemovePlatformFromStepName(failure['step_name']),
             suspected_cl['revision'], None
         ])
 

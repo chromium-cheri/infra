@@ -13,11 +13,10 @@ import base64
 from collections import defaultdict
 import cStringIO
 
+from services import non_reliable_failure_logs
+
 _PRE_TEST_PREFIX = 'PRE_'
 _STEP_NAME_SEPARATOR = ' on '
-INVALID_FAILURE_LOG = 'invalid'
-FLAKY_FAILURE_LOG = 'flaky'
-WRONG_FORMAT_LOG = 'not_in_gtest_result_format'
 
 # Invalid gtest result error codes.
 # TODO(crbug.com/785463): Use enum for error codes.
@@ -74,7 +73,7 @@ def ConcatenateTestLog(string1, string2):
 
 
 def GetConsistentTestFailureLog(gtest_result):
-  """Analyze the archived gtest json results and extract reliable failures.
+  """Analyzes the archived gtest json results and extract reliable failures.
 
   Args:
     gtest_result (dict): A JSON file for failed step log.
@@ -89,7 +88,7 @@ def GetConsistentTestFailureLog(gtest_result):
   """
 
   if not gtest_result.get('per_iteration_data'):
-    return WRONG_FORMAT_LOG
+    return non_reliable_failure_logs.WRONG_FORMAT_LOG
 
   sio = cStringIO.StringIO()
   for iteration in gtest_result['per_iteration_data']:
@@ -110,7 +109,7 @@ def GetConsistentTestFailureLog(gtest_result):
   sio.close()
 
   if not failed_test_log:
-    return FLAKY_FAILURE_LOG
+    return non_reliable_failure_logs.FLAKY_FAILURE_LOG
 
   return failed_test_log
 
@@ -127,7 +126,7 @@ def RemovePlatformFromStepName(step_name):
   return step_name.split(_STEP_NAME_SEPARATOR)[0]
 
 
-def CheckGtestOutputIsValid(gtest_result):
+def CheckTestOutputIsValid(gtest_result):
   """Determines if the output of a gtest result is usable.
 
     1. per_iteration_data must exist and be non-empty.
@@ -249,3 +248,76 @@ def GetMergedTestResults(shard_results):
         shard_result.get('per_iteration_data', []))
   merged_results['all_tests'] = sorted(merged_results['all_tests'])
   return merged_results
+
+
+def IsTestResultsValid(test_results_log):
+  return (test_results_log and test_results_log.get('per_iteration_data') and
+          test_results_log['per_iteration_data'] !=
+          non_reliable_failure_logs.INVALID_FAILURE_LOG)
+
+
+def GetFailedTestsInformation(test_results_log):
+  """Parses the json data to get all the reliable failures' information."""
+  failed_test_log = {}
+  reliable_failed_tests = {}
+
+  for iteration in test_results_log.get('per_iteration_data'):
+    for test_name in iteration.keys():
+      is_reliable_failure = True
+
+      if (any(test['status'] in _NON_FAILURE_STATUSES
+              for test in iteration[test_name])):
+        # Ignore the test if any of the attempts didn't fail.
+        # If a test is skipped, that means it was not run at all.
+        # Treats it as success since the status cannot be determined.
+        is_reliable_failure = False
+
+      if is_reliable_failure:
+        # Stores the output to the step's log_data later.
+        failed_test_log[test_name] = ''
+        for test in iteration[test_name]:
+          failed_test_log[test_name] = ConcatenateTestLog(
+              failed_test_log[test_name], test.get('output_snippet_base64', ''))
+        reliable_failed_tests[test_name] = RemoveAllPrefixes(test_name)
+
+  return failed_test_log, reliable_failed_tests
+
+
+def IsStepSupported(test_results_log):
+  """Checks if the log can be parsed by gtest."""
+  return (isinstance(test_results_log, dict) and
+          isinstance(test_results_log.get('all_tests'), list) and
+          isinstance(test_results_log.get('per_iteration_data'), list) and all(
+              isinstance(i, dict)
+              for i in test_results_log.get('per_iteration_data')))
+
+
+def IsTaskHasUsefulResult(test_results_log):
+  """Checks if the log contains useful information."""
+  for data in test_results_log.get('per_iteration_data',
+                                   []):  # pragma: no branch.
+    # If this task doesn't have result, per_iteration_data will look like
+    # [{}, {}, ...]
+    if data:
+      return True
+  return False
+
+
+def GetTestsRunStatuses(test_results_log):
+  """Parses test results and gets accumulated test run statuses.
+
+    Args:
+    test_results_log (dict): A dict of all test results in the task.
+
+  Returns:
+    tests_statuses (dict): A dict of different statuses for each test.
+  """
+  tests_statuses = defaultdict(lambda: defaultdict(int))
+  if test_results_log:
+    for iteration in test_results_log.get('per_iteration_data'):
+      for test_name, tests in iteration.iteritems():
+        tests_statuses[test_name]['total_run'] += len(tests)
+        for test in tests:
+          tests_statuses[test_name][test['status']] += 1
+
+  return tests_statuses

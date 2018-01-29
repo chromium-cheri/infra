@@ -2,7 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from collections import defaultdict
 import datetime
 import json
 import logging
@@ -15,7 +14,7 @@ from common.findit_http_client import FinditHttpClient
 from gae_libs import appengine_util
 from gae_libs.pipeline_wrapper import BasePipeline
 from libs import analysis_status
-from services import gtest
+from services import test_results
 from waterfall import swarming_util
 from waterfall import waterfall_config
 from waterfall.trigger_base_swarming_task_pipeline import NO_TASK
@@ -38,7 +37,7 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
     # This attribute is meant for use by the unittest only.
     self.last_params = {}
 
-  def _CheckTestsRunStatuses(self, output_json, *_):
+  def _CheckTestsRunStatuses(self, output_json, *call_args):
     """Checks result status for each test run and saves the numbers accordingly.
 
     Args:
@@ -46,19 +45,10 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
 
     Returns:
       tests_statuses (dict): A dict of different statuses for each test.
-
-    Currently for each test, we are saving number of total runs,
-    number of succeeded runs and number of failed runs.
     """
-    tests_statuses = defaultdict(lambda: defaultdict(int))
-    if output_json:
-      for iteration in output_json.get('per_iteration_data'):
-        for test_name, tests in iteration.iteritems():
-          tests_statuses[test_name]['total_run'] += len(tests)
-          for test in tests:
-            tests_statuses[test_name][test['status']] += 1
 
-    return tests_statuses
+    step_name = call_args[3] if len(call_args) > 3 else ''
+    return test_results.GetTestsRunStatuses(step_name, output_json)
 
   def _GetSwarmingTask(self):
     # Get the appropriate kind of Swarming Task (Wf or Flake).
@@ -67,8 +57,8 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
         '_GetSwarmingTask should be implemented in the child class')
 
   def _GetArgs(self):
-    # Return list of arguments to call _CheckTestsRunStatuses with - output_json
-    # Should be overwritten by subclass.
+    # Return list of arguments to allow subclass implemented methods have
+    # their own special parameters.
     raise NotImplementedError(
         '_GetArgs should be implemented in the child class')
 
@@ -151,12 +141,13 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
 
     def check_task_completion():
       if task_completed and data is not None:
-        task.created_time = (task.created_time or
-                             self._ConvertDateTime(data.get('created_ts')))
-        task.started_time = (task.started_time or
-                             self._ConvertDateTime(data.get('started_ts')))
-        task.completed_time = (task.completed_time or
-                               self._ConvertDateTime(data.get('completed_ts')))
+        task.created_time = (
+            task.created_time or self._ConvertDateTime(data.get('created_ts')))
+        task.started_time = (
+            task.started_time or self._ConvertDateTime(data.get('started_ts')))
+        task.completed_time = (
+            task.completed_time or
+            self._ConvertDateTime(data.get('completed_ts')))
         task.put()
         pipeline_result = self._GetPipelineResult(step_name,
                                                   step_name_no_platform, task)
@@ -212,8 +203,9 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
 
     task_state = data['state']
 
-    step_name_no_platform = (step_name_no_platform or swarming_util.GetTagValue(
-        data.get('tags', {}), 'ref_name'))
+    step_name_no_platform = (
+        step_name_no_platform or
+        swarming_util.GetTagValue(data.get('tags', {}), 'ref_name'))
 
     if task_state not in swarming_util.STATES_RUNNING:
       task_completed = True
@@ -243,7 +235,8 @@ class ProcessBaseSwarmingTaskResultPipeline(BasePipeline):
               'message': 'No swarming task failure log'
           }
 
-        error = error or gtest.CheckGtestOutputIsValid(output_json)
+        error = error or test_results.CheckTestOutputIsValid(
+            step_name, output_json)
 
         if error:
           task.status = analysis_status.ERROR

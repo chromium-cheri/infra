@@ -51,7 +51,7 @@ class CITestFailureTest(wf_testcase.WaterfallTestCase):
     failed_step = TestFailedStep.FromSerializable(failed_step)
 
     ci_test_failure._InitiateTestLevelFirstFailureAndSaveLog(
-        json_data, step, failed_step)
+        'abc_test', json_data, step, failed_step)
 
     expected_failed_step = {
         'current_failure': 223,
@@ -93,7 +93,7 @@ class CITestFailureTest(wf_testcase.WaterfallTestCase):
     failed_step = TestFailedStep.FromSerializable(failed_step)
 
     ci_test_failure._InitiateTestLevelFirstFailureAndSaveLog(
-        json_data, step, failed_step)
+        'abc_test', json_data, step, failed_step)
 
     expected_failed_step = {
         'current_failure': 223,
@@ -173,6 +173,8 @@ class CITestFailureTest(wf_testcase.WaterfallTestCase):
         json.loads(
             self._GetSwarmingData('isolated-plain',
                                   'm_b_223_abc_test_flaky.json')))
+
+    mock_module.GetFailedTestsInformation.return_value = ({}, {})
 
     ci_test_failure.CheckFirstKnownFailureForSwarmingTests(
         master_name, builder_name, build_number, failure_info)

@@ -23,8 +23,8 @@ def IsTestEnabled(step_name, test_name, task_id):
       task_id, FinditHttpClient())
 
   # TODO (crbug/806002): Support other test suites.
-  return _GetTestResultModule(step_name).IsTestEnabled(
-      test_name, isolate_output)
+  return _GetTestResultModule(step_name).IsTestEnabled(test_name,
+                                                       isolate_output)
 
 
 def RetrieveShardedTestResultsFromIsolatedServer(step_name, list_isolated_data,
@@ -44,3 +44,51 @@ def RetrieveShardedTestResultsFromIsolatedServer(step_name, list_isolated_data,
   #TODO(crbug/806002): support other type of tests.
 
   return _GetTestResultModule(step_name).GetMergedTestResults(shard_results)
+
+
+def IsTestResultsValid(step_name, test_results_log):
+  """Checks if the test result can be used for analysis."""
+  return _GetTestResultModule(step_name).IsTestResultsValid(test_results_log)
+
+
+def GetFailedTestsInformation(step_name, test_results_log):
+  """arses the json data to get all the reliable failures' information."""
+  return _GetTestResultModule(step_name).GetFailedTestsInformation(
+      test_results_log)
+
+
+def GetConsistentTestFailureLog(step_name, test_results_log):
+  """Analyzes the archived test json results and extract reliable failures."""
+  return _GetTestResultModule(step_name).GetConsistentTestFailureLog(
+      test_results_log)
+
+
+def IsStepSupported(step_name, test_results_log):
+  """Checks if the step is being supported right now."""
+  return _GetTestResultModule(step_name).IsStepSupported(test_results_log)
+
+
+def IsTaskHasUsefulResult(step_name, test_results_log):
+  """Checks if the log contains useful information."""
+  return _GetTestResultModule(step_name).IsTaskHasUsefulResult(test_results_log)
+
+
+def GetTestsRunStatuses(step_name, test_results_log):
+  """Parses test results and gets accumulated test run statuses."""
+  return _GetTestResultModule(step_name).GetTestsRunStatuses(test_results_log)
+
+
+def CheckTestOutputIsValid(step_name, test_results_log):
+  """Checks if test output log is valid."""
+  return _GetTestResultModule(step_name).CheckTestOutputIsValid(
+      test_results_log)
+
+
+def DoesTestExist(step_name, test_results_log, test_name):
+  """Checks if the test exists in log."""
+  return _GetTestResultModule(step_name).DoesTestExist(test_results_log,
+                                                       test_name)
+
+
+def RemovePlatformFromStepName(step_name):
+  return _GetTestResultModule(step_name).RemovePlatformFromStepName(step_name)

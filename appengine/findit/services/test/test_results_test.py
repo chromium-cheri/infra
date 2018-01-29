@@ -4,6 +4,7 @@
 
 import mock
 
+from services import gtest
 from services import test_results
 from waterfall import swarming_util
 from waterfall import waterfall_config
@@ -109,3 +110,48 @@ class TestResultsTest(wf_testcase.WaterfallTestCase):
         'step', isolated_data, None)
 
     self.assertIsNone(result)
+
+  def testIsTestResultsValid(self):
+    test_results_log = {
+        'per_iteration_data': [{
+            'test2': [{
+                'output_snippet': '[ RUN ] test2.\\r\\n',
+                'output_snippet_base64': 'WyBSVU4gICAgICBdIEFjY291bnRUcm',
+                'status': 'SUCCESS'
+            }]
+        }]
+    }
+    self.assertTrue(test_results.IsTestResultsValid('step', test_results_log))
+
+  @mock.patch.object(gtest, 'GetFailedTestsInformation', return_value=({}, {}))
+  def testGetFailedTestsInformation(self, _):
+    self.assertEqual(({}, {}), test_results.GetFailedTestsInformation('a', {}))
+
+  @mock.patch.object(gtest, 'GetConsistentTestFailureLog', return_value='log')
+  def testGetConsistentTestFailureLog(self, _):
+    self.assertEqual('log', test_results.GetConsistentTestFailureLog(
+        'a', 'log'))
+
+  @mock.patch.object(gtest, 'IsStepSupported', return_value=True)
+  def testIsStepSupported(self, _):
+    self.assertTrue(test_results.IsStepSupported('a', 'log'))
+
+  @mock.patch.object(gtest, 'IsTaskHasUsefulResult', return_value=True)
+  def testIsTaskHasUsefulResult(self, _):
+    self.assertTrue(test_results.IsTaskHasUsefulResult('a', 'log'))
+
+  @mock.patch.object(gtest, 'GetTestsRunStatuses', return_value={})
+  def testGetTestsRunStatuses(self, _):
+    self.assertEqual({}, test_results.GetTestsRunStatuses('a', None))
+
+  @mock.patch.object(gtest, 'CheckTestOutputIsValid', return_value=True)
+  def testCheckTestOutputIsValid(self, _):
+    self.assertTrue(test_results.CheckTestOutputIsValid('a', 'log'))
+
+  @mock.patch.object(gtest, 'DoesTestExist', return_value=True)
+  def testDoesTestExist(self, _):
+    self.assertTrue(test_results.DoesTestExist('a', 'log', 't'))
+
+  @mock.patch.object(gtest, 'RemovePlatformFromStepName', return_value='s')
+  def testRemovePlatformFromStepName(self, _):
+    self.assertEqual('s', test_results.RemovePlatformFromStepName('s'))
