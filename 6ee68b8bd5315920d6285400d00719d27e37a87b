@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "91738b05_b09e6bd4",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-29T08:17:44Z",
+      "side": 1,
+      "message": "Good idea, how about DetermineApproximatePassRatePipeline? (Find makes like it\u0027s going to do a search)",
+      "parentUuid": "34d691e8_dd49658f",
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6235bd3a_93914102",
         "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
         "patchSetId": 4
@@ -302,6 +320,30 @@
     },
     {
       "key": {
+        "uuid": "ca147a72_9d4eb878",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-29T08:17:44Z",
+      "side": 1,
+      "message": "Hm to implement this, I\u0027m thinking if data point, then previous_swarming_task_output better be there, and vice versa, else something\u0027s wrong and the analysis should bail.",
+      "parentUuid": "03331f3f_a8187c96",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4de539ae_9a7b9b35",
         "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
         "patchSetId": 4
@@ -361,6 +403,30 @@
       "side": 1,
       "message": "fair enough",
       "parentUuid": "d6fb4cb7_52b7147d",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8a392bb_86b819ae",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-29T08:17:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "797154ca_1c378eed",
       "range": {
         "startLine": 83,
         "startChar": 4,
@@ -550,6 +616,30 @@
       "side": 1,
       "message": "Maybe I\u0027 misunderstanding. \n\nIs your intention to use this for all calls to DetermineTruePassRatePipeline?\nIf so I\u0027d say this is a problem, and we should find a way to fix this.\n\nIf your intention is to use this for testing the recursive behavior of the pipeline in testing code, I\u0027d say this is probably a good idea. My only suggestion is to consider this pipeline a mock pipeline, and to define it in determine_true_pass_rate_pipeline_test.py",
       "parentUuid": "109e5c98_33c10eb4",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 51
+      },
+      "revId": "6ee68b8bd5315920d6285400d00719d27e37a87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "615a7a3b_23fca737",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_true_pass_rate_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-29T08:17:44Z",
+      "side": 1,
+      "message": "Yes, this is specifically to test, however I don\u0027t think there\u0027s a way to do it in the test module. Basically:\n\nclass B(GeneratorPipeline):\n  ...\n\nclass A(GeneratorPipeline):\n  def RunImpl(self, input):\n    new_input \u003d yield B(input)\n    yield A(new_input)  # recursive call.\n\nThe way we\u0027d test B and A get called with the right things is using\n\ndef testA():\n  # Setup stuff.\n  ...\n\n  # Validate B() gets called with the correct input within the pipeline.\n  self.MockGeneratorPipeline(B, expected_input_to_b, output_b)\n\n  # Validate recursive A() gets called with the correct input, which is to be different.\n  self.MockGeneratorPipeline(A, expected_input_to_recursive_a, recursive_output_a):\n\n  pipeline_job \u003d A(starting_input_to_a)  # starting_input_to_a !\u003d expected_input_to_recursive_a\n  pipeline_job.start()\n  self.execute_queued_tasks()\n\nThis test will always fail since we start A with starting_input_to_a yet mock A (because we want to test the recursive call). Depending on how it\u0027s written, B may fail as well as it never gets called since all of A got mocked from the beginning (this was actually a problem that went unnoticed in the old DTPR tests)\n\nAs far as I can tell, there\u0027s no way to mock only the recursive call to A() and not A() itself without wrapping it somewhere as I did here, but the product code must call into that wrapped version. The best way I can think of is to trick the whole pipeline into thinking the recursive call is actually a call to a completely separate pipeline. If it\u0027s defined in the test module, how should the product module look, if not like this?",
+      "parentUuid": "95d18a53_49f26356",
       "range": {
         "startLine": 161,
         "startChar": 0,
