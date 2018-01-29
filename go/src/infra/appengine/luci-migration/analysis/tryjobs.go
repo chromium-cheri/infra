@@ -38,7 +38,7 @@ import (
 )
 
 // DefaultMaxGroups is the default number of build groups to fetch.
-const DefaultMaxGroups = 100
+const DefaultMaxGroups = 200
 const groupFetchWorkers = 10
 
 // Tryjobs compares LUCI and Buildbot tryjobs.
@@ -156,9 +156,8 @@ func (f *fetcher) Fetch(c context.Context) ([]*group, error) {
 	// - If the group is not trustworthy, discard
 	// - stop fetching LUCI builds when maxGroups groups are collected
 
-	const luciBatchSize = 100
 	// keys channel controls the lifetime of fetchGroups call (below).
-	keys := make(chan groupKey, luciBatchSize)
+	keys := make(chan groupKey, DefaultMaxGroups)
 	// calling cancelKeyFetcher will cause keys channel to close.
 	fetchKeysCtx, cancelKeyFetcher := context.WithCancel(c)
 	var keysErr error
