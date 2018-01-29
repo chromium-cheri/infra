@@ -632,8 +632,10 @@ def GetOrCreateTryJobData(try_job_type, try_job_id, urlsafe_try_job_key):
 
   if not try_job_data:
     logging.warning('%(kind)s entity does not exist for id %(id)s: creating it',
-                    {'kind': try_job_kind,
-                     'id': try_job_id})
+                    {
+                        'kind': try_job_kind,
+                        'id': try_job_id
+                    })
     try_job_data = try_job_kind.Create(try_job_id)
     try_job_data.try_job_key = ndb.Key(urlsafe=urlsafe_try_job_key)
 
@@ -690,8 +692,9 @@ def OnTryJobCompleted(params, try_job_data, build, error):
 
   # We want to retry 404s due to logdog's propagation delay (inherent to
   # pubsub) of up to 3 minutes.
-  http_client = FinditHttpClient(interceptor=HttpClientMetricsInterceptor(
-      no_retry_codes=[200, 302, 401, 403, 409, 501]))
+  http_client = FinditHttpClient(
+      interceptor=HttpClientMetricsInterceptor(
+          no_retry_codes=[200, 302, 401, 403, 409, 501]))
 
   try:
     report = build_util.GetTryJobStepLog(try_job_id, 'report', http_client,
@@ -740,21 +743,27 @@ def OnTryJobRunning(params, try_job_data, build, error):
   return None
 
 
-def GetCurrentWaterfallTryJobID(urlsafe_try_job_key, runner_id):
-  try_job = (ndb.Key(urlsafe=urlsafe_try_job_key).get()
-             if urlsafe_try_job_key else None)
+def GetCurrentTryJobID(urlsafe_try_job_key, runner_id):
+  try_job = (
+      ndb.Key(urlsafe=urlsafe_try_job_key).get()
+      if urlsafe_try_job_key else None)
+
   if not try_job or not try_job.try_job_ids:
     return None
 
   try_job_ids = try_job.try_job_ids
   for i in xrange(len(try_job_ids) - 1, -1, -1):
     try_job_id = try_job_ids[i]
-    try_job_data = WfTryJobData.Get(try_job_id)
+    try_job_data = (
+        WfTryJobData.Get(try_job_id)
+        if isinstance(try_job, WfTryJob) else FlakeTryJobData.Get(try_job_id))
+
     if not try_job_data:
       continue
 
     if try_job_data.runner_id == runner_id:
       return try_job_id
+
   return None
 
 
