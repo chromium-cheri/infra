@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "22278eb1_024548e2",
+        "filename": "appengine/findit/dto/flake_try_job_report.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-29T06:05:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12204e53_57a7d00f",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 23
+      },
+      "revId": "437b84176f4ce5a84b9b7c430652ddf0244098c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff1bc5ae_4603f7d0",
         "filename": "appengine/findit/dto/flake_try_job_report.py",
         "patchSetId": 9
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "288a42ca_236e70ef",
+        "filename": "appengine/findit/dto/flake_try_job_report.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-29T06:05:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ff1bc5ae_4603f7d0",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "437b84176f4ce5a84b9b7c430652ddf0244098c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c850abf_609bca70",
         "filename": "appengine/findit/dto/list_of_basestring.py",
         "patchSetId": 9
@@ -83,6 +131,30 @@
       "writtenOn": "2018-01-09T02:25:34Z",
       "side": 1,
       "message": "This might be getting out of hand? We shouldn\u0027t encapsulate such a specific type into an object by itself.\n\nIs there a better way to do this?",
+      "range": {
+        "startLine": 8,
+        "startChar": 6,
+        "endLine": 8,
+        "endChar": 22
+      },
+      "revId": "437b84176f4ce5a84b9b7c430652ddf0244098c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97700d2c_5cad8e10",
+        "filename": "appengine/findit/dto/list_of_basestring.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-29T06:05:58Z",
+      "side": 1,
+      "message": "I tried:\n\nclass ListOfType(TypedList):\n\n  def __init(self, type):\n    super(ListOfType, self).__init__()\n    self._element_type \u003d type\n\nthis works when creating the object directly, but fails CreateInputObjectInstance\u0027s validation functions when being used. Any other ideas?\n\nI\u0027m going to commit this as-is and leave a todo that we should be able to support TypedLists and TypedDicts where we can specify the type, without having to explicitly create each one. I agree this can easily get out of hand.",
+      "parentUuid": "6c850abf_609bca70",
       "range": {
         "startLine": 8,
         "startChar": 6,

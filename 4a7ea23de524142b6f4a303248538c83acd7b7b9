@@ -499,6 +499,30 @@
     },
     {
       "key": {
+        "uuid": "5b6c2dbc_d11c0fd0",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-29T06:05:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01e7c9d3_a2ebbb4e",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71f9a0c6_559a36c2",
         "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
         "patchSetId": 6
@@ -519,6 +543,30 @@
       "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b713f59a_1e38165e",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-29T06:05:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f9a0c6_559a36c2",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 97,
+        "endChar": 22
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -779,6 +827,30 @@
       "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93270c6b_3f9e54ea",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-29T06:05:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9762612b_8a19babc",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 38
+      },
+      "revId": "4a7ea23de524142b6f4a303248538c83acd7b7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
