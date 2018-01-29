@@ -15,6 +15,7 @@ from services.parameters import FailedTest
 from services.parameters import FailedTests
 from services.parameters import IsolatedDataList
 from services import gtest
+from services import test_results
 from waterfall import swarming_util
 
 _NON_FAILURE_STATUSES = ['SUCCESS', 'SKIPPED', 'UNKNOWN']
@@ -72,8 +73,8 @@ def _StartTestLevelCheckForFirstFailure(master_name, builder_name, build_number,
   list_isolated_data = failed_step.list_isolated_data
   list_isolated_data = (
       list_isolated_data.ToSerializable() if list_isolated_data else [])
-  result_log = swarming_util.RetrieveShardedTestResultsFromIsolatedServer(
-      list_isolated_data, http_client)
+  result_log = test_results.RetrieveShardedTestResultsFromIsolatedServer(
+      step_name, list_isolated_data, http_client)
 
   if (not result_log or not result_log.get('per_iteration_data') or
       result_log['per_iteration_data'] == 'invalid'):
@@ -100,8 +101,8 @@ def _GetSameStepFromBuild(master_name, builder_name, build_number, step_name,
   if not step_isolated_data:
     return None
 
-  result_log = swarming_util.RetrieveShardedTestResultsFromIsolatedServer(
-      step_isolated_data, http_client)
+  result_log = test_results.RetrieveShardedTestResultsFromIsolatedServer(
+      step_name, step_isolated_data, http_client)
 
   if (not result_log or not result_log.get('per_iteration_data') or
       result_log['per_iteration_data'] == 'invalid'):
