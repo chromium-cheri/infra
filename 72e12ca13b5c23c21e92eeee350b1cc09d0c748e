@@ -16,6 +16,24 @@
       "revId": "72e12ca13b5c23c21e92eeee350b1cc09d0c748e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7174a462_ed38f8c3",
+        "filename": "appengine/findit/services/flake_failure/run_swarming_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-29T17:44:28Z",
+      "side": 1,
+      "message": "I think that can be a follow up CL so in case something here\u0027s broken it can be easily reverted and this one doesn\u0027t get huge.",
+      "parentUuid": "f4977c35_10b933ad",
+      "revId": "72e12ca13b5c23c21e92eeee350b1cc09d0c748e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
