@@ -345,6 +345,24 @@
       "revId": "25ebb735454300807461b8ed537dc218b518b96c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab86b474_256db018",
+        "filename": "recipes/recipes/publish_tarball.expected/basic.json",
+        "patchSetId": 8
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-01-29T17:09:18Z",
+      "side": 1,
+      "message": "Can you run this to reset this file?\ngit checkout master recipes/recipes/publish_tarball.expected/basic.json\n\nbecause gerrit apparently thinks this file is still changed in your last patchset. I can\u0027t see the difference myself, but there might be some weird whitespace or EOF thing that makes it hard to see the diff.",
+      "parentUuid": "1314c4fd_8b98b1ac",
+      "revId": "25ebb735454300807461b8ed537dc218b518b96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
