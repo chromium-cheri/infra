@@ -34,6 +34,24 @@
       "revId": "f7fbeb76174bb97ae2aba35383764286e1658760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a256b4ec_c1f8288d",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-01-30T00:40:23Z",
+      "side": 1,
+      "message": "Use Error, and we\u0027ll downgrade if there is valid use case.",
+      "parentUuid": "7b6a2c28_7b57728c",
+      "revId": "f7fbeb76174bb97ae2aba35383764286e1658760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
