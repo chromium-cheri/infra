@@ -5,3 +5,9 @@ indexes:
   properties:
   - name: SchedulingType
   - name: Migration.Status
+
+- kind: BuilderChange
+  ancestor: yes
+  properties:
+  - name: When
+    direction: desc
