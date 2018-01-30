@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "789e997f_750d6451",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-01-30T03:38:52Z",
+      "side": 1,
+      "message": "btw, wdyt about adding comment to the migration bug? just a suggestion, need not block this CL.",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 42
+      },
+      "revId": "1bca2ffed511747d869d610e39392abd535831d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74597ded_20ae041c",
+        "filename": "go/src/infra/appengine/luci-migration/app/builderchanges.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-01-30T03:38:52Z",
+      "side": 1,
+      "message": "8",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "1bca2ffed511747d869d610e39392abd535831d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1b43732_81ff82bb",
+        "filename": "go/src/infra/appengine/luci-migration/app/templates/pages/builder_changes.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-01-30T03:38:52Z",
+      "side": 1,
+      "message": "minor, since we expect only trusted users changing this, but still: i think this isn\u0027t html-escaped, but should be.",
+      "range": {
+        "startLine": 52,
+        "startChar": 33,
+        "endLine": 52,
+        "endChar": 47
+      },
+      "revId": "1bca2ffed511747d869d610e39392abd535831d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
