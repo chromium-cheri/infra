@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "bc61b308_94899ca2",
+        "filename": "appengine/findit/services/flake_failure/run_swarming_util.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-30T18:18:50Z",
+      "side": 1,
+      "message": "This is the edge case of if one iteration is higher than the default timeout.\n\nThe logic for running after timeout is separate (and higher).",
+      "parentUuid": "cdd8918b_8b750cdb",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "c2fc1cf8e88924c73289afb4bff4a19164fb6724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bdc38db_16e77127",
         "filename": "appengine/findit/waterfall/flake/flake_constants.py",
         "patchSetId": 11
