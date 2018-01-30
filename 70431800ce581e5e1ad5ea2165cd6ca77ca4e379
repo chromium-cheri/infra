@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fded520_2e5574dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-01-30T00:38:57Z",
+      "side": 1,
+      "message": "that\u0027s true, but I don\u0027t think this will fix the bug. A CQ trybot is ran \u003e100 times per day. That means that with certain % of A/B testing, prior false (negatives/positives) would be lost for good after a few days. What I was asking is that prior reports are stored (not necessarily recomputed) and shown later (perhaps on demand).\n\nStatistically, 200 might have bigger rational impact than past reports, but having past reports makes it easier to convince leads that a builder is indeed WAI (by showing that past inconsistencies are either fixed or were flakes).",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 76
+      },
+      "revId": "70431800ce581e5e1ad5ea2165cd6ca77ca4e379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
