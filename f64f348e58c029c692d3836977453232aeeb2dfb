@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d13106fe_46b2030d",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-30T22:07:58Z",
+      "side": 1,
+      "message": "HasPassRateConverged",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "f64f348e58c029c692d3836977453232aeeb2dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0174d6e1_aa4cf03a",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-30T22:07:58Z",
+      "side": 1,
+      "message": "Might make more sense here to pass in the pass_rate that way the arguments are consistent\npassrate\niterations\npassrate\niterations",
+      "range": {
+        "startLine": 12,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 44
+      },
+      "revId": "f64f348e58c029c692d3836977453232aeeb2dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bd1aa99_0af71de8",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-30T22:07:58Z",
+      "side": 1,
+      "message": "I would specify if these arguments are with or without the new run included.",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 66
+      },
+      "revId": "f64f348e58c029c692d3836977453232aeeb2dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5f8af6e_1b5d8ffc",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-30T22:07:58Z",
+      "side": 1,
+      "message": "Reword these to specify that these are from the most recent sampling.",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 32
+      },
+      "revId": "f64f348e58c029c692d3836977453232aeeb2dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85f65758_db84cdf5",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-30T22:07:58Z",
+      "side": 1,
+      "message": "Reword this statement is too ambiguous\n\"...if the passrate has converged...\"",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 69
+      },
+      "revId": "f64f348e58c029c692d3836977453232aeeb2dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c494c05_6464efe2",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-30T22:07:58Z",
+      "side": 1,
+      "message": "The wording here is a little off, you should be calculating\n\n1. overall pass rate before new iterations\n2. overall pass rate after new iterations\n\nand comparing those values. This is what you\u0027re doing, but this code is a bit roundabout.\n\nI would either pass in both of the pass rates, or pass in iterations. Not a mix of both.",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 51
+      },
+      "revId": "f64f348e58c029c692d3836977453232aeeb2dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7f443a_75b64c6f",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-30T22:07:58Z",
+      "side": 1,
+      "message": "doc",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 42
+      },
+      "revId": "f64f348e58c029c692d3836977453232aeeb2dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba66182b_c47d44cc",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-01-30T22:07:58Z",
+      "side": 1,
+      "message": "rework these arguments so they\u0027re consistent with each other like I said above",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "f64f348e58c029c692d3836977453232aeeb2dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
