@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f5ccdb4_51c8cbe9",
+        "filename": "appengine/findit/SHERIFF.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-30T17:57:53Z",
+      "side": 1,
+      "message": "nit: add PST",
+      "range": {
+        "startLine": 3,
+        "startChar": 62,
+        "endLine": 3,
+        "endChar": 68
+      },
+      "revId": "11bef5bbf6b102ffb2a480632098ef0666d85fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f15de1a_61927bcc",
+        "filename": "appengine/findit/SHERIFF.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-30T17:57:53Z",
+      "side": 1,
+      "message": "remove \"test\"?",
+      "range": {
+        "startLine": 4,
+        "startChar": 11,
+        "endLine": 4,
+        "endChar": 15
+      },
+      "revId": "11bef5bbf6b102ffb2a480632098ef0666d85fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32eecfa6_48f185da",
+        "filename": "appengine/findit/SHERIFF.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-30T17:57:53Z",
+      "side": 1,
+      "message": "add instructions how to stop versions?",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "11bef5bbf6b102ffb2a480632098ef0666d85fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
