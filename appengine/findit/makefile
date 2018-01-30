@@ -8,7 +8,7 @@ APPID := "findit-for-me"
 STAGING_APPID := "findit-for-me-staging"
 PROTOC := "../../cipd/protoc"
 MODULES := default waterfall-frontend waterfall-backend
-LOCAL_VERSION := `$(INFRAPYTHON) $(GAE_PY) version`
+LOCAL_VERSION := `$(INFRAPYTHON) $(GAE_PY) version -u`
 LOCAL_HASH := `git rev-parse --short HEAD`
 REMOTE_VERSION := `$(INFRAPYTHON) $(GAE_PY) active -b -A $(APPID)`
 REMOTE_HASH := `python -c "print '$$($(INFRAPYTHON) $(GAE_PY) active -b -A $(APPID))'.split('-')[:2][-1]"`
@@ -70,10 +70,10 @@ deploy-prod: _deploy
 	@echo "Released by $(USER)@"
 
 deploy-staging: test polymer-check
-	@$(INFRAPYTHON) $(GAE_PY) upload -A $(STAGING_APPID);
+	@$(INFRAPYTHON) $(GAE_PY) upload -u -A $(STAGING_APPID);
 
 _deploy: test polymer-check
-	@$(INFRAPYTHON) $(GAE_PY) upload -A $(APPID);
+	@$(INFRAPYTHON) $(GAE_PY) upload -u -A $(APPID);
 
 migrate:
 	@echo "To revert to the previous version run the following command:"
