@@ -21,6 +21,7 @@ class Approval(messages.Message):
   status_id = messages.IntegerField(3)
   setter_id = messages.IntegerField(4)
   approver_ids = messages.IntegerField(5, repeated=True)
+  sub_field_ids = messages.IntegerField(6, repeated=True)
 
 
 class FieldValue(messages.Message):

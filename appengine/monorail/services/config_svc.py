@@ -41,6 +41,9 @@ COMPONENT2ADMIN_TABLE_NAME = 'Component2Admin'
 COMPONENT2CC_TABLE_NAME = 'Component2Cc'
 COMPONENT2LABEL_TABLE_NAME = 'Component2Label'
 STATUSDEF_TABLE_NAME = 'StatusDef'
+APPROVALSTATUSDEF_TABLE_NAME = 'ApprovalStatusDef'
+ISSUE2APPROVALVALUE_TABLE_NAME = 'Issue2ApprovalValue'
+APPROVAL2APPROVERS_TABLE_NAME = 'Approval2Approvers'
 
 TEMPLATE_COLS = [
     'id', 'project_id', 'name', 'content', 'summary', 'summary_must_be_edited',
@@ -77,9 +80,30 @@ COMPONENT2LABEL_COLS = ['component_id', 'label_id']
 NOTIFY_ON_ENUM = ['never', 'any_comment']
 DATE_ACTION_ENUM = ['no_action', 'ping_owner_only', 'ping_participants']
 
+APPROVALSTATUSDEF_COLS = ['id', 'field_id', 'status', 'docstring']
+ISSUE2APPROVALVALUE_COLS = ['issue_id', 'field_id', 'status_id', 'setter_id',
+                            'set_on']
+APPROVAL2APPROVERS_COLS = ['field_id', 'approver_id', 'issue_id']
+
 # Some projects have tons of label rows, so we retrieve them in shards
 # to avoid huge DB results or exceeding the memcache size limit.
 LABEL_ROW_SHARDS = 10
+
+class ApprovalTwoLevelCache(caches.AbstractTwoLevelCache):
+  """Class to manage RAM and memcache for Approval PBs."""
+
+  def __init__(
+      self, cache_manager, issue_service):
+    super(ApprovalTwoLevelCache, self).__init__(
+        cache_manager, 'approval', 'approval:', tracker_pb2.Approval)
+    self.issue_service = issue_service
+
+  def FetchItems(self, _cnxn, _keys):
+    """On RAM and memcache miss, hit the database to get missing approvals."""
+    approvals_dict = {}
+    return approvals_dict
+
+
 
 
 class LabelRowTwoLevelCache(caches.AbstractTwoLevelCache):
