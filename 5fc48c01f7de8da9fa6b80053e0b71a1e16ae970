@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08851b8a_3801940f",
+        "filename": "build/packages/prpc.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-01-30T00:55:04Z",
+      "side": 1,
+      "message": "similar to how we already have:\n\ninfra/tools/authutil/\ninfra/tools/backup_to_gs/\ninfra/tools/backuptogs/\ninfra/tools/buildbucket/\ninfra/tools/cipd/\ninfra/tools/cloud_sql_proxy/\ninfra/tools/cloudtail/\ninfra/tools/device_watchdog/\ninfra/tools/git/\ninfra/tools/gn/\ninfra/tools/gsutil\ninfra/tools/mac_toolchain/\ninfra/tools/protoc/\n\nThe competing standard seem to be infra/tools/luci/:\n\ninfra/tools/luci/gerrit/\ninfra/tools/luci/git-credential-luci/\ninfra/tools/luci/gitiles/\ninfra/tools/luci/isolate/\ninfra/tools/luci/isolated/\ninfra/tools/luci/kitchen/\ninfra/tools/luci/led/\ninfra/tools/luci/logdog/\ninfra/tools/luci/machine_tokend/\ninfra/tools/luci/mmutex/\ninfra/tools/luci/swarming/\ninfra/tools/luci/vpython-native/\ninfra/tools/luci/vpython/\n\n\nHow to pick one over another? Who knows... I picked infra/tools/ because buildbucket is there.",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 37
+      },
+      "revId": "5fc48c01f7de8da9fa6b80053e0b71a1e16ae970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
