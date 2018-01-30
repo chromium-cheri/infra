@@ -22,6 +22,30 @@
       "revId": "c8530dee6ef541fdb0e0bb1673bbb4ed717478f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d8d4abb_45d0e607",
+        "filename": "doc/bigquery_tables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-01-30T19:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fb1a784_b1ccfd63",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "c8530dee6ef541fdb0e0bb1673bbb4ed717478f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
