@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "bdcf74e3_89bd53ae",
+        "filename": "appengine/findit/SHERIFF.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-30T21:19:41Z",
+      "side": 1,
+      "message": "I\u0027m up for putting all docs as md files in repo.\n\nThe question I raised is more for internal/public info. Sorry for the confusion.\n\nIf we are going to have some internal info, do we want to link to that from here or put most info in https://chrome-internal.googlesource.com/infra/infra_internal/+/master/doc/? tricium/ has a sub-dir as well.\n\nbtw, we also have an entry in https://chrome-internal.googlesource.com/infra/infra_internal/+/master/doc/services.md#findit.\n\nBrandon, above is just FYI info, but it\u0027s your call as you take the initiative here :)",
+      "parentUuid": "4fef6d00_a6e0eca2",
+      "range": {
+        "startLine": 1,
+        "startChar": 19,
+        "endLine": 1,
+        "endChar": 26
+      },
+      "revId": "11bef5bbf6b102ffb2a480632098ef0666d85fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f5ccdb4_51c8cbe9",
         "filename": "appengine/findit/SHERIFF.md",
         "patchSetId": 2
