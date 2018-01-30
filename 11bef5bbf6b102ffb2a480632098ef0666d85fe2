@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c8c6a131_85ff0668",
+        "filename": "appengine/findit/SHERIFF.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-30T18:34:42Z",
+      "side": 1,
+      "message": "Add sections?\n\nThe content below is more of a release process.\nWe would have more sections coming up I guess.",
+      "range": {
+        "startLine": 1,
+        "startChar": 19,
+        "endLine": 1,
+        "endChar": 26
+      },
+      "revId": "11bef5bbf6b102ffb2a480632098ef0666d85fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f5ccdb4_51c8cbe9",
         "filename": "appengine/findit/SHERIFF.md",
         "patchSetId": 2
@@ -41,6 +64,29 @@
         "startChar": 11,
         "endLine": 4,
         "endChar": 15
+      },
+      "revId": "11bef5bbf6b102ffb2a480632098ef0666d85fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "538dce6c_4f0b7a10",
+        "filename": "appengine/findit/SHERIFF.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-30T18:34:42Z",
+      "side": 1,
+      "message": "Add a summary bullet as \"Rerun existing analysis with culprit identified by try-jobs:\"?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 74
       },
       "revId": "11bef5bbf6b102ffb2a480632098ef0666d85fe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
