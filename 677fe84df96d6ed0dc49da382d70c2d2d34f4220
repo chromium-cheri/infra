@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be81c640_7a428521",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-01-30T01:58:46Z",
+      "side": 1,
+      "message": "Since there\u0027s a lot of code added here, please write a test now.  You can check code coverage by running \u0027make coverage\u0027 and then opening the resulting HTML report files in your browser.",
+      "revId": "677fe84df96d6ed0dc49da382d70c2d2d34f4220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
