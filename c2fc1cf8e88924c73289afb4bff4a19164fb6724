@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "544a4821_ddc7b67a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-30T20:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14d18b14_e89ab345",
+      "range": {
+        "startLine": 7,
+        "startChar": 30,
+        "endLine": 7,
+        "endChar": 59
+      },
+      "revId": "c2fc1cf8e88924c73289afb4bff4a19164fb6724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57e390c7_dc0b185e",
         "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b47fb182_46d33b3d",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-30T20:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57e390c7_dc0b185e",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "c2fc1cf8e88924c73289afb4bff4a19164fb6724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfa3925b_5d0ca584",
         "filename": "appengine/findit/pipelines/flake_failure/run_flake_swarming_task_pipeline.py",
         "patchSetId": 11
@@ -68,6 +116,30 @@
       "revId": "c2fc1cf8e88924c73289afb4bff4a19164fb6724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc33c77f_e936cf40",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_swarming_task_pipeline.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-30T20:13:49Z",
+      "side": 1,
+      "message": "I believe dimensions are read from config, but if there are other fields missing these should be in the RunFlakeSwarmingTask CL, this CL is about DAPR with some basic skeleton for RunFlakeSwarmingTask",
+      "parentUuid": "bfa3925b_5d0ca584",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "c2fc1cf8e88924c73289afb4bff4a19164fb6724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +210,30 @@
       "revId": "c2fc1cf8e88924c73289afb4bff4a19164fb6724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2177f271_a584fea2",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-01-30T20:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bdc38db_16e77127",
+      "range": {
+        "startLine": 13,
+        "startChar": 22,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "c2fc1cf8e88924c73289afb4bff4a19164fb6724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
