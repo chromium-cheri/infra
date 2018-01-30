@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7e647fd4_a04c6965",
+        "filename": "appengine/findit/SHERIFF.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-30T19:39:21Z",
+      "side": 1,
+      "message": "If we are to have an internal doc, maybe it\u0027s better to put all of this there instead?",
+      "parentUuid": "cc2b709e_67411294",
+      "range": {
+        "startLine": 1,
+        "startChar": 19,
+        "endLine": 1,
+        "endChar": 26
+      },
+      "revId": "11bef5bbf6b102ffb2a480632098ef0666d85fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f5ccdb4_51c8cbe9",
         "filename": "appengine/findit/SHERIFF.md",
         "patchSetId": 2
