@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14d18b14_e89ab345",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-30T16:42:17Z",
+      "side": 1,
+      "message": "nit: need updating.",
+      "range": {
+        "startLine": 7,
+        "startChar": 30,
+        "endLine": 7,
+        "endChar": 59
+      },
+      "revId": "c2fc1cf8e88924c73289afb4bff4a19164fb6724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57e390c7_dc0b185e",
+        "filename": "appengine/findit/pipelines/flake_failure/determine_approximate_pass_rate_pipeline.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-30T16:42:17Z",
+      "side": 1,
+      "message": "seems doable to move to a separate function to determine if more iteration is needed.",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "c2fc1cf8e88924c73289afb4bff4a19164fb6724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfa3925b_5d0ca584",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_swarming_task_pipeline.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-30T16:42:17Z",
+      "side": 1,
+      "message": "Wondering how other parameters of the Swarming task are passed over like dimensions/etc?",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "c2fc1cf8e88924c73289afb4bff4a19164fb6724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdd8918b_8b750cdb",
+        "filename": "appengine/findit/services/flake_failure/run_swarming_util.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-30T16:42:17Z",
+      "side": 1,
+      "message": "why it is 1? I thought we have a higher number at the moment.\n+wylieb@",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "c2fc1cf8e88924c73289afb4bff4a19164fb6724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bdc38db_16e77127",
+        "filename": "appengine/findit/waterfall/flake/flake_constants.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-30T16:42:17Z",
+      "side": 1,
+      "message": "nit: dup?",
+      "range": {
+        "startLine": 13,
+        "startChar": 22,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "c2fc1cf8e88924c73289afb4bff4a19164fb6724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
