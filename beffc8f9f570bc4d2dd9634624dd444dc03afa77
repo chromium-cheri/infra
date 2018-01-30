@@ -34,6 +34,24 @@
       "revId": "beffc8f9f570bc4d2dd9634624dd444dc03afa77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e3cc7ba_f64d8813",
+        "filename": "appengine/monorail/framework/test/emailfmt_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-01-30T17:59:08Z",
+      "side": 1,
+      "message": "Ooh, I feel silly for missing that haha. Thanks! That did it.",
+      "parentUuid": "38541f2b_0d057a0f",
+      "revId": "beffc8f9f570bc4d2dd9634624dd444dc03afa77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
