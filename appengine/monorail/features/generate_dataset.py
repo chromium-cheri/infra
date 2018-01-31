@@ -15,7 +15,7 @@ import settings
 from framework import sql
 from framework import servlet
 
-ISSUE_LIMIT = 5000
+ISSUE_LIMIT = 7500
 ISSUES_PER_RUN = 50
 COMPONENT_PREDICTOR_PROJECT = 16
 
@@ -71,6 +71,11 @@ def build_component_dataset(issue, csv_file):
                                         cols=['issue_id',
                                               'GROUP_CONCAT(component_id '
                                               + 'SEPARATOR \',\')'],
+                                        joins=[('ComponentDef ON '
+                                                'ComponentDef.id = '
+                                                'Issue2Component.component_id',
+                                                [])],
+                                        where=[('deprecated = %s', [False])],
                                         group_by=['issue_id'],
                                         shard_id=shard_id,
                                         issue_id=issue_list)
