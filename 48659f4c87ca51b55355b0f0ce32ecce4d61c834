@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "02b867d1_c6b915e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-01-31T18:44:04Z",
+      "side": 1,
+      "message": "Oops, done",
+      "parentUuid": "b22a17b4_9f07332c",
+      "range": {
+        "startLine": 13,
+        "startChar": 38,
+        "endLine": 13,
+        "endChar": 47
+      },
+      "revId": "48659f4c87ca51b55355b0f0ce32ecce4d61c834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12babb79_5366170c",
         "filename": "appengine/predator/analysis/callstack_filters.py",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "2a26df9a_edab1325",
+        "filename": "appengine/predator/analysis/callstack_filters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-01-31T18:44:04Z",
+      "side": 1,
+      "message": "This is after stripping all parentheses, there might be some :::: in the middle. For example:\n\nA::(anonymous)::B, after stripping, it will be:\nA::::B",
+      "parentUuid": "12babb79_5366170c",
+      "revId": "48659f4c87ca51b55355b0f0ce32ecce4d61c834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "081fab2c_a8125ec3",
         "filename": "appengine/predator/analysis/crash_util.py",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2018-01-31T02:26:59Z",
       "side": 1,
       "message": "This does not look correct, we don\u0027t strip parenthesis like this (and not in middle), we only look for one on right\nlike ABC( -\u003e ABC",
+      "revId": "48659f4c87ca51b55355b0f0ce32ecce4d61c834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "320e93e9_a7d059b4",
+        "filename": "appengine/predator/analysis/crash_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-01-31T18:44:04Z",
+      "side": 1,
+      "message": "Do you mean clusterfuzz only strip the right most parenthesis for crash_state, and (anonymous namespace) in the middle? \n\nIf you can point me to some related doc or code, that would be very helpful, thanks.",
+      "parentUuid": "081fab2c_a8125ec3",
       "revId": "48659f4c87ca51b55355b0f0ce32ecce4d61c834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
