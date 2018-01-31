@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8fe9b8c1_fe2b1210",
+        "filename": "appengine/findit/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-01-31T19:30:22Z",
+      "side": 1,
+      "message": "This will become out of date. Link to the bqschemaupdater docs, or suggest bqschemaupdater --help.",
+      "range": {
+        "startLine": 80,
+        "startChar": 46,
+        "endLine": 80,
+        "endChar": 70
+      },
+      "revId": "c0a87672fd24771aff570b202d5aaa1897b130ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9375a57d_c610c579",
         "filename": "appengine/findit/README.md",
         "patchSetId": 4
@@ -41,6 +64,75 @@
         "startChar": 0,
         "endLine": 85,
         "endChar": 5
+      },
+      "revId": "c0a87672fd24771aff570b202d5aaa1897b130ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "456acffb_1a4f307f",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-01-31T19:30:22Z",
+      "side": 1,
+      "message": "str",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "c0a87672fd24771aff570b202d5aaa1897b130ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8180e359_7597eae3",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-01-31T19:30:22Z",
+      "side": 1,
+      "message": "What is the type of an event?",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 12
+      },
+      "revId": "c0a87672fd24771aff570b202d5aaa1897b130ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f50516f2_666db3a3",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-01-31T19:30:22Z",
+      "side": 1,
+      "message": "events_and_ids",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 34
       },
       "revId": "c0a87672fd24771aff570b202d5aaa1897b130ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
