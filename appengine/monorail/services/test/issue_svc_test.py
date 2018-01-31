@@ -41,7 +41,7 @@ def MakeIssueService(project_service, config_service, cache_manager, my_mox):
       'issue2component_tbl', 'issue2cc_tbl', 'issue2notify_tbl',
       'issue2fieldvalue_tbl', 'issuerelation_tbl', 'danglingrelation_tbl',
       'issueformerlocations_tbl', 'comment_tbl', 'commentcontent_tbl',
-      'issueupdate_tbl', 'attachment_tbl',
+      'issueupdate_tbl', 'issuesnapshot_tbl', 'attachment_tbl',
       'reindexqueue_tbl', 'localidcounter_tbl']:
     setattr(issue_service, table_var, my_mox.CreateMock(sql.SQLTableManager))
 
@@ -602,6 +602,26 @@ class IssueServiceTest(unittest.TestCase):
         self.cnxn, issue_svc.DANGLINGRELATION_COLS, dangling_relation_rows,
         ignore=True, commit=False)
 
+  def SetUpUpdateIssuesStoreSnapshots(self, label=True):
+    self.services.issue.issuesnapshot_tbl.Select(self.cnxn,
+        cols=issue_svc.ISSUESNAPSHOT_COLS,
+        issue_id=78901, limit=1,
+        order_by=[('period_start DESC', [])]).AndReturn([])
+
+    self.services.issue.issuesnapshot_tbl.InsertRows(self.cnxn,
+      issue_svc.ISSUESNAPSHOT_COLS[1:],
+      [(78901, 1, 789, 1, 111L, 111L, 1,
+        int(self.now), 9223372036854775807, True)],
+      commit=False, replace=True, return_generated_ids=True).AndReturn([5678])
+
+    # Store Label Snapshots
+    if label:
+      self.services.issue.issuesnapshot2label_tbl.InsertRows(self.cnxn,
+          issue_svc.ISSUESNAPSHOT2LABEL_COLS,
+          [[5678, 1]],
+          replace=True, commit=False)
+
+
   def testInsertIssue(self):
     self.SetUpInsertIssue()
     self.mox.ReplayAll()
@@ -642,6 +662,7 @@ class IssueServiceTest(unittest.TestCase):
       self.SetUpUpdateIssuesNotify()
       self.SetUpUpdateIssuesSummary()
       self.SetUpUpdateIssuesRelation()
+      self.SetUpUpdateIssuesStoreSnapshots()
 
     self.cnxn.Commit()
 
@@ -1014,6 +1035,9 @@ class IssueServiceTest(unittest.TestCase):
     delta = {'deleted': True}
     self.services.issue.issue_tbl.Update(
         self.cnxn, delta, id=78901, commit=False)
+
+    self.SetUpUpdateIssuesStoreSnapshots(label=False)
+
     self.cnxn.Commit()
     self.mox.ReplayAll()
     self.services.issue.SoftDeleteIssue(
@@ -1404,6 +1428,8 @@ class IssueServiceTest(unittest.TestCase):
     self.SetUpUpdateComment(
         comment.id, delta={'deleted_by': 222L, 'is_spam': False})
     self.SetUpUpdateIssues(given_delta={'attachment_count': 0})
+    self.SetUpUpdateIssuesStoreSnapshots(label=False)
+
     self.mox.ReplayAll()
     self.services.issue.SoftDeleteComment(
         self.cnxn, issue_1, comment, 222L, self.services.user)
@@ -1447,6 +1473,7 @@ class IssueServiceTest(unittest.TestCase):
     self.SetUpGetComments([78901])
     self.SetUpUpdateAttachment(1234, {'deleted': True})
     self.SetUpUpdateIssues(given_delta={'attachment_count': 0})
+    self.SetUpUpdateIssuesStoreSnapshots(label=False)
 
     self.mox.ReplayAll()
     self.services.issue.SoftDeleteAttachment(
