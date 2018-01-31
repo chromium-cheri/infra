@@ -117,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "e9002cdf_09096e99",
+        "filename": "appengine/findit/services/gtest.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-01-31T20:11:45Z",
+      "side": 1,
+      "message": "I think using parentheses is better.\n`` test_name in (gtest_result.get(\u0027all_tests\u0027) or []) ``\n\nThe issue that the or is trying to prevent is when the \u0027all_tests\u0027 key is present in gtest_result, but its value is None, as doing `x in None` says `\"Argument of type NoneType is not iterable\"`",
+      "parentUuid": "469e1ea0_7545a9d8",
+      "range": {
+        "startLine": 191,
+        "startChar": 54,
+        "endLine": 191,
+        "endChar": 59
+      },
+      "revId": "39acc6c3da2bedda5d2736bddf5289d0e44fe372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a67a119_05fad5f1",
         "filename": "appengine/findit/services/gtest.py",
         "patchSetId": 4
