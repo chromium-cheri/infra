@@ -3,9 +3,12 @@
 # found in the LICENSE file.
 
 from collections import defaultdict
+import re
 
 from analysis.crash_match import CrashMatch
 from analysis.crash_match import FrameInfo
+
+PARENTHESES = {'(': ')', '{': '}', '[': ']'}
 
 
 def IsSameFilePath(path_1, path_2):
@@ -126,3 +129,18 @@ def MatchSuspectWithFrameInfos(suspect, grouped_frame_infos, match_func):
                               touched_files=matched_touched_files[crashed],
                               frame_infos=grouped_frame_infos[crashed])
           for crashed in matched_touched_files}
+
+
+def StripParentheses(string):
+  """Strips parentheses in string."""
+  stack = []
+  stripped_string = []
+  for c in string:
+    if c in PARENTHESES:
+      stack.append(c)
+    elif stack and c == PARENTHESES[stack[-1]]:
+      stack.pop()
+    elif not stack:
+      stripped_string.append(c)
+
+  return ''.join(stripped_string)

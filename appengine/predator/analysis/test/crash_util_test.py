@@ -145,3 +145,8 @@ class CrashUtilTest(AnalysisTestCase):
                             [FrameInfo(frame2, 0)])
     }
     self.assertDictEqual(matches, expected_matches)
+
+  def testStripParentheses(self):
+    """Tests ``StripParentheses`` strips characters in parentheses."""
+    a = 'abc(dcew(wqn{ew}io)eqs)penc(senc)'
+    self.assertEqual(crash_util.StripParentheses(a), 'abcpenc')
