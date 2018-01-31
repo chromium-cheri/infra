@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "68192b4d_21cdb80f",
+        "filename": "appengine/findit/services/test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-01-31T16:38:13Z",
+      "side": 1,
+      "message": "\u003e \u003e This could be further split.\n\u003e \u003e \n\u003e \u003e output.json is part of test results instead of something related to Swarming or Isolate.\n\u003e \u003e You may add a TODO here.\n\u003e \n\u003e In my opinion the function of getting output.json should belong to isolate. test_results should be responsible for parsing and processing the output json file.\n\nisolate should have a function for getting the content of a file, but should know nothing about \"output.json\". output.json is part of the test, and Swarming \u0026 Isolate should know nothing about it.\n\n\u003e \n\u003e \u003e \n\u003e \u003e Originally I was planning to add those conceptional modules, but I\u0027d mention it here and leave it to you to make the change as it is closely related to your work.\n\u003e \u003e \n\u003e \u003e 1. test-results: hide the difference between gtest and the other json format as used by webkit layout test. Its interface includes:\n\u003e \u003e    * given a master/builder/build# and step name, return the test results\n\u003e \n\u003e This seems not match to your comment at line 26?\n\nPer the offline discussion, this is better to be in a separate module than test-results at the moment. test-results is about the result in output.json\n\n\u003e \n\u003e \u003e    * Returned test results would include all the details about test execution -- each iteration.\n\u003e \n\u003e My plan is to move all logic that parses or processes output json in test_results. So that it\u0027ll be opaque from the callers.\nsg\n\n\u003e \n\u003e \n\u003e \u003e    * caller code knows nothing about the output.json file and its format.\n\u003e \u003e    * Internally, we could use some heuristics to tell which format the test result is in. Example for gtest: https://cs.chromium.org/chromium/infra/appengine/findit/waterfall/flake/step_mapper.py?sq\u003dpackage:chromium\u0026dr\u0026l\u003d134\n\u003e \n\u003e My initial thought is to maintain a step_name to test_result_format map to determine the format we should use. But directly check the format is doable too.\n\nA mapping from step to format won\u0027t scale: there are too many steps, their names could change, same step could have different names in different builders, new steps could be added.\n\n\u003e \n\u003e \u003e    * Each format will have a different impl for parser, but their interface should stay the same expect that some info is not available -- test execution time for webkit layout test, etc.\n\u003e \n\u003e There is a time field for some tests. I can confirm with Robert if those time is the test execution time.\nsg",
+      "parentUuid": "8de95197_e3a9c891",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 34
+      },
+      "revId": "184aa1d1404d47ff9ddbc8f423d4005953a12793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7d375d5_4bbeab87",
         "filename": "appengine/findit/services/test_results.py",
         "patchSetId": 3
