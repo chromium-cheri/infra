@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12babb79_5366170c",
+        "filename": "appengine/predator/analysis/callstack_filters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2018-01-31T02:26:59Z",
+      "side": 1,
+      "message": "Where do you see the need for this ?",
+      "revId": "48659f4c87ca51b55355b0f0ce32ecce4d61c834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "081fab2c_a8125ec3",
+        "filename": "appengine/predator/analysis/crash_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001279
+      },
+      "writtenOn": "2018-01-31T02:26:59Z",
+      "side": 1,
+      "message": "This does not look correct, we don\u0027t strip parenthesis like this (and not in middle), we only look for one on right\nlike ABC( -\u003e ABC",
+      "revId": "48659f4c87ca51b55355b0f0ce32ecce4d61c834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
