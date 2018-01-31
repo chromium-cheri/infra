@@ -70,3 +70,16 @@ To make the new version the default:
   different analysis units from the service layer.
 We are refactoring [waterfall/](waterfall/) into services/ and pipelines/ to
 separate analysis logic from pipeline flow.
+
+# BQ Event Tables
+Contact wylieb@ with any questions about this.
+
+In the event that you need to create a table, run a command like this:
+  `bqschemaupdater --proto-path <findit dir>/model/proto (absolute path)
+                   -table "findit-for-me.events.test"
+                   -message TestAnalysisCompletionEvent -dry-run`
+From findit/model/proto
+
+WARNING: Don't do this if you don't understand what you're doing. There's a big
+possibility that you will wipe production data if you execute a command like
+this.
