@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "ed0da092_f4f231a1",
+        "filename": "appengine/findit/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-31T18:39:31Z",
+      "side": 1,
+      "message": "nit: use ``` for multi-line code snippet\nhttps://github.com/google/styleguide/blob/gh-pages/docguide/style.md#codeblocks",
+      "revId": "7bd37eafd11bc8450e1949b35edf32a03f9494f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f80faa6d_66976503",
+        "filename": "appengine/findit/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-31T18:39:31Z",
+      "side": 1,
+      "message": "there should have been a package name in the proto.\nthen this would be something like \n\n  -message findit.TestAnalysisCompletionEvent",
+      "range": {
+        "startLine": 80,
+        "startChar": 28,
+        "endLine": 80,
+        "endChar": 55
+      },
+      "revId": "7bd37eafd11bc8450e1949b35edf32a03f9494f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "659cd296_127e3d4b",
+        "filename": "appengine/findit/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-31T18:39:31Z",
+      "side": 1,
+      "message": "tightened ACLs on the tables might be more effective\n\nsee also crbug.com/806292",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 5
+      },
+      "revId": "7bd37eafd11bc8450e1949b35edf32a03f9494f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ea4584b_64acfdb9",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 3
@@ -18,6 +81,46 @@
         "startChar": 0,
         "endLine": 6,
         "endChar": 11
+      },
+      "revId": "7bd37eafd11bc8450e1949b35edf32a03f9494f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0795fd84_2b434c02",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-31T18:39:31Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "7bd37eafd11bc8450e1949b35edf32a03f9494f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "663120aa_f21e7335",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-31T18:39:31Z",
+      "side": 1,
+      "message": "nit: this is a bit hard to read. Consider\n\n  rows \u003d [{\n    \u0027json\u0027: json.loads(\n        json_format.MessageToJson(\n            event, preserving_proto_field_name\u003dTrue)),\n    \u0027insertId\u0027: insert_id\n  } for event, insert_id in events_and_ids]\n\ni am not sure what is FindIt\u0027s coding style though",
+      "range": {
+        "startLine": 69,
+        "startChar": 13,
+        "endLine": 70,
+        "endChar": 6
       },
       "revId": "7bd37eafd11bc8450e1949b35edf32a03f9494f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
