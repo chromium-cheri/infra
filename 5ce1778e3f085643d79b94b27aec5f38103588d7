@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c351912b_4a7c6543",
+        "filename": "infra/tools/bbroll/__main__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-31T00:43:20Z",
+      "side": 1,
+      "message": "ci.chromium.org too",
+      "range": {
+        "startLine": 300,
+        "startChar": 31,
+        "endLine": 300,
+        "endChar": 52
+      },
+      "revId": "5ce1778e3f085643d79b94b27aec5f38103588d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
