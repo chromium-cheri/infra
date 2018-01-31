@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdfb6a5a_9e863b90",
+        "filename": "appengine/findit/model/proto/compile_analysis.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-31T18:50:01Z",
+      "side": 1,
+      "message": "if you add \n\n  package findit;\n\nabove, then you don\u0027t have to write \"find.\" here",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 9
+      },
+      "revId": "02fdce6353986ca4b91b8c3e92ea336c34fd3f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8229748b_71a2715b",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-31T18:50:01Z",
+      "side": 1,
+      "message": "comment says bucket, but field is master.\ni am confused",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "02fdce6353986ca4b91b8c3e92ea336c34fd3f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f35f8da_f4948831",
+        "filename": "appengine/findit/model/proto/findit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-01-31T18:50:01Z",
+      "side": 1,
+      "message": "unnecessary, it is the same package\n\nsame below",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 9
+      },
+      "revId": "02fdce6353986ca4b91b8c3e92ea336c34fd3f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
