@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a16a97b5_14ebac24",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-01T01:29:28Z",
+      "side": 1,
+      "message": "v \u003d (task_result or {}).get(key)\nreturn _parse_ts(v) if v else None\n\nbut it\u0027s as you want, otherwise:\nif not task_result:\n\n:)",
+      "revId": "369fba599a74ba01466214e1684979b5a53c5424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
