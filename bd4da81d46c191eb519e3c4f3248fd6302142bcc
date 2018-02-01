@@ -22,6 +22,30 @@
       "revId": "bd4da81d46c191eb519e3c4f3248fd6302142bcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e1aaae5_5474ce09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-02-01T22:20:55Z",
+      "side": 1,
+      "message": "very wired, I am pretty sure I added that...",
+      "parentUuid": "24712218_dc388f68",
+      "range": {
+        "startLine": 13,
+        "startChar": 38,
+        "endLine": 13,
+        "endChar": 47
+      },
+      "revId": "bd4da81d46c191eb519e3c4f3248fd6302142bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
