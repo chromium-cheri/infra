@@ -16,6 +16,24 @@
       "revId": "6cc541f74d1f2656491645eb460a8b0c6faf8f60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caba4b6e_85b797e4",
+        "filename": "appengine/findit/model/proto/gen/__init__.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-01T01:24:48Z",
+      "side": 1,
+      "message": "Need it for unit tests (which require a proto of some sort).",
+      "parentUuid": "7174c883_2f891e3f",
+      "revId": "6cc541f74d1f2656491645eb460a8b0c6faf8f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
