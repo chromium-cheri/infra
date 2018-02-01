@@ -163,6 +163,30 @@
       "revId": "728917f1371466570ee34044729604b8feaf0a04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7563d978_ec493a94",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-01T02:13:48Z",
+      "side": 1,
+      "message": "I don\u0027t believe so, because the ordering of the data points are not guaranteed. And we\u0027d better not depend on the implicit order either.\n\nAlso, if an analysis failed at the first data point, there is no data point at all, and this will yield an exception.",
+      "parentUuid": "fdeaf227_1dde5cbe",
+      "range": {
+        "startLine": 142,
+        "startChar": 7,
+        "endLine": 142,
+        "endChar": 55
+      },
+      "revId": "728917f1371466570ee34044729604b8feaf0a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
