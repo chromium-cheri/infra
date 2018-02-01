@@ -49,12 +49,6 @@ URLFETCH_DOWNLOAD_ERROR = 100
 URLFETCH_DEADLINE_EXCEEDED_ERROR = 110
 URLFETCH_CONNECTION_CLOSED_ERROR = 120
 
-# Outputs_ref is None.
-NO_TASK_OUTPUTS = 300
-
-# Unable to retrieve output json.
-NO_OUTPUT_JSON = 320
-
 # Other/miscellaneous error codes.
 UNKNOWN = 1000
 
