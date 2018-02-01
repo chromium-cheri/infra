@@ -115,6 +115,30 @@
       "revId": "728917f1371466570ee34044729604b8feaf0a04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60ccf464_51a2e1e8",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-01T02:03:23Z",
+      "side": 1,
+      "message": "If a flaky test is repro but it is fixed and becomes stabilized, it should count as repro.\n\nRegarding repro v.s. non-repro, should we go with below?\n1) Repro: len(analysis.data_points) \u003e 1\n2) Non-repro: len(data_points) \u003d\u003d 1 and data_points[0] is a stable point",
+      "parentUuid": "fc8f3b0f_b42db5eb",
+      "range": {
+        "startLine": 142,
+        "startChar": 7,
+        "endLine": 142,
+        "endChar": 55
+      },
+      "revId": "728917f1371466570ee34044729604b8feaf0a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
