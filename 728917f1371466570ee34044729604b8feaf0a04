@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "36f87dfb_405fafae",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-01T01:37:32Z",
+      "side": 1,
+      "message": "shouldn\u0027t be a list",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 10
+      },
+      "revId": "728917f1371466570ee34044729604b8feaf0a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1251d7ea_84f216f6",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-01T01:37:32Z",
+      "side": 1,
+      "message": "shouldn\u0027t be a list",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 10
+      },
+      "revId": "728917f1371466570ee34044729604b8feaf0a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44b53b19_87b1c06c",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 4
@@ -36,6 +82,30 @@
       "writtenOn": "2018-02-01T01:03:54Z",
       "side": 1,
       "message": "last comment not addressed https://chromium-review.googlesource.com/c/infra/infra/+/875308/9/appengine/findit/services/event_reporting.py#140\n\nmind addressing other comments there as well?",
+      "range": {
+        "startLine": 142,
+        "startChar": 7,
+        "endLine": 142,
+        "endChar": 55
+      },
+      "revId": "728917f1371466570ee34044729604b8feaf0a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc8f3b0f_b42db5eb",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-01T01:37:32Z",
+      "side": 1,
+      "message": "What should the behavior for an analysis that was reproducible, but has since stabilized? IMO it should still count as reproducible since Findit was able to identify a regression range.",
+      "parentUuid": "689d29b1_d21836fc",
       "range": {
         "startLine": 142,
         "startChar": 7,
