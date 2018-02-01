@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3f3c686_10831d89",
+        "filename": "appengine/monorail/static/js/tracker/tracker-editing.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-01T04:33:25Z",
+      "side": 1,
+      "message": "These lines are long and could probably be DRY-ed up but I couldn\u0027t think of a natural way to do this in JS without writing more lines of code than I felt it warranted.",
+      "revId": "5ee079adb695e8eed83cb6ad418305309ea36e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
