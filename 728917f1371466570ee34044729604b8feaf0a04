@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44b53b19_87b1c06c",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-01T01:03:54Z",
+      "side": 1,
+      "message": "nit: seem like a constant.",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 49
+      },
+      "revId": "728917f1371466570ee34044729604b8feaf0a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "689d29b1_d21836fc",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-01T01:03:54Z",
+      "side": 1,
+      "message": "last comment not addressed https://chromium-review.googlesource.com/c/infra/infra/+/875308/9/appengine/findit/services/event_reporting.py#140\n\nmind addressing other comments there as well?",
+      "range": {
+        "startLine": 142,
+        "startChar": 7,
+        "endLine": 142,
+        "endChar": 55
+      },
+      "revId": "728917f1371466570ee34044729604b8feaf0a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
