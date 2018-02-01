@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c4c2fe3_7694610a",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-01T21:45:37Z",
+      "side": 1,
+      "message": "Add a TODO to remove this one?",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 16
+      },
+      "revId": "2ea11d61d4e6426dc91942c1f77c575cc7f1e14f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "577b048c_1326a99d",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-01T21:45:37Z",
+      "side": 1,
+      "message": "The query itself already checks for open bugs. This could be simplified:\nreturn any(issue for issue in issues)\nor\nreturn len(issues) \u003e 0\n\nYou may want to return the issue id instead so that an update could be posted to the bug instead.",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 14
+      },
+      "revId": "2ea11d61d4e6426dc91942c1f77c575cc7f1e14f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
