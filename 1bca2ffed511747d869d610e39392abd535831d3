@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cc063047_4945ff9f",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-01T01:28:09Z",
+      "side": 1,
+      "message": "created a thread about this",
+      "parentUuid": "3b3fec20_5c75b294",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 42
+      },
+      "revId": "1bca2ffed511747d869d610e39392abd535831d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74597ded_20ae041c",
         "filename": "go/src/infra/appengine/luci-migration/app/builderchanges.go",
         "patchSetId": 3
