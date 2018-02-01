@@ -36,7 +36,7 @@ type API interface {
 	// The poll data is assumed to correspond to the last seen change before this poll. Within one
 	// poll, the offset is used to handle consecutive calls to this function.
 	// A list of changes is returned in the same order as they were returned by Gerrit.
-	// The result tuple includes a boolean value to indicate of the result was truncated and
+	// The result tuple includes a boolean value to indicate if the result was truncated and
 	// more queries should be sent to get the full list of changes. For new queries within the same
 	// poll, this function should be called again with an increased offset.
 	QueryChanges(c context.Context, host, project string, lastTimestamp time.Time, offset int) ([]gr.ChangeInfo, bool, error)
@@ -117,6 +117,7 @@ func (gerritServer) QueryChanges(c context.Context, host, project string, lastTi
 	return changes, more, nil
 }
 
+//
 func (g gerritServer) PostReviewMessage(c context.Context, host, change, revision, message string) error {
 	return g.setReview(c, host, change, revision, &reviewInput{Message: message})
 }
