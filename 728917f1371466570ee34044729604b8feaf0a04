@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "fe4a7908_d1773cb5",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-01T09:01:44Z",
+      "side": 1,
+      "message": "nit: this comment\u0027s indentation looks a bit off, shouldn\u0027t it be under the IsFullyStable branch?",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 35
+      },
+      "revId": "728917f1371466570ee34044729604b8feaf0a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "689d29b1_d21836fc",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 4
