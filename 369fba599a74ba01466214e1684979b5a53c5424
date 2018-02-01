@@ -16,6 +16,24 @@
       "revId": "369fba599a74ba01466214e1684979b5a53c5424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6d52a18_ad3b02de",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-01T01:37:33Z",
+      "side": 1,
+      "message": "clearly, Go influenced me. done",
+      "parentUuid": "a16a97b5_14ebac24",
+      "revId": "369fba599a74ba01466214e1684979b5a53c5424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
