@@ -258,6 +258,30 @@
       "revId": "728917f1371466570ee34044729604b8feaf0a04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d576566_23da05a1",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-01T21:26:08Z",
+      "side": 1,
+      "message": "I think the idea is\n1) Findit was able to repro and find a build where the test was stable. (REGRESSION_IDENTIFIED)\n2) Findit was able to repro, but the flake was long standing (REPRODUCIBLE)",
+      "parentUuid": "e12331df_8e5198c3",
+      "range": {
+        "startLine": 142,
+        "startChar": 7,
+        "endLine": 142,
+        "endChar": 55
+      },
+      "revId": "728917f1371466570ee34044729604b8feaf0a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
