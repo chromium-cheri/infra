@@ -211,9 +211,13 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
     self.assertTrue(analysis.has_attempted_filing)
 
   @mock.patch.object(
+      issue_tracking_service,
+      'GetExistingBugForCustomizedField',
+      return_value=None)
+  @mock.patch.object(
       issue_tracking_service, 'ShouldFileBugForAnalysis', return_value=False)
   def testCreateBugForFlakePipelineWhenShouldFileReturnsFalse(
-      self, should_file_fn):
+      self, should_file_fn, _):
     master_name = 'm'
     builder_name = 'b'
     build_number = 100
@@ -239,6 +243,42 @@ class CreateBugForFlakePipelineTest(WaterfallTestCase):
 
     self.assertTrue(should_file_fn.called)
     self.assertFalse(analysis.has_attempted_filing)
+
+  @mock.patch.object(
+      issue_tracking_service, 'ShouldFileBugForAnalysis', return_value=False)
+  @mock.patch.object(
+      issue_tracking_service,
+      'GetExistingBugForCustomizedField',
+      return_value='1234')
+  def testCreateBugForFlakePipelineWhenShouldFileReturnsFalseWithExistingBug(
+      self, existing_bug_id_fn, should_file_fn):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 100
+    step_name = 's'
+    test_name = 't'
+
+    # Create a flake analysis with no bug.
+    analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
+                                          build_number, step_name, test_name)
+    analysis.Save()
+
+    # Create a flake analysis request with no bug.
+    request = FlakeAnalysisRequest.Create(test_name, False, None)
+    request.Save()
+
+    create_bug_input = CreateInputObjectInstance(
+        CreateBugForFlakePipelineInputObject,
+        analysis_urlsafe_key=unicode(analysis.key.urlsafe()),
+        test_location=TestLocation(file='/foo/bar', line=1))
+    pipeline_job = CreateBugForFlakePipeline(create_bug_input)
+    pipeline_job.start()
+    self.execute_queued_tasks()
+
+    self.assertTrue(should_file_fn.called)
+    self.assertFalse(analysis.has_attempted_filing)
+    self.assertEqual(1234, analysis.bug_id)
+    self.assertTrue(existing_bug_id_fn.called)
 
   @mock.patch.object(test_results, 'IsTestEnabled', return_value=True)
   @mock.patch.object(build_util, 'GetLatestBuildNumber', return_value=None)
