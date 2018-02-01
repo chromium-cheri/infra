@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "137258c3_3bd0ee18",
+        "filename": "appengine/monorail/services/component_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-01T22:51:53Z",
+      "side": 1,
+      "message": "Could we extract the common functionality out of _HashFeatures in component_helpers.py and spam_helpers.py into one place? (Same Q for all functions in this file)",
+      "revId": "5a477947568908f67b54876fd677d234b20a9322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "092866ba_3c985532",
+        "filename": "appengine/monorail/tools/components/component_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-01T22:51:53Z",
+      "side": 1,
+      "message": "Does anything use this symlink? spam_helpers.py needs to be symlinked into two places since its used by tools/spam/spam.py, but there\u0027s no comparable CLI for components, so this may not be needed?",
+      "revId": "5a477947568908f67b54876fd677d234b20a9322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82bc9047_777125f3",
+        "filename": "appengine/monorail/tools/components/trainer/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-01T22:51:53Z",
+      "side": 1,
+      "message": "I think this line would differ between TF 1.2 and 1.4. Is this CL written against 1.2 or 1.4? If it\u0027s straightforward I think it makes sense to launch the component predictor for 1.4 without needing to support 1.2.\n\nFor reference, this is how I got it to work in 1.4:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/849453/7/appengine/monorail/tools/spam/trainer/model.py#85",
+      "revId": "5a477947568908f67b54876fd677d234b20a9322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29ea6486_62d9b757",
+        "filename": "appengine/monorail/tools/components/trainer/task.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-01T22:51:53Z",
+      "side": 1,
+      "message": "Extra space here",
+      "revId": "5a477947568908f67b54876fd677d234b20a9322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1add700_6ca803b9",
+        "filename": "appengine/monorail/tools/components/trainer/task.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-01T22:51:53Z",
+      "side": 1,
+      "message": "If these args are the same could we share more code between the two trainers?",
+      "revId": "5a477947568908f67b54876fd677d234b20a9322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
