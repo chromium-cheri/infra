@@ -139,6 +139,30 @@
       "revId": "728917f1371466570ee34044729604b8feaf0a04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdeaf227_1dde5cbe",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-01T02:08:18Z",
+      "side": 1,
+      "message": "This seems like the current behavior? Should something be changed here?",
+      "parentUuid": "60ccf464_51a2e1e8",
+      "range": {
+        "startLine": 142,
+        "startChar": 7,
+        "endLine": 142,
+        "endChar": 55
+      },
+      "revId": "728917f1371466570ee34044729604b8feaf0a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
