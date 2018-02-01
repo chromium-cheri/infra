@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f063a7c3_2a0e07b8",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-01T23:50:02Z",
+      "side": 1,
+      "message": "not saved.",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 51
+      },
+      "revId": "25bcfa143f1386e38507d4464cb7eac62f120b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fe117d2_804c2079",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-01T23:50:02Z",
+      "side": 1,
+      "message": "FlakyTest? The function name seems to provide more functionality than actual.",
+      "range": {
+        "startLine": 157,
+        "startChar": 21,
+        "endLine": 157,
+        "endChar": 36
+      },
+      "revId": "25bcfa143f1386e38507d4464cb7eac62f120b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a821e943_64e4ee58",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-01T23:50:02Z",
+      "side": 1,
+      "message": "As the bug is in open status (as requested by the query), it is not in merged status. So this won\u0027t help.",
+      "range": {
+        "startLine": 168,
+        "startChar": 12,
+        "endLine": 168,
+        "endChar": 32
+      },
+      "revId": "25bcfa143f1386e38507d4464cb7eac62f120b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
