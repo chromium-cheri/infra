@@ -94,6 +94,53 @@
     },
     {
       "key": {
+        "uuid": "84c359ed_f0cd540e",
+        "filename": "appengine/findit/services/gtest.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-01T08:58:01Z",
+      "side": 1,
+      "message": "How about IsTaskTestResultLogUseful? Same with the other file.",
+      "parentUuid": "83b24530_b4ef5356",
+      "range": {
+        "startLine": 256,
+        "startChar": 6,
+        "endLine": 256,
+        "endChar": 27
+      },
+      "revId": "857f594b18807b332060c5b237ed0a1d0f9cc504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25d7e9c7_48e417a8",
+        "filename": "appengine/findit/services/gtest.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-01T08:58:01Z",
+      "side": 1,
+      "message": "nit: this seems easy to test, why the no branch?",
+      "range": {
+        "startLine": 259,
+        "startChar": 43,
+        "endLine": 259,
+        "endChar": 63
+      },
+      "revId": "857f594b18807b332060c5b237ed0a1d0f9cc504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6ad2f65_21c28e42",
         "filename": "appengine/findit/services/gtest.py",
         "patchSetId": 2
@@ -133,6 +180,98 @@
         "startChar": 12,
         "endLine": 1,
         "endChar": 16
+      },
+      "revId": "857f594b18807b332060c5b237ed0a1d0f9cc504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e2f4fd5_aaf2906d",
+        "filename": "appengine/findit/services/non_reliable_failure_logs.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-01T08:58:01Z",
+      "side": 1,
+      "message": "nit: should this be with _ or spaces? Just as long as it\u0027s consistent with other similar logs either is fine.",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "857f594b18807b332060c5b237ed0a1d0f9cc504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d657011b_208c83dc",
+        "filename": "appengine/findit/services/test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-01T08:58:01Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 72
+      },
+      "revId": "857f594b18807b332060c5b237ed0a1d0f9cc504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "172e8056_b0cb931f",
+        "filename": "appengine/findit/services/test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-01T08:58:01Z",
+      "side": 1,
+      "message": "nit: how about IsTaskTestResultLogUseful or something?",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 25
+      },
+      "revId": "857f594b18807b332060c5b237ed0a1d0f9cc504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30380cb3_83fb2b1f",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-01T08:58:01Z",
+      "side": 1,
+      "message": "how about moving 10 to a constant somewhere? would it make sense to put it in swarming_util where we have other failure codes too?",
+      "range": {
+        "startLine": 239,
+        "startChar": 22,
+        "endLine": 239,
+        "endChar": 24
       },
       "revId": "857f594b18807b332060c5b237ed0a1d0f9cc504",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
