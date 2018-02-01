@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3b3fec20_5c75b294",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-01T01:22:58Z",
+      "side": 1,
+      "message": "i wish this idea occurred to me before i wrote this code, cause i am lazy and just posting a comment to monorail is the easiest way to implement this. But now that I wrote this code, do we want it? it depends on how people feel about migration app\u0027s posting comments, i.e. if posting this would be too verbose",
+      "parentUuid": "789e997f_750d6451",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 42
+      },
+      "revId": "1bca2ffed511747d869d610e39392abd535831d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74597ded_20ae041c",
         "filename": "go/src/infra/appengine/luci-migration/app/builderchanges.go",
         "patchSetId": 3
