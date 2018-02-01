@@ -16,6 +16,24 @@
       "revId": "abbb901643994ef860daf47fab9c3ff480dfa882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88bb97ae_7f474583",
+        "filename": "docker/docker_devices/cros/start_swarm_bot.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-02-01T03:26:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1693d96_acfc127f",
+      "revId": "abbb901643994ef860daf47fab9c3ff480dfa882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
