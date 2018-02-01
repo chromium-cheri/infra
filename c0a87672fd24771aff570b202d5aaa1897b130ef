@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "27932405_12b428c2",
+        "filename": "appengine/findit/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-01T00:25:33Z",
+      "side": 1,
+      "message": "Addressed in the next cl https://chromium-review.googlesource.com/c/infra/infra/+/894925",
+      "parentUuid": "8fe9b8c1_fe2b1210",
+      "range": {
+        "startLine": 80,
+        "startChar": 46,
+        "endLine": 80,
+        "endChar": 70
+      },
+      "revId": "c0a87672fd24771aff570b202d5aaa1897b130ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9375a57d_c610c579",
         "filename": "appengine/findit/README.md",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "11096ee9_d5355868",
+        "filename": "appengine/findit/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-01T00:25:33Z",
+      "side": 1,
+      "message": "Addressed in the next cl https://chromium-review.googlesource.com/c/infra/infra/+/894925",
+      "parentUuid": "9375a57d_c610c579",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "c0a87672fd24771aff570b202d5aaa1897b130ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af652d7e_77161dba",
         "filename": "appengine/findit/README.md",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "c0a87672fd24771aff570b202d5aaa1897b130ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ecd8925_aef7815e",
+        "filename": "appengine/findit/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-01T00:25:33Z",
+      "side": 1,
+      "message": "Addressed in the next cl https://chromium-review.googlesource.com/c/infra/infra/+/894925",
+      "parentUuid": "af652d7e_77161dba",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 5
+      },
+      "revId": "c0a87672fd24771aff570b202d5aaa1897b130ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -137,6 +209,78 @@
       "revId": "c0a87672fd24771aff570b202d5aaa1897b130ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7669fba1_39d8cb18",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-01T00:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f50516f2_666db3a3",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 34
+      },
+      "revId": "c0a87672fd24771aff570b202d5aaa1897b130ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40aeee64_63bd5744",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-01T00:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "456acffb_1a4f307f",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "c0a87672fd24771aff570b202d5aaa1897b130ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99170741_48e0a662",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-01T00:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8180e359_7597eae3",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 12
+      },
+      "revId": "c0a87672fd24771aff570b202d5aaa1897b130ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
