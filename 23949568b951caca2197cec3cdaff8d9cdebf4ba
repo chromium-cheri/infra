@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d4b7800_4222a8d9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1128435
+      },
+      "writtenOn": "2018-02-01T01:39:39Z",
+      "side": 1,
+      "message": "Can we divide this to: persistentAlertGroupCount \u0026 newAlertGroupCount? Most sheriffs typically only focus on persistent failures",
+      "revId": "23949568b951caca2197cec3cdaff8d9cdebf4ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
