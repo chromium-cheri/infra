@@ -16,6 +16,52 @@
       "revId": "23949568b951caca2197cec3cdaff8d9cdebf4ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72e7fb34_b257b4b4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-02-01T02:09:27Z",
+      "side": 1,
+      "message": "Nit: u -\u003e s",
+      "range": {
+        "startLine": 197,
+        "startChar": 22,
+        "endLine": 197,
+        "endChar": 23
+      },
+      "revId": "23949568b951caca2197cec3cdaff8d9cdebf4ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcee2a19_3c38eb13",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-02-01T02:09:27Z",
+      "side": 1,
+      "message": "Since this is a bit of a complicated type, I think it\u0027d be helpful to have a short comment that specifies the format of this data.",
+      "range": {
+        "startLine": 320,
+        "startChar": 72,
+        "endLine": 320,
+        "endChar": 97
+      },
+      "revId": "23949568b951caca2197cec3cdaff8d9cdebf4ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
