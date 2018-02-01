@@ -74,16 +74,24 @@ separate analysis logic from pipeline flow.
 # BQ Event Tables
 Contact wylieb@ with any questions about this.
 
-To get bqchemaupdater installed run `eval ./env.py` from infra/go. This should
-install it in your path.
+To get bqchemaupdater installed run
+```
+  cd infra/go
+  eval `./env.py`
+  ./deps.py update
+  ./deps.py install
+````
+This should install it in your path.
 
 In the event that you need to create a table, run a command like this:
   ```
-  bqschemaupdater --proto-path <findit dir>/model/proto (absolute path)
-                   -table "findit-for-me.events.test"
-                   -message findit.TestAnalysisCompletionEvent [-dry-run]
+  bqschemaupdater -message-dir <absolute findit dir>/model/proto/
+                  -table "findit-for-me.events.test"
+                  -message findit.TestAnalysisCompletionEvent
+                  -dry-run
   ```
-From findit/
+From findit/ this command may be out of date. Refer to bqschemaupdater --help.
 
 WARNING: Consult with chrome-findit@ before running any commands that may
-affect production data.
+affect production data. Once you're confident that the command does what you
+want, remove the -dry-run argument.
