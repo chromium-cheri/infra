@@ -34,6 +34,47 @@
       "revId": "6cc541f74d1f2656491645eb460a8b0c6faf8f60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be848a3c_406c20de",
+        "filename": "appengine/findit/model/proto/gen/__init__.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-01T01:37:51Z",
+      "side": 1,
+      "message": "We need it in the other CL, but this CL should not know about it to be self-contained.",
+      "parentUuid": "caba4b6e_85b797e4",
+      "revId": "6cc541f74d1f2656491645eb460a8b0c6faf8f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9994748f_63dff1fc",
+        "filename": "appengine/findit/services/test/bigquery_helper_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-01T01:37:51Z",
+      "side": 1,
+      "message": "This dependency seems not good. Didn\u0027t spot it until now...\n\nTo test the helper function, what we need is just a protobuf Message.\nI\u0027d suggest not to use this real one, as to be self-contained.\n\nIf we mock out json_format.MessageToJson, this is not needed either.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 79
+      },
+      "revId": "6cc541f74d1f2656491645eb460a8b0c6faf8f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
