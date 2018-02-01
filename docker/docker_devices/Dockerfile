@@ -31,6 +31,8 @@ RUN /bin/chmod a+x /tmp/setup-deps/install-build-deps*.sh
 # This runs install-build-deps.sh as well.
 RUN /bin/bash -x /tmp/setup-deps/install-build-deps-android.sh
 
+RUN /usr/bin/apt-get -y install sshpass
+
 # Cleanup to shrink image sizes.
 RUN /usr/bin/find /var/lib/apt/lists /tmp /var/tmp /var/cache/man \
       /usr/share/groff /usr/share/info /usr/share/lintian  \
