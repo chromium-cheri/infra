@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "ae7ae696_3cb0bf5b",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-01T05:23:43Z",
+      "side": 1,
+      "message": "good point about potential comment spam -- I think this kind of comment will be less spammy vs WAI/not WAI messages posted already. Still, I don\u0027t think it matters this much which approach you choose -- most bugs created from now shouldn\u0027t be open for too long.\n\n\n\u003e created a thread about this\n\ni must have missed it, would appreciate explicit +tandrii@.",
+      "parentUuid": "cc063047_4945ff9f",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 42
+      },
+      "revId": "1bca2ffed511747d869d610e39392abd535831d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74597ded_20ae041c",
         "filename": "go/src/infra/appengine/luci-migration/app/builderchanges.go",
         "patchSetId": 3
