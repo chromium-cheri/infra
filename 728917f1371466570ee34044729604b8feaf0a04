@@ -187,6 +187,30 @@
       "revId": "728917f1371466570ee34044729604b8feaf0a04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e1375c9_bca8c210",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-01T02:36:57Z",
+      "side": 1,
+      "message": "Fair point about the list being empty, but the list is guaranteed to have either one or zero elements here by the previous if statement.",
+      "parentUuid": "7563d978_ec493a94",
+      "range": {
+        "startLine": 142,
+        "startChar": 7,
+        "endLine": 142,
+        "endChar": 55
+      },
+      "revId": "728917f1371466570ee34044729604b8feaf0a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
