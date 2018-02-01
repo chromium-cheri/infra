@@ -2,7 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Package common implements common functionality for the Tricium service modules.
 package common
 
 import (
@@ -309,12 +308,12 @@ func (mockIsolator) IsolateWorker(c context.Context, serverURL string, worker *a
 
 // LayerIsolates is a mock function for MockIsolator.
 //
-// For any testing actually using the return values, create a new mock.
+// For any testing that actually uses the return values, create a new mock.
 func (mockIsolator) LayerIsolates(c context.Context, serverURL, isolatedInput, isolatedOutput string) (string, error) {
 	return "mockmockmock", nil
 }
 
-// FetchIsolatedResults is mock function for MockIsolator.
+// FetchIsolatedResults is a mock function for MockIsolator.
 //
 // For any testing using the return value, create a new mock.
 func (mockIsolator) FetchIsolatedResults(c context.Context, serverURL, isolatedOutput string) (string, error) {

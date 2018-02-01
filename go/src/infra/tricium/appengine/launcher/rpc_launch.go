@@ -76,7 +76,7 @@ func launch(c context.Context, req *admin.LaunchRequest, cp config.ProviderAPI, 
 	if err != nil {
 		return fmt.Errorf("failed to generate workflow config for project %s: %v", req.Project, err)
 	}
-	// Setup pubsub for worker completion notification.
+	// Set up pubsub for worker completion notification.
 	err = pubsub.Setup(c)
 	if err != nil {
 		return fmt.Errorf("failed to setup pubsub for workflow: %v", err)
@@ -128,7 +128,7 @@ func launch(c context.Context, req *admin.LaunchRequest, cp config.ProviderAPI, 
 		if err := ds.Put(c, wfConfig); err != nil {
 			return fmt.Errorf("failed to store workflow: %v", err)
 		}
-		// Running the below two operations in parallel.
+		// Run the below two operations in parallel.
 		done := make(chan error)
 		defer func() {
 			if err2 := <-done; err2 != nil {
