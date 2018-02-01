@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2061c235_fd6aa24a",
+        "filename": "appengine/findit/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-01T00:48:53Z",
+      "side": 1,
+      "message": "this seems already included in https://chromium-review.googlesource.com/c/infra/infra/+/894925\n\nTo be self-contained, this CL should only include change in bigquery_helper.py and its test.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 23
+      },
+      "revId": "bea0013093089d60d9e162995aa72039607daf6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "031fd87a_0798e8fc",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-01T00:48:53Z",
+      "side": 1,
+      "message": "name still not updated yet.",
+      "range": {
+        "startLine": 55,
+        "startChar": 24,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "bea0013093089d60d9e162995aa72039607daf6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
