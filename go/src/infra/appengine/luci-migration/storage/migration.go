@@ -34,6 +34,7 @@ type BuilderMigration struct {
 	Status       MigrationStatus
 	Correctness  float64 // 1 means correct. <1 means incorrect
 	Speed        float64 // 1 means as fast. <1 means slower. >1 means faster.
+	InfraHealth  float64 // 1 means no builds newly failing; <1 means builds newly failing.
 }
 
 // MigrationStatus describes a status of a builder migration at the highest
