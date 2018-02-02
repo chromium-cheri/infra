@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d4a4e72_3df46ffa",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-02T23:44:08Z",
+      "side": 1,
+      "message": "i think this part is now unnecessary",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 9
+      },
+      "revId": "f736035140ae91498ced7e98c852da2faf2fa41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "500bab51_ce415852",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-02T23:44:08Z",
+      "side": 1,
+      "message": "please move up",
+      "revId": "f736035140ae91498ced7e98c852da2faf2fa41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f41dd556_d284524b",
+        "filename": "go/src/infra/appengine/luci-migration/storage/migration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-02T23:44:08Z",
+      "side": 1,
+      "message": "please avoid \"newly\".\n\n1 means healthy. \u003c1 means builds are infra failing",
+      "range": {
+        "startLine": 37,
+        "startChar": 43,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "f736035140ae91498ced7e98c852da2faf2fa41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
