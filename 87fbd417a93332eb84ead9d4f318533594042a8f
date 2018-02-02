@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2ee4710_acdcecb9",
+        "filename": "appengine/findit/services/gtest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-02T00:55:18Z",
+      "side": 1,
+      "message": "Valid?",
+      "range": {
+        "startLine": 250,
+        "startChar": 18,
+        "endLine": 250,
+        "endChar": 24
+      },
+      "revId": "87fbd417a93332eb84ead9d4f318533594042a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8b0afd7_074d81e4",
+        "filename": "appengine/findit/services/service_constants.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-02T00:55:18Z",
+      "side": 1,
+      "message": "Fine to leave here for now, but better to move to the module of relevant logic.\n\nWe\u0027d better not make test-results/Swarming modules/etc depends on this constant module.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 20
+      },
+      "revId": "87fbd417a93332eb84ead9d4f318533594042a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "942fe3ee_8d9162b4",
+        "filename": "appengine/findit/services/test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-02T00:55:18Z",
+      "side": 1,
+      "message": "Should this be merged into IsTestResultsValid above?",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "87fbd417a93332eb84ead9d4f318533594042a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a56fb97_9b0798fe",
+        "filename": "appengine/findit/services/test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-02T00:55:18Z",
+      "side": 1,
+      "message": "Suffix, and just use \u0027 \u0027 to split?",
+      "range": {
+        "startLine": 105,
+        "startChar": 10,
+        "endLine": 105,
+        "endChar": 18
+      },
+      "revId": "87fbd417a93332eb84ead9d4f318533594042a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8afbd9b9_51e73910",
+        "filename": "appengine/findit/waterfall/process_base_swarming_task_result_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-02T00:55:18Z",
+      "side": 1,
+      "message": "unrecognized?",
+      "range": {
+        "startLine": 241,
+        "startChar": 49,
+        "endLine": 241,
+        "endChar": 56
+      },
+      "revId": "87fbd417a93332eb84ead9d4f318533594042a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
