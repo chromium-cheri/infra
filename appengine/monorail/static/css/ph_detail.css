@@ -51,7 +51,7 @@ pre.prettyprint {
 .expand .ifCollapse { display: none }
 .inplace input { width: 100%; }
 .inplace td { border: 0; }
-td.issueheader { background: #e5ecf9; }
+.issueheader { background: #e5ecf9; }
 
 .closed_colors td.issueheader, .closed_colors td.issueheader a {
     background: #888; color: #fff;

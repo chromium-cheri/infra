@@ -19,12 +19,9 @@
 
 <div id="color_control" class="[if-any issue.is_open][else]closed_colors[end]">
 
-<table width="100%" cellpadding="0" cellspacing="0" border="0" class="issuepage" id="meta-container">
+<div class="meta-container-flex">
 
-<tbody class="collapse"> [# collapse/expand controls undelete-able comments]
- <tr>
-  <td nowrap="nowrap" class="vt" style="width:12em; padding:0" rowspan="3" id="issuemeta">
-   <div id="meta-float">
+  <div class="meta-container-flex-column-left" id="issuemeta">
 
    <div class="h3 issuemetaheader">
      [define user_can_star]false[end]
@@ -55,11 +52,11 @@
 
    </div> [# end issuemetaheader]
 
+
    <div class="issuemetaheader">
     Starred by [issue.star_count]
     [is issue.star_count "1"] user [else] users [end]
    </div>
-
 
    [if-any noisy]
     <br>
@@ -78,33 +75,40 @@
     </div>
    [end]
    </div>
-  </div> [# end meta-float]
 
-  </td>
-  <td width="90%" class="vt issueheader" style="border-right: 2px solid white">
-    [if-any issue.flagged_spam_bool]
-     <div id="spam_banner">You have reported this issue as spam. To undo this, click the flag again.</div>
-    [else][if-any issue.is_spam_bool]
-      <div id="spam_banner">
-        This issue has been classified as spam.
-        Please <a
-        href="/p/monorail/issues/entry?template=spam+classification&owner=jeffcarp@chromium.org&labels=proj-[projectname],spam-fp&comment=Please check [currentPageURLEncoded]"
-        >report incorrect spam classification</a>.
+  </div>
+
+  <div class="meta-container-flex-column-right">
+    <div class="issueheader">
+      [if-any issue.flagged_spam_bool]
+       <div id="spam_banner">You have reported this issue as spam. To undo this, click the flag again.</div>
+      [else][if-any issue.is_spam_bool]
+        <div id="spam_banner">
+          This issue has been classified as spam.
+          Please <a
+          href="/p/monorail/issues/entry?template=spam+classification&owner=jeffcarp@chromium.org&labels=proj-[projectname],spam-fp&comment=Please check [currentPageURLEncoded]"
+          >report incorrect spam classification</a>.
+        </div>
+      [end][end]
+      <span class="h3">[issue.summary]</span>
+    </div>
+
+    <div>
+      [if-any flipper.show]
+       <div class="pagination">
+       [if-any flipper.prev_url]<a href="[flipper.prev_url]" title="Prev">&lsaquo; Prev</a>[else][end]
+        [flipper.current] of [flipper.total_count]
+       [if-any flipper.next_url]<a href="[flipper.next_url]" title="Next">Next &rsaquo;</a>[else][end]
+      </div>[end]
+
+      <div class="issueheader">
+       [if-any back_to_list_url]
+         <a href="[back_to_list_url]">Back to list</a>
+       [end]
       </div>
-    [end][end]
-    <span class="h3" style="padding-left:4px">[issue.summary]</span>
-  </td>
-  <td class="issueheader">
-    [if-any flipper.show]
-     <div class="pagination">
-     [if-any flipper.prev_url]<a href="[flipper.prev_url]" title="Prev">&lsaquo; Prev</a>[else][end]
-      [flipper.current] of [flipper.total_count]
-     [if-any flipper.next_url]<a href="[flipper.next_url]" title="Next">Next &rsaquo;</a>[else][end]
-    </div>[end]
-  </td>
- </tr>
- <tr>
-  <td class="issueheader" style="padding-left:6px; border-right: 2px solid white">
+    </div>
+
+    <div class="issueheader" style="padding-left:6px; border-right: 2px solid white">
       [if-any first_description.creator_role]<span class="role_label">Project Member</span>[end]
       Reported by
       [include "../framework/user-link.ezt" first_description.creator],
@@ -118,35 +122,26 @@
         <a href="#" id="edit-desc-btn">Edit description</a>
       </div>
       [end][# page_perms.EditIssue]
-  </td>
-  <td align="center" nowrap="nowrap" class="issueheader">
-   [if-any back_to_list_url]
-     <a href="[back_to_list_url]">Back to list</a>
-   [end]
-  </td>
- </tr>
+    </div>
 
-
- <tr>
-  <td class="vt issuedescription" width="100%" height="100%" id="cursorarea" colspan="2">
+  <div class="vt issuedescription">
     [include "issue-comments-part.ezt" "show-delete-comment-link"]
-  </td>
- </tr>
+  </div>
 
-[if-any read_only][else]
- [if-any logged_in_user][else]
-  <tr>
-   <td></td>
-   <td class="vt issuecomment">
-     <div class="issuecommentheader" style="margin-bottom:1em"></div>
-     <span class="indicator">&#9658;</span> <a href="[login_url]"
-     >Sign in</a> to add a comment
-   </td>
-  </tr>
- [end]
-[end]
-</tbody>
-</table>
+  [if-any read_only][else]
+   [if-any logged_in_user][else]
+     <div class="vt issuecomment">
+       <div class="issuecommentheader" style="margin-bottom:1em"></div>
+       <span class="indicator">&#9658;</span> <a href="[login_url]"
+       >Sign in</a> to add a comment
+     </div>
+   [end]
+  [end]
+
+  </div>
+
+</div>
+
 <br>
 
 [include "../framework/footer-script.ezt"]
