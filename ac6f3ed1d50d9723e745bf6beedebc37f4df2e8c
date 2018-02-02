@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4044399e_e89ced91",
+        "filename": "infra/tools/bot_setup/start/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2018-02-02T19:50:06Z",
+      "side": 1,
+      "message": "Why not logging.error with a message and exit?  Is this because some startup script could be trying to run it?",
+      "revId": "ac6f3ed1d50d9723e745bf6beedebc37f4df2e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
