@@ -895,3 +895,19 @@ html>body .goog-inline-block {
     font-weight: bold;
     color: #000;
 }
+
+.meta-container-flex {
+    display: flex;
+}
+.meta-container-flex-column-left {
+    flex: 1;
+}
+.meta-container-flex-column-right {
+    flex: 5;
+}
+
+@media (max-width: 600px) {
+  .meta-container-flex {
+      flex-direction: column;
+  }
+}
