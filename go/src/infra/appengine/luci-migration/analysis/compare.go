@@ -27,6 +27,9 @@ const (
 	// highSpeed is the target speed. If speed is high or more, the builder is
 	// WAI.
 	highSpeed = 0.9
+	// healthTolerance is the difference in percentage by which the builder is allowed to increase
+	// infra failure rate.
+	healthTolerance = 0.2
 )
 
 // This file is the heart of this package.
@@ -45,6 +48,10 @@ type diff struct {
 	ConsistentGroups []*group
 	FalseFailures    []*group
 	FalseSuccesses   []*group
+
+	MatchingInfraFailures []*group
+	NewInfraFailures      []*group
+	ImprovedInfraFailures []*group
 
 	AvgTimeDeltaGroups int
 	AvgTimeDelta       time.Duration // Average overhead of LUCI across patchsets.
@@ -79,6 +86,18 @@ func compare(groups []*group, minCorrectnessGroups int, currentStatus storage.Mi
 			}
 		}
 
+		// Check for Infra Failures. Dedup all of a group's failures into one instance of failing group.
+		luciInfraFailed := (g.LUCI.countInfraFailures() > 0)
+		bbInfraFailed := (g.Buildbot.countInfraFailures() > 0)
+		switch {
+		case luciInfraFailed && bbInfraFailed:
+			comp.MatchingInfraFailures = append(comp.MatchingInfraFailures, g)
+		case luciInfraFailed:
+			comp.NewInfraFailures = append(comp.NewInfraFailures, g)
+		case bbInfraFailed:
+			comp.ImprovedInfraFailures = append(comp.ImprovedInfraFailures, g)
+		}
+
 		if ld, bd := g.LUCI.avgRunDuration(), g.Buildbot.avgRunDuration(); ld > 0 && bd > 0 {
 			comp.AvgTimeDelta += ld - bd
 			comp.AvgTimeDeltaGroups++
@@ -110,7 +129,12 @@ func compare(groups []*group, minCorrectnessGroups int, currentStatus storage.Mi
 	luciSpeed := 1.0 / (avgBuildbotTimeSecs + comp.AvgTimeDelta.Seconds())
 	comp.Speed = luciSpeed / buildbotSpeed
 
+	comp.InfraHealthBadness = float64(len(comp.NewInfraFailures)) / float64(comp.TotalGroups)
+
 	switch {
+	case comp.InfraHealthBadness > healthTolerance:
+		comp.Status = storage.StatusLUCINotWAI
+		comp.StatusReason = "Too many new infra failures"
 	case comp.Correctness < 1.0:
 		comp.Status = storage.StatusLUCINotWAI
 		comp.StatusReason = "Incorrect"

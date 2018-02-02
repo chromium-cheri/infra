@@ -30,10 +30,11 @@ import (
 // It does not answer *why* it is incorrect/slow.
 // For such lower level details, see BuilderMigrationDetails entity.
 type BuilderMigration struct {
-	AnalysisTime time.Time // when migrated was evaluated
-	Status       MigrationStatus
-	Correctness  float64 // 1 means correct. <1 means incorrect
-	Speed        float64 // 1 means as fast. <1 means slower. >1 means faster.
+	AnalysisTime       time.Time // when migrated was evaluated
+	Status             MigrationStatus
+	Correctness        float64 // 1 means correct. <1 means incorrect
+	Speed              float64 // 1 means as fast. <1 means slower. >1 means faster.
+	InfraHealthBadness float64 // <0 means no builds newly failing; >0 means builds newly failing.
 }
 
 // MigrationStatus describes a status of a builder migration at the highest
