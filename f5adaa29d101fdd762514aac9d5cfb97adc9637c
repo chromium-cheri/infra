@@ -22,6 +22,30 @@
       "revId": "f5adaa29d101fdd762514aac9d5cfb97adc9637c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "885d7f1c_348d0135",
+        "filename": "infra/tools/bot_setup/start/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-02-02T03:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86191a85_71a20f25",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "f5adaa29d101fdd762514aac9d5cfb97adc9637c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
