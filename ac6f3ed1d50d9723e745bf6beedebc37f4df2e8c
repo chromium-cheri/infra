@@ -16,6 +16,24 @@
       "revId": "ac6f3ed1d50d9723e745bf6beedebc37f4df2e8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b641aff_f6f17fec",
+        "filename": "infra/tools/bot_setup/start/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2018-02-02T19:51:53Z",
+      "side": 1,
+      "message": "I saw Ryan\u0027s comment above about the startup script.",
+      "parentUuid": "4044399e_e89ced91",
+      "revId": "ac6f3ed1d50d9723e745bf6beedebc37f4df2e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
