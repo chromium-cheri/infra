@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3091025f_49800cff",
+        "filename": "appengine/findit/pipelines/flake_failure/create_bug_for_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-02T04:58:19Z",
+      "side": 1,
+      "message": "It seems better to do the conversion on the api side.",
+      "range": {
+        "startLine": 62,
+        "startChar": 31,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "382254c1dda4e278ee09e386d53d51df0e37904c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "168ad71e_b9a47d81",
+        "filename": "appengine/findit/services/flake_failure/issue_tracking_service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-02T04:58:19Z",
+      "side": 1,
+      "message": "For simplicity, how about:\n\nif issues and issues[0]:\n  return int(issues[0].id)\nelse\n  return None",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 46
+      },
+      "revId": "382254c1dda4e278ee09e386d53d51df0e37904c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
