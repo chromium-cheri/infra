@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7b15204_af760870",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-02T22:15:28Z",
+      "side": 1,
+      "message": "unnecessary, same below",
+      "range": {
+        "startLine": 90,
+        "startChar": 21,
+        "endLine": 90,
+        "endChar": 22
+      },
+      "revId": "5cc2a7223528b1b8f37313236ff988bd16f9d283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54b06d51_5284e8f5",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-02T22:15:28Z",
+      "side": 1,
+      "message": "s/New/LUCI/\n\nwhen I read \"NewInfraFailures\" name above, I\u0027ve interpreted it as \"new since last analysis run\"",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 11
+      },
+      "revId": "5cc2a7223528b1b8f37313236ff988bd16f9d283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aa9b430_ad3aba49",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-02T22:15:28Z",
+      "side": 1,
+      "message": "s/Improved/Buildbot/",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 16
+      },
+      "revId": "5cc2a7223528b1b8f37313236ff988bd16f9d283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02d4b9c3_d46c61bf",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-02T22:15:28Z",
+      "side": 1,
+      "message": "comment of the field says it may be \u003c0. Either comment or this is incorrect.",
+      "range": {
+        "startLine": 132,
+        "startChar": 6,
+        "endLine": 132,
+        "endChar": 24
+      },
+      "revId": "5cc2a7223528b1b8f37313236ff988bd16f9d283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf99aea3_9549bed6",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-02T22:15:28Z",
+      "side": 1,
+      "message": "the order of cases in this switch is from more critical to less critical. I think this case should go after speed-related cases",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 51
+      },
+      "revId": "5cc2a7223528b1b8f37313236ff988bd16f9d283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9e8dc72_b52211ba",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs_template.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-02T22:15:28Z",
+      "side": 1,
+      "message": "LUCI infra failures",
+      "range": {
+        "startLine": 105,
+        "startChar": 30,
+        "endLine": 105,
+        "endChar": 40
+      },
+      "revId": "5cc2a7223528b1b8f37313236ff988bd16f9d283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64da2911_3fb7b50f",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs_template.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-02T22:15:28Z",
+      "side": 1,
+      "message": "Buildbot infra failures",
+      "range": {
+        "startLine": 106,
+        "startChar": 35,
+        "endLine": 106,
+        "endChar": 51
+      },
+      "revId": "5cc2a7223528b1b8f37313236ff988bd16f9d283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c56f7473_e89baff7",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/tryjobs_template.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-02T22:15:28Z",
+      "side": 1,
+      "message": "LUCI infra failures",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 30
+      },
+      "revId": "5cc2a7223528b1b8f37313236ff988bd16f9d283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "454156f3_e042afed",
+        "filename": "go/src/infra/appengine/luci-migration/app/templates/pages/builder.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-02T22:15:28Z",
+      "side": 1,
+      "message": "let\u0027s omit this. The details section of the page explains the score",
+      "range": {
+        "startLine": 128,
+        "startChar": 76,
+        "endLine": 128,
+        "endChar": 89
+      },
+      "revId": "5cc2a7223528b1b8f37313236ff988bd16f9d283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0a5b6b0_b517dba3",
+        "filename": "go/src/infra/appengine/luci-migration/storage/migration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-02T22:15:28Z",
+      "side": 1,
+      "message": "can we use a positive here? It would be more consistent with Correcness and Speed.\n\ne.g. InfraHealth\u003d1 means 100% healthy (no infra failures), InfraHealth\u003d0 means 0 health (LUCI has infra failures in all build groups)",
+      "revId": "5cc2a7223528b1b8f37313236ff988bd16f9d283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
