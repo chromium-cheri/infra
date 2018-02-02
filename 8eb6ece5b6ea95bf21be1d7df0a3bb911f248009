@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "20966d2f_266bd5ca",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-02T23:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "772484be_ab456916",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "8eb6ece5b6ea95bf21be1d7df0a3bb911f248009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32677200_3cb9c2fc",
         "filename": "appengine/findit/services/flake_failure/swarming_util.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3afb667d_60b74cf6",
+        "filename": "appengine/findit/services/flake_failure/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-02T23:42:06Z",
+      "side": 1,
+      "message": "File removed.",
+      "parentUuid": "32677200_3cb9c2fc",
+      "range": {
+        "startLine": 4,
+        "startChar": 1,
+        "endLine": 4,
+        "endChar": 66
+      },
+      "revId": "8eb6ece5b6ea95bf21be1d7df0a3bb911f248009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9fde09d_de0c0a9c",
         "filename": "appengine/findit/services/monitoring.py",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "8eb6ece5b6ea95bf21be1d7df0a3bb911f248009",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c80948d4_9d9b85f0",
+        "filename": "appengine/findit/services/monitoring.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-02T23:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9fde09d_de0c0a9c",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "8eb6ece5b6ea95bf21be1d7df0a3bb911f248009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
