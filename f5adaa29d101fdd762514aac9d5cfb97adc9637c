@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86191a85_71a20f25",
+        "filename": "infra/tools/bot_setup/start/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-02-02T02:55:14Z",
+      "side": 1,
+      "message": "I\u0027ve hardcoded this as 169.254.169.254 in a lot of places because I\u0027ve observed DNS flakiness when the bots first boot up before.  I don\u0027t know if that\u0027s still true, but that\u0027s something you\u0027ll want to watch for.",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "f5adaa29d101fdd762514aac9d5cfb97adc9637c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
