@@ -216,7 +216,8 @@ class DockerClient(object):
   def set_num_configured_containers(self, num_configured_containers):
     self._num_configured_containers = num_configured_containers
 
-  def create_container(self, container_desc, image_name, swarming_url, labels):
+  def create_container(self, container_desc, image_name, swarming_url, labels,
+                       additional_env=None):
     container_workdir = '/b/%s' % container_desc.name
     pw = pwd.getpwnam('chrome-bot')
     uid, gid = pw.pw_uid, pw.pw_gid
@@ -227,11 +228,14 @@ class DockerClient(object):
       # TODO(bpastene): Remove this once existing workdirs everywhere have been
       # chown'ed.
       os.chown(container_workdir, uid, gid)
+    env = self._get_env(swarming_url)
+    if additional_env:
+      env.update(additional_env)
     new_container = self._client.containers.create(
         image=image_name,
         hostname=container_desc.hostname,
         volumes=self._get_volumes(container_workdir),
-        environment=self._get_env(swarming_url),
+        environment=env,
         name=container_desc.name,
         detach=True,  # Don't block until it exits.
         labels=labels,
