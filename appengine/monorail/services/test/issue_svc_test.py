@@ -41,7 +41,7 @@ def MakeIssueService(project_service, config_service, cache_manager, my_mox):
       'issue2component_tbl', 'issue2cc_tbl', 'issue2notify_tbl',
       'issue2fieldvalue_tbl', 'issuerelation_tbl', 'danglingrelation_tbl',
       'issueformerlocations_tbl', 'comment_tbl', 'commentcontent_tbl',
-      'issueupdate_tbl', 'attachment_tbl',
+      'issueupdate_tbl', 'issuesnapshot_tbl', 'attachment_tbl',
       'reindexqueue_tbl', 'localidcounter_tbl']:
     setattr(issue_service, table_var, my_mox.CreateMock(sql.SQLTableManager))
 
@@ -602,6 +602,26 @@ class IssueServiceTest(unittest.TestCase):
         self.cnxn, issue_svc.DANGLINGRELATION_COLS, dangling_relation_rows,
         ignore=True, commit=False)
 
+  def SetUpUpdateIssuesStoreSnapshots(self, store_label):
+    self.services.issue.issuesnapshot_tbl.Select(self.cnxn,
+        cols=issue_svc.ISSUESNAPSHOT_COLS,
+        issue_id=78901, limit=1,
+        order_by=[('period_start DESC', [])]).AndReturn([])
+
+    self.services.issue.issuesnapshot_tbl.InsertRows(self.cnxn,
+      issue_svc.ISSUESNAPSHOT_COLS[1:],
+      [(78901, 1, 789, 1, 111L, 111L, 1,
+        int(self.now), 9223372036854775807, True)],
+      commit=False, replace=True, return_generated_ids=True).AndReturn([5678])
+
+    # Store Label Snapshots
+    if store_label:
+      self.services.issue.issuesnapshot2label_tbl.InsertRows(self.cnxn,
+          issue_svc.ISSUESNAPSHOT2LABEL_COLS[:2],
+          [[5678, 1]],
+          replace=True, commit=False)
+
+
   def testInsertIssue(self):
     self.SetUpInsertIssue()
     self.mox.ReplayAll()
@@ -642,6 +662,10 @@ class IssueServiceTest(unittest.TestCase):
       self.SetUpUpdateIssuesNotify()
       self.SetUpUpdateIssuesSummary()
       self.SetUpUpdateIssuesRelation()
+      self.SetUpUpdateIssuesStoreSnapshots(store_label=True)
+
+    if given_delta:
+      self.SetUpUpdateIssuesStoreSnapshots(store_label=False)
 
     self.cnxn.Commit()
 
@@ -1014,6 +1038,9 @@ class IssueServiceTest(unittest.TestCase):
     delta = {'deleted': True}
     self.services.issue.issue_tbl.Update(
         self.cnxn, delta, id=78901, commit=False)
+
+    self.SetUpUpdateIssuesStoreSnapshots(store_label=False)
+
     self.cnxn.Commit()
     self.mox.ReplayAll()
     self.services.issue.SoftDeleteIssue(
@@ -1404,6 +1431,7 @@ class IssueServiceTest(unittest.TestCase):
     self.SetUpUpdateComment(
         comment.id, delta={'deleted_by': 222L, 'is_spam': False})
     self.SetUpUpdateIssues(given_delta={'attachment_count': 0})
+
     self.mox.ReplayAll()
     self.services.issue.SoftDeleteComment(
         self.cnxn, issue_1, comment, 222L, self.services.user)
@@ -1630,6 +1658,68 @@ class IssueServiceTest(unittest.TestCase):
     self.mox.ReplayAll()
     self.services.issue.ApplyIssueRerank(self.cnxn, 78901, relations_to_change)
     self.mox.VerifyAll()
+
+  ### Issue Snapshot write + update logic
+  def testWriteIssueSnapshot_statusChange(self):
+    """Test that _StoreIssueSnapshots inserts and updates previous
+    issue snapshots correctly."""
+
+    now_1 = 1517599888
+    now_2 = 1517599999
+
+    issue = fake.MakeTestIssue(issue_id=78901,
+        project_id=789, local_id=1, owner_id=111L, summary='sum',
+        status='Status1', labels=['Type-Defect'],
+        opened_timestamp=123456789, modified_timestamp=123456789,
+        star_count=12)
+    issue.assume_stale = False
+
+    self.services.issue.issuesnapshot_tbl.Select(self.cnxn,
+        cols=issue_svc.ISSUESNAPSHOT_COLS,
+        issue_id=78901, limit=1,
+        order_by=[('period_start DESC', [])]).AndReturn([])
+
+    self.services.issue.issuesnapshot_tbl.InsertRows(self.cnxn,
+      issue_svc.ISSUESNAPSHOT_COLS[1:],
+      [(78901, 1, 789, 1, 111L, 111L, 1,
+        now_1, 9223372036854775807, True)],
+      commit=True, replace=True, return_generated_ids=True).AndReturn([5678])
+
+    self.services.issue.issuesnapshot2label_tbl.InsertRows(self.cnxn,
+        issue_svc.ISSUESNAPSHOT2LABEL_COLS[:2],
+        [[5678, 1]],
+        replace=True, commit=True)
+
+    self.services.issue.issuesnapshot_tbl.Select(self.cnxn,
+        cols=issue_svc.ISSUESNAPSHOT_COLS,
+        issue_id=78901, limit=1,
+        order_by=[('period_start DESC', [])]).AndReturn([
+          [(5678,)]
+        ])
+
+    self.services.issue.issuesnapshot_tbl.Update(self.cnxn,
+        {'period_end': now_2},
+        where=[('IssueSnapshot.id = %s', [(5678,)])])
+
+    self.services.issue.issuesnapshot_tbl.InsertRows(self.cnxn,
+      issue_svc.ISSUESNAPSHOT_COLS[1:],
+      [(78901, 1, 788, 1, 111L, 111L, 1,
+        now_2, 9223372036854775807, True)],
+      commit=True, replace=True, return_generated_ids=True).AndReturn([5678])
+
+    self.services.issue.issuesnapshot2label_tbl.InsertRows(self.cnxn,
+        issue_svc.ISSUESNAPSHOT2LABEL_COLS[:2],
+        [[5678, 1]],
+        replace=True, commit=True)
+
+    self.mox.ReplayAll()
+    self.services.issue._StoreIssueSnapshots(self.cnxn, [issue],
+      override_now=now_1)
+    issue.project_id = 788
+    self.services.issue._StoreIssueSnapshots(self.cnxn, [issue],
+      override_now=now_2)
+    self.mox.VerifyAll()
+
 
 
 class IssueServiceFunctionsTest(unittest.TestCase):
