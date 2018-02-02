@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c8fea5b_9f930d93",
+        "filename": "appengine/monorail/static/css/ph_detail.css",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-02T21:31:43Z",
+      "side": 1,
+      "message": "This is used not just on the issuedetail page, need to change it on the hotlist page as well.",
+      "revId": "4d4cd6c8f3ac832726952705a764558224cf869d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad31f909_a2e0279b",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-02T21:31:43Z",
+      "side": 1,
+      "message": "Need to preserve padding and style\u003d\"border-right: 2px solid white\" here",
+      "revId": "4d4cd6c8f3ac832726952705a764558224cf869d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5682562c_b0a46e55",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-02T21:31:43Z",
+      "side": 1,
+      "message": "This is not in the correct location",
+      "revId": "4d4cd6c8f3ac832726952705a764558224cf869d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
