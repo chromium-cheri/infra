@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e94e12b6_722d74f7",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-02-02T23:53:57Z",
+      "side": 1,
+      "message": "Depends --- do we not also want to keep track of baseline infra failures common to both? If we don\u0027t care I\u0027m fine with removing it; the motivation was to have a sense of calibration.",
+      "parentUuid": "5d4a4e72_3df46ffa",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 9
+      },
+      "revId": "f736035140ae91498ced7e98c852da2faf2fa41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "500bab51_ce415852",
         "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
         "patchSetId": 2
@@ -53,6 +77,30 @@
       "writtenOn": "2018-02-02T23:44:08Z",
       "side": 1,
       "message": "please avoid \"newly\".\n\n1 means healthy. \u003c1 means builds are infra failing",
+      "range": {
+        "startLine": 37,
+        "startChar": 43,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "f736035140ae91498ced7e98c852da2faf2fa41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53439dd0_961a3454",
+        "filename": "go/src/infra/appengine/luci-migration/storage/migration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-02-02T23:53:57Z",
+      "side": 1,
+      "message": "This is not represented by the metric, though.\n\nInfraHealth \u003d\u003d 1 means that the set of groups with LUCI Infra Failures is a strict subset of the set of groups with Buildbot Infra Failures. In particular, both could still have failures, just that there is no group that is failing on LUCI that was not failing on Buildbot.\n\nInfraHealth \u003c1 implies builds are infra failing, but builds infra failing does not imply InfraHealth \u003c1.\n\nWhat do you think of \"1 means no builds are infra failing only on LUCI; \u003c1 means there are builds infra failing only on LUCI\"?",
+      "parentUuid": "f41dd556_d284524b",
       "range": {
         "startLine": 37,
         "startChar": 43,
