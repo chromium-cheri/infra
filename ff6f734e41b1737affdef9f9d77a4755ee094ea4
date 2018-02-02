@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4bf6922_ecfcf5f3",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-02T21:53:00Z",
+      "side": 1,
+      "message": "Sorry I forgot to mention this to you earlier.\n\nIf try job found a culprit that was not suspected before, we will add the culprit to suspected_cls to make displaying results on Findit page easier.\n\nFor example for https://findit-for-me.appspot.com/waterfall/failure?url\u003dhttps://luci-milo.appspot.com/buildbot/chromium.chromiumos/linux-chromeos-rel/4395, the suspected_cls for this analysis is like:\n[\n  {\n    \"url\": \"https://chromium-review.googlesource.com/q/I355e8f97254b3c19c2506363f6f2685bf8976a52\", \n    \"revision\": \"ae83c7b322fb358846cd8d44d59d73a9d7224b3b\", \n    \"commit_position\": 529833, \n    \"repo_name\": \"chromium\"\n  }, \n  {\n    \"commit_position\": 529847, \n    \"author\": \"bsheedy@chromium.org\", \n    \"url\": \"https://chromium-review.googlesource.com/q/I3a2add90deb10e7e8f1d9fbee6cf887f01a8bdb9\", \n    \"top_score\": null, \n    \"failures\": {\n      \"compile\": []\n    }, \n    \"revision\": \"22a43311691cdfbc518dc30c0c12a110fd96e35b\", \n    \"repo_name\": \"chromium\"\n  }\n]\n\nSo my suggestion is by checking the existance of \u0027failures\u0027 or \u0027top_score\u0027 should tell you if a cl is a suspect or a culprit. And I think we should only save suspects, right?",
+      "revId": "ff6f734e41b1737affdef9f9d77a4755ee094ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65470284_e766801f",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-02T21:53:00Z",
+      "side": 1,
+      "message": "There is also url for suspects.\n\nHow about commit.host \u003d urlparse(suspect.get(url) or \u0027\u0027).netloc or _DEFAULT_HOST?\n\nSame for culprit.",
+      "range": {
+        "startLine": 181,
+        "startChar": 18,
+        "endLine": 181,
+        "endChar": 31
+      },
+      "revId": "ff6f734e41b1737affdef9f9d77a4755ee094ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c9502ce_0505a205",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-02T21:53:00Z",
+      "side": 1,
+      "message": "if (try_job and try_job.compile_results and\ntry_job.compile_results[-1].get(\u0027culprit\u0027) and\ntry_job.compile_results[-1][\u0027culprit\u0027].get(\u0027compile\u0027))?",
+      "revId": "ff6f734e41b1737affdef9f9d77a4755ee094ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
