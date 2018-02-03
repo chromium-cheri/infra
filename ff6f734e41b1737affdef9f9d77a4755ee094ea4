@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4e8d82d9_402fd9c0",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-03T00:54:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4bf6922_ecfcf5f3",
+      "revId": "ff6f734e41b1737affdef9f9d77a4755ee094ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65470284_e766801f",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 7
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "13725059_a0e41a80",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-03T00:54:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65470284_e766801f",
+      "range": {
+        "startLine": 181,
+        "startChar": 18,
+        "endLine": 181,
+        "endChar": 31
+      },
+      "revId": "ff6f734e41b1737affdef9f9d77a4755ee094ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c9502ce_0505a205",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 7
@@ -56,6 +98,24 @@
       "revId": "ff6f734e41b1737affdef9f9d77a4755ee094ea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a83dfd2a_302faa59",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-03T00:54:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c9502ce_0505a205",
+      "revId": "ff6f734e41b1737affdef9f9d77a4755ee094ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

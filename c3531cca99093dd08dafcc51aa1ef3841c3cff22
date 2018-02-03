@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "ad4a9977_c598fe35",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-03T00:54:22Z",
+      "side": 1,
+      "message": "Discussed offline",
+      "parentUuid": "a4dba4af_bfae8345",
+      "range": {
+        "startLine": 210,
+        "startChar": 22,
+        "endLine": 210,
+        "endChar": 42
+      },
+      "revId": "c3531cca99093dd08dafcc51aa1ef3841c3cff22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67a5f8f8_b67590a1",
         "filename": "appengine/findit/services/event_reporting.py",
         "patchSetId": 6
@@ -282,6 +306,30 @@
       "revId": "c3531cca99093dd08dafcc51aa1ef3841c3cff22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58136437_52fc8b7b",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-03T00:54:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b31bcc6c_a55ca65d",
+      "range": {
+        "startLine": 218,
+        "startChar": 39,
+        "endLine": 218,
+        "endChar": 52
+      },
+      "revId": "c3531cca99093dd08dafcc51aa1ef3841c3cff22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
