@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8ee653e_db924945",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-03T01:02:43Z",
+      "side": 1,
+      "message": "remove print statements",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 14
+      },
+      "revId": "f233ed30242b63d237389caf511439bca1e36893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d00b1c93_e88a99ba",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-03T01:02:43Z",
+      "side": 1,
+      "message": "Nit: Outer parentheses can be removed.",
+      "range": {
+        "startLine": 189,
+        "startChar": 18,
+        "endLine": 189,
+        "endChar": 19
+      },
+      "revId": "f233ed30242b63d237389caf511439bca1e36893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90013e8e_facdea2e",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-03T01:02:43Z",
+      "side": 1,
+      "message": "Nit: Outer parentheses can be removed.",
+      "range": {
+        "startLine": 189,
+        "startChar": 18,
+        "endLine": 189,
+        "endChar": 19
+      },
+      "revId": "f233ed30242b63d237389caf511439bca1e36893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "914270c2_458b1577",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-03T01:02:43Z",
+      "side": 1,
+      "message": "Nit: Indentation.",
+      "range": {
+        "startLine": 210,
+        "startChar": 10,
+        "endLine": 211,
+        "endChar": 10
+      },
+      "revId": "f233ed30242b63d237389caf511439bca1e36893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5ab9ee4_6ed840ec",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-03T01:02:43Z",
+      "side": 1,
+      "message": "Nit: indentation. Maybe run make format?",
+      "range": {
+        "startLine": 219,
+        "startChar": 6,
+        "endLine": 219,
+        "endChar": 8
+      },
+      "revId": "f233ed30242b63d237389caf511439bca1e36893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
