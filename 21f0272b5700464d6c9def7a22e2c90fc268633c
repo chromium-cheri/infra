@@ -70,6 +70,30 @@
       "revId": "21f0272b5700464d6c9def7a22e2c90fc268633c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc277110_661ae5cb",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-02-05T23:14:24Z",
+      "side": 1,
+      "message": "Clearly the original sin is the overloading of the integer index position with the impossible value signifying the sentinel condition, rather than returning two values.  :-)",
+      "parentUuid": "546a70dd_a564bd13",
+      "range": {
+        "startLine": 162,
+        "startChar": 58,
+        "endLine": 162,
+        "endChar": 62
+      },
+      "revId": "21f0272b5700464d6c9def7a22e2c90fc268633c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
