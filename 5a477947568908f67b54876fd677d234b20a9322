@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1db9392e_f6c0f00b",
+        "filename": "appengine/monorail/services/component_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-05T21:27:42Z",
+      "side": 1,
+      "message": "+1 to this suggestion. ml_helpers.py or something like that?",
+      "parentUuid": "137258c3_3bd0ee18",
+      "revId": "5a477947568908f67b54876fd677d234b20a9322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "092866ba_3c985532",
         "filename": "appengine/monorail/tools/components/component_helpers.py",
         "patchSetId": 4
@@ -64,6 +82,23 @@
       "writtenOn": "2018-02-01T22:51:53Z",
       "side": 1,
       "message": "Extra space here",
+      "revId": "5a477947568908f67b54876fd677d234b20a9322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e1a0fc7_fa5cdee3",
+        "filename": "appengine/monorail/tools/components/trainer/task.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-05T21:27:42Z",
+      "side": 1,
+      "message": "If JSON is the only choice, why have a flag?",
       "revId": "5a477947568908f67b54876fd677d234b20a9322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
