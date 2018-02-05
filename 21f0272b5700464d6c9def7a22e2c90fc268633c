@@ -94,6 +94,30 @@
       "revId": "21f0272b5700464d6c9def7a22e2c90fc268633c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59d2c26a_fb98fce4",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-02-05T23:17:37Z",
+      "side": 1,
+      "message": "Amen.",
+      "parentUuid": "bc277110_661ae5cb",
+      "range": {
+        "startLine": 162,
+        "startChar": 58,
+        "endLine": 162,
+        "endChar": 62
+      },
+      "revId": "21f0272b5700464d6c9def7a22e2c90fc268633c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
