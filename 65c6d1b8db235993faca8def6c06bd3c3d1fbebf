@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bb44fab_0cd924d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-05T23:17:28Z",
+      "side": 1,
+      "message": "lgtm as confidence score is checked again before culprit notification and bug filing.\n\nHowever, we need to monitor closely though as this will result in more try-jobs to be run.\n\nAlternative: lower the confidence score to trigger try-job instead of removing the whole check.",
+      "range": {
+        "startLine": 10,
+        "startChar": 66,
+        "endLine": 12,
+        "endChar": 54
+      },
+      "revId": "65c6d1b8db235993faca8def6c06bd3c3d1fbebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
