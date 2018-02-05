@@ -45,6 +45,30 @@
       "revId": "bf18c464ddfe1b2c3c7d9689c3424a5dfba254f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d537c931_4e83534b",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-05T16:17:24Z",
+      "side": 1,
+      "message": "To clarify: This is unrelated to this CL, and Jeff seems a better person to take this as he added these checkings.",
+      "parentUuid": "6f3a5910_b10b87ea",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 20
+      },
+      "revId": "bf18c464ddfe1b2c3c7d9689c3424a5dfba254f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
