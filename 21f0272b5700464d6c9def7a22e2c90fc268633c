@@ -46,6 +46,30 @@
       "revId": "21f0272b5700464d6c9def7a22e2c90fc268633c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "546a70dd_a564bd13",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-02-05T23:02:46Z",
+      "side": 1,
+      "message": "Heh that\u0027s fascinating, because I have the opposite reading. For me, \"\u003e\u003d 0\" requires mental effort to differentiate \u003e and \u003e\u003d, and whether 0 is a particular sentinel value or not. In comparison, \"!\u003d -1\" is a very straightforward \"is not Bad Thing\" for me.\n\nIn infra.git, it appears that both forms appear (both for .find() in python, and for .indexOf() in js), but in both languages, the comparison to -1 is more common.",
+      "parentUuid": "0e773160_92e23882",
+      "range": {
+        "startLine": 162,
+        "startChar": 58,
+        "endLine": 162,
+        "endChar": 62
+      },
+      "revId": "21f0272b5700464d6c9def7a22e2c90fc268633c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
