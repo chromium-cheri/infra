@@ -1,0 +1,279 @@
+# Copyright 2018 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import mock
+
+from dto.int_range import IntRange
+from dto.step_metadata import StepMetadata
+from gae_libs.pipeline_wrapper import pipeline_handlers
+from model.flake.flake_culprit import FlakeCulprit
+from model.flake.master_flake_analysis import MasterFlakeAnalysis
+from pipelines.delay_pipeline import DelayPipeline
+from pipelines.flake_failure.analyze_flake_pipeline import AnalyzeFlakeInput
+from pipelines.flake_failure.analyze_flake_pipeline import (
+    AnalyzeFlakePipeline)
+from pipelines.flake_failure.analyze_flake_pipeline import (
+    AnalyzeFlakePipelineWrapper)
+from pipelines.flake_failure.determine_approximate_pass_rate_pipeline import (
+    DetermineApproximatePassRateInput)
+from pipelines.flake_failure.determine_approximate_pass_rate_pipeline import (
+    DetermineApproximatePassRatePipeline)
+from pipelines.flake_failure.get_isolate_sha_pipeline import (
+    GetIsolateShaForCommitPositionParameters)
+from pipelines.flake_failure.get_isolate_sha_pipeline import (
+    GetIsolateShaForCommitPositionPipeline)
+from pipelines.flake_failure.next_commit_position_pipeline import (
+    NextCommitPositionInput)
+from pipelines.flake_failure.next_commit_position_pipeline import (
+    NextCommitPositionOutput)
+from pipelines.flake_failure.next_commit_position_pipeline import (
+    NextCommitPositionPipeline)
+from pipelines.flake_failure.notify_culprit_pipeline import NotifyCulpritInput
+from pipelines.flake_failure.notify_culprit_pipeline import (
+    NotifyCulpritPipeline)
+from pipelines.flake_failure.update_monorail_bug_pipeline import (
+    UpdateMonorailBugInput)
+from pipelines.flake_failure.update_monorail_bug_pipeline import (
+    UpdateMonorailBugPipeline)
+from services.flake_failure import commit_position_util
+from services.flake_failure import confidence_score_util
+from services.flake_failure import flake_analysis_util
+from waterfall.test.wf_testcase import WaterfallTestCase
+
+
+class AnalyzeFlakePipelineTest(WaterfallTestCase):
+  app_module = pipeline_handlers._APP
+
+  def testAnalyzeFlakePipelineAnalysisFinishedNoFindigs(self):
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.Save()
+
+    analyze_flake_input = AnalyzeFlakeInput(
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        analyze_commit_position_parameters=NextCommitPositionOutput(
+            next_commit_position=None, culprit_commit_position=None),
+        commit_position_range=IntRange(lower=None, upper=None),
+        manually_triggered=False,
+        retries=0,
+        step_metadata=None)
+
+    pipeline_job = AnalyzeFlakePipeline(analyze_flake_input)
+    pipeline_job.start()
+    self.execute_queued_tasks()
+
+    self.assertIsNone(analysis.culprit_urlsafe_key)
+
+  @mock.patch.object(commit_position_util, 'GetRevisionFromCommitPosition')
+  @mock.patch.object(flake_analysis_util, 'UpdateCulprit')
+  @mock.patch.object(confidence_score_util, 'CalculateCulpritConfidenceScore')
+  def testAnalyzeFlakePipelineAnalysisFinsihedWithCulprit(
+      self, mocked_confidence, mocked_culprit, mocked_revision):
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.Save()
+    culprit_commit_position = 999
+    culprit_revision = 'r999'
+    confidence_score = 0.85
+    culprit = FlakeCulprit.Create('chromium', culprit_revision,
+                                  culprit_commit_position)
+    culprit.put()
+
+    mocked_revision.return_value = culprit_revision
+    mocked_confidence.return_value = confidence_score
+    mocked_culprit.return_value = culprit
+
+    analyze_flake_input = AnalyzeFlakeInput(
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        analyze_commit_position_parameters=NextCommitPositionOutput(
+            next_commit_position=None,
+            culprit_commit_position=culprit_commit_position),
+        commit_position_range=IntRange(lower=None, upper=None),
+        manually_triggered=False,
+        retries=0,
+        step_metadata=None)
+
+    expected_update_bug_input = UpdateMonorailBugInput(
+        analysis_urlsafe_key=analysis.key.urlsafe())
+    expected_notify_culprit_input = NotifyCulpritInput(
+        analysis_urlsafe_key=analysis.key.urlsafe())
+    self.MockGeneratorPipeline(UpdateMonorailBugPipeline,
+                               expected_update_bug_input, None)
+    self.MockGeneratorPipeline(NotifyCulpritPipeline,
+                               expected_notify_culprit_input, None)
+
+    pipeline_job = AnalyzeFlakePipeline(analyze_flake_input)
+    pipeline_job.start()
+    self.execute_queued_tasks()
+
+    self.assertIsNotNone(analysis.culprit_urlsafe_key)
+    self.assertTrue(mocked_culprit.assert_called())
+    self.assertEqual(confidence_score, analysis.confidence_in_culprit)
+
+  @mock.patch.object(
+      flake_analysis_util, 'CanStartAnalysisImmediately', return_value=True)
+  @mock.patch.object(commit_position_util, 'GetRevisionFromCommitPosition')
+  def testAnalyzeFlakePipelineCanStartAnalysisImmediately(
+      self, mocked_revision, _):
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.Save()
+
+    start_commit_position = 1000
+    start_revision = 'r1000'
+    isolate_sha = 'sha1'
+    next_commit_position = 999
+
+    step_metadata = StepMetadata(
+        canonical_step_name='s',
+        dimensions=None,
+        full_step_name='s',
+        patched=False,
+        swarm_task_ids=None,
+        waterfall_buildername='b',
+        waterfall_mastername='w')
+
+    mocked_revision.return_value = start_revision
+
+    analyze_flake_input = AnalyzeFlakeInput(
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        analyze_commit_position_parameters=NextCommitPositionOutput(
+            next_commit_position=start_commit_position,
+            culprit_commit_position=None),
+        commit_position_range=IntRange(lower=None, upper=None),
+        manually_triggered=False,
+        retries=0,
+        step_metadata=step_metadata)
+
+    expected_isolate_sha_input = GetIsolateShaForCommitPositionParameters(
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        commit_position=start_commit_position,
+        revision=start_revision)
+
+    expected_pass_rate_input = DetermineApproximatePassRateInput(
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        commit_position=start_commit_position,
+        isolate_sha=isolate_sha,
+        previous_swarming_task_output=None)
+
+    expected_next_commit_position_input = NextCommitPositionInput(
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        commit_position_range=IntRange(lower=None, upper=None))
+
+    expected_next_commit_position_output = NextCommitPositionOutput(
+        next_commit_position=next_commit_position, culprit_commit_position=None)
+
+    expected_recursive_analyze_flake_input = AnalyzeFlakeInput(
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        analyze_commit_position_parameters=expected_next_commit_position_output,
+        commit_position_range=IntRange(lower=None, upper=None),
+        manually_triggered=False,
+        retries=0,
+        step_metadata=step_metadata)
+
+    self.MockGeneratorPipeline(GetIsolateShaForCommitPositionPipeline,
+                               expected_isolate_sha_input, isolate_sha)
+
+    self.MockGeneratorPipeline(DetermineApproximatePassRatePipeline,
+                               expected_pass_rate_input, None)
+
+    self.MockSynchronousPipeline(NextCommitPositionPipeline,
+                                 expected_next_commit_position_input,
+                                 expected_next_commit_position_output)
+
+    self.MockGeneratorPipeline(AnalyzeFlakePipelineWrapper,
+                               expected_recursive_analyze_flake_input, None)
+
+    pipeline_job = AnalyzeFlakePipeline(analyze_flake_input)
+    pipeline_job.start()
+    self.execute_queued_tasks()
+
+  @mock.patch.object(
+      flake_analysis_util, 'CanStartAnalysisImmediately', return_value=False)
+  @mock.patch.object(commit_position_util, 'GetRevisionFromCommitPosition')
+  @mock.patch.object(flake_analysis_util, 'CalculateDelaySecondsBetweenRetries')
+  def testAnalyzeFlakePipelineStartTaskAfterDelay(self, mocked_delay,
+                                                  mocked_revision, _):
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.Save()
+
+    start_commit_position = 1000
+    start_revision = 'r1000'
+    delay = 60
+
+    step_metadata = StepMetadata(
+        canonical_step_name='s',
+        dimensions=None,
+        full_step_name='s',
+        patched=False,
+        swarm_task_ids=None,
+        waterfall_buildername='b',
+        waterfall_mastername='w')
+
+    mocked_revision.return_value = start_revision
+    mocked_delay.return_value = delay
+
+    analyze_flake_input = AnalyzeFlakeInput(
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        analyze_commit_position_parameters=NextCommitPositionOutput(
+            next_commit_position=start_commit_position,
+            culprit_commit_position=None),
+        commit_position_range=IntRange(lower=None, upper=None),
+        manually_triggered=False,
+        retries=0,
+        step_metadata=step_metadata)
+
+    expected_retried_analyze_flake_input = AnalyzeFlakeInput(
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        analyze_commit_position_parameters=NextCommitPositionOutput(
+            next_commit_position=start_commit_position,
+            culprit_commit_position=None),
+        commit_position_range=IntRange(lower=None, upper=None),
+        manually_triggered=False,
+        retries=1,
+        step_metadata=step_metadata)
+
+    self.MockAsynchronousPipeline(DelayPipeline, delay, delay)
+
+    self.MockGeneratorPipeline(AnalyzeFlakePipelineWrapper,
+                               expected_retried_analyze_flake_input, None)
+
+    pipeline_job = AnalyzeFlakePipeline(analyze_flake_input)
+    pipeline_job.start()
+    self.execute_queued_tasks()
+
+  @mock.patch.object(flake_analysis_util, 'ReportError')
+  def testOnAbortNoError(self, mocked_error):
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.Save()
+
+    analyze_flake_input = AnalyzeFlakeInput(
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        analyze_commit_position_parameters=NextCommitPositionOutput(
+            next_commit_position=1000, culprit_commit_position=None),
+        commit_position_range=IntRange(lower=None, upper=None),
+        manually_triggered=False,
+        retries=0,
+        step_metadata=None)
+
+    pipeline_job = AnalyzeFlakePipeline(analyze_flake_input)
+    pipeline_job.OnAbort(analyze_flake_input)
+
+    mocked_error.assert_not_called()
+
+  def testAnalyzeFlakePipelineWrapper(self):
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
+    analysis.Save()
+
+    analyze_flake_input = AnalyzeFlakeInput(
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        analyze_commit_position_parameters=NextCommitPositionOutput(
+            next_commit_position=1000, culprit_commit_position=None),
+        commit_position_range=IntRange(lower=None, upper=None),
+        manually_triggered=False,
+        retries=0,
+        step_metadata=None)
+
+    self.MockGeneratorPipeline(AnalyzeFlakePipeline, analyze_flake_input, None)
+
+    pipeline_job = AnalyzeFlakePipelineWrapper(analyze_flake_input)
+    pipeline_job.start()
+    self.execute_queued_tasks()
