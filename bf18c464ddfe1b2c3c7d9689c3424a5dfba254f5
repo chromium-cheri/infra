@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f26fd6c_2753b016",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-05T16:04:51Z",
+      "side": 1,
+      "message": "Better to move over to https://cs.chromium.org/chromium/infra/appengine/findit/gae_libs/http/auth_util.py?l\u003d16",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 67
+      },
+      "revId": "bf18c464ddfe1b2c3c7d9689c3424a5dfba254f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f3a5910_b10b87ea",
+        "filename": "appengine/findit/waterfall/swarming_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-05T16:04:51Z",
+      "side": 1,
+      "message": "With roberto\u0027s work in https://cs.chromium.org/chromium/infra/appengine/findit/common/findit_http_client.py?l\u003d14 , this codeblock could be largely reduced because the http client already does the retry upon these whitelisted exceptions. If exception is still raised, it should be still handled here.",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 20
+      },
+      "revId": "bf18c464ddfe1b2c3c7d9689c3424a5dfba254f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
