@@ -22,6 +22,30 @@
       "revId": "21f0272b5700464d6c9def7a22e2c90fc268633c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e773160_92e23882",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-02-05T22:06:09Z",
+      "side": 1,
+      "message": "It\u0027s maybe subtle, but psychologically I think this reads as more straightforward.  I think of the \"-1\" return as meaning \"not present\" (as in \"the fragment is not present in the string\").  So `!\u003d -1` would read as \"(not (not present))\".  It\u0027s a scintilla more confusing.  The less mental gymnastics required of the reader, the better.\n\nIt\u0027s a habit I\u0027ve cultivated over a long period of time, trying to make things as clear as possible.  (Maybe I\u0027ll even change your mind someday!)",
+      "parentUuid": "c50f18de_657d9142",
+      "range": {
+        "startLine": 162,
+        "startChar": 58,
+        "endLine": 162,
+        "endChar": 62
+      },
+      "revId": "21f0272b5700464d6c9def7a22e2c90fc268633c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
