@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e272b261_0593ae31",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-06T02:48:31Z",
+      "side": 1,
+      "message": "Nit: Skips",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 10
+      },
+      "revId": "18448f5b8f43fa791962b5003c8a5245826a024f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a496ecba_013ec517",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-06T02:48:31Z",
+      "side": 1,
+      "message": "Nit: to simplify:\n\nfor step_name, step in analysis.failure_info.get(\u0027failed_steps\u0027, {}).iteritems():\n  for test_name, test in step.get(\u0027tests\u0027, {}):\n    ...\n\n\nAnd change below step -\u003e step_name, test -\u003e test_name.",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 77
+      },
+      "revId": "18448f5b8f43fa791962b5003c8a5245826a024f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d26c1ad_5bb8faa2",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-06T02:48:31Z",
+      "side": 1,
+      "message": "It should be fine for most of time. But to be safe maybe you should check failure_result_map is not None and use get() to avoid key errors.",
+      "range": {
+        "startLine": 242,
+        "startChar": 19,
+        "endLine": 242,
+        "endChar": 37
+      },
+      "revId": "18448f5b8f43fa791962b5003c8a5245826a024f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1abfd3f_0d564f5c",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-06T02:48:31Z",
+      "side": 1,
+      "message": "Check existence of the try_job?",
+      "range": {
+        "startLine": 246,
+        "startChar": 6,
+        "endLine": 246,
+        "endChar": 13
+      },
+      "revId": "18448f5b8f43fa791962b5003c8a5245826a024f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "884a1e71_332ed5e3",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-06T02:48:31Z",
+      "side": 1,
+      "message": "\u0027culprits\u0027 for test failures (since there might be different culprits for different tests).\n\n\u0027culprit\u0027 for compile failures.",
+      "range": {
+        "startLine": 247,
+        "startChar": 10,
+        "endLine": 247,
+        "endChar": 17
+      },
+      "revId": "18448f5b8f43fa791962b5003c8a5245826a024f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef069218_27ef1737",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-06T02:48:31Z",
+      "side": 1,
+      "message": "test_results[-1]",
+      "range": {
+        "startLine": 247,
+        "startChar": 30,
+        "endLine": 247,
+        "endChar": 42
+      },
+      "revId": "18448f5b8f43fa791962b5003c8a5245826a024f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9069328d_e2337d33",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-06T02:48:31Z",
+      "side": 1,
+      "message": "test_results[-1][\u0027culprits\u0027][step][test].\n\n\nFYI: A sample test result looks like:\n[\n{\n    \"report\": {\n      \"previously_checked_out_revision\": \"734de9630d8fd39ed515f95f692ad1671097d6c5\", \n      \"previously_cached_revision\": \"89e777f7fa1489565f7a0e934c5a535a7a7ba6b2\", \n      \"flakes\": null, \n      \"result\": {\n        \"e2708d0a376068987781cdb6e29f088386f1033a\": {\n          \"net_unittests\": {\n            \"status\": \"passed\", \n            \"failures\": null, \n            \"step_metadata\": {\n              \"dimensions\": {\n                \"gpu\": \"none\", \n                \"os\": \"Ubuntu-14.04\", \n                \"cpu\": \"x86-64\", \n                \"pool\": \"Chrome\"\n              }, \n              \"waterfall_buildername\": \"Linux MSan Tests\", \n              \"full_step_name\": \"net_unittests (e2708d0)\", \n              \"waterfall_mastername\": \"chromium.memory\", \n              \"patched\": false, \n              \"canonical_step_name\": \"net_unittests\", \n              \"swarm_task_ids\": [\n                \"3b80ad493bb10910\"\n              ]\n            }, \n            \"pass_fail_counts\": {}, \n            \"valid\": true\n          }\n        }, \n        \"734de9630d8fd39ed515f95f692ad1671097d6c5\": {\n          \"net_unittests\": {\n            \"status\": \"failed\", \n            \"failures\": [\n              \"GetPromisedUrlFromHeaderBlock.AuthorityWithPath\", \n              \"GetPromisedUrlFromHeaderBlock.InvalidScheme\", \n              \"GetPromisedUrlFromHeaderBlock.SchemeWithAuthority\"\n            ], \n            \"step_metadata\": {\n              \"dimensions\": {\n                \"gpu\": \"none\", \n                \"os\": \"Ubuntu-14.04\", \n                \"cpu\": \"x86-64\", \n                \"pool\": \"Chrome\"\n              }, \n              \"waterfall_buildername\": \"Linux MSan Tests\", \n              \"full_step_name\": \"net_unittests (734de96)\", \n              \"waterfall_mastername\": \"chromium.memory\", \n              \"patched\": false, \n              \"canonical_step_name\": \"net_unittests\", \n              \"swarm_task_ids\": [\n                \"3b80b0d59a5d2410\"\n              ]\n            }, \n            \"pass_fail_counts\": {\n              \"GetPromisedUrlFromHeaderBlock.AuthorityWithPath\": {\n                \"pass_count\": 0, \n                \"fail_count\": 20\n              }, \n              \"GetPromisedUrlFromHeaderBlock.InvalidScheme\": {\n                \"pass_count\": 0, \n                \"fail_count\": 20\n              }, \n              \"GetPromisedUrlFromHeaderBlock.SchemeWithAuthority\": {\n                \"pass_count\": 0, \n                \"fail_count\": 20\n              }\n            }, \n            \"valid\": true\n          }\n        }\n      }, \n      \"culprits\": {\n        \"net_unittests\": {\n          \"GetPromisedUrlFromHeaderBlock.AuthorityWithPath\": \"734de9630d8fd39ed515f95f692ad1671097d6c5\", \n          \"GetPromisedUrlFromHeaderBlock.InvalidScheme\": \"734de9630d8fd39ed515f95f692ad1671097d6c5\", \n          \"GetPromisedUrlFromHeaderBlock.SchemeWithAuthority\": \"734de9630d8fd39ed515f95f692ad1671097d6c5\"\n        }\n      }, \n      \"last_checked_out_revision\": null, \n      \"metadata\": {\n        \"regression_range_size\": 15\n      }\n    }, \n    \"url\": \"https://ci.chromium.org/p/chromium/builders/luci.chromium.findit/findit_variable/560\", \n    \"try_job_id\": \"8955396810977129984\", \n    \"culprit\": {\n      \"net_unittests\": {\n        \"tests\": {\n          \"GetPromisedUrlFromHeaderBlock.AuthorityWithPath\": {\n            \"url\": \"https://chromium-review.googlesource.com/q/If94561f453bbc56b86238918d374baf8c2254646\", \n            \"repo_name\": \"chromium\", \n            \"commit_position\": 532202, \n            \"revision\": \"734de9630d8fd39ed515f95f692ad1671097d6c5\", \n            \"author\": \"wangyix@chromium.org\"\n          }, \n          \"GetPromisedUrlFromHeaderBlock.InvalidScheme\": {\n            \"url\": \"https://chromium-review.googlesource.com/q/If94561f453bbc56b86238918d374baf8c2254646\", \n            \"repo_name\": \"chromium\", \n            \"commit_position\": 532202, \n            \"revision\": \"734de9630d8fd39ed515f95f692ad1671097d6c5\", \n            \"author\": \"wangyix@chromium.org\"\n          }, \n          \"GetPromisedUrlFromHeaderBlock.SchemeWithAuthority\": {\n            \"url\": \"https://chromium-review.googlesource.com/q/If94561f453bbc56b86238918d374baf8c2254646\", \n            \"repo_name\": \"chromium\", \n            \"commit_position\": 532202, \n            \"revision\": \"734de9630d8fd39ed515f95f692ad1671097d6c5\", \n            \"author\": \"wangyix@chromium.org\"\n          }\n        }\n      }\n    }\n  }\n]",
+      "range": {
+        "startLine": 249,
+        "startChar": 20,
+        "endLine": 249,
+        "endChar": 64
+      },
+      "revId": "18448f5b8f43fa791962b5003c8a5245826a024f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
