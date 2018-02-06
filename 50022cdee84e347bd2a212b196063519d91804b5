@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0fdfcc7f_8ade80a0",
+        "filename": "appengine/findit/dto/bot_dimensions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-06T17:43:15Z",
+      "side": 1,
+      "message": "dimensions are dynamic, we could go with this for now, but I\u0027d encourage you to talk to robertocn@ to make it more future-proof.",
+      "range": {
+        "startLine": 8,
+        "startChar": 6,
+        "endLine": 8,
+        "endChar": 19
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f26d225_ad6df01c",
         "filename": "appengine/findit/dto/bot_dimensions.py",
         "patchSetId": 5
@@ -87,6 +110,53 @@
         "startChar": 35,
         "endLine": 6,
         "endChar": 51
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bab2e0e4_00f5e958",
+        "filename": "appengine/findit/dto/step_metadata.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-06T17:43:15Z",
+      "side": 1,
+      "message": "StructuredObject doesn\u0027t support a list of a _specific_ type at the moment.",
+      "parentUuid": "71fca036_863f016d",
+      "range": {
+        "startLine": 6,
+        "startChar": 35,
+        "endLine": 6,
+        "endChar": 51
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9af42870_19ded3c3",
+        "filename": "appengine/findit/dto/step_metadata.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-06T17:43:15Z",
+      "side": 1,
+      "message": "chanli@ could give a review on this as chanli@ added the step metadata on recipe side.",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 18
       },
       "revId": "50022cdee84e347bd2a212b196063519d91804b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -317,6 +387,29 @@
         "startChar": 2,
         "endLine": 221,
         "endChar": 78
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "056049b7_cc3e2746",
+        "filename": "appengine/findit/pipelines/flake_failure/notify_culprit_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-06T17:43:15Z",
+      "side": 1,
+      "message": "Why it is a generator pipeline instead of a sync pipeline?",
+      "range": {
+        "startLine": 230,
+        "startChar": 28,
+        "endLine": 230,
+        "endChar": 45
       },
       "revId": "50022cdee84e347bd2a212b196063519d91804b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
