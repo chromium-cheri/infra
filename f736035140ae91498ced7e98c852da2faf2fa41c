@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "22acd551_43756aa8",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-06T16:05:43Z",
+      "side": 1,
+      "message": "i meant that the selection (word Matching) is unnecessary. But thinking about this more, it seems incorrect. This name is precise.",
+      "parentUuid": "e94e12b6_722d74f7",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 9
+      },
+      "revId": "f736035140ae91498ced7e98c852da2faf2fa41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "500bab51_ce415852",
         "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
         "patchSetId": 2
@@ -101,6 +125,30 @@
       "side": 1,
       "message": "This is not represented by the metric, though.\n\nInfraHealth \u003d\u003d 1 means that the set of groups with LUCI Infra Failures is a strict subset of the set of groups with Buildbot Infra Failures. In particular, both could still have failures, just that there is no group that is failing on LUCI that was not failing on Buildbot.\n\nInfraHealth \u003c1 implies builds are infra failing, but builds infra failing does not imply InfraHealth \u003c1.\n\nWhat do you think of \"1 means no builds are infra failing only on LUCI; \u003c1 means there are builds infra failing only on LUCI\"?",
       "parentUuid": "f41dd556_d284524b",
+      "range": {
+        "startLine": 37,
+        "startChar": 43,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "f736035140ae91498ced7e98c852da2faf2fa41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "690a7d10_b781d59b",
+        "filename": "go/src/infra/appengine/luci-migration/storage/migration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-06T16:05:43Z",
+      "side": 1,
+      "message": "yep, that sounds good",
+      "parentUuid": "53439dd0_961a3454",
       "range": {
         "startLine": 37,
         "startChar": 43,
