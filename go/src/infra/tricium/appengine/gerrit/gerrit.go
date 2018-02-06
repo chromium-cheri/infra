@@ -11,6 +11,7 @@ import (
 	"io/ioutil"
 	"net/http"
 	"net/url"
+	"regexp"
 	"strconv"
 	"strings"
 	"time"
@@ -187,7 +188,9 @@ func (gerritServer) setReview(c context.Context, host, change, revision string, 
 		return fmt.Errorf("failed to marshal ReviewInput: %v", err)
 	}
 	logging.Debugf(c, "[gerrit] JSON body: %s", data)
-	url := fmt.Sprintf("%s/a/changes/%s/revisions/%s/review", hostWithProtocol(host), change, revision)
+	url := fmt.Sprintf(
+		"%s/a/changes/%s/revisions/%s/review",
+		hostWithProtocol(host), change, patchSetNumber(revision))
 	logging.Infof(c, "Using Gerrit Set Review URL: %s", url)
 	req, err := http.NewRequest("POST", url, bytes.NewReader(data))
 	if err != nil {
@@ -227,6 +230,18 @@ func hostWithProtocol(host string) string {
 	// If wrong protocol, strip.
 	host = strings.TrimPrefix(host, "http://")
 	return fmt.Sprintf("https://%s", host)
+}
+
+// patchSetNumber extracts the patch set number from a Gerrit revision ref.
+//
+// In the case of invalid input, this returns an empty string.
+func patchSetNumber(revision string) string {
+	re := regexp.MustCompile("refs/changes/[0-9]+/[0-9]+/([0-9]+)")
+	matches := re.FindStringSubmatch(revision)
+	if matches == nil {
+		return ""
+	}
+	return matches[1]
 }
 
 // mockRestAPI mocks the GerritAPI interface for testing.
