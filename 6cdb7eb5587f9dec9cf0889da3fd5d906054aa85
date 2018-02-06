@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e8ae233_9895f1df",
+        "filename": "go/src/infra/tricium/appengine/common/isolate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-06T00:43:23Z",
+      "side": 1,
+      "message": "Go errors should start with lower case letter.",
+      "revId": "6cdb7eb5587f9dec9cf0889da3fd5d906054aa85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
