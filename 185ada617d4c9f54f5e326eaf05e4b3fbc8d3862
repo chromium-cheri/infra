@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfe4cab8_8c3cbb74",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-06T23:35:32Z",
+      "side": 1,
+      "message": "this begs for logging interesting case of was_running\u003dTrue, ok\u003dTrue as well.",
+      "range": {
+        "startLine": 771,
+        "startChar": 2,
+        "endLine": 771,
+        "endChar": 50
+      },
+      "revId": "185ada617d4c9f54f5e326eaf05e4b3fbc8d3862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
