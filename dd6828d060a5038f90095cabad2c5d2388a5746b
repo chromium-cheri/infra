@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "156673f4_6aa32068",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-06T00:20:02Z",
+      "side": 1,
+      "message": "u.BuildID \u003d r.FormValue(\"build_id\")\n\nis equivalent, but shorter\n\napplies above too",
+      "range": {
+        "startLine": 161,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 2
+      },
+      "revId": "dd6828d060a5038f90095cabad2c5d2388a5746b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
