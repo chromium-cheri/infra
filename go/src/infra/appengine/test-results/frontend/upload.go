@@ -86,7 +86,7 @@ type UploadParams struct {
 	TestType         string
 	StepName         string
 	// TODO: Have test results uploaders add this from build properties.
-	BuildID string
+	BuildID string 
 }
 
 type contextKey int
@@ -156,6 +156,10 @@ func withParsedUploadForm(ctx *router.Context, next router.Handler) {
 	if v := r.MultipartForm.Value["testtype"]; len(v) > 0 {
 		u.TestType = cleanTestType(v[0])
 		u.StepName = v[0]
+	}
+
+	if v := r.MultipartForm.Value["build_id"]; len(v) > 0 {
+		u.BuildID = v[0]
 	}
 
 	if _, ok := r.MultipartForm.File["file"]; !ok {
