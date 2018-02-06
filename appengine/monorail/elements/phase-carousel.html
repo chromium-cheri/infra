@@ -1,0 +1,184 @@
+<script src="../bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+<link rel="import" href="../bower_components/neon-animation/web-animations.html">
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/paper-button/paper-button.html">
+<link rel="import" href="../bower_components/paper-dropdown-menu/paper-dropdown-menu.html">
+<link rel="import" href="../bower_components/paper-listbox/paper-listbox.html">
+<link rel="import" href="../bower_components/paper-item/paper-item.html">
+<link rel="improt" href="../elements/single-phase.html">
+<link rel="import" href="../elements/launch-overview.html">
+
+
+<dom-module id="phase-carousel">
+  <template>
+    <style>
+      :host {
+        display: block;
+        postiion: relative;
+        overflow: hidden;
+        margin-top: 15px;
+      }
+      .cards :not([selected]) {
+        display: none !important;
+      }
+      .navigation {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+      .phaseNav {
+        height: 50px;
+        background-color: #0069c0;
+        color: white;
+        margin: 0px 50px;
+      }
+
+      .phaseNav[disabled] {
+         opacity: 0.4;
+      }
+      paper-dropdown-menu {
+
+
+      }
+    </style>
+    <div class="navigation">
+      <paper-button class="phaseNav" id="prevBtn" on-click="previous">Previous</paper-button>
+      <paper-dropdown-menu id="phasesDropdown" label="Current Gate">
+        <paper-listbox
+          slot="dropdown-content"
+          attr-for-selected="value" selected="[[currPhaseIdx]]">
+          <template is="dom-repeat" items="[[phases]]">
+            <paper-item value$="[[index]]" on-click="navPhaseSelected">
+              [[item.phaseName]]
+            </paper-item>
+          </template>
+          <template is="dom-if" if="[[multiplePhases]]">
+            <paper-item value$="[[phases.length]]" on-click="navPhaseSelected">Show all</paper-item>
+          </template>
+        </paper-listbox>
+      </paper-dropdown-menu>
+      <paper-button class="phaseNav" id="nextBtn" on-click="next">Next</paper-button>
+    </div>
+    <div id="approvalSection" class="cards">
+      <template is="dom-repeat" items="[[phases]]">
+        <single-phase id$="phase[[index]]" approvals="[[item.approvals]]"></single-phase>
+      </template>
+      <template is="dom-if" if="[[multiplePhases]]">
+        <launch-overview id$="phase[[phases.length]]" on-phase-chosen="overviewPhaseSelected" phases="[[phases]]"></launch-overview>
+      </template>
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    /**
+     * `<phase-carousel>` ....
+     *
+     *   Element description here.
+     *
+     * @customElement
+     * @polymer
+     * @demo
+     */
+    class PhaseCarousel extends Polymer.Element {
+      static get is() { return 'phase-carousel'; }
+
+      connectedCallback() {
+        super.connectedCallback();
+
+      }
+
+      ready() {
+        super.ready();
+        Polymer.RenderStatus.afterNextRender(this, () => {
+          this._resetSelected();
+        });
+
+      }
+
+      static get properties() {
+        return {
+          selected: {
+            type: Object,
+            observer: '_selectedChanged',
+          },
+          phases: {
+            type: Array,
+            value: () => { return []; }
+          },
+          currPhaseIdx: {
+            type: Number,
+            value: 0,
+          },
+          multiplePhases: {
+            type: Boolean,
+            value: false,
+            computed: '_computeMultPhases(phases.length)',
+          },
+        };
+      }
+
+      _computeMultPhases(numPhases) {
+        return numPhases > 1;
+      }
+
+      _computeSelected(idx) {
+        let selected = this.$.phase;
+        return selected;
+      }
+
+      _resetSelected() {
+        if (!this.selected || this.selected.parentElement !== this) {
+          this.selected = this.shadowRoot.querySelector('#phase0');
+        }
+      }
+
+      _selectedChanged(selected, oldSelected) {
+        if (oldSelected) oldSelected.removeAttribute('selected');
+        if (selected) selected.setAttribute('selected', '');
+
+        if (selected && this.multiplePhases) {
+        this.$.prevBtn.disabled = this.currPhaseIdx < 1;
+        this.$.nextBtn.disabled = this.currPhaseIdx > (this.phases.length - 1);
+        } else {
+          this.$.prevBtn.disabled = true;
+          this.$.nextBtn.disabled = true;
+        }
+      }
+
+      previous() {
+        this.currPhaseIdx--;
+        let elem = this.shadowRoot.querySelector(`#phase${this.currPhaseIdx}`);
+
+        if (elem) {
+          this.selected = elem;
+        }
+      }
+
+      next() {
+        this.currPhaseIdx++;
+        let elem = this.shadowRoot.querySelector(`#phase${this.currPhaseIdx}`);
+
+        if (elem) {
+          this.selected = elem;
+        }
+      }
+
+      overviewPhaseSelected(e) {
+        this.changePhase(e.detail.phaseIdx);
+      }
+
+      navPhaseSelected(e) {
+        this.changePhase(e.target.getAttribute('value'));
+      }
+
+      changePhase(phaseIdx) {
+        this.currPhaseIdx = phaseIdx;
+        this.selected = this.shadowRoot.querySelector(`#phase${this.currPhaseIdx}`);
+      }
+
+
+    }
+    customElements.define(PhaseCarousel.is, PhaseCarousel);
+  </script>
+<dom-module>
