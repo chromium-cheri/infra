@@ -195,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "6fd67d12_be167793",
+        "filename": "appengine/monorail/tools/components/trainer/task.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-06T01:53:23Z",
+      "side": 1,
+      "message": "This originally had more values ([\u0027CSV\u0027, \u0027EXAMPLE\u0027]) but I removed them since we only need JSON. We can safely remove this flag.",
+      "parentUuid": "13d49493_4033fb86",
+      "revId": "5a477947568908f67b54876fd677d234b20a9322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1add700_6ca803b9",
         "filename": "appengine/monorail/tools/components/trainer/task.py",
         "patchSetId": 4
