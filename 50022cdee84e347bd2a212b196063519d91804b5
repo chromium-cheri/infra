@@ -1,0 +1,648 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f26d225_ad6df01c",
+        "filename": "appengine/findit/dto/bot_dimensions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "nit: Represents bot information.",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 48
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17776f65_c2aff19d",
+        "filename": "appengine/findit/dto/flake_analysis_error.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "Class docstring.",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 24
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd3bd331_792b0804",
+        "filename": "appengine/findit/dto/flake_analysis_error.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "What\u0027s the difference between these? Might want to be more generic with what you mean here.\n\nI *think* you want title/description? :)",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 21
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71fca036_863f016d",
+        "filename": "appengine/findit/dto/step_metadata.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "Is this necessary? Seems like a slippery slope!\n\nstgao@ do StructuredObjects support [basestring]?",
+      "range": {
+        "startLine": 6,
+        "startChar": 35,
+        "endLine": 6,
+        "endChar": 51
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ef97d93_14759558",
+        "filename": "appengine/findit/dto/step_metadata.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "nit: Remove (might be used for other things as well).",
+      "range": {
+        "startLine": 11,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 66
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72f1a3a7_4fe352af",
+        "filename": "appengine/findit/dto/step_metadata.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "nit:\nstep_name \u003d basestring\ncanonical_step_name \u003d basestring",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca0b36a1_973e85c7",
+        "filename": "appengine/findit/dto/step_metadata.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "What is this? Comment",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa14270c_8ba153c1",
+        "filename": "appengine/findit/dto/step_metadata.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "See my comment above.",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35f7d8bc_14a713c9",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "In what case would this be called where you don\u0027t want to report an error?",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 12
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08ee717e_4254f87b",
+        "filename": "appengine/findit/pipelines/flake_failure/notify_culprit_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "Dedent\n\nsee https://www.python.org/dev/peps/pep-0257/",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3325c5c_f5706a59",
+        "filename": "appengine/findit/pipelines/flake_failure/notify_culprit_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "Dedent",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 10
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bb80b2d_512301c1",
+        "filename": "appengine/findit/pipelines/flake_failure/notify_culprit_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "Returns?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 5
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb505816_26e9f6de",
+        "filename": "appengine/findit/pipelines/flake_failure/notify_culprit_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "IMO one liners should detail the return value of the function",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 78
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a5157d2_4aefb08e",
+        "filename": "appengine/findit/pipelines/flake_failure/notify_culprit_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "Take the inner if else out of the function call",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 221,
+        "endChar": 78
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34ed91c9_1e576bf7",
+        "filename": "appengine/findit/pipelines/flake_failure/notify_culprit_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "assert culprit_info?",
+      "range": {
+        "startLine": 256,
+        "startChar": 4,
+        "endLine": 256,
+        "endChar": 16
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd9a725e_7bea2bd4",
+        "filename": "appengine/findit/pipelines/flake_failure/update_monorail_bug_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "use textwrap.dedent? \n\nsame for others",
+      "range": {
+        "startLine": 26,
+        "startChar": 26,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9e0d130_a39a6d0b",
+        "filename": "appengine/findit/pipelines/flake_failure/update_monorail_bug_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "We\u0027re no longer using labels, see https://chromium-review.googlesource.com/c/infra/infra/+/898064",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 27
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f09195b_da1e0e54",
+        "filename": "appengine/findit/pipelines/flake_failure/update_monorail_bug_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": ".format\n\nsame for others",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 5
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de010609_eeb59fc8",
+        "filename": "appengine/findit/pipelines/flake_failure/update_monorail_bug_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "Condense all these monitoring calls into one. Use the ifs to store return values and the values to pass to monitoring.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 16
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "806053b8_41c02dd2",
+        "filename": "appengine/findit/pipelines/flake_failure/update_monorail_bug_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "constant value?",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 29
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e053a61_9c4c1ed0",
+        "filename": "appengine/findit/pipelines/flake_failure/update_monorail_bug_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "See my previous comment.",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 54
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c8aaf3f_b414d9ba",
+        "filename": "appengine/findit/pipelines/flake_failure/update_monorail_bug_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "Let\u0027s wrap this up and add it to the issue tracking service.",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 15
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a68e343_e3076190",
+        "filename": "appengine/findit/services/flake_failure/commit_position_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "nit: remove colon",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 10
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2537ab52_ca112196",
+        "filename": "appengine/findit/services/flake_failure/confidence_score_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "Docstring for file",
+      "range": {
+        "startLine": 3,
+        "startChar": 2,
+        "endLine": 4,
+        "endChar": 0
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6218ed62_a15ef7cf",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "This belongs in master_flake_analysis.",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 12
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bc375ab_4d422e3e",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "Why are you passing none here?",
+      "range": {
+        "startLine": 105,
+        "startChar": 52,
+        "endLine": 105,
+        "endChar": 56
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14055b59_0bb69dbb",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "This function is pretty unnecessary? You\u0027re also hiding functionality, a caller may think that this function simply sets the status to running like the function name suggests. It also belongs in master_flake_analysis if it exists at all.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 73
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "547abced_d7bd6f04",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-06T02:54:55Z",
+      "side": 1,
+      "message": "This also belongs in master_flake_analysis imo.",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 17
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
