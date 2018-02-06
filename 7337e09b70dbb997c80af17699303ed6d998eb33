@@ -22,6 +22,30 @@
       "revId": "7337e09b70dbb997c80af17699303ed6d998eb33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d62a599a_f9a3d0b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-06T23:43:18Z",
+      "side": 1,
+      "message": "deferred API does not support async interface https://cloud.google.com/appengine/docs/standard/python/refdocs/google.appengine.ext.deferred.deferred",
+      "parentUuid": "f3b13340_2afe43ec",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "7337e09b70dbb997c80af17699303ed6d998eb33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
