@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca9ad2c7_7a1d4117",
+        "filename": "appengine/monorail/static/js/framework/framework-ajax.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-06T18:41:49Z",
+      "side": 1,
+      "message": "In the POST data I see in the Chrome developer tools Network tab, the request includes:\nundefined:undefined\nitem:undefined\nentries:undefined\nforEach:undefined\nkeys:undefined\nvalues:undefined\n\nSo, you should probably check it like:\nif (value !\u003d undefined) {\n  params.push(name + \"\u003d\" + encodeURIComponent(String(value)));\n}",
+      "revId": "393bcda62d5ec8c1deaef94f11babb2e798d68b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adc79f04_5b01c356",
+        "filename": "appengine/monorail/static/js/framework/framework-ajax.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-06T18:41:49Z",
+      "side": 1,
+      "message": "These line should have semicolons at the end.",
+      "revId": "393bcda62d5ec8c1deaef94f11babb2e798d68b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
