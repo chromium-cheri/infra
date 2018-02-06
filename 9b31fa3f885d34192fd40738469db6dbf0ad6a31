@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "320ed3d6_2f50b112",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-06T00:42:18Z",
+      "side": 1,
+      "message": "^ and $ ?",
+      "revId": "9b31fa3f885d34192fd40738469db6dbf0ad6a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a1826b4_cb5a6a6f",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-06T00:42:18Z",
+      "side": 1,
+      "message": "Also test with \"foorefs/changes/45/12345/7bar\"",
+      "revId": "9b31fa3f885d34192fd40738469db6dbf0ad6a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
