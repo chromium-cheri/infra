@@ -158,6 +158,10 @@ func withParsedUploadForm(ctx *router.Context, next router.Handler) {
 		u.StepName = v[0]
 	}
 
+	if v := r.MultipartForm.Value["build_id"]; len(v) > 0 {
+		u.BuildID = v[0]
+	}
+
 	if _, ok := r.MultipartForm.File["file"]; !ok {
 		logging.Errorf(c, "withParsedUploadForm: missing file")
 		http.Error(w, "missing file", http.StatusBadRequest)
