@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97f06c25_6b8c9ec1",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-06T15:50:57Z",
+      "side": 1,
+      "message": "I also prefer single space -- this double space (and five others also fixed now) were an accidental side effect of the \"wrap line\" function of my editor....",
+      "parentUuid": "5c58eeaa_b018263b",
+      "range": {
+        "startLine": 68,
+        "startChar": 20,
+        "endLine": 68,
+        "endChar": 22
+      },
+      "revId": "2dee392e10c21f56a3b3bb8f6e05e86302b2795f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7320d9cf_56be49d5",
         "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "2dee392e10c21f56a3b3bb8f6e05e86302b2795f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60bae637_66faa20d",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-06T15:50:57Z",
+      "side": 1,
+      "message": ":-)",
+      "parentUuid": "7320d9cf_56be49d5",
+      "range": {
+        "startLine": 148,
+        "startChar": 28,
+        "endLine": 148,
+        "endChar": 29
+      },
+      "revId": "2dee392e10c21f56a3b3bb8f6e05e86302b2795f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
