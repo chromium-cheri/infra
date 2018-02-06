@@ -768,7 +768,7 @@ def cancel_task_async(hostname, task_id):
   """
   res = yield _call_api_async(
       None, hostname, 'task/%s/cancel' % task_id, method='POST')
-  if res.get('was_running'):
+  if res.get('was_running') and not res.get('ok'):
     logging.warning('task was running, it was not cancelled')
 
 
