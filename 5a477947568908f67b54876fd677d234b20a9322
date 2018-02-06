@@ -213,6 +213,24 @@
     },
     {
       "key": {
+        "uuid": "3777e498_8beab280",
+        "filename": "appengine/monorail/tools/components/trainer/task.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-06T17:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fd67d12_be167793",
+      "revId": "5a477947568908f67b54876fd677d234b20a9322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1add700_6ca803b9",
         "filename": "appengine/monorail/tools/components/trainer/task.py",
         "patchSetId": 4
