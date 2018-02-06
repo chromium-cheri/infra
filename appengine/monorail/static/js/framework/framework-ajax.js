@@ -35,25 +35,35 @@ function debounce(func, opt_threshold_ms) {
 
 /**
  * Builds a POST string from a parameter dictionary.
- * @param {Object} args parameters to encode.
- * @param {boolean} opt_includeToken whether to include an XSRF token.
- *   If unspecified, defaults to true. Requires the user to be logged in.
+ * @param {Object|NodeList} args: parameters to encode either an object
+ *   mapping names to values or a NodeList of HTMLInputElements and
+ *   HTMLTextAreaElements.
+ * @param {string} opt_token: an optional XSRF token. If not supplied,
+ *   defaults to CS_env.token.
  * @return {string} encoded POST data.
  */
 function CS_postData(args, opt_token) {
   var params = [];
-  if (args instanceof FormData) {
-    for (var entry of args.entries()) {
-      // We never use XHR to post files.
-      if (!(entry[1] instanceof File)) {
-        params.push(entry[0] + "=" + encodeURIComponent(String(entry[1])));
+
+  if (args instanceof NodeList) {
+    for (var key in args) {
+      if (!args.hasOwnProperty(key)) {
+        continue;
       }
+      var input = args[key]
+      if (input.type === 'file') {
+        continue;
+      }
+      params.push(input.name + "=" + encodeURIComponent(String(input.value)));
     }
-  } else {
+  } else if (args instanceof Object) {
     for (var key in args) {
       params.push(key + "=" + encodeURIComponent(String(args[key])));
     }
+  } else {
+    throw new Error('Arugment `args` must be an Array or Object');
   }
+
   if (opt_token) {
     params.push('token=' + encodeURIComponent(opt_token));
   } else if (opt_token !== false) {
