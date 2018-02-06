@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9afa8a46_c7b9bfef",
+        "filename": "appengine/monorail/services/component_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-06T01:39:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1db9392e_f6c0f00b",
+      "revId": "5a477947568908f67b54876fd677d234b20a9322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "092866ba_3c985532",
         "filename": "appengine/monorail/tools/components/component_helpers.py",
         "patchSetId": 4
@@ -51,6 +69,24 @@
       "revId": "5a477947568908f67b54876fd677d234b20a9322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "044052a7_208e6aa3",
+        "filename": "appengine/monorail/tools/components/component_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-06T01:39:37Z",
+      "side": 1,
+      "message": "Removed in combining spam/component helpers",
+      "parentUuid": "092866ba_3c985532",
+      "revId": "5a477947568908f67b54876fd677d234b20a9322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "ba8e938b_1d741856",
+        "filename": "appengine/monorail/tools/components/trainer/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-06T01:39:37Z",
+      "side": 1,
+      "message": "After discussing offline, we are going to first combine much of component/spam code in 1.2, and then work on upgrading the shared code at once after.",
+      "parentUuid": "82bc9047_777125f3",
+      "revId": "5a477947568908f67b54876fd677d234b20a9322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29ea6486_62d9b757",
         "filename": "appengine/monorail/tools/components/trainer/task.py",
         "patchSetId": 4
@@ -85,6 +139,24 @@
       "revId": "5a477947568908f67b54876fd677d234b20a9322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da1ba4ed_d4ead337",
+        "filename": "appengine/monorail/tools/components/trainer/task.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-06T01:39:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29ea6486_62d9b757",
+      "revId": "5a477947568908f67b54876fd677d234b20a9322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "13d49493_4033fb86",
+        "filename": "appengine/monorail/tools/components/trainer/task.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-06T01:39:37Z",
+      "side": 1,
+      "message": "I just have it because Jeff\u0027s spam code has it-- I\u0027m not sure whether it\u0027s necessary, maybe Jeff can give insight into that?",
+      "parentUuid": "7e1a0fc7_fa5cdee3",
+      "revId": "5a477947568908f67b54876fd677d234b20a9322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1add700_6ca803b9",
         "filename": "appengine/monorail/tools/components/trainer/task.py",
         "patchSetId": 4
@@ -119,6 +209,24 @@
       "revId": "5a477947568908f67b54876fd677d234b20a9322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a4ef6b1_a32059b6",
+        "filename": "appengine/monorail/tools/components/trainer/task.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-06T01:39:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1add700_6ca803b9",
+      "revId": "5a477947568908f67b54876fd677d234b20a9322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
