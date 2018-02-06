@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "2cbcb85c_9adada3d",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-02-06T17:48:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "500bab51_ce415852",
+      "revId": "f736035140ae91498ced7e98c852da2faf2fa41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f41dd556_d284524b",
         "filename": "go/src/infra/appengine/luci-migration/storage/migration.go",
         "patchSetId": 2
@@ -158,6 +176,30 @@
       "revId": "f736035140ae91498ced7e98c852da2faf2fa41c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "795fa834_138e7562",
+        "filename": "go/src/infra/appengine/luci-migration/storage/migration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-02-06T17:48:24Z",
+      "side": 1,
+      "message": "It was too long so I had to shift the comment up.",
+      "parentUuid": "690a7d10_b781d59b",
+      "range": {
+        "startLine": 37,
+        "startChar": 43,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "f736035140ae91498ced7e98c852da2faf2fa41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
