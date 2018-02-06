@@ -1,4 +1,4 @@
-# Copyright 2017 The Chromium Authors. All rights reserved.
+# Copyright 2018 The Chromium Authors. All rights reserved.
 # Use of this source code is govered by a BSD-style
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
@@ -10,17 +10,23 @@ from __future__ import print_function
 import numpy as np
 import tensorflow as tf
 
-from trainer.spam_helpers import SPAM_FEATURE_HASHES
-
+from trainer.training_helpers import COMPONENT_FEATURE_HASHES
+from trainer.training_helpers import SPAM_FEATURE_HASHES
 
 # Important: we assume this list mirrors the output of GenerateFeaturesRaw.
-INPUT_COLUMNS = [
-  tf.feature_column.numeric_column(key='word_hashes',
-    shape=(SPAM_FEATURE_HASHES,)),
-]
+INPUT_COLUMNS = {'component': [
+                     tf.feature_column.numeric_column(
+                         key='word_hashes',
+                         shape=(COMPONENT_FEATURE_HASHES,)),
+                 ],
+                 'spam': [
+                     tf.feature_column.numeric_column(
+                         key='word_hashes',
+                         shape=(SPAM_FEATURE_HASHES,)),
+                 ]}
 
 
-def build_estimator(config):
+def build_estimator(config, trainer_type, class_count):
   """Returns a tf.Estimator.
 
   Args:
@@ -31,12 +37,13 @@ def build_estimator(config):
   """
   return tf.contrib.learn.DNNClassifier(
     config=config,
-    feature_columns=INPUT_COLUMNS,
-    hidden_units=[1024, 512, 256]
+    feature_columns=(INPUT_COLUMNS[trainer_type]),
+    hidden_units=[1024, 512, 256],
+    n_classes=class_count
   )
 
 
-def feature_list_to_dict(X):
+def feature_list_to_dict(X, trainer_type):
   """Converts an array of feature dicts into to one dict of
     {feature_name: [feature_values]}.
 
@@ -50,27 +57,35 @@ def feature_list_to_dict(X):
   """
   feature_dict = {}
 
-  for feature_column in INPUT_COLUMNS:
+  for feature_column in INPUT_COLUMNS[trainer_type]:
     feature_dict[feature_column.name] = []
 
   for instance in X:
     for key in instance.keys():
       feature_dict[key].append(instance[key])
 
-  for key in [f.name for f in INPUT_COLUMNS]:
+  for key in [f.name for f in INPUT_COLUMNS[trainer_type]]:
     feature_dict[key] = np.array(feature_dict[key])
 
   return feature_dict
 
 
-def json_serving_input_fn():
+def spam_json_serving_input_fn():
+  return json_serving_input_fn('spam')
+
+
+def component_json_serving_input_fn():
+  return json_serving_input_fn('component')
+
+
+def json_serving_input_fn(trainer_type):
   """Build the serving inputs.
 
   Returns:
     An InputFnOps containing features with placeholders.
   """
   features_placeholders = {}
-  for column in INPUT_COLUMNS:
+  for column in INPUT_COLUMNS[trainer_type]:
     name = '%s_placeholder' % column.name
 
     # Special case non-scalar features.
@@ -88,5 +103,6 @@ def json_serving_input_fn():
 
 
 SERVING_FUNCTIONS = {
-  'JSON': json_serving_input_fn,
+  'JSON-component': component_json_serving_input_fn,
+  'JSON-spam':  spam_json_serving_input_fn
 }
