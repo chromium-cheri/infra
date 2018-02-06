@@ -22,6 +22,30 @@
       "revId": "dd6828d060a5038f90095cabad2c5d2388a5746b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3896f2c4_f8841f2e",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-06T00:28:22Z",
+      "side": 1,
+      "message": "Fixed here. I\u0027m not touching unrelated code in this CL, but noted for future reference.",
+      "parentUuid": "156673f4_6aa32068",
+      "range": {
+        "startLine": 161,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 2
+      },
+      "revId": "dd6828d060a5038f90095cabad2c5d2388a5746b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
