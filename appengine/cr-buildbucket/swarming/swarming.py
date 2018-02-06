@@ -42,6 +42,7 @@ from components import net
 from components import utils
 from components.config import validation
 from google.appengine.api import app_identity
+from google.appengine.api import taskqueue
 from google.appengine.ext import ndb
 import webapp2
 
@@ -768,6 +769,14 @@ def cancel_task_async(hostname, task_id):
 def cancel_task(hostname, task_id):
   """Sync version of cancel_task_async."""
   return cancel_task_async(hostname, task_id).get_result()
+
+
+def cancel_task_transactionally_async(hostname, task_id):  # pragma: no cover
+  """Transactionally schedules a push task to cancel a swarming task."""
+  url = ('/internal/task/buildbucket/cancel_swarming_task/%s/%s' %
+         (hostname, task_id))
+  task = taskqueue.Task(url=url)
+  return task.add(queue_name='backend-default', transactional=True)
 
 
 ################################################################################
