@@ -16,6 +16,24 @@
       "revId": "cc25da89d288c0e04797f301a046beebcc714ad0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a4d1d0c_4885b548",
+        "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-02-07T22:17:59Z",
+      "side": 1,
+      "message": "I just removed the memcache logic. Very simple after that.",
+      "parentUuid": "526ccf0a_9aafdcae",
+      "revId": "cc25da89d288c0e04797f301a046beebcc714ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
