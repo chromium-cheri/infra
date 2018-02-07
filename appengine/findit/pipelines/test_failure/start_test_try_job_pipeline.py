@@ -6,10 +6,12 @@ import logging
 
 from gae_libs import pipelines
 from gae_libs.pipeline_wrapper import BasePipeline
+from pipelines import report_event_pipeline
 from pipelines.test_failure.identify_test_try_job_culprit_pipeline import (
     IdentifyTestTryJobCulpritPipeline)
 from pipelines.test_failure.run_test_try_job_pipeline import (
     RunTestTryJobPipeline)
+from model.wf_analysis import WfAnalysis
 from services.parameters import BuildKey
 from services.parameters import IdentifyTestTryJobCulpritParameters
 from services.test_failure import test_try_job
@@ -45,13 +47,22 @@ class StartTestTryJobPipeline(BasePipeline):
       logging.info('All tests are flaky, no try job will be triggered.')
       return
 
-    try_job_result = yield RunTestTryJobPipeline(parameters)
+    with pipelines.pipeline.InOrder():
+      try_job_result = yield RunTestTryJobPipeline(parameters)
 
-    identify_culprit_input = pipelines.CreateInputObjectInstance(
-        IdentifyTestTryJobCulpritParameters,
-        build_key=BuildKey(
-            master_name=master_name,
-            builder_name=builder_name,
-            build_number=build_number),
-        result=try_job_result)
-    yield IdentifyTestTryJobCulpritPipeline(identify_culprit_input)
+      identify_culprit_input = pipelines.CreateInputObjectInstance(
+          IdentifyTestTryJobCulpritParameters,
+          build_key=BuildKey(
+              master_name=master_name,
+              builder_name=builder_name,
+              build_number=build_number),
+          result=try_job_result)
+      yield IdentifyTestTryJobCulpritPipeline(identify_culprit_input)
+
+      # Report event to BQ.
+      report_event_input = pipelines.CreateInputObjectInstance(
+          report_event_pipeline.ReportEventInput,
+          analysis_urlsafe_key=WfAnalysis.Get(master_name, builder_name,
+                                              build_number).key.urlsafe())
+      yield report_event_pipeline.ReportAnalysisEventPipeline(
+          report_event_input)
