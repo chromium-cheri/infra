@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6bc915e_373373bb",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-07T01:52:24Z",
+      "side": 1,
+      "message": "Does this need the Issue2Component table joined into it? Also is it correct that it\u0027s using component_table.Select and also joining on ComponentDef?",
+      "revId": "92deb18c80c91ecff1fd637d73cc9e1c12c3807d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c19ba0_f6b20a3d",
+        "filename": "appengine/monorail/services/spam_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-07T01:52:24Z",
+      "side": 1,
+      "message": "nit: since training_helpers will also be used in production for prediction in this file, maybe a name that\u0027s more general and encompasses that use case too would be clearer? I\u0027m thinking something like ml_helpers?",
+      "revId": "92deb18c80c91ecff1fd637d73cc9e1c12c3807d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a7d76ea_4b9ad0e4",
+        "filename": "appengine/monorail/services/test/spam_helpers_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-07T01:52:24Z",
+      "side": 1,
+      "message": "This file+class can be renamed too",
+      "revId": "92deb18c80c91ecff1fd637d73cc9e1c12c3807d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66dbdc12_7339064d",
+        "filename": "appengine/monorail/tools/ml/trainer/model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-07T01:52:24Z",
+      "side": 1,
+      "message": "one way to do this and save space would be:\n\ndef generate_json_serving_input_fn(trainer_type):\n  def json_serving_input_fn():\n    features_placeholders \u003d {}\n    ...\n    (rest of serving fn here)\n\n  return json_serving_input_fn\n\nand then:\n\nSERVING_FUNCTIONS \u003d {\n  \u0027JSON-component\u0027: generate_json_serving_input_fn(\u0027component\u0027),\n  \u0027JSON-spam\u0027:  generate_json_serving_input_fn(\u0027spam\u0027)\n}",
+      "revId": "92deb18c80c91ecff1fd637d73cc9e1c12c3807d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
