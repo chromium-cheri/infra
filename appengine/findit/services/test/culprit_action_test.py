@@ -49,3 +49,17 @@ class CulpritActionTest(wf_testcase.WaterfallTestCase):
         culprits=culprits,
         heuristic_cls=ListOfCLKeys())
     self.assertTrue(culprit_action.ShouldTakeActionsOnCulprit(parameters))
+
+  def testShouldTakeActionsOnCulpritByPass(self):
+    master_name = culprit_action._BYPASS_MASTER_NAME
+    builder_name = 'b'
+    build_number = 124
+    parameters = CulpritActionParameters(
+        build_key=BuildKey(
+            master_name=master_name,
+            builder_name=builder_name,
+            build_number=build_number),
+        culprits=DictOfCLKeys(),
+        heuristic_cls=ListOfCLKeys())
+    self.assertFalse(
+        culprit_action.ShouldTakeActionsOnCulprit(parameters))
