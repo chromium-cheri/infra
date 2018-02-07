@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "5a7e41d4_abb4b003",
+        "filename": "appengine/findit/dto/bot_dimensions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T17:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f26d225_ad6df01c",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 48
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17776f65_c2aff19d",
         "filename": "appengine/findit/dto/flake_analysis_error.py",
         "patchSetId": 5
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "4f0699bc_04f47fc8",
+        "filename": "appengine/findit/dto/flake_analysis_error.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T17:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17776f65_c2aff19d",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 24
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd3bd331_792b0804",
         "filename": "appengine/findit/dto/flake_analysis_error.py",
         "patchSetId": 5
@@ -91,6 +139,30 @@
       "revId": "50022cdee84e347bd2a212b196063519d91804b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b15b9996_1b6248cf",
+        "filename": "appengine/findit/dto/flake_analysis_error.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T17:33:40Z",
+      "side": 1,
+      "message": "Good idea",
+      "parentUuid": "cd3bd331_792b0804",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 21
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -129,6 +201,30 @@
       "side": 1,
       "message": "StructuredObject doesn\u0027t support a list of a _specific_ type at the moment.",
       "parentUuid": "71fca036_863f016d",
+      "range": {
+        "startLine": 6,
+        "startChar": 35,
+        "endLine": 6,
+        "endChar": 51
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3002fd13_bdb1c765",
+        "filename": "appengine/findit/dto/step_metadata.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T17:33:40Z",
+      "side": 1,
+      "message": "For now we don\u0027t have anything better, from one of my previous CLs I tried implementing a generic ListOfType(type) but that fails the validation functions. https://bugs.chromium.org/p/chromium/issues/detail?id\u003d806361 to track the TODO",
+      "parentUuid": "bab2e0e4_00f5e958",
       "range": {
         "startLine": 6,
         "startChar": 35,
@@ -187,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "588733e0_26f3730a",
+        "filename": "appengine/findit/dto/step_metadata.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T17:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ef97d93_14759558",
+      "range": {
+        "startLine": 11,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 66
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72f1a3a7_4fe352af",
         "filename": "appengine/findit/dto/step_metadata.py",
         "patchSetId": 5
@@ -207,6 +327,30 @@
       "revId": "50022cdee84e347bd2a212b196063519d91804b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aa2a789_a64670af",
+        "filename": "appengine/findit/dto/step_metadata.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T17:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72f1a3a7_4fe352af",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -233,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "367c28fb_19f539f6",
+        "filename": "appengine/findit/dto/step_metadata.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T17:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca0b36a1_973e85c7",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa14270c_8ba153c1",
         "filename": "appengine/findit/dto/step_metadata.py",
         "patchSetId": 5
@@ -244,6 +412,30 @@
       "writtenOn": "2018-02-06T02:54:55Z",
       "side": 1,
       "message": "See my comment above.",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c599985a_3a5f1f7f",
+        "filename": "appengine/findit/dto/step_metadata.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T17:33:40Z",
+      "side": 1,
+      "message": "At the moment there\u0027s no way to use ListOf(type) as I tried in another CL, it fails validation when using CreateInputObjectInstance, so this is the best we have for now. To support passing the type as an argument should be it\u0027s own CL so all modules that need things like this can be supported. I agree, this is totally not scalable.",
+      "parentUuid": "aa14270c_8ba153c1",
       "range": {
         "startLine": 24,
         "startChar": 19,
@@ -279,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "cbdf6dee_7aaa56c5",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T17:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35f7d8bc_14a713c9",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 12
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08ee717e_4254f87b",
         "filename": "appengine/findit/pipelines/flake_failure/notify_culprit_pipeline.py",
         "patchSetId": 5
@@ -290,6 +506,30 @@
       "writtenOn": "2018-02-06T02:54:55Z",
       "side": 1,
       "message": "Dedent\n\nsee https://www.python.org/dev/peps/pep-0257/",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac067f45_ab3cd191",
+        "filename": "appengine/findit/pipelines/flake_failure/notify_culprit_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T17:33:40Z",
+      "side": 1,
+      "message": "Ignore this file entirely for this review, originally I was experimenting with some more git mv/etc combinations to see if i can get a diff but nothing is working, I\u0027ll just stub this file out entirely as it\u0027s not relevant to the AnalyzeFlakePipeline CL. Same with the update flake bug pipeline file.",
+      "parentUuid": "08ee717e_4254f87b",
       "range": {
         "startLine": 31,
         "startChar": 34,
@@ -463,6 +703,30 @@
     },
     {
       "key": {
+        "uuid": "f2aeebce_a70cba64",
+        "filename": "appengine/findit/pipelines/flake_failure/update_monorail_bug_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T17:33:40Z",
+      "side": 1,
+      "message": "Ignore this file entirely, this is a placeholder to be refactored in the next CL. (It\u0027s a direct copy of the old pipeline so the next code review will at least get the diffs)",
+      "parentUuid": "fd9a725e_7bea2bd4",
+      "range": {
+        "startLine": 26,
+        "startChar": 26,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9e0d130_a39a6d0b",
         "filename": "appengine/findit/pipelines/flake_failure/update_monorail_bug_pipeline.py",
         "patchSetId": 5
@@ -624,6 +888,30 @@
     },
     {
       "key": {
+        "uuid": "914312e9_85ff6b80",
+        "filename": "appengine/findit/services/flake_failure/commit_position_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T17:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a68e343_e3076190",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 10
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2537ab52_ca112196",
         "filename": "appengine/findit/services/flake_failure/confidence_score_util.py",
         "patchSetId": 5
@@ -644,6 +932,30 @@
       "revId": "50022cdee84e347bd2a212b196063519d91804b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5d99552_772506f0",
+        "filename": "appengine/findit/services/flake_failure/confidence_score_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T17:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2537ab52_ca112196",
+      "range": {
+        "startLine": 3,
+        "startChar": 2,
+        "endLine": 4,
+        "endChar": 0
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -693,6 +1005,30 @@
     },
     {
       "key": {
+        "uuid": "a9d26aff_5220ff72",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T17:33:40Z",
+      "side": 1,
+      "message": "Good catch, residual from before. No idea why that was there in the first place.",
+      "parentUuid": "4bc375ab_4d422e3e",
+      "range": {
+        "startLine": 105,
+        "startChar": 52,
+        "endLine": 105,
+        "endChar": 56
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14055b59_0bb69dbb",
         "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
         "patchSetId": 5
@@ -716,6 +1052,30 @@
     },
     {
       "key": {
+        "uuid": "66fd1a47_b074d3b6",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T17:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14055b59_0bb69dbb",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 73
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "547abced_d7bd6f04",
         "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
         "patchSetId": 5
@@ -727,6 +1087,30 @@
       "writtenOn": "2018-02-06T02:54:55Z",
       "side": 1,
       "message": "This also belongs in master_flake_analysis imo.",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 17
+      },
+      "revId": "50022cdee84e347bd2a212b196063519d91804b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ca8953e_ce3f729a",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T17:33:40Z",
+      "side": 1,
+      "message": "This is more of creating a FlakeCulprit entity, adding an analysis\u0027s key to the culprit\u0027s list of analyses that arrived at the same conclusion, and updating the analysis itself to point to the culprit as well. Since multiple entities are modified I don\u0027t think this belongs in master_flake_analysis.py which only should handle it\u0027s own operations",
+      "parentUuid": "547abced_d7bd6f04",
       "range": {
         "startLine": 122,
         "startChar": 4,
