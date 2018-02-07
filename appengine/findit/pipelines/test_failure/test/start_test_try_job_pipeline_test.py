@@ -5,11 +5,14 @@
 import mock
 
 from common.waterfall import failure_type
+from gae_libs import pipelines
 from gae_libs.pipelines import pipeline_handlers
 from model.wf_try_job import WfTryJob
+from pipelines import report_event_pipeline
 from pipelines.test_failure import start_test_try_job_pipeline
 from pipelines.test_failure.start_test_try_job_pipeline import (
     StartTestTryJobPipeline)
+from model.wf_analysis import WfAnalysis
 from services.parameters import BuildKey
 from services.parameters import IdentifyTestTryJobCulpritParameters
 from services.parameters import RunTestTryJobParameters
@@ -33,6 +36,10 @@ class StartTestTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     master_name = 'm'
     builder_name = 'b'
     build_number = 1
+
+    analysis = WfAnalysis.Create(master_name, builder_name, build_number)
+    analysis.put()
+
     try_job_type = failure_type.TEST
     failure_info = {
         'parent_mastername': None,
@@ -172,6 +179,13 @@ class StartTestTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     self.MockGeneratorPipeline(
         start_test_try_job_pipeline.IdentifyTestTryJobCulpritPipeline,
         identify_culprit_input, False)
+
+    report_event_input = pipelines.CreateInputObjectInstance(
+        report_event_pipeline.ReportEventInput,
+        analysis_urlsafe_key=analysis.key.urlsafe())
+    self.MockGeneratorPipeline(
+        report_event_pipeline.ReportAnalysisEventPipeline, report_event_input,
+        None)
 
     heuristic_result = {'failure_info': failure_info, 'heuristic_result': {}}
     pipeline = StartTestTryJobPipeline('m', 'b', 1, heuristic_result, True,

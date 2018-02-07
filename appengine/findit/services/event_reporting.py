@@ -301,7 +301,7 @@ def CreateTestFlakeAnalysisCompletionEvent(analysis):
     event.analysis_info.culprit.host = _DEFAULT_HOST
     event.analysis_info.culprit.project = _DEFAULT_PROJECT
     event.analysis_info.culprit.ref = _DEFAULT_REF
-    event.analysis_info.culprit.confidence = analysis.confidence_in_culprit
+    event.analysis_info.culprit.confidence = analysis.confidence_in_culprit or 0
     event.analysis_info.culprit.revision = culprit.revision
 
   suspect_keys = analysis.suspect_urlsafe_keys or []
