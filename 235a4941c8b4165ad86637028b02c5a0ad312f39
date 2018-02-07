@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6329f796_d647fbfe",
+        "filename": "appengine/findit/dto/step_metadata.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T22:06:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a096cf99_42a9e184",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5c451bb_90860477",
         "filename": "appengine/findit/dto/step_metadata.py",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d44deb5c_3760d91e",
+        "filename": "appengine/findit/dto/step_metadata.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T22:06:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5c451bb_90860477",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "360bbab4_bb796a0b",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T22:06:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "396ca635_19b255d4",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 34
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95537c73_2e02b403",
         "filename": "appengine/findit/model/flake/master_flake_analysis.py",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2018-02-07T18:39:01Z",
       "side": 1,
       "message": "Put the dictionary self.error into a FlakeAnalysisError object.",
+      "range": {
+        "startLine": 214,
+        "startChar": 11,
+        "endLine": 214,
+        "endChar": 21
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "600ddb13_b6581b11",
+        "filename": "appengine/findit/model/flake/master_flake_analysis.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T22:06:49Z",
+      "side": 1,
+      "message": "Since this gets written to json it needs to be the dict form, not the DTO, hence the ToSerializable() call when using the generic one. I\u0027m not sure if a DTO can be stored directly, an alternative is to make error a LocalStructuredProperty but that should be for a separate CL if we choose to go that route.",
+      "parentUuid": "95537c73_2e02b403",
       "range": {
         "startLine": 214,
         "startChar": 11,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "d6e85a8e_defe1d49",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T22:06:49Z",
+      "side": 1,
+      "message": "analysis_urlsafe_key actually gets reused later, if that\u0027s what you mean?",
+      "parentUuid": "ea52620a_c8973f18",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 58
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3588ede_c2cbf698",
         "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
         "patchSetId": 6
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "5c30331e_c0aa33f5",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T22:06:49Z",
+      "side": 1,
+      "message": "Done. Great catch!",
+      "parentUuid": "c3588ede_c2cbf698",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 41
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0cd9225_a532014f",
         "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
         "patchSetId": 6
@@ -174,6 +318,30 @@
       "writtenOn": "2018-02-07T18:39:01Z",
       "side": 1,
       "message": "Call to CreateBugPipeline? If not, TODO here.",
+      "range": {
+        "startLine": 103,
+        "startChar": 14,
+        "endLine": 103,
+        "endChar": 39
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b94f7a4_95699bc6",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T22:06:49Z",
+      "side": 1,
+      "message": "UpdateMonorailBugPipeline should do both creation and updating so it\u0027s just 1 bug handling pipeline",
+      "parentUuid": "c0cd9225_a532014f",
       "range": {
         "startLine": 103,
         "startChar": 14,
@@ -209,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "38e8f832_4f95cb30",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T22:06:49Z",
+      "side": 1,
+      "message": "Indeed, it\u0027s a no op if the analysis is already running. 1-level up should actually set the status to PENDING, here for RUNNING that it\u0027s actually started.",
+      "parentUuid": "2b925c32_ad889aae",
+      "range": {
+        "startLine": 107,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 32
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae57cd12_390c34ce",
         "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
         "patchSetId": 6
@@ -220,6 +412,30 @@
       "writtenOn": "2018-02-07T18:39:01Z",
       "side": 1,
       "message": "I thought this class was for testing only? Use the actual pipeline instead of the wrapper.\n\nYou should find a way that it works in unit tests, but also the calls make sense. I think it shouldn\u0027t be a problem since unit tests just mock out calls to the other pipelines.",
+      "range": {
+        "startLine": 159,
+        "startChar": 14,
+        "endLine": 159,
+        "endChar": 41
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d109e824_9cdd59e9",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T22:06:49Z",
+      "side": 1,
+      "message": "Yes and no, \"for testing\" and \"testable\" are not the same IMO, this makes it \"testable\". There\u0027s no way to mock only the recursive call and not the main one IMO, and since AnalyzeFlakePipeline is recursive this is the best I can come up with unless you have another concrete solution? I\u0027ve had multiple cracks at it and this is still the only viable way i can come up with",
+      "parentUuid": "ae57cd12_390c34ce",
       "range": {
         "startLine": 159,
         "startChar": 14,
@@ -255,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "8169d635_4be98127",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T22:06:49Z",
+      "side": 1,
+      "message": "nice catch",
+      "parentUuid": "2c62e685_816b554d",
+      "range": {
+        "startLine": 174,
+        "startChar": 71,
+        "endLine": 174,
+        "endChar": 80
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d21479a3_00c690b2",
         "filename": "appengine/findit/pipelines/flake_failure/update_monorail_bug_pipeline.py",
         "patchSetId": 6
@@ -278,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "d63a554c_37b8475c",
+        "filename": "appengine/findit/pipelines/flake_failure/update_monorail_bug_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T22:06:49Z",
+      "side": 1,
+      "message": "Yeah, those sound like services-level operations, this pipeline should handle calling to either when appropriate",
+      "parentUuid": "d21479a3_00c690b2",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 60
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10ff26b6_9e49b75c",
         "filename": "appengine/findit/pipelines/flake_failure/update_monorail_bug_pipeline.py",
         "patchSetId": 6
@@ -298,6 +562,30 @@
       "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed6a4d90_c3573ac2",
+        "filename": "appengine/findit/pipelines/flake_failure/update_monorail_bug_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-07T22:06:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10ff26b6_9e49b75c",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
