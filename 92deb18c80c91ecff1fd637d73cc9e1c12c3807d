@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "04dca2c6_13a2887c",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-07T18:23:30Z",
+      "side": 1,
+      "message": "Yes, components are linked to issues by Issue2Component. Issue2Component is necessary to only grab comments from specific issues (issue_id\u003dissue_list), and ComponentDef is necessary to only grab components that aren\u0027t deprecated. component_table is actually a table of Issue2Component (line 37)-- I will name that better.",
+      "parentUuid": "b6bc915e_373373bb",
+      "revId": "92deb18c80c91ecff1fd637d73cc9e1c12c3807d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9c19ba0_f6b20a3d",
         "filename": "appengine/monorail/services/spam_svc.py",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "92deb18c80c91ecff1fd637d73cc9e1c12c3807d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c38ee8b_e9216f84",
+        "filename": "appengine/monorail/services/spam_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-07T18:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9c19ba0_f6b20a3d",
+      "revId": "92deb18c80c91ecff1fd637d73cc9e1c12c3807d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e8e93c14_156b3f11",
+        "filename": "appengine/monorail/services/test/spam_helpers_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-07T18:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a7d76ea_4b9ad0e4",
+      "revId": "92deb18c80c91ecff1fd637d73cc9e1c12c3807d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66dbdc12_7339064d",
         "filename": "appengine/monorail/tools/ml/trainer/model.py",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "92deb18c80c91ecff1fd637d73cc9e1c12c3807d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba12fb24_89fe907d",
+        "filename": "appengine/monorail/tools/ml/trainer/model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-07T18:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66dbdc12_7339064d",
+      "revId": "92deb18c80c91ecff1fd637d73cc9e1c12c3807d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
