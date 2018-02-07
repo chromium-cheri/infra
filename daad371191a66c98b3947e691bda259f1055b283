@@ -16,6 +16,24 @@
       "revId": "daad371191a66c98b3947e691bda259f1055b283",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73c00bb4_885922dd",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-07T22:35:47Z",
+      "side": 1,
+      "message": "Do you mean that we should return different RPC error codes depending on whether the ds.Get returned a ErrNoSuchEntity or something else?\n\n(In the latest patch set I\u0027ve now updated this to return a NotFound RPC error in the case of ErrNoSuchEntity, and Internal RPC error otherwise.)",
+      "parentUuid": "bd76da9e_cffb3cce",
+      "revId": "daad371191a66c98b3947e691bda259f1055b283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
