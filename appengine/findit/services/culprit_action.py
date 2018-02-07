@@ -11,9 +11,19 @@ import logging
 
 from services import ci_failure
 
+_BYPASS_MASTER_NAME = 'chromium.sandbox'
+
 
 def ShouldTakeActionsOnCulprit(parameters):
   master_name, builder_name, build_number = parameters.build_key.GetParts()
+
+  if master_name == _BYPASS_MASTER_NAME:
+    # This is a hack to prevent Findit taking any actions on
+    # master.chromium.sandbox.
+    # TODO(crbug/772972): remove this check for special master name after it
+    # is removed.
+    return False
+
   assert parameters.culprits
 
   if ci_failure.AnyNewBuildSucceeded(master_name, builder_name, build_number):
