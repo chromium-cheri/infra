@@ -890,6 +890,12 @@ func (a *Analyzer) stepFailureAlerts(ctx context.Context, tree string, failures 
 				StepAtFault:      failure,
 			}
 
+			buildID, err := failure.Build.ExtractBuildID()
+			if err == nil {
+				logging.Debugf(ctx, "found buildbucket build ID: %v", buildID)
+				bf.Builders[0].BuildID = []int64{buildID}
+			}
+
 			if bf.TreeCloser {
 				alr.Severity = messages.TreeCloser
 			}
