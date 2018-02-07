@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd76da9e_cffb3cce",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-07T22:02:52Z",
+      "side": 1,
+      "message": "Oh, wait, we should have it differentiate between missing and RPC failure.\n\nhttps://godoc.org/go.chromium.org/gae/service/datastore#Get\n\nYou need to differentiate if it equals to ds.ErrNoSuchEntity or something else.",
+      "revId": "daad371191a66c98b3947e691bda259f1055b283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
