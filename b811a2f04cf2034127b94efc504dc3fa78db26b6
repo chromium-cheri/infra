@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1249de7_5a8c7c8d",
+        "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-07T23:01:48Z",
+      "side": 1,
+      "message": "can you auth.AsUser instead?",
+      "range": {
+        "startLine": 44,
+        "startChar": 48,
+        "endLine": 44,
+        "endChar": 54
+      },
+      "revId": "b811a2f04cf2034127b94efc504dc3fa78db26b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
