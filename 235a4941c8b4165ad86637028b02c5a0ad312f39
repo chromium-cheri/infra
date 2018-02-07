@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a096cf99_42a9e184",
+        "filename": "appengine/findit/dto/step_metadata.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-07T18:07:52Z",
+      "side": 1,
+      "message": "I think it may be better to make dimensions to be a dict of basestrings.\n\nThere may be other info in dimensions, not just cpu, gpu, os and pool",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5c451bb_90860477",
+        "filename": "appengine/findit/dto/step_metadata.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-07T18:07:52Z",
+      "side": 1,
+      "message": "full_step_name?",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
