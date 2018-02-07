@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a08bac6f_5b1d8a25",
+        "filename": "appengine/monorail/framework/gcs_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-07T21:56:08Z",
+      "side": 1,
+      "message": "if I log resp.content I can see it\u0027s binary data too.",
+      "revId": "7c8039c14b741cd7cd97093682b5b710d6a8fdbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
