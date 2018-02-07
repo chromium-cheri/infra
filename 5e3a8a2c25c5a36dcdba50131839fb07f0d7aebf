@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96d113e2_5c5c2395",
+        "filename": "recipes/recipes/build_from_tarball.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2018-02-07T20:52:48Z",
+      "side": 1,
+      "message": "Doesn\u0027t ninja automatically calculate a reasonable default based on # of cores? Unless you know exactly what hardware this will always run on, hard-coding it might be counter-productive.",
+      "range": {
+        "startLine": 94,
+        "startChar": 40,
+        "endLine": 94,
+        "endChar": 50
+      },
+      "revId": "5e3a8a2c25c5a36dcdba50131839fb07f0d7aebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
