@@ -68,8 +68,8 @@ func validateProgressRequest(c context.Context, req *tricium.ProgressRequest) (i
 			ID: gerritMappingID(gd.Host, gd.Project, gd.Change, gd.Revision),
 		}
 		if err := ds.Get(c, g); err != nil {
-			logging.WithError(err).Errorf(c, "failed to get GerritChangeToRunID entity: %v", err)
-			return 0, grpc.Errorf(codes.InvalidArgument, "failed to find run ID for Gerrit change")
+			logging.WithError(err).Infof(c, "no GerritChangeToRunID entity found for change: %v", err)
+			return 0, grpc.Errorf(codes.NotFound, "failed to find run ID for Gerrit change")
 		}
 		return g.RunID, nil
 	}
