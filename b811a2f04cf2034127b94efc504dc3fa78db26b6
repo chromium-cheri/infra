@@ -22,6 +22,30 @@
       "revId": "b811a2f04cf2034127b94efc504dc3fa78db26b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d2ed80e_3153aa0b",
+        "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-02-07T23:43:28Z",
+      "side": 1,
+      "message": "I did this. These files are generally readable by the public so not strictly necessary, but still a good idea.",
+      "parentUuid": "d1249de7_5a8c7c8d",
+      "range": {
+        "startLine": 44,
+        "startChar": 48,
+        "endLine": 44,
+        "endChar": 54
+      },
+      "revId": "b811a2f04cf2034127b94efc504dc3fa78db26b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
