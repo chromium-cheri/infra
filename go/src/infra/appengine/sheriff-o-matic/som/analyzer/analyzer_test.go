@@ -5,6 +5,7 @@
 package analyzer
 
 import (
+	"encoding/json"
 	"net/url"
 	"reflect"
 	"sort"
@@ -20,6 +21,8 @@ import (
 	"infra/appengine/test-results/model"
 	"infra/libs/testing/ansidiff"
 	"infra/monitoring/messages"
+
+	"go.chromium.org/luci/buildbucket"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
@@ -777,12 +780,16 @@ func TestBuilderStepAlerts(t *testing.T) {
 				recentBuilds: []int64{0, 1, 2, 3},
 				testData: analyzertest.NewBuilderFaker("fake.master", "fake.builder").
 					Build(0).Times(0, 1).IncludeChanges("http://test", "refs/heads/master@{#291569}").
+					Properties(makeProps("buildbucket", &buildbucket.Build{ID: int64(1234)})).
 					Step("fake_step").Results(2).BuilderFaker.
 					Build(1).Times(2, 3).IncludeChanges("http://test", "refs/heads/master@{#291570}").
+					Properties(makeProps("buildbucket", &buildbucket.Build{ID: int64(2345)})).
 					Step("fake_step").Results(2).BuilderFaker.
 					Build(2).Times(4, 5).IncludeChanges("http://test", "refs/heads/master@{#291570}").
+					Properties(makeProps("buildbucket", &buildbucket.Build{ID: int64(3456)})).
 					Step("fake_step").Results(2).BuilderFaker.
 					Build(3).Times(6, 7).IncludeChanges("http://test", "refs/heads/master@{#291570}").
+					Properties(makeProps("buildbucket", &buildbucket.Build{ID: int64(4567)})).
 					Step("fake_step").Results(2).BuilderFaker,
 				buildsAtFault: []int{3},
 				stepsAtFault:  []string{"fake_step"},
@@ -803,6 +810,7 @@ func TestBuilderStepAlerts(t *testing.T) {
 									FirstFailure:  0,
 									LatestFailure: 3,
 									Count:         4,
+									BuildID:       []int64{4567, 3456, 2345, 1234},
 								},
 							},
 							Reason: &messages.Reason{
@@ -1150,8 +1158,26 @@ func TestStepFailures(t *testing.T) {
 	})
 }
 
-func TestStepFailureAlerts(t *testing.T) {
+func makeProps(args ...interface{}) [][]interface{} {
+	if len(args)%2 != 0 {
+		panic("makeProps args length must be an even number")
+	}
+	ret := [][]interface{}{}
 
+	for i := 0; i < len(args); i += 2 {
+		name := args[i].(string)
+		val, err := json.Marshal(args[i+1])
+		if err != nil {
+			panic(err)
+		}
+
+		ret = append(ret, []interface{}{name, string(val)})
+	}
+
+	return ret
+}
+
+func TestStepFailureAlerts(t *testing.T) {
 	Convey("test StepFailureAlerts", t, func() {
 		tests := []struct {
 			name        string
@@ -1174,6 +1200,7 @@ func TestStepFailureAlerts(t *testing.T) {
 							BuilderName: "fake.builder",
 							Number:      2,
 							Times:       []messages.EpochTime{0, 1},
+							Properties:  makeProps("buildbucket", &buildbucket.Build{ID: int64(1234)}),
 						},
 						Step: &messages.Step{
 							Name: "steps",
@@ -1186,6 +1213,7 @@ func TestStepFailureAlerts(t *testing.T) {
 							BuilderName: "fake.builder",
 							Number:      42,
 							Times:       []messages.EpochTime{0, 1},
+							Properties:  makeProps("buildbucket", &buildbucket.Build{ID: int64(2345)}),
 						},
 						Step: &messages.Step{
 							Name: "fake_tests",
@@ -1209,6 +1237,7 @@ func TestStepFailureAlerts(t *testing.T) {
 									FirstFailure:  42,
 									LatestFailure: 42,
 									Count:         1,
+									BuildID:       []int64{2345},
 								},
 							},
 							Reason: &messages.Reason{
@@ -1221,6 +1250,7 @@ func TestStepFailureAlerts(t *testing.T) {
 									BuilderName: "fake.builder",
 									Number:      42,
 									Times:       []messages.EpochTime{0, 1},
+									Properties:  makeProps("buildbucket", &buildbucket.Build{ID: int64(2345)}),
 								},
 								Step: &messages.Step{
 									Name: "fake_tests",

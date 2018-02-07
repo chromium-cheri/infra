@@ -87,6 +87,9 @@ message SOMAlertsEvent {
 
       // LatestPassing is the latest known build number where this step passed.
       int64 latest_passing = 6;
+
+			// BuildID is the list of buildbot build IDs for this failure.
+			repeated int64 build_id = 7;
     }
 
     // BuildbotFailures contains information about build failures grouped into this alert.
