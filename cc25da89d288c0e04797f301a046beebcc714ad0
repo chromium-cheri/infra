@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "526ccf0a_9aafdcae",
+        "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-07T00:56:46Z",
+      "side": 1,
+      "message": "aren\u0027t most of these files over the 1MB memcache size limit? If so, you can probably safely remove the memcache-related bits.",
+      "revId": "cc25da89d288c0e04797f301a046beebcc714ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
