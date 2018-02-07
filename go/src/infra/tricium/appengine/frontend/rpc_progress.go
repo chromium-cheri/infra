@@ -68,8 +68,8 @@ func validateProgressRequest(c context.Context, req *tricium.ProgressRequest) (i
 			ID: gerritMappingID(gd.Host, gd.Project, gd.Change, gd.Revision),
 		}
 		if err := ds.Get(c, g); err != nil {
-			logging.WithError(err).Errorf(c, "failed to get GerritChangeToRunID entity: %v", err)
-			return 0, grpc.Errorf(codes.InvalidArgument, "failed to find run ID for Gerrit change")
+			logging.WithError(err).Warningf(c, "failed to get GerritChangeToRunID entity: %v", err)
+			return 0, nil
 		}
 		return g.RunID, nil
 	}
@@ -85,6 +85,12 @@ func validateProgressRequest(c context.Context, req *tricium.ProgressRequest) (i
 }
 
 func progress(c context.Context, runID int64) (tricium.State, []*tricium.FunctionProgress, codes.Code, error) {
+	if runID == 0 {
+		// The form of the request was OK, but no run was found. This
+		// may happen when the change is very new and no AnalyzeRequest
+		// has yet been made for the change.
+		return tricium.State_PENDING, nil, codes.OK, nil
+	}
 	requestKey := ds.NewKey(c, "AnalyzeRequest", "", runID, nil)
 	requestRes := &track.AnalyzeRequestResult{ID: 1, Parent: requestKey}
 	if err := ds.Get(c, requestRes); err != nil {
