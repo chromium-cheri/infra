@@ -203,6 +203,30 @@
     },
     {
       "key": {
+        "uuid": "e0d09c64_092ab81f",
+        "filename": "go/src/infra/monitoring/messages/buildextract.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-08T17:37:21Z",
+      "side": 1,
+      "message": "See comment below for why id parsing is still janky.",
+      "parentUuid": "19f82b35_f287de7d",
+      "range": {
+        "startLine": 72,
+        "startChar": 35,
+        "endLine": 72,
+        "endChar": 48
+      },
+      "revId": "8956f715297ddce6e007ed944176ef65f5ba43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fe04db7_f36a98c9",
         "filename": "go/src/infra/monitoring/messages/buildextract.go",
         "patchSetId": 3
@@ -223,6 +247,30 @@
       "revId": "8956f715297ddce6e007ed944176ef65f5ba43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd05486f_b84376fa",
+        "filename": "go/src/infra/monitoring/messages/buildextract.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-08T17:37:21Z",
+      "side": 1,
+      "message": "That data has already been unmarshaled since it\u0027s as you say not a json string but actual json. See latest patchset, where PropertyAsString is now GetProperty and returns interface{} instead of string. \n\nI can however use this custom struct technique in the unit test and not have to change the buildbucket.Build struct (thanks)!",
+      "parentUuid": "4fe04db7_f36a98c9",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 45
+      },
+      "revId": "8956f715297ddce6e007ed944176ef65f5ba43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
