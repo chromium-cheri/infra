@@ -1254,3 +1254,15 @@ CREATE TABLE IssueSnapshot2Cc(
 2018-01-29: Add approval_id column to FieldDef table
 
 ALTER TABLE FieldDef ADD COLUMN approval_id INT;
+
+
+===============================================================
+2018-02-08: Drop AprovalStatusDef Table and add Status Enums to Issue2ApprovalValue
+
+ALTER TABLE Issue2ApprovalValue DROP FOREIGN KEY Issue2ApprovalValue_ibfk_3;
+
+ALTER TABLE Issue2ApprovalValue DROP COLUMN status_id;
+
+ALTER TABLE Issue2ApprovalValue ADD COLUMN status ENUM ('needs_review', 'review_requested', 'review_started', 'need_info', 'approved', 'not_approved');
+
+DROP TABLE ApprovalStatusDef;
