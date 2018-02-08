@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27872b36_409b8a34",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-08T00:21:29Z",
+      "side": 1,
+      "message": "https://cloud.google.com/apis/design/naming_convention#repeated_field_names\n\n\u003e Repeated fields in APIs must use proper plural forms. This matches the convention of existing Google APIs, and the common expectation of external developers.",
+      "range": {
+        "startLine": 92,
+        "startChar": 18,
+        "endLine": 92,
+        "endChar": 26
+      },
+      "revId": "8956f715297ddce6e007ed944176ef65f5ba43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3746b702_243f098b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-08T00:21:29Z",
+      "side": 1,
+      "message": "tabs instead of spaces",
+      "revId": "8956f715297ddce6e007ed944176ef65f5ba43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "454ba602_a853c695",
+        "filename": "go/src/infra/monitoring/messages/buildextract.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-08T00:21:29Z",
+      "side": 1,
+      "message": "as i said in another CL, buildbucket property value in LUCI builds is a JSON object, not string representation of a JSON object",
+      "range": {
+        "startLine": 72,
+        "startChar": 35,
+        "endLine": 72,
+        "endChar": 48
+      },
+      "revId": "8956f715297ddce6e007ed944176ef65f5ba43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
