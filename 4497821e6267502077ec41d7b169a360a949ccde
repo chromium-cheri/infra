@@ -22,6 +22,30 @@
       "revId": "4497821e6267502077ec41d7b169a360a949ccde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "533541f0_1d11813d",
+        "filename": "appengine/predator/analysis/parse_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-02-08T22:03:52Z",
+      "side": 1,
+      "message": "This is a breakage from build. See the bug https://bugs.chromium.org/p/chromium/issues/detail?id\u003d810426.\n\nSo it\u0027s just ../../",
+      "parentUuid": "fdb96149_a829c882",
+      "range": {
+        "startLine": 83,
+        "startChar": 28,
+        "endLine": 83,
+        "endChar": 36
+      },
+      "revId": "4497821e6267502077ec41d7b169a360a949ccde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
