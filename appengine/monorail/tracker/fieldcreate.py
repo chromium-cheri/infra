@@ -57,6 +57,7 @@ class FieldCreate(servlet.Servlet):
         'initial_field_docstring': '',
         'initial_importance': 'normal',
         'initial_is_multivalued': ezt.boolean(False),
+        'initial_parent_approval': '',
         'initial_choices': '',
         'initial_admins': '',
         'initial_type': 'enum_type',
@@ -73,6 +74,7 @@ class FieldCreate(servlet.Servlet):
         'initial_strict_statuses': 'Approved',
         'initial_approvers': '',
         'initial_survey': '',
+        'approvals': [],
         }
 
   def ProcessFormData(self, mr, post_data):
