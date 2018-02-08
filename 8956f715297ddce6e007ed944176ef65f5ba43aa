@@ -152,6 +152,30 @@
       "revId": "8956f715297ddce6e007ed944176ef65f5ba43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "962687b2_89c38f54",
+        "filename": "go/src/infra/monitoring/messages/buildextract.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-08T01:44:59Z",
+      "side": 1,
+      "message": "what generates that json blob? I ended up having to change buildbucket.Build in order to make it marshal lowercase like that example CL. I don\u0027t think that\u0027s the right thing to do, but it\u0027s all I could think of to make the test cases realistic.\n\nex: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/907956",
+      "parentUuid": "20e3b12b_12973ed4",
+      "range": {
+        "startLine": 72,
+        "startChar": 35,
+        "endLine": 72,
+        "endChar": 48
+      },
+      "revId": "8956f715297ddce6e007ed944176ef65f5ba43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
