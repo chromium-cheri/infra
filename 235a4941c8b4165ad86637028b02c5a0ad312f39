@@ -260,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "e5358760_baf9dcb3",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-08T02:35:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6e85a8e_defe1d49",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 58
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3588ede_c2cbf698",
         "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
         "patchSetId": 6
@@ -354,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "026cfe66_e0c23dae",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-08T02:35:46Z",
+      "side": 1,
+      "message": "I disagree, we should keep them separate since in the future we may want to file first, and comment later.",
+      "parentUuid": "9b94f7a4_95699bc6",
+      "range": {
+        "startLine": 103,
+        "startChar": 14,
+        "endLine": 103,
+        "endChar": 39
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b925c32_ad889aae",
         "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
         "patchSetId": 6
@@ -401,6 +449,30 @@
     },
     {
       "key": {
+        "uuid": "c965c7b9_c4ab7c27",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-08T02:35:46Z",
+      "side": 1,
+      "message": "Relying on non-obvious side effects on functions leads to bugs imo,",
+      "parentUuid": "38e8f832_4f95cb30",
+      "range": {
+        "startLine": 107,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 32
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae57cd12_390c34ce",
         "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
         "patchSetId": 6
@@ -436,6 +508,30 @@
       "side": 1,
       "message": "Yes and no, \"for testing\" and \"testable\" are not the same IMO, this makes it \"testable\". There\u0027s no way to mock only the recursive call and not the main one IMO, and since AnalyzeFlakePipeline is recursive this is the best I can come up with unless you have another concrete solution? I\u0027ve had multiple cracks at it and this is still the only viable way i can come up with",
       "parentUuid": "ae57cd12_390c34ce",
+      "range": {
+        "startLine": 159,
+        "startChar": 14,
+        "endLine": 159,
+        "endChar": 41
+      },
+      "revId": "235a4941c8b4165ad86637028b02c5a0ad312f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6381fac_d7b2d6c6",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-08T02:35:46Z",
+      "side": 1,
+      "message": "For this we should call into the real pipeline. Since this pipeline is mocked out here, then it doesn\u0027t matter which you call into.\n\nIn unit tests, referring to a wrapper pipeline is fine (and perhaps necessary), but you shouldn\u0027t rely on any other pipeline\u0027s behavior here. I think it should just work if you call the real pipeline everywhere in production code, and use the wrapper for tests.\n\nIs there a specific problem you\u0027re running into here that I can help with?",
+      "parentUuid": "d109e824_9cdd59e9",
       "range": {
         "startLine": 159,
         "startChar": 14,
