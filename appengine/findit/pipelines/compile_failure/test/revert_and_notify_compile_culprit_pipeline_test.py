@@ -20,12 +20,12 @@ from services.parameters import ListOfCLKeys
 from services.parameters import SendNotificationToIrcParameters
 from services.parameters import SendNotificationForCulpritParameters
 from services.parameters import SubmitRevertCLParameters
-from waterfall.create_revert_cl_pipeline import CreateRevertCLPipeline
+from pipelines.create_revert_cl_pipeline import CreateRevertCLPipeline
 from waterfall.send_notification_for_culprit_pipeline import (
     SendNotificationForCulpritPipeline)
 from waterfall.send_notification_to_irc_pipeline import (
     SendNotificationToIrcPipeline)
-from waterfall.submit_revert_cl_pipeline import SubmitRevertCLPipeline
+from pipelines.submit_revert_cl_pipeline import SubmitRevertCLPipeline
 from waterfall.test import wf_testcase
 
 
