@@ -149,6 +149,12 @@ func (f *BuildFaker) Step(stepName string) *StepFaker {
 	return &StepFaker{&newStep, f, f.BuilderFaker}
 }
 
+// Properties attaches build properties to the fake.
+func (f *BuildFaker) Properties(p [][]interface{}) *BuildFaker {
+	f.Build.Properties = p
+	return f
+}
+
 // StepFaker helps construct example build step records for testing purpposes.
 type StepFaker struct {
 	Step         *messages.Step

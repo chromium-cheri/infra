@@ -217,6 +217,9 @@ type AlertedBuilder struct {
 	// LatestPassing is the build number of latest passing build
 	LatestPassing int64 `json:"latest_passing"`
 	Count         int   `json:"count"`
+	// BuildID is the id from buildbucket. For failure ranges, there
+	// should be one ID per failing build.
+	BuildID []int64 `json:"build_id"`
 }
 
 // RegressionRange identifies the bounds of the location of a regression.

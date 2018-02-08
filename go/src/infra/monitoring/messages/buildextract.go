@@ -8,9 +8,12 @@
 package messages
 
 import (
+	"encoding/json"
 	"fmt"
 	"regexp"
 	"strconv"
+
+	"go.chromium.org/luci/buildbucket"
 )
 
 const (
@@ -58,6 +61,47 @@ type Build struct {
 	Text             []string        `json:"text"`
 	Times            []EpochTime     `json:"times"`
 	Finished         bool            `json:"finished"`
+}
+
+// ExtractBuildID extracts the buildbucket build ID, or returns an error.
+func (b *Build) ExtractBuildID() (int64, error) {
+	if len(b.Properties) == 0 {
+		return 0, fmt.Errorf("no build properties, cannot extract build ID")
+	}
+
+	bbData, err := b.PropertyAsString("buildbucket")
+	if err != nil {
+		return 0, err
+	}
+
+	bb := &buildbucket.Build{}
+	if err := json.Unmarshal([]byte(bbData), bb); err != nil {
+		return 0, err
+	}
+
+	return bb.ID, nil
+}
+
+// PropertyAsString extracts a named build property as a string, or returns an error.
+func (b *Build) PropertyAsString(p string) (string, error) {
+	for _, prop := range b.Properties {
+		if len(prop) < 2 {
+			return "", fmt.Errorf("prop too short: %v", prop)
+		}
+		propName, ok := prop[0].(string)
+		if !ok {
+			// or just continue?
+			return "", fmt.Errorf("error converting properties[0] to string: %+v", prop)
+		}
+		if propName != p {
+			continue
+		}
+		if value, ok := prop[1].(string); ok {
+			return value, nil
+		}
+		return "", fmt.Errorf("found build property %q, couldn't convert to string: %v", p, prop[1])
+	}
+	return "", fmt.Errorf("build property %q not found", p)
 }
 
 // Slave is an automatically generated type.
