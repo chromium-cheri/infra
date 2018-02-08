@@ -219,7 +219,12 @@ func handleBuildbucketPubSub(c *router.Context) error {
 	if err := b.ParseMessage(&msg.Build); err != nil {
 		return err
 	}
-	return scheduling.HandleNotification(c.Context, &b, bb)
+
+	handler := &scheduling.PubSubHandler{
+		Buildbucket:             bb,
+		MaxHourlyRatePerBuilder: 5,
+	}
+	return handler.HandleNotification(c.Context, &b)
 }
 
 func init() {
