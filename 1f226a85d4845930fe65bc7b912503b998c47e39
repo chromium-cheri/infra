@@ -22,6 +22,30 @@
       "revId": "1f226a85d4845930fe65bc7b912503b998c47e39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a029722d_aa743c07",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-08T17:53:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2536d4ac_d55edfb1",
+      "range": {
+        "startLine": 130,
+        "startChar": 12,
+        "endLine": 130,
+        "endChar": 25
+      },
+      "revId": "1f226a85d4845930fe65bc7b912503b998c47e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
