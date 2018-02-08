@@ -60,6 +60,54 @@ type Build struct {
 	Finished         bool            `json:"finished"`
 }
 
+// ExtractBuildID extracts the buildbucket build ID, or returns an error.
+func (b *Build) ExtractBuildID() (int64, error) {
+	if len(b.Properties) == 0 {
+		return 0, fmt.Errorf("no build properties, cannot extract build ID")
+	}
+
+	bbData, err := b.GetProperty("buildbucket")
+	if err != nil {
+		return 0, err
+	}
+
+	valMap, ok := bbData.(map[string]interface{})
+	if !ok {
+		return 0, fmt.Errorf("cound't cast builbucket property to a map: %#v", bbData)
+	}
+
+	idVal, ok := valMap["id"]
+	if !ok {
+		return 0, fmt.Errorf("cound't find builbucket ID in value map: %#v", valMap)
+	}
+
+	id, ok := idVal.(float64)
+	if !ok {
+		return 0, fmt.Errorf("cound't cast builbucket ID to int64: %#v", idVal)
+	}
+
+	return int64(id), nil
+}
+
+// GetProperty extracts a named build property as un-cast interface, or returns an error.
+func (b *Build) GetProperty(p string) (interface{}, error) {
+	for _, prop := range b.Properties {
+		if len(prop) < 2 {
+			return "", fmt.Errorf("prop too short: %v", prop)
+		}
+		propName, ok := prop[0].(string)
+		if !ok {
+			// or just continue?
+			return "", fmt.Errorf("error converting properties[0] to string: %+v", prop)
+		}
+		if propName != p {
+			continue
+		}
+		return prop[1], nil
+	}
+	return "", fmt.Errorf("build property %q not found", p)
+}
+
 // Slave is an automatically generated type.
 type Slave struct {
 	//	AccessUri	map[string]interface{}	`json:"access_uri"`

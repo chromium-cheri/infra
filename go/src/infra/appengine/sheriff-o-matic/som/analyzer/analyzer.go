@@ -596,6 +596,7 @@ func (a *Analyzer) builderStepAlerts(ctx context.Context, tree string, master *m
 				mergedBuilder.StartTime = firstBuilder.StartTime
 			}
 			mergedBuilder.Count += firstBuilder.Count
+			mergedBuilder.BuildID = append(mergedBuilder.BuildID, firstBuilder.BuildID...)
 			mergedBF.Builders[0] = mergedBuilder
 		}
 
@@ -888,6 +889,14 @@ func (a *Analyzer) stepFailureAlerts(ctx context.Context, tree string, failures 
 				TreeCloser:       a.Gatekeeper.WouldCloseTree(ctx, failure.Master, failure.Build.BuilderName, failure.Step.Name),
 				RegressionRanges: regRanges,
 				StepAtFault:      failure,
+			}
+
+			buildID, err := failure.Build.ExtractBuildID()
+			if err == nil {
+				logging.Debugf(ctx, "found buildbucket build ID: %v", buildID)
+				bf.Builders[0].BuildID = []int64{buildID}
+			} else {
+				logging.Errorf(ctx, "error getting build ID: %v", err)
 			}
 
 			if bf.TreeCloser {
