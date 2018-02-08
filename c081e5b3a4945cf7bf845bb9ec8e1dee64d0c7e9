@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "862d87a6_a86fd1c2",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-08T22:15:55Z",
+      "side": 1,
+      "message": "You can avoid the if-statement because InsertRows() checks for an empty list.  Please test that interactively yourself.",
+      "revId": "c081e5b3a4945cf7bf845bb9ec8e1dee64d0c7e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
