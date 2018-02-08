@@ -46,6 +46,30 @@
       "revId": "7248f4e04f91fd9882ac76320866f62e252c498f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdb17dcf_8a0b4406",
+        "filename": "appengine/monorail/templates/tracker/issue-attachment-part.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-08T23:07:05Z",
+      "side": 1,
+      "message": "Well played!",
+      "parentUuid": "5e5efd55_786c21fe",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "7248f4e04f91fd9882ac76320866f62e252c498f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
