@@ -42,6 +42,48 @@
     },
     {
       "key": {
+        "uuid": "a72d7f6c_5db8c61b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-08T00:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3746b702_243f098b",
+      "revId": "8956f715297ddce6e007ed944176ef65f5ba43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "831d6f59_9fe19b7c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-08T00:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27872b36_409b8a34",
+      "range": {
+        "startLine": 92,
+        "startChar": 18,
+        "endLine": 92,
+        "endChar": 26
+      },
+      "revId": "8956f715297ddce6e007ed944176ef65f5ba43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "454ba602_a853c695",
         "filename": "go/src/infra/monitoring/messages/buildextract.go",
         "patchSetId": 3
@@ -53,6 +95,30 @@
       "writtenOn": "2018-02-08T00:21:29Z",
       "side": 1,
       "message": "as i said in another CL, buildbucket property value in LUCI builds is a JSON object, not string representation of a JSON object",
+      "range": {
+        "startLine": 72,
+        "startChar": 35,
+        "endLine": 72,
+        "endChar": 48
+      },
+      "revId": "8956f715297ddce6e007ed944176ef65f5ba43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18a3e8a8_dbb28477",
+        "filename": "go/src/infra/monitoring/messages/buildextract.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-08T00:28:48Z",
+      "side": 1,
+      "message": "That was recipe module api stuff, no?\n\nAnd this example looks like it\u0027s a string containing JSON:\nhttps://ci.chromium.org/buildbot/tryserver.chromium.win/win-msvc-dbg/8131",
+      "parentUuid": "454ba602_a853c695",
       "range": {
         "startLine": 72,
         "startChar": 35,
