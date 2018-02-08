@@ -13,6 +13,8 @@ PROPERTIES = ['signature', 'platform']
 def PrintCrash(crash):
   for crash_property in PROPERTIES:
     print getattr(crash, crash_property)
+
+  print crash.key.urlsafe()
   print '\n'
 
 
