@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a1c27a3_e8092c21",
+        "filename": "go/src/infra/monitoring/messages/buildextract.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-08T18:24:12Z",
+      "side": 1,
+      "message": "as I said earlier, this might be a string, a JSON string representing a map. It is a string on Buildbot and a map on LUCI, so you\u0027d probably want a type-switch here",
+      "range": {
+        "startLine": 74,
+        "startChar": 15,
+        "endLine": 74,
+        "endChar": 21
+      },
+      "revId": "07af81e0df24b58182abaa47688fae97d87fde7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aa1cc02_26892793",
+        "filename": "go/src/infra/monitoring/messages/buildextract.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-08T18:24:12Z",
+      "side": 1,
+      "message": "typo\n\nhere and below",
+      "range": {
+        "startLine": 76,
+        "startChar": 24,
+        "endLine": 76,
+        "endChar": 31
+      },
+      "revId": "07af81e0df24b58182abaa47688fae97d87fde7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6091e264_87c39303",
+        "filename": "go/src/infra/monitoring/messages/buildextract.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-08T18:24:12Z",
+      "side": 1,
+      "message": "i don\u0027t know, this looks like more code paths than an inline struct, but it is up to you",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 0
+      },
+      "revId": "07af81e0df24b58182abaa47688fae97d87fde7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e67f305_1fd516e0",
+        "filename": "go/src/infra/monitoring/messages/buildextract.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-08T18:24:12Z",
+      "side": 1,
+      "message": "the buildbot API that we have is truly awful. There are Go structs that try to make it cleaner\nhttps://godoc.org/go.chromium.org/luci/milo/api/buildbot#Build\ncan be marshaled from JSON into a somewhat better struct. It has properties so you don\u0027t have to bake in the knowledge that property is an Array of length 2 (terrible API). \n\nand then you can use https://godoc.org/go.chromium.org/luci/milo/api/buildbot#Build.PropertyValue\nto retrieve values. This is identical to this function.\n\nI understand that replacing entire Build type is a big change. You could at least use https://godoc.org/go.chromium.org/luci/milo/api/buildbot#Property instead of [][]interface{} in L52",
+      "revId": "07af81e0df24b58182abaa47688fae97d87fde7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
