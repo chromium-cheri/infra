@@ -57,6 +57,7 @@ class FieldCreate(servlet.Servlet):
         'initial_field_docstring': '',
         'initial_importance': 'normal',
         'initial_is_multivalued': ezt.boolean(False),
+        'initial_is_subfield': ezt.boolean(False),
         'initial_choices': '',
         'initial_admins': '',
         'initial_type': 'enum_type',

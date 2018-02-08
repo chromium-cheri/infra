@@ -78,6 +78,19 @@
     </td>
   </tr>
 
+  <tr id="approval_subfield">
+    <th>Approvals:</th>
+    <td>
+      <input type="checkbox" name="is_subfield" class="acob"
+             [if-any initial_is_subfield]checked="checked"[end]>
+      <label>is an approval's custom field</label>
+      <div id="parent_approvals" class="hidden">
+        <p><b>Parent Approval field:</b></p>
+        <select id="parent_options"></select>
+      </div>
+    </td>
+  </tr>
+
   <tr id="choices_row" style="display:none">
     <th>Choices:</th>
     <td>
