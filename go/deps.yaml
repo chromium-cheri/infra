@@ -25,6 +25,9 @@ import:
 - package: github.com/kr/pretty
   version: master
   repo: https://chromium.googlesource.com/external/github.com/kr/pretty.git
+- package: github.com/lann/builder
+  version: master
+  repo: https://chromium.googlesource.com/external/github.com/lann/builder.git
 - package: github.com/luci/gkvlite
   version: master
   repo: https://chromium.googlesource.com/external/github.com/luci/gkvlite.git
@@ -47,6 +50,9 @@ import:
 - package: github.com/maruel/ut
   version: master
   repo: https://chromium.googlesource.com/external/github.com/maruel/ut.git
+- package: github.com/Masterminds/squirrel
+  version: master
+  repo: https://chromium.googlesource.com/external/github.com/Masterminds/squirrel.git
 - package: github.com/danjacques/gofslock
   version: master
   repo: https://chromium.googlesource.com/external/github.com/danjacques/gofslock.git
@@ -119,6 +125,11 @@ import:
   - urlfetch
   - user
   - cmd/aedeploy
+- package: go.opencensus.io
+  version: master
+  repo: https://chromium.googlesource.com/external/github.com/census-instrumentation/opencensus-go.git
+  subpackages:
+  - plugin/grpc
 - package: cloud.google.com/go
   version: master
   repo: https://code.googlesource.com/gocloud.git
