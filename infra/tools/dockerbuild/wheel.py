@@ -97,7 +97,7 @@ class Spec(_Spec):
 
   @property
   def tag(self):
-    return '%s-%s' % (self.name, self.version)
+    return '%s-%s' % (self.name, self.version) if self.version else self.name
 
   def to_universal(self):
     return self._replace(universal=UniversalSpec(pyversions=None))
@@ -686,9 +686,14 @@ def InfraPure(name):
     return os.path.join(os.path.dirname(system.root), 'packages', name)
 
   def version_fn(system):
-    dir_path = os.path.dirname(_local_path(system))
-    _, revision = system.check_run(['git', '-C', dir_path, 'rev-parse', 'HEAD'])
-    return revision.strip()
+    pkg_path = os.path.join(os.path.dirname(system.root), 'packages', name)
+    _, version = check_run(
+        system,
+        None,
+        '.',
+        ['python', os.path.join(pkg_path, 'setup.py') , '--version']
+    )
+    return version
 
   def build_fn(system, wheel):
     path = _local_path(system)
