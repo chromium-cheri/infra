@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2387e3e3_255099c7",
+        "filename": "appengine/findit/pipelines/compile_failure/revert_and_notify_compile_culprit_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-08T02:23:49Z",
+      "side": 1,
+      "message": "nit: import ordering",
+      "revId": "5beda0c1b066d2dcc3d067474eda7836344c40da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b19dace5_3afbc012",
+        "filename": "appengine/findit/pipelines/compile_failure/test/revert_and_notify_compile_culprit_pipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-08T02:23:49Z",
+      "side": 1,
+      "message": "nit: import ordering",
+      "revId": "5beda0c1b066d2dcc3d067474eda7836344c40da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
