@@ -22,7 +22,7 @@ import (
 	"infra/monitoring/messages"
 	"infra/monorail"
 
-	"golang.org/x/net/context"
+	"context"
 
 	"github.com/julienschmidt/httprouter"
 

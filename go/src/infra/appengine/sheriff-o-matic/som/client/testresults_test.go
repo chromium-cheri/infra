@@ -5,7 +5,7 @@ import (
 
 	"infra/monitoring/messages"
 
-	"golang.org/x/net/context"
+	"context"
 
 	. "github.com/smartystreets/goconvey/convey"
 )

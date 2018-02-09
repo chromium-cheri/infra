@@ -8,7 +8,7 @@ import (
 	"go.chromium.org/gae/service/memcache"
 	"go.chromium.org/luci/common/logging"
 
-	"golang.org/x/net/context"
+	"context"
 )
 
 // NewMemcacheReader returns a reader which caches builds in memcache.

@@ -12,7 +12,7 @@ import (
 	"go.chromium.org/gae/impl/memory"
 	"go.chromium.org/gae/service/memcache"
 
-	"golang.org/x/net/context"
+	"context"
 
 	. "github.com/smartystreets/goconvey/convey"
 )

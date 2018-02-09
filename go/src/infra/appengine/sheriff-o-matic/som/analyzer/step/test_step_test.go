@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"golang.org/x/net/context"
+	"context"
 
 	"infra/appengine/sheriff-o-matic/som/client"
 	testhelper "infra/appengine/sheriff-o-matic/som/client/test"

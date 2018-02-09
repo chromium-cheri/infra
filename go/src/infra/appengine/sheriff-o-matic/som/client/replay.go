@@ -10,7 +10,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"golang.org/x/net/context"
+	"context"
 
 	"go.chromium.org/luci/common/logging"
 

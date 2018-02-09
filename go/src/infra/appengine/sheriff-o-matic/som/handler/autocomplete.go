@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"cloud.google.com/go/storage"
-	"golang.org/x/net/context"
+	"context"
 	"google.golang.org/appengine"
 
 	"go.chromium.org/gae/service/info"

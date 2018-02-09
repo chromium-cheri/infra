@@ -11,7 +11,7 @@ import (
 
 	"go.chromium.org/luci/common/logging"
 
-	"golang.org/x/net/context"
+	"context"
 
 	"infra/appengine/sheriff-o-matic/som/client"
 	te "infra/appengine/sheriff-o-matic/som/testexpectations"

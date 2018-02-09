@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io/ioutil"
 
-	"golang.org/x/net/context"
+	"context"
 
 	"go.chromium.org/gae/service/memcache"
 )

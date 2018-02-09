@@ -7,7 +7,7 @@ import (
 	"infra/appengine/sheriff-o-matic/som/client"
 	"infra/monitoring/messages"
 
-	"golang.org/x/net/context"
+	"context"
 )
 
 const (

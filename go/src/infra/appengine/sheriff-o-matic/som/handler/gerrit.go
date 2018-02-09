@@ -3,7 +3,7 @@ package handler
 import (
 	"net/http"
 
-	"golang.org/x/net/context"
+	"context"
 
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"

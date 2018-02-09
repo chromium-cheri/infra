@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"golang.org/x/net/context"
+	"context"
 
 	"go.chromium.org/luci/common/data/stringset"
 

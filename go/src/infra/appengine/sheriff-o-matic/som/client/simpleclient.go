@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
+	"context"
 	"go.chromium.org/luci/common/logging"
-	"golang.org/x/net/context"
 )
 
 type simpleClient struct {

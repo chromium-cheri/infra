@@ -9,7 +9,7 @@ import (
 	"compress/gzip"
 	"encoding/json"
 
-	"golang.org/x/net/context"
+	"context"
 
 	"infra/monitoring/messages"
 

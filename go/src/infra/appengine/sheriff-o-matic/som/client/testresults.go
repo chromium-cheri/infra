@@ -9,7 +9,7 @@ import (
 	"infra/appengine/test-results/model"
 	"infra/monitoring/messages"
 
-	"golang.org/x/net/context"
+	"context"
 
 	"go.chromium.org/luci/common/logging"
 )

@@ -11,7 +11,7 @@ import (
 	"infra/appengine/sheriff-o-matic/som/model"
 	"infra/monitoring/messages"
 
-	"golang.org/x/net/context"
+	"context"
 
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/api/swarming/swarming/v1"

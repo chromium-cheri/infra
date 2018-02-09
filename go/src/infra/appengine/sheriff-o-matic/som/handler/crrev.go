@@ -6,7 +6,7 @@ import (
 
 	"infra/appengine/sheriff-o-matic/som/client"
 
-	"golang.org/x/net/context"
+	"context"
 
 	"go.chromium.org/gae/service/memcache"
 	"go.chromium.org/luci/server/auth"

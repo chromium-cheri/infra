@@ -14,7 +14,7 @@ import (
 	"infra/appengine/sheriff-o-matic/som/client"
 	"infra/monorail"
 
-	"golang.org/x/net/context"
+	"context"
 
 	"go.chromium.org/gae/service/memcache"
 	"go.chromium.org/luci/common/clock"

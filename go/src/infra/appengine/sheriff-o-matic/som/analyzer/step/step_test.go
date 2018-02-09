@@ -8,7 +8,7 @@ import (
 	"errors"
 	"testing"
 
-	"golang.org/x/net/context"
+	"context"
 
 	"infra/monitoring/messages"
 

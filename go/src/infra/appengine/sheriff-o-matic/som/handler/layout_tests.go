@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"time"
 
-	"golang.org/x/net/context"
+	"context"
 
 	te "infra/appengine/sheriff-o-matic/som/testexpectations"
 

@@ -9,7 +9,7 @@ import (
 	"net/http"
 	"time"
 
-	"golang.org/x/net/context"
+	"context"
 
 	"google.golang.org/api/iterator"
 	"google.golang.org/api/option"

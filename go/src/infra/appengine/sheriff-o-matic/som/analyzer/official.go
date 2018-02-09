@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"golang.org/x/net/context"
+	"context"
 
 	"infra/appengine/sheriff-o-matic/som/client"
 	"infra/monitoring/messages"

@@ -6,8 +6,8 @@ import (
 	"infra/monitoring/messages"
 	"strings"
 
+	"context"
 	"go.chromium.org/luci/common/logging"
-	"golang.org/x/net/context"
 )
 
 type findit struct {

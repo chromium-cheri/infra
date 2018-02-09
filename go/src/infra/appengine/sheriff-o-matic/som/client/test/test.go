@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"golang.org/x/net/context"
+	"context"
 
 	"infra/appengine/test-results/model"
 	"infra/monitoring/messages"
