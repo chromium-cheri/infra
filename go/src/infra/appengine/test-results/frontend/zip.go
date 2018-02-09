@@ -3,6 +3,7 @@ package frontend
 import (
 	"archive/zip"
 	"bytes"
+	"crypto/sha256"
 	"fmt"
 	"io/ioutil"
 	"net/http"
@@ -10,6 +11,7 @@ import (
 
 	"golang.org/x/net/context"
 
+	"go.chromium.org/gae/service/memcache"
 	"go.chromium.org/luci/common/gcloud/gs"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"
@@ -17,6 +19,8 @@ import (
 )
 
 // getZipHandler handles a request to get a file from a zip archive.
+// This saves content etags in memcache, to save round trip time on fetching
+// zip files over the network, so that clients can cache the data.
 func getZipHandler(ctx *router.Context) {
 	c, w, r, p := ctx.Context, ctx.Writer, ctx.Request, ctx.Params
 
@@ -30,6 +34,21 @@ func getZipHandler(ctx *router.Context) {
 		http.Redirect(w, r, newURL, http.StatusPermanentRedirect)
 		return
 	}
+	mkey := fmt.Sprintf("gs_etag%s/%s/%s", builder, buildNum, filepath)
+
+	// This content should never change; safe to cache for 1 day.
+	w.Header().Set("Cache-Control", "public, max-age=86400")
+
+	// Check to see if the client has this cached on their side.
+	ifNoneMatch := r.Header.Get("If-None-Match")
+	itm := memcache.NewItem(c, mkey)
+	if ifNoneMatch != "" {
+		err := memcache.Get(c, itm)
+		if err == nil && r.Header.Get("If-None-Match") == string(itm.Value()) {
+			w.WriteHeader(304)
+			return
+		}
+	}
 
 	contents, err := getZipFile(c, builder, buildNum, filepath)
 	if err != nil {
@@ -42,6 +61,15 @@ func getZipHandler(ctx *router.Context) {
 		w.Write([]byte(fmt.Sprintf("%s not found", contentPath)))
 		return
 	}
+
+	h := sha256.New()
+	h.Write(contents)
+	itm.SetValue([]byte(fmt.Sprintf("%x", h.Sum(nil))))
+	if err := memcache.Set(c, itm); err != nil {
+		panic(err)
+	}
+
+	w.Header().Set("ETag", itm.Value())
 
 	// The order of these statements matters. See net/http docs for more info.
 	w.Header().Set("Content-Type", http.DetectContentType(contents))
@@ -70,7 +98,6 @@ func getZipFile(c context.Context, builder, buildNum, filepath string) ([]byte, 
 	var offset int64
 	allBytes := []byte{}
 	for {
-		logging.Debugf(c, "reading cloud storage with offset %d", offset)
 		cloudReader, err := cl.NewReader(gsPath, offset, chunkSize)
 		if err != nil {
 			return nil, err
