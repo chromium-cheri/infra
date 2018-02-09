@@ -84,7 +84,7 @@ def _main_wheel_build(args, system):
     seen = set()
     for plat in platforms:
       w = build.wheel(system, plat)
-      package = w.cipd_package()
+      package = w.cipd_package(system)
       if package in seen:
         continue
       seen.add(package)
