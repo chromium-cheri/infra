@@ -889,6 +889,8 @@ SPECS = {s.spec.tag: s for s in (
       ],
   ),
 
+  BuildWheel('oauth2client', '3.0.0'),
+
   # Prefer to use 'cryptography' instead of PyCrypto, if possible. We have to
   # use PyCrypto for GAE dev server (it's the only crypto package available on
   # GAE). Since we support it only on Linux and OSX, build only for these
