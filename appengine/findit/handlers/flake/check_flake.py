@@ -382,6 +382,15 @@ class CheckFlake(BaseHandler):
         'error': 'The pipeline was aborted manually.',
         'message': 'The pipeline was aborted manually.'
     }
+
+    # If culprit analysis is running, set the status to error.
+    if analysis.try_job_status == analysis_status.RUNNING:
+      analysis.Update(try_job_status=analysis_status.ERROR)
+
+    # if culprit analysis is pending, set it to skipped.
+    if analysis.try_job_status == analysis_status.PENDING:
+      analysis.Update(try_job_status=analysis_status.SKIPPED)
+
     analysis.Update(
         status=analysis_status.ERROR,
         error=error,
