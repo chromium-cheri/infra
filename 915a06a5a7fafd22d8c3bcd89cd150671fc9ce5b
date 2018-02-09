@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02385cca_ccf8dd54",
+        "filename": "appengine/findit/pipelines/report_event_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-09T19:48:19Z",
+      "side": 1,
+      "message": "nit: how about move analysis_urlsafe_key to it\u0027s own variable since it\u0027s used a couple times?",
+      "range": {
+        "startLine": 40,
+        "startChar": 40,
+        "endLine": 40,
+        "endChar": 62
+      },
+      "revId": "915a06a5a7fafd22d8c3bcd89cd150671fc9ce5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
