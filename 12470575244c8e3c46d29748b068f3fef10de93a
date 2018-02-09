@@ -22,6 +22,30 @@
       "revId": "12470575244c8e3c46d29748b068f3fef10de93a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e024f5e1_b4321623",
+        "filename": "appengine/findit/services/flake_failure/data_point_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-09T19:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e7acd70_bce75543",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 70
+      },
+      "revId": "12470575244c8e3c46d29748b068f3fef10de93a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
