@@ -19,6 +19,8 @@ import os
 import time
 import uuid
 
+from time import mktime
+
 from google.appengine.api import app_identity
 from google.appengine.api import images
 from third_party import cloudstorage
@@ -1640,6 +1642,69 @@ class IssueService(object):
         cnxn, issues, user_service, self, self._config_service)
 
     return moved_back_iids
+
+  def QueryIssueSnapshots(self, cnxn, day, effective_ids, project):
+    """Queries historical issue counts for one point in time."""
+    timestamp = int(mktime(day.timetuple()))
+    effective_ids_strs = [str(id) for id in effective_ids]
+
+    # TODO(CL): Get view-restrict label IDs
+    # TODO(CL): Make a new function that calls permissions.GetExtraPerms()
+    #   for user_id in mr.auth.effective_ids.
+
+    for user_id in effective_ids:
+      extra_perms = permissions.GetExtraPerms(project, user_id)
+      print extra_perms
+    # TODO(CL): Wait shouldn't this be returning the core team permission?
+
+    all_restricted_label_ids = ['35'] # 35 == Restrict-View-CoreTeam
+    users_restricted_label_ids = ['35'] # fake one
+    print 'all_restricted_label_ids' * 10, all_restricted_label_ids
+    print 'users_restricted_label_ids' * 10, users_restricted_label_ids
+
+    # TODO(CL) Add query params from list page
+    # TODO(CL): We probably want to snapshot Issue.project_id in IssueSnapshot since that can change
+    # TODO(CL): "find all Restrict-View-X labels defined in the project and then call mr.perms.HasPerm() with each X"
+    # TODO(CL): Disable permissions checking for project owners
+    # TODO(CL): Handle case where there are issues with no labels
+    cursor = cnxn.Execute('''
+      SELECT l.label, COUNT(l.id)
+      FROM IssueSnapshot snap
+      LEFT JOIN IssueSnapshot2Label is2l ON snap.id = is2l.issuesnapshot_id
+      LEFT JOIN LabelDef l ON is2l.label_id = l.id
+      LEFT JOIN IssueSnapshot2Cc AS is2cc ON snap.id = is2cc.issuesnapshot_id
+        AND is2cc.cc_id IN (%s)
+      LEFT JOIN IssueSnapshot2Label AS unfulfilled_restriction
+        ON snap.id = unfulfilled_restriction.issuesnapshot_id
+        AND unfulfilled_restriction.label_id IN (%s)
+        AND unfulfilled_restriction.label_id NOT IN (%s)
+      WHERE
+        snap.start <= %s
+        AND snap.end > %s
+        AND snap.project_id = %s
+        -- Query (TODO)
+        -- Permissions
+        AND (
+          snap.reporter_id in (%s)
+          OR snap.owner_id in (%s)
+          OR is2cc.cc_id IS NOT NULL
+          OR unfulfilled_restriction.label_id IS NULL
+        )
+      GROUP BY l.label
+    ''', [
+      ', '.join(effective_ids_strs),
+      ', '.join(all_restricted_label_ids),
+      ', '.join(users_restricted_label_ids),
+      timestamp,
+      timestamp,
+      project.id,
+      ', '.join(effective_ids_strs),
+      ', '.join(effective_ids_strs),
+    ])
+
+    result = cursor.fetchall()
+    cursor.close()
+    return result
 
   def ExpungeFormerLocations(self, cnxn, project_id):
     """Delete history of issues that were in this project but moved out."""

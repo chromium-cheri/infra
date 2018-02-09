@@ -14,6 +14,7 @@ import settings
 from features import autolink
 from features import dateaction
 from features import banspammer
+from features import burndown
 from features import hotlistcreate
 from features import hotlistdetails
 from features import hotlistissues
@@ -217,7 +218,8 @@ class ServletRegistry(object):
         urls.COMPONENT_DATA_EXPORT_CRON:
           componentexport.ComponentTrainingDataExport,
         urls.COMPONENT_DATA_EXPORT_TASK:
-          componentexport.ComponentTrainingDataExportTask
+          componentexport.ComponentTrainingDataExportTask,
+        urls.BURNDOWN_JSON_TEST_ENDPOINT: burndown.BurndownComponentQuery,
         })
 
     self._SetupProjectServlets({
