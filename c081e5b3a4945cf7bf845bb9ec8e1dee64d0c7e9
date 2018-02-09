@@ -16,6 +16,24 @@
       "revId": "c081e5b3a4945cf7bf845bb9ec8e1dee64d0c7e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ec0c399_cc66f256",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-09T03:01:26Z",
+      "side": 1,
+      "message": "Done\n\nConfirmed that no SQL INSERT statements are issued for relations (Ccs, Labels, Components) that don\u0027t exist.",
+      "parentUuid": "862d87a6_a86fd1c2",
+      "revId": "c081e5b3a4945cf7bf845bb9ec8e1dee64d0c7e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
