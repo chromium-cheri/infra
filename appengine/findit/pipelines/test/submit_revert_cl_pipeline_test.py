@@ -13,6 +13,7 @@ from libs import analysis_status as status
 from libs import time_util
 from model.base_suspected_cl import RevertCL
 from model.wf_suspected_cl import WfSuspectedCL
+from services import culprit_action
 from services import gerrit
 from services.parameters import CLKey
 from services.parameters import SubmitRevertCLParameters
@@ -131,3 +132,14 @@ class SubmitRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
     pipeline.OnAbort(pipeline_input)
     culprit = WfSuspectedCL.Get(repo_name, revision)
     self.assertEqual(culprit.submit_revert_pipeline_id, 'pipeline_id')
+
+  @mock.patch.object(culprit_action, 'CanCommitRevert', return_value=False)
+  def testCommitSkipped(self, _):
+    repo_name = 'chromium'
+    revision = 'rev1'
+
+    pipeline_input = SubmitRevertCLParameters(
+        cl_key=CLKey(repo_name=repo_name, revision=revision), revert_status=1)
+    pipeline = SubmitRevertCLPipeline(pipeline_input)
+
+    self.assertFalse(pipeline.run(pipeline_input))
