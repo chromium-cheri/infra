@@ -8,21 +8,6 @@
 from protorpc import messages
 
 
-class ApprovalStatusDef(messages.Message):
-  """Definition of one approval status."""
-  status = messages.StringField(1, required=True)
-  is_strict = messages.BooleanField(3, default=False)
-
-
-class Approval(messages.Message):
-  """Holds all the current metadata about an approval."""
-  issue_id = messages.IntegerField(1, required=True)
-  field_id = messages.IntegerField(2, required=True)
-  status_id = messages.IntegerField(3)
-  setter_id = messages.IntegerField(4)
-  approver_ids = messages.IntegerField(5, repeated=True)
-
-
 class FieldValue(messages.Message):
   """Holds a single custom field value in an issue.
 
@@ -387,6 +372,15 @@ class LabelDef(messages.Message):
   label = messages.StringField(21, required=True)
   label_docstring = messages.StringField(22)
   deprecated = messages.BooleanField(23, default=False)
+
+
+class ApprovalDef(messages.Message):
+  """Definition of an approval type field def."""
+  # Note: approval_id and approval_name and are semantically required
+  approval_id = messages.IntegerField(1)
+  approval_name = messages.StringField(2)
+  approval_docstring = messages.StringField(3)
+  default_approvers = messages.IntegerField(4, repeated=True)
 
 
 class TemplateDef(messages.Message):
