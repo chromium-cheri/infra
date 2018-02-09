@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9c66b86c_bdad0d86",
+        "filename": "infra/tools/dockerbuild/markdown.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-02-09T19:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd4f9473_dd34abcf",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "caa48451aeffcd1d1d29782bd3f6f36b44e62948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccd949de_b1b4255d",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-09T00:14:39Z",
       "side": 1,
       "message": "why is this necessary? doesn\u0027t everything have a version now?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 77
+      },
+      "revId": "caa48451aeffcd1d1d29782bd3f6f36b44e62948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f0a605a_bc41d1d7",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-02-09T19:31:17Z",
+      "side": 1,
+      "message": "The output for the list of available packages calls this function before the Spec has been updated with the version.",
+      "parentUuid": "ccd949de_b1b4255d",
       "range": {
         "startLine": 100,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "353f88ee_99608252",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-02-09T19:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6f09e80_7f858efc",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 5
+      },
+      "revId": "caa48451aeffcd1d1d29782bd3f6f36b44e62948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f3055f0_df518e3b",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "caa48451aeffcd1d1d29782bd3f6f36b44e62948",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b73052f9_0e649584",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-02-09T19:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f3055f0_df518e3b",
+      "range": {
+        "startLine": 185,
+        "startChar": 9,
+        "endLine": 185,
+        "endChar": 17
+      },
+      "revId": "caa48451aeffcd1d1d29782bd3f6f36b44e62948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
