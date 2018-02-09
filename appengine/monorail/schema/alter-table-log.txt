@@ -1254,3 +1254,43 @@ CREATE TABLE IssueSnapshot2Cc(
 2018-01-29: Add approval_id column to FieldDef table
 
 ALTER TABLE FieldDef ADD COLUMN approval_id INT;
+
+
+===============================================================
+2018-02-08: Drop AprovalStatusDef Table and add Status Enums to Issue2ApprovalValue
+
+DROP TABLE ApprovalStatusDef;
+DROP TABLE Approval2Approvers;
+DROP TABLE Issue2AprovalValue;
+
+CREATE TABLE Issue2ApprovalValue (
+  issue_id INT NOT NULL,
+  issue_shard SMALLINT UNSIGNED DEFAULT 0 NOT NULL,
+  approval_id INT NOT NULL,
+  status ENUM ('needs_review', 'n_a', 'review_requested','review_started','need_info','approved','not_approved'),
+  setter_id INT UNSIGNED,
+  set_on INT,
+
+  PRIMARY KEY (issue_id, approval_id),
+  INDEX (approval_id, issue_shard, status),
+  INDEX (approval_id, issue_shard, setter_id),
+  INDEX (approval_id, issue_shard, set_on),
+
+  FOREIGN KEY (issue_id) REFERENCES Issue(id),
+  FOREIGN KEY (approval_id) REFERENCES FieldDef(id),
+  FOREIGN KEY (setter_id) REFERENCES User(user_id)
+) ENGINE=INNODB;
+
+CREATE TABLE Approval2Approver (
+  approval_id INT NOT NULL,
+  approver_id INT UNSIGNED NOT NULL,
+  issue_id INT,
+  issue_shard SMALLINT UNSIGNED,
+
+  PRIMARY KEY (issue_id, approval_id, approver_id),
+  INDEX (approver_id, approval_id, issue_shard),
+
+  FOREIGN KEY (approval_id) REFERENCES FieldDef(id),
+  FOREIGN KEY (approver_id) REFERENCES User(user_id),
+  FOREIGN KEY (issue_id) REFERENCES Issue(id)
+) ENGINE=INNODB;
