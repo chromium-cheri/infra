@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7e06328_af9507e3",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-09T17:11:06Z",
+      "side": 1,
+      "message": "Please delete stray character.",
+      "revId": "0558f8a185b97a974c60a1e9012f7508f57fc404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
