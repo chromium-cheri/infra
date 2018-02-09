@@ -14,12 +14,12 @@ from infra_api_clients.codereview.rietveld import Rietveld
 from libs import analysis_status as status
 from libs import time_util
 from model.wf_suspected_cl import WfSuspectedCL
+from services import culprit_action
 from services import gerrit
 from services.parameters import CLKey
 from services.parameters import CreateRevertCLParameters
 from waterfall import buildbot
 from waterfall import suspected_cl_util
-from waterfall import waterfall_config
 from pipelines.create_revert_cl_pipeline import CreateRevertCLPipeline
 from waterfall.test import wf_testcase
 
@@ -91,8 +91,9 @@ class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
                                        buildbot.CreateBuildUrl('m', 'b', '123'))
     mock_revert.assert_called_with(reason, self.review_change_id, '20001')
 
-  @mock.patch.object(waterfall_config, 'GetActionSettings', return_value={})
-  def testRevertTurnedOff(self, _):
+  @mock.patch.object(
+      culprit_action, 'CanCreateRevertForCulprit', return_value=False)
+  def testRevertSkipped(self, _):
     repo_name = 'chromium'
     revision = 'rev1'
     build_id = 'm/b/123'

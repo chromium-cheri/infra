@@ -181,7 +181,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     committed = gerrit.CommitRevert(
         SubmitRevertCLParameters(
             cl_key=CLKey(repo_name=repo_name, revision=revision),
-            revert_status=revert_status), None)
+            revert_status=revert_status))
     self.assertFalse(committed)
 
     culprit = WfSuspectedCL.Get(repo_name, revision)
@@ -223,7 +223,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     committed = gerrit.CommitRevert(
         SubmitRevertCLParameters(
             cl_key=CLKey(repo_name=repo_name, revision=revision),
-            revert_status=revert_status), None)
+            revert_status=revert_status))
     self.assertFalse(committed)
 
     culprit = WfSuspectedCL.Get(repo_name, revision)
@@ -325,124 +325,6 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     self.assertIsNone(culprit.revert_cl)
     self.assertEqual(culprit.skip_revert_reason, gerrit.AUTO_REVERT_OFF)
 
-  def testRevertHasCompleted(self):
-    repo_name = 'chromium'
-    revision = 'rev1'
-    pipeline_id = 'pipeline_id'
-
-    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
-    culprit.revert_cl = RevertCL()
-    culprit.revert_status = status.COMPLETED
-    culprit.put()
-
-    self.assertFalse(gerrit._CanRevert(repo_name, revision, pipeline_id))
-
-  def testRevertACulpritIsBeingReverted(self):
-    repo_name = 'chromium'
-    revision = 'rev1'
-    pipeline_id = 'another_pipeline'
-
-    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
-    culprit.revert_status = status.RUNNING
-    culprit.revert_pipeline_id = 'pipeline_id'
-    culprit.put()
-
-    self.assertFalse(gerrit._CanRevert(repo_name, revision, pipeline_id))
-
-  @mock.patch.object(waterfall_config, 'GetActionSettings', return_value={})
-  def testRevertTurnedOff(self, _):
-    repo_name = 'chromium'
-    revision = 'rev1'
-
-    pipeline_input = CreateRevertCLParameters(
-        cl_key=CLKey(repo_name=repo_name, revision=revision), build_id=u'm/b/1')
-    self.assertFalse(gerrit.ShouldRevert(pipeline_input, None))
-
-  def testShouldNotRevertIfRevertIsSkipped(self):
-    repo_name = 'chromium'
-    revision = 'rev1'
-    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
-    culprit.revert_status = status.SKIPPED
-    culprit.put()
-    pipeline_input = CreateRevertCLParameters(
-        cl_key=CLKey(repo_name=repo_name, revision=revision), build_id=u'm/b/1')
-    self.assertFalse(gerrit.ShouldRevert(pipeline_input, None))
-
-  @mock.patch.object(
-      gerrit, '_GetDailyNumberOfRevertedCulprits', return_value=10)
-  def testAutoRevertExceedsLimit(self, _):
-    repo_name = 'chromium'
-    revision = 'rev1'
-
-    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
-    culprit.put()
-
-    pipeline_input = CreateRevertCLParameters(
-        cl_key=CLKey(repo_name=repo_name, revision=revision), build_id=u'm/b/1')
-    self.assertFalse(gerrit.ShouldRevert(pipeline_input, None))
-
-  @mock.patch.object(gerrit, '_CanRevert', return_value=True)
-  def testShouldRevert(self, _):
-    repo_name = 'chromium'
-    revision = 'rev1'
-    pipeline_id = 'pipeline_id'
-    pipeline_input = CreateRevertCLParameters(
-        cl_key=CLKey(repo_name=repo_name, revision=revision), build_id=u'm/b/1')
-    self.assertTrue(gerrit.ShouldRevert(pipeline_input, pipeline_id))
-
-  @mock.patch.object(
-      time_util, 'GetUTCNow', return_value=datetime(2017, 02, 01, 0, 0, 0))
-  def testGetDailyNumberOfRevertedCulprits(self, _):
-    self.assertEqual(0, gerrit._GetDailyNumberOfRevertedCulprits(10))
-
-  def testRevertHasCommitted(self):
-    repo_name = 'chromium'
-    revision = 'rev1'
-
-    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
-    culprit.revert_cl = RevertCL()
-    culprit.revert_submission_status = status.COMPLETED
-    culprit.put()
-
-    revert_status = gerrit.CREATED_BY_FINDIT
-    committed = gerrit.CommitRevert(
-        SubmitRevertCLParameters(
-            cl_key=CLKey(repo_name=repo_name, revision=revision),
-            revert_status=revert_status), 'pipeline_id')
-
-    self.assertFalse(committed)
-
-  @mock.patch.object(gerrit, '_GetDailyNumberOfCommits', return_value=4)
-  def testCommitExceedsLimit(self, _):
-    repo_name = 'chromium'
-    revision = 'rev1'
-
-    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
-    culprit.revert_cl = RevertCL()
-    culprit.revert_status = status.COMPLETED
-    culprit.put()
-
-    revert_status = gerrit.CREATED_BY_FINDIT
-    committed = gerrit.CommitRevert(
-        SubmitRevertCLParameters(
-            cl_key=CLKey(repo_name=repo_name, revision=revision),
-            revert_status=revert_status), 'pipeline_id')
-
-    self.assertFalse(committed)
-
-  @mock.patch.object(waterfall_config, 'GetActionSettings', return_value={})
-  def testRevertTurnedOffNoCommit(self, _):
-    repo_name = 'chromium'
-    revision = 'rev1'
-
-    revert_status = gerrit.CREATED_BY_FINDIT
-    committed = gerrit.CommitRevert(
-        SubmitRevertCLParameters(
-            cl_key=CLKey(repo_name=repo_name, revision=revision),
-            revert_status=revert_status), 'pipeline_id')
-
-    self.assertFalse(committed)
-
   @mock.patch.object(codereview_util, 'IsCodeReviewGerrit', return_value=False)
   def testSubmitRevertForRietveld(self, _):
     repo_name = 'chromium'
@@ -466,7 +348,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     committed = gerrit.CommitRevert(
         SubmitRevertCLParameters(
             cl_key=CLKey(repo_name=repo_name, revision=revision),
-            revert_status=revert_status), 'pipeline_id')
+            revert_status=revert_status))
     self.assertFalse(committed)
 
     culprit = WfSuspectedCL.Get(repo_name, revision)
@@ -504,7 +386,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     committed = gerrit.CommitRevert(
         SubmitRevertCLParameters(
             cl_key=CLKey(repo_name=repo_name, revision=revision),
-            revert_status=revert_status), 'pipeline_id')
+            revert_status=revert_status))
 
     self.assertFalse(committed)
     mock_commit.assert_called_once_with(revert_change_id)
@@ -580,7 +462,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     committed = gerrit.CommitRevert(
         SubmitRevertCLParameters(
             cl_key=CLKey(repo_name=repo_name, revision=revision),
-            revert_status=revert_status), 'pipeline_id')
+            revert_status=revert_status))
 
     self.assertFalse(committed)
 
@@ -618,7 +500,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     committed = gerrit.CommitRevert(
         SubmitRevertCLParameters(
             cl_key=CLKey(repo_name=repo_name, revision=revision),
-            revert_status=revert_status), 'pipeline_id')
+            revert_status=revert_status))
 
     self.assertTrue(committed)
 
@@ -663,13 +545,10 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     culprit = gerrit._UpdateCulprit(repo_name, revision)
     self.assertEqual(culprit.submit_revert_pipeline_id, 'some_id')
 
-  @mock.patch.object(gerrit, '_CanCommitRevert', return_value=True)
   @mock.patch.object(suspected_cl_util, 'GetCulpritInfo')
-  def testShouldNotCommitRevertForAutoRoll(self, mock_info, _):
+  def testShouldNotCommitRevertForAutoRoll(self, mock_info):
     repo_name = 'chromium'
     revision = 'rev1'
-    revert_status = gerrit.CREATED_BY_FINDIT
-    pipeline_id = 'pipeline_id'
     mock_info.return_value = {
         'commit_position': self.culprit_commit_position,
         'code_review_url': self.culprit_code_review_url,
@@ -684,9 +563,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     culprit.revert_status = status.COMPLETED
     culprit.put()
 
-    self.assertFalse(
-        gerrit._ShouldCommitRevert(repo_name, revision, revert_status,
-                                   pipeline_id))
+    self.assertFalse(gerrit._CanAutoCommitRevertByGerrit(repo_name, revision))
 
   def testShouldNotSendNotificationForSingleFailedBuild(self):
     culprit = WfSuspectedCL.Create('chromium', 'r1', 1)

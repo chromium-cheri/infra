@@ -4,13 +4,18 @@
 
 import mock
 
+from libs import analysis_status
+from model.base_suspected_cl import RevertCL
+from model.wf_suspected_cl import WfSuspectedCL
 from services import ci_failure
 from services import culprit_action
 from services.parameters import BuildKey
 from services.parameters import CLKey
+from services.parameters import CreateRevertCLParameters
 from services.parameters import CulpritActionParameters
 from services.parameters import DictOfCLKeys
 from services.parameters import ListOfCLKeys
+from services.parameters import SubmitRevertCLParameters
 from waterfall.test import wf_testcase
 
 
@@ -49,3 +54,111 @@ class CulpritActionTest(wf_testcase.WaterfallTestCase):
         culprits=culprits,
         heuristic_cls=ListOfCLKeys())
     self.assertTrue(culprit_action.ShouldTakeActionsOnCulprit(parameters))
+
+  def testShouldTakeActionsOnCulpritByPass(self):
+    master_name = culprit_action._BYPASS_MASTER_NAME
+    builder_name = 'b'
+    build_number = 124
+    parameters = CulpritActionParameters(
+        build_key=BuildKey(
+            master_name=master_name,
+            builder_name=builder_name,
+            build_number=build_number),
+        culprits=DictOfCLKeys(),
+        heuristic_cls=ListOfCLKeys())
+    self.assertFalse(culprit_action.ShouldTakeActionsOnCulprit(parameters))
+
+  def testShouldForceNofify(self):
+    culprit_dict = {'repo_name': 'chromium', 'revision': 'rev1'}
+    parameters_dict = {
+        'build_key': {
+            'master_name': 'm',
+            'builder_name': 'b',
+            'build_number': 123
+        },
+        'culprits': {
+            'rev1': culprit_dict
+        },
+        'heuristic_cls': [culprit_dict]
+    }
+    self.assertTrue(
+        culprit_action.ShouldForceNofify(
+            CLKey.FromSerializable(culprit_dict),
+            CulpritActionParameters.FromSerializable(parameters_dict)))
+
+  def testRevertHasCompleted(self):
+    repo_name = 'chromium'
+    revision = 'rev1'
+    parameters = CreateRevertCLParameters(
+        cl_key=CLKey(repo_name=repo_name, revision=revision),
+        build_id='build_id')
+    pipeline_id = 'pipeline_id'
+
+    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
+    culprit.revert_cl = RevertCL()
+    culprit.revert_status = analysis_status.COMPLETED
+    culprit.put()
+
+    self.assertFalse(
+        culprit_action.CanCreateRevertForCulprit(parameters, pipeline_id))
+
+  def testRevertACulpritIsBeingReverted(self):
+    repo_name = 'chromium'
+    revision = 'rev1'
+    parameters = CreateRevertCLParameters(
+        cl_key=CLKey(repo_name=repo_name, revision=revision),
+        build_id='build_id')
+    pipeline_id = 'another_pipeline'
+
+    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
+    culprit.revert_status = analysis_status.RUNNING
+    culprit.revert_pipeline_id = 'pipeline_id'
+    culprit.put()
+
+    self.assertFalse(
+        culprit_action.CanCreateRevertForCulprit(parameters, pipeline_id))
+
+  def testCanCreateRevertForCulprit(self):
+    repo_name = 'chromium'
+    revision = 'rev1'
+    parameters = CreateRevertCLParameters(
+        cl_key=CLKey(repo_name=repo_name, revision=revision),
+        build_id='build_id')
+    pipeline_id = 'pipeline_id'
+
+    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
+    culprit.revert_status = analysis_status.RUNNING
+    culprit.put()
+
+    self.assertTrue(
+        culprit_action.CanCreateRevertForCulprit(parameters, pipeline_id))
+
+  def testCanCommitRevert(self):
+    repo_name = 'chromium'
+    revision = 'rev1'
+    parameters = SubmitRevertCLParameters(
+        cl_key=CLKey(repo_name=repo_name, revision=revision), revert_status=1)
+    pipeline_id = 'pipeline_id'
+
+    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
+    culprit.revert_cl = RevertCL()
+    culprit.revert_status = analysis_status.COMPLETED
+    culprit.put()
+
+    self.assertTrue(culprit_action.CanCommitRevert(parameters, pipeline_id))
+
+  def testCannotCommitRevertByAnotherAnalysis(self):
+    repo_name = 'chromium'
+    revision = 'rev1'
+    parameters = SubmitRevertCLParameters(
+        cl_key=CLKey(repo_name=repo_name, revision=revision), revert_status=1)
+    pipeline_id = 'another_pipeline'
+
+    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
+    culprit.revert_cl = RevertCL()
+    culprit.revert_status = analysis_status.COMPLETED
+    culprit.revert_submission_status = analysis_status.RUNNING
+    culprit.submit_revert_pipeline_id = 'pipeline_id'
+    culprit.put()
+
+    self.assertFalse(culprit_action.CanCommitRevert(parameters, pipeline_id))
