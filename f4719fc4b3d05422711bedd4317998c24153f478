@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77811f5e_df9ee12f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-09T18:42:49Z",
+      "side": 1,
+      "message": "isn\u0027t related",
+      "range": {
+        "startLine": 9,
+        "startChar": 23,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "f4719fc4b3d05422711bedd4317998c24153f478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf2d4952_ae5ae3a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-09T18:42:49Z",
+      "side": 1,
+      "message": "it",
+      "range": {
+        "startLine": 9,
+        "startChar": 58,
+        "endLine": 9,
+        "endChar": 62
+      },
+      "revId": "f4719fc4b3d05422711bedd4317998c24153f478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf0c029e_146581da",
+        "filename": "appengine/findit/pipelines/compile_failure/revert_and_notify_compile_culprit_pipeline.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-09T18:42:49Z",
+      "side": 1,
+      "message": "Should this block be inside the if above? I mean, does it make sense to check if a revert is submittable, when it wasn\u0027t created in the first place?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 62
+      },
+      "revId": "f4719fc4b3d05422711bedd4317998c24153f478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0887c6cb_26fd494d",
+        "filename": "appengine/findit/services/compile_failure/compile_culprit_action.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-09T18:42:49Z",
+      "side": 1,
+      "message": "Nit: remove space between TODO and (",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 9
+      },
+      "revId": "f4719fc4b3d05422711bedd4317998c24153f478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a873cd16_47400ccd",
+        "filename": "appengine/findit/services/compile_failure/compile_culprit_action.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-09T18:42:49Z",
+      "side": 1,
+      "message": "Same as above, also, I don\u0027t think we should care much about this corner case.",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 9
+      },
+      "revId": "f4719fc4b3d05422711bedd4317998c24153f478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdd8a8e0_1b96e3b3",
+        "filename": "appengine/findit/services/compile_failure/test/compile_culprit_action_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-09T18:42:49Z",
+      "side": 1,
+      "message": "Cannot is a single word. Because English is weird.",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 48
+      },
+      "revId": "f4719fc4b3d05422711bedd4317998c24153f478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d704008_31a0850e",
+        "filename": "appengine/findit/services/culprit_action.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-09T18:42:49Z",
+      "side": 1,
+      "message": "do we really need this as a function?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "f4719fc4b3d05422711bedd4317998c24153f478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d456b849_6233392a",
+        "filename": "appengine/findit/services/culprit_action.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-09T18:42:49Z",
+      "side": 1,
+      "message": "consider using ``, and`` to say that both things need to be true",
+      "range": {
+        "startLine": 65,
+        "startChar": 52,
+        "endLine": 65,
+        "endChar": 53
+      },
+      "revId": "f4719fc4b3d05422711bedd4317998c24153f478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3e152fd_e9d90197",
+        "filename": "appengine/findit/services/culprit_action.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-09T18:42:49Z",
+      "side": 1,
+      "message": "Make it clear that all of these need to be True, instead of any of these.",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 5
+      },
+      "revId": "f4719fc4b3d05422711bedd4317998c24153f478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
