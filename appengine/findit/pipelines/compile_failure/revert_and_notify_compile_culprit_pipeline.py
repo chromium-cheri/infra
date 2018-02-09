@@ -2,8 +2,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from common.waterfall import failure_type
 from gae_libs.pipelines import GeneratorPipeline
 from pipelines.create_revert_cl_pipeline import CreateRevertCLPipeline
+from services import culprit_action
+from services import gerrit
 from services.compile_failure import compile_culprit_action
 from services.parameters import CreateRevertCLParameters
 from services.parameters import CulpritActionParameters
@@ -24,28 +27,41 @@ class RevertAndNotifyCompileCulpritPipeline(GeneratorPipeline):
   output_type = bool
 
   def RunImpl(self, pipeline_input):
-    if not compile_culprit_action.ShouldTakeActionsOnCulprit(pipeline_input):
+    if not culprit_action.ShouldTakeActionsOnCulprit(pipeline_input):
       return
 
     master_name, builder_name, build_number = (
         pipeline_input.build_key.GetParts())
     culprits = pipeline_input.culprits
     culprit = culprits.values()[0]
-    heuristic_cls = pipeline_input.heuristic_cls
-    force_notify = culprit in heuristic_cls
+    force_notify = culprit_action.ShouldForceNofify(culprit, pipeline_input)
     build_id = build_util.CreateBuildId(master_name, builder_name, build_number)
 
-    revert_status = yield CreateRevertCLPipeline(
-        CreateRevertCLParameters(cl_key=culprit, build_id=build_id))
+    revert_status = None
+    if compile_culprit_action.CanAutoCreateRevert():
+      revert_status = yield CreateRevertCLPipeline(
+          CreateRevertCLParameters(
+              cl_key=culprit,
+              build_id=build_id,
+              failure_type=failure_type.COMPILE))
 
-    submit_revert_pipeline_input = self.CreateInputObjectInstance(
-        SubmitRevertCLParameters, cl_key=culprit, revert_status=revert_status)
-    submitted = yield SubmitRevertCLPipeline(submit_revert_pipeline_input)
+    submitted = False
+    if compile_culprit_action.CanAutoCommitRevertByFindit(revert_status):
+      submit_revert_pipeline_input = self.CreateInputObjectInstance(
+          SubmitRevertCLParameters,
+          cl_key=culprit,
+          revert_status=revert_status or gerrit.SKIPPED)
+      submitted = yield SubmitRevertCLPipeline(submit_revert_pipeline_input)
+      culprit_action.MonitorCommitAction('compile', submitted)
+    elif revert_status is not None:
+      # Findit cannot commit the revert.
+      # Record create revert action.
+      culprit_action.MonitorCreateRevertAction('compile', revert_status)
 
     send_notification_to_irc_input = self.CreateInputObjectInstance(
         SendNotificationToIrcParameters,
         cl_key=culprit,
-        revert_status=revert_status,
+        revert_status=revert_status or gerrit.SKIPPED,
         submitted=submitted)
     yield SendNotificationToIrcPipeline(send_notification_to_irc_input)
 
@@ -53,5 +69,5 @@ class RevertAndNotifyCompileCulpritPipeline(GeneratorPipeline):
         SendNotificationForCulpritParameters,
         cl_key=culprit,
         force_notify=force_notify,
-        revert_status=revert_status)
+        revert_status=revert_status or gerrit.SKIPPED)
     yield SendNotificationForCulpritPipeline(send_notification_to_culprit_input)

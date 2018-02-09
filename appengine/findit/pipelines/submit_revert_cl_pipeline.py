@@ -5,6 +5,7 @@
 from gae_libs.pipelines import SynchronousPipeline
 from libs import analysis_status as status
 from model.wf_suspected_cl import WfSuspectedCL
+from services import culprit_action
 from services import gerrit
 from services.parameters import SubmitRevertCLParameters
 
@@ -26,4 +27,6 @@ class SubmitRevertCLPipeline(SynchronousPipeline):
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   def RunImpl(self, pipeline_input):
-    return gerrit.CommitRevert(pipeline_input, self.pipeline_id)
+    if culprit_action.CanCommitRevert(pipeline_input, self.pipeline_id):
+      return gerrit.CommitRevert(pipeline_input)
+    return False

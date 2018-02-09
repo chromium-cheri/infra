@@ -47,6 +47,7 @@ class CreateRevertCLParameters(StructuredObject):
   """Input for CreateRevertCLPipeline."""
   cl_key = CLKey
   build_id = basestring
+  failure_type = int
 
 
 class SubmitRevertCLParameters(StructuredObject):
