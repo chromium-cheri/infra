@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aa728504_bcc0029f",
+        "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-02-09T01:49:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac41f915_4dcdfc41",
+      "range": {
+        "startLine": 48,
+        "startChar": 17,
+        "endLine": 48,
+        "endChar": 20
+      },
+      "revId": "d8ec613f8da62196977e7ec2653540538d74abe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2748c733_585f0117",
         "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "219f4609_c355ac79",
+        "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-02-09T01:49:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2748c733_585f0117",
+      "revId": "d8ec613f8da62196977e7ec2653540538d74abe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afe88624_1e2fe9ef",
         "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "d8ec613f8da62196977e7ec2653540538d74abe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc2dc894_4e5e4ee0",
+        "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-02-09T01:49:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afe88624_1e2fe9ef",
+      "revId": "d8ec613f8da62196977e7ec2653540538d74abe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
