@@ -41,6 +41,7 @@ COMPONENT2ADMIN_TABLE_NAME = 'Component2Admin'
 COMPONENT2CC_TABLE_NAME = 'Component2Cc'
 COMPONENT2LABEL_TABLE_NAME = 'Component2Label'
 STATUSDEF_TABLE_NAME = 'StatusDef'
+APPROVAL2APPROVER_TABLE_NAME = 'Approval2Approver'
 
 TEMPLATE_COLS = [
     'id', 'project_id', 'name', 'content', 'summary', 'summary_must_be_edited',
@@ -74,6 +75,7 @@ COMPONENTDEF_COLS = ['id', 'project_id', 'path', 'docstring', 'deprecated',
 COMPONENT2ADMIN_COLS = ['component_id', 'admin_id']
 COMPONENT2CC_COLS = ['component_id', 'cc_id']
 COMPONENT2LABEL_COLS = ['component_id', 'label_id']
+APPROVAL2APPROVER_COLS = ['approval_id', 'approver_id', 'issue_id']
 
 NOTIFY_ON_ENUM = ['never', 'any_comment']
 DATE_ACTION_ENUM = ['no_action', 'ping_owner_only', 'ping_participants']
@@ -504,6 +506,8 @@ class ConfigService(object):
     self.component2admin_tbl = sql.SQLTableManager(COMPONENT2ADMIN_TABLE_NAME)
     self.component2cc_tbl = sql.SQLTableManager(COMPONENT2CC_TABLE_NAME)
     self.component2label_tbl = sql.SQLTableManager(COMPONENT2LABEL_TABLE_NAME)
+    self.approval2approver_tbl = sql.SQLTableManager(
+        APPROVAL2APPROVER_TABLE_NAME)
 
     self.config_2lc = ConfigTwoLevelCache(cache_manager, self)
     self.label_row_2lc = LabelRowTwoLevelCache(cache_manager, self)
@@ -1234,6 +1238,13 @@ class ConfigService(object):
         project_id)
     return field_name_to_id.get(field.lower())
 
+  def LookupFieldType(self, cnxn, project_id, field_id):
+    config = self.GetProjectConfig(cnxn, project_id)
+    fd = tracker_bizobj.FindFieldDefByID(field_id, config)
+    if fd:
+      return fd.field_type
+    return None
+
   def SoftDeleteFieldDef(self, cnxn, project_id, field_id):
     """Mark the specified field as deleted, it will be reaped later."""
     self.fielddef_tbl.Update(cnxn, {'is_deleted': True}, id=field_id)
@@ -1291,6 +1302,26 @@ class ConfigService(object):
     cnxn.Commit()
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
     self.InvalidateMemcacheForEntireProject(project_id)
+
+  ### Approval Fields
+
+  def UpdateDefaultApprovers(self, cnxn, project_id, approval_id, approver_ids):
+    """Update the default approvers of an approval field def."""
+    field_type = self.LookupFieldType(self, cnxn, project_id, approval_id)
+    if not field_type:
+      raise NoSuchFieldDefException()
+    if field_type != tracker_pb2.FieldTypes.APPROVAL_TYPE:
+      raise InvalidFieldTypeException()
+
+    self.approval2approver_tbl.Delete(cnxn, where=[('issue_id IS NULL', [])],
+                                      approval_id=approval_id, commit=False)
+
+    self.approval2approver_tbl.InsertRows(
+        cnxn, ['approval_id', 'approver_id'],
+        [(approval_id, approver_id) for approver_id in approver_ids],
+        commit=False)
+
+    cnxn.Commit()
 
   ### Component definitions
 
@@ -1480,4 +1511,13 @@ class NoSuchComponentException(Error):
 
 class InvalidComponentNameException(Error):
   """The component name is invalid."""
+  pass
+
+
+class NoSuchFieldDefException(Error):
+  """No field def for specified project exists."""
+  pass
+
+class InvalidFieldTypeException(Error):
+  """Expected field type and actual field type do not match."""
   pass
