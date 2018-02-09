@@ -382,10 +382,19 @@ class CheckFlake(BaseHandler):
         'error': 'The pipeline was aborted manually.',
         'message': 'The pipeline was aborted manually.'
     }
+
+
+    if analysis.try_job_status == analysis_status.RUNNING:
+      analysis.Update(try_job_status=analysis_status.ERROR)
+
+    if analysis.try_job_status == analysis_status.PENDING:
+      analysis.Update(try_job_status=analysis_status.SKIPPED)
+
     analysis.Update(
         status=analysis_status.ERROR,
         error=error,
         end_time=time_util.GetUTCNow())
+
 
     return self.CreateRedirect(
         '/waterfall/flake?redirect=1&key=%s' % analysis.key.urlsafe())
