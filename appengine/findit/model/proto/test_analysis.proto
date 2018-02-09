@@ -14,4 +14,6 @@ message TestAnalysisCompletionEvent {
 
   // Test type (flake or failure).
   bool flake = 11;
+
+  float regression_range_confidence = 12;
 }
