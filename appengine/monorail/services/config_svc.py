@@ -892,6 +892,7 @@ class ConfigService(object):
     self._UpdateTemplates(cnxn, config)
     self._UpdateWellKnownLabels(cnxn, config)
     self._UpdateWellKnownStatuses(cnxn, config)
+    self._UpdateApprovals(cnxn, config)
     cnxn.Commit()
 
   def _UpdateTemplates(self, cnxn, config):
@@ -1035,12 +1036,39 @@ class ConfigService(object):
     self.status_row_2lc.InvalidateKeys(cnxn, [config.project_id])
     self.status_cache.Invalidate(cnxn, config.project_id)
 
+  def _UpdateApprovals(self, cnxn, config):
+    """Update the approvals part of a project's issue configuration.
+
+    Args:
+      cnxn: connection to SQL database.
+      config: ProjectIssueConfig PB to update in the DB.
+    """
+    ids_to_field_def = {fd.field_id: fd for fd in config.field_defs}
+    for approval_def in config.approval_defs:
+      try:
+        approval_fd = ids_to_field_def[approval_def.approval_id]
+        if approval_fd.field_type != tracker_pb2.FieldType.APPROVAL_VALUE:
+          return InvalidFieldTypeException()
+      except KeyError:
+        return NoSuchFieldDefException()
+
+      self.approvaldef2approver_tbl.Delete(
+          cnxn, approval_id=approval_def.approval_id, commit=False)
+
+      self.approvaldef2approver_tbl.InsertRows(
+          cnxn, APPROVALDEF2APPROVER_COLS,
+          [(approval_def.approval_id, approver_id) for
+           approver_id in approval_def.approver_ids],
+          commit=False)
+
+    # TODO(jojwang): monorail:3241, update approval2survey_tbl
+
   def UpdateConfig(
       self, cnxn, project, well_known_statuses=None,
       statuses_offer_merge=None, well_known_labels=None,
       excl_label_prefixes=None, templates=None,
       default_template_for_developers=None, default_template_for_users=None,
-      list_prefs=None, restrict_to_known=None):
+      list_prefs=None, restrict_to_known=None, approval_defs=None):
     """Update project's issue tracker configuration with the given info.
 
     Args:
@@ -1057,6 +1085,7 @@ class ConfigService(object):
       list_prefs: defaults for columns and sorting.
       restrict_to_known: optional bool to allow project owners
           to limit issue status and label values to only the well-known ones.
+      approval_defs: [(approval_id, approver_ids, survey), ..]
 
     Returns:
       The updated ProjectIssueConfig PB.
@@ -1075,6 +1104,9 @@ class ConfigService(object):
 
     if excl_label_prefixes is not None:
       project_config.exclusive_label_prefixes = excl_label_prefixes
+
+    if approval_defs is not None:
+      tracker_bizobj.SetConfigApprovals(project_config, approval_defs)
 
     if templates is not None:
       project_config.templates = templates
@@ -1503,4 +1535,14 @@ class NoSuchComponentException(Error):
 
 class InvalidComponentNameException(Error):
   """The component name is invalid."""
+  pass
+
+
+class NoSuchFieldDefException(Error):
+  """No field def for specified project exists."""
+  pass
+
+
+class InvalidFieldTypeException(Error):
+  """Expected field type and actual field type do not match."""
   pass
