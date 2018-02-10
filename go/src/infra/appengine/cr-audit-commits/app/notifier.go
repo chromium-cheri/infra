@@ -13,6 +13,7 @@ import (
 
 	ds "go.chromium.org/gae/service/datastore"
 	"go.chromium.org/gae/service/info"
+	"go.chromium.org/gae/service/mail"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
@@ -63,19 +64,24 @@ func ViolationNotifier(rc *router.Context) {
 
 	cfgk := ds.KeyForObj(ctx, repoState)
 
-	cq := ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", auditCompletedWithViolation).Eq("IssueID", 0)
+	cq := ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", auditCompletedWithViolation).Eq("NotificationsSent", false)
 	ds.Run(ctx, cq, func(rc *RelevantCommit) {
-		err := reportViolation(ctx, cfg, rc, cs)
-		if err == nil {
-			rc.NotificationsSent = true
-			ds.Put(ctx, rc)
-		} else {
-			logging.WithError(err).Errorf(ctx, "Failed to file bug for detected violation on %s.", cfg.LinkToCommit(rc.CommitHash))
+		errBug := fileBugForViolation(ctx, cfg, rc, cs)
+		if errBug != nil {
+			logging.WithError(errBug).Errorf(ctx, "Failed to file bug for detected violation on %s.", cfg.LinkToCommit(rc.CommitHash))
 			NotificationFailures.Add(ctx, 1, "Violation", repo)
 		}
+		errEmail := sendEmailsForViolation(ctx, cfg, rc, cs)
+		if errEmail == nil {
+			rc.NotificationsSent = true
+		} else {
+			logging.WithError(errEmail).Errorf(ctx, "Failed to send emails for detected violation on %s.", cfg.LinkToCommit(rc.CommitHash))
+			NotificationFailures.Add(ctx, 1, "Violation", repo)
+		}
+		ds.Put(ctx, rc)
 	})
 
-	cq = ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", auditFailed).Eq("IssueID", 0)
+	cq = ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", auditFailed).Eq("NotificationsSent", false)
 	ds.Run(ctx, cq, func(rc *RelevantCommit) {
 		err := reportAuditFailure(ctx, cfg, rc, cs)
 
@@ -89,12 +95,48 @@ func ViolationNotifier(rc *router.Context) {
 	})
 }
 
-// reportViolation checks if the failure has already been reported to monorail
-// and files a new bug if it hasn't. If a bug already exists this function will
-// try to add a comment and associate it to the bug.
-func reportViolation(ctx context.Context, cfg *RepoConfig, rc *RelevantCommit, cs *Clients) error {
+// sendEmailsForViolation sends an email for every failed rule. It expects the
+// failing rule to set the recipient list, subject and message. If any email
+// sending operation fails, it will stop and return that error.
+func sendEmailsForViolation(ctx context.Context, cfg *RepoConfig, rc *RelevantCommit, cs *Clients) error {
+	for i := 0; i < len(rc.Result); i++ {
+		r := rc.Result[i]
+		if r.RuleResultStatus != ruleFailed || !r.SendEmail {
+			continue
+		}
+		recipientsSlice := strings.Split(r.Recipients, ",")
+		if len(recipientsSlice) == 0 {
+			return fmt.Errorf("Commit %s has a violation in rule %s, but no email recipients are specified",
+				r.RuleName, rc.CommitHash)
+		}
+		err := mail.Send(ctx, &mail.Message{
+			Sender:  cfg.NotifierEmail,
+			To:      recipientsSlice,
+			Subject: r.Subject,
+			Body:    r.Message,
+		})
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// fileBugForViolation checks if the failure has already been reported to
+// monorail and files a new bug if it hasn't. If a bug already exists this
+// function will try to add a comment and associate it to the bug.
+func fileBugForViolation(ctx context.Context, cfg *RepoConfig, rc *RelevantCommit, cs *Clients) error {
 	summary := fmt.Sprintf("Audit violation detected on %q", rc.CommitHash)
-	if rc.IssueID == 0 {
+	fileBug := false
+	// Make sure that at least one of the rules that were violated had
+	// .FileBug set to true.
+	for i := 0; i < len(rc.Result); i++ {
+		if rc.Result[i].FileBug && rc.Result[i].RuleResultStatus == ruleFailed {
+			fileBug = true
+			break
+		}
+	}
+	if fileBug && rc.IssueID == 0 {
 		sa, err := info.ServiceAccount(ctx)
 		if err != nil {
 			return err
