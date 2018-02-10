@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9c514e3_de1bc490",
+        "filename": "appengine/findit/pipelines/compile_failure/revert_and_notify_compile_culprit_pipeline.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-10T02:27:46Z",
+      "side": 1,
+      "message": "Nofify -\u003e Notify (though Nofify looks fun!)",
+      "range": {
+        "startLine": 37,
+        "startChar": 34,
+        "endLine": 37,
+        "endChar": 51
+      },
+      "revId": "d08ddb413985924d9a16714e1c96ce5549d90239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab23c5de_5d595776",
+        "filename": "appengine/findit/services/compile_failure/compile_culprit_action.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-10T02:27:46Z",
+      "side": 1,
+      "message": "Could we add a note that if any of these values change, we also have to change the audit app?",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "d08ddb413985924d9a16714e1c96ce5549d90239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f86a066_7a9f60bb",
+        "filename": "appengine/findit/services/test/gerrit_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-10T02:27:46Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 194,
+        "startChar": 2,
+        "endLine": 235,
+        "endChar": 0
+      },
+      "revId": "d08ddb413985924d9a16714e1c96ce5549d90239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
