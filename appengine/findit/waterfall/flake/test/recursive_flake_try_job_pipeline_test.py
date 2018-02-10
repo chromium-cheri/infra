@@ -35,7 +35,6 @@ from services import swarmbot_util
 from services.flake_failure import flake_try_job
 from services.flake_failure import heuristic_analysis
 
-from waterfall import swarming_util
 from waterfall.flake import confidence
 from waterfall.flake import flake_constants
 from waterfall.flake import recursive_flake_try_job_pipeline
@@ -390,13 +389,15 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
             start_commit_position, start_revision, lower_bound_commit_position,
             upper_bound_commit_position, None, _DEFAULT_CACHE_NAME, None, False
         ],
-        expected_kwargs={'retries': 0})
+        expected_kwargs={
+            'retries': 0
+        })
 
     pipeline_job = NextCommitPositionPipeline(
-        analysis.key.urlsafe(),
-        try_job.key.urlsafe(), remaining_suggested_commits,
-        start_commit_position, lower_bound_commit_position,
-        upper_bound_commit_position, None, _DEFAULT_CACHE_NAME, None, False)
+        analysis.key.urlsafe(), try_job.key.urlsafe(),
+        remaining_suggested_commits, start_commit_position,
+        lower_bound_commit_position, upper_bound_commit_position, None,
+        _DEFAULT_CACHE_NAME, None, False)
     pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
@@ -452,13 +453,14 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
             previous_suspected_commit, 'r93', 90, 100, None,
             _DEFAULT_CACHE_NAME, None, False
         ],
-        expected_kwargs={'retries': 0})
+        expected_kwargs={
+            'retries': 0
+        })
 
     pipeline_job = NextCommitPositionPipeline(
-        analysis.key.urlsafe(),
-        try_job.key.urlsafe(), remaining_suggested_commits,
-        previous_suspected_commit, 90, 100, None, _DEFAULT_CACHE_NAME, None,
-        False)
+        analysis.key.urlsafe(), try_job.key.urlsafe(),
+        remaining_suggested_commits, previous_suspected_commit, 90, 100, None,
+        _DEFAULT_CACHE_NAME, None, False)
     pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
@@ -539,10 +541,11 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     self.MockGeneratorPipeline(CreateBugForFlakePipeline, input_obj, None)
 
-    pipeline_job = NextCommitPositionPipeline(
-        analysis.key.urlsafe(),
-        try_job.key.urlsafe(), remaining_suggested_commits, commit_position, 90,
-        100, None, _DEFAULT_CACHE_NAME, None, False)
+    pipeline_job = NextCommitPositionPipeline(analysis.key.urlsafe(),
+                                              try_job.key.urlsafe(),
+                                              remaining_suggested_commits,
+                                              commit_position, 90, 100, None,
+                                              _DEFAULT_CACHE_NAME, None, False)
     pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
@@ -619,10 +622,9 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     self.MockGeneratorPipeline(CreateBugForFlakePipeline, input_obj, None)
 
     pipeline_job = NextCommitPositionPipeline(
-        analysis.key.urlsafe(),
-        try_job.key.urlsafe(), remaining_suggested_commits,
-        most_recently_run_commit_position, 98, 100, None, _DEFAULT_CACHE_NAME,
-        None, False)
+        analysis.key.urlsafe(), try_job.key.urlsafe(),
+        remaining_suggested_commits, most_recently_run_commit_position, 98, 100,
+        None, _DEFAULT_CACHE_NAME, None, False)
     pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
@@ -670,10 +672,10 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         expected_kwargs={})
 
     pipeline_job = NextCommitPositionPipeline(
-        analysis.key.urlsafe(),
-        try_job.key.urlsafe(), remaining_suggested_commits,
-        most_recently_run_commit_position, lower_bound_commit_position,
-        upper_bound_commit_position, None, _DEFAULT_CACHE_NAME, None, False)
+        analysis.key.urlsafe(), try_job.key.urlsafe(),
+        remaining_suggested_commits, most_recently_run_commit_position,
+        lower_bound_commit_position, upper_bound_commit_position, None,
+        _DEFAULT_CACHE_NAME, None, False)
     pipeline_job.start(queue_name=constants.DEFAULT_QUEUE)
     self.execute_queued_tasks()
 
@@ -1068,10 +1070,10 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(
         0.6,
         recursive_flake_try_job_pipeline._GetSuspectedCommitConfidenceScore(
-            analysis, 123, analysis.data_points))
+            analysis, 123))
     self.assertIsNone(
         recursive_flake_try_job_pipeline._GetSuspectedCommitConfidenceScore(
-            analysis, None, []))
+            analysis, None))
 
   def testGetSuspectedCommitConfidenceScoreIntroducedNewFlakyTest(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 124, 's', 't')
@@ -1084,7 +1086,7 @@ class RecursiveFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(
         1.0,
         recursive_flake_try_job_pipeline._GetSuspectedCommitConfidenceScore(
-            analysis, 123, analysis.data_points))
+            analysis, 123))
 
   def testGetNextCommitPositionAndRemainingSuspectsNoHeuristicResults(self):
     previously_run_commit_position = 1000
