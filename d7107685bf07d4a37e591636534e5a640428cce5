@@ -16,6 +16,24 @@
       "revId": "d7107685bf07d4a37e591636534e5a640428cce5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94451078_ea651781",
+        "filename": "navbar.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-10T02:14:30Z",
+      "side": 1,
+      "message": "Since go links are fair game for the external docs, turned this into a link to go/chops-glossary",
+      "parentUuid": "e6155cdb_bbd2764d",
+      "revId": "d7107685bf07d4a37e591636534e5a640428cce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
