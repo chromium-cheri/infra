@@ -106,7 +106,9 @@ func countAuthoredBy(ctx context.Context, rc *RelevantCommit, cutoff time.Time, 
 // MaxAutoCommitsPerDay commits in the 24 hours preceding the triggering commit
 // were committed by the triggering account.
 func AutoCommitsPerDay(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-	result := &RuleResult{}
+	result := &RuleResult{
+		FileBug: true,
+	}
 	result.RuleName = "AutoCommitsPerDay"
 	cutoff := rc.CommitTime.Add(time.Duration(-24) * time.Hour)
 	autoCommits := countCommittedBy(ctx, rc, cutoff, ap.TriggeringAccount)
@@ -125,7 +127,9 @@ func AutoCommitsPerDay(ctx context.Context, ap *AuditParams, rc *RelevantCommit,
 // MaxAutoRevertsPerDay commits in the 24 hours preceding the triggering commit
 // were authored by the triggering account.
 func AutoRevertsPerDay(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-	result := &RuleResult{}
+	result := &RuleResult{
+		FileBug: true,
+	}
 	result.RuleName = "AutoRevertsPerDay"
 	cutoff := rc.CommitTime.Add(time.Duration(-24) * time.Hour)
 	autoReverts := countAuthoredBy(ctx, rc, cutoff, ap.TriggeringAccount)
@@ -143,7 +147,9 @@ func AutoRevertsPerDay(ctx context.Context, ap *AuditParams, rc *RelevantCommit,
 // CulpritAge is a RuleFunc that verifies that the culprit being reverted is
 // less than 24 hours older than the revert.
 func CulpritAge(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-	result := &RuleResult{}
+	result := &RuleResult{
+		FileBug: true,
+	}
 	result.RuleName = "CulpritAge"
 
 	_, culprit := getRevertAndCulpritChanges(ctx, ap, rc, cs)
@@ -190,7 +196,9 @@ func CulpritAge(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Cl
 // CulpritInBuild is a RuleFunc that verifies that the culprit is included in
 // the list of changes of the failed build.
 func CulpritInBuild(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-	result := &RuleResult{}
+	result := &RuleResult{
+		FileBug: true,
+	}
 	result.RuleName = "CulpritInBuild"
 
 	_, culprit := getRevertAndCulpritChanges(ctx, ap, rc, cs)
@@ -266,7 +274,9 @@ func getRevertAndCulpritChanges(ctx context.Context, ap *AuditParams, rc *Releva
 // FailedBuildIsCompileFailure is a RuleFunc that verifies that the referred
 // build contains a failed compile step.
 func FailedBuildIsCompileFailure(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-	result := &RuleResult{}
+	result := &RuleResult{
+		FileBug: true,
+	}
 	result.RuleName = "FailedBuildIsCompileFailure"
 
 	buildURL, failedBuildInfo := getFailedBuild(ctx, cs.milo, rc)
@@ -300,7 +310,9 @@ func FailedBuildIsCompileFailure(ctx context.Context, ap *AuditParams, rc *Relev
 // RevertOfCulprit is a RuleFunc that verifies that the reverting commit is a
 // revert of the named culprit.
 func RevertOfCulprit(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-	result := &RuleResult{}
+	result := &RuleResult{
+		FileBug: true,
+	}
 	result.RuleName = "RevertOfCulprit"
 	result.RuleResultStatus = ruleFailed
 
@@ -334,7 +346,9 @@ func RevertOfCulprit(ctx context.Context, ap *AuditParams, rc *RelevantCommit, c
 // OnlyCommitsOwnChange is a RuleFunc that verifies that commits landed by the
 // service account were also authored by that service account.
 func OnlyCommitsOwnChange(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-	result := &RuleResult{}
+	result := &RuleResult{
+		FileBug: true,
+	}
 	result.RuleName = "OnlyCommitsOwnChange"
 	result.RuleResultStatus = ruleFailed
 	if rc.CommitterAccount == ap.TriggeringAccount {

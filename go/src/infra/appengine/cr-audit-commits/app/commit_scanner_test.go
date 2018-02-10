@@ -75,7 +75,7 @@ func TestCommitScanner(t *testing.T) {
 				Rules: []RuleSet{AccountRules{
 					Account: "new@test.com",
 					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-						return &RuleResult{"Dummy rule", rulePassed, ""}
+						return &RuleResult{"Dummy rule", rulePassed, "", "", "", false, true}
 					}},
 				}},
 			}
@@ -182,7 +182,7 @@ func TestCommitScanner(t *testing.T) {
 				Rules: []RuleSet{AccountRules{
 					Account: "old@test.com",
 					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-						return &RuleResult{"Dummy rule", rulePassed, ""}
+						return &RuleResult{"Dummy rule", rulePassed, "", "", "", false, true}
 					}},
 				}},
 			}

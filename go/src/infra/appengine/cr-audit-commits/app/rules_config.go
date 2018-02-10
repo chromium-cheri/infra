@@ -15,8 +15,7 @@ import (
 
 // RepoConfig represents the hard-coded config for a monitored repo and a
 // pointer to the entity representing its datastore-persisted state.
-type RepoConfig struct {
-	// These are expected to be hard-coded.
+type RepoConfig struct { // These are expected to be hard-coded.
 	BaseRepoURL       string
 	GerritURL         string
 	BranchName        string
@@ -26,6 +25,7 @@ type RepoConfig struct {
 	MonorailComponent string
 	MonorailLabels    []string
 	Rules             []RuleSet
+	NotifierEmail     string
 }
 
 // RepoURL composes the url of the repository by appending the branch.
@@ -61,6 +61,7 @@ var RuleMap = map[string]*RepoConfig{
 		// TODO(robertocn): Create a repo-level component in monorail
 		// for the whole repo.
 		MonorailLabels: []string{"CommitLog-Audit-Violation", "Restrict-View-Google"},
+		NotifierEmail:  "notifier@cr-audit-commits.appspotmail.com",
 		Rules: []RuleSet{
 			AccountRules{
 				Account: "findit-for-me@appspot.gserviceaccount.com",
