@@ -59,7 +59,7 @@ culprit_found = gae_ts_mon.CounterMetric(
         gae_ts_mon.StringField('type'),
         # Valid values:
         #   revert_created, revert_committed, revert_confirmed,
-        #   revert_status_error, commit_error, culprit_notified.
+        #   revert_status_error, ERROR, culprit_notified.
         gae_ts_mon.StringField('action_taken')
     ])
 
