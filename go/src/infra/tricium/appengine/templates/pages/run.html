@@ -1,0 +1,22 @@
+{{define "body"}}
+
+{{if .Error}}
+<p style="color:red">Error: {{.Error}}</p>
+{{else}}
+{{end}}
+
+<p>Run ID: {{.RunId}}</p>
+
+<p>AnalyzeRequest:
+  <pre>{{.AnalyzeRequest}}</pre>
+</p>
+
+<p>AnalyzeRequestResult:
+  <pre>{{.AnalyzeRequestResult}}</pre>
+</p>
+
+<p>WorkflowRun:
+  <pre>{{.WorkflowRun}}</pre>
+</p>
+
+{{end}}

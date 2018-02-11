@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io/ioutil"
 	"net/http"
+	"strconv"
 
 	"golang.org/x/net/context"
 
@@ -161,5 +162,45 @@ func analyzeHandler(ctx *router.Context) {
 		}
 	}
 	logging.Infof(c, "[frontend] Successfully completed analyze")
+	w.WriteHeader(http.StatusOK)
+}
+
+func runPageHandler(ctx *router.Context) {
+	c, r, w, p := ctx.Context, ctx.Request, ctx.Writer, ctx.Params
+	defer r.Body.Close()
+	idParam := p.ByName("runId")
+	var runID int64
+	var err error
+	if runID, err = strconv.ParseInt(idParam, 10, 64); err != nil {
+		http.Error(w, "Could not parse run ID", 400)
+		return
+	}
+
+	analyzeRequest := &track.AnalyzeRequest{ID: runID}
+	requestKey := ds.NewKey(c, "AnalyzeRequest", "", runID, nil)
+	if err = ds.Get(c, analyzeRequest); err != nil {
+		http.Error(w, "Could not find AnalyzeRequest", 404)
+		return
+	}
+
+	analyzeRequestResult := &track.AnalyzeRequestResult{ID: 1, Parent: requestKey}
+	if err = ds.Get(c, analyzeRequestResult); err != nil {
+		http.Error(w, "Could not get AnalyzeRequestResult", 500)
+		return
+	}
+
+	workflowRun := &track.WorkflowRun{ID: 1, Parent: requestKey}
+	if err = ds.Get(c, workflowRun); err != nil {
+		http.Error(w, "Could not get WorkflowRun", 500)
+		return
+	}
+
+	templates.MustRender(c, w, "pages/run.html", map[string]interface{}{
+		"RunId":                runID,
+		"AnalyzeRequest":       fmt.Sprintf("%#v", analyzeRequest),
+		"AnalyzeRequestResult": fmt.Sprintf("%#v", analyzeRequestResult),
+		"WorkflowRun":          fmt.Sprintf("%#v", workflowRun),
+		"Error":                err,
+	})
 	w.WriteHeader(http.StatusOK)
 }
