@@ -22,6 +22,30 @@
       "revId": "c0e629c3f3d2561c0ac0634b07db991828893bf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "301317bb_d8888f03",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-02-12T22:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d75a0536_d923d6f2",
+      "range": {
+        "startLine": 1024,
+        "startChar": 13,
+        "endLine": 1024,
+        "endChar": 25
+      },
+      "revId": "c0e629c3f3d2561c0ac0634b07db991828893bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
