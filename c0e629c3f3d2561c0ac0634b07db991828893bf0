@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d75a0536_d923d6f2",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-02-12T22:14:42Z",
+      "side": 1,
+      "message": "can we put 3.0 next to this one?",
+      "range": {
+        "startLine": 1024,
+        "startChar": 13,
+        "endLine": 1024,
+        "endChar": 25
+      },
+      "revId": "c0e629c3f3d2561c0ac0634b07db991828893bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
