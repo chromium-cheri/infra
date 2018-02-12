@@ -112,7 +112,6 @@ class FieldCreate(servlet.Servlet):
         try:
           approver_ids_dict = self.services.user.LookupUserIDs(
               mr.cnxn, re.split('[,;\s]+', parsed.approvers_str))
-          logging.info(approver_ids_dict)
           approver_ids = list(set(approver_ids_dict.values()))
         except user_svc.NoSuchUserException:
           mr.errors.approvers = 'One or more approvers not found.'
@@ -151,8 +150,10 @@ class FieldCreate(servlet.Servlet):
         parsed.needs_perm, parsed.grants_perm, parsed.notify_on,
         parsed.date_action_str, parsed.field_docstring, admin_ids)
     if parsed.field_type_str == 'approval_type':
-      self.services.config.UpdateDefaultApprovers(
-          mr.cnxn, mr.project_id, field_id, approver_ids)
+      _revised_approvals = field_helpers.ReviseApprovals(
+          field_id, approver_ids, parsed.survey, config)
+#      self.services.config.UpdateConfig(
+#          mr.cnxn, mr.project, approval_defs=revised_approvals)
     if parsed.field_type_str == 'enum_type':
       self.services.config.UpdateConfig(
           mr.cnxn, mr.project, well_known_labels=parsed.revised_labels)
