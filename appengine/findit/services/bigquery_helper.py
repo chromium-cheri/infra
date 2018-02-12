@@ -10,11 +10,18 @@ from apiclient import discovery
 from google.protobuf import json_format
 from oauth2client import appengine as gae_oauth2client
 
+# Client constants.
 _BIGQUERY_AUTH_ENDPOINT = 'https://www.googleapis.com/auth/bigquery'
 _CREDENTIALS = gae_oauth2client.AppAssertionCredentials(
     scope=_BIGQUERY_AUTH_ENDPOINT)
 _HTTP_AUTH = _CREDENTIALS.authorize(http=httplib2.Http(timeout=60))
 _REQUEST_RETRIES = 3
+
+# Query Constants.
+# Timeout for query requests, 60 seconds.
+_TIMEOUT_MS = 60000
+# Use standard SQL for queries.
+_USE_LEGACY_SQL = False
 
 
 # TODO (crbug.com/807501): Cache the client.
@@ -27,7 +34,80 @@ def _CreateBigqueryClient():
   return client
 
 
-def _InsertRequest(client, project_id, dataset_id, table_id, rows):
+def _AssignTypeFromSchema(idx, schema_field, row, obj):
+  """Uses a map to parse a given row's field, and assign it to obj.
+
+  Args:
+    idx (int): The offset into the row where the field to be parsed is.
+    schema_field (dict): Type and name of the given field. Example:
+        { 'type': 'INTEGER', 'name': 'field_name'}
+    row (dict): Raw row from bigquery response. Example:
+        {'f': [
+            {'v': '8955294276910866544'},
+            {'v': 'false'},
+            {'v': 'tryserver.chromium.mac'}
+        ]}
+    obj (dict): Dictionary to write the field into.
+  """
+
+  def _IntegerTypeConversion(val, nullable=False):
+    if nullable and val is None:
+      return None
+    return int(val)
+
+  def _StringTypeConversion(val, nullable=False):
+    if nullable and val is None:
+      return None
+    return str(val)
+
+  def _BooleanTypeConversion(val, nullable=False):
+    if nullable and val is None:
+      return None
+    return val.lower() == 'true'
+
+  known_types = {
+      'INTEGER': _IntegerTypeConversion,
+      'STRING': _StringTypeConversion,
+      'BOOLEAN': _BooleanTypeConversion
+  }
+
+  type_func = known_types.get(schema_field['type'])
+  if type_func:  # Convert if we know the type.
+    obj[schema_field['name']] = type_func(row['f'][idx]['v'],
+                                          schema_field['mode'] == 'NULLABLE')
+  else:  # Unknown type will be kept as a string.
+    obj[schema_field['name']] = row['f'][idx]['v']
+
+
+def _RowsResponseToDicts(schema, rows):
+  """Parses the raw rows coming from bigquery to a list of dicts.
+
+  Args:
+    (dict) schema: The schema with required fields type, name. Example:
+        [{ 'type': 'INTEGER', 'name': 'field_name'}
+         { 'type'}: 'STRING, 'name': 'another_field_name'},
+         ...]
+    ([dict]) rows: Rows from the bigquery database. Example:
+        [{ 'f': [{'v': '8955294276910866544'},
+                 {'v': 'false'},
+                 {'v': 'tryserver.chromium.mac'}
+                ], ...
+        }]
+  Returns:
+    ([dict]) Parsed rows from input.
+  """
+  parsed_rows = []
+  for row in rows:
+    obj = {}
+    for idx, schema_field in enumerate(schema):
+      _AssignTypeFromSchema(idx, schema_field, row, obj)
+    print 'got obj ', obj
+    parsed_rows.append(obj)
+  print 'returning ', parsed_rows
+  return parsed_rows
+
+
+def InsertRequest(client, project_id, dataset_id, table_id, rows):
   """Inserts the given rows into a bigquery table.
 
   Args:
@@ -48,15 +128,56 @@ def _InsertRequest(client, project_id, dataset_id, table_id, rows):
   return request.execute(num_retries=_REQUEST_RETRIES)
 
 
+def QueryRequest(client,
+                 project_id,
+                 query,
+                 timeout=_TIMEOUT_MS,
+                 use_legacy_sql=_USE_LEGACY_SQL):
+  """Inserts the given rows into a bigquery table.
+
+  Args:
+    client (apiclient.dicovery): Bigquery client.
+    project_id (str): Project Id in google cloud.
+    dataset_id (str): Dataset Id in Bigquery.
+    table_id (str): Table Id in Bigquery.
+    query (str): query to run.
+  Returns:
+    ([dict]) rows that match the query.
+  """
+  body = {
+      'kind': 'bigquery#queryRequest',
+      'query': query,
+      'timeoutMs': timeout,
+      'useLegacySql': use_legacy_sql,
+      'parameterMode': 'NAMED',
+      'queryParameters': []
+  }
+  request = client.jobs().query(projectId=project_id, body=body)
+  response = request.execute(num_retries=_REQUEST_RETRIES)
+
+  if response.get('errors'):
+    return False, []
+
+  if response.get('totalRows') == '0':
+    return True, []
+
+  if (not response.get('jobComplete') or not response.get('schema') or
+      not response.get('rows')):
+    return False, []
+
+  return True, _RowsResponseToDicts(response['schema']['fields'],
+                                    response['rows'])
+
+
 def ReportEventsToBigquery(events_and_ids, project_id, dataset_id, table_id):
   """Reports the given events to the dataset/table.
 
   Args:
-    ([(protobuf, str)]) events_and_ids: List of tuples containing the events to
+    events_and_ids ([(protobuf, str)]): List of tuples containing the events to
         be inserted and the insert ids associated with that insert.
-    (str) project_id: Project Id in google cloud.
-    (str) dataset_id: Dataset Id in Bigquery.
-    (str) table_id: Table Id in Bigquery.
+    project_id (str): Project Id in google cloud.
+    dataset_id (str): Dataset Id in Bigquery.
+    table_id (str): Table Id in Bigquery.
 
   Returns:
     ([str]): List of errors or None.
@@ -70,6 +191,6 @@ def ReportEventsToBigquery(events_and_ids, project_id, dataset_id, table_id):
           insert_id
   } for event, insert_id in events_and_ids]
 
-  response = _InsertRequest(_CreateBigqueryClient(), project_id, dataset_id,
-                            table_id, rows)
+  response = InsertRequest(_CreateBigqueryClient(), project_id, dataset_id,
+                           table_id, rows)
   return response.get('insertErrors')
