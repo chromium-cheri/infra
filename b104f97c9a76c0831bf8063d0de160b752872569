@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61328acb_b560ad9a",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-12T16:57:56Z",
+      "side": 1,
+      "message": "It seems that we used to follow the format \"idx (int)\". Would you mind sharing more details about how we come to this new format?",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "b104f97c9a76c0831bf8063d0de160b752872569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0adb39bd_49d1ba1c",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-12T16:57:56Z",
+      "side": 1,
+      "message": "nit: make it a dict",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 10
+      },
+      "revId": "b104f97c9a76c0831bf8063d0de160b752872569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9d46919_1fddd5a7",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-12T16:57:56Z",
+      "side": 1,
+      "message": "what if the value is null?",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "b104f97c9a76c0831bf8063d0de160b752872569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d789b03_dfea3227",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-12T16:57:56Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 22
+      },
+      "revId": "b104f97c9a76c0831bf8063d0de160b752872569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a98470b_f06199b1",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-12T16:57:56Z",
+      "side": 1,
+      "message": "Unknown?",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 13
+      },
+      "revId": "b104f97c9a76c0831bf8063d0de160b752872569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9330007e_e4fd8b7c",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-12T16:57:56Z",
+      "side": 1,
+      "message": "\" -\u003e \u0027",
+      "range": {
+        "startLine": 133,
+        "startChar": 23,
+        "endLine": 133,
+        "endChar": 24
+      },
+      "revId": "b104f97c9a76c0831bf8063d0de160b752872569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5050e929_2988bc41",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-12T16:57:56Z",
+      "side": 1,
+      "message": "Curious, what\u0027s this for? are there other modes?",
+      "range": {
+        "startLine": 133,
+        "startChar": 24,
+        "endLine": 133,
+        "endChar": 29
+      },
+      "revId": "b104f97c9a76c0831bf8063d0de160b752872569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00348ff3_503feef2",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-12T16:57:56Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 16
+      },
+      "revId": "b104f97c9a76c0831bf8063d0de160b752872569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b052798e_243e605e",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-12T16:57:56Z",
+      "side": 1,
+      "message": "the second one is not needed.",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 142,
+        "endChar": 68
+      },
+      "revId": "b104f97c9a76c0831bf8063d0de160b752872569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "909cea4f_4c05bd19",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-12T16:57:56Z",
+      "side": 1,
+      "message": "What if the query result is an empty list?",
+      "range": {
+        "startLine": 143,
+        "startChar": 36,
+        "endLine": 143,
+        "endChar": 60
+      },
+      "revId": "b104f97c9a76c0831bf8063d0de160b752872569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae899286_8de26188",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-12T16:57:56Z",
+      "side": 1,
+      "message": "A boolean or an error field seems better for the caller to tell whether it is successful or not.",
+      "range": {
+        "startLine": 144,
+        "startChar": 11,
+        "endLine": 144,
+        "endChar": 48
+      },
+      "revId": "b104f97c9a76c0831bf8063d0de160b752872569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fdbcbd8_dda30155",
+        "filename": "appengine/findit/services/test/bigquery_helper_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-12T16:57:56Z",
+      "side": 1,
+      "message": "assert the response.",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 65
+      },
+      "revId": "b104f97c9a76c0831bf8063d0de160b752872569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47990e3e_a761e6b5",
+        "filename": "appengine/findit/services/test/bigquery_helper_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-12T16:57:56Z",
+      "side": 1,
+      "message": "commented above",
+      "range": {
+        "startLine": 117,
+        "startChar": 27,
+        "endLine": 117,
+        "endChar": 64
+      },
+      "revId": "b104f97c9a76c0831bf8063d0de160b752872569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
