@@ -19,6 +19,8 @@ import os
 import time
 import uuid
 
+from time import mktime
+
 from google.appengine.api import app_identity
 from google.appengine.api import images
 from third_party import cloudstorage
@@ -57,6 +59,7 @@ ISSUEUPDATE_TABLE_NAME = 'IssueUpdate'
 ISSUEFORMERLOCATIONS_TABLE_NAME = 'IssueFormerLocations'
 REINDEXQUEUE_TABLE_NAME = 'ReindexQueue'
 LOCALIDCOUNTER_TABLE_NAME = 'LocalIDCounter'
+LABELDEF_TABLE_NAME = 'LabelDef'
 
 ISSUE_COLS = [
     'id', 'project_id', 'local_id', 'status_id', 'owner_id', 'reporter_id',
@@ -94,6 +97,8 @@ ISSUEUPDATE_COLS = [
     'added_user_id', 'removed_user_id', 'custom_field_name']
 ISSUEFORMERLOCATIONS_COLS = ['issue_id', 'project_id', 'local_id']
 REINDEXQUEUE_COLS = ['issue_id', 'created']
+LABELDEF_COLS = ['id', 'project_id', 'label', 'rank', 'docstring',
+    'deprecated']
 
 CHUNK_SIZE = 1000
 
@@ -375,6 +380,9 @@ class IssueService(object):
 
     # Tables for generating sequences of local IDs.
     self.localidcounter_tbl = sql.SQLTableManager(LOCALIDCOUNTER_TABLE_NAME)
+
+    # Tables for fetching permissions for charts.
+    self.labeldef_tbl = sql.SQLTableManager(LABELDEF_TABLE_NAME)
 
     # Like a dictionary {(project_id, local_id): issue_id}
     # Use value centric cache here because we cannot store a tuple in the
@@ -1640,6 +1648,79 @@ class IssueService(object):
         cnxn, issues, user_service, self, self._config_service)
 
     return moved_back_iids
+
+  def QueryIssueSnapshots(self, cnxn, day, effective_ids, mr):
+    """Queries historical issue counts for one point in time."""
+    timestamp = int(mktime(day.timetuple()))
+    effective_ids_str = ', '.join([str(user_id) for user_id in effective_ids])
+
+    project_restricted_labels = self.labeldef_tbl.Select(cnxn,
+      cols=[LABELDEF_COLS[0], LABELDEF_COLS[2]], # Columns ['id', 'label']
+      where=[
+        ('LOWER(label) LIKE %s', ['restrict-view-%']),
+        ('project_id = %s', [mr.project.project_id]),
+      ])
+
+    all_restricted_label_ids = [str(x[0]) for x in project_restricted_labels]
+    users_restricted_label_ids = []
+
+    # Build up `users_restricted_label_ids` based on permissions.
+    for user_id in effective_ids:
+
+      # TODO(CL): When will these be returned?
+      #   Should we blend them into the label perms?
+      extra_perms = permissions.GetExtraPerms(mr.project, user_id)
+      if extra_perms:
+        import sys
+        sys.exit(extra_perms)
+
+      for label_id, label in project_restricted_labels:
+        perm_name = label[len('restrict-view-'):]
+        if mr.perms.HasPerm(perm_name, user_id, mr.project):
+          users_restricted_label_ids.append(str(label_id))
+
+    # TODO(CL) Add query params from list page
+    # TODO(CL): Disable permissions checking for project owners
+    #   (wouldn't they have all perms anyway?)
+    # TODO(CL): Handle case where there are issues with no labels
+    # TODO(CL): Can we do this with existing classes instead of writing raw SQL?
+    cursor = cnxn.Execute('''
+      SELECT l.label, COUNT(l.id)
+      FROM IssueSnapshot snap
+      LEFT JOIN IssueSnapshot2Label is2l ON snap.id = is2l.issuesnapshot_id
+      LEFT JOIN LabelDef l ON is2l.label_id = l.id
+      LEFT JOIN IssueSnapshot2Cc AS is2cc ON snap.id = is2cc.issuesnapshot_id
+        AND is2cc.cc_id IN (%s)
+      LEFT JOIN IssueSnapshot2Label AS unfulfilled_restriction
+        ON snap.id = unfulfilled_restriction.issuesnapshot_id
+        AND unfulfilled_restriction.label_id IN (%s)
+        AND unfulfilled_restriction.label_id NOT IN (%s)
+      WHERE
+        snap.period_start <= %s
+        AND snap.period_end > %s
+        AND snap.project_id = %s
+        -- Permissions
+        AND (
+          snap.reporter_id in (%s)
+          OR snap.owner_id in (%s)
+          OR is2cc.cc_id IS NOT NULL
+          OR unfulfilled_restriction.label_id IS NULL
+        )
+      GROUP BY l.label
+    ''', [
+      effective_ids_str,
+      ', '.join(all_restricted_label_ids),
+      ', '.join(users_restricted_label_ids),
+      timestamp,
+      timestamp,
+      mr.project.project_id,
+      effective_ids_str,
+      effective_ids_str,
+    ])
+
+    result = cursor.fetchall()
+    cursor.close()
+    return result
 
   def ExpungeFormerLocations(self, cnxn, project_id):
     """Delete history of issues that were in this project but moved out."""
