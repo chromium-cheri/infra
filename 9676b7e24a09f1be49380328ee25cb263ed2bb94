@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ca0cabb9_ebcf667e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-12T18:52:40Z",
+      "side": 1,
+      "message": "The fileBug function already checks for a duplicate, so it should not spam monorail even if we run it multiple times, however we can\u0027t do the same with email, so I only set NotificationsSent to true when the email function completes successfully (it will run even if the rule decides not to send email).\n\nDoes this approach seem too confusing? If so, I\u0027ll look into other possible solutions.",
+      "parentUuid": "2402207c_f00127fa",
+      "range": {
+        "startLine": 67,
+        "startChar": 98,
+        "endLine": 67,
+        "endChar": 115
+      },
+      "revId": "9676b7e24a09f1be49380328ee25cb263ed2bb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f163349_d1b4e4c0",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-12T18:41:28Z",
       "side": 1,
       "message": "Should we also set NotificationsSent to true here if no errBug?",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 19
+      },
+      "revId": "9676b7e24a09f1be49380328ee25cb263ed2bb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49adfb8b_e2444e9d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-12T18:52:40Z",
+      "side": 1,
+      "message": "see above",
+      "parentUuid": "8f163349_d1b4e4c0",
       "range": {
         "startLine": 70,
         "startChar": 5,
