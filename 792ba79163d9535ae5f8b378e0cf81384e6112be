@@ -22,6 +22,30 @@
       "revId": "792ba79163d9535ae5f8b378e0cf81384e6112be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4ff415a_e89a92da",
+        "filename": "infra/tools/bot_setup/start/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-02-12T23:21:00Z",
+      "side": 1,
+      "message": "It is a part of the image, so I guess never?",
+      "parentUuid": "ee91eef6_5bd89a5a",
+      "range": {
+        "startLine": 76,
+        "startChar": 14,
+        "endLine": 76,
+        "endChar": 48
+      },
+      "revId": "792ba79163d9535ae5f8b378e0cf81384e6112be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
