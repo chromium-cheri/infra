@@ -16,6 +16,24 @@
       "revId": "fda30019fc2f23e5916544a5fed48183d80034ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92765f7b_d9f21292",
+        "filename": "appengine/monorail/tools/ml/trainer/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-12T19:00:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d61d8d5_1bf1d4e9",
+      "revId": "fda30019fc2f23e5916544a5fed48183d80034ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
