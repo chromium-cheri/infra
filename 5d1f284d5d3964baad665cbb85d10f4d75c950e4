@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ea29b727_af8d61d4",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-13T18:58:40Z",
+      "side": 1,
+      "message": "I\u0027ve changed it to operate on one row at a time. If this turns out to be a bottle-neck, we can process the rows in parallel.",
+      "parentUuid": "35599037_fcc63b38",
+      "range": {
+        "startLine": 77,
+        "startChar": 42,
+        "endLine": 77,
+        "endChar": 76
+      },
+      "revId": "5d1f284d5d3964baad665cbb85d10f4d75c950e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b135ec8_97301238",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 4
@@ -41,6 +65,53 @@
         "startChar": 3,
         "endLine": 104,
         "endChar": 25
+      },
+      "revId": "5d1f284d5d3964baad665cbb85d10f4d75c950e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4653e3c_aff37ea2",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-13T18:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b135ec8_97301238",
+      "range": {
+        "startLine": 104,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 25
+      },
+      "revId": "5d1f284d5d3964baad665cbb85d10f4d75c950e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21e97ab4_bb20c018",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-13T18:58:40Z",
+      "side": 1,
+      "message": "also updated this to match the new pattern of returning boolean success \u0026 logging errors.",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 74
       },
       "revId": "5d1f284d5d3964baad665cbb85d10f4d75c950e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -71,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "9b3e9907_46fc4709",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-13T18:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca659b76_c8c5ba2a",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 12
+      },
+      "revId": "5d1f284d5d3964baad665cbb85d10f4d75c950e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb5522d9_3510656d",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 4
@@ -94,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "4f202b73_b71ef075",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-13T18:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb5522d9_3510656d",
+      "range": {
+        "startLine": 158,
+        "startChar": 5,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "5d1f284d5d3964baad665cbb85d10f4d75c950e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "daaf9816_579d5ade",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 4
@@ -110,6 +229,53 @@
         "startChar": 4,
         "endLine": 166,
         "endChar": 20
+      },
+      "revId": "5d1f284d5d3964baad665cbb85d10f4d75c950e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17cee95a_dc4eb1ac",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-13T18:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daaf9816_579d5ade",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 20
+      },
+      "revId": "5d1f284d5d3964baad665cbb85d10f4d75c950e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f6407ed_655aa7dc",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-13T18:58:40Z",
+      "side": 1,
+      "message": "also updated this to match the new pattern of returning boolean success \u0026 logging errors.",
+      "range": {
+        "startLine": 183,
+        "startChar": 3,
+        "endLine": 183,
+        "endChar": 35
       },
       "revId": "5d1f284d5d3964baad665cbb85d10f4d75c950e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
