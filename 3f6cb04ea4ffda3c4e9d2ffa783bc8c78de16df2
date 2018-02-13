@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91b7a6cb_39e5b5ab",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-13T21:41:21Z",
+      "side": 1,
+      "message": "IIUC, this will cover other cases like commenting on Gerrit, right?\n\nnit: NotificationsSent -\u003e Notified or Alerted\n\nCould we also merge IssueID and NotificationComponents so that they are only relevant to specific audit rule and/or notifier?",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 28
+      },
+      "revId": "3f6cb04ea4ffda3c4e9d2ffa783bc8c78de16df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
