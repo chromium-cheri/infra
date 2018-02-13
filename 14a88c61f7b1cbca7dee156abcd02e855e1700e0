@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0221c024_9324248c",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-13T19:22:02Z",
+      "side": 1,
+      "message": "I just realized something, MAX_INT on the GAE server running this code is potentially not equal to MAX_INT on the server running the Cloud SQL instance. I think this might be better hard-coded as a settings value.",
+      "revId": "14a88c61f7b1cbca7dee156abcd02e855e1700e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
