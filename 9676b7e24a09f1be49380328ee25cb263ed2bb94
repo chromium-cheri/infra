@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2be7d8ea_ece9d0f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-13T18:18:37Z",
+      "side": 1,
+      "message": "I had planned to do it in a separate CL, but I agree it\u0027s better to do it all at once. Done",
+      "parentUuid": "e1f4a998_410cb52f",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "9676b7e24a09f1be49380328ee25cb263ed2bb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5c45798_4caf293d",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-13T01:09:23Z",
       "side": 1,
       "message": "What if there are other actions required like commenting on the Gerrit codereview? How could we extend to support more alert types?",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 22
+      },
+      "revId": "9676b7e24a09f1be49380328ee25cb263ed2bb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beee335c_1ca12cd1",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-13T18:18:37Z",
+      "side": 1,
+      "message": "Yeah, this sounds like an issue.\n\nI have removed the boolean flags in favor of your suggestion to make AccountRules have a list of notification functions.\n\nThe RuleResult will still need to grow if we want to add support for other notifications that need more fields than {RuleName, Message, Recipients, Subject} But simply adding new Notification Functions that can work with this data wouldn\u0027t need to change the model.",
+      "parentUuid": "d5c45798_4caf293d",
       "range": {
         "startLine": 144,
         "startChar": 1,
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "690f92e6_510b8385",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-13T18:18:37Z",
+      "side": 1,
+      "message": "Never mind, I have change the approach, could you look at the latest patch?",
+      "parentUuid": "27f85bb8_91e4d97e",
+      "range": {
+        "startLine": 67,
+        "startChar": 98,
+        "endLine": 67,
+        "endChar": 115
+      },
+      "revId": "9676b7e24a09f1be49380328ee25cb263ed2bb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f163349_d1b4e4c0",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
         "patchSetId": 2
@@ -177,6 +249,30 @@
       "writtenOn": "2018-02-13T01:09:23Z",
       "side": 1,
       "message": "How about adding customized alerts here as a func, and let the function decide whether to file bug, comment bug, or send email instead?\n\nIt\u0027s still good to provide the shared part on file/comment bug or send email.",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "9676b7e24a09f1be49380328ee25cb263ed2bb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9065da6c_a113019e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-13T18:18:37Z",
+      "side": 1,
+      "message": "Excellent Idea. Done.",
+      "parentUuid": "f43d96ee_5af8ad4f",
       "range": {
         "startLine": 66,
         "startChar": 3,
