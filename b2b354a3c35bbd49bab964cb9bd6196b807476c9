@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6c3e358_d03a170f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-13T19:27:53Z",
+      "side": 1,
+      "message": "Will we send an email for each violated rule? Could it be more flexible for the notifier to decide the recipients and the subject instead of the rule?\n\nI\u0027d suggest talking to release eng on this to collect their requirement.",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 24
+      },
+      "revId": "b2b354a3c35bbd49bab964cb9bd6196b807476c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "304c7662_91594a5d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-13T19:27:53Z",
+      "side": 1,
+      "message": "There could be multiple bug ids in the BUG: field. It seems pretty common.",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "b2b354a3c35bbd49bab964cb9bd6196b807476c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b05b7318_115ca88f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-13T19:27:53Z",
+      "side": 1,
+      "message": "Nit: alerted? I thought that was the term we used in the presentation.",
+      "range": {
+        "startLine": 70,
+        "startChar": 98,
+        "endLine": 70,
+        "endChar": 115
+      },
+      "revId": "b2b354a3c35bbd49bab964cb9bd6196b807476c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e369499_94d05aa2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-13T19:27:53Z",
+      "side": 1,
+      "message": "If we have only one func to deal with all reporting/notification/etc, the complexity here is reduced.",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 3
+      },
+      "revId": "b2b354a3c35bbd49bab964cb9bd6196b807476c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99acc853_11a4c9e7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-13T19:27:53Z",
+      "side": 1,
+      "message": "Is it the from address of the email?",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "b2b354a3c35bbd49bab964cb9bd6196b807476c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32e87d4a_8143d78d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-13T19:27:53Z",
+      "side": 1,
+      "message": "How about doing the change one by one? Especially we need to talk to release eng on this change.\nI\u0027d suggest leave this out of the CL.",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 27
+      },
+      "revId": "b2b354a3c35bbd49bab964cb9bd6196b807476c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4474ad8_d1503224",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-13T19:27:53Z",
+      "side": 1,
+      "message": "Could we make it simpler to have just one notifier and the notifier could do all kinds of notifications within itself?",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 41
+      },
+      "revId": "b2b354a3c35bbd49bab964cb9bd6196b807476c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

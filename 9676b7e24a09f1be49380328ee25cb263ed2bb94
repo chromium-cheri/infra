@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "bb2c3cd2_dc3dfa33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-13T19:27:53Z",
+      "side": 1,
+      "message": "It\u0027s good to separate them, but seems better to mention that as a follow-up step.",
+      "parentUuid": "2be7d8ea_ece9d0f2",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "9676b7e24a09f1be49380328ee25cb263ed2bb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5c45798_4caf293d",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Yeah, this sounds like an issue.\n\nI have removed the boolean flags in favor of your suggestion to make AccountRules have a list of notification functions.\n\nThe RuleResult will still need to grow if we want to add support for other notifications that need more fields than {RuleName, Message, Recipients, Subject} But simply adding new Notification Functions that can work with this data wouldn\u0027t need to change the model.",
       "parentUuid": "d5c45798_4caf293d",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 22
+      },
+      "revId": "9676b7e24a09f1be49380328ee25cb263ed2bb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb4e8686_459cf9e6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-13T19:27:53Z",
+      "side": 1,
+      "message": "Is it possible to make RuleResult know nothing about how to send alert with what info? IMO, that is a business of the customized alert itself?",
+      "parentUuid": "beee335c_1ca12cd1",
       "range": {
         "startLine": 144,
         "startChar": 1,
