@@ -9,8 +9,11 @@ It has functions to:
   * Get information for given revisions.
 """
 
+import datetime
+
 from common.findit_http_client import FinditHttpClient
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
+from libs import time_util
 from services.parameters import CLKey
 from services.parameters import DictOfCLKeys
 
@@ -69,8 +72,8 @@ def GetCLInfo(revisions):
     change_log = git_repo.GetChangeLog(revision)
     if change_log:
       cls[revision]['commit_position'] = (change_log.commit_position)
-      cls[revision]['url'] = (change_log.code_review_url or
-                              change_log.commit_url)
+      cls[revision]['url'] = (
+          change_log.code_review_url or change_log.commit_url)
       cls[revision]['author'] = change_log.author.email
   return cls
 
@@ -82,3 +85,23 @@ def GetCLKeysFromCLInfo(cl_info):
     cl_keys[revision] = CLKey(
         repo_name=info['repo_name'], revision=info['revision'])
   return cl_keys
+
+
+def GetCommitsInLastHour(repo_url):
+  """Gets the number of commits that landed in the last hour
+
+  Args:
+    repo_url (str): Url to the repo.
+
+  Returns:
+    An integer representing the number of commits that landed in the last
+    hour.
+  """
+  results = []
+  cutoff = time_util.GetUTCNow() - datetime.timedelta(hours=1)
+  git_repo = CachedGitilesRepository(FinditHttpClient(), repo_url)
+  logs = git_repo.GetNChangeLogs('master', 10)
+  for log in logs:
+    if log.committer.time > cutoff:
+      results.append(log)
+  return len(results)
