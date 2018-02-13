@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io/ioutil"
 	"net/http"
+	"strconv"
 
 	"golang.org/x/net/context"
 
@@ -161,5 +162,70 @@ func analyzeHandler(ctx *router.Context) {
 		}
 	}
 	logging.Infof(c, "[frontend] Successfully completed analyze")
+	w.WriteHeader(http.StatusOK)
+}
+
+func runPageHandler(ctx *router.Context) {
+	c, w, p := ctx.Context, ctx.Writer, ctx.Params
+	// TODO(qyearsley): Get ctx.Request and call
+	// defer r.Body.Close(). Right now this does
+	// not work with the test double Request.
+	idParam := p.ByName("runId")
+	var runID int64
+	var err error
+	if runID, err = strconv.ParseInt(idParam, 10, 64); err != nil {
+		http.Error(w, "failed to parse run ID", 400)
+		return
+	}
+
+	request := &track.AnalyzeRequest{ID: runID}
+	if err = ds.Get(c, request); err != nil {
+		http.Error(w, "failed to get AnalyzeRequest", 404)
+		return
+	}
+
+	requestKey := ds.KeyForObj(c, request)
+	requestResult := &track.AnalyzeRequestResult{ID: 1, Parent: requestKey}
+	if err = ds.Get(c, requestResult); err != nil {
+		http.Error(w, "failed to get AnalyzeRequestResult", 500)
+		return
+	}
+
+	workflowRun := &track.WorkflowRun{ID: 1, Parent: requestKey}
+	if err = ds.Get(c, workflowRun); err != nil {
+		http.Error(w, "failed to get WorkflowRun", 500)
+		return
+	}
+
+	var functionRuns []*track.FunctionRun
+	functionRuns, err = getFunctionRunsForWorkflowRun(c, workflowRun)
+	if err != nil {
+		http.Error(w, "failed to get FunctionRun(s)", 500)
+		return
+	}
+
+	var workerRuns []*track.WorkerRun
+	for _, f := range functionRuns {
+		functionRunKey := ds.KeyForObj(c, f)
+		for _, w := range f.Workers {
+			workerRuns = append(workerRuns, &track.WorkerRun{ID: w, Parent: functionRunKey})
+		}
+	}
+	if err = ds.Get(c, workerRuns); err != nil {
+		http.Error(w, "failed to get WorkerRun(s)", 500)
+		return
+	}
+	workerRunMap := map[string]*track.WorkerRun{}
+	for _, workerRun := range workerRuns {
+		workerRunMap[workerRun.ID] = workerRun
+	}
+
+	templates.MustRender(c, w, "pages/run.html", map[string]interface{}{
+		"RunId":          runID,
+		"AnalyzeRequest": request,
+		"WorkflowRun":    workflowRun,
+		"FunctionRuns":   functionRuns,
+		"WorkerRunMap":   workerRunMap,
+	})
 	w.WriteHeader(http.StatusOK)
 }

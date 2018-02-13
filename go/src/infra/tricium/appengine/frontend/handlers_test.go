@@ -5,17 +5,24 @@
 package frontend
 
 import (
+	"io/ioutil"
 	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"testing"
 
+	//ds "go.chromium.org/gae/service/datastore"
+
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/server/router"
+
+	trit "infra/tricium/appengine/common/testing"
 )
 
 func TestFormRequests(t *testing.T) {
 	Convey("Test Environment", t, func() {
 		project := "test-project"
-		gitref := "ref/test"
+		gitRef := "ref/test"
 		paths := []string{
 			"README.md",
 			"README2.md",
@@ -26,12 +33,12 @@ func TestFormRequests(t *testing.T) {
 
 			Convey("Is successfully parsed when complete", func() {
 				v.Set("Project", project)
-				v.Set("GitRef", gitref)
+				v.Set("GitRef", gitRef)
 				v["Path[]"] = paths
 				sr, err := parseRequestForm(&http.Request{Form: v})
 				So(err, ShouldBeNil)
 				So(sr.Project, ShouldEqual, project)
-				So(sr.GitRef, ShouldEqual, gitref)
+				So(sr.GitRef, ShouldEqual, gitRef)
 				So(len(sr.Paths), ShouldEqual, len(paths))
 				for k, p := range paths {
 					So(sr.Paths[k], ShouldEqual, p)
@@ -39,7 +46,7 @@ func TestFormRequests(t *testing.T) {
 			})
 
 			Convey("Fails with missing project", func() {
-				v.Set("GitRef", gitref)
+				v.Set("GitRef", gitRef)
 				v["Path[]"] = paths
 				_, err := parseRequestForm(&http.Request{Form: v})
 				So(err, ShouldNotBeNil)
@@ -54,10 +61,51 @@ func TestFormRequests(t *testing.T) {
 
 			Convey("Fails with missing paths", func() {
 				v.Set("Project", project)
-				v.Set("GitRef", gitref)
+				v.Set("GitRef", gitRef)
 				_, err := parseRequestForm(&http.Request{Form: v})
 				So(err, ShouldNotBeNil)
 			})
 		})
+	})
+}
+
+func TestRunPageHandler(t *testing.T) {
+	Convey("Test Environment", t, func() {
+
+		tt := &trit.Testing{}
+		ctx := tt.Context()
+
+		Convey("Invalid run ID", func() {
+			w := httptest.NewRecorder()
+			routerContext := &router.Context{
+				Context: ctx,
+				Writer:  w,
+				Request: trit.MakeGetRequest(),
+				Params:  trit.MakeParams("runId", "abc"),
+			}
+			runPageHandler(routerContext)
+			r, err := ioutil.ReadAll(w.Body)
+			So(err, ShouldBeNil)
+			body := string(r)
+			So(w.Code, ShouldEqual, 400)
+			So(body, ShouldContainSubstring, "failed to parse run ID")
+		})
+
+		Convey("Request not found", func() {
+			w := httptest.NewRecorder()
+			routerContext := &router.Context{
+				Context: ctx,
+				Writer:  w,
+				Request: trit.MakeGetRequest(),
+				Params:  trit.MakeParams("runId", "1234"),
+			}
+			runPageHandler(routerContext)
+			r, err := ioutil.ReadAll(w.Body)
+			So(err, ShouldBeNil)
+			body := string(r)
+			So(w.Code, ShouldEqual, 404)
+			So(body, ShouldContainSubstring, "failed to get AnalyzeRequest")
+		})
+
 	})
 }
