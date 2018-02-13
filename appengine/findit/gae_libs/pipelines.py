@@ -91,13 +91,18 @@
       self.Complete(...)
 """
 
+import copy
 import logging
 import types
+
+from google.appengine.api import taskqueue
+from google.appengine.ext import ndb
 
 import pipeline as pipeline
 from pipeline import handlers as pipeline_handlers
 from pipeline import status_ui as pipeline_status_ui
 
+from gae_libs import token
 from libs.structured_object import StructuredObject
 
 _UNDEFINED_TYPE = object()
@@ -294,32 +299,96 @@ class GeneratorPipeline(BasePipeline):
         break
 
 
-class AsynchronousPipeline(BasePipeline):
-  """Base class for asynchronous pipelines waiting for external dependencies.
+class _AEPipelineCallbackInfo(ndb.Model):
+  parameters = ndb.PickleProperty()
 
-  Subclass should use the function `Complete` to report the pipeline output.
-  """
+  @classmethod
+  def GetOrCreate(cls, key):
+    ndb_key = ndb.Key(cls, key)
+    return ndb_key.get() or cls(key=ndb_key, parameters={})
+
+
+class AsynchronousPipeline(BasePipeline):
+  """Base class for asynchronous pipelines waiting for external dependencies."""
   async = True
+
+  def SaveCallbackParameters(self, parameters):
+    """Saves the parameters for next callback execution."""
+    assert isinstance(parameters, dict), 'Callback parameters must be a dict.'
+    callback_info = _AEPipelineCallbackInfo.GetOrCreate(self.pipeline_id)
+    callback_info.parameters = parameters
+    callback.put()
+
+  def GetCallbackParameters(self):
+    """Returns a copy of the saved parameters."""
+    callback_info = _AEPipelineCallbackInfo.GetOrCreate(self.pipeline_id)
+    return copy.deepcopy(callback_info.parameters)
 
   def CallbackImpl(self, arg, parameters):
     """This function is called upon an callback from external dependency.
 
     Args:
       arg (input_type): The input of the pipeline.
-      parameters (dict): A mapping from names to string values of additional
-          parameters.
+      parameters (dict): A mapping from names to string values of the saved
+          parameters by function `SaveCallbackParameters`.
+
+    Returns:
+      A tuple (error, completed, result).
+      error (str): If not None, an error occurred and the callback should retry.
+      completed (bool): If True, the callback makes the pipeline completed.
+      result (output_type): If completed, this is set as the pipeline output.
     """
     raise NotImplementedError()
 
-  def Complete(self, result):
-    if result and not isinstance(result, self.output_type):
-      self.abort('Expected output of type %s, but got %s' %
-                 (self.output_type.__name__, type(result).__name__))
-      return
-    self.complete(_ConvertToPipelineOutput(result))
+  def TimeoutSeconds(self):
+    """Returns seconds to abort the pipeline if no timely callback.
+
+    Any non-positive value is deemed as no timeout. (Default is no timeout.)
+    A grace period of 5 minutes will be added upon the returned value.
+    """
+    return 0
+
+  def OnTimeout(self, arg, parameters):
+    """This function is called upon timeout without timely callback.
+
+    Args:
+      arg (input_type): The input of the pipeline.
+      parameters (dict): A mapping from names to string values of the saved
+          parameters.
+    """
+    pass
+
+  def ScheduleCallbackTask(self, name=None, countdown=None, parameters=None):
+    """Schedules a task to run the callback in the same target and queue.
+
+    Use a unique task name to ensure an idempotent callback.
+
+    Args:
+      task_name (str): The task name to ensure only one task is scheduled.
+      countdown (int): The seconds to delay the execution of the task.
+      parameters (dict): Additional parameters to pass over to the callback. The
+        name "_pipeline-timeout_" is reserved or internal usage.
+    """
+    callback_task = self.get_callback_task(
+        name=name,
+        target=self.target,  # Run at the same target/version as the pipeline.
+        params=parameters,
+        countdown=countdown)
+    try:
+      callback_task.add(queue_name=self.queue_name)  # Run in the same queue.
+    except (taskqueue.TombstonedTaskError, taskqueue.TaskAlreadyExistsError):
+      logging.warning('Duplicate callback task: %s', name)
 
   def run(self, *args, **kwargs):
     self._LogStatusPath()
+    timeout_seconds = self.TimeoutSeconds()
+    if timeout_seconds > 0:
+      # Schedule an internal timeout callback task to clean up.
+      self.ScheduleCallbackTask(name='timeout-callback-%s' % self.pipeline_id,
+                                countdown=timeout_seconds + 60*5,
+                                parameters={
+                                    '_pipeline-timeout_': '1',
+                                })
     arg = _ConvertPipelineParametersToInputObject(self.input_type, args, kwargs)
     result = self.RunImpl(arg)
     if result is not None:
@@ -327,7 +396,54 @@ class AsynchronousPipeline(BasePipeline):
                       self.__class__.__name__,
                       type(result).__name__)
 
-  def callback(self, **additional_parameters):
-    arg = _ConvertPipelineParametersToInputObject(self.input_type, self.args,
-                                                  self.kwargs)
-    return self.CallbackImpl(arg, additional_parameters)
+  def OnFinalized(self, _arg):
+    if self.TimeoutSeconds() > 0:
+      try:
+        taskqueue.Queue(self.queue_name).delete_tasks_by_name(
+            ['timeout-callback-%s' % self.pipeline_id])
+      except taskqueue.BadTaskStateError as e:
+        # If the timeout callback task is executed, this could happen.
+        logging.warning('Could not delete timeout callback task: %s', e.message)
+        pass
+
+  def _FillOutput(self, result):
+    """Marks the pipeline as complete with the given result."""
+    if result and not isinstance(result, self.output_type):
+      self.abort('Expected output of type %s, but got %s' %
+                 (self.output_type.__name__, type(result).__name__))
+      return
+    self.complete(_ConvertToPipelineOutput(result))
+
+  def callback(self, **external_parameters):
+    callback_info = _AEPipelineCallbackInfo.GetOrCreate(self.pipeline_id)
+    if self.has_finalized:
+      return
+
+    arg = _ConvertPipelineParametersToInputObject(
+        self.input_type, self.args, self.kwargs)
+    timeouted = external_parameters.pop('_pipeline-timeout_', '') == '1'
+    parameters = copy.deepcopy(callback_info.parameters)
+    if timeouted:
+      self.OnTimeout(arg, parameters)
+      self.abort('Timeout after %d seconds' % self.TimeoutSeconds())
+    else:
+      parameters.update(external_parameters)
+      error, completed, result = self.CallbackImpl(arg, parameters)
+      if error:  # Retry upon errors. Pipeline framework has 5 tries by default.
+        return 500, 'plain/text', error
+      elif completed:  # No error and completed, fill output.
+        self._FillOutput(result)
+
+
+class PubSubCallbackPipeline(AsynchronousPipeline):
+  """ Base class for asynchronous pipelines waiting for callback from PubSub.
+  """
+  auth_scope = None  # The scope of the token to authenticate PubSub callbacks.
+  user_id = None # The user who will push PubSub callback notifications.
+
+  def GetCallbackUserData(self):
+    return { 'pipeline_id': self.pipeline_id }
+
+  def GetCallbackAuthToken(self):
+    return token.GenerateAuthToken(
+        auth_scope, user_id, action_id=self.pipeline_id)

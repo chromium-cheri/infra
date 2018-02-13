@@ -674,6 +674,24 @@ def _GetUpdatedParams(params, **kwargs):
   return new_params
 
 
+def OnTryJobStateChanged(try_job_id, build):
+  """Updates TryJobData entity with new build state.
+
+  Args:
+    try_job_id (str): The build id of the try job.
+    build (buildbucket_client.BuildbucketBuild): The up-to-date build info.
+
+  Returns:
+    CompileTryJobResult if the try job has completed; otherwise None.
+  """
+  pass # TODO: add the actual code to call other function below.
+
+
+def OnTryJobTimeout(try_job_id):
+  """Updates TryJobData entity when try job doesn't complete in time."""
+  pass # TODO: add the actual code.
+
+
 def OnGetTryJobError(params, try_job_data, build, error):
   if params['error_count'] < params['max_error_times']:
     error_count = params['error_count'] + 1
