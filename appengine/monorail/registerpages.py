@@ -14,6 +14,7 @@ import settings
 from features import autolink
 from features import dateaction
 from features import banspammer
+from features import burndown
 from features import hotlistcreate
 from features import hotlistdetails
 from features import hotlistissues
@@ -217,7 +218,7 @@ class ServletRegistry(object):
         urls.COMPONENT_DATA_EXPORT_CRON:
           componentexport.ComponentTrainingDataExport,
         urls.COMPONENT_DATA_EXPORT_TASK:
-          componentexport.ComponentTrainingDataExportTask
+          componentexport.ComponentTrainingDataExportTask,
         })
 
     self._SetupProjectServlets({
@@ -261,6 +262,7 @@ class ServletRegistry(object):
         urls.ISSUE_IMPORT: issueimport.IssueImport,
         urls.SPAM_MODERATION_QUEUE: spam.ModerationQueue,
         urls.ISSUE_RERANK_BLOCKED_ON: issuererank.IssueRerank,
+        urls.BURNDOWN_JSON_TEST_ENDPOINT: burndown.BurndownComponentQuery,
         })
 
     self._SetupUserServlets({
