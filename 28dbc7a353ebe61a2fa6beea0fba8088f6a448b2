@@ -22,6 +22,30 @@
       "revId": "28dbc7a353ebe61a2fa6beea0fba8088f6a448b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bd98ed3_5c937011",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-13T22:15:33Z",
+      "side": 1,
+      "message": "It\u0027s functional, but not accurate. I updated it.",
+      "parentUuid": "586fffea_2427f586",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 47
+      },
+      "revId": "28dbc7a353ebe61a2fa6beea0fba8088f6a448b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
