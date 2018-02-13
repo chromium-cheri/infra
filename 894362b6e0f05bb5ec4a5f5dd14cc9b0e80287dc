@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d60ee1bf_fc2f7364",
+        "filename": "infra/services/cros_docker/__main__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-02-13T14:34:32Z",
+      "side": 1,
+      "message": "nit: might be helpful to include what devices is",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f181450_89e9953d",
+        "filename": "infra/services/cros_docker/__main__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-02-13T14:34:32Z",
+      "side": 1,
+      "message": "nit: s/dump/write/? dump to me implies that you\u0027re spitting out the contents of the file (a la objdump)",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47391030_946c5ae8",
+        "filename": "infra/services/cros_docker/containers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-02-13T14:34:32Z",
+      "side": 1,
+      "message": "Copyright 2018",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0b88344_dff70855",
+        "filename": "infra/services/cros_docker/containers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-02-13T14:34:32Z",
+      "side": 1,
+      "message": "What does self._device wind up being (and what does the hostname wind up being as a result)?",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad87c776_a0738292",
+        "filename": "infra/services/cros_docker/test/__main__test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-02-13T14:34:32Z",
+      "side": 1,
+      "message": "2018",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd0c90f7_44e52716",
+        "filename": "infra/services/cros_docker/test/__main__test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-02-13T14:34:32Z",
+      "side": 1,
+      "message": ":|\n\nHow practical would it be to split the non-main() bits out into a separate module?",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a352b63_f87cfbd9",
+        "filename": "infra/services/cros_docker/test/containers_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-02-13T14:34:32Z",
+      "side": 1,
+      "message": "Copyright 2018",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fee61fc3_5e02347d",
+        "filename": "infra/services/cros_docker/test/containers_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-02-13T14:34:32Z",
+      "side": 1,
+      "message": "nit: import modules rather than classes; i.e., this should be\n\n  from infra.services.swarm_docker.test import containers_test",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad6d10bb_a98e082f",
+        "filename": "infra/services/cros_docker/test/containers_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-02-13T14:34:32Z",
+      "side": 1,
+      "message": "TestCrosContainerDescriptor?",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
