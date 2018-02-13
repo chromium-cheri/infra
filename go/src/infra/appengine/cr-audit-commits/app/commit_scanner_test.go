@@ -75,8 +75,9 @@ func TestCommitScanner(t *testing.T) {
 				Rules: []RuleSet{AccountRules{
 					Account: "new@test.com",
 					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-						return &RuleResult{"Dummy rule", rulePassed, ""}
+						return &RuleResult{"Dummy rule", rulePassed, "", "", ""}
 					}},
+					NotificationFunctions: []NotificationFunc{fileBugForViolation},
 				}},
 			}
 			Convey("No revisions", func() {
@@ -182,8 +183,9 @@ func TestCommitScanner(t *testing.T) {
 				Rules: []RuleSet{AccountRules{
 					Account: "old@test.com",
 					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-						return &RuleResult{"Dummy rule", rulePassed, ""}
+						return &RuleResult{"Dummy rule", rulePassed, "", "", ""}
 					}},
+					NotificationFunctions: []NotificationFunc{fileBugForViolation},
 				}},
 			}
 			datastore.Put(ctx, &RepoState{
