@@ -7,19 +7,15 @@ package crauditcommits
 import (
 	"fmt"
 	"net/http"
-	"strings"
 
 	"golang.org/x/net/context"
 
 	ds "go.chromium.org/gae/service/datastore"
-	"go.chromium.org/gae/service/info"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
 	"go.chromium.org/luci/server/router"
-
-	"infra/monorail"
 )
 
 var (
@@ -35,8 +31,16 @@ var (
 	)
 )
 
-// ViolationNotifier is handler meant to notify about violation to audit
-// policies by filing bugs in monorail.
+// NotificationFunc is a type that needs to be implemented by functions intended
+// to notify about violations in rules.
+// The notification function is expected to determine whether a violation
+// exists based on the .Result field of the RelevantCommitObject passed to it,
+// and not just blindly send a notification.
+type NotificationFunc func(ctx context.Context, cfg *RepoConfig, rc *RelevantCommit, cs *Clients) error
+
+// ViolationNotifier is handler meant to notify about violations to audit
+// policies by calling *all* notification functions registered for a ruleSet
+// that matches a commit in the auditCompletedWithViolation status.
 //
 // Note that this is called directly by the commit auditor handler instead of
 // being an endpoint, as this reduces the latency between the detection of the
@@ -63,19 +67,35 @@ func ViolationNotifier(rc *router.Context) {
 
 	cfgk := ds.KeyForObj(ctx, repoState)
 
-	cq := ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", auditCompletedWithViolation).Eq("IssueID", 0)
+	cq := ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", auditCompletedWithViolation).Eq("NotificationsSent", false)
 	ds.Run(ctx, cq, func(rc *RelevantCommit) {
-		err := reportViolation(ctx, cfg, rc, cs)
-		if err == nil {
-			rc.NotificationsSent = true
-			ds.Put(ctx, rc)
-		} else {
-			logging.WithError(err).Errorf(ctx, "Failed to file bug for detected violation on %s.", cfg.LinkToCommit(rc.CommitHash))
-			NotificationFailures.Add(ctx, 1, "Violation", repo)
+		errors := []error{}
+		failCount := 0
+		for _, ruleSet := range cfg.Rules {
+			if ruleSet.MatchesRelevantCommit(rc) {
+				for _, notificationFunc := range ruleSet.(AccountRules).NotificationFunctions {
+					errors = append(errors, notificationFunc(ctx, cfg, rc, cs))
+				}
+			}
 		}
+		for _, e := range errors {
+			if e != nil {
+				logging.WithError(e).Errorf(ctx, "Failed notification for detected violation on %s.",
+					cfg.LinkToCommit(rc.CommitHash))
+				NotificationFailures.Add(ctx, 1, "Violation", repo)
+				failCount++
+			}
+		}
+		if failCount > 0 {
+			// Rather than retry, mark the audit as failed, as this will make a bug be filed for this.
+			rc.Status = auditFailed
+		} else {
+			rc.NotificationsSent = true
+		}
+		ds.Put(ctx, rc)
 	})
 
-	cq = ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", auditFailed).Eq("IssueID", 0)
+	cq = ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", auditFailed).Eq("NotificationsSent", false)
 	ds.Run(ctx, cq, func(rc *RelevantCommit) {
 		err := reportAuditFailure(ctx, cfg, rc, cs)
 
@@ -87,41 +107,6 @@ func ViolationNotifier(rc *router.Context) {
 			NotificationFailures.Add(ctx, 1, "AuditFailure", repo)
 		}
 	})
-}
-
-// reportViolation checks if the failure has already been reported to monorail
-// and files a new bug if it hasn't. If a bug already exists this function will
-// try to add a comment and associate it to the bug.
-func reportViolation(ctx context.Context, cfg *RepoConfig, rc *RelevantCommit, cs *Clients) error {
-	summary := fmt.Sprintf("Audit violation detected on %q", rc.CommitHash)
-	if rc.IssueID == 0 {
-		sa, err := info.ServiceAccount(ctx)
-		if err != nil {
-			return err
-		}
-
-		existingIssue, err := getIssueBySummaryAndAccount(ctx, cfg, summary, sa, cs)
-		if err != nil {
-			return err
-		}
-
-		if existingIssue == nil || !isValidIssue(existingIssue, sa, cfg) {
-			rc.IssueID, err = postIssue(ctx, cfg, summary, resultText(cfg, rc, false), cs, rc.NotificationComponents)
-			if err != nil {
-				return err
-			}
-		} else {
-			// The issue exists and is valid, but it's not
-			// associated with the datastore entity for this commit.
-			rc.IssueID = existingIssue.Id
-
-			err = postComment(ctx, cfg, existingIssue, resultText(cfg, rc, true), cs)
-			if err != nil {
-				return err
-			}
-		}
-	}
-	return nil
 }
 
 // reportAuditFailure is meant to file a bug about a revision that has
@@ -142,34 +127,4 @@ func reportAuditFailure(ctx context.Context, cfg *RepoConfig, rc *RelevantCommit
 	// TODO(crbug.com/798842): Use a custom component for this.
 	rc.IssueID, err = postIssue(ctx, cfg, summary, description, cs, []string{"Tools>Test>Findit>Autorevert"})
 	return err
-}
-
-// isValidIssue checks that the monorail issue was created by the app and
-// has the correct repo-level component and summary. This is to avoid someone
-// suppressing an audit alert by creating a spurious bug.
-func isValidIssue(iss *monorail.Issue, sa string, cfg *RepoConfig) bool {
-	for _, st := range []string{
-		monorail.StatusFixed,
-		monorail.StatusVerified,
-		monorail.StatusDuplicate,
-		monorail.StatusWontFix,
-		monorail.StatusArchived,
-	} {
-		if iss.Status == st {
-			// Issue closed, file new one.
-			return false
-		}
-	}
-	if strings.HasPrefix(iss.Summary, "Audit violation detected on") && iss.Author.Name == sa {
-		if cfg.MonorailComponent != "" {
-			for _, c := range iss.Components {
-				if c == cfg.MonorailComponent {
-					return true
-				}
-			}
-		} else {
-			return true
-		}
-	}
-	return false
 }

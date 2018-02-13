@@ -47,8 +47,6 @@ func TestCommitAuditor(t *testing.T) {
 				},
 			},
 		}
-		// Save repoconfig
-		// make sure there is a rule that always passes.
 		RuleMap["new-repo"] = &RepoConfig{
 			BaseRepoURL:    "https://new.googlesource.com/new.git",
 			GerritURL:      "https://new-review.googlesource.com",
@@ -57,8 +55,9 @@ func TestCommitAuditor(t *testing.T) {
 			Rules: []RuleSet{AccountRules{
 				Account: "new@test.com",
 				Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-					return &RuleResult{"Dummy rule", rulePassed, ""}
+					return &RuleResult{"Dummy rule", rulePassed, "", "", ""}
 				}},
+				NotificationFunctions: []NotificationFunc{fileBugForViolation},
 			}},
 		}
 		repoState := &RepoState{
@@ -103,7 +102,7 @@ func TestCommitAuditor(t *testing.T) {
 			})
 			Convey("Some fail", func() {
 				RuleMap["new-repo"].Rules[0].(AccountRules).Funcs[0] = func(c context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-					return &RuleResult{"Dummy rule", ruleFailed, ""}
+					return &RuleResult{"Dummy rule", ruleFailed, "", "", ""}
 				}
 				resp, err := client.Get(srv.URL + auditorPath + "?repo=new-repo")
 				So(err, ShouldBeNil)
@@ -123,7 +122,7 @@ func TestCommitAuditor(t *testing.T) {
 					if rc.Status == auditScheduled {
 						panic("This always panics")
 					}
-					return &RuleResult{"Dummy rule", ruleFailed, ""}
+					return &RuleResult{"Dummy rule", ruleFailed, "", "", ""}
 				}
 				resp, err := client.Get(srv.URL + auditorPath + "?repo=new-repo")
 				So(err, ShouldBeNil)

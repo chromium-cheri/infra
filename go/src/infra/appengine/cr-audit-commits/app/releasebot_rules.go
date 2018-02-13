@@ -17,7 +17,12 @@ import (
 // OnlyModifiesVersionFile is a RuleFunc that verifies that the only filed
 // modified by the audited CL is ``chrome/VERSION``.
 func OnlyModifiesVersionFile(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-	result := &RuleResult{}
+	result := &RuleResult{
+		Subject: fmt.Sprintf("ALERT: [cr-audit-commits] automated commit modifies unexpected files: %s", rc.CommitHash),
+		Message: "The automated account %s was expected to only modify %s on the automated commit %s" +
+			" but it seems to have modified other files.",
+		Recipients: "chrome-re@google.com,chrome-findit-eng@google.com",
+	}
 	result.RuleName = "OnlyModifiesVersionFile"
 	result.RuleResultStatus = ruleFailed
 

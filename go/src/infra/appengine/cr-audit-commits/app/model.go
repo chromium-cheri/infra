@@ -141,4 +141,6 @@ type RuleResult struct {
 	RuleName         string
 	RuleResultStatus RuleStatus
 	Message          string
+	Recipients       string
+	Subject          string
 }
