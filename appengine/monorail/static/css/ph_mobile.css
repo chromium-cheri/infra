@@ -134,3 +134,10 @@
   }
 
 }
+
+/* TODO(CL): a wider minimum for mobile looks more natural, is this ok? */
+@media (max-width: 600px) {
+  #meta-container {
+      flex-direction: column;
+  }
+}
