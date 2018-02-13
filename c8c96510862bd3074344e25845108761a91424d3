@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "071c5064_cc1f3f8e",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-02-13T22:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41768a54_169eb870",
+      "revId": "c8c96510862bd3074344e25845108761a91424d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff817fcc_48238c0f",
         "filename": "appengine/monorail/tracker/fieldcreate.py",
         "patchSetId": 11
@@ -30,6 +48,24 @@
       "writtenOn": "2018-02-13T20:14:51Z",
       "side": 1,
       "message": "Isn\u0027t this TODO satisfied by code in this CL?",
+      "revId": "c8c96510862bd3074344e25845108761a91424d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76848055_9743a520",
+        "filename": "appengine/monorail/tracker/fieldcreate.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-02-13T22:01:29Z",
+      "side": 1,
+      "message": "I have an upcoming CL that parses current and new approval_types into the tuples necessary to feed into UpdateConfig\nThen I\u0027ll remove the line after this and also call UpdateConfig for when parsed.field_type_str \u003d\u003d \u0027approval_type\u0027",
+      "parentUuid": "ff817fcc_48238c0f",
       "revId": "c8c96510862bd3074344e25845108761a91424d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
