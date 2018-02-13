@@ -95,13 +95,13 @@ func getIssueBySummaryAndAccount(ctx context.Context, cfg *RepoConfig, s, a stri
 	return nil, nil
 }
 
-func postComment(ctx context.Context, cfg *RepoConfig, i *monorail.Issue, c string, cs *Clients) error {
+func postComment(ctx context.Context, cfg *RepoConfig, iID int32, c string, cs *Clients) error {
 	req := &monorail.InsertCommentRequest{
 		Comment: &monorail.InsertCommentRequest_Comment{
 			Content: c,
 		},
 		Issue: &monorail.IssueRef{
-			IssueId:   i.Id,
+			IssueId:   iID,
 			ProjectId: cfg.MonorailProject,
 		},
 	}
