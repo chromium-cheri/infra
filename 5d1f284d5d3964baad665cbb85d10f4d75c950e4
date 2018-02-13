@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "71451dae_1fd45a5f",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-13T19:50:46Z",
+      "side": 1,
+      "message": "Sorry for the confusion, I only meant for the highlighted code. My concern here is not about processing the rows in parallel and that also seems impossible with python on GAE.\n\nMy concern is that such string comparison, type_func lookup are at per-row level. If we have 10k rows, such operations will be executed 10k times.\n\nHowever, since schema is the same for all that 10k rows, we actually need to do such operations only once for all the 10k rows.",
+      "parentUuid": "ea29b727_af8d61d4",
+      "range": {
+        "startLine": 77,
+        "startChar": 42,
+        "endLine": 77,
+        "endChar": 76
+      },
+      "revId": "5d1f284d5d3964baad665cbb85d10f4d75c950e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b135ec8_97301238",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 4
