@@ -22,6 +22,30 @@
       "revId": "1781cf1c731c1dfeb40411226a74a8ae239c4c53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c44cf2_49f626f7",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-13T00:13:07Z",
+      "side": 1,
+      "message": "Yeah I\u0027ll recommend to leave it blank.",
+      "parentUuid": "c6fd0dbe_33c44d42",
+      "range": {
+        "startLine": 247,
+        "startChar": 6,
+        "endLine": 247,
+        "endChar": 45
+      },
+      "revId": "1781cf1c731c1dfeb40411226a74a8ae239c4c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
