@@ -699,7 +699,7 @@ def _ConvertLabelsToFieldValues(labels, field_name_lower, label_docs):
 class FieldDefView(template_helpers.PBProxy):
   """Wrapper class to make it easier to display field definitions via EZT."""
 
-  def __init__(self, field_def, config, user_views=None):
+  def __init__(self, field_def, config, user_views=None, approval_def=None):
     super(FieldDefView, self).__init__(field_def)
 
     self.type_name = str(field_def.field_type)
@@ -708,6 +708,13 @@ class FieldDefView(template_helpers.PBProxy):
     if field_def.field_type == tracker_pb2.FieldTypes.ENUM_TYPE:
       self.choices = tracker_helpers.LabelsMaskedByFields(
           config, [field_def.field_name], trim_prefix=True)
+
+    self.approvers = []
+    if (approval_def and
+        field_def.field_type == tracker_pb2.FieldTypes.APPROVAL_TYPE):
+      self.approvers = [user_views.get(approver_id) for
+                             approver_id in approval_def.approver_ids]
+      self.survey = approval_def.survey
 
     self.docstring_short = template_helpers.FitUnsafeText(
         field_def.docstring, 200)
