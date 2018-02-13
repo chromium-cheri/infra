@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b64eacbf_a95fa93d",
+        "filename": "appengine/findit/handlers/test/periodic_bot_update_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-13T05:27:11Z",
+      "side": 0,
+      "message": "The periodical bot update is the source of PubSub notification without a callback url.\n\nIn this CL, the pubsub callback is disabled for them as the info is not added to the try-job instance.",
+      "range": {
+        "startLine": 73,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 10
+      },
+      "revId": "ddd1a52c4de5d86b5f302fd7057b63360006e39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
