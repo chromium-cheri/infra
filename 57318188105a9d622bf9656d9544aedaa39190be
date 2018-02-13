@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95e6311c_54cfd9f3",
+        "filename": "appengine/findit/pipelines/flake_failure/update_monorail_bug_pipeline.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-13T18:04:44Z",
+      "side": 1,
+      "message": "Is this still accurate?",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 51
+      },
+      "revId": "57318188105a9d622bf9656d9544aedaa39190be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
