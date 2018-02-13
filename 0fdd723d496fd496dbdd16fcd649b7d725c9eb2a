@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b0a743b_62aafe56",
+        "filename": "appengine/monorail/tracker/test/issueattachment_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-13T21:49:20Z",
+      "side": 1,
+      "message": "maybe add a test where this fails?",
+      "range": {
+        "startLine": 117,
+        "startChar": 34,
+        "endLine": 117,
+        "endChar": 49
+      },
+      "revId": "0fdd723d496fd496dbdd16fcd649b7d725c9eb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
