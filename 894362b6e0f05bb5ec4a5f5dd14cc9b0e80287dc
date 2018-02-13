@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1c454c52_76f20ff7",
+        "filename": "infra/services/cros_docker/__main__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-02-13T23:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d60ee1bf_fc2f7364",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f181450_89e9953d",
         "filename": "infra/services/cros_docker/__main__.py",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd07fe53_57663091",
+        "filename": "infra/services/cros_docker/__main__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-02-13T23:09:56Z",
+      "side": 1,
+      "message": "Dumped the dump.... done.",
+      "parentUuid": "2f181450_89e9953d",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "87654149_1d460a5f",
+        "filename": "infra/services/cros_docker/containers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-02-13T23:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47391030_946c5ae8",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0b88344_dff70855",
         "filename": "infra/services/cros_docker/containers.py",
         "patchSetId": 7
@@ -67,6 +121,24 @@
       "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "800579a1_099afe1e",
+        "filename": "infra/services/cros_docker/containers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-02-13T23:09:56Z",
+      "side": 1,
+      "message": "self._device is the device/DUT\u0027s hostname. Changed the variable names a bit to make that clearer.\n\nAnd the container hostname ends up looking like \"build33-a1--build22-a1\". Beautiful, isn\u0027t it?",
+      "parentUuid": "c0b88344_dff70855",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "44e3fbae_1dcf9c8e",
+        "filename": "infra/services/cros_docker/test/__main__test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-02-13T23:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad87c776_a0738292",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd0c90f7_44e52716",
         "filename": "infra/services/cros_docker/test/__main__test.py",
         "patchSetId": 7
@@ -101,6 +191,24 @@
       "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25e52abc_9c776a74",
+        "filename": "infra/services/cros_docker/test/__main__test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-02-13T23:09:56Z",
+      "side": 1,
+      "message": "Something like real_main.py...?\n\nKidding. Broke the stuff into host.py and renamed this file.",
+      "parentUuid": "cd0c90f7_44e52716",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "9a04eb18_5f3a88db",
+        "filename": "infra/services/cros_docker/test/containers_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-02-13T23:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a352b63_f87cfbd9",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fee61fc3_5e02347d",
         "filename": "infra/services/cros_docker/test/containers_test.py",
         "patchSetId": 7
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "5070bf67_bab188b4",
+        "filename": "infra/services/cros_docker/test/containers_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-02-13T23:09:56Z",
+      "side": 1,
+      "message": "Done.\n\n(this kind of discrepancy in style preferences is how you get ppl reviewing your old code to file a refactoring bug: crbug.com/776305, oh the joys of style conformity...)",
+      "parentUuid": "fee61fc3_5e02347d",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad6d10bb_a98e082f",
         "filename": "infra/services/cros_docker/test/containers_test.py",
         "patchSetId": 7
@@ -152,6 +296,24 @@
       "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c75f59af_42d3f75d",
+        "filename": "infra/services/cros_docker/test/containers_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2018-02-13T23:09:56Z",
+      "side": 1,
+      "message": "*cough*\n\nI... uhhh... have no idea how that got there.",
+      "parentUuid": "ad6d10bb_a98e082f",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
