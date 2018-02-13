@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dd922f2e_b0216d7a",
+        "filename": "appengine/findit/pipelines/test_failure/revert_and_notify_test_culprit_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-13T01:09:52Z",
+      "side": 1,
+      "message": "For the case of test failures, it\u0027s possible that one cl breaks some tests and another cl breaks some other tests. So yes it\u0027s possible that Findit reverts more than one CL for a single analysis.",
+      "parentUuid": "45c9fd54_fa783b4f",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 41
+      },
+      "revId": "f1266156de9d423e2fe6af003c682577e4c91b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "034b5e62_58fb7c4b",
         "filename": "appengine/findit/services/test_failure/test_culprit_action.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "f1266156de9d423e2fe6af003c682577e4c91b50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6076ce4_bf55c01f",
+        "filename": "appengine/findit/services/test_failure/test_culprit_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-13T01:09:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "034b5e62_58fb7c4b",
+      "range": {
+        "startLine": 40,
+        "startChar": 33,
+        "endLine": 40,
+        "endChar": 43
+      },
+      "revId": "f1266156de9d423e2fe6af003c682577e4c91b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
