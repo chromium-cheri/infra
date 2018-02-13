@@ -330,7 +330,7 @@ function TKR_highlightRow(el) {
  * container 'meta-container'.
  */
 function TKR_floatMetadata() {
-  var el = $('meta-float');
+  var el = $('meta-container');
 
   if (window.CSS && window.CSS.supports &&
       window.CSS.supports('position', 'sticky')) {
