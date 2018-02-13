@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "622da1e7_3944c44f",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-13T17:47:55Z",
+      "side": 1,
+      "message": "Mind also fixing others in the existing code down below?",
+      "parentUuid": "5fca99b4_f9d8e126",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "b104f97c9a76c0831bf8063d0de160b752872569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0adb39bd_49d1ba1c",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 3
