@@ -84,7 +84,11 @@ def _main_wheel_build(args, system):
     seen = set()
     for plat in platforms:
       w = build.wheel(system, plat)
-      package = w.cipd_package()
+      _, git_revision = system.check_run(
+          ['git', 'rev-parse', 'HEAD'],
+          cwd=system.root,
+      )
+      package = w.cipd_package(git_revision)
       if package in seen:
         continue
       seen.add(package)
