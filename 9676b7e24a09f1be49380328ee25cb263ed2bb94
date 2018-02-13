@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "e1f4a998_410cb52f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-13T01:09:23Z",
+      "side": 1,
+      "message": "You may talk to release eng on whether they want to comment on the existing bug of a merge request. IIRC, they want such a feature as well.",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "9676b7e24a09f1be49380328ee25cb263ed2bb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5c45798_4caf293d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-13T01:09:23Z",
+      "side": 1,
+      "message": "What if there are other actions required like commenting on the Gerrit codereview? How could we extend to support more alert types?",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 22
+      },
+      "revId": "9676b7e24a09f1be49380328ee25cb263ed2bb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2402207c_f00127fa",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
         "patchSetId": 2
@@ -113,6 +159,29 @@
         "startChar": 5,
         "endLine": 70,
         "endChar": 19
+      },
+      "revId": "9676b7e24a09f1be49380328ee25cb263ed2bb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43d96ee_5af8ad4f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-13T01:09:23Z",
+      "side": 1,
+      "message": "How about adding customized alerts here as a func, and let the function decide whether to file bug, comment bug, or send email instead?\n\nIt\u0027s still good to provide the shared part on file/comment bug or send email.",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 15
       },
       "revId": "9676b7e24a09f1be49380328ee25cb263ed2bb94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
