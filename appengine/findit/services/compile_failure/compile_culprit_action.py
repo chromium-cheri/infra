@@ -20,7 +20,6 @@ from waterfall import waterfall_config
 
 _DEFAULT_AUTO_CREATE_REVERT_DAILY_THRESHOLD_COMPILE = 10
 _DEFAULT_AUTO_COMMIT_REVERT_DAILY_THRESHOLD_COMPILE = 4
-_DEFAULT_CULPRIT_COMMIT_LIMIT_HOURS = 24
 
 
 def _GetDailyNumberOfRevertedCulprits(limit):
@@ -35,9 +34,9 @@ def _GetDailyNumberOfRevertedCulprits(limit):
 def CanAutoCreateRevert():
   """Checks if Findit can auto create a revert.
 
-  Findit can auto create a revert if:
+  Findit can auto create a revert if both of below are True:
     1. Auto create revert for compile is turned on;
-    3. The number of reverts in past 24 hours is less than the daily limit.
+    2. The number of reverts in past 24 hours is less than the daily limit.
   """
   action_settings = waterfall_config.GetActionSettings()
   # Auto revert has been turned off.
@@ -71,7 +70,7 @@ def _GetDailyNumberOfCommits(limit):
 def CanAutoCommitRevertByFindit(revert_status):
   """Checks if the revert can be auto committed by Findit.
 
-  The revert can be committed if:
+  The revert can be committed if all of below are True:
     1. Auto revert and Auto commit is turned on;
     2. The revert is created by Findit;
     3. The number of commits of reverts in past 24 hours is less than the
