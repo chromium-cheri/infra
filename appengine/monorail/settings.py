@@ -365,3 +365,7 @@ api_ratelimiting_cost_penalty = 1
 # When we post an auto-ping comment, it is posted by this user @ the preferred
 # domain name.  E.g., 'monorail@bugs.chromium.org'.
 date_action_ping_author = 'monorail'
+
+# This is hard-coding so that we don't rely on sys.maxint, which could
+# potentially differ. It is equal to the maximum signed 64-bit integer.
+maximum_snapshot_period_end = 9223372036854775807
