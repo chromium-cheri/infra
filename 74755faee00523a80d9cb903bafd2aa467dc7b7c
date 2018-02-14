@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "7a5e880c_d08359ef",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-14T18:18:46Z",
+      "side": 1,
+      "message": "Nit: add . at the end",
+      "revId": "74755faee00523a80d9cb903bafd2aa467dc7b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea073c31_fcc35622",
         "filename": "appengine/findit/services/git.py",
         "patchSetId": 1
@@ -59,6 +76,30 @@
       "writtenOn": "2018-02-14T07:17:20Z",
       "side": 1,
       "message": "as we only need the number, why not just count it?",
+      "range": {
+        "startLine": 107,
+        "startChar": 9,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "74755faee00523a80d9cb903bafd2aa467dc7b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da05d1a7_ff6bb790",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-14T18:18:46Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "d99fb0c7_42900cb4",
       "range": {
         "startLine": 107,
         "startChar": 9,
