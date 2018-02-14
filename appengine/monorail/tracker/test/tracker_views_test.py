@@ -507,6 +507,14 @@ class FieldDefViewTest(unittest.TestCase):
 
   def testIsApprovalSubField(self):
     config = _MakeConfig()
+    approval_fd = tracker_bizobj.MakeFieldDef(
+        1, 789, 'LaunchApproval', tracker_pb2.FieldTypes.APPROVAL_TYPE, None,
+        None, True, True, False, 3, 99, None, False, None, None,
+        None, 'no_action', 'descriptive docstring', False, None)
+    config.field_defs.append(approval_fd)
+    approval_def = tracker_pb2.ApprovalDef(
+        approval_id=1, approver_ids=[111L], survey='')
+    config.approval_defs.append(approval_def)
     fielddef = tracker_bizobj.MakeFieldDef(
         2, 789, 'AffectedUsers', tracker_pb2.FieldTypes.INT_TYPE, None,
         None, True, True, False, 3, 99, None, False, None, None,
