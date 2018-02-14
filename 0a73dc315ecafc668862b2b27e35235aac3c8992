@@ -22,6 +22,52 @@
       "revId": "0a73dc315ecafc668862b2b27e35235aac3c8992",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6de863e0_93343bda",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-14T18:39:06Z",
+      "side": 1,
+      "message": "so if I\u0027m understanding correctly, the callback parameters store the state of the pipeline, and are now tracked in ndb, and the only parameter actually used for the callback url is the pipeline id to resurrect it, and upon it\u0027s coming back, read from ndb what the last state was to resume?",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 59
+      },
+      "revId": "0a73dc315ecafc668862b2b27e35235aac3c8992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35abe874_f479dd42",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-14T18:39:06Z",
+      "side": 1,
+      "message": "nit: move this out to timeout_seconds \u003d self.TiemoutSeconds() + 60 * 5 and comment so it\u0027s clear that this includes a 5 minute grace period",
+      "range": {
+        "startLine": 388,
+        "startChar": 32,
+        "endLine": 388,
+        "endChar": 65
+      },
+      "revId": "0a73dc315ecafc668862b2b27e35235aac3c8992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
