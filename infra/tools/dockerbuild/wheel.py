@@ -1008,6 +1008,7 @@ SPECS = {s.spec.tag: s for s in (
   Universal('google-cloud-translate', '1.3.0'),
   Universal('google-cloud-videointelligence', '0.28.0'),
   Universal('google-resumable-media', '0.3.1'),
+  UniversalSource('google_api_python_client', '1.2'),
   Universal('google_api_python_client', '1.6.2'),
   UniversalSource('google-cloud-trace', '0.16.0'),
   UniversalSource('google_compute_engine', '2.6.2',
