@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "f1406efb_5b7be160",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-14T18:44:41Z",
+      "side": 1,
+      "message": "Yes. This stores the state of the processing within the pipeline. Mostly to avoid triggering the same job twice.",
+      "parentUuid": "6de863e0_93343bda",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 59
+      },
+      "revId": "0a73dc315ecafc668862b2b27e35235aac3c8992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35abe874_f479dd42",
         "filename": "appengine/findit/gae_libs/pipelines.py",
         "patchSetId": 1
