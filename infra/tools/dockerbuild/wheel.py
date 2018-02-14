@@ -536,7 +536,7 @@ def _build_opencv(system, wheel, numpy_version):
         system, os.path.join(workdir, 'wheel', 'dist'), wheel)
 
 
-def BuildWheel(name, version, **kwargs):
+def BuildWheel(name, version, default=True, **kwargs):
   """General-purpose wheel builder.
 
   If the wheel is "packaged" (see arg for description), it is expected that it
@@ -555,7 +555,8 @@ def BuildWheel(name, version, **kwargs):
   Returns (Builder): A configured Builder for the specified wheel.
   """
   pypi_src = source.pypi_sdist(name, version)
-  spec = Spec(name=name, version=pypi_src.version, universal=None, default=True)
+  spec = Spec(name=name, version=pypi_src.version, universal=None,
+              default=default)
 
   packaged = set(kwargs.pop('packaged', (p.name for p in platform.PACKAGED)))
 
@@ -767,7 +768,7 @@ def UniversalSource(name, pypi_version, pyversions=None, pypi_name=None,
   return Builder(spec, build_fn, **kwargs)
 
 
-SPECS = {s.spec.tag: s for s in (
+SPEC_LIST = [
   BuildWheel('coverage', '4.3.4'),
   BuildWheel('cffi', '1.10.0',
     arch_map={
@@ -909,73 +910,6 @@ SPECS = {s.spec.tag: s for s in (
       only_plat=['manylinux-x64', 'mac-x64'],
   ),
 
-  # List cultivated from "pyobjc-2.5.1"'s "setup.py" as a superset of available
-  # packages.
-  #
-  # - This must be built on Mac 10.9 or lower due to a version string
-  #   parsing error in "setup.py" that rates "10.10" as a lower version than
-  #   "10.9".
-  # - The package requires that "setuptools==1" package be installed. Since
-  #   "run.py" doesn't support this version, the user must create their own
-  #   VirtualEnv, manually install "setuptools==1", and then use the
-  #   "--native-python" Dockerbuild flag to build using that Python.
-  Bundle('pyobjc', '2.5.1', (
-    [BuildWheel(name, '2.5.1', packaged=[]) for name in ['pyobjc-core'] +
-      ['pyobjc-framework-%s' % (v,) for v in [
-        'Accounts', 'AddressBook', 'AppleScriptKit', 'AppleScriptObjC',
-        'Automator', 'CFNetwork', 'CalendarStore', 'Cocoa', 'Collaboration',
-        'CoreData', 'CoreLocation', 'CoreText', 'DictionaryServices',
-        'EventKit', 'ExceptionHandling', 'FSEvents', 'InputMethodKit',
-        'InstallerPlugins', 'InstantMessage', 'LatentSemanticMapping',
-        'LaunchServices', 'Message', 'PreferencePanes', 'PubSub', 'QTKit',
-        'Quartz', 'ScreenSaver', 'ScriptingBridge', 'SearchKit',
-        'ServerNotification', 'ServiceManagement', 'Social', 'SyncServices',
-        'SystemConfiguration', 'WebKit',
-      ]]
-    ]),
-    only_plat=['mac-x64'],
-    # Because this requires a specialized environment, we will not include it in
-    # the default wheel list.
-    default=False,
-  ),
-
-  # List cultivated from "pyobjc-4.1"'s "setup.py" as a superset of available
-  # packages.
-  #
-  # This package is designed to be built on 10.12, and had to omit the following
-  # framework packages, which require 10.13 to build:
-  # - CoreML
-  # - CoreSpotlight
-  # - ExternalAccessory
-  # - Vision
-  Bundle('pyobjc', '4.1', (
-    [BuildWheel(name, '4.1', packaged=[]) for name in ['pyobjc-core'] +
-      ['pyobjc-framework-%s' % (v,) for v in [
-        'AVFoundation', 'AVKit', 'Accounts', 'AddressBook', 'AppleScriptKit',
-        'AppleScriptObjC', 'ApplicationServices', 'Automator', 'CFNetwork',
-        'CalendarStore', 'CloudKit', 'Cocoa', 'Collaboration', 'ColorSync',
-        'Contacts', 'ContactsUI', 'CoreBluetooth', 'CoreData', 'CoreLocation',
-        'CoreServices', 'CoreText', 'CoreWLAN', 'CryptoTokenKit',
-        'DictionaryServices', 'DiskArbitration', 'EventKit',
-        'ExceptionHandling', 'FSEvents', 'FinderSync', 'GameCenter',
-        'GameController', 'GameKit', 'GameplayKit', 'IMServicePlugIn',
-        'IOSurface', 'ImageCaptureCore', 'InputMethodKit', 'InstallerPlugins',
-        'InstantMessage', 'Intents', 'InterfaceBuilderKit',
-        'LatentSemanticMapping', 'LaunchServices', 'LocalAuthentication',
-        'MapKit', 'MediaAccessibility', 'MediaLibrary', 'MediaPlayer',
-        'Message', 'ModelIO', 'MultipeerConnectivity', 'NetFS',
-        'NetworkExtension', 'NotificationCenter', 'OpenDirectory', 'Photos',
-        'PhotosUI', 'PreferencePanes', 'PubSub', 'QTKit', 'Quartz',
-        'SafariServices', 'SceneKit', 'ScreenSaver', 'ScriptingBridge',
-        'SearchKit', 'Security', 'SecurityFoundation', 'SecurityInterface',
-        'ServerNotification', 'ServiceManagement', 'Social', 'SpriteKit',
-        'StoreKit', 'SyncServices', 'SystemConfiguration', 'WebKit',
-        'XgridFoundation', 'iTunesLibrary', 'libdispatch',
-      ]]
-    ]),
-    only_plat=['mac-x64'],
-  ),
-
   Universal('appdirs', '1.4.3'),
   UniversalSource('apache-beam', '2.0.0'),
   UniversalSource('Appium_Python_Client', '0.24',
@@ -1043,7 +977,94 @@ SPECS = {s.spec.tag: s for s in (
   Universal('urllib3', '1.22'),
 
   InfraPure('infra_libs'),
-)}
+]
+
+##
+# Add "pypbjc" wheels.
+##
+
+# List cultivated from "pyobjc-2.5.1"'s "setup.py" as a superset of available
+# packages.
+#
+# - This must be built on Mac 10.9 or lower due to a version string
+#   parsing error in "setup.py" that rates "10.10" as a lower version than
+#   "10.9".
+# - The package requires that "setuptools==1" package be installed. Since
+#   "run.py" doesn't support this version, the user must create their own
+#   VirtualEnv, manually install "setuptools==1", and then use the
+#   "--native-python" Dockerbuild flag to build using that Python.
+PYOBJC_2_5_1_COMPONENTS = [
+  BuildWheel(pyobjc_name, '2.5.1', packaged=[], only_plat=['mac-x64'],
+    # Because this requires a specialized environment, we will not include it
+    # in the default wheel list (default=False).
+    default=False)
+  for pyobjc_name in ['pyobjc-core'] +
+    ['pyobjc-framework-%s' % (v,) for v in [
+      'Accounts', 'AddressBook', 'AppleScriptKit', 'AppleScriptObjC',
+      'Automator', 'CFNetwork', 'CalendarStore', 'Cocoa', 'Collaboration',
+      'CoreData', 'CoreLocation', 'CoreText', 'DictionaryServices',
+      'EventKit', 'ExceptionHandling', 'FSEvents', 'InputMethodKit',
+      'InstallerPlugins', 'InstantMessage', 'LatentSemanticMapping',
+      'LaunchServices', 'Message', 'PreferencePanes', 'PubSub', 'QTKit',
+      'Quartz', 'ScreenSaver', 'ScriptingBridge', 'SearchKit',
+      'ServerNotification', 'ServiceManagement', 'Social', 'SyncServices',
+      'SystemConfiguration', 'WebKit',
+    ]]
+]
+
+  # List cultivated from "pyobjc-4.1"'s "setup.py" as a superset of available
+  # packages.
+  #
+  # This package is designed to be built on 10.12, and had to omit the following
+  # framework packages, which require 10.13 to build:
+  # - CoreML
+  # - CoreSpotlight
+  # - ExternalAccessory
+  # - Vision
+PYOBJC_4_1_COMPONENTS = [
+  BuildWheel(pyobjc_name, '4.1', packaged=[], only_plat=['mac-x64'])
+  for pyobjc_name in ['pyobjc-core'] +
+    ['pyobjc-framework-%s' % (v,) for v in [
+      'AVFoundation', 'AVKit', 'Accounts', 'AddressBook', 'AppleScriptKit',
+      'AppleScriptObjC', 'ApplicationServices', 'Automator', 'CFNetwork',
+      'CalendarStore', 'CloudKit', 'Cocoa', 'Collaboration', 'ColorSync',
+      'Contacts', 'ContactsUI', 'CoreBluetooth', 'CoreData', 'CoreLocation',
+      'CoreServices', 'CoreText', 'CoreWLAN', 'CryptoTokenKit',
+      'DictionaryServices', 'DiskArbitration', 'EventKit',
+      'ExceptionHandling', 'FSEvents', 'FinderSync', 'GameCenter',
+      'GameController', 'GameKit', 'GameplayKit', 'IMServicePlugIn',
+      'IOSurface', 'ImageCaptureCore', 'InputMethodKit', 'InstallerPlugins',
+      'InstantMessage', 'Intents', 'InterfaceBuilderKit',
+      'LatentSemanticMapping', 'LaunchServices', 'LocalAuthentication',
+      'MapKit', 'MediaAccessibility', 'MediaLibrary', 'MediaPlayer',
+      'Message', 'ModelIO', 'MultipeerConnectivity', 'NetFS',
+      'NetworkExtension', 'NotificationCenter', 'OpenDirectory', 'Photos',
+      'PhotosUI', 'PreferencePanes', 'PubSub', 'QTKit', 'Quartz',
+      'SafariServices', 'SceneKit', 'ScreenSaver', 'ScriptingBridge',
+      'SearchKit', 'Security', 'SecurityFoundation', 'SecurityInterface',
+      'ServerNotification', 'ServiceManagement', 'Social', 'SpriteKit',
+      'StoreKit', 'SyncServices', 'SystemConfiguration', 'WebKit',
+      'XgridFoundation', 'iTunesLibrary', 'libdispatch',
+    ]]
+]
+
+# Add "pyobjc" bundles.
+SPEC_LIST += PYOBJC_2_5_1_COMPONENTS
+SPEC_LIST += PYOBJC_4_1_COMPONENTS
+SPEC_LIST += [
+    Bundle('pyobjc', '2.5.1', PYOBJC_2_5_1_COMPONENTS,
+      only_plat=['mac-x64'],
+      # Because this requires a specialized environment, we will not include it
+      # in the default wheel list.
+      default=False,
+    ),
+
+    Bundle('pyobjc', '4.1', PYOBJC_4_1_COMPONENTS,
+      only_plat=['mac-x64'],
+    ),
+]
+
+SPECS = {s.spec.tag: s for s in SPEC_LIST}
 SPEC_NAMES = sorted(SPECS.keys())
 DEFAULT_SPEC_NAMES = sorted([s.spec.tag for s in SPECS.itervalues()
                              if s.spec.default])
