@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "280d7cf7_98270b28",
+        "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-14T07:17:20Z",
+      "side": 1,
+      "message": "isn\u0027t n already an int?",
+      "range": {
+        "startLine": 275,
+        "startChar": 28,
+        "endLine": 275,
+        "endChar": 34
+      },
+      "revId": "74755faee00523a80d9cb903bafd2aa467dc7b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea073c31_fcc35622",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-14T07:17:20Z",
+      "side": 1,
+      "message": "Why it is 10? Could this ensure that all commits within the last hour are all included?",
+      "range": {
+        "startLine": 103,
+        "startChar": 43,
+        "endLine": 103,
+        "endChar": 45
+      },
+      "revId": "74755faee00523a80d9cb903bafd2aa467dc7b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d99fb0c7_42900cb4",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-14T07:17:20Z",
+      "side": 1,
+      "message": "as we only need the number, why not just count it?",
+      "range": {
+        "startLine": 107,
+        "startChar": 9,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "74755faee00523a80d9cb903bafd2aa467dc7b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
