@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "71679eb7_fd94994b",
+        "filename": "appengine/findit/pipelines/test_failure/revert_and_notify_test_culprit_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-14T07:02:51Z",
+      "side": 1,
+      "message": "If we are gonna to support that, leave it there and verify that it works as expected. Otherwise, it\u0027s better to delete.",
+      "parentUuid": "13c97a04_93a94fea",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 73
+      },
+      "revId": "05ca7026b9b5e685a1207d40a72e26d7c11359d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07556f71_65d83d47",
         "filename": "appengine/findit/services/test_failure/test_culprit_action.py",
         "patchSetId": 3
@@ -187,6 +211,30 @@
       "revId": "05ca7026b9b5e685a1207d40a72e26d7c11359d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "540daa9b_b0ce16e3",
+        "filename": "appengine/findit/services/test_failure/test_culprit_action.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-14T07:02:51Z",
+      "side": 1,
+      "message": "Curious about why the unittest didn\u0027t catch this?",
+      "parentUuid": "ea98414e_d4e1b92d",
+      "range": {
+        "startLine": 30,
+        "startChar": 57,
+        "endLine": 30,
+        "endChar": 64
+      },
+      "revId": "05ca7026b9b5e685a1207d40a72e26d7c11359d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

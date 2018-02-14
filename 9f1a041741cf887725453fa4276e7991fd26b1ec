@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "613dcb93_3eab952d",
+        "filename": "appengine/findit/services/test_failure/test_culprit_action.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-14T07:02:51Z",
+      "side": 1,
+      "message": "Could we add doc for this as well?\n\nIn general, we should add docstring for each argument and for each function.",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "9f1a041741cf887725453fa4276e7991fd26b1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
