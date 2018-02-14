@@ -70,6 +70,30 @@
       "revId": "e2f1e5c6855107ccc19a009c1143d9b0565aa058",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a2165f6_a61e42e3",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-14T22:44:12Z",
+      "side": 1,
+      "message": "and yes, joining str with int64 is not possible https://bigquery.cloud.google.com/savedquery/174799409470:c2dee8a6f8a342c7b498b9302c0ecc6d",
+      "parentUuid": "4e177858_3ec83956",
+      "range": {
+        "startLine": 91,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 14
+      },
+      "revId": "e2f1e5c6855107ccc19a009c1143d9b0565aa058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
