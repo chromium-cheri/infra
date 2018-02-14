@@ -40,6 +40,10 @@ Responsibilities of the Services layer:
 """
 
 import logging
+import settings
+import time
+
+from datetime import date, datetime, timedelta
 
 from framework import exceptions
 from search import frontendsearchpipeline
@@ -457,6 +461,37 @@ class WorkEnv(object):
       return self.services.issue_star.LookupStarredItemIDs(
           self.mr.cnxn, self.mr.auth.user_id)
 
+  def BurndownQuery(self, start_date, end_date, bucketby='label'):
+    """Query IssueSnapshots for daily counts."""
+    daily_results = []
+    begin_time = time.time()
+
+    if bucketby == 'label':
+      query_fn = self.services.issue.QueryIssueSnapshotsLabels
+    elif bucketby == 'component':
+      query_fn = self.services.issue.QueryIssueSnapshotsComponents
+    else:
+      raise 'Invalid bucketing type.'
+
+    def daterange(start_date, end_date):
+      for n in range(int ((end_date - start_date).days)):
+          yield start_date + timedelta(n)
+
+    with self.mr.profiler.Phase('querying for burndown chart'):
+      for day in daterange(start_date, end_date):
+
+        elapsed_time = time.time() - begin_time
+        if elapsed_time > settings.burndown_query_timeout_sec:
+          logging.error('Burndown query exceeded timeout (%d s > %d s)' % (
+            elapsed_time,
+            settings.burndown_query_timeout_sec
+          ))
+          raise exceptions.QueryTimeoutException()
+
+        counts = query_fn(self.mr.cnxn, day, self.mr)
+        daily_results.append((day.strftime('%Y-%m-%d'), counts))
+
+    return daily_results
 
   ### User methods
 
