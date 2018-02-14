@@ -31,9 +31,6 @@ handlers:
   script: monorailapp.app
   login: admin
 
-inbound_services:
-- warmup
-
 libraries:
 - name: endpoints
   version: 1.0

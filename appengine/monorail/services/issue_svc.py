@@ -19,6 +19,8 @@ import os
 import time
 import uuid
 
+from time import mktime
+
 from google.appengine.api import app_identity
 from google.appengine.api import images
 from third_party import cloudstorage
@@ -57,6 +59,7 @@ ISSUEUPDATE_TABLE_NAME = 'IssueUpdate'
 ISSUEFORMERLOCATIONS_TABLE_NAME = 'IssueFormerLocations'
 REINDEXQUEUE_TABLE_NAME = 'ReindexQueue'
 LOCALIDCOUNTER_TABLE_NAME = 'LocalIDCounter'
+LABELDEF_TABLE_NAME = 'LabelDef'
 
 ISSUE_COLS = [
     'id', 'project_id', 'local_id', 'status_id', 'owner_id', 'reporter_id',
@@ -94,6 +97,8 @@ ISSUEUPDATE_COLS = [
     'added_user_id', 'removed_user_id', 'custom_field_name']
 ISSUEFORMERLOCATIONS_COLS = ['issue_id', 'project_id', 'local_id']
 REINDEXQUEUE_COLS = ['issue_id', 'created']
+LABELDEF_COLS = ['id', 'project_id', 'label', 'rank', 'docstring',
+    'deprecated']
 
 CHUNK_SIZE = 1000
 
@@ -363,6 +368,8 @@ class IssueService(object):
     self.danglingrelation_tbl = sql.SQLTableManager(DANGLINGRELATION_TABLE_NAME)
     self.issueformerlocations_tbl = sql.SQLTableManager(
         ISSUEFORMERLOCATIONS_TABLE_NAME)
+    # TODO(CL): Add constants for this
+    self.issuesnapshot_tbl = sql.SQLTableManager('IssueSnapshot')
 
     # Tables that represent comments.
     self.comment_tbl = sql.SQLTableManager(COMMENT_TABLE_NAME)
@@ -375,6 +382,9 @@ class IssueService(object):
 
     # Tables for generating sequences of local IDs.
     self.localidcounter_tbl = sql.SQLTableManager(LOCALIDCOUNTER_TABLE_NAME)
+
+    # Tables for fetching permissions for charts.
+    self.labeldef_tbl = sql.SQLTableManager(LABELDEF_TABLE_NAME)
 
     # Like a dictionary {(project_id, local_id): issue_id}
     # Use value centric cache here because we cannot store a tuple in the
@@ -1640,6 +1650,196 @@ class IssueService(object):
         cnxn, issues, user_service, self, self._config_service)
 
     return moved_back_iids
+
+  def QueryIssueSnapshotsLabels(self, cnxn, day, mr):
+    """Queries historical issue counts for one point in time."""
+    timestamp = int(mktime(day.timetuple()))
+    effective_ids_str = ', '.join([
+      str(user_id) for user_id in mr.auth.effective_ids
+    ])
+
+    user_restricted_label_ids = self._getUserRestrictedLabels(cnxn, mr)
+
+    # TODO(CL) Add query params from list page
+    # TODO(CL): Disable permissions checking for project owners
+    #   (wouldn't they have all perms anyway?)
+    # TODO(CL): Handle case where there are issues with no labels
+    # TODO(CL): Can we do this with existing classes instead of writing raw SQL?
+    cursor = cnxn.Execute('''
+      SELECT l.label, COUNT(l.id)
+      FROM IssueSnapshot snap
+      LEFT JOIN IssueSnapshot2Label is2l ON snap.id = is2l.issuesnapshot_id
+      LEFT JOIN LabelDef l ON is2l.label_id = l.id
+      LEFT JOIN IssueSnapshot2Cc AS is2cc ON snap.id = is2cc.issuesnapshot_id
+        AND is2cc.cc_id IN (%s)
+      LEFT JOIN IssueSnapshot2Label AS unfulfilled_restriction
+        ON snap.id = unfulfilled_restriction.issuesnapshot_id
+        AND unfulfilled_restriction.label_id IN (
+          SELECT l.id FROM LabelDef l WHERE l.project_id = %s AND l.label LIKE 'Restrict-View-%%' -- TODO: make this lowercase
+        )
+        AND unfulfilled_restriction.label_id NOT IN (%s)
+      LEFT JOIN Issue i ON snap.issue_id = i.id
+      WHERE snap.period_start <= %s
+        AND snap.period_end > %s
+        AND snap.project_id = %s
+        AND snap.is_open = 1
+        AND i.is_spam = 0
+        -- Permissions
+        AND (
+          snap.reporter_id in (%s)
+          OR snap.owner_id in (%s)
+          OR is2cc.cc_id IS NOT NULL
+          OR unfulfilled_restriction.label_id IS NULL
+        )
+      GROUP BY l.label
+    ''', [
+      effective_ids_str,
+      mr.project.project_id,
+      ', '.join(user_restricted_label_ids),
+      timestamp,
+      timestamp,
+      mr.project.project_id,
+      effective_ids_str,
+      effective_ids_str,
+    ])
+
+    result = cursor.fetchall()
+    cursor.close()
+    return result
+
+  def QueryIssueSnapshotsComponents(self, cnxn, day, mr):
+    """Queries historical issue counts grouped by Component."""
+    timestamp = int(mktime(day.timetuple()))
+    if mr.auth.effective_ids:
+      effective_ids_str = ', '.join([
+        str(user_id) for user_id in mr.auth.effective_ids
+      ])
+    else:
+      effective_ids_str = '1000'
+
+    all_restricted_label_ids, user_restricted_label_ids = self._getUserRestrictedLabels(cnxn, mr)
+    if user_restricted_label_ids:
+      user_restricted_label_ids = ', '.join(user_restricted_label_ids)
+    else:
+      user_restricted_label_ids = '1000'
+
+    print '-='*100, all_restricted_label_ids, user_restricted_label_ids
+
+    # TODO(jeffcarp) Add query params from list page
+    # TODO(jeffcarp): Disable permissions checking for project owners
+    #   (wouldn't they have all perms anyway?)
+    # TODO(jeffcarp): Handle case where there are issues with no labels
+    # TODO(jeffcarp): Can we do this with existing classes instead of raw SQL?
+
+    where = [
+      ('IssueSnapshot.period_start <= %s', [timestamp]),
+      ('IssueSnapshot.period_end > %s', [timestamp]),
+      ('IssueSnapshot.project_id = %s', [mr.project.project_id]),
+      ('IssueSnapshot.is_open = %s', [1]),
+      ('Issue.is_spam = %s', [0]),
+    ]
+
+    # if mr.auth.effective_ids:
+    where.append(((
+      '(IssueSnapshot.reporter_id IN (%s) '
+      'OR IssueSnapshot.owner_id IN (%s) '
+      'OR Is2cc.cc_id IS NOT NULL '
+      'OR Unfulfilled_restriction.label_id IS NULL)'
+    ), [
+      effective_ids_str,
+      effective_ids_str
+    ]))
+    # else:
+    #   where.append(('Unfulfilled_restriction.label_id IS NULL', []))
+
+    result = self.issuesnapshot_tbl.Select(
+        cnxn,
+        cols=['Comp.path', 'COUNT(Comp.id)'],
+        left_joins=[
+          ('IssueSnapshot2Component AS Is2c ON Is2c.issuesnapshot_id = IssueSnapshot.id', []),
+          ('ComponentDef AS Comp ON Comp.id = Is2c.component_id', []),
+          ('IssueSnapshot2Cc AS Is2cc ON Comp.id = Is2cc.issuesnapshot_id AND Is2cc.cc_id IN (%s)', [effective_ids_str]),
+          ('Issue ON IssueSnapshot.issue_id = Issue.id', []),
+          ('IssueSnapshot2Label AS Unfulfilled_restriction ON IssueSnapshot.id = Unfulfilled_restriction.issuesnapshot_id AND Unfulfilled_restriction.label_id IN (%s) AND Unfulfilled_restriction.label_id NOT IN (%s)', [', '.join(all_restricted_label_ids), user_restricted_label_ids]),
+        ],
+        where=where,
+        group_by=['Comp.path']
+    )
+    print '-'*100
+    print 'RESULT:', result
+    return result
+    import sys; sys.exit()
+
+    cursor = cnxn.Execute('''
+      SELECT c.path, COUNT(c.id)
+      FROM IssueSnapshot snap
+      LEFT JOIN IssueSnapshot2Component AS is2c ON snap.id = is2c.issuesnapshot_id
+      LEFT JOIN ComponentDef c ON is2c.component_id = c.id
+      LEFT JOIN IssueSnapshot2Cc AS is2cc ON snap.id = is2cc.issuesnapshot_id
+        AND is2cc.cc_id IN (%s)
+      LEFT JOIN IssueSnapshot2Label AS unfulfilled_restriction
+        ON snap.id = unfulfilled_restriction.issuesnapshot_id
+        AND unfulfilled_restriction.label_id IN (
+          SELECT l.id FROM LabelDef l WHERE l.project_id = %s AND l.label LIKE 'Restrict-View-%%' -- TODO: make this lowercase
+        )
+        AND unfulfilled_restriction.label_id NOT IN (%s)
+      LEFT JOIN Issue i ON snap.issue_id = i.id
+      WHERE snap.period_start <= %s
+        AND snap.period_end > %s
+        AND snap.project_id = %s
+        AND snap.is_open = 1
+        AND i.is_spam = 0
+        AND (
+          snap.reporter_id in (%s)
+          OR snap.owner_id in (%s)
+          OR is2cc.cc_id IS NOT NULL
+          OR unfulfilled_restriction.label_id IS NULL
+        )
+      GROUP BY c.path
+    ''', [
+      effective_ids_str,
+      mr.project.project_id,
+      ', '.join(user_restricted_label_ids),
+      timestamp,
+      timestamp,
+      mr.project.project_id,
+      effective_ids_str,
+      effective_ids_str,
+    ])
+
+    result = cursor.fetchall()
+    print 'RESULT', result
+    cursor.close()
+    return result
+
+  def _getUserRestrictedLabels(self, cnxn, mr):
+    """Fetches and returns the user's restricted labels in a project."""
+    project_restricted_labels = self.labeldef_tbl.Select(cnxn,
+      cols=[LABELDEF_COLS[0], LABELDEF_COLS[2]], # Columns ['id', 'label']
+      where=[
+        ('LOWER(label) LIKE %s', ['restrict-view-%']),
+        ('project_id = %s', [mr.project.project_id]),
+      ])
+
+    all_restricted_label_ids = [str(x[0]) for x in project_restricted_labels]
+    users_restricted_label_ids = []
+
+    # Build up `users_restricted_label_ids` based on permissions.
+    for user_id in mr.auth.effective_ids:
+
+      # TODO(CL): When will these be returned?
+      #   Should we blend them into the label perms?
+      extra_perms = permissions.GetExtraPerms(mr.project, user_id)
+      if extra_perms:
+        import sys
+        sys.exit(extra_perms)
+
+      for label_id, label in project_restricted_labels:
+        perm_name = label[len('restrict-view-'):]
+        if mr.perms.HasPerm(perm_name, user_id, mr.project):
+          users_restricted_label_ids.append(str(label_id))
+
+    return all_restricted_label_ids, users_restricted_label_ids
 
   def ExpungeFormerLocations(self, cnxn, project_id):
     """Delete history of issues that were in this project but moved out."""
