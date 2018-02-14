@@ -47,3 +47,8 @@ class MidAirCollisionException(Error):
     super(MidAirCollisionException, self).__init__()
     self.name = name  # human-readable name for the artifact being edited.
     self.continue_issue_id = continue_issue_id  # ID of issue to start over.
+
+
+class QueryTimeoutException(Error):
+  """The query took longer than acceptable."""
+  pass
