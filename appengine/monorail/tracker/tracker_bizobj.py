@@ -103,9 +103,28 @@ def FindFieldDef(field_name, config):
 
 def FindFieldDefByID(field_id, config):
   """Find the specified field, or return None."""
+  logging.info(config.field_defs)
   for fd in config.field_defs:
     if fd.field_id == field_id:
       return fd
+
+  return None
+
+
+def FindApprovalDef(approval_name, config):
+  """Find the specified approval, or return None."""
+  fd = FindFieldDef(approval_name, config)
+  if fd:
+    return FindApprovalDefByID(fd.field_id, config)
+
+  return None
+
+
+def FindApprovalDefByID(approval_id, config):
+  """Find the specified approval, or return None."""
+  for approval_def in config.approval_defs:
+    if approval_def.approval_id == approval_id:
+      return approval_def
 
   return None
 
