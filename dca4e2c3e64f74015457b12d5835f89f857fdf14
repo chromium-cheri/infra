@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4edcfa9b_39eedbeb",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-14T00:03:06Z",
+      "side": 1,
+      "message": "Maybe comment that this is necessary to make the last 3 members of the tuple optional?",
+      "revId": "dca4e2c3e64f74015457b12d5835f89f857fdf14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52571c66_6042b973",
         "filename": "appengine/findit/common/waterfall/pubsub_callback.py",
         "patchSetId": 1
