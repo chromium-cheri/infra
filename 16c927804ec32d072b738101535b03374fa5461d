@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a52fb4a9_bc65b5bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-14T22:21:58Z",
+      "side": 1,
+      "message": "I think this will only work for first-time failure only. Since flaky tests are rarely to be failing in two consecutive builds (this does happen though), this should work for most of the cases.\n\nMaybe make it clear here as well.",
+      "range": {
+        "startLine": 11,
+        "startChar": 50,
+        "endLine": 11,
+        "endChar": 91
+      },
+      "revId": "16c927804ec32d072b738101535b03374fa5461d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3722a30b_ffb2b1bd",
+        "filename": "appengine/findit/model/wf_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-14T22:21:58Z",
+      "side": 1,
+      "message": "Will it be the set of flaky tests found for the build or the set of all tests when flaky tests are found in the build?",
+      "range": {
+        "startLine": 188,
+        "startChar": 49,
+        "endLine": 188,
+        "endChar": 75
+      },
+      "revId": "16c927804ec32d072b738101535b03374fa5461d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3503318_dcc8f304",
+        "filename": "appengine/findit/model/wf_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-14T22:21:58Z",
+      "side": 1,
+      "message": "Make it internal as not used elsewhere.",
+      "range": {
+        "startLine": 191,
+        "startChar": 6,
+        "endLine": 191,
+        "endChar": 25
+      },
+      "revId": "16c927804ec32d072b738101535b03374fa5461d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
