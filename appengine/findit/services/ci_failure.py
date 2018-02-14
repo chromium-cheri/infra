@@ -14,6 +14,7 @@ from services.parameters import FailureInfoBuild
 from services.parameters import FailureInfoBuilds
 from waterfall import build_util
 from waterfall import buildbot
+from waterfall import waterfall_config
 
 _MAX_BUILDS_TO_CHECK = 20
 _SUPPORTED_FAILURE_TYPE = [failure_type.COMPILE, failure_type.TEST]
@@ -32,6 +33,16 @@ def _GetBlameListAndRevisionForBuild(build_info):
   }
 
 
+def _StepIsSupportedForMaster(master_name, builder_name, build_number,
+                              step_name):
+  step_metadata = build_util.GetWaterfallBuildStepLog(master_name, builder_name,
+                                                      build_number, step_name,
+                                                      FinditHttpClient(),
+                                                      'step_metadata')
+  return waterfall_config.StepIsSupportedForMaster(
+      step_metadata.get('canonical_step_name', step_name), master_name)
+
+
 def _CreateADictOfFailedSteps(build_info):
   """ Returns a dict with build number for failed steps.
 
@@ -44,14 +55,21 @@ def _CreateADictOfFailedSteps(build_info):
       'step_name': {
         'current_failure': 555,
         'first_failure': 553,
+        'supported': True
       },
     }
   """
   failed_steps = dict()
   for step_name in build_info.failed_steps:
     failed_steps[step_name] = {
-        'current_failure': build_info.build_number,
-        'first_failure': build_info.build_number,
+        'current_failure':
+            build_info.build_number,
+        'first_failure':
+            build_info.build_number,
+        'supported':
+            _StepIsSupportedForMaster(build_info.master_name,
+                                      build_info.builder_name,
+                                      build_info.build_number, step_name)
     }
 
   return failed_steps
