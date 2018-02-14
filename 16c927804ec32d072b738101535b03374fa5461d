@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "96301cf3_8353030b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-14T22:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a52fb4a9_bc65b5bd",
+      "range": {
+        "startLine": 11,
+        "startChar": 50,
+        "endLine": 11,
+        "endChar": 91
+      },
+      "revId": "16c927804ec32d072b738101535b03374fa5461d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3722a30b_ffb2b1bd",
         "filename": "appengine/findit/model/wf_analysis.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "36484093_d9997295",
+        "filename": "appengine/findit/model/wf_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-14T22:38:09Z",
+      "side": 1,
+      "message": "This is to set the tests, among all failed tests in the build, that are confirmed flaky by Findit\u0027s swarming rerun or try job.",
+      "parentUuid": "3722a30b_ffb2b1bd",
+      "range": {
+        "startLine": 188,
+        "startChar": 49,
+        "endLine": 188,
+        "endChar": 75
+      },
+      "revId": "16c927804ec32d072b738101535b03374fa5461d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3503318_dcc8f304",
         "filename": "appengine/findit/model/wf_analysis.py",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "16c927804ec32d072b738101535b03374fa5461d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9bab53e_6694f0ad",
+        "filename": "appengine/findit/model/wf_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-14T22:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3503318_dcc8f304",
+      "range": {
+        "startLine": 191,
+        "startChar": 6,
+        "endLine": 191,
+        "endChar": 25
+      },
+      "revId": "16c927804ec32d072b738101535b03374fa5461d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
