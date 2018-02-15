@@ -2,12 +2,14 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import base64
 import datetime
 import httplib
 import json
 import mock
 import urllib2
 
+from google.appengine.api import urlfetch
 from google.appengine.datastore import datastore_stub_util
 from google.appengine.ext import ndb
 
@@ -61,7 +63,7 @@ TEST_TEST_RESULTS_REPLY = json.dumps({
 })
 
 
-TEST_BUILDBOT_JSON_REPLY = json.dumps({
+TEST_BUILDBOT_JSON_REPLY = base64.b64encode(json.dumps({
   'steps': [
     # Simple case.
     {'results': [2], 'name': 'foo1', 'text': ['bar1']},
@@ -105,7 +107,7 @@ TEST_BUILDBOT_JSON_REPLY = json.dumps({
     {'results': [2], 'name': 'foo9 yy (without patch) bb', 'text': ['bar17']},
     {'results': [0], 'name': 'foo9', 'text': ['bar18']},
   ]
-})
+}))
 
 # Expected flakes to be found: list of (step_name, test_name).
 EXPECTED_FLAKES = set([
@@ -944,7 +946,8 @@ class CreateFlakyRunTestCase(testing.AppengineTestCase):
         now - datetime.timedelta(hours=1), now, master='master.abc')
 
     urlfetch_mock = mock.Mock()
-    urlfetch_mock.return_value.content = '{"steps":[]}'
+    urlfetch_mock.return_value.status_code = 200
+    urlfetch_mock.return_value.content = base64.b64encode('{"steps":[]}')
 
     with mock.patch('google.appengine.api.urlfetch.fetch', urlfetch_mock):
       self.test_app.post('/issues/create_flaky_run',
@@ -953,8 +956,15 @@ class CreateFlakyRunTestCase(testing.AppengineTestCase):
 
     urlfetch_mock.assert_has_calls([
       # Verify that we've used correct URL to access buildbot JSON endpoint.
-      mock.call('https://chrome-build-extract.appspot.com/p/abc/builders/'
-                'test-builder/builds/100?json=1')
+      mock.call(
+          ('https://luci-milo.appspot.com/'
+           'prpc/milo.Buildbot/GetBuildbotBuildJSON'),
+          payload=json.dumps({
+              'master': 'abc',
+              'builder': 'test-builder',
+              'buildNum': 100
+          }),
+          method=urlfetch.POST)
     ])
 
   def test_handles_incorrect_parameters(self):
@@ -1022,8 +1032,14 @@ class CreateFlakyRunTestCase(testing.AppengineTestCase):
     urlfetch_mock.assert_has_calls([
       # Verify that we've used correct URL to access buildbot JSON endpoint.
       mock.call(
-        'https://chrome-build-extract.appspot.com/p/test.master/builders/'
-        'test-builder/builds/100?json=1'),
+          ('https://luci-milo.appspot.com/'
+           'prpc/milo.Buildbot/GetBuildbotBuildJSON'),
+          payload=json.dumps({
+              'master': 'test.master',
+              'builder': 'test-builder',
+              'buildNum': 100
+          }),
+          method=urlfetch.POST),
       # Verify that we've used correct URLs to retrieve test-results GTest JSON.
       mock.call(
         'https://test-results.appspot.com/testfile?builder=test-builder&'
@@ -1064,11 +1080,11 @@ class CreateFlakyRunTestCase(testing.AppengineTestCase):
     br_f, br_s = self._create_build_runs(now - datetime.timedelta(hours=1), now)
     urlfetch_mock = mock.Mock(side_effect = [
       # Buildbot reply.
-      mock.Mock(status_code=200, content=json.dumps({
+      mock.Mock(status_code=200, content=base64.b64encode(json.dumps({
         'steps': [
           {'results': [2], 'name': 'test-step', 'text': ['']},
         ]
-      })),
+      }))),
       # Test-results reply.
       mock.Mock(status_code=200, content=json.dumps({
         'tests': {
@@ -1139,12 +1155,12 @@ class CreateFlakyRunTestCase(testing.AppengineTestCase):
     br_f, br_s = self._create_build_runs(now - datetime.timedelta(hours=1), now)
     urlfetch_mock = mock.Mock(side_effect = [
       # Buildbot reply.
-      mock.Mock(status_code=200, content=json.dumps({
+      mock.Mock(status_code=200, content=base64.b64encode(json.dumps({
         'steps': [
           {'results': [2], 'name': 'foo9 (with patch)', 'text': ['']},
           {'results': [2], 'name': 'foo9 (without patch)', 'text': ['']},
         ]
-      }))
+      })))
     ])
 
     with mock.patch('google.appengine.api.urlfetch.fetch', urlfetch_mock):

@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(
 
 import dateutil.parser
 import gae_ts_mon
+from google.appengine.api import memcache
 from google.appengine.api import taskqueue
 from google.appengine.api import urlfetch
 from google.appengine.ext import deferred
@@ -217,6 +218,35 @@ def get_int_value(properties, key):
   return int(value)
 
 
+def get_real_master(master, builder, build_id):
+  """For Luci builds, the master name from CQ is actually the bucket name."""
+  if not master.startswith('luci.'):
+    return master
+
+  key = '%s$%s' % (master, builder)
+  cached_master = memcache.get(key)
+  if cached_master:
+    return cached_master
+
+  url = ('https://cr-buildbucket.appspot.com/api/buildbucket/v1/builds/%s' %
+         build_id)
+  urlfetch.set_default_fetch_deadline(60)
+  logging.info('Retrieving build properties for Luci build: %s', url)
+  response = urlfetch.fetch(url)
+  if response.status_code != 200:
+    logging.error('Failed to get build properties')
+    return None
+  json_result = json.loads(response.content)
+  parameters_json = json_result.get('parameters_json', {})
+  build_properties = json.loads(parameters_json).get('properties', {})
+  real_master = (build_properties.get('mastername') or
+                 build_properties.get('parent_mastername'))
+  logging.info('Builder <%s, %s> maps to master %s',
+               master, builder, real_master)
+  memcache.set(key, real_master, time=60*60)
+  return real_master
+
+
 # Parses the json which we get from chromium-cq-status.
 def parse_cq_data(json_data):
   logging_output = []
@@ -245,7 +275,6 @@ def parse_cq_data(json_data):
 
     for job in itertools.chain.from_iterable(job_states.values()):
       try:
-        master = job['master']
         builder = job['builder']
         result = job['result']
         timestamp_tz = dateutil.parser.parse(
@@ -290,6 +319,11 @@ def parse_cq_data(json_data):
           logging.warning('no attempt_start_ts')
           continue
 
+        # For builds through Buildbucket, job['master'] is actually the bucket
+        # name. For buildbot-based builds, it just happens to be the same as the
+        # master name. For Luci-based builds, it is different from the master
+        # name. In either case, the real master name is in the build properties.
+        master = build_properties['mastername']
 
       except (ValueError, KeyError):
         logging.warning('Failed to parse build properties', exc_info=True)
