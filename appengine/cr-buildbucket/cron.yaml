@@ -1,9 +1,10 @@
 cron:
 
-- description: check expired builds
-  target: backend
-  url: /internal/cron/buildbucket/check_expired_builds
-  schedule: every 1 minutes
+# Temporarily disable because of datastore unavailbility
+# - description: check expired builds
+#   target: backend
+#   url: /internal/cron/buildbucket/check_expired_builds
+#   schedule: every 1 minutes
 
 - description: update buckets
   target: backend
