@@ -151,5 +151,11 @@ class FieldDetail(servlet.Servlet):
         notify_on=parsed.notify_on, is_multivalued=parsed.is_multivalued,
         date_action=parsed.date_action_str,
         docstring=parsed.field_docstring, admin_ids=admin_ids)
-    self.services.config.UpdateConfig(
-        mr.cnxn, mr.project, well_known_labels=parsed.revised_labels)
+    if field_def.field_type == tracker_pb2.FieldTypes.APPROVAL_TYPE:
+      approval_defs = field_helpers.ReviseApprovals(
+          field_def.field_id, parsed.approvers, parsed.survey, config)
+      self.services.config.Updateconfig(
+          mr.cnxn, mr.project, approval_defs=approval_defs)
+    if field_def.field_type == tracker_pb2.FieldTypes.ENUM_TYPE:
+      self.services.config.UpdateConfig(
+          mr.cnxn, mr.project, well_known_labels=parsed.revised_labels)
