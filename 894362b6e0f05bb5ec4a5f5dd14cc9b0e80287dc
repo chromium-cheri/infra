@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "375f7b9d_500e6cb5",
+        "filename": "infra/services/cros_docker/containers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-02-15T18:04:32Z",
+      "side": 1,
+      "message": ":|",
+      "parentUuid": "800579a1_099afe1e",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad87c776_a0738292",
         "filename": "infra/services/cros_docker/test/__main__test.py",
         "patchSetId": 7
@@ -276,6 +294,24 @@
       "side": 1,
       "message": "Done.\n\n(this kind of discrepancy in style preferences is how you get ppl reviewing your old code to file a refactoring bug: crbug.com/776305, oh the joys of style conformity...)",
       "parentUuid": "fee61fc3_5e02347d",
+      "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e954d35e_869c3979",
+        "filename": "infra/services/cros_docker/test/containers_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-02-15T18:04:32Z",
+      "side": 1,
+      "message": "I don\u0027t think I\u0027ve seen discrepancies in this particular case, especially given https://google.github.io/styleguide/pyguide.html?showone\u003dImports#Imports",
+      "parentUuid": "5070bf67_bab188b4",
       "revId": "894362b6e0f05bb5ec4a5f5dd14cc9b0e80287dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
