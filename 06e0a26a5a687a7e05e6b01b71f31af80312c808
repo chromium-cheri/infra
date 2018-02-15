@@ -22,6 +22,30 @@
       "revId": "06e0a26a5a687a7e05e6b01b71f31af80312c808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6e73dc0_ebb56c6e",
+        "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-15T19:48:37Z",
+      "side": 1,
+      "message": "I think I agree with this although I thought there was some discussion around not doing optional arguments since they\u0027ve caused problems in the past, and mocking pipelines with optional arguments can be sort of tricky.",
+      "parentUuid": "e1bf3f38_ad61a21f",
+      "range": {
+        "startLine": 242,
+        "startChar": 10,
+        "endLine": 242,
+        "endChar": 33
+      },
+      "revId": "06e0a26a5a687a7e05e6b01b71f31af80312c808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
