@@ -121,7 +121,58 @@ var getZipFile = func(c context.Context, builder, buildNum, filepath string) ([]
 			return nil, fmt.Errorf("while creating zip reader: %v", err)
 		}
 
+		failedTests := []string{}
+		if strings.Contains(filepath, "results.html") {
+			fullResultsDat := []byte{}
+			for _, f := range zr.File {
+				if f.Name == "layout-test-results/full_results.json" {
+					freader, err := f.Open()
+					if err != nil {
+						logging.Infof(c, "failed in goroutine: %v", err)
+						continue
+					}
+
+					fullResultsDat, err = ioutil.ReadAll(freader)
+					if err != nil {
+						logging.Infof(c, "failed in goroutine: %v", err)
+						continue
+					}
+					logging.Debugf(c, "len %v", string(fullResultsDat[:200]))
+					failedTests = getFailedTests(c, fullResultsDat)
+					break
+				}
+			}
+		}
+
+		logging.Debugf(c, "found %v failed tests", len(failedTests))
+		toPut := []memcache.Item{}
 		for _, f := range zr.File {
+			if strings.Contains(filepath, "results.html") && len(failedTests) > 0 {
+				for _, test := range failedTests {
+					byPath := strings.Split(f.Name, "/")
+					// Ignore retried results, results.html doesn't seem to fetch them
+					if len(byPath) > 2 && strings.Contains(byPath[1], "retry") {
+						break
+					}
+					if strings.Contains(f.Name, test) {
+						f := f
+						newItm := memcache.NewItem(c, fmt.Sprintf("%s|%s", string(gsPath), f.Name))
+						freader, err := f.Open()
+						if err != nil {
+							logging.Infof(c, "failed in result caching: %v", err)
+							continue
+						}
+
+						res, err := ioutil.ReadAll(freader)
+						if err != nil {
+							logging.Infof(c, "failed in result caching: %v", err)
+							continue
+						}
+						newItm.SetValue(res)
+						toPut = append(toPut, newItm)
+					}
+				}
+			}
 			if f.Name == filepath {
 				freader, err := f.Open()
 				if err != nil {
@@ -135,7 +186,10 @@ var getZipFile = func(c context.Context, builder, buildNum, filepath string) ([]
 				itm.SetValue(res)
 			}
 		}
-
+		err = memcache.Set(c, toPut...)
+		if err != nil {
+			panic(err)
+		}
 		logging.Debugf(c, "len %v limit %v", len(itm.Value()), megabyte/2)
 		if itm.Value() != nil && len(itm.Value()) < megabyte/2 {
 			logging.Debugf(c, "setting %s", itm.Key())
@@ -147,6 +201,73 @@ var getZipFile = func(c context.Context, builder, buildNum, filepath string) ([]
 	}
 
 	return itm.Value(), nil
+}
+
+// Gets a list of failed tests from a full results json file.
+func getFailedTests(c context.Context, fullResultsBytes []byte) []string {
+	fr := model.FullResult{}
+	err := json.Unmarshal(fullResultsBytes, &fr)
+	if err != nil {
+		panic(err)
+	}
+	flattened := fr.Tests.Flatten("/")
+	names := []string{}
+	for name, test := range flattened {
+		if len(test.Actual) != len(test.Expected) {
+			continue
+		}
+		if test.Unexpected == nil {
+			continue
+		}
+		if !*test.Unexpected {
+			continue
+		}
+		ue := unexpected(test.Expected, test.Actual)
+
+		hasPass := false
+		// If there was a pass at all, count it.
+		for _, r := range test.Actual {
+			if r == "PASS" {
+				hasPass = true
+			}
+		}
+
+		if len(ue) > 0 && !hasPass {
+			if strings.HasSuffix(name, ".html") {
+				name = name[:len(name)-len(".html")]
+			}
+			if strings.HasSuffix(name, ".svg") {
+				name = name[:len(name)-len(".svg")]
+			}
+			if strings.HasSuffix(name, ".xml") {
+				name = name[:len(name)-len(".xml")]
+			}
+			names = append(names, name)
+		}
+	}
+	return names
+}
+
+// unexpected returns the set of expected xor actual.
+func unexpected(expected, actual []string) []string {
+	e, a := make(map[string]bool), make(map[string]bool)
+	for _, s := range expected {
+		e[s] = true
+	}
+	for _, s := range actual {
+		a[s] = true
+	}
+
+	ret := []string{}
+
+	// Any value in the expected set is a valid test result.
+	for k := range a {
+		if !e[k] {
+			ret = append(ret, k)
+		}
+	}
+
+	return ret
 }
 
 func readZipFile(c context.Context, gsPath gs.Path) (*zip.Reader, error) {
