@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f5ad596_5efcb24c",
+        "filename": "appengine/monorail/tracker/fielddetail.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-15T19:25:19Z",
+      "side": 1,
+      "message": "Updateconfig -\u003e UpdateConfig().  And, make sure to test.",
+      "revId": "bd3e0c2de25f39a9d0df3fda780a6fc8cc90f311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b9cd161_3eced9d5",
+        "filename": "appengine/monorail/tracker/fielddetail.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-15T19:25:19Z",
+      "side": 1,
+      "message": "What about int, str, user, and date types?  I am thinking that this line should be combined with the call to UpdateConfig above.",
+      "revId": "bd3e0c2de25f39a9d0df3fda780a6fc8cc90f311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
