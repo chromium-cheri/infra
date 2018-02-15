@@ -16,6 +16,24 @@
       "revId": "d1f13343eb5b531994dcfe57abab9838bbe5b158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "596506fc_cf32c716",
+        "filename": "appengine/monorail/tracker/tracker_views.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-02-15T20:05:30Z",
+      "side": 1,
+      "message": "ah I didn\u0027t think we would be interested in offering approvals for non-launch issues. But it makes sense to have that option. Edited the TODO. I still don\u0027t want approvals showing up on the pages because the FE isn\u0027t ready to display them",
+      "parentUuid": "7b5407b2_fd61e9ef",
+      "revId": "d1f13343eb5b531994dcfe57abab9838bbe5b158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
