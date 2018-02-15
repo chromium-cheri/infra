@@ -22,6 +22,30 @@
       "revId": "147eaddbf6b03509bea2b1cd138cac5695abfff0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0db51c9f_bdb3f30c",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-15T01:16:12Z",
+      "side": 1,
+      "message": "Not sure if I understand you correctly. But we get canonical step name from step_metadata which is from a specific step of a specific build. I can cache the result of GetWaterfallBuildStepLog, is that what you meant?",
+      "parentUuid": "7514e1ec_3fb951bf",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 57
+      },
+      "revId": "147eaddbf6b03509bea2b1cd138cac5695abfff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
