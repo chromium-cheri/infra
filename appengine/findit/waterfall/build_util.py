@@ -9,13 +9,17 @@ from common import constants
 from common.findit_http_client import FinditHttpClient
 from common.waterfall import buildbucket_client
 from common.waterfall import failure_type
+from gae_libs.caches import PickledMemCache
 from infra_api_clients import logdog_util
 from libs import time_util
+from libs.cache_decorator import Cached
 from model.wf_build import WfBuild
 from waterfall import buildbot
 from waterfall import swarming_util
 
 HTTP_CLIENT_NO_404_ERROR = FinditHttpClient(no_error_logging_statuses=[404])
+
+_CACHE_EXPIRE_TIME_SECONDS = 24 * 60 * 60
 
 
 def _BuildDataNeedUpdating(build):
@@ -279,7 +283,8 @@ def GetTryJobStepLog(try_job_id, full_step_name, http_client,
 
   return _ReturnStepLog(data, log_type)
 
-
+@Cached(PickledMemCache(),
+        expire_time=_CACHE_EXPIRE_TIME_SECONDS)
 def GetWaterfallBuildStepLog(master_name,
                              builder_name,
                              build_number,
