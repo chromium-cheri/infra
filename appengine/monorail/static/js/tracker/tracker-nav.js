@@ -42,6 +42,7 @@ function TKR_goToAnchor(anchor) {
  * @return {Element} user editable colspec form field.
  */
 function TKR_getColspecElement() {
+ // TODO(CL): Fix this for charts page
  return document.getElementById('colspec_field').firstChild;
 }
 

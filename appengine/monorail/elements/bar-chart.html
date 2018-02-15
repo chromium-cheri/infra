@@ -1,0 +1,63 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/google-chart/google-chart.html">
+
+<dom-module id="bar-chart">
+  <template>
+    <style>
+      #container {
+        background-color: red;
+      }
+      /*
+      #chart {
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      */
+    </style>
+    <div id="container">
+
+      <google-chart
+        id="chart"
+        type="column"
+        options='{{ chartOptions }}'
+        cols='[{"label": "Data", "type": "string"},{"label": "Value", "type": "number"}]'
+        rows='[ ["Col1", 5.0],["Col2", 5.0],["Col3", 5.0] ]'>
+      </google-chart>
+
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    class BarChart extends Polymer.Element {
+      static get is() { return 'bar-chart'; }
+
+      ready() {
+        super.ready();
+
+        window.onresize = () => {
+          console.log('sup', this.$.chart.getBoundingClientRect().width)
+          // TODO(CL): Figure out how to get chart to resize
+          // this.set('chartOptions.width', this.$.chart.getBoundingClientRect().width);
+        }
+      }
+
+      static get properties() {
+        return {
+          chartOptions: {
+            type: Object,
+            value: {
+              title: 'Responsive chart2',
+              // Width is set to initial root width
+              // width: 800,
+              // height: '100%'
+            }
+          }
+        }
+      }
+
+    }
+    customElements.define(BarChart.is, BarChart);
+  </script>
+</dom-module>
