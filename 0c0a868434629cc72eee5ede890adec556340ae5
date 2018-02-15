@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1e786cb_1ee69723",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-15T20:08:29Z",
+      "side": 1,
+      "message": "No space after int.  Also, I think you want the 2-argument version of range, otherwise day will start at 0.\n\nIn fact, why not have the client provide timestamp ints.  That would make this range look like: range(start_ts, end_ts, framework_constants.SECS_PER_DAY). And some logic from the QueryIssue*() methods would be removed too.",
+      "revId": "0c0a868434629cc72eee5ede890adec556340ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "965425dd_f255efef",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-15T20:08:29Z",
+      "side": 1,
+      "message": "I think this would be simpler without the daterange() generator.  Just put the range logic here.",
+      "revId": "0c0a868434629cc72eee5ede890adec556340ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13035016_f0f6159f",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-15T20:08:29Z",
+      "side": 1,
+      "message": "I\u0027m thinking that we should let the request run up to the maximum 60 seconds that GAE allows for frontend requests.  If we can\u0027t do N days in far less than 60 seconds, then we should limit the client to requesting a smaller number of days.",
+      "revId": "0c0a868434629cc72eee5ede890adec556340ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "738f095d_862b8cb0",
+        "filename": "appengine/monorail/features/burndown.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-15T20:08:29Z",
+      "side": 1,
+      "message": "I don\u0027t like to reuse the same variable name for two different data types because that can get confusing when adding new lines of code either above or below the line that does the conversion.  It would be better to use:\nunique_label_set \u003d set()\n...\nunique_label_list \u003d sorted(unique_label_set)",
+      "revId": "0c0a868434629cc72eee5ede890adec556340ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2053bf2_45df93d3",
+        "filename": "appengine/monorail/features/burndown.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-15T20:08:29Z",
+      "side": 1,
+      "message": "The call to index() is basically another nested loop inside the two for-loops in your code.  It would be better to use enumerate to build a dictionary of {label: index_in_unique_label_list}.",
+      "revId": "0c0a868434629cc72eee5ede890adec556340ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4703fd6_67067c80",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-15T20:08:29Z",
+      "side": 1,
+      "message": "I think this one line could be added to the next _MakeRE() call without needing an entire new _MakeRE() call.",
+      "revId": "0c0a868434629cc72eee5ede890adec556340ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47d19d64_76cb8f51",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-15T20:08:29Z",
+      "side": 1,
+      "message": "Since this is already a huge file, and the charting code is not going to share all that much logic with the existing issue service, maybe we should make a new chart_svc.py file that would have only the tables that you need.  And, it should be reviewed in a separate CL by itself.",
+      "revId": "0c0a868434629cc72eee5ede890adec556340ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2358ce5a_b224805e",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1655,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-15T20:08:29Z",
+      "side": 1,
+      "message": "Needs Args and Returns sections.",
+      "revId": "0c0a868434629cc72eee5ede890adec556340ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
