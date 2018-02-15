@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "a157d091_4124be4b",
+        "filename": "appengine/findit/pipelines/test_failure/revert_and_notify_test_culprit_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-15T00:51:29Z",
+      "side": 1,
+      "message": "SG. I\u0027ll monitor it. And delete it in a following CL if it doesn\u0027t work.",
+      "parentUuid": "71679eb7_fd94994b",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 73
+      },
+      "revId": "05ca7026b9b5e685a1207d40a72e26d7c11359d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07556f71_65d83d47",
         "filename": "appengine/findit/services/test_failure/test_culprit_action.py",
         "patchSetId": 3
@@ -235,6 +259,30 @@
       "revId": "05ca7026b9b5e685a1207d40a72e26d7c11359d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afad89d8_6009cc62",
+        "filename": "appengine/findit/services/test_failure/test_culprit_action.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-15T00:51:29Z",
+      "side": 1,
+      "message": "This function is mocked during unittests. I updated one test to make sure this query can be actually checked.",
+      "parentUuid": "540daa9b_b0ce16e3",
+      "range": {
+        "startLine": 30,
+        "startChar": 57,
+        "endLine": 30,
+        "endChar": 64
+      },
+      "revId": "05ca7026b9b5e685a1207d40a72e26d7c11359d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
