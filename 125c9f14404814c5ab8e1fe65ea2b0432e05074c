@@ -46,6 +46,30 @@
       "revId": "125c9f14404814c5ab8e1fe65ea2b0432e05074c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4380092e_c1d1654d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-15T06:18:01Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "52a7da05_6bfe6f87",
+      "range": {
+        "startLine": 9,
+        "startChar": 44,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "125c9f14404814c5ab8e1fe65ea2b0432e05074c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
