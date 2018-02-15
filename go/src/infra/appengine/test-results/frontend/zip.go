@@ -121,7 +121,58 @@ var getZipFile = func(c context.Context, builder, buildNum, filepath string) ([]
 			return nil, fmt.Errorf("while creating zip reader: %v", err)
 		}
 
+		failedTests := []string{}
+		if strings.Contains(filepath, "results.html") {
+			fullResultsDat := []byte{}
+			for _, f := range zr.File {
+				if f.Name == "layout-test-results/full_results.json" {
+					freader, err := f.Open()
+					if err != nil {
+						logging.Infof(c, "failed in goroutine: %v", err)
+						continue
+					}
+
+					fullResultsDat, err = ioutil.ReadAll(freader)
+					if err != nil {
+						logging.Infof(c, "failed in goroutine: %v", err)
+						continue
+					}
+					logging.Debugf(c, "len %v", string(fullResultsDat[:200]))
+					failedTests = getFailedTests(c, fullResultsDat)
+					break
+				}
+			}
+		}
+
+		logging.Debugf(c, "found %v failed tests", len(failedTests))
+		toPut := []memcache.Item{}
 		for _, f := range zr.File {
+			if strings.Contains(filepath, "results.html") && len(failedTests) > 0 {
+				for _, test := range failedTests {
+					byPath := strings.Split(f.Name, "/")
+					// Ignore retried results, results.html doesn't seem to fetch them
+					if len(byPath) > 2 && strings.Contains(byPath[1], "retry") {
+						break
+					}
+					if strings.Contains(f.Name, test) {
+						f := f
+						newItm := memcache.NewItem(c, fmt.Sprintf("%s|%s", string(gsPath), f.Name))
+						freader, err := f.Open()
+						if err != nil {
+							logging.Infof(c, "failed in result caching: %v", err)
+							continue
+						}
+
+						res, err := ioutil.ReadAll(freader)
+						if err != nil {
+							logging.Infof(c, "failed in result caching: %v", err)
+							continue
+						}
+						newItm.SetValue(res)
+						toPut = append(toPut, newItm)
+					}
+				}
+			}
 			if f.Name == filepath {
 				freader, err := f.Open()
 				if err != nil {
@@ -135,7 +186,10 @@ var getZipFile = func(c context.Context, builder, buildNum, filepath string) ([]
 				itm.SetValue(res)
 			}
 		}
-
+		err = memcache.Set(c, toPut...)
+		if err != nil {
+			panic(err)
+		}
 		logging.Debugf(c, "len %v limit %v", len(itm.Value()), megabyte/2)
 		if itm.Value() != nil && len(itm.Value()) < megabyte/2 {
 			logging.Debugf(c, "setting %s", itm.Key())
