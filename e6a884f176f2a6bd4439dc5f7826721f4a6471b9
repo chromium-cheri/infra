@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d94e4dce_797fbe80",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-15T01:07:54Z",
+      "side": 1,
+      "message": "8",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e6a884f176f2a6bd4439dc5f7826721f4a6471b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39497a20_88f02661",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-15T01:07:54Z",
+      "side": 1,
+      "message": "nit: on the first glance \"...\" looks like revision range notation, maybe just deadbeef?\ndoc below is good though.",
+      "range": {
+        "startLine": 41,
+        "startChar": 67,
+        "endLine": 41,
+        "endChar": 78
+      },
+      "revId": "e6a884f176f2a6bd4439dc5f7826721f4a6471b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db983c81_8b2540eb",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-15T01:07:54Z",
+      "side": 1,
+      "message": "technically, correct;\npractically, I think this is confusing as most devs observe HEAD only in local checkout.\nMaybe point out that \u0027HEAD\u0027 typically points to refs/heads/master and/or link to doc (my favorite is https://stackoverflow.com/a/8841024)",
+      "range": {
+        "startLine": 45,
+        "startChar": 28,
+        "endLine": 45,
+        "endChar": 49
+      },
+      "revId": "e6a884f176f2a6bd4439dc5f7826721f4a6471b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7ee320f_838f7e81",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-15T01:07:54Z",
+      "side": 1,
+      "message": "CIPD",
+      "range": {
+        "startLine": 50,
+        "startChar": 57,
+        "endLine": 50,
+        "endChar": 61
+      },
+      "revId": "e6a884f176f2a6bd4439dc5f7826721f4a6471b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bb3febc_44872ca4",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-15T01:07:54Z",
+      "side": 1,
+      "message": "8",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e6a884f176f2a6bd4439dc5f7826721f4a6471b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcbc5b55_2cac55c0",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-15T01:07:54Z",
+      "side": 1,
+      "message": "nit: new line here and below for consistency with later tests.",
+      "range": {
+        "startLine": 80,
+        "startChar": 86,
+        "endLine": 80,
+        "endChar": 108
+      },
+      "revId": "e6a884f176f2a6bd4439dc5f7826721f4a6471b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64ae5dfe_80a4808c",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-15T01:07:54Z",
+      "side": 1,
+      "message": "seems same as case #2.",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 5
+      },
+      "revId": "e6a884f176f2a6bd4439dc5f7826721f4a6471b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
