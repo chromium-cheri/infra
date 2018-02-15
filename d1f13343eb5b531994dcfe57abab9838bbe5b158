@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b5407b2_fd61e9ef",
+        "filename": "appengine/monorail/tracker/tracker_views.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-15T19:34:23Z",
+      "side": 1,
+      "message": "Do we need special logic to make approvals applicable to Type-Launch issues?  Can\u0027t we use the existing applicability logic and just have the applicable type specified as part of the approval custom field definition?   It may not always be the case that approvals are for launches, sometimes we may want to have some kind of test verification approval on defects.",
+      "revId": "d1f13343eb5b531994dcfe57abab9838bbe5b158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
