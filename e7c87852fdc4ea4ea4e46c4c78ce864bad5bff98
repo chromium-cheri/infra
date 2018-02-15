@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "770617c0_d2cf9f3e",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-15T19:20:24Z",
+      "side": 1,
+      "message": "nit: for this example, it seems the output type is now a tuple?",
+      "range": {
+        "startLine": 84,
+        "startChar": 24,
+        "endLine": 84,
+        "endChar": 60
+      },
+      "revId": "e7c87852fdc4ea4ea4e46c4c78ce864bad5bff98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "070795c9_fe271e25",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-15T19:20:24Z",
+      "side": 1,
+      "message": "Would it be overkill if the output type of an AsynchronousPipeline were a dto?\n\nclass BaseAsynchronousPipelineOutput(StructuredObject):\n  error \u003d basestring (or a more sophisticated error structure if necessary)\n\n\nclass RunSwarmingTaskOutput(BaseAsynchronousPipelineOutput):\n  pass_count \u003d int\n  iterations \u003d int\n  ...\n\n\nThis way there\u0027s always only 1 object returned so the calling pipelines don\u0027t have to worry about output[0] for error and output[1] for the actual result, and can instead use output.error, output.pass_count, etc?\n\nNot a big deal IMO",
+      "range": {
+        "startLine": 311,
+        "startChar": 6,
+        "endLine": 314,
+        "endChar": 70
+      },
+      "revId": "e7c87852fdc4ea4ea4e46c4c78ce864bad5bff98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
