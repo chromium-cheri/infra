@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "0de5cc37_9ed0dbad",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-15T01:51:41Z",
+      "side": 1,
+      "message": "please also pass \n\n  headers\u003d{\n    \u0027Content-Type\u0027: \u0027application/json\u0027,\n    \u0027Accept\u0027: \u0027application/json\u0027,\n  }\n\notherwise request will be interpreted as binary protobuf and response will be binary protobuf too",
+      "revId": "8c0449b7fc051292536df22123f39b6416c1c723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5309d75c_c4061363",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-15T01:51:41Z",
+      "side": 1,
+      "message": "response content is not base64, but json (with Accept header)\nsee\nhttps://ci.chromium.org/rpcexplorer/services/milo.Buildbot/GetBuildbotBuildJSON?request\u003d{%20%20%20%20%22master%22:%20%22chromium.win%22,%20%20%20%20%22builder%22:%20%22WinMSVC64%20(dbg)%22,%20%20%20%20%22buildNum%22:%202868}",
+      "range": {
+        "startLine": 755,
+        "startChar": 46,
+        "endLine": 755,
+        "endChar": 62
+      },
+      "revId": "8c0449b7fc051292536df22123f39b6416c1c723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc2294aa_6c18ddaa",
         "filename": "appengine/chromium_try_flakes/status/cq_status.py",
         "patchSetId": 1
@@ -13,6 +53,30 @@
       "writtenOn": "2018-02-15T01:02:22Z",
       "side": 1,
       "message": "After adding this, I found that cq job also has the build properties info. Are they equivalent? Or this function is more future-proof?",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 19
+      },
+      "revId": "8c0449b7fc051292536df22123f39b6416c1c723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4299e97d_82496a43",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-15T01:51:41Z",
+      "side": 1,
+      "message": "I think if cq job has properties, we should use it. Andrii would know",
+      "parentUuid": "dc2294aa_6c18ddaa",
       "range": {
         "startLine": 221,
         "startChar": 4,
