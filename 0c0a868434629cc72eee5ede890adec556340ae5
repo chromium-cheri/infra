@@ -104,6 +104,24 @@
     },
     {
       "key": {
+        "uuid": "5936f278_d1cb37d4",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-15T23:37:57Z",
+      "side": 1,
+      "message": "Got it - this line was accidentally left over from when I was trying to convert everything to use issuesnapshot_tbl.Select(). Depending on whether it\u0027s okay to land without using .Select(), I\u0027ll either include this change or make a note to include it when I switch over to .Select().",
+      "parentUuid": "a4703fd6_67067c80",
+      "revId": "0c0a868434629cc72eee5ede890adec556340ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47d19d64_76cb8f51",
         "filename": "appengine/monorail/services/issue_svc.py",
         "patchSetId": 10
@@ -118,6 +136,24 @@
       "revId": "0c0a868434629cc72eee5ede890adec556340ae5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a72386a_e690a162",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-15T23:37:57Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "47d19d64_76cb8f51",
+      "revId": "0c0a868434629cc72eee5ede890adec556340ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
