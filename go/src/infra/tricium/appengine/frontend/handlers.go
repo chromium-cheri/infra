@@ -9,6 +9,8 @@ import (
 	"fmt"
 	"io/ioutil"
 	"net/http"
+	"strconv"
+	"strings"
 
 	"golang.org/x/net/context"
 
@@ -162,4 +164,63 @@ func analyzeHandler(ctx *router.Context) {
 	}
 	logging.Infof(c, "[frontend] Successfully completed analyze")
 	w.WriteHeader(http.StatusOK)
+}
+
+// runPageHandler shows details of tracking entities for a given run ID.
+//
+// The initial version of this page can be used for debugging, but
+// should be re-worked before it is suitable as a user-facing page
+// that can be linked to.
+func runPageHandler(ctx *router.Context) {
+	c, r, w, p := ctx.Context, ctx.Request, ctx.Writer, ctx.Params
+	defer r.Body.Close()
+	idParam := p.ByName("runId")
+	var runID int64
+	var err error
+	if runID, err = strconv.ParseInt(idParam, 10, 64); err != nil {
+		http.Error(w, "failed to parse run ID", 400)
+		return
+	}
+
+	request := &track.AnalyzeRequest{ID: runID}
+	if err = ds.Get(c, request); err != nil {
+		http.Error(w, "failed to get AnalyzeRequest", 404)
+		return
+	}
+
+	requestKey := ds.KeyForObj(c, request)
+	requestResult := &track.AnalyzeRequestResult{ID: 1, Parent: requestKey}
+	if err = ds.Get(c, requestResult); err != nil {
+		http.Error(w, "failed to get AnalyzeRequestResult", 500)
+		return
+	}
+
+	workflowRun := &track.WorkflowRun{ID: 1, Parent: requestKey}
+	if err = ds.Get(c, workflowRun); err != nil {
+		http.Error(w, "failed to get WorkflowRun", 500)
+		return
+	}
+
+	var functionRuns []*track.FunctionRun
+	functionRuns, err = getFunctionRunsForWorkflowRun(c, workflowRun)
+	if err != nil {
+		http.Error(w, "failed to get FunctionRun(s)", 500)
+		return
+	}
+
+	templates.MustRender(c, w, "pages/run.html", map[string]interface{}{
+		"RunId":          runID,
+		"GerritURL":      gerritURL(request.GerritHost, request.GerritRevision),
+		"AnalyzeRequest": request,
+		"WorkflowRun":    workflowRun,
+		"FunctionRuns":   functionRuns,
+	})
+	w.WriteHeader(http.StatusOK)
+}
+
+func gerritURL(host, revision string) string {
+	if strings.HasPrefix(revision, "refs/changes/") {
+		revision = strings.TrimPrefix(revision, "refs/changes/")
+	}
+	return fmt.Sprintf("%s/c/%s", host, revision)
 }

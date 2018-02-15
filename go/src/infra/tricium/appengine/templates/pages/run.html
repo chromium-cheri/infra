@@ -1,0 +1,33 @@
+{{define "body"}}
+<p>Run ID: {{.RunId}}</p>
+<p>Change: <a href="{{.GerritURL}}">{{.GerritURL}}</a></p>
+{{with .AnalyzeRequest}}
+  <h3>AnalyzeRequest</h3>
+  <ul>
+    <li>Received: {{.Received}}
+    <li>Project: {{.Project}}
+    <li>Paths:
+      <ul> {{range .Paths}} <li>{{.}} {{end}} </ul>
+    <li>GerritHost: {{.GerritHost}}
+    <li>GerritChange: {{.GerritChange}}
+    <li>GerritRevision: {{.GerritRevision}}
+  </ul>
+{{end}}
+{{with .WorkflowRun}}
+  <h3>WorkflowRun</h3>
+  <ul>
+    <li>Functions: {{.Functions}}
+    <li>IsolateServerURL: <a href="{{.IsolateServerURL}}">{{.IsolateServerURL}}</a>
+    <li>SwarmingServerURL: <a href="{{.SwarmingServerURL}}">{{.SwarmingServerURL}}</a>
+  </ul>
+{{end}}
+{{with .FunctionRuns}}
+  {{range .}}
+  <h3>FunctionRun: {{.ID}}</h3>
+    Workers:
+    <ul>
+      {{range .Workers}}<li>WorkerRun: {{.}} {{end}}
+    </ul>
+  {{end}}
+{{end}}
+{{end}}
