@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dbb6d6f_6e84541c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-15T01:12:39Z",
+      "side": 1,
+      "message": "How do compile/test try-job handle errors? Are they consistent on saving error in TryJobData model? If not, should we check the error against TryJob model instead of TryJobData model?",
+      "range": {
+        "startLine": 9,
+        "startChar": 44,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "125c9f14404814c5ab8e1fe65ea2b0432e05074c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
