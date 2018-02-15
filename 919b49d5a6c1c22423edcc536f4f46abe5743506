@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d54b48b6_84f1de51",
+        "filename": "go/src/infra/tricium/appengine/common/testing/testing.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-15T00:27:27Z",
+      "side": 1,
+      "message": "It has no meaning here, except that this is the body of the request. Most tests that might use this won\u0027t use the request body in any way, and if it is actually important to the test, we would probably want to explicitly set the body content. I\u0027ll change this to be empty.\n\nNote: This function and MakeParams below were both copied form SOM main_test.go; in the original verison the path below was \"/doesntmatter\", and body was given as nil; I changed the body here to be a NopCloser so that code under test can call `defer body.Close()`. (Although I presume that\u0027s not necessary for the run page handler, since the request body is never read.)",
+      "parentUuid": "19626f7d_65843dd3",
+      "range": {
+        "startLine": 46,
+        "startChar": 50,
+        "endLine": 46,
+        "endChar": 54
+      },
+      "revId": "919b49d5a6c1c22423edcc536f4f46abe5743506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bce3eebf_7fe298ce",
         "filename": "go/src/infra/tricium/appengine/frontend/handlers_test.go",
         "patchSetId": 5
@@ -36,6 +60,24 @@
       "writtenOn": "2018-02-13T18:28:10Z",
       "side": 1,
       "message": "?",
+      "revId": "919b49d5a6c1c22423edcc536f4f46abe5743506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b33946d_518ce821",
+        "filename": "go/src/infra/tricium/appengine/frontend/handlers_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-15T00:27:27Z",
+      "side": 1,
+      "message": "In the next patch set, I want to expand the tests more to cover the case where there are entities in the datastore.",
+      "parentUuid": "bce3eebf_7fe298ce",
       "revId": "919b49d5a6c1c22423edcc536f4f46abe5743506",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
