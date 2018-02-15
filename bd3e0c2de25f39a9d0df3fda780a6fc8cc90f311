@@ -33,6 +33,24 @@
       "revId": "bd3e0c2de25f39a9d0df3fda780a6fc8cc90f311",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7be7dd5a_4fd30c4a",
+        "filename": "appengine/monorail/tracker/fielddetail.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-02-15T20:14:12Z",
+      "side": 1,
+      "message": "Why do we need to call UpdateConfig for int/str/user/date types when we\u0027re updating the fielddef? When we\u0027re creating a new fielddef UpdateConfig() is only called for enums/approvals.",
+      "parentUuid": "8b9cd161_3eced9d5",
+      "revId": "bd3e0c2de25f39a9d0df3fda780a6fc8cc90f311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
