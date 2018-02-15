@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6e4392f3_bf936373",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-15T07:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0de5cc37_9ed0dbad",
+      "revId": "8c0449b7fc051292536df22123f39b6416c1c723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5309d75c_c4061363",
         "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "8c0449b7fc051292536df22123f39b6416c1c723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "decde85e_cb1dae21",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-15T07:31:29Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "5309d75c_c4061363",
+      "range": {
+        "startLine": 755,
+        "startChar": 46,
+        "endLine": 755,
+        "endChar": 62
+      },
+      "revId": "8c0449b7fc051292536df22123f39b6416c1c723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -77,6 +119,30 @@
       "side": 1,
       "message": "I think if cq job has properties, we should use it. Andrii would know",
       "parentUuid": "dc2294aa_6c18ddaa",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 19
+      },
+      "revId": "8c0449b7fc051292536df22123f39b6416c1c723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aea1d1e_a50c3ce2",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-15T07:31:29Z",
+      "side": 1,
+      "message": "Andrii, would you mind confirming that build properties will still be included in successful CQ job (completed build)?",
+      "parentUuid": "4299e97d_82496a43",
       "range": {
         "startLine": 221,
         "startChar": 4,
