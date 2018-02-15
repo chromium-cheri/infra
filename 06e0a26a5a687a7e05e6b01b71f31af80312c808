@@ -46,6 +46,30 @@
       "revId": "06e0a26a5a687a7e05e6b01b71f31af80312c808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983fe468_5be183a4",
+        "filename": "appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-15T20:54:24Z",
+      "side": 1,
+      "message": "Yeah, we\u0027ve seen optional arguments being accidentally dropped and unit tests passing despite there actually being bugs on numerous occasions, so it\u0027s better we move away from optional keyword arguments and use positional whenever possible to avoid such issues.\n\nSince this is a temporary hack just to get the new flake analyzer testable I will leave it as is, since we\u0027re getting a new run swarming task pipeline that deprecates this whole thing anyway.",
+      "parentUuid": "d6e73dc0_ebb56c6e",
+      "range": {
+        "startLine": 242,
+        "startChar": 10,
+        "endLine": 242,
+        "endChar": 33
+      },
+      "revId": "06e0a26a5a687a7e05e6b01b71f31af80312c808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
