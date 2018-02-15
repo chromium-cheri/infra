@@ -179,6 +179,30 @@
     },
     {
       "key": {
+        "uuid": "2d3a690a_982512fb",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-15T23:22:38Z",
+      "side": 1,
+      "message": "(sorry, I didn\u0027t see Shuotao 2nd msg when I wrote mine)\nCQ can\u0027t guarantee anything about completed build. CQ can only set set properties in parameters when trigger build.\n\nBut as I said above, CQ doesn\u0027t know about legacy master name for a pure LUCI builds, so this thread can be closed.",
+      "parentUuid": "d259482a_e265c6d6",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 19
+      },
+      "revId": "8c0449b7fc051292536df22123f39b6416c1c723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d1ff8b7_510c8423",
         "filename": "appengine/chromium_try_flakes/status/cq_status.py",
         "patchSetId": 1
