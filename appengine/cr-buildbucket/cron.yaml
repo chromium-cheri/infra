@@ -1,9 +1,9 @@
 cron:
 
-- description: check expired builds
-  target: backend
-  url: /internal/cron/buildbucket/check_expired_builds
-  schedule: every 1 minutes
+# - description: check expired builds
+#   target: backend
+#   url: /internal/cron/buildbucket/check_expired_builds
+#   schedule: every 1 minutes
 
 - description: update buckets
   target: backend
