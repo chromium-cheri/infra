@@ -22,6 +22,30 @@
       "revId": "125c9f14404814c5ab8e1fe65ea2b0432e05074c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52a7da05_6bfe6f87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-15T01:52:33Z",
+      "side": 1,
+      "message": "Error is indeed tracked in base_try_job_data, not try job. WfTryJob and FlakeTryJob are more for maintaining lists of try job ids for individual runs (because of the support for rerun), whereas try job data is for the actual run. There was some discussion before about merging these but no effort was put into the refactoring.",
+      "parentUuid": "0dbb6d6f_6e84541c",
+      "range": {
+        "startLine": 9,
+        "startChar": 44,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "125c9f14404814c5ab8e1fe65ea2b0432e05074c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
