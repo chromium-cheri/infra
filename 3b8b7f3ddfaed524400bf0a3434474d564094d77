@@ -22,6 +22,30 @@
       "revId": "3b8b7f3ddfaed524400bf0a3434474d564094d77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64bbcad7_99c006f8",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-16T16:08:11Z",
+      "side": 1,
+      "message": "there is no such guarantee, never was. See\nhttp://g/chrome-infra-cq-alerts/FQHwmtHAp7g/3zzPm-SLFgAJ\n\nI could add memcache locking, though",
+      "parentUuid": "1b362816_ee8ecc75",
+      "range": {
+        "startLine": 417,
+        "startChar": 6,
+        "endLine": 417,
+        "endChar": 19
+      },
+      "revId": "3b8b7f3ddfaed524400bf0a3434474d564094d77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "bd3c07e368df7c35699f3de1beb82c1c7671936f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22f06a72_599c6c18",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-16T16:08:11Z",
+      "side": 1,
+      "message": "good catch, thank you Sergiy! https://chromium-review.googlesource.com/c/infra/infra/+/924179",
+      "parentUuid": "24e3b415_7cb8317b",
+      "range": {
+        "startLine": 417,
+        "startChar": 6,
+        "endLine": 417,
+        "endChar": 47
+      },
+      "revId": "bd3c07e368df7c35699f3de1beb82c1c7671936f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
