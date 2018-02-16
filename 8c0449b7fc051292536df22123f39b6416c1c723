@@ -203,6 +203,30 @@
     },
     {
       "key": {
+        "uuid": "f3747cfa_d99d0695",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-16T08:08:47Z",
+      "side": 1,
+      "message": "CQ job has build_properties like below at line #292.\n\nCQ job has the bucket name, while build_properties has the mastername. https://screenshot.googleplex.com/NaFzNJ5DNow.png\n\nMy question is more of whether the build_properties in CQ job at #292 is the same as the build_properties in this function at #241? From the perspective of CQ status app, is this function a better solution than the quick workaround at #326?",
+      "parentUuid": "2d3a690a_982512fb",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 19
+      },
+      "revId": "8c0449b7fc051292536df22123f39b6416c1c723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d1ff8b7_510c8423",
         "filename": "appengine/chromium_try_flakes/status/cq_status.py",
         "patchSetId": 1
@@ -214,6 +238,30 @@
       "writtenOn": "2018-02-15T23:04:56Z",
       "side": 1,
       "message": "it\u0027s still possible that both are not set, do you handle well such a case?",
+      "range": {
+        "startLine": 242,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 59
+      },
+      "revId": "8c0449b7fc051292536df22123f39b6416c1c723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c60a6ed1_e4c55506",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-16T08:08:47Z",
+      "side": 1,
+      "message": "In what scenario both will not be set?\n\nThis case is not handled yet. If we go with this route, I will add checking.",
+      "parentUuid": "4d1ff8b7_510c8423",
       "range": {
         "startLine": 242,
         "startChar": 1,
