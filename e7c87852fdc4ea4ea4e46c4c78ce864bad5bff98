@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "9be366d4_2ae2fc19",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-16T17:55:02Z",
+      "side": 1,
+      "message": "So to clarify, in the end callback() will be what\u0027s responsible for returning the final result to the calling pipeline, and the calling pipeline should not know about error?",
+      "parentUuid": "721f9d6b_a9ce0435",
+      "range": {
+        "startLine": 311,
+        "startChar": 6,
+        "endLine": 314,
+        "endChar": 70
+      },
+      "revId": "e7c87852fdc4ea4ea4e46c4c78ce864bad5bff98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76015193_f82c5ecb",
         "filename": "appengine/findit/gae_libs/pipelines.py",
         "patchSetId": 2
