@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3cd5ce3_29dece35",
+        "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-16T19:23:29Z",
+      "side": 1,
+      "message": "Good to know, but I\u0027m not sure this comment clarifies why the code is doing what it\u0027s doing. (or that it needs clarification)",
+      "revId": "de43139fd931a74d8728c9d0d9e9aa1611e89ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7993720b_ffe1e9d6",
+        "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-16T19:23:29Z",
+      "side": 1,
+      "message": "combine these?",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 3
+      },
+      "revId": "de43139fd931a74d8728c9d0d9e9aa1611e89ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
