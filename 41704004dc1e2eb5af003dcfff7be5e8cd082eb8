@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcc6b8c6_df7b7308",
+        "filename": "appengine/monorail/tools/ml/component.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-16T00:37:01Z",
+      "side": 1,
+      "message": "Since the trainer uses a unified codebase, how much more work would it be to make a command line tool that has both component+spam functionality?",
+      "revId": "41704004dc1e2eb5af003dcfff7be5e8cd082eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6978bbf9_eb265010",
+        "filename": "appengine/monorail/tools/ml/component.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-16T00:37:01Z",
+      "side": 1,
+      "message": "These couple mentions of spam should be changed, also the 2016 should be 2018",
+      "revId": "41704004dc1e2eb5af003dcfff7be5e8cd082eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5133b4b1_594cc4fa",
+        "filename": "appengine/monorail/tools/ml/trainer/task.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-16T00:37:01Z",
+      "side": 1,
+      "message": "Single quotes here",
+      "revId": "41704004dc1e2eb5af003dcfff7be5e8cd082eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
