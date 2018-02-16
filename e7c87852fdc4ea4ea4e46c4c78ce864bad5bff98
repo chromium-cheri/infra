@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "16675551_6250c6ab",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-16T19:45:30Z",
+      "side": 1,
+      "message": "If the async pipeline would like to surface the error to calling parent pipeline, it could put that in the output result and complete itself with that output.\n\nThe error here is to signal `callback` that retry of `CallbackImpl` is needed. CallbackImpl doesn\u0027t need to retry itself like current code (#133-139 in run_compile_try_job_pipeline.py), because pipeline framework has the retry built in.",
+      "parentUuid": "9be366d4_2ae2fc19",
+      "range": {
+        "startLine": 311,
+        "startChar": 6,
+        "endLine": 314,
+        "endChar": 70
+      },
+      "revId": "e7c87852fdc4ea4ea4e46c4c78ce864bad5bff98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76015193_f82c5ecb",
         "filename": "appengine/findit/gae_libs/pipelines.py",
         "patchSetId": 2
@@ -155,6 +179,30 @@
       "writtenOn": "2018-02-16T17:50:54Z",
       "side": 1,
       "message": "Could you explain this comment a little more?\n\nWill the pipeline retry here? Or getting this point means we give up on the pipeline?",
+      "range": {
+        "startLine": 334,
+        "startChar": 26,
+        "endLine": 334,
+        "endChar": 72
+      },
+      "revId": "e7c87852fdc4ea4ea4e46c4c78ce864bad5bff98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a804e736_4e2263e0",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-16T19:45:30Z",
+      "side": 1,
+      "message": "#336 will signal pipeline framework to retry `CallbackImpl`up to 5 times. The retry is not on `RunImpl`.",
+      "parentUuid": "76015193_f82c5ecb",
       "range": {
         "startLine": 334,
         "startChar": 26,
@@ -190,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "3012c3f4_a0269390",
+        "filename": "appengine/findit/pipelines/compile_failure/run_compile_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-16T19:45:30Z",
+      "side": 1,
+      "message": "Sure.\n\nTo be clear, this is the current behavior as in old code. The change is to be in favor of removing `Complete`.\nThis should not have been implemented this way it was though. In such case, the pipeline should be retried or aborted instead.",
+      "parentUuid": "dde967c1_ad943631",
+      "range": {
+        "startLine": 60,
+        "startChar": 27,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "e7c87852fdc4ea4ea4e46c4c78ce864bad5bff98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74348571_13072b74",
         "filename": "appengine/findit/pipelines/compile_failure/run_compile_try_job_pipeline.py",
         "patchSetId": 2
@@ -201,6 +273,30 @@
       "writtenOn": "2018-02-16T17:50:54Z",
       "side": 1,
       "message": "Do we need to do something here?\n\nCurrently what we do is try 5 times to get try job, if all failed, retry the pipeline.\n\nI don\u0027t see anywhere in the code that we return (error, None).",
+      "range": {
+        "startLine": 132,
+        "startChar": 7,
+        "endLine": 132,
+        "endChar": 12
+      },
+      "revId": "e7c87852fdc4ea4ea4e46c4c78ce864bad5bff98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51989a88_706a5529",
+        "filename": "appengine/findit/pipelines/compile_failure/run_compile_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-16T19:45:30Z",
+      "side": 1,
+      "message": "This CL has no functional effect. It is separated from the other bigger CL. https://chromium-review.googlesource.com/c/infra/infra/+/917331\n\nYou may check the testcase in gae_libs/test/pipelines_test.py on how retry of CallbackImpl will work upon errors.\n\nWhen the other CL lands, we could make change to the existing code to adapt to the new flow. The other CL will provide an example.",
+      "parentUuid": "74348571_13072b74",
       "range": {
         "startLine": 132,
         "startChar": 7,
