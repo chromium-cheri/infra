@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39bad02d_3a3fe16f",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-16T04:16:47Z",
+      "side": 1,
+      "message": "how is this different from line 82 except s/foobar/thingy ?",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 63
+      },
+      "revId": "9c5b190e176c316be449d57d2316d8cb37c1eec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
