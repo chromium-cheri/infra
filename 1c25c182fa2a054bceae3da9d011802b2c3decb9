@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ad44270_1fa0e956",
+        "filename": "go/src/infra/tricium/appengine/common/track/track_helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-16T16:03:26Z",
+      "side": 1,
+      "message": "I\u0027d name the file db.go or something like that, e.g. dbio.go.",
+      "revId": "1c25c182fa2a054bceae3da9d011802b2c3decb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58ee690a_d5eb88df",
+        "filename": "go/src/infra/tricium/appengine/common/track/track_helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-16T16:03:26Z",
+      "side": 1,
+      "message": "Use this form instead, as this saves one memory allocation:\n\n  var functionRuns []*FunctionRun",
+      "revId": "1c25c182fa2a054bceae3da9d011802b2c3decb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70a5f570_e5d24367",
+        "filename": "go/src/infra/tricium/appengine/common/track/track_helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-16T16:03:26Z",
+      "side": 1,
+      "message": "same",
+      "revId": "1c25c182fa2a054bceae3da9d011802b2c3decb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beb36494_22ec8ab5",
+        "filename": "go/src/infra/tricium/appengine/common/track/track_helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-16T16:03:26Z",
+      "side": 1,
+      "message": "Side note: I found having a function specifically to convert user provided reference into a key to be quite useful in practice in the swarming code base.",
+      "revId": "1c25c182fa2a054bceae3da9d011802b2c3decb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
