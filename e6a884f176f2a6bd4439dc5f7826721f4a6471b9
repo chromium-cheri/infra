@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "3b89b166_7c486adb",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-02-16T04:07:27Z",
+      "side": 1,
+      "message": "ah, sorry; this will go away when I switch to using cipd on the command line in a later cl",
+      "parentUuid": "6d9c3c55_c2362e37",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "e6a884f176f2a6bd4439dc5f7826721f4a6471b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39497a20_88f02661",
         "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
         "patchSetId": 2
