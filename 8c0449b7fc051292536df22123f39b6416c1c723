@@ -227,6 +227,30 @@
     },
     {
       "key": {
+        "uuid": "34a3b244_6b5bc2bf",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-16T20:31:11Z",
+      "side": 1,
+      "message": "ah, i see now. The \"CQ job\" build properties actually come from \"cq status\" app, which in turn gets them from CQ daemon. Since CQ daemon has no idea about legacy mastername on pure LUCI builds, you will get a bucket name, too. At best!\n\nAt worst, I will delete CQ status app, and you\u0027d get nothing. In fact, that\u0027s exactly what I want to do, so please stop using querying CQ status app so that I don\u0027t have to break you :)",
+      "parentUuid": "f3747cfa_d99d0695",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 19
+      },
+      "revId": "8c0449b7fc051292536df22123f39b6416c1c723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d1ff8b7_510c8423",
         "filename": "appengine/chromium_try_flakes/status/cq_status.py",
         "patchSetId": 1
@@ -262,6 +286,30 @@
       "side": 1,
       "message": "In what scenario both will not be set?\n\nThis case is not handled yet. If we go with this route, I will add checking.",
       "parentUuid": "4d1ff8b7_510c8423",
+      "range": {
+        "startLine": 242,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 59
+      },
+      "revId": "8c0449b7fc051292536df22123f39b6416c1c723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0ba7593_1b279756",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-16T20:31:11Z",
+      "side": 1,
+      "message": "any pure LUCI build that doesn\u0027t set fake \u0027mastername\u0027. If you only care about chromium cq trybots, then they will likely keep setting this fake mastername for foreseeable future, but it\u0027d be great to upgrade this code to (bucket+builder) to start erasing buildbot legacy.",
+      "parentUuid": "c60a6ed1_e4c55506",
       "range": {
         "startLine": 242,
         "startChar": 1,
