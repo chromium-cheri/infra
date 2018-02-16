@@ -678,6 +678,10 @@ JOIN_RE_LIST = [
     TABLE_RE,
     _MakeRE(
         r'^{table}{opt_alias} ON {tab_col} = {tab_col}'
+        r'( AND {tab_col} IN \({multi_placeholder}\))?'
+        r'( AND {tab_col} NOT IN \({multi_placeholder}\))?$'),
+    _MakeRE(
+        r'^{table}{opt_alias} ON {tab_col} = {tab_col}'
         r'( AND {tab_col} = {tab_col})?'
         r'( AND {tab_col} IN \({multi_placeholder}\))?$'),
     _MakeRE(
