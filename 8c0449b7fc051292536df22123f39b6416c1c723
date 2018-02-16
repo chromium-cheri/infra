@@ -251,6 +251,30 @@
     },
     {
       "key": {
+        "uuid": "59a92a5d_034cce93",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-16T21:15:23Z",
+      "side": 1,
+      "message": "OK. Long story short, I\u0027m trying to maintain chromium-try-flakes work as it is until our replacement (wylieb@ is working on it) is in place.\n\nAs discussed in person, the quick fix at #326 below is better because the info there is from buildbucket and the same as #242 here.",
+      "parentUuid": "34a3b244_6b5bc2bf",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 19
+      },
+      "revId": "8c0449b7fc051292536df22123f39b6416c1c723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d1ff8b7_510c8423",
         "filename": "appengine/chromium_try_flakes/status/cq_status.py",
         "patchSetId": 1
@@ -310,6 +334,30 @@
       "side": 1,
       "message": "any pure LUCI build that doesn\u0027t set fake \u0027mastername\u0027. If you only care about chromium cq trybots, then they will likely keep setting this fake mastername for foreseeable future, but it\u0027d be great to upgrade this code to (bucket+builder) to start erasing buildbot legacy.",
       "parentUuid": "c60a6ed1_e4c55506",
+      "range": {
+        "startLine": 242,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 59
+      },
+      "revId": "8c0449b7fc051292536df22123f39b6416c1c723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95673c6b_42edad6a",
+        "filename": "appengine/chromium_try_flakes/status/cq_status.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-16T21:15:23Z",
+      "side": 1,
+      "message": "Yes, chromium-try-flakes only looks at chromium cq trybots. In the new design, we will migrate away from that eventually.",
+      "parentUuid": "b0ba7593_1b279756",
       "range": {
         "startLine": 242,
         "startChar": 1,
