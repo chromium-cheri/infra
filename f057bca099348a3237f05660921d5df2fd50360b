@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2358489a_0dbaba48",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-16T18:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3436b214_c1a7ec16",
+      "range": {
+        "startLine": 53,
+        "startChar": 21,
+        "endLine": 53,
+        "endChar": 66
+      },
+      "revId": "f057bca099348a3237f05660921d5df2fd50360b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5a19a0d_3a6859e5",
         "filename": "appengine/findit/services/ci_failure.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-16T08:17:58Z",
       "side": 1,
       "message": "this seems not safe.",
+      "range": {
+        "startLine": 55,
+        "startChar": 50,
+        "endLine": 55,
+        "endChar": 54
+      },
+      "revId": "f057bca099348a3237f05660921d5df2fd50360b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4205e6e5_900d9ca1",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-16T18:59:59Z",
+      "side": 1,
+      "message": "Encoded, how about now?",
+      "parentUuid": "a5a19a0d_3a6859e5",
       "range": {
         "startLine": 55,
         "startChar": 50,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2a05b6d6_aba85001",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-16T18:59:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand? \n\nIf \u0027step name is only unique in a build\u0027, then \u003cmaster, builder, step-name\u003e is more strict, isn\u0027t it?\n\nI have put some thought in choosing the key, and I think on different builder, even masters, if the step_name is the same, the canonical step_name should also be the same. Am I right?",
+      "parentUuid": "7c7f25c1_6d777e3d",
+      "range": {
+        "startLine": 61,
+        "startChar": 22,
+        "endLine": 61,
+        "endChar": 52
+      },
+      "revId": "f057bca099348a3237f05660921d5df2fd50360b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a3396d6_9a951f01",
         "filename": "appengine/findit/services/ci_failure.py",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "f057bca099348a3237f05660921d5df2fd50360b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa93d0cd_a5b33462",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-16T18:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a3396d6_9a951f01",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 76
+      },
+      "revId": "f057bca099348a3237f05660921d5df2fd50360b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
