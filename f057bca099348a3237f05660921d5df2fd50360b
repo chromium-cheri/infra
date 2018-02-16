@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3436b214_c1a7ec16",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-16T08:17:58Z",
+      "side": 1,
+      "message": "As namespace is passed in below, this has no effect.",
+      "range": {
+        "startLine": 53,
+        "startChar": 21,
+        "endLine": 53,
+        "endChar": 66
+      },
+      "revId": "f057bca099348a3237f05660921d5df2fd50360b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5a19a0d_3a6859e5",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-16T08:17:58Z",
+      "side": 1,
+      "message": "this seems not safe.",
+      "range": {
+        "startLine": 55,
+        "startChar": 50,
+        "endLine": 55,
+        "endChar": 54
+      },
+      "revId": "f057bca099348a3237f05660921d5df2fd50360b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c7f25c1_6d777e3d",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-16T08:17:58Z",
+      "side": 1,
+      "message": "With this key func, the key is step_name. But step name is only unique in a build, so it seems safer to scope it to \u003cmaster, builder, step-name\u003e.",
+      "range": {
+        "startLine": 61,
+        "startChar": 22,
+        "endLine": 61,
+        "endChar": 52
+      },
+      "revId": "f057bca099348a3237f05660921d5df2fd50360b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a3396d6_9a951f01",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-16T08:17:58Z",
+      "side": 1,
+      "message": "nit:\ncanonical...name \u003d _GetCanonicalStepName(\nreturn f(canonical...name or step_name, ...)",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 76
+      },
+      "revId": "f057bca099348a3237f05660921d5df2fd50360b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
