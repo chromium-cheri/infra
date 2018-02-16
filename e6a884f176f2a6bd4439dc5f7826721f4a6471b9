@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "6d9c3c55_c2362e37",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-02-16T00:18:54Z",
+      "side": 1,
+      "message": "Don\u0027t see it. Did you forgot to upload new version?",
+      "parentUuid": "aed6855c_ac1075e4",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "e6a884f176f2a6bd4439dc5f7826721f4a6471b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39497a20_88f02661",
         "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
         "patchSetId": 2
