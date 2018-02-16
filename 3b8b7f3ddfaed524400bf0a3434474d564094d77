@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b362816_ee8ecc75",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-02-16T00:04:16Z",
+      "side": 1,
+      "message": "err.. where is the guarantee that it\u0027s not already taken?",
+      "range": {
+        "startLine": 417,
+        "startChar": 6,
+        "endLine": 417,
+        "endChar": 19
+      },
+      "revId": "3b8b7f3ddfaed524400bf0a3434474d564094d77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
