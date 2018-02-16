@@ -1,4 +1,4 @@
-package: infra/android_docker/${platform}
+package: infra/docker_devices/${platform}
 description: Virtual environment + android docker python code with dependencies.
 root: ../../
 builders:
