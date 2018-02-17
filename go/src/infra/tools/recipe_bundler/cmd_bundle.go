@@ -1,4 +1,4 @@
-// Copyright 2017 The LUCI Authors. All rights reserved.
+// Copyright 2018 The LUCI Authors. All rights reserved.
 // Use of this source code is governed under the Apache License, Version 2.0
 // that can be found in the LICENSE file.
 
@@ -7,6 +7,7 @@ package main
 import (
 	"crypto/sha1"
 	"encoding/hex"
+	"fmt"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -56,6 +57,9 @@ func bundleCmd() *subcommands.Command {
 			ret.Flags.StringVar(&ret.packageNamePrefix, "package-name-prefix", "infra/recipe_bundles",
 				`Set to override the default CIPD package name prefix.`)
 
+			ret.Flags.StringVar(&ret.cipd.serviceURL, "service-url", "",
+				`Set to override the default CIPD service URL.`)
+
 			return ret
 		},
 	}
@@ -79,6 +83,7 @@ type cmdBundle struct {
 	localDest         string
 	workdir           string
 	packageNamePrefix string
+	cipd              cipdClient
 
 	env subcommands.Env
 
@@ -184,72 +189,89 @@ var pathSquisher = strings.NewReplacer(
 	"\\", "_",
 )
 
-func (c *cmdBundle) mkRepoDirs(repoName string) (repo gitRepo, bundledir string, err error) {
+func (c *cmdBundle) mkRepoDirs(repoName string) (repo, bundleDir string, err error) {
 	base := filepath.Join(c.workdir, pathSquisher.Replace(repoName))
-	repo = gitRepo(filepath.Join(base, "repo"))
-	bundledir = filepath.Join(base, "bndl")
+	repo = filepath.Join(base, "repo")
+	bundleDir = filepath.Join(base, "bndl")
 
 	if err = os.MkdirAll(string(repo), 0777); err != nil {
 		return
 	}
 
-	err = os.MkdirAll(bundledir, 0777)
+	if _, err := os.Stat(bundleDir); err == nil {
+		err = os.RemoveAll(bundleDir)
+	}
+	if err == nil {
+		err = os.MkdirAll(bundleDir, 0777)
+	}
 	return
-}
-
-type gitRepo string
-
-func (g gitRepo) git(ctx context.Context, args ...string) error {
-	logging.Debugf(ctx, "running: %q", args)
-	return nil
-}
-
-func (g gitRepo) hasCommit(ctx context.Context, commit string) bool {
-	return g.git(ctx, "cat-file", "-e", commit+"^{commit}") == nil
-}
-
-func (g gitRepo) currentRevision(ctx context.Context) (string, error) {
-	return "", nil
 }
 
 func (c *cmdBundle) run(ctx context.Context) error {
 	return parallel.FanOutIn(func(ch chan<- func() error) {
-		for repoName, fetch := range c.repos {
-			repoName, fetch := repoName, fetch
+		for repoName, spec := range c.repos {
+			repoName, spec := repoName, spec
 			ch <- func() error {
-				repo, bundleDir, err := c.mkRepoDirs(repoName)
+				repoDir, bundleDir, err := c.mkRepoDirs(repoName)
+				repo := gitRepo(repoDir)
 				if err != nil {
 					return errors.Annotate(err, "making repo dirs").Err()
 				}
-				ctx := logging.SetFields(ctx, logging.Fields{
-					"repo":    repoName,
-					"workdir": filepath.Dir(bundleDir),
-				})
+				ctx := logging.SetField(ctx, "repo", repoName)
 
-				logging.Infof(ctx, "fetching: %v", fetch)
-				if err = repo.git(ctx, "init"); err != nil {
-					return err
-				}
-				if !fetch.isPinned() || !repo.hasCommit(ctx, fetch.revision) {
-					if err = repo.git(ctx, "fetch", "https://"+repoName, fetch.ref); err != nil {
-						return err
+				// Get initial repo checkout
+				logging.Infof(ctx, "fetching: %v", spec)
+				if err = repo.git(ctx, "init"); err == nil {
+					if err = repo.ensureFetched(ctx, repoName, spec); err == nil {
+						if err = repo.git(ctx, "checkout", spec.revision); err == nil {
+							spec.revision, err = repo.currentRevision(ctx)
+						}
 					}
 				}
-				if err = repo.git(ctx, "checkout", fetch.revision); err != nil {
+				if err != nil {
 					return err
 				}
-				if fetch.revision, err = repo.currentRevision(ctx); err != nil {
-					return err
-				}
-				logging.Infof(ctx, "got revision: %q", fetch.revision)
+				logging.Infof(ctx, "got revision: %q", spec.revision)
 
-				// TODO
-				// if ! local check cipd to see if this is done already
-				// recipe fetch
-				// recipe bundle
-				// build cipd package
-				// [upload cipd package]
-				return nil
+				pkgName := c.packageNamePrefix + "/" + repoName
+				if err := cipd_common.ValidatePackageName(pkgName); err != nil {
+					panic(errors.Reason("bug: %q doesn't result in a valid CIPD package", repoName).Err())
+				}
+				pkgVers := "git_revision:" + spec.revision
+
+				if c.localDest == "" && c.cipd.serverQuiet(ctx, "resolve", pkgName, "-version", pkgVers) == nil {
+					logging.Infof(ctx, "CIPD already has %q @ %q", pkgName, pkgVers)
+					return nil
+				}
+
+				// recipes spec+bundle
+				var r recipes
+				if r, err = newRecipes(repoDir); err == nil {
+					if err = r.run(ctx, "fetch"); err == nil {
+						err = r.run(ctx, "bundle", "--destination", bundleDir)
+					}
+				}
+
+				// package or package+upload
+				if err == nil {
+					if c.localDest != "" {
+						err = c.cipd.local(ctx, "pkg-build",
+							"-name", pkgName,
+							"-in", bundleDir,
+							"-out", filepath.Join(
+								c.localDest,
+								fmt.Sprintf("%s_%s.zip", pathSquisher.Replace(pkgName), spec.revision)),
+						)
+					} else {
+						err = c.cipd.server(ctx, "create",
+							"-name", pkgName,
+							"-in", bundleDir,
+							"-tag", pkgVers,
+						)
+					}
+				}
+
+				return err
 			}
 		}
 	})
