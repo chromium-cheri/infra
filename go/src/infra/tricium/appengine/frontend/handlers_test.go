@@ -15,7 +15,7 @@ import (
 func TestFormRequests(t *testing.T) {
 	Convey("Test Environment", t, func() {
 		project := "test-project"
-		gitref := "ref/test"
+		gitRef := "ref/test"
 		paths := []string{
 			"README.md",
 			"README2.md",
@@ -26,12 +26,12 @@ func TestFormRequests(t *testing.T) {
 
 			Convey("Is successfully parsed when complete", func() {
 				v.Set("Project", project)
-				v.Set("GitRef", gitref)
+				v.Set("GitRef", gitRef)
 				v["Path[]"] = paths
 				sr, err := parseRequestForm(&http.Request{Form: v})
 				So(err, ShouldBeNil)
 				So(sr.Project, ShouldEqual, project)
-				So(sr.GitRef, ShouldEqual, gitref)
+				So(sr.GitRef, ShouldEqual, gitRef)
 				So(len(sr.Paths), ShouldEqual, len(paths))
 				for k, p := range paths {
 					So(sr.Paths[k], ShouldEqual, p)
@@ -39,7 +39,7 @@ func TestFormRequests(t *testing.T) {
 			})
 
 			Convey("Fails with missing project", func() {
-				v.Set("GitRef", gitref)
+				v.Set("GitRef", gitRef)
 				v["Path[]"] = paths
 				_, err := parseRequestForm(&http.Request{Form: v})
 				So(err, ShouldNotBeNil)
@@ -54,7 +54,7 @@ func TestFormRequests(t *testing.T) {
 
 			Convey("Fails with missing paths", func() {
 				v.Set("Project", project)
-				v.Set("GitRef", gitref)
+				v.Set("GitRef", gitRef)
 				_, err := parseRequestForm(&http.Request{Form: v})
 				So(err, ShouldNotBeNil)
 			})
