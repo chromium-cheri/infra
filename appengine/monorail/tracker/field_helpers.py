@@ -192,6 +192,28 @@ def ParseOneFieldValue(cnxn, user_service, fd, val_str):
     return None
 
 
+def ReviseFieldDefFromParsed(parsed, field_def):
+  field_def.applicable_type = parsed.applicable_type
+  field_def.applicable_predicate = parsed.applicable_predicate
+  field_def.is_niche = bool(parsed.is_niche)
+  field_def.is_required = bool(parsed.is_required)
+  field_def.regex = parsed.regex
+  field_def.docstring = parsed.field_docstring
+  field_def.is_multivalued = bool(parsed.is_multivalued)
+  if field_def.field_type == tracker_pb2.FieldTypes.INT_TYPE:
+    field_def.min_value = parsed.min_value
+    field_def.max_value = parsed.max_value
+  if field_def.field_type == tracker_pb2.FieldTypes.STR_TYPE:
+    field_def.regex = parsed.regex
+  if field_def.field_type == tracker_pb2.FieldTypes.USER_TYPE:
+    field_def.needs_member = parsed.needs_member
+    field_def.needs_perm = parsed.needs_perm
+    field_def.notify_on = parsed.notify_on
+    field_def.grants_perm = parsed.grants_perm
+  if field_def.field_type == tracker_pb2.FieldTypes.DATE_TYPE:
+    field_def.date_action_str = parsed.date_action_str
+
+
 def ParseFieldValues(cnxn, user_service, field_val_strs, config):
   """Return a list of FieldValue PBs based on the given dict of strings."""
   field_values = []
