@@ -222,7 +222,6 @@ class SQLTableManager(object):
     stmt.AddOrderByTerms(order_by or [])
     stmt.SetLimitAndOffset(limit, offset)
     stmt_str, stmt_args = stmt.Generate()
-
     cursor = cnxn.Execute(stmt_str, stmt_args, shard_id=shard_id)
     rows = cursor.fetchall()
     cursor.close()
@@ -676,6 +675,10 @@ COLUMN_RE_LIST = [
     ]
 JOIN_RE_LIST = [
     TABLE_RE,
+    _MakeRE(
+        r'^{table}{opt_alias} ON {tab_col} = {tab_col}'
+        r'( AND {tab_col} IN \({multi_placeholder}\))?'
+        r'( AND {tab_col} NOT IN \({multi_placeholder}\))?$'),
     _MakeRE(
         r'^{table}{opt_alias} ON {tab_col} = {tab_col}'
         r'( AND {tab_col} = {tab_col})?'
