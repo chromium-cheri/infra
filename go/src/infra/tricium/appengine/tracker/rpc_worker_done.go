@@ -47,13 +47,13 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 		req.RunId, req.Worker, req.IsolatedOutputHash)
 
 	// Get keys for entities.
-	requestKey := ds.NewKey(c, "AnalyzeRequest", "", req.RunId, nil)
-	workflowRunKey := ds.NewKey(c, "WorkflowRun", "", 1, requestKey)
+	requestKey := track.AnalyzeRequestKey(c, req.RunId)
+	workflowRunKey := track.WorkflowRunKey(c, req.RunId)
 	functionName, platformName, err := track.ExtractFunctionPlatform(req.Worker)
 	if err != nil {
 		return fmt.Errorf("failed to extract function name: %v", err)
 	}
-	functionRunKey := ds.NewKey(c, "FunctionRun", functionName, 0, workflowRunKey)
+	functionRunKey := track.FunctionRunKey(c, req.RunId, functionName)
 	workerKey := ds.NewKey(c, "WorkerRun", req.Worker, 0, functionRunKey)
 
 	// If this worker is already marked as done, abort.

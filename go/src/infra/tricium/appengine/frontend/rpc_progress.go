@@ -85,7 +85,7 @@ func validateProgressRequest(c context.Context, req *tricium.ProgressRequest) (i
 }
 
 func progress(c context.Context, runID int64) (tricium.State, []*tricium.FunctionProgress, codes.Code, error) {
-	requestKey := ds.NewKey(c, "AnalyzeRequest", "", runID, nil)
+	requestKey := track.AnalyzeRequestKey(c, runID)
 	requestRes := &track.AnalyzeRequestResult{ID: 1, Parent: requestKey}
 	if err := ds.Get(c, requestRes); err != nil {
 		return tricium.State_PENDING, nil, codes.InvalidArgument, fmt.Errorf("failed to get AnalyzeRequestResult: %v", err)

@@ -25,7 +25,7 @@ func TestResults(t *testing.T) {
 		tt := &trit.Testing{}
 		ctx := tt.Context()
 
-		// Add request->run->analyzer->worker->comments.
+		// Add request->run->function->worker->comments.
 		request := &track.AnalyzeRequest{}
 		So(ds.Put(ctx, request), ShouldBeNil)
 		requestKey := ds.KeyForObj(ctx, request)
@@ -46,21 +46,21 @@ func TestResults(t *testing.T) {
 		}), ShouldBeNil)
 		functionName := "Hello"
 		platform := tricium.Platform_UBUNTU
-		analyzerKey := ds.NewKey(ctx, "FunctionRun", functionName, 0, runKey)
+		functionKey := track.FunctionRunKey(ctx, request.ID, functionName)
 		So(ds.Put(ctx, &track.FunctionRun{
 			ID:     functionName,
 			Parent: runKey,
 		}), ShouldBeNil)
 		So(ds.Put(ctx, &track.FunctionRunResult{
 			ID:     1,
-			Parent: analyzerKey,
+			Parent: functionKey,
 			State:  tricium.State_SUCCESS,
 		}), ShouldBeNil)
 		workerName := functionName + "_UBUNTU"
-		workerKey := ds.NewKey(ctx, "WorkerRun", workerName, 0, analyzerKey)
+		workerKey := track.WorkerRunKey(ctx, request.ID, functionName, workerName)
 		So(ds.Put(ctx, &track.WorkerRun{
 			ID:       workerName,
-			Parent:   analyzerKey,
+			Parent:   functionKey,
 			Platform: platform,
 		}), ShouldBeNil)
 		So(ds.Put(ctx, &track.WorkerRunResult{

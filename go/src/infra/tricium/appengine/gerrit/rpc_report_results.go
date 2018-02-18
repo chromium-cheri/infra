@@ -47,11 +47,9 @@ func reportResults(c context.Context, req *admin.ReportResultsRequest, gerrit AP
 		},
 		// Get comments.
 		func() error {
-			requestKey := ds.NewKey(c, "AnalyzeRequest", "", req.RunId, nil)
-			runKey := ds.NewKey(c, "WorkflowRun", "", 1, requestKey)
-			analyzerKey := ds.NewKey(c, "FunctionRun", req.Analyzer, 0, runKey)
+			functionRunKey := track.FunctionRunKey(c, req.RunId, req.Analyzer)
 			var comms []*track.Comment
-			if err := ds.GetAll(c, ds.NewQuery("Comment").Ancestor(analyzerKey), &comms); err != nil {
+			if err := ds.GetAll(c, ds.NewQuery("Comment").Ancestor(functionRunKey), &comms); err != nil {
 				return fmt.Errorf("failed to retrieve comments: %v", err)
 			}
 			// Only include selected comments.
