@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62466473_58c77bd5",
+        "filename": "go/src/infra/tricium/appengine/common/testing/testing.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-18T13:00:07Z",
+      "side": 1,
+      "message": "Just to confirm, the test would fail if you were to pass nil here?",
+      "range": {
+        "startLine": 47,
+        "startChar": 51,
+        "endLine": 47,
+        "endChar": 55
+      },
+      "revId": "40899d2f020e6b32314e160384998df1e24984f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff1c2e2_d3b0698e",
+        "filename": "go/src/infra/tricium/appengine/common/track/db.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-18T13:00:07Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s value in the condition at all, you may as well always return:\n\n  err :\u003d ds.GetAll(c, query, \u0026workerRuns)\n  return workerRuns, err",
+      "revId": "40899d2f020e6b32314e160384998df1e24984f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bd4b7d9_e6641e8a",
+        "filename": "go/src/infra/tricium/appengine/frontend/run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-18T13:00:07Z",
+      "side": 1,
+      "message": "2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "40899d2f020e6b32314e160384998df1e24984f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d42b0541_3ab8ea92",
+        "filename": "go/src/infra/tricium/appengine/frontend/run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-18T13:00:07Z",
+      "side": 1,
+      "message": "I\u0027d prefer to use the common.ReportServerError too instead of panicking.",
+      "revId": "40899d2f020e6b32314e160384998df1e24984f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b791205_30fbf0a5",
+        "filename": "go/src/infra/tricium/appengine/frontend/run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-18T13:00:07Z",
+      "side": 1,
+      "message": "Move this before line 138 so no memory is allocated in case of error.\n\nIt\u0027s not really important here; I note this here just as a good general code health habit.",
+      "revId": "40899d2f020e6b32314e160384998df1e24984f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6db0baa_940e58e6",
+        "filename": "go/src/infra/tricium/appengine/frontend/run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-18T13:00:07Z",
+      "side": 1,
+      "message": "You are duplicating the check, see https://golang.org/src/strings/strings.go?s\u003d21232:21272#L809",
+      "revId": "40899d2f020e6b32314e160384998df1e24984f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
