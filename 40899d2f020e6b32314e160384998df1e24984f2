@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a1297c31_2c83377a",
+        "filename": "go/src/infra/tricium/appengine/common/testing/testing.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-19T17:44:16Z",
+      "side": 1,
+      "message": "Currently it wouldn\u0027t fail, since this is just used in testing the run page handler, which doesn\u0027t try to read from or close the request body. (Previously I had `ctx.Request.Body.Close()` in the handler, which would panic if the request body was nil.)\n\nLater we might want to have a helper method that has a non-nil body, but I guess based on the principle of only keeping things that are currently necessary, I\u0027ll use nil for now.",
+      "parentUuid": "62466473_58c77bd5",
+      "range": {
+        "startLine": 47,
+        "startChar": 51,
+        "endLine": 47,
+        "endChar": 55
+      },
+      "revId": "40899d2f020e6b32314e160384998df1e24984f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bff1c2e2_d3b0698e",
         "filename": "go/src/infra/tricium/appengine/common/track/db.go",
         "patchSetId": 8
@@ -39,6 +63,24 @@
       "revId": "40899d2f020e6b32314e160384998df1e24984f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a2e59d1_46058e00",
+        "filename": "go/src/infra/tricium/appengine/common/track/db.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-19T17:44:16Z",
+      "side": 1,
+      "message": "Good point, much better :-)",
+      "parentUuid": "bff1c2e2_d3b0698e",
+      "revId": "40899d2f020e6b32314e160384998df1e24984f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "c16c4d92_cb342481",
+        "filename": "go/src/infra/tricium/appengine/frontend/run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-19T17:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bd4b7d9_e6641e8a",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "40899d2f020e6b32314e160384998df1e24984f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d42b0541_3ab8ea92",
         "filename": "go/src/infra/tricium/appengine/frontend/run.go",
         "patchSetId": 8
@@ -76,6 +142,24 @@
       "writtenOn": "2018-02-18T13:00:07Z",
       "side": 1,
       "message": "I\u0027d prefer to use the common.ReportServerError too instead of panicking.",
+      "revId": "40899d2f020e6b32314e160384998df1e24984f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "440ce0c1_0f47cf0b",
+        "filename": "go/src/infra/tricium/appengine/frontend/run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-19T17:44:16Z",
+      "side": 1,
+      "message": "That seems reasonable, but on the other hand, templates.MustRender is used everywhere else, including in all other apps in the infra repo, so I\u0027m hesitant for this to be the only place that\u0027s different. What do you think?",
+      "parentUuid": "d42b0541_3ab8ea92",
       "revId": "40899d2f020e6b32314e160384998df1e24984f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "64f3ad2c_e707d4de",
+        "filename": "go/src/infra/tricium/appengine/frontend/run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-19T17:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b791205_30fbf0a5",
+      "revId": "40899d2f020e6b32314e160384998df1e24984f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6db0baa_940e58e6",
         "filename": "go/src/infra/tricium/appengine/frontend/run.go",
         "patchSetId": 8
@@ -113,6 +215,24 @@
       "revId": "40899d2f020e6b32314e160384998df1e24984f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9633c82f_df8e983d",
+        "filename": "go/src/infra/tricium/appengine/frontend/run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-19T17:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6db0baa_940e58e6",
+      "revId": "40899d2f020e6b32314e160384998df1e24984f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
