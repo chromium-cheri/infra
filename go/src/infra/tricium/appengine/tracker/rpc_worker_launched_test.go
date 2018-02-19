@@ -51,9 +51,9 @@ func TestWorkerLaunchedRequest(t *testing.T) {
 		Convey("Marks worker as launched", func() {
 			functionName, _, err := track.ExtractFunctionPlatform(fileIsolator)
 			So(err, ShouldBeNil)
-			functionRunKey := ds.NewKey(ctx, "FunctionRun", functionName, 0, workflowRunKey)
-			workerKey := ds.NewKey(ctx, "WorkerRun", fileIsolator, 0, functionRunKey)
-			wr := &track.WorkerRunResult{ID: 1, Parent: workerKey}
+			functionRunKey := track.FunctionRunKey(ctx, request.ID, functionName)
+			workerRunKey := track.WorkerRunKey(ctx, request.ID, functionName, fileIsolator)
+			wr := &track.WorkerRunResult{ID: 1, Parent: workerRunKey}
 			err = ds.Get(ctx, wr)
 			So(err, ShouldBeNil)
 			So(wr.State, ShouldEqual, tricium.State_RUNNING)

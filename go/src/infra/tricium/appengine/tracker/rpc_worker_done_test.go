@@ -53,7 +53,7 @@ func TestWorkerDoneRequest(t *testing.T) {
 		tt := &trit.Testing{}
 		ctx := tt.Context()
 
-		name, _, err := track.ExtractFunctionPlatform(fileIsolator)
+		functionName, _, err := track.ExtractFunctionPlatform(fileIsolator)
 		So(err, ShouldBeNil)
 
 		// Add pending run entry.
@@ -91,17 +91,17 @@ func TestWorkerDoneRequest(t *testing.T) {
 		}, &mockIsolator{})
 		So(err, ShouldBeNil)
 
-		functionRunKey := ds.NewKey(ctx, "FunctionRun", name, 0, runKey)
+		functionKey := track.FunctionRunKey(ctx, request.ID, functionName)
 
 		Convey("Marks worker as done", func() {
-			workerKey := ds.NewKey(ctx, "WorkerRun", fileIsolator, 0, functionRunKey)
+			workerKey := track.FunctionRunKey(ctx, request.ID, functionName, fileIsolator)
 			wr := &track.WorkerRunResult{ID: 1, Parent: workerKey}
 			So(ds.Get(ctx, wr), ShouldBeNil)
 			So(wr.State, ShouldEqual, tricium.State_SUCCESS)
 		})
 
 		Convey("Marks function as done and adds no comments", func() {
-			fr := &track.FunctionRunResult{ID: 1, Parent: functionRunKey}
+			fr := &track.FunctionRunResult{ID: 1, Parent: functionKey}
 			So(ds.Get(ctx, fr), ShouldBeNil)
 			So(fr.State, ShouldEqual, tricium.State_SUCCESS)
 		})

@@ -47,7 +47,7 @@ func TestTrackHelperFunctions(t *testing.T) {
 			State:  tricium.State_SUCCESS,
 		}), ShouldBeNil)
 		platform := tricium.Platform_UBUNTU
-		functionKey := ds.NewKey(ctx, "FunctionRun", functionName, 0, runKey)
+		functionKey := FunctionRunKey(ctx, runID, functionName)
 		workerName := functionName + "_UBUNTU"
 		So(ds.Put(ctx, &FunctionRun{
 			ID:      functionName,
@@ -59,7 +59,7 @@ func TestTrackHelperFunctions(t *testing.T) {
 			Parent: functionKey,
 			State:  tricium.State_SUCCESS,
 		}), ShouldBeNil)
-		workerKey := ds.NewKey(ctx, "WorkerRun", workerName, 0, functionKey)
+		workerKey := WorkerRunKey(ctx, runID, functionName, workerName)
 		So(ds.Put(ctx, &WorkerRun{
 			ID:       workerName,
 			Parent:   functionKey,

@@ -78,7 +78,7 @@ func TestWorkflowLaunchedRequest(t *testing.T) {
 			}, mockWorkflowProvider{})
 			So(err, ShouldBeNil)
 
-			name, _, err := track.ExtractFunctionPlatform(fileIsolator)
+			functionName, _, err := track.ExtractFunctionPlatform(fileIsolator)
 
 			Convey("Marks workflow run as launched", func() {
 				// Run entry is marked as launched.
@@ -93,9 +93,9 @@ func TestWorkflowLaunchedRequest(t *testing.T) {
 
 			Convey("Worker and function is marked pending", func() {
 				So(err, ShouldBeNil)
-				functionRunKey := ds.NewKey(ctx, "FunctionRun", name, 0, runKey)
-				workerKey := ds.NewKey(ctx, "WorkerRun", fileIsolator, 0, functionRunKey)
-				wr := &track.WorkerRunResult{ID: 1, Parent: workerKey}
+				functionRunKey := track.FunctionRunKey(ctx, request.ID, functionName)
+				workerRunKey := track.WorkerRunKey(ctx, request.ID, functionName, fileIsolator)
+				wr := &track.WorkerRunResult{ID: 1, Parent: workerRunKey}
 				So(ds.Get(ctx, wr), ShouldBeNil)
 				So(wr.State, ShouldEqual, tricium.State_PENDING)
 				fr := &track.FunctionRunResult{ID: 1, Parent: functionRunKey}

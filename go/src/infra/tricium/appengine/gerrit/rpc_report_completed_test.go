@@ -34,10 +34,9 @@ func TestReportCompletedRequest(t *testing.T) {
 			ID:     functionName,
 			Parent: runKey,
 		}), ShouldBeNil)
-		functionRunKey := ds.NewKey(ctx, "FunctionRun", functionName, 0, runKey)
 		So(ds.Put(ctx, &track.FunctionRunResult{
 			ID:          1,
-			Parent:      functionRunKey,
+			Parent:      track.FunctionRunKey(ctx, request.ID, functionName),
 			Name:        functionName,
 			NumComments: 1,
 		}), ShouldBeNil)
@@ -46,10 +45,9 @@ func TestReportCompletedRequest(t *testing.T) {
 			ID:     functionName,
 			Parent: runKey,
 		}), ShouldBeNil)
-		functionRunKey = ds.NewKey(ctx, "FunctionRun", functionName, 0, runKey)
 		So(ds.Put(ctx, &track.FunctionRunResult{
 			ID:          1,
-			Parent:      functionRunKey,
+			Parent:      track.FunctionRunKey(ctx, request.ID, functionName),
 			Name:        functionName,
 			NumComments: 2,
 		}), ShouldBeNil)

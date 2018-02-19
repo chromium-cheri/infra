@@ -48,8 +48,7 @@ func reportCompleted(c context.Context, req *admin.ReportCompletedRequest, gerri
 		},
 		// Get function results.
 		func() error {
-			requestKey := ds.NewKey(c, "AnalyzeRequest", "", req.RunId, nil)
-			runKey := ds.NewKey(c, "WorkflowRun", "", 1, requestKey)
+			runKey := track.WorkflowRunKey(c, req.RunId)
 			if err := ds.GetAll(c, ds.NewQuery("FunctionRunResult").Ancestor(runKey), &functionResults); err != nil {
 				return fmt.Errorf("failed to get FunctionRunResult entities: %v", err)
 			}
