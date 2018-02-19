@@ -37,7 +37,7 @@ func TestReportResultsRequest(t *testing.T) {
 			ID:     functionName,
 			Parent: runKey,
 		}), ShouldBeNil)
-		analyzerKey := ds.NewKey(ctx, "FunctionRun", functionName, 0, runKey)
+		functionKey := track.FunctionRunKey(ctx, request.ID, functionName)
 		So(ds.Put(ctx, &track.FunctionRunResult{
 			ID:          1,
 			Parent:      analyzerKey,
@@ -49,7 +49,7 @@ func TestReportResultsRequest(t *testing.T) {
 			ID:     workerName,
 			Parent: analyzerKey,
 		}), ShouldBeNil)
-		workerKey := ds.NewKey(ctx, "WorkerRun", workerName, 0, analyzerKey)
+		workerKey := track.FunctionRunKey(ctx, request.ID, functionName, workerName)
 		json1, err := json.Marshal(fmt.Sprintf("{\"category\": %s,\"message\":\"Line too long\"}", functionName))
 		So(err, ShouldBeNil)
 		json2, err := json.Marshal(fmt.Sprintf("{\"category\": %s,\"message\":\"Line too short\"}", functionName))

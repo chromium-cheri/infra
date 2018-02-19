@@ -42,15 +42,13 @@ func (*trackerServer) WorkerLaunched(c context.Context, req *admin.WorkerLaunche
 
 func workerLaunched(c context.Context, req *admin.WorkerLaunchedRequest) error {
 	logging.Debugf(c, "[tracker] Worker launched (run ID: %d, worker: %s, taskID: %s, IsolatedInput: %s)", req.RunId, req.Worker, req.SwarmingTaskId, req.IsolatedInputHash)
-	// Compute needed keys.
-	requestKey := ds.NewKey(c, "AnalyzeRequest", "", req.RunId, nil)
-	runKey := ds.NewKey(c, "WorkflowRun", "", 1, requestKey)
 	name, _, err := track.ExtractFunctionPlatform(req.Worker)
 	if err != nil {
 		return fmt.Errorf("failed to extract function name: %v", err)
 	}
-	functionRunKey := ds.NewKey(c, "FunctionRun", name, 0, runKey)
-	workerKey := ds.NewKey(c, "WorkerRun", req.Worker, 0, functionRunKey)
+
+	functionKey := track.FunctionRunKey(c, req.RunId, functionName)
+	workerKey := track.WorkerRunKey(c, req.RunId, functionName, req.Worker)
 	ops := []func() error{
 		// Update worker state to launched.
 		func() error {
@@ -72,7 +70,7 @@ func workerLaunched(c context.Context, req *admin.WorkerLaunchedRequest) error {
 		},
 		// Maybe update function state to launched.
 		func() error {
-			fr := &track.FunctionRunResult{ID: 1, Parent: functionRunKey}
+			fr := &track.FunctionRunResult{ID: 1, Parent: functionKey}
 			if err := ds.Get(c, fr); err != nil {
 				return fmt.Errorf("failed to get FunctionRunResult: %v", err)
 			}

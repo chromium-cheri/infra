@@ -53,7 +53,7 @@ func TestProgress(t *testing.T) {
 			State:  tricium.State_SUCCESS,
 		}), ShouldBeNil)
 		platform := tricium.Platform_UBUNTU
-		functionKey := ds.NewKey(ctx, "FunctionRun", functionName, 0, runKey)
+		functionKey := track.FunctionRunKey(ctx, runID, functionName)
 		workerName := functionName + "_UBUNTU"
 		So(ds.Put(ctx, &track.FunctionRun{
 			ID:      functionName,
@@ -65,7 +65,7 @@ func TestProgress(t *testing.T) {
 			Parent: functionKey,
 			State:  tricium.State_SUCCESS,
 		}), ShouldBeNil)
-		workerKey := ds.NewKey(ctx, "WorkerRun", workerName, 0, functionKey)
+		workerKey := track.WorkerRunKey(ctx, runID, functionName, workerName)
 		worker := &track.WorkerRun{
 			ID:       workerName,
 			Parent:   functionKey,
