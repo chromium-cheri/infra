@@ -48,7 +48,7 @@ func workflowLaunched(c context.Context, req *admin.WorkflowLaunchedRequest, wp 
 	// Prepare function and worker invocation tracking entries to store.
 	fw, functions := extractFunctionWorkerStructure(c, wf)
 	logging.Debugf(c, "Extracted function/worker entries for tracking: %#v", fw)
-	requestKey := ds.NewKey(c, "AnalyzeRequest", "", req.RunId, nil)
+	requestKey := track.AnalyzeRequestKey(c, req.RunId)
 	if err := ds.RunInTransaction(c, func(c context.Context) (err error) {
 		// Store the root of the workflow.
 		workflowRun := &track.WorkflowRun{
