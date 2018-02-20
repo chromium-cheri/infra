@@ -665,25 +665,30 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
                                          None, error, False)
     self.assertEqual(try_job_data.error, error_data)
 
-  def testUpdateTryJobMetadataUpdateStartTime(self):
+  def testUpdateTryJobMetadataUpdateTimestamps(self):
     try_job_id = '1'
     url = 'url'
     build_data = {
         'id': try_job_id,
         'url': url,
         'status': 'STARTED',
-        'completed_ts': '1454367574000000',
         'created_ts': '1454367570000000',
-        'updated_ts': '1454367571000000',
+        'started_ts': '1454367571000000',
+        'completed_ts': '1454367574000000',
     }
     build = buildbucket_client.BuildbucketBuild(build_data)
     try_job_data = WfTryJobData.Create('1')
     try_job_data.try_job_key = WfTryJob.Create('m', 'b', 123).key
 
-    try_job_service.UpdateTryJobMetadata(try_job_data, failure_type.COMPILE,
-                                         build, None, False, None, False)
+    try_job_service.UpdateTryJobMetadata(try_job_data,
+                                         try_job_type=failure_type.COMPILE,
+                                         buildbucket_build=build)
+    self.assertEqual(try_job_data.request_time,
+                     time_util.MicrosecondsToDatetime('1454367570000000'))
     self.assertEqual(try_job_data.start_time,
                      time_util.MicrosecondsToDatetime('1454367571000000'))
+    self.assertEqual(try_job_data.end_time,
+                     time_util.MicrosecondsToDatetime('1454367574000000'))
 
   def testUpdateTryJobMetadata(self):
     try_job_id = '1'
@@ -1075,7 +1080,6 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
         'try_job_type': try_job_type,
         'urlsafe_try_job_key': urlsafe_try_job_key,
         'deadline': 1511302136.959618,
-        'already_set_started': False,
         'error_count': 0,
         'max_error_times': 5,
         'default_pipeline_wait_seconds': 5,
@@ -1109,18 +1113,11 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
                                            'message': 'message'
                                        }))
 
-  @mock.patch.object(try_job_service, '_UpdateTryJobEntity')
-  def testOnTryJobRunningNothingToUpdate(self, mock_fn):
-    params = {'already_set_started': True, 'try_job_type': 1, 'try_job_id': '1'}
-    try_job_service.OnTryJobRunning(params, None, None, None)
-    self.assertFalse(mock_fn.called)
-
   @mock.patch.object(try_job_service, 'UpdateTryJobMetadata')
   @mock.patch.object(try_job_service, '_UpdateTryJobEntity')
   def testOnTryJobRunning(self, *_):
     try_job_id = '1'
     params = {
-        'already_set_started': False,
         'try_job_type': failure_type.COMPILE,
         'try_job_id': try_job_id,
         'default_pipeline_wait_seconds': 5,
@@ -1139,7 +1136,6 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
     new_params = try_job_service.OnTryJobRunning(params, None, build, None)
 
     expected_params = {
-        'already_set_started': True,
         'try_job_type': failure_type.COMPILE,
         'try_job_id': try_job_id,
         'error_count': 0,
@@ -1157,7 +1153,6 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
   def testOnTryJobCompletedBuildbot(self, mock_report, *_):
     try_job_id = '1'
     params = {
-        'already_set_started': False,
         'try_job_type': failure_type.COMPILE,
         'try_job_id': try_job_id,
         'default_pipeline_wait_seconds': 5,
@@ -1201,7 +1196,6 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
   def testOnTryJobCompletedBuildbotNoReport(self, mock_log, *_):
     try_job_id = '1'
     params = {
-        'already_set_started': False,
         'try_job_type': failure_type.COMPILE,
         'try_job_id': try_job_id,
         'default_pipeline_wait_seconds': 5,
@@ -1238,7 +1232,6 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
   def testOnTryJobCompletedSwarmingbot(self, mock_report, *_):
     try_job_id = '1'
     params = {
-        'already_set_started': False,
         'try_job_type': failure_type.COMPILE,
         'try_job_id': try_job_id,
         'default_pipeline_wait_seconds': 5,
@@ -1283,7 +1276,6 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
   def testOnTryJobCompletedSwarmingbotNoReport(self, mock_fn, *_):
     try_job_id = '1'
     params = {
-        'already_set_started': False,
         'try_job_type': failure_type.COMPILE,
         'try_job_id': try_job_id,
         'default_pipeline_wait_seconds': 5,
@@ -1319,7 +1311,6 @@ class TryJobTest(wf_testcase.WaterfallTestCase):
   def testOnTryJobCompletedSwarmingbotException(self, mock_log, *_):
     try_job_id = '1'
     params = {
-        'already_set_started': False,
         'try_job_type': failure_type.COMPILE,
         'try_job_id': try_job_id,
         'default_pipeline_wait_seconds': 5,

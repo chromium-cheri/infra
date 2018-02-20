@@ -152,7 +152,7 @@ class BuildbucketBuild(object):
     self.url = raw_json_data.get('url')
     self.status = raw_json_data.get('status')
     self.request_time = raw_json_data.get('created_ts')
-    self.updated_time = raw_json_data.get('updated_ts')
+    self.start_time = raw_json_data.get('started_ts')
     self.end_time = raw_json_data.get('completed_ts')
 
 

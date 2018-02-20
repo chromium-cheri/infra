@@ -56,9 +56,9 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         'id': '1',
         'url': 'https://build.chromium.org/p/m/builders/b/builds/1234',
         'status': 'COMPLETED',
-        'completed_ts': '1454367574000000',
         'created_ts': '1454367570000000',
-        'updated_ts': '1454367574000000',
+        'started_ts': '1454367571000000',
+        'completed_ts': '1454367574000000',
     }
     report = {
         'result': {
@@ -379,7 +379,7 @@ class MonitorTryJobPipelineTest(wf_testcase.WaterfallTestCase):
         'status': 'COMPLETED',
         'completed_ts': '1454367574000000',
         'created_ts': '1454367570000000',
-        'updated_ts': '1454367574000000',
+        'started_ts': '1454367571000000',
     }
     mock_buildbucket.GetTryJobs.return_value = [
         (None, buildbucket_client.BuildbucketBuild(build_response))

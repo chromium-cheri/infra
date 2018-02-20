@@ -21,6 +21,7 @@ import json
 import logging
 import time
 
+from google.appengine.api import app_identity
 from google.appengine.ext import ndb
 
 from common import constants
@@ -32,6 +33,8 @@ from common.waterfall import failure_type
 from common.waterfall import pubsub_callback
 from common.waterfall import try_job_error
 from common.waterfall.buildbucket_client import BuildbucketBuild
+from common.waterfall.buildbucket_client import PubSubCallback
+from gae_libs import token
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from libs import analysis_status
 from libs import time_util
@@ -46,6 +49,7 @@ from model.wf_try_job_data import WfTryJobData
 from services import monitoring
 from services import swarmbot_util
 from services import test_results
+from services.parameters import CompileTryJobResult
 from waterfall import buildbot
 from waterfall import build_util
 from waterfall import waterfall_config
@@ -300,9 +304,45 @@ def GetBuildProperties(pipeline_input, try_job_type):
   return properties
 
 
+def CreatePubSubCallback(runner_id, use_new_pubsub):
+  """Returns the PubSubCallback instance for the given runner id.
+
+  Args:
+    runner_id (str): The identifier of the runner to trigger a try job.
+    use_new_pubsub (bool): Set as False to use the legacy PubSub topic.
+
+  Returns:
+    A PubSubCallback instance to be used in the try job.
+  """
+  if not use_new_pubsub:
+    return pubsub_callback.MakeTryJobPubsubCallback(runner_id)
+  topic = 'projects/%s/topics/build-change' % app_identity.get_application_id()
+  auth_token = token.GetVerificationToken('pubsub', 'buildbucket', runner_id)
+  user_data = { 'runner_id': runner_id }
+  return PubSubCallback(topic, auth_token, user_data)
+
+
 def TriggerTryJob(master_name, builder_name, tryserver_mastername,
                   tryserver_buildername, properties, additional_parameters,
-                  try_job_type, cache_name, dimensions, notification_id):
+                  try_job_type, cache_name, dimensions, runner_id,
+                  use_new_pubsub=False):
+  """Triggers a try job through Buildbucket.
+
+  Args:
+    master_name (str): Name of the target master on Waterfall.
+    builder_name (str): Name of the target builder/tester on Waterfall.
+    tryserver_mastername (str): Name of the tryserver master for the try job.
+    tryserver_buildername (str): Name of the tryserver builder for the try job.
+    properties (dict): A key-value map of build properties for the try job.
+    additional_parameters (dict): Additional parameters for the try job. For
+      example, the failed target list or failed tests.
+    try_job_type (int): Type of the try job, either compile or test.
+    cache_name (str): The name of the build cache.
+    dimensions (dict): The bot dimensions used to allocate a Swarming bot.
+    runner_id (str): The id of the runner to trigger this try job. One runner
+      could trigger only one try job.
+    use_new_pubsub (bool): Set as true to use the new PubSub topic and callback.
+  """
 
   # Certain parts of the recipe depend on the 'mastername' property being set
   # to values like `tryserver.chromium.linux` etc., these values should
@@ -322,7 +362,7 @@ def TriggerTryJob(master_name, builder_name, tryserver_mastername,
   try_job = buildbucket_client.TryJob(
       tryserver_mastername, tryserver_buildername, None, properties, [],
       additional_parameters, cache_name, dimensions,
-      pubsub_callback.MakeTryJobPubsubCallback(notification_id))
+      CreatePubSubCallback(runner_id, use_new_pubsub))
   # This is a no-op if the tryjob is not on swarmbucket.
   swarmbot_util.AssignWarmCacheHost(try_job, cache_name, FinditHttpClient())
   error, build = buildbucket_client.TriggerTryJobs([try_job])[0]
@@ -483,28 +523,15 @@ def UpdateTryJobMetadata(try_job_data,
                          buildbucket_error=None,
                          timed_out=None,
                          report=None,
-                         already_set_started=True,
                          callback_url=None,
                          callback_target=None):
   buildbucket_response = {}
 
   if buildbucket_build:
-    try_job_data.request_time = (
-        try_job_data.request_time or
-        time_util.MicrosecondsToDatetime(buildbucket_build.request_time))
-
-    # If start_time hasn't been set, use request_time.
-    start_time = try_job_data.request_time
-    if (buildbucket_build.status == BuildbucketBuild.STARTED and
-        not already_set_started):
-      # It is possible a fast build goes from
-      # 'SCHEDULED' to 'COMPLETED' between queries, so start_time may be
-      # unavailable.
-      start_time = time_util.MicrosecondsToDatetime(
-          buildbucket_build.updated_time)
-
-    try_job_data.start_time = try_job_data.start_time or start_time
-
+    try_job_data.request_time = time_util.MicrosecondsToDatetime(
+        buildbucket_build.request_time)
+    try_job_data.start_time = time_util.MicrosecondsToDatetime(
+        buildbucket_build.start_time)
     try_job_data.end_time = time_util.MicrosecondsToDatetime(
         buildbucket_build.end_time)
 
@@ -649,7 +676,6 @@ def InitializeParams(try_job_id, try_job_type, urlsafe_try_job_key):
       'allowed_response_error_times')
 
   deadline = time.time() + timeout_hours * 60 * 60
-  already_set_started = False
   backoff_time = default_pipeline_wait_seconds
   error_count = 0
 
@@ -658,7 +684,6 @@ def InitializeParams(try_job_id, try_job_type, urlsafe_try_job_key):
       'try_job_type': try_job_type,
       'urlsafe_try_job_key': urlsafe_try_job_key,
       'deadline': deadline,
-      'already_set_started': already_set_started,
       'error_count': error_count,
       'max_error_times': max_error_times,
       'default_pipeline_wait_seconds': default_pipeline_wait_seconds,
@@ -672,6 +697,43 @@ def _GetUpdatedParams(params, **kwargs):
   for key, value in kwargs.iteritems():
     new_params[key] = value
   return new_params
+
+
+def OnTryJobStateChanged(try_job_id, build_json):
+  """Updates TryJobData entity with new build state.
+
+  Args:
+    try_job_id (str): The build id of the try job.
+    build_json (dict): The up-to-date build info.
+
+  Returns:
+    CompileTryJobResult if the try job has completed; otherwise None.
+  """
+  build = BuildbucketBuild(build_json)
+  try_job_data = WfTryJobData.Get(try_job_id)
+  assert try_job_data, 'TryJobData was not created unexpectedly.'
+
+  _UpdateLastBuildbucketResponse(try_job_data, build)
+
+  # TODO(lijeffrey): set try job type for flaky test in FlakeTryJobData.
+  assert not isinstance(try_job_data, FlakeTryJobData), 'Try job type not set'
+  parameters = {
+      'try_job_id': try_job_id,
+      'try_job_type': try_job_data.try_job_type,
+      'urlsafe_try_job_key': try_job_data.try_job_key.urlsafe(),
+  }
+  if build.status == BuildbucketBuild.COMPLETED:
+    result = OnTryJobCompleted(parameters, try_job_data, build, error=None)
+    return CompileTryJobResult.FromSerializable(result)
+  elif build.status == BuildbucketBuild.STARTED:
+    OnTryJobRunning(parameters, try_job_data, build, error=None)
+
+
+def OnTryJobTimeout(try_job_id):
+  """Updates TryJobData entity when try job doesn't complete in time."""
+  try_job_data = WfTryJobData.Get(try_job_id)
+  try_job_service.UpdateTryJobMetadata(try_job_data, failure_type.COMPILE,
+                                       timed_out=True)
 
 
 def OnGetTryJobError(params, try_job_data, build, error):
@@ -715,8 +777,7 @@ def OnTryJobCompleted(params, try_job_data, build, error):
 def OnTryJobRunning(params, try_job_data, build, error):
   try_job_id = params['try_job_id']
   try_job_type = params['try_job_type']
-  if (not params['already_set_started'] and
-      build.status == BuildbucketBuild.STARTED):
+  if build.status == BuildbucketBuild.STARTED:
     # It is possible this branch is skipped if a fast build goes from
     # 'SCHEDULED' to 'COMPLETED' between queries.
     _UpdateTryJobEntity(params['urlsafe_try_job_key'], try_job_type, try_job_id,
@@ -730,14 +791,12 @@ def OnTryJobRunning(params, try_job_data, build, error):
         build,
         error,
         False,
-        None,
-        already_set_started=False)
+        None)
 
     return _GetUpdatedParams(
         params,
         error_count=0,
-        backoff_time=params['default_pipeline_wait_seconds'],
-        already_set_started=True)
+        backoff_time=params['default_pipeline_wait_seconds'])
   return None
 
 
