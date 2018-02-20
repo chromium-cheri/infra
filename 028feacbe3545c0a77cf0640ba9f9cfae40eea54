@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58332d00_60efcd11",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-20T23:37:51Z",
+      "side": 1,
+      "message": "Here and below, logging such line after err !\u003d nil feels weird, is error stack trace reported at some point later?\n\nalso, why no early exit here, ie\n  if err !\u003d nil{\n    return err\n  }",
+      "range": {
+        "startLine": 282,
+        "startChar": 4,
+        "endLine": 282,
+        "endChar": 43
+      },
+      "revId": "028feacbe3545c0a77cf0640ba9f9cfae40eea54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9eaf8e6_dec2ed99",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-20T23:37:51Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 288,
+        "startChar": 6,
+        "endLine": 293,
+        "endChar": 64
+      },
+      "revId": "028feacbe3545c0a77cf0640ba9f9cfae40eea54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "887a0308_0fb127a9",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-20T23:37:51Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 308,
+        "startChar": 6,
+        "endLine": 309,
+        "endChar": 75
+      },
+      "revId": "028feacbe3545c0a77cf0640ba9f9cfae40eea54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
