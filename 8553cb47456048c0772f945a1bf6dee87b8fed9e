@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4c1e2c43_77ecac67",
+        "filename": "go/src/infra/tricium/appengine/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-20T23:04:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7490be2a_1ce45ec2",
+      "revId": "8553cb47456048c0772f945a1bf6dee87b8fed9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bf7f59d_414e8d79",
         "filename": "go/src/infra/tricium/appengine/Makefile",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "8553cb47456048c0772f945a1bf6dee87b8fed9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91dc148e_b24072d6",
+        "filename": "go/src/infra/tricium/appengine/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-20T23:04:03Z",
+      "side": 1,
+      "message": "Yeah, I guess so. Removing. If we want to re-add it later we could.",
+      "parentUuid": "8bf7f59d_414e8d79",
+      "revId": "8553cb47456048c0772f945a1bf6dee87b8fed9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
