@@ -22,6 +22,30 @@
       "revId": "f67c70d51502d9fb66fecb2c3c848aca9cb9285e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "827bdef3_98f5ca6e",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-20T18:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3d24692_5e229378",
+      "range": {
+        "startLine": 55,
+        "startChar": 53,
+        "endLine": 55,
+        "endChar": 57
+      },
+      "revId": "f67c70d51502d9fb66fecb2c3c848aca9cb9285e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
