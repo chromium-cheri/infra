@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d9a9ee3c_65451525",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_progress.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-20T21:51:11Z",
+      "side": 1,
+      "message": "I just realized I\u0027m not exactly what WithError is supposed to be used for.\nIn some lines in the Tricuim code base (e.g. line 31), the error is also put into the formatted string by including a %v and the err as an argument; but in some other lines (e.g. line 85), the error is not included explicitly...",
+      "revId": "db3ed2b17640a5e16b1550f1dd550577352e8650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2382c44_4a38cb61",
         "filename": "go/src/infra/tricium/appengine/frontend/rpc_progress.go",
         "patchSetId": 3
@@ -16,6 +33,24 @@
       "revId": "db3ed2b17640a5e16b1550f1dd550577352e8650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "939e6767_433107f8",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_progress.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-20T21:51:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2382c44_4a38cb61",
+      "revId": "db3ed2b17640a5e16b1550f1dd550577352e8650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
