@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffa0bca4_136d9fd2",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-02-20T18:18:25Z",
+      "side": 1,
+      "message": "why not simply:\n1) Package name: \"infra/recipe_bundles/chromium.googlesource.com/chromium/tools/build\".\n2) Each instance is tagged with git_revision:\u003csha1\u003e regardless of what ref it came from.\n3) For each git ref we care about there\u0027ll be CIPD ref named accordingly. Since \u0027/\u0027 are forbidden in ref names, I propose we limit ourselves to refs/heads/, so there\u0027ll be CIPD ref e.g \"master\". We can also consider allowing \u0027/\u0027 in CIPD ref names, for full isomorphism.\n\nAlso I don\u0027t understand why we care about HEAD at all, seems like unnecessary complication to me...",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 89
+      },
+      "revId": "9e5eeb710f5db5fd4a1b11f3fc10555325e38b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
