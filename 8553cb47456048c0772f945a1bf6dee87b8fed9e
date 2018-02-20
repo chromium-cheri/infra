@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7490be2a_1ce45ec2",
+        "filename": "go/src/infra/tricium/appengine/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-20T22:05:50Z",
+      "side": 1,
+      "message": "same",
+      "revId": "8553cb47456048c0772f945a1bf6dee87b8fed9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bf7f59d_414e8d79",
+        "filename": "go/src/infra/tricium/appengine/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-20T22:05:50Z",
+      "side": 1,
+      "message": "I\u0027m ambivalent about this, it\u0027s kind of expected.",
+      "revId": "8553cb47456048c0772f945a1bf6dee87b8fed9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
