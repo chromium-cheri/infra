@@ -184,6 +184,24 @@
     },
     {
       "key": {
+        "uuid": "3a175943_e01a820c",
+        "filename": "go/src/infra/tricium/appengine/frontend/run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-20T16:20:27Z",
+      "side": 1,
+      "message": "Alright, going with this now.",
+      "parentUuid": "fe254aaf_a4b7b63f",
+      "revId": "40899d2f020e6b32314e160384998df1e24984f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b791205_30fbf0a5",
         "filename": "go/src/infra/tricium/appengine/frontend/run.go",
         "patchSetId": 8
