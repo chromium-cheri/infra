@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "8a2eeaaf_92dc38df",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-20T18:25:40Z",
+      "side": 1,
+      "message": "Based on offline discussion, the assumption in the code here is valid in practice, but is not valid in theory. So it\u0027s OK to add the assumption here and leave the code as is.",
+      "parentUuid": "beafe8ee_ace72e41",
+      "range": {
+        "startLine": 61,
+        "startChar": 22,
+        "endLine": 61,
+        "endChar": 52
+      },
+      "revId": "f057bca099348a3237f05660921d5df2fd50360b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a3396d6_9a951f01",
         "filename": "appengine/findit/services/ci_failure.py",
         "patchSetId": 3
