@@ -27,6 +27,14 @@ class FieldHelpersTest(unittest.TestCase):
         project=fake.Project(), services=self.services)
     self.mr.cnxn = fake.MonorailConnection()
     self.errors = template_helpers.EZTError()
+    self.parsed_field_def = field_helpers.ParsedFieldDef(
+        'EstDays', 'int_type', min_value=5, max_value=7, regex='',
+        needs_member=True, needs_perm='Commit', grants_perm='View',
+        notify_on=tracker_pb2.NotifyTriggers.ANY_COMMENT,
+        is_required=True, is_niche=True, importance='required',
+        is_multivalued=True, field_docstring='updated doc', choices_text='',
+        applicable_type='Launch', applicable_predicate='', revised_labels=[],
+        date_action_str='ping_participants', approvers_str='', survey='')
 
   def testParseFieldDefRequest_Empty(self):
     post_data = fake.PostData()
@@ -418,3 +426,41 @@ class FieldHelpersTest(unittest.TestCase):
                      field_helpers.FormatUrlFieldValue('www.google.com'))
     self.assertEqual('https://www.bing.com',
                      field_helpers.FormatUrlFieldValue('https://www.bing.com'))
+
+  def testReviseFieldDefFromParsed_INT(self):
+    fd = tracker_bizobj.MakeFieldDef(
+        123, 789, 'EstDays', tracker_pb2.FieldTypes.INT_TYPE, None,
+        '', False, False, False, 4, None, '', False, '', '',
+        tracker_pb2.NotifyTriggers.NEVER, 'no_action', 'doc', False)
+
+    field_helpers.ReviseFieldDefFromParsed(self.parsed_field_def, fd)
+    self.assertEqual(fd.min_value, 5)
+    self.assertEqual(fd.max_value, 7)
+
+    # assert general fields
+    self.assertTrue(fd.is_required)
+    self.assertTrue(fd.is_niche)
+    self.assertEqual(fd.applicable_type, 'Launch')
+    self.assertEqual(fd.docstring, 'updated doc')
+    self.assertTrue(fd.is_multivalued)
+
+  def testReviseFieldDefFromParsed_USER(self):
+    fd = tracker_bizobj.MakeFieldDef(
+        124, 789, 'PM', tracker_pb2.FieldTypes.USER_TYPE, None,
+        '', False, False, False, 4, None, '', False, '', '',
+        tracker_pb2.NotifyTriggers.NEVER, 'no_action', 'doc', False)
+
+    field_helpers.ReviseFieldDefFromParsed(self.parsed_field_def, fd)
+    self.assertEqual(fd.notify_on, tracker_pb2.NotifyTriggers.ANY_COMMENT)
+    self.assertTrue(fd.needs_member)
+    self.assertEqual(fd.needs_perm, 'Commit')
+    self.assertEqual(fd.grants_perm, 'View')
+
+  def testReviseFieldDefFromParsed_DATE(self):
+    fd = tracker_bizobj.MakeFieldDef(
+        124, 789, 'Deadline', tracker_pb2.FieldTypes.DATE_TYPE, None,
+        '', False, False, False, 4, None, '', False, '', '',
+        tracker_pb2.NotifyTriggers.NEVER, 'no_action', 'doc', False)
+
+    field_helpers.ReviseFieldDefFromParsed(self.parsed_field_def, fd)
+    self.assertEqual(fd.date_action, tracker_pb2.DateAction.PING_PARTICIPANTS)
