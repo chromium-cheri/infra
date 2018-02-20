@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b184a1a9_5e1e8a46",
+        "filename": "appengine/monorail/tracker/fielddetail.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-20T21:07:49Z",
+      "side": 1,
+      "message": "Why is allow_edit needed here?  I thought it would be calculated correctly in GatherPageData().",
+      "revId": "6c97cc7c71610a9f27e7a77d639466441f02b3a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
