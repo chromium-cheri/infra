@@ -401,3 +401,24 @@ class CulpritActionTest(wf_testcase.WaterfallTestCase):
 
     self.assertEqual(gerrit.COMMITTED,
                      culprit_action.CommitRevert(pipeline_input, 'pipeline_id'))
+
+  def testGetSampleFailedStepName(self):
+    repo_name = 'chromium'
+    revision = 'rev1'
+    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
+    build_id = 'm/b/123'
+    culprit.builds = {build_id: {'failures': {'step': ['test1', 'test2']}}}
+    culprit.put()
+    self.assertEqual('step',
+                     culprit_action.GetSampleFailedStepName(
+                         repo_name, revision, build_id))
+
+  def testGetSampleFailedStepNameFailed(self):
+    repo_name = 'chromium'
+    revision = 'rev1'
+    culprit = WfSuspectedCL.Create(repo_name, revision, 123)
+    build_id = 'm/b/123'
+    culprit.builds = {build_id: {'failures': {'step': ['test1', 'test2']}}}
+    culprit.put()
+    self.assertIsNone(
+        culprit_action.GetSampleFailedStepName(repo_name, revision, 'm/b/124'))
