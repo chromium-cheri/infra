@@ -16,6 +16,24 @@
       "revId": "a1504d98d456b338f435be26e789c800cdd775f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0734795_9798d220",
+        "filename": "go/src/infra/tricium/appengine/common/track/db.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-20T16:57:49Z",
+      "side": 1,
+      "message": "That seems reasonable.\n\nAlthough, now looking at this CL again, I feel like these functions don\u0027t really help that much, and are less direct than just using the datastore functions.\n\nOK to just close this one?",
+      "parentUuid": "97212997_1c4e72cc",
+      "revId": "a1504d98d456b338f435be26e789c800cdd775f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
