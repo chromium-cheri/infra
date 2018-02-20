@@ -279,3 +279,26 @@ def FormatUrlFieldValue(url_str):
   if not url_str.startswith('http'):
     return 'http://' + url_str
   return url_str
+
+
+def ReviseFieldDefFromParsed(parsed, field_def):
+  field_def.applicable_type = parsed.applicable_type
+  field_def.applicable_predicate = parsed.applicable_predicate
+  field_def.is_niche = parsed.is_niche
+  field_def.is_required = parsed.is_required
+  field_def.docstring = parsed.field_docstring
+  field_def.is_multivalued = parsed.is_multivalued
+  if field_def.field_type == tracker_pb2.FieldTypes.INT_TYPE:
+    field_def.min_value = parsed.min_value
+    field_def.max_value = parsed.max_value
+  if field_def.field_type == tracker_pb2.FieldTypes.STR_TYPE:
+    field_def.regex = parsed.regex
+  if field_def.field_type == tracker_pb2.FieldTypes.USER_TYPE:
+    field_def.needs_member = parsed.needs_member
+    field_def.needs_perm = parsed.needs_perm
+    field_def.notify_on = parsed.notify_on
+    field_def.grants_perm = parsed.grants_perm
+  if field_def.field_type == tracker_pb2.FieldTypes.DATE_TYPE:
+    if parsed.date_action_str in config_svc.DATE_ACTION_ENUM:
+      field_def.date_action = tracker_pb2.DateAction(
+          config_svc.DATE_ACTION_ENUM.index(parsed.date_action_str))
