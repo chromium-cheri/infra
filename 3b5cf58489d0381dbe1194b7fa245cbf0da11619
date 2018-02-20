@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20791b14_77b867f2",
+        "filename": "go/src/infra/tricium/appengine/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-20T19:34:15Z",
+      "side": 1,
+      "message": "Please include the standard copyright header.",
+      "revId": "3b5cf58489d0381dbe1194b7fa245cbf0da11619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ac33812_86960ca6",
+        "filename": "go/src/infra/tricium/appengine/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-20T19:34:15Z",
+      "side": 1,
+      "message": "I don\u0027t think this belongs here, otherwise every project would have its own adhoc way of doing this. This belongs to the text editor.",
+      "revId": "3b5cf58489d0381dbe1194b7fa245cbf0da11619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d566d55_9a336b29",
+        "filename": "go/src/infra/tricium/appengine/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-20T19:34:15Z",
+      "side": 1,
+      "message": "#TIL https://www.gnu.org/software/make/manual/html_node/Eval-Function.html",
+      "revId": "3b5cf58489d0381dbe1194b7fa245cbf0da11619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
