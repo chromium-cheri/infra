@@ -133,6 +133,7 @@ type RelevantCommit struct {
 	IssueID                int32
 	Retries                int32
 	NotificationComponents []string
+	Notified               bool
 }
 
 // RuleResult represents the result of applying a single rule to a commit.
