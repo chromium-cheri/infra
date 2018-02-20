@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2382c44_4a38cb61",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_progress.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-20T19:35:46Z",
+      "side": 1,
+      "message": "I\u0027d make that an Error, at least at the beginning.",
+      "revId": "db3ed2b17640a5e16b1550f1dd550577352e8650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
