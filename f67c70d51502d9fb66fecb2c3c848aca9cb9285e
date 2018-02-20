@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3d24692_5e229378",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-20T18:11:38Z",
+      "side": 1,
+      "message": "step_name is expected to be a non-empty string. Let\u0027s not default to empty string, otherwise there is a conflict if two calls with an step_name as empty string.",
+      "range": {
+        "startLine": 55,
+        "startChar": 53,
+        "endLine": 55,
+        "endChar": 57
+      },
+      "revId": "f67c70d51502d9fb66fecb2c3c848aca9cb9285e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

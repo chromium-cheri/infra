@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "e63f573b_a2c285ab",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-20T18:11:38Z",
+      "side": 1,
+      "message": "Commented in the new code.",
+      "parentUuid": "4205e6e5_900d9ca1",
+      "range": {
+        "startLine": 55,
+        "startChar": 50,
+        "endLine": 55,
+        "endChar": 54
+      },
+      "revId": "f057bca099348a3237f05660921d5df2fd50360b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c7f25c1_6d777e3d",
         "filename": "appengine/findit/services/ci_failure.py",
         "patchSetId": 3
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "I\u0027m not sure I understand? \n\nIf \u0027step name is only unique in a build\u0027, then \u003cmaster, builder, step-name\u003e is more strict, isn\u0027t it?\n\nI have put some thought in choosing the key, and I think on different builder, even masters, if the step_name is the same, the canonical step_name should also be the same. Am I right?",
       "parentUuid": "7c7f25c1_6d777e3d",
+      "range": {
+        "startLine": 61,
+        "startChar": 22,
+        "endLine": 61,
+        "endChar": 52
+      },
+      "revId": "f057bca099348a3237f05660921d5df2fd50360b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beafe8ee_ace72e41",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-20T18:11:38Z",
+      "side": 1,
+      "message": "Using step-name as the key is OK if there is no same step name across different builders and different builds of the same builder. However, it is only guaranteed that step name is unique in the same __build__.\n\nUsing \u003cmaster, builder, step-name\u003e as key is safer.",
+      "parentUuid": "2a05b6d6_aba85001",
       "range": {
         "startLine": 61,
         "startChar": 22,
