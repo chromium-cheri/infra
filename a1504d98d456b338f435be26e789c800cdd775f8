@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97212997_1c4e72cc",
+        "filename": "go/src/infra/tricium/appengine/common/track/db.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-20T02:15:31Z",
+      "side": 1,
+      "message": "Personally I used the design of jumping from one key to another, so that at the very beginning of the request handler you convert the runID into an AnalyzeRequest key, but then all conversion is done from this key, not needing to keep runID around anymore.\n\nThe main reason for this is that if done well, it makes it easier to change the schema later and is generally more clear as you go deeper into the hierarchy.\n\nThat said, I\u0027m fine with the way you did it but I just wanted to be sure you did it this way on purpose.",
+      "revId": "a1504d98d456b338f435be26e789c800cdd775f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
