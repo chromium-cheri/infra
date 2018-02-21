@@ -131,9 +131,6 @@ class BackendNonviewableTest(unittest.TestCase):
     self.mox.VerifyAll()
     self.assertEqual([432, 543], at_risk_iids)
 
-  def testGetPersonalAtRiskLabelIDs(self):
-    pass  # TODO(jrobbins): For now, this is covered by GetAtRiskIIDs cases.
-
   def testGetViewableIIDs_Anon(self):
     """Anon users are never participants in any issues."""
     ok_iids = self.servlet.GetViewableIIDs(
