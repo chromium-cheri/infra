@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c5c85c0_2d7f0621",
+        "filename": "appengine/findit/gae_libs/handlers/pubsub_pipeline_callback.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-21T20:06:21Z",
+      "side": 1,
+      "message": "GetAdditionalParameters?",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc1db29f_37bdfd20",
+        "filename": "appengine/findit/gae_libs/handlers/pubsub_pipeline_callback.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-21T20:06:21Z",
+      "side": 1,
+      "message": "Sorry I couldn\u0027t find where did you set the message_id? How\u0027s this id be task name?",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4252a416_3f40ad83",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-21T20:06:21Z",
+      "side": 1,
+      "message": "name",
+      "range": {
+        "startLine": 381,
+        "startChar": 6,
+        "endLine": 381,
+        "endChar": 15
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3ce6201_9495d395",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-21T20:06:21Z",
+      "side": 1,
+      "message": "for?",
+      "range": {
+        "startLine": 384,
+        "startChar": 46,
+        "endLine": 384,
+        "endChar": 48
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "701e086d_275e59a0",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-21T20:06:21Z",
+      "side": 1,
+      "message": "_pipeline_timeout_",
+      "range": {
+        "startLine": 384,
+        "startChar": 14,
+        "endLine": 384,
+        "endChar": 32
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a877b94_684eaf8f",
+        "filename": "appengine/findit/gae_libs/test/pipelines_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-21T20:06:21Z",
+      "side": 1,
+      "message": "If this test is to cover the duplicate task case, maybe check the warning message?",
+      "range": {
+        "startLine": 378,
+        "startChar": 6,
+        "endLine": 378,
+        "endChar": 39
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c712be55_a75150ee",
+        "filename": "appengine/findit/gae_libs/test/pipelines_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-21T20:06:21Z",
+      "side": 1,
+      "message": "Question: because the pipeline timed out, on https://chromium-review.googlesource.com/c/infra/infra/+/917331/4/appengine/findit/gae_libs/pipelines.py#434, the pipeline should be aborted, right?\n\nThen why p.was_aborted is False?",
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd9ffd70_1b0ef29c",
+        "filename": "appengine/findit/handlers/try_job_pubsub_pipeline_callback.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-21T20:06:21Z",
+      "side": 1,
+      "message": "waterfall_config.GetTryJobSettings().get(\u0027job_timeout_hours\u0027, 10)?",
+      "range": {
+        "startLine": 16,
+        "startChar": 11,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b460ba4_39a3c48c",
+        "filename": "appengine/findit/pipelines/compile_failure/run_compile_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-21T20:06:21Z",
+      "side": 1,
+      "message": "Do we need to set these in pipeline? I don\u0027t see them being used?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77e68a89_c875b17d",
+        "filename": "appengine/findit/pipelines/compile_failure/run_compile_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-21T20:06:21Z",
+      "side": 1,
+      "message": "Should self.GetCallbackParameters() return None if callback_info is just created?\n\nChange this if condition to \nif self.GetCallbackParameters() and if self.GetCallbackParameters().get(\u0027try_job_id\u0027) ?",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7412452a_12426792",
+        "filename": "appengine/findit/pipelines/compile_failure/run_compile_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-21T20:06:21Z",
+      "side": 1,
+      "message": "Parentheses seem not needed.",
+      "range": {
+        "startLine": 64,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "967048f6_dd8d25f1",
+        "filename": "appengine/findit/pipelines/compile_failure/test/run_compile_try_job_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-21T20:06:21Z",
+      "side": 1,
+      "message": "Is this test completed?",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 39
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
