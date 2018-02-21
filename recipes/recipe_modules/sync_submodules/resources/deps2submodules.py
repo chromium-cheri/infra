@@ -154,7 +154,9 @@ def _ExtractUrlAndExclusionFlag(dep):
   # (plus possibly a 'condition' flag).  The submodule should be excluded
   # (filtered out) if a condition is present that says so.
   if isinstance(dep, dict):
-    url = dep['url']
+    url = dep.get('url')
+    if not url:
+      return None, True
     condition = dep.get('condition', '')
     # TODO(crbug/808599): replace this error-prone hack with something more
     # sensible/robust.  Due to rollback of crrev/c/899672, agable@ explains
