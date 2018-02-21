@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "371b0a62_6d424622",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-21T22:33:15Z",
+      "side": 1,
+      "message": "Should it be name/id of RuleSet instead?",
+      "range": {
+        "startLine": 160,
+        "startChar": 47,
+        "endLine": 160,
+        "endChar": 63
+      },
+      "revId": "4490744a6b33c49dcc2d67140bb7ff8efb919a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2ba7ca4_f63cffd8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-21T22:33:15Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 174,
+        "startChar": 47,
+        "endLine": 174,
+        "endChar": 63
+      },
+      "revId": "4490744a6b33c49dcc2d67140bb7ff8efb919a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a06e515_e905a133",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-21T22:33:15Z",
+      "side": 1,
+      "message": "Double check: we have alerts for failed auditing, right?",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 58
+      },
+      "revId": "4490744a6b33c49dcc2d67140bb7ff8efb919a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
