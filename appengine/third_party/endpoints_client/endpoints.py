@@ -15,14 +15,14 @@ sys.path.insert(0, os.path.join(
 
 import apiclient.discovery
 import apiclient.errors
-import oauth2client.appengine
 
+from oauth2client.contrib import appengine
 
 AUTH_SCOPE = 'https://www.googleapis.com/auth/userinfo.email'
 
 
 def _authenticated_http(http, scope):
-  credentials = oauth2client.appengine.AppAssertionCredentials(scope=scope)
+  credentials = appengine.AppAssertionCredentials(scope=scope)
   return credentials.authorize(http or httplib2.Http())
 
 

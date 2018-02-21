@@ -20,3 +20,7 @@ vendor.add(
     os.path.join(os.path.dirname(os.path.realpath(__file__)), 'first_party'))
 vendor.add(
     os.path.join(os.path.dirname(os.path.realpath(__file__)), 'third_party'))
+
+# Something which alters sys.path imports oauth2client before we do. Import it
+# here first so we have the correct version.
+import oauth2client

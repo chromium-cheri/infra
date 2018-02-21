@@ -6,7 +6,7 @@ import mock
 import unittest
 
 from apiclient import discovery
-from oauth2client import appengine as gae_oauth2client
+from oauth2client.contrib import appengine as gae_oauth2client
 from google.protobuf import json_format
 
 from services import bigquery_helper

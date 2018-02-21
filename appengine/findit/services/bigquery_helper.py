@@ -8,7 +8,7 @@ import json
 
 from apiclient import discovery
 from google.protobuf import json_format
-from oauth2client import appengine as gae_oauth2client
+from oauth2client.contrib import appengine as gae_oauth2client
 
 _BIGQUERY_AUTH_ENDPOINT = 'https://www.googleapis.com/auth/bigquery'
 _CREDENTIALS = gae_oauth2client.AppAssertionCredentials(

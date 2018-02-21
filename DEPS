@@ -53,7 +53,7 @@ deps = {
 
   "infra/appengine/third_party/oauth2client":
     ("https://chromium.googlesource.com/external/github.com/google/oauth2client.git"
-     "@e8b1e794d28f2117dd3e2b8feeb506b4c199c533"),
+     "@ae73312942d3cf0e98f097dfbb40f136c2a7c463"),
 
   "infra/appengine/third_party/uritemplate":
     ("https://chromium.googlesource.com/external/github.com/uri-templates/"
