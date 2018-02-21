@@ -16,6 +16,24 @@
       "revId": "c5ba3f901d576cc31389da4d42e76c1ec78da4c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6389561a_20858915",
+        "filename": "go/src/infra/tricium/appengine/common/track/db.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-21T18:39:57Z",
+      "side": 1,
+      "message": "It looks like this error is for the case where an error occurs in the process of checking ACLs -- if it\u0027s just a case where the requester doesn\u0027t have permission to read the request because they\u0027re not in the right group, then line 71 should set checked[r.Project] to be false, and any requests for that project should not be returned.\n\nSo I think logging an error here seems reasonable.",
+      "parentUuid": "801f39fe_f171101c",
+      "revId": "c5ba3f901d576cc31389da4d42e76c1ec78da4c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
