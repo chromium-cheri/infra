@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "64297800_31aa52fd",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-02-21T22:05:18Z",
+      "side": 1,
+      "message": "Fixed :)",
+      "parentUuid": "aa05663f_95ce3db5",
+      "range": {
+        "startLine": 153,
+        "startChar": 29,
+        "endLine": 153,
+        "endChar": 69
+      },
+      "revId": "429ae1e8c7f1985d69069dad5f3cd7927f88488b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73a74b4b_3b04899f",
         "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "429ae1e8c7f1985d69069dad5f3cd7927f88488b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab4d5002_ff609588",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-02-21T22:05:18Z",
+      "side": 1,
+      "message": "Refactored it to be straight-line code with only one condition at a time.",
+      "parentUuid": "73a74b4b_3b04899f",
+      "range": {
+        "startLine": 159,
+        "startChar": 6,
+        "endLine": 159,
+        "endChar": 12
+      },
+      "revId": "429ae1e8c7f1985d69069dad5f3cd7927f88488b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
