@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "d95f7a91_9abe9953",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-21T21:00:16Z",
+      "side": 1,
+      "message": "Each frontend GAE instance has a cache of project configs which include all the info about component and label definitions.  So, if this query returns IDs, you can look up the path or label name using data that is almost always in RAM.",
+      "parentUuid": "de94625d_22d928b0",
+      "revId": "6bddad7a01cc333bd53267df8ba2ff29651bfc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98539af9_a6a7b3a5",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 7
