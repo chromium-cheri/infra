@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f11a258b_b359f723",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-21T00:37:06Z",
+      "side": 1,
+      "message": "Is this only for waterfall failure analysis? Flake analysis uses FlakeTryJobData.",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 20
+      },
+      "revId": "0e818cb36a3b594e6ab7eb6c321f39cbf9858abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
