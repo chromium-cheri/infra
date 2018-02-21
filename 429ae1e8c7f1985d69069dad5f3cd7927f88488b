@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa05663f_95ce3db5",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-02-21T21:49:44Z",
+      "side": 1,
+      "message": "D\u0027oh!  In the space of a single line I typed both \"an URL\" and \"a URL\".  :-(",
+      "range": {
+        "startLine": 153,
+        "startChar": 29,
+        "endLine": 153,
+        "endChar": 69
+      },
+      "revId": "429ae1e8c7f1985d69069dad5f3cd7927f88488b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73a74b4b_3b04899f",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-02-21T21:49:44Z",
+      "side": 1,
+      "message": "Optional: if it were me, I would try to preserve the kind of \"functional programming\" nature of this, by adding the new condition to the computation of `filtered`, and preserve the single-exit.  But this function is simple enough that I wouldn\u0027t insist.",
+      "range": {
+        "startLine": 159,
+        "startChar": 6,
+        "endLine": 159,
+        "endChar": 12
+      },
+      "revId": "429ae1e8c7f1985d69069dad5f3cd7927f88488b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
