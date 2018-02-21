@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3061d7f7_3f750294",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-21T19:28:59Z",
+      "side": 1,
+      "message": "As discussed offline, customized alert function should not call this function directly so that it is safe to avoid conflicts among two rulesets as a single commit could violate two rulesets.",
+      "range": {
+        "startLine": 156,
+        "startChar": 26,
+        "endLine": 156,
+        "endChar": 45
+      },
+      "revId": "215b7ee97e9b32718e991d35ef91b60c0ca6f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4fb4daf_5de455cb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-21T19:28:59Z",
+      "side": 1,
+      "message": "Is?",
+      "range": {
+        "startLine": 176,
+        "startChar": 26,
+        "endLine": 176,
+        "endChar": 29
+      },
+      "revId": "215b7ee97e9b32718e991d35ef91b60c0ca6f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d13759a_613e9c07",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-21T19:28:59Z",
+      "side": 1,
+      "message": "As discussed offline, it\u0027s better for the customized alert function to return \u003cerror, state\u003e, and for the audit app to save the state under the namespace of the ruleset in ndb, and pass over the state to the customized alert function upon retry.\n\nEach ruleset should only have one alert function, and the alert function could take care of different or multiple types of alerts like bug/email/etc.",
+      "range": {
+        "startLine": 68,
+        "startChar": 9,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "revId": "215b7ee97e9b32718e991d35ef91b60c0ca6f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28e2549b_78b3a0fd",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-21T19:28:59Z",
+      "side": 1,
+      "message": "If error, should we return?",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "215b7ee97e9b32718e991d35ef91b60c0ca6f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7b279c6_f4cea841",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-21T19:28:59Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 84,
+        "startChar": 3,
+        "endLine": 84,
+        "endChar": 18
+      },
+      "revId": "215b7ee97e9b32718e991d35ef91b60c0ca6f3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
