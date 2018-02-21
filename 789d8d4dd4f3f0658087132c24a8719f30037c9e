@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f8366ca_dfb56967",
+        "filename": "go/deps.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-21T16:47:10Z",
+      "side": 1,
+      "message": "What was the failure on windows? To fetch, compile, pass tests?",
+      "range": {
+        "startLine": 132,
+        "startChar": 53,
+        "endLine": 132,
+        "endChar": 127
+      },
+      "revId": "789d8d4dd4f3f0658087132c24a8719f30037c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
