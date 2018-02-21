@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46f90339_2e29deb3",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-21T18:55:00Z",
+      "side": 1,
+      "message": "Just a note that this will go away with taskproperties fallback, as it will be inside the TaskSlice. But right now that\u0027s the correct way to do it.",
+      "revId": "b0a1f650fca726d358abe33ad801c4080721c388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
