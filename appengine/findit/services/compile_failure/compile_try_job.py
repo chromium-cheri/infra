@@ -228,9 +228,8 @@ def CompileFailureIsFlaky(result):
     return False
 
   try_job_result = result.report.result
-  sub_ranges = (
-      result.report.metadata.get('sub_ranges') or []
-      if result.report.metadata else [])
+  sub_ranges = (result.report.metadata.get('sub_ranges') or []
+                if result.report.metadata else [])
 
   if (not try_job_result or  # There is some issue with try job, cannot decide.
       not sub_ranges or  # Missing range information.
@@ -343,7 +342,7 @@ def GetBuildProperties(pipeline_input):
   return properties
 
 
-def ScheduleCompileTryJob(parameters, notification_id):
+def ScheduleCompileTryJob(parameters, runner_id):
   master_name, builder_name, build_number = (parameters.build_key.GetParts())
   properties = GetBuildProperties(parameters)
   additional_parameters = {'compile_targets': parameters.compile_targets}
@@ -352,10 +351,17 @@ def ScheduleCompileTryJob(parameters, notification_id):
                                           parameters.force_buildbot))
 
   build_id, error = try_job_service.TriggerTryJob(
-      master_name, builder_name, tryserver_mastername, tryserver_buildername,
-      properties, additional_parameters,
+      master_name,
+      builder_name,
+      tryserver_mastername,
+      tryserver_buildername,
+      properties,
+      additional_parameters,
       failure_type.GetDescriptionForFailureType(failure_type.COMPILE),
-      parameters.cache_name, parameters.dimensions, notification_id)
+      parameters.cache_name,
+      parameters.dimensions,
+      runner_id,
+      use_new_pubsub=True)
 
   if error:
     raise exceptions.RetryException(error.reason, error.message)
@@ -374,7 +380,7 @@ def ScheduleCompileTryJob(parameters, notification_id):
       bool(parameters.compile_targets),
       bool(parameters.suspected_revisions),
       failure_type.COMPILE,
-      runner_id=notification_id)
+      runner_id=runner_id)
 
   return build_id
 
