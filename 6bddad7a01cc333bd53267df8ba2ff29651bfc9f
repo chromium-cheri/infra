@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a173dba2_b1cdc9ae",
+        "filename": "appengine/monorail/search/backendnonviewable.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-21T19:45:46Z",
+      "side": 1,
+      "message": "You\u0027re passing in all services here, but the function only expects the config service.",
+      "revId": "6bddad7a01cc333bd53267df8ba2ff29651bfc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "462384c9_a71bb2d3",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-21T19:45:46Z",
+      "side": 1,
+      "message": "Shouldn\u0027t there be a DISTINCT in there somewhere?  Otherwise an issue with 2 CCs could count as 2 in the chart.  I am thinking COUNT(DISTINCT Issue.id).\n\nAlso, do you need the Comp.path?  You could avoid joining on ComponentDef if you group by component ID and return that.  Likewise for using label_id to avoid joining in LabelDef.",
+      "revId": "6bddad7a01cc333bd53267df8ba2ff29651bfc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98539af9_a6a7b3a5",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-21T19:45:46Z",
+      "side": 1,
+      "message": "Add a TODO to incorporate the user\u0027s query.  Right now you are always counting all open issues in the project.   It should eventually be the case that the user can query for anything except full-text query terms.",
+      "revId": "6bddad7a01cc333bd53267df8ba2ff29651bfc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
