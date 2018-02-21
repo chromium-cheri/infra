@@ -22,6 +22,30 @@
       "revId": "e2d6fb7dc004bf5e2902b6c7dbf75065a30569a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b870031_af301715",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-21T00:11:59Z",
+      "side": 1,
+      "message": "This was originally multiple strings in case \u0027compile\u0027 and \u0027Compile\u0027 were both valid.\n\nI think I\u0027ll just make this a single string for simplicity.",
+      "parentUuid": "d0f071f4_ffca9d76",
+      "range": {
+        "startLine": 351,
+        "startChar": 5,
+        "endLine": 351,
+        "endChar": 19
+      },
+      "revId": "e2d6fb7dc004bf5e2902b6c7dbf75065a30569a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
