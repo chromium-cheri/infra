@@ -16,6 +16,24 @@
       "revId": "b0a1f650fca726d358abe33ad801c4080721c388",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0b88404_97b57d71",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-21T19:17:33Z",
+      "side": 1,
+      "message": "yeah, I will update this function when task slices are ready. I think it will be a relatively simple refactoring.",
+      "parentUuid": "46f90339_2e29deb3",
+      "revId": "b0a1f650fca726d358abe33ad801c4080721c388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
