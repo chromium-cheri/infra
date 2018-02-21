@@ -98,11 +98,7 @@ class _AsynchronousPipelineWithWrongOutputType(pipelines.AsynchronousPipeline):
   output_type = list
 
   def RunImpl(self, arg):
-    try:
-      task = self.get_callback_task(params={'a': arg}, name=self.pipeline_id)
-      task.add()
-    except taskqueue.TombstonedTaskError:  # pragma: no branch.
-      pass
+    self.ScheduleCallbackTask(name=self.pipeline_id, parameters={'a': arg})
 
   def CallbackImpl(self, arg, parameters):
     return None, parameters
@@ -113,8 +109,8 @@ class _AsynchronousPipelineNeedMoreCallback(pipelines.AsynchronousPipeline):
   output_type = basestring
 
   def RunImpl(self, _arg):
-    self.get_callback_task(params={}).add()
-    self.get_callback_task(params={'trigger': ''}).add()
+    self.ScheduleCallbackTask(parameters={})
+    self.ScheduleCallbackTask(parameters={'trigger': ''})
 
   def CallbackImpl(self, _arg, parameters):
     if not parameters:
@@ -127,7 +123,7 @@ class _AsynchronousPipelineCallbackError(pipelines.AsynchronousPipeline):
   output_type = str
 
   def RunImpl(self, _arg):
-    self.get_callback_task(params={}).add()
+    self.ScheduleCallbackTask(parameters={})
 
   def CallbackImpl(self, _arg, _parameters):
     return 'error message', None
@@ -146,14 +142,29 @@ class _AsynchronousPipelineOutputAList(pipelines.AsynchronousPipeline):
   output_type = list
 
   def RunImpl(self, arg):
-    try:
-      task = self.get_callback_task(params={'a': arg}, name=self.pipeline_id)
-      task.add()
-    except taskqueue.TombstonedTaskError:  # pragma: no branch.
-      pass
+    self.ScheduleCallbackTask(name=self.pipeline_id, parameters={'a': arg})
 
   def CallbackImpl(self, arg, parameters):
     return None, [int(parameters['a'])]
+
+
+class _AsynchronousPipelineCallbackTimeout(pipelines.AsynchronousPipeline):
+  input_type = int
+  output_type = int
+
+  def TimeoutSeconds(self):
+    return 60
+
+  def RunImpl(self, _arg):
+    self.SaveCallbackParameters({'p': 'v'})
+
+  def OnTimeout(self, arg, parameters):
+    assert arg == 1
+    assert len(parameters) == 1 and parameters['p'] == 'v'
+
+  def CallbackImpl(self, arg, parameters):
+    assert arg == 1
+    assert len(parameters) == 1 and parameters['p'] == 'v'
 
 
 class _GeneratorPipelineUnwrapInput(pipelines.GeneratorPipeline):
@@ -215,9 +226,7 @@ class PipelinesTest(TestCase):
 
   def testInputObjectConvertedToPipelineParametersOnlyOnce(self):
     args, kwargs = pipelines._ConvertInputObjectToPipelineParameters(
-        _SimpleInfo, [pipelines._ENCODED_PARAMETER_FLAG], {
-            'param': 1
-        })
+        _SimpleInfo, [pipelines._ENCODED_PARAMETER_FLAG], {'param': 1})
     self.assertListEqual([pipelines._ENCODED_PARAMETER_FLAG], args)
     self.assertDictEqual({'param': 1}, kwargs)
 
@@ -237,9 +246,7 @@ class PipelinesTest(TestCase):
 
   def testConvertPipelineParametersBackToInputObject(self):
     arg = pipelines._ConvertPipelineParametersToInputObject(
-        _SimpleInfo, [pipelines._ENCODED_PARAMETER_FLAG], {
-            'param': 1
-        })
+        _SimpleInfo, [pipelines._ENCODED_PARAMETER_FLAG], {'param': 1})
     self.assertTrue(isinstance(arg, _SimpleInfo))
     self.assertEqual(1, arg.param)
 
@@ -247,9 +254,7 @@ class PipelinesTest(TestCase):
     with self.assertRaises(AssertionError):
       pipelines._ConvertPipelineParametersToInputObject(dict, [{
           'param': 1
-      }], {
-          'key': 'value'
-      })
+      }], {'key': 'value'})
 
   def testNoConvertionIfPipelineParameterNotFromStructuredObject(self):
     arg = pipelines._ConvertPipelineParametersToInputObject(
@@ -358,6 +363,31 @@ class PipelinesTest(TestCase):
     self.assertFalse(p.was_aborted)
     self.assertEqual(10001, p.outputs.default.value)
 
+  def testSaveAndGetParametersInAsynchronousPipeline(self):
+    p = _AsynchronousPipelineOutputAList(1)
+    p.start()
+    p.SaveCallbackParameters({'p': 'v'})
+    self.assertDictEqual({'p': 'v'}, p.GetCallbackParameters())
+
+  def _FindTaskByName(self, name):
+    for task in self.taskqueue_stub.get_filtered_tasks():
+      if task.name == name:
+        return task
+    return None
+
+  def testScheduleSameCallbackTaskTwice(self):
+    p = _AsynchronousPipelineOutputAList(1)
+    p.start(queue_name='default')
+    p.ScheduleCallbackTask(
+        name='unique-task-id', countdown=60, parameters={'p': 'v'})
+    p.ScheduleCallbackTask(
+        name='unique-task-id', countdown=60, parameters={'p': 'v'})
+    actual_task = self._FindTaskByName('unique-task-id')
+    self.assertIsNotNone(actual_task)
+    actual_params = actual_task.extract_params()
+    del actual_params['pipeline_id']
+    self.assertDictEqual({'p': 'v'}, actual_params)
+
   def testAsynchronousPipelineWithWrongOutputType(self):
     p = _GeneratorPipelineSpawnAsynchronousPipelineWithWrongOutputType(1)
     p.start()
@@ -401,3 +431,33 @@ class PipelinesTest(TestCase):
       self.execute_queued_tasks()
     error_func.assert_called_with('Callback failed with error: %s',
                                   'error message')
+
+  def testAsynchronousPipelineCallbackTimeout(self):
+    p = _AsynchronousPipelineCallbackTimeout(1)
+    p.start()
+
+    # Because timeout callback task has a delay, so we can't simulate it by
+    # executing all the tasks. Instead, we simulate it by the execution flow.
+
+    p.run(1)  # Simulate a run.
+    # A timeout callback task should be scheduled.
+    timeout_task = self._FindTaskByName('timeout-callback-%s' % p.pipeline_id)
+    self.assertIsNotNone(timeout_task)
+    self.assertEqual('1', timeout_task.extract_params()['_pipeline_timeout_'])
+
+    p.callback()  # Simulate a normal callback.
+
+    # Simulate a pipeline execution with timeout.
+    p.callback(_pipeline_timeout_='1')  # Simulate the timeout callback.
+
+    p.finalized()  # Simulate first call of finalized.
+    # The timeout callback task should be deleted.
+    timeout_task = self._FindTaskByName('timeout-callback-%s' % p.pipeline_id)
+    self.assertTrue(timeout_task is None or timeout_task.was_deleted)
+
+    p.finalized()  # Second finalized should have no effect.
+
+    p.callback(_pipeline_timeout_='1')  # No effect of callback after finalized.
+
+    p = pipelines.pipeline.Pipeline.from_id(p.pipeline_id)
+    self.assertFalse(p.was_aborted)
