@@ -22,6 +22,30 @@
       "revId": "789d8d4dd4f3f0658087132c24a8719f30037c9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0797af9f_cb045c3f",
+        "filename": "go/deps.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-02-21T22:08:15Z",
+      "side": 1,
+      "message": "https://ci.chromium.org/p/infra/builds/b8955102980786846208",
+      "parentUuid": "9f8366ca_dfb56967",
+      "range": {
+        "startLine": 132,
+        "startChar": 53,
+        "endLine": 132,
+        "endChar": 127
+      },
+      "revId": "789d8d4dd4f3f0658087132c24a8719f30037c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
