@@ -133,6 +133,16 @@ type RelevantCommit struct {
 	IssueID                int32
 	Retries                int32
 	NotificationComponents []string
+
+	// NotifiedAll will be true if all applicable notifications have been
+	// processed.
+	NotifiedAll bool
+
+	// NotificationsSent will have a string for each applicable kind of
+	// notification that has been processed to avoid resending one type of
+	// notification when another fails and the whole set is retried. This is
+	// meant to be used through the helper methods below.
+	NotificationsSent []string
 }
 
 // RuleResult represents the result of applying a single rule to a commit.
@@ -140,4 +150,34 @@ type RuleResult struct {
 	RuleName         string
 	RuleResultStatus RuleStatus
 	Message          string
+}
+
+// SetNotificationSent marks a given kind of notification as sent, or not sent.
+func (rc *RelevantCommit) SetNotificationSent(notificationType string, sent bool) {
+	if sent {
+		for _, v := range rc.NotificationsSent {
+			if v == notificationType {
+				return
+			}
+		}
+		rc.NotificationsSent = append(rc.NotificationsSent, notificationType)
+	} else {
+		for i, v := range rc.NotificationsSent {
+			if v == notificationType {
+				rc.NotificationsSent = append(rc.NotificationsSent[:i], rc.NotificationsSent[i+1:]...)
+				return
+			}
+		}
+	}
+}
+
+// GetNotificationSent checks the NotificationsSent field to see if a given
+// type of notification has already been sent.
+func (rc *RelevantCommit) GetNotificationSent(notificationType string) bool {
+	for _, v := range rc.NotificationsSent {
+		if v == notificationType {
+			return true
+		}
+	}
+	return false
 }
