@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0d70a930_6ebe92e3",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-21T01:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19663047_c489a645",
+      "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe908ce2_4b03915b",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60029d45_a1f4c951",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-21T01:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe908ce2_4b03915b",
+      "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4d6948b0_678b9568",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-21T01:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6fb127d_eed9d95d",
+      "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be256752_f95764c5",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 5
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "a5e48289_446945e8",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-21T01:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be256752_f95764c5",
+      "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "560da291_43a430d2",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 5
@@ -81,6 +153,24 @@
       "writtenOn": "2018-02-20T23:16:53Z",
       "side": 1,
       "message": "It looks like you are counting all labels.  It might make more sense for the UI to give the user some choices about label prefix, e.g., Pri, M, OS, etc. and then only count labels that have that prefix.  If you consider all labels then most graphs would have a \"Type-Bug\" line that is higher than all other lines.",
+      "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90865e07_259bf477",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-21T01:16:53Z",
+      "side": 1,
+      "message": "That sounds great, I\u0027ll add that parameter.",
+      "parentUuid": "560da291_43a430d2",
       "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -122,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "96948f2d_5d17e2a5",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-21T01:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "236eb251_8fb66a6d",
+      "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1733fb47_6bf80b0f",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 5
@@ -136,6 +244,24 @@
       "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01e2ca77_a5728d60",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-21T01:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1733fb47_6bf80b0f",
+      "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +282,24 @@
     },
     {
       "key": {
+        "uuid": "49ffbad2_ac78c856",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-21T01:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b262a708_de4e3dcc",
+      "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62d985f7_8a4fdc14",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 5
@@ -167,6 +311,24 @@
       "writtenOn": "2018-02-20T23:16:53Z",
       "side": 1,
       "message": "Capitalize Get.\n\nActually, there is existing code that you could reuse instead of defining this function.  It might require a little refactoring.  In search/backendnonviewable.py there is a method GetPersonalAtRiskLabelIDs() that returns a list of restriction label IDs that the user cannot view.  You could call that, and then use it in the query for counts.  The sense of it is reversed, meaning that it lists at-risk label IDs that the user cannot view, but that should make the query simpler if you LEFT JOIN on that and then use a WHERE clause to look for NULL.\n\nI think that you can also combine the signed-in and anon user case because an anon user will simply have a long list of all the at-risk label IDs.",
+      "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db8ed6a5_5400af0f",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-21T01:16:53Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "62d985f7_8a4fdc14",
       "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -190,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "a77a104d_f8881725",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-21T01:16:53Z",
+      "side": 1,
+      "message": "Will create Args section for search_helpers.GetPersonalAtRiskLabelIDs.",
+      "parentUuid": "4e3b74e7_150370b4",
+      "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fc5f702_6ea55442",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 5
@@ -204,6 +384,24 @@
       "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f81b895c_719b77b9",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-21T01:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fc5f702_6ea55442",
+      "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
