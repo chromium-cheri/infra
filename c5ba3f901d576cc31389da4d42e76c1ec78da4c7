@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "801f39fe_f171101c",
+        "filename": "go/src/infra/tricium/appengine/common/track/db.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-21T01:07:19Z",
+      "side": 1,
+      "message": "Should it just silently ignore the ones that cannot be read?",
+      "revId": "c5ba3f901d576cc31389da4d42e76c1ec78da4c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
