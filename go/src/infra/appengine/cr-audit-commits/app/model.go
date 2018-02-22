@@ -131,9 +131,7 @@ type RelevantCommit struct {
 	CommitterAccount       string
 	AuthorAccount          string
 	CommitMessage          string `gae:",noindex"`
-	IssueID                int32
 	Retries                int32
-	NotificationComponents []string
 
 	// NotifiedAll will be true if all applicable notifications have been
 	// processed.

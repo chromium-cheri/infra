@@ -15,6 +15,8 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/gae/impl/memory"
 	ds "go.chromium.org/gae/service/datastore"
+	"go.chromium.org/gae/service/mail"
+	"go.chromium.org/gae/service/user"
 	"go.chromium.org/luci/server/router"
 
 	"infra/monorail"
@@ -23,7 +25,7 @@ import (
 func TestNotifier(t *testing.T) {
 
 	Convey("ViolationNotifier handler test", t, func() {
-		ctx := memory.Use(context.Background())
+		ctx := memory.UseWithAppID(context.Background(), "cr-audit-commits-test")
 
 		notifierPath := "/_cron/violationnotifier"
 
@@ -32,6 +34,7 @@ func TestNotifier(t *testing.T) {
 			ds.GetTestable(ctx).CatchupIndexes()
 			next(c)
 		}
+		user.GetTestable(ctx).Login("notifier@cr-audit-commits-test.appspotmail.com", "", false)
 
 		r := router.New()
 		r.GET(notifierPath, router.NewMiddlewareChain(withTestingContext), ViolationNotifier)
@@ -46,19 +49,20 @@ func TestNotifier(t *testing.T) {
 		})
 		Convey("New Repo", func() {
 			RuleMap["new-repo"] = &RepoConfig{
-				BaseRepoURL:       "https://new.googlesource.com/new.git",
-				GerritURL:         "https://new-review.googlesource.com",
-				BranchName:        "master",
-				StartingCommit:    "000000",
-				MonorailAPIURL:    "https://monorail-fake.appspot.com/_ah/api/monorail/v1",
-				MonorailProject:   "fakeproject",
-				MonorailComponent: "Fake>Test>Findit",
-				MonorailLabels:    []string{"CommitLog-Audit-Violation", "Restrict-View-Fake"},
-				Rules: []RuleSet{AccountRules{
-					Account: "new@test.com",
+				BaseRepoURL:     "https://new.googlesource.com/new.git",
+				GerritURL:       "https://new-review.googlesource.com",
+				BranchName:      "master",
+				StartingCommit:  "000000",
+				MonorailAPIURL:  "https://monorail-fake.appspot.com/_ah/api/monorail/v1",
+				MonorailProject: "fakeproject",
+				Rules: map[string]RuleSet{"rules": AccountRules{
+					MonorailComponents: []string{"Fake>Test>Findit"},
+					MonorailLabels:     []string{"CommitLog-Audit-Violation", "Restrict-View-Fake"},
+					Account:            "new@test.com",
 					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
 						return &RuleResult{"Dummy rule", rulePassed, ""}
 					}},
+					notificationFunction: fileBugForViolation,
 				}},
 			}
 			Convey("Should fail", func() {
@@ -69,18 +73,20 @@ func TestNotifier(t *testing.T) {
 		})
 		Convey("Existing Repo", func() {
 			RuleMap["old-repo"] = &RepoConfig{
-				BaseRepoURL:       "https://old.googlesource.com/old.git",
-				GerritURL:         "https://old-review.googlesource.com",
-				BranchName:        "master",
-				StartingCommit:    "000000",
-				MonorailAPIURL:    "https://monorail-fake.appspot.com/_ah/api/monorail/v1",
-				MonorailProject:   "fakeproject",
-				MonorailComponent: "Fake>Test>Findit",
-				Rules: []RuleSet{AccountRules{
-					Account: "author@test.com",
+				BaseRepoURL:     "https://old.googlesource.com/old.git",
+				GerritURL:       "https://old-review.googlesource.com",
+				BranchName:      "master",
+				StartingCommit:  "000000",
+				MonorailAPIURL:  "https://monorail-fake.appspot.com/_ah/api/monorail/v1",
+				MonorailProject: "fakeproject",
+				NotifierEmail:   "notifier@cr-audit-commits-test.appspotmail.com",
+				Rules: map[string]RuleSet{"rules": AccountRules{
+					MonorailComponents: []string{"Fake>Test>Findit"},
+					Account:            "author@test.com",
 					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
 						return &RuleResult{"Dummy rule", rulePassed, ""}
 					}},
+					notificationFunction: fileBugForViolation,
 				}},
 			}
 			repoState := &RepoState{
@@ -124,10 +130,10 @@ func TestNotifier(t *testing.T) {
 				}
 				err = ds.Get(ctx, rc)
 				So(err, ShouldBeNil)
-				So(rc.IssueID, ShouldEqual, 0)
+				So(rc.GetNotificationState("rules"), ShouldEqual, "")
 				So(rc.NotifiedAll, ShouldBeFalse)
 			})
-			Convey("Failed audits", func() {
+			Convey("Failed audits - bug only", func() {
 				rsk := ds.KeyForObj(ctx, repoState)
 				testClients.monorail = mockMonorailClient{
 					il: &monorail.IssuesListResponse{},
@@ -158,8 +164,11 @@ func TestNotifier(t *testing.T) {
 				}
 				err = ds.Get(ctx, rc)
 				So(err, ShouldBeNil)
-				So(rc.IssueID, ShouldEqual, 12345)
+				So(rc.GetNotificationState("rules"), ShouldEqual, "BUG=12345")
 				So(rc.NotifiedAll, ShouldBeTrue)
+				m := mail.GetTestable(ctx)
+				So(m.SentMessages(), ShouldBeEmpty)
+
 			})
 			Convey("Exceeded retries", func() {
 				rsk := ds.KeyForObj(ctx, repoState)
@@ -192,9 +201,69 @@ func TestNotifier(t *testing.T) {
 				}
 				err = ds.Get(ctx, rc)
 				So(err, ShouldBeNil)
-				So(rc.IssueID, ShouldEqual, 12345)
+				So(rc.GetNotificationState("AuditFailure"), ShouldEqual, "BUG=12345")
 				So(rc.NotifiedAll, ShouldBeTrue)
 			})
+		})
+		Convey("Failed audits - email only", func() {
+			RuleMap["old-repo-email"] = &RepoConfig{
+				BaseRepoURL:     "https://old.googlesource.com/old-email.git",
+				GerritURL:       "https://old-review.googlesource.com",
+				BranchName:      "master",
+				StartingCommit:  "000000",
+				MonorailAPIURL:  "https://monorail-fake.appspot.com/_ah/api/monorail/v1",
+				MonorailProject: "fakeproject",
+				NotifierEmail:   "notifier@cr-audit-commits-test.appspotmail.com",
+				Rules: map[string]RuleSet{"rulesEmail": AccountRules{
+					MonorailComponents: []string{"Fake>Test>Findit"},
+					Account:            "author@test.com",
+					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
+						return &RuleResult{"Dummy rule", rulePassed, ""}
+					}},
+					Recipients:           []string{"billg@test.com"},
+					Subject:              "Audit violation on %s due to rule %s",
+					notificationFunction: sendEmailsForViolation,
+				}},
+			}
+			repoState := &RepoState{
+				RepoURL:            "https://old.googlesource.com/old-email.git/+/master",
+				LastKnownCommit:    "123456",
+				LastRelevantCommit: "999999",
+			}
+			ds.Put(ctx, repoState)
+			rsk := ds.KeyForObj(ctx, repoState)
+			rc := &RelevantCommit{
+				RepoStateKey:     rsk,
+				CommitHash:       "badc0de",
+				Status:           auditCompletedWithViolation,
+				Result:           []RuleResult{{"DummyRule", ruleFailed, "This commit is bad"}},
+				CommitterAccount: "committer@test.com",
+				AuthorAccount:    "author@test.com",
+				CommitMessage:    "This commit failed all audits.",
+			}
+			err := ds.Put(ctx, rc)
+			So(err, ShouldBeNil)
+
+			resp, err := client.Get(srv.URL + notifierPath + "?repo=old-repo-email")
+			So(err, ShouldBeNil)
+			So(resp.StatusCode, ShouldEqual, 200)
+			rc = &RelevantCommit{
+				RepoStateKey: rsk,
+				CommitHash:   "badc0de",
+			}
+			err = ds.Get(ctx, rc)
+			So(err, ShouldBeNil)
+			m := mail.GetTestable(ctx)
+			So(rc.NotifiedAll, ShouldBeTrue)
+			So(m.SentMessages()[0], ShouldResemble,
+				&mail.TestMessage{
+					Message: mail.Message{
+						Sender:  "notifier@cr-audit-commits-test.appspotmail.com",
+						To:      []string{"billg@test.com"},
+						Subject: "Audit violation on badc0de due to rule DummyRule",
+						Body:    "This commit is bad",
+					}})
+
 		})
 	})
 }
