@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c09926b3_63a84518",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T03:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6c3e358_d03a170f",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 24
+      },
+      "revId": "b2b354a3c35bbd49bab964cb9bd6196b807476c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "304c7662_91594a5d",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-13T19:27:53Z",
       "side": 1,
       "message": "There could be multiple bug ids in the BUG: field. It seems pretty common.",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "b2b354a3c35bbd49bab964cb9bd6196b807476c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "344ce09b_a8e56a9a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T03:01:00Z",
+      "side": 1,
+      "message": "cmasso@ already wrote a help function for this. \n\nEstelle, could you send me your snippet that does this, I\u0027d like to use it here.",
+      "parentUuid": "304c7662_91594a5d",
       "range": {
         "startLine": 109,
         "startChar": 11,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "cc54b840_ddbfa580",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T03:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e369499_94d05aa2",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 3
+      },
+      "revId": "b2b354a3c35bbd49bab964cb9bd6196b807476c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99acc853_11a4c9e7",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 6
@@ -105,6 +177,30 @@
       "writtenOn": "2018-02-13T19:27:53Z",
       "side": 1,
       "message": "Is it the from address of the email?",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "b2b354a3c35bbd49bab964cb9bd6196b807476c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "221a3bb0_1b20ce5b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T03:01:00Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "99acc853_11a4c9e7",
       "range": {
         "startLine": 28,
         "startChar": 1,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "9055b549_7e1009f0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T03:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32e87d4a_8143d78d",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 27
+      },
+      "revId": "b2b354a3c35bbd49bab964cb9bd6196b807476c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4474ad8_d1503224",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 6
@@ -160,6 +280,30 @@
       "revId": "b2b354a3c35bbd49bab964cb9bd6196b807476c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9de53927_69d1f999",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T03:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4474ad8_d1503224",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 41
+      },
+      "revId": "b2b354a3c35bbd49bab964cb9bd6196b807476c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
