@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c27232f8_6f20f5b6",
+        "filename": "appengine/findit/gae_libs/handlers/pubsub_pipeline_callback.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T01:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c5c85c0_2d7f0621",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc1db29f_37bdfd20",
         "filename": "appengine/findit/gae_libs/handlers/pubsub_pipeline_callback.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "387aecdb_73c511e0",
+        "filename": "appengine/findit/gae_libs/handlers/pubsub_pipeline_callback.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T01:30:30Z",
+      "side": 1,
+      "message": "The message_id is set by PubSub server in the pushed message. I added a comment to explain why we should use it as the task name.",
+      "parentUuid": "fc1db29f_37bdfd20",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4252a416_3f40ad83",
         "filename": "appengine/findit/gae_libs/pipelines.py",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44e03052_cb765e2e",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T01:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4252a416_3f40ad83",
+      "range": {
+        "startLine": 381,
+        "startChar": 6,
+        "endLine": 381,
+        "endChar": 15
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "e5489f3e_650d5bdb",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T01:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ce6201_9495d395",
+      "range": {
+        "startLine": 384,
+        "startChar": 46,
+        "endLine": 384,
+        "endChar": 48
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93145ceb_62d8aed0",
+        "filename": "appengine/findit/gae_libs/pipelines.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T01:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "701e086d_275e59a0",
+      "range": {
+        "startLine": 384,
+        "startChar": 14,
+        "endLine": 384,
+        "endChar": 32
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a877b94_684eaf8f",
         "filename": "appengine/findit/gae_libs/test/pipelines_test.py",
         "patchSetId": 4
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "388b29bd_935885c4",
+        "filename": "appengine/findit/gae_libs/test/pipelines_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T01:30:30Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "0a877b94_684eaf8f",
+      "range": {
+        "startLine": 378,
+        "startChar": 6,
+        "endLine": 378,
+        "endChar": 39
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c712be55_a75150ee",
         "filename": "appengine/findit/gae_libs/test/pipelines_test.py",
         "patchSetId": 4
@@ -154,6 +298,24 @@
       "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bd790fd_f891e57e",
+        "filename": "appengine/findit/gae_libs/test/pipelines_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T01:30:30Z",
+      "side": 1,
+      "message": "Good catch! Found the root cause -- a mid-flight asynchronous pipeline couldn\u0027t be canceled and aborted.\n\nUpdated docstring for AsynchronousPipeline.\n\nAlso simplified the test as the case above at #439 is not true anymore, and added a few more tests.\nAnother CL will change execute_queued_tasks so that task deletion and ETA ordering is respected.",
+      "parentUuid": "c712be55_a75150ee",
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "d73a60f5_eb5b061a",
+        "filename": "appengine/findit/handlers/try_job_pubsub_pipeline_callback.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T01:30:30Z",
+      "side": 1,
+      "message": "Done to keep it consistent. Originally, I was thinking that since we almost never change this config, it\u0027s better to just use hard code.",
+      "parentUuid": "dd9ffd70_1b0ef29c",
+      "range": {
+        "startLine": 16,
+        "startChar": 11,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b460ba4_39a3c48c",
         "filename": "appengine/findit/pipelines/compile_failure/run_compile_try_job_pipeline.py",
         "patchSetId": 4
@@ -200,6 +386,30 @@
       "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa62e43_2a5c8acc",
+        "filename": "appengine/findit/pipelines/compile_failure/run_compile_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T01:30:30Z",
+      "side": 1,
+      "message": "Deleted. The old code required that these two are set by the pipeline.\nOnce everything is migrated over, we\u0027d better have the pubsub callback setting all in the pipeline and the corresponding handler. That will reduce the dependency of the pubsub handler on top of the services/ code.",
+      "parentUuid": "4b460ba4_39a3c48c",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "cb1a4fbd_0246dbc5",
+        "filename": "appengine/findit/pipelines/compile_failure/run_compile_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T01:30:30Z",
+      "side": 1,
+      "message": "Nope. The code in pipelines.py will set an empty dict by default. Updated the docstring for waterfall_config.",
+      "parentUuid": "77e68a89_c875b17d",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7412452a_12426792",
         "filename": "appengine/findit/pipelines/compile_failure/run_compile_try_job_pipeline.py",
         "patchSetId": 4
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "afe83011_50a2abb1",
+        "filename": "appengine/findit/pipelines/compile_failure/run_compile_try_job_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T01:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7412452a_12426792",
+      "range": {
+        "startLine": 64,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "967048f6_dd8d25f1",
         "filename": "appengine/findit/pipelines/compile_failure/test/run_compile_try_job_pipeline_test.py",
         "patchSetId": 4
@@ -269,6 +527,30 @@
       "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c553ba0_2e2388bf",
+        "filename": "appengine/findit/pipelines/compile_failure/test/run_compile_try_job_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T01:30:30Z",
+      "side": 1,
+      "message": "Yes, exception should be raised if a new job is triggered again.\nBut code is updated to make it more obvious.",
+      "parentUuid": "967048f6_dd8d25f1",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 39
+      },
+      "revId": "adfebdb2b708aca4b7a739e55f0ccd6a1c4f9bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
