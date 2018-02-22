@@ -601,7 +601,8 @@ class FieldValueView(object):
     else:
       # TODO(jojwang): monorail:3241, remove special approval_type
       # consideration when FE is ready to show approvals on the right pages
-      if fd.field_type == tracker_pb2.FieldTypes.APPROVAL_TYPE:
+      if (fd.field_type == tracker_pb2.FieldTypes.APPROVAL_TYPE or
+          fd.approval_id):
         self.applicable = ezt.boolean(False)
       else:
         # A field is applicable to a given issue if it (a) applies to all,
