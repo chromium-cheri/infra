@@ -22,6 +22,30 @@
       "revId": "dafc9860eb364c84dcd565156415a4d784c59f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32bb7e66_ee4cd46b",
+        "filename": "appengine/findit/services/try_job.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T17:27:29Z",
+      "side": 1,
+      "message": "Good catch! It seems better for the [compile, test, flake]_try_job.py to take care of the conversion.",
+      "parentUuid": "d594416f_3bc2a87b",
+      "range": {
+        "startLine": 723,
+        "startChar": 4,
+        "endLine": 723,
+        "endChar": 23
+      },
+      "revId": "dafc9860eb364c84dcd565156415a4d784c59f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
