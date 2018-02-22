@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d9092ecd_740c326d",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-22T22:42:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1127832c_d928693a",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 49
+      },
+      "revId": "abf364adf1a7695cdf962dd0a26feae91ad97ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f744989_e2a60e1d",
         "filename": "appengine/findit/pipelines/flake_failure/run_flake_swarming_task_pipeline.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "abf364adf1a7695cdf962dd0a26feae91ad97ed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcf8d350_201f9a17",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-22T22:42:08Z",
+      "side": 1,
+      "message": "This is apparently what the formatter insists on.",
+      "parentUuid": "3f744989_e2a60e1d",
+      "range": {
+        "startLine": 130,
+        "startChar": 30,
+        "endLine": 130,
+        "endChar": 51
+      },
+      "revId": "abf364adf1a7695cdf962dd0a26feae91ad97ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
