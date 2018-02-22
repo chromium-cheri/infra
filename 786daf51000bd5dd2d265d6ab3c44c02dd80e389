@@ -22,6 +22,30 @@
       "revId": "786daf51000bd5dd2d265d6ab3c44c02dd80e389",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e8e3ae1_4fec7396",
+        "filename": "appengine/cr-buildbucket/swarming/test/swarming_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-22T00:47:04Z",
+      "side": 0,
+      "message": "build number generation is moved from swarming.py to service.py.\nswarming.py now accepts a build number as a parameter, None by default. This test does not pass it, in L626",
+      "parentUuid": "df3ae780_24a116c9",
+      "range": {
+        "startLine": 615,
+        "startChar": 10,
+        "endLine": 615,
+        "endChar": 68
+      },
+      "revId": "786daf51000bd5dd2d265d6ab3c44c02dd80e389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

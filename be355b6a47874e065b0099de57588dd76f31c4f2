@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "79b50de7_0bb177a2",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-22T00:47:04Z",
+      "side": 1,
+      "message": "order of i in L442 is subject to dict iteration order in L437 which is an Python interpreter implementation detail https://docs.python.org/2/library/stdtypes.html#dict.items",
+      "parentUuid": "ccb002ce_cc57c7c8",
+      "range": {
+        "startLine": 453,
+        "startChar": 15,
+        "endLine": 453,
+        "endChar": 30
+      },
+      "revId": "be355b6a47874e065b0099de57588dd76f31c4f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6dec07f4_f0532387",
         "filename": "appengine/cr-buildbucket/service.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "be355b6a47874e065b0099de57588dd76f31c4f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b25556_1cdb7a34",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-22T00:47:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dec07f4_f0532387",
+      "range": {
+        "startLine": 471,
+        "startChar": 8,
+        "endLine": 471,
+        "endChar": 42
+      },
+      "revId": "be355b6a47874e065b0099de57588dd76f31c4f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
