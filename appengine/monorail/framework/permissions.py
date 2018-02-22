@@ -994,6 +994,11 @@ def CanCreateHotlist(perms):
     return perms.HasPerm(ADMINISTER_SITE, None, None)
 
 
+def HasApproverPerms(effective_ids, approval_def):
+  """Return True if user is approver(can edit approvers and strict statuses)"""
+  return any(
+      [user_id in approval_def.approver_ids for user_id in effective_ids])
+
 class Error(Exception):
   """Base class for errors from this module."""
 
