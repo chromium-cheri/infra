@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "036554c2_f248b8cb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T23:05:36Z",
+      "side": 1,
+      "message": "As commented in the other CL, will HasPrefix be better?",
+      "range": {
+        "startLine": 132,
+        "startChar": 13,
+        "endLine": 132,
+        "endChar": 34
+      },
+      "revId": "ffc828182e367ce8de9f4b00de20a10c764e695f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8160152_0b567685",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T23:05:36Z",
+      "side": 1,
+      "message": "What if there are multiple bugs like below?\n\nBUG\u003d123, 456",
+      "range": {
+        "startLine": 133,
+        "startChar": 11,
+        "endLine": 133,
+        "endChar": 59
+      },
+      "revId": "ffc828182e367ce8de9f4b00de20a10c764e695f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22fa44f7_49b1f054",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T23:05:36Z",
+      "side": 1,
+      "message": "Move it down to where it is used?",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 109
+      },
+      "revId": "ffc828182e367ce8de9f4b00de20a10c764e695f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca9b6163_db2f27f8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T23:05:36Z",
+      "side": 1,
+      "message": "Should it be \"Results\"?",
+      "range": {
+        "startLine": 156,
+        "startChar": 24,
+        "endLine": 156,
+        "endChar": 30
+      },
+      "revId": "ffc828182e367ce8de9f4b00de20a10c764e695f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deed35c0_95574f29",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T23:05:36Z",
+      "side": 1,
+      "message": "make it a function in RelevantCommit?",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 3
+      },
+      "revId": "ffc828182e367ce8de9f4b00de20a10c764e695f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e79326e_8a06e8c9",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T23:05:36Z",
+      "side": 1,
+      "message": "This won\u0027t show up in the UI though.",
+      "range": {
+        "startLine": 173,
+        "startChar": 21,
+        "endLine": 173,
+        "endChar": 34
+      },
+      "revId": "ffc828182e367ce8de9f4b00de20a10c764e695f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
