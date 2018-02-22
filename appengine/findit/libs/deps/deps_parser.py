@@ -116,7 +116,7 @@ def ParseDEPSContent(deps_content, keys=('deps', 'deps_os')):
     deps = key_to_deps['deps']
     for dep_path, dep_content in deps.iteritems():
       if isinstance(dep_content, dict):
-        deps[dep_path] = dep_content['url']
+        deps[dep_path] = dep_content.get('url')
 
   return key_to_deps.values()
 
