@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0ac76b9c_c5657232",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T00:53:49Z",
+      "side": 1,
+      "message": "Could we also explain why it happened and how to fix it?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 113
+      },
+      "revId": "624f661857c53415fae2d6a4bba29d8b5222c228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "689f07ad_c7fed75e",
         "filename": "appengine/findit/libs/deps/deps_parser.py",
         "patchSetId": 1
