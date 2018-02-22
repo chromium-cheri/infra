@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6f1a0d5_cbc95fa5",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-02-22T17:01:16Z",
+      "side": 1,
+      "message": "are table names case-sensitive?",
+      "range": {
+        "startLine": 1291,
+        "startChar": 12,
+        "endLine": 1291,
+        "endChar": 25
+      },
+      "revId": "2c3713f34cb2c0ae4a2afec8ad0bcfbbac47d012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
