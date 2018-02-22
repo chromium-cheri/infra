@@ -1,0 +1,88 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../elements/launch-gates-column.html">
+
+<dom-module id="launch-gates-table">
+  <template>
+    <style>
+      td {
+        text-align: center;
+      }
+      input {
+        width: 75px;
+      }
+    </style>
+    <table>
+      <tr>
+        <th></th>
+        <th><input></th>
+        <th><input></th>
+        <th><input></th>
+        <th><input></th>
+      </tr>
+      <tr>
+        <th><select>
+            <option>---</option>
+ 	    <option value="required">ChromeOS UI Review</option>
+ 	    <option value="normal">Chrome Privacy Review</option>
+ 	    <option value="niche">Chrome Security Review</option>
+	  </select>
+        </th>
+        <td><input name="ui" type="radio"></td>
+        <td><input name="ui" type="radio"></td>
+        <td><input name="ui" type="radio"></td>
+        <td><input name="ui" type="radio"></td>
+      </tr>
+      <tr>
+        <th>
+          <select>
+            <option>---</option>
+ 	    <option value="required">ChromeOS UI Review</option>
+ 	    <option value="normal">Chrome Privacy Review</option>
+ 	    <option value="niche">Chrome Security Review</option>
+	  </select>
+        </th>
+        <td><input name="privacy" type="radio"></td>
+        <td><input name="privacy" type="radio"></td>
+        <td><input name="privacy" type="radio"></td>
+        <td><input name="privacy" type="radio"></td>
+      </tr>
+       <tr>
+        <th>
+          <select>
+            <option>---</option>
+ 	    <option value="required">ChromeOS UI Review</option>
+ 	    <option value="normal">Chrome Privacy Review</option>
+ 	    <option value="niche">Chrome Security Review</option>
+	  </select>
+        </th>
+        <td><input name="privacy" type="radio"></td>
+        <td><input name="privacy" type="radio"></td>
+        <td><input name="privacy" type="radio"></td>
+        <td><input name="privacy" type="radio"></td>
+      </tr>
+    </table>
+  </template>
+  <script>
+    'use strict';
+
+    /**
+     * `<launch-gates-table>` ....
+     *
+     *   Element description here.
+     *
+     * @customElement
+     * @polymer
+     * @demo
+     */
+    class LaunchGatesTable extends Polymer.Element {
+      static get is() { return 'launch-gates-table'; }
+
+      static get properties() {
+        return {
+        }
+      }
+
+    }
+    customElements.define(LaunchGatesTable.is, LaunchGatesTable);
+  </script>
+<dom-module>

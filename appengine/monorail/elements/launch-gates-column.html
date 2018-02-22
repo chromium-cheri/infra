@@ -1,0 +1,44 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+
+<dom-module id="launch-gates-column">
+  <template>
+    <style>
+    </style>
+    <table>
+      <tr><input on-keyup="gateNameChanged" value$="[[gateName]]"></input></tr>
+      <tr>UI</tr>
+      <tr>Test</tr>
+      <tr>Privacy</tr>
+    </table>
+  </template>
+  <script>
+    'use strict';
+
+    /**
+     * `<launch-gates-column>` ....
+     *
+     *   Element description here.
+     *
+     * @customElement
+     * @polymer
+     * @demo
+     */
+    class LaunchGatesColumn extends Polymer.Element {
+      static get is() { return 'launch-gates-column'; }
+
+      static get properties() {
+        return {
+          gateName: {
+            String,
+          },
+        }
+      }
+
+      gateNameChanged(e) {
+        this.gateName = e.target.value;
+      }
+
+    }
+    customElements.define(LaunchGatesColumn.is, LaunchGatesColumn);
+  </script>
+<dom-module>

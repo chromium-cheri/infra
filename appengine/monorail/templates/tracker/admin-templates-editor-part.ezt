@@ -1,6 +1,8 @@
 [# Display all the form fields needed to edit an issue template.
    Values are copied to and from these editor fields into per-template hidden fields by JS code.]
 
+<link rel="import" href="/elements/launch-gates-table.html">
+
 <table cellspacing="0" cellpadding="3" class="rowmajor vt">
   <tr>
     <th>Members only:</th>
@@ -79,6 +81,22 @@
       [include "label-fields.ezt" "all" ""]
      </td>
    </tr>
+
+   <tr>
+     <th>Template Type</th>
+     <td>
+       <input type="checkbox" id="launch_type_checkbox">
+       <label>This is a Launch Process Template</label>
+     </td>
+   </tr>
+
+   <tr id="launch_gates_form" class="hidden">
+     <th>Launch Gates</th>
+     <td>
+       <launch-gates-table></launch-gates-table>
+     </td>
+   </tr>
+
 
    <tr>
      <th>Template admins:</th>

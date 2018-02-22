@@ -240,6 +240,17 @@ runOnLoad(function() {
      el.addEventListener("keyup", _saveTemplate);
      el.addEventListener("change", _saveTemplate);
   }
+
+  $("launch_type_checkbox").addEventListener("change", _handleIsLaunchType);  
+  function _handleIsLaunchType(event) {
+    let isLaunchTemplate = event.target.checked;
+    if (isLaunchTemplate) {
+      $("launch_gates_form").classList.remove("hidden");
+    } else {
+      $("launch_gates_form").classList.add("hidden");
+    }
+  }
+
 });
 </script>
 
