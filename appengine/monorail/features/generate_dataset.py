@@ -85,10 +85,7 @@ def build_component_dataset(issue, csv_file):
       comment_string = ' '.join(
           [comment.content for comment in comments[issue_id]])
 
-      pretty_issue = comment_string.lower().strip()
-
-      no_punctuation_issue = re.sub('[^\w\s]|_+', '', pretty_issue)
-      one_space_issue = ' '.join(no_punctuation_issue.split())
+      one_space_issue = clean_text(comment_string)
 
       final_issue = component_ids, one_space_issue
       csv_writer.writerow(final_issue)
@@ -96,3 +93,13 @@ def build_component_dataset(issue, csv_file):
   closed_index_table.Update(con, delta={'closed_index' : last_close})
 
   return csv_file
+
+
+def clean_text(text):
+
+  pretty_issue = text.lower().strip()
+
+  no_punctuation_issue = re.sub('[^\w\s]|_+', '', pretty_issue)
+  one_space_issue = ' '.join(no_punctuation_issue.split())
+
+  return one_space_issue
