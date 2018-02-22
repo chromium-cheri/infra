@@ -45,6 +45,30 @@
       "revId": "d54d7220b2ab5a2b764f07af7f6e694e1877d36b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b68168e2_2a72fb25",
+        "filename": "appengine_module/testing_utils/testing.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T18:44:39Z",
+      "side": 1,
+      "message": "Yes, otherwise the task is still in the queue and we can\u0027t tell whether it was executed or not.",
+      "parentUuid": "81d845b2_99c4841c",
+      "range": {
+        "startLine": 201,
+        "startChar": 26,
+        "endLine": 201,
+        "endChar": 36
+      },
+      "revId": "d54d7220b2ab5a2b764f07af7f6e694e1877d36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
