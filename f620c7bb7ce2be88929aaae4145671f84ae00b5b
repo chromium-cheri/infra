@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "7a9f8e79_863c85d8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T22:59:13Z",
+      "side": 1,
+      "message": "In that case, will HasPrefix be better?",
+      "parentUuid": "2e3e4cfd_3773ebe7",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 34
+      },
+      "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "691cecb5_723f53f4",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
         "patchSetId": 7
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "We are not passing all RuleResult directly. We are passing the RelevantCommit object, that in turn contains all rule results.\n\nTo pass a filtered list of rule results *in addition* to the RelevantCommit object seems complicated and redundant.",
       "parentUuid": "691cecb5_723f53f4",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87f716c6_68ed0041",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T22:59:13Z",
+      "side": 1,
+      "message": "OK. It might be better for RelevantCommit to provide a function to return the violated rule results.",
+      "parentUuid": "f347cb7c_f705f175",
       "range": {
         "startLine": 36,
         "startChar": 3,
@@ -234,6 +282,30 @@
       "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11c30e44_12970c1c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-22T22:59:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2f03c5b7_9f5d9fd4",
+      "range": {
+        "startLine": 49,
+        "startChar": 46,
+        "endLine": 49,
+        "endChar": 77
+      },
+      "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
