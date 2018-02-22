@@ -46,6 +46,30 @@
       "revId": "786daf51000bd5dd2d265d6ab3c44c02dd80e389",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28697204_f957d742",
+        "filename": "appengine/cr-buildbucket/swarming/test/swarming_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-02-22T00:55:57Z",
+      "side": 0,
+      "message": "Is there a test that asserts that build_address tag is still being generated?",
+      "parentUuid": "1e8e3ae1_4fec7396",
+      "range": {
+        "startLine": 615,
+        "startChar": 10,
+        "endLine": 615,
+        "endChar": 68
+      },
+      "revId": "786daf51000bd5dd2d265d6ab3c44c02dd80e389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
