@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0be02f82_9b8d9367",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-22T01:05:39Z",
+      "side": 1,
+      "message": "This should just return a dict.  The JsonFeed base class calls json.dumps().",
+      "revId": "cd19ed3aecc1ab7b2c7dae8114dab716c77ba201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3362d32a_e49b8c4d",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-22T01:05:39Z",
+      "side": 1,
+      "message": "HandleRequest() takes a MonorailRequest object.  You would use mr.GetParam() or mr.POST to get a value from the POST data.",
+      "revId": "cd19ed3aecc1ab7b2c7dae8114dab716c77ba201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4006d77a_8c9b9665",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-22T01:05:39Z",
+      "side": 1,
+      "message": "This should be just the class name: \nurls.COMPONENT_SUGGESTION: componentpredict.ComponentPredict,",
+      "revId": "cd19ed3aecc1ab7b2c7dae8114dab716c77ba201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
