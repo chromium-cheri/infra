@@ -1,7 +1,6 @@
 (function(window) {
   // TODO: make this dynamic so it works on prod too.
-   const PREDICT_ENDPOINT =
-       'https://monorail-predict.appspot.com/_predict';
+   const PREDICT_ENDPOINT = '/issues/component';
    const LOG_ENDPOINT =
        'https://monorail-predict.appspot.com/_log';
 

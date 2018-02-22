@@ -334,6 +334,9 @@ spam_feature_hashes = 500
 # The name of the spam model in ML Engine.
 spam_model_name = 'spam_only_words'
 
+# The name of the component model in ML Engine
+component_model_name = 'component'
+
 ratelimiting_enabled = False
 
 # Enable cost-based rate limiting. This only applies if
