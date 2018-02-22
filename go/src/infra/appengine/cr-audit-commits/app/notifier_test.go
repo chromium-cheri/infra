@@ -259,5 +259,56 @@ func TestNotifier(t *testing.T) {
 					}})
 
 		})
+		Convey("Failed audits - comment on bug", func() {
+			testClients.monorail = mockMonorailClient{
+				il: &monorail.IssuesListResponse{Items: []*monorail.Issue{&monorail.Issue{Id: 101010}}},
+				ic: &monorail.InsertCommentResponse{},
+			}
+			RuleMap["old-repo-comment"] = &RepoConfig{
+				BaseRepoURL:     "https://old.googlesource.com/old-comment.git",
+				GerritURL:       "https://old-review.googlesource.com",
+				BranchName:      "master",
+				StartingCommit:  "000000",
+				MonorailAPIURL:  "https://monorail-fake.appspot.com/_ah/api/monorail/v1",
+				MonorailProject: "fakeproject",
+				NotifierEmail:   "notifier@cr-audit-commits-test.appspotmail.com",
+				Rules: map[string]RuleSet{"rulesComment": AccountRules{
+					Account: "author@test.com",
+					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
+						return &RuleResult{"Dummy rule", rulePassed, ""}
+					}},
+					notificationFunction: commentOnBugForViolation,
+				}},
+			}
+			repoState := &RepoState{
+				RepoURL:            "https://old.googlesource.com/old-comment.git/+/master",
+				LastKnownCommit:    "123456",
+				LastRelevantCommit: "999999",
+			}
+			ds.Put(ctx, repoState)
+			rsk := ds.KeyForObj(ctx, repoState)
+			rc := &RelevantCommit{
+				RepoStateKey:     rsk,
+				CommitHash:       "badc0de",
+				Status:           auditCompletedWithViolation,
+				Result:           []RuleResult{{"DummyRule", ruleFailed, "This commit is bad"}},
+				CommitterAccount: "committer@test.com",
+				AuthorAccount:    "author@test.com",
+				CommitMessage:    "This commit failed all audits.\nBUG=101010",
+			}
+			err := ds.Put(ctx, rc)
+			So(err, ShouldBeNil)
+
+			resp, err := client.Get(srv.URL + notifierPath + "?repo=old-repo-comment")
+			So(err, ShouldBeNil)
+			So(resp.StatusCode, ShouldEqual, 200)
+			rc = &RelevantCommit{
+				RepoStateKey: rsk,
+				CommitHash:   "badc0de",
+			}
+			err = ds.Get(ctx, rc)
+			So(err, ShouldBeNil)
+			So(rc.GetNotificationState("rulesComment"), ShouldEqual, "CommentPosted=101010")
+		})
 	})
 }

@@ -5,8 +5,10 @@
 package crauditcommits
 
 import (
+	"bufio"
 	"encoding/json"
 	"fmt"
+	"strconv"
 	"strings"
 
 	"golang.org/x/net/context"
@@ -120,6 +122,55 @@ func fileBugForViolation(ctx context.Context, cfg *RepoConfig, rc *RelevantCommi
 		state = fmt.Sprintf("BUG=%d", issueID)
 	}
 	return state, nil
+}
+
+func getBugIDFromCommitMessage(msg string) (int32, error) {
+	bugID := ""
+	scanner := bufio.NewScanner(strings.NewReader(msg))
+	for scanner.Scan() {
+		l := scanner.Text()
+		if strings.Index(l, "BUG=") == 0 {
+			bugID = strings.TrimSpace(strings.TrimPrefix(l, "BUG="))
+			break
+		}
+		if strings.Index(l, "Bug:") == 0 {
+			bugID = strings.TrimSpace(strings.TrimPrefix(l, "Bug:"))
+			break
+		}
+	}
+	if bugID == "" {
+		return 0, fmt.Errorf("Bug ID missing in commit message")
+	}
+	v, err := strconv.Atoi(bugID)
+	return int32(v), err
+}
+
+func commentOnBugForViolation(ctx context.Context, cfg *RepoConfig, rc *RelevantCommit, cs *Clients, state string) (string, error) {
+	commentTemplate := "Commit %s failed the following audit policies:\n%s\n\n with the following messages:\n%s"
+	if state != "" {
+		return state, nil
+	}
+	failures := []string{}
+	brokenRules := []string{}
+	BugID, parseErr := getBugIDFromCommitMessage(rc.CommitMessage)
+	for i := 0; i < len(rc.Result); i++ {
+		r := rc.Result[i]
+		if r.RuleResultStatus != ruleFailed {
+			continue
+		}
+		if parseErr != nil {
+			return "", fmt.Errorf("Commit %s has a violation in rule %s, but error '%s' occurred",
+				r.RuleName, rc.CommitHash, parseErr.Error())
+		}
+		failures = append(failures, r.Message)
+		brokenRules = append(brokenRules, r.RuleName)
+	}
+	comment := fmt.Sprintf(commentTemplate, rc.CommitHash, strings.Join(brokenRules, "\n"), strings.Join(failures, "\n"))
+	err := postComment(ctx, cfg, BugID, comment, cs)
+	if err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("CommentPosted=%d", BugID), nil
 }
 
 // isValidIssue checks that the monorail issue was created by the app and
