@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55057193_b06b3fbb",
+        "filename": "appengine_module/testing_utils/testing.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-02-22T19:05:22Z",
+      "side": 1,
+      "message": "Perhaps just:\n\n  tasks.extend((task, queue[\u0027name\u0027]) for task in tasks)",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 179,
+        "endChar": 49
+      },
+      "revId": "145a81dd1a78d0f7e8431c7ede10732ea640effb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "347fae3f_9bdd5517",
+        "filename": "appengine_module/testing_utils/testing.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-02-22T19:05:22Z",
+      "side": 1,
+      "message": "How about:\n\n  task, queue_name \u003d all_tasks[0]",
+      "range": {
+        "startLine": 185,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 0
+      },
+      "revId": "145a81dd1a78d0f7e8431c7ede10732ea640effb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92975f43_def78634",
+        "filename": "appengine_module/testing_utils/testing.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-02-22T19:05:22Z",
+      "side": 1,
+      "message": "if we have task.queue_name, why do we put tuples of (task, queue_name) into all_tasks? Why not just task?",
+      "range": {
+        "startLine": 191,
+        "startChar": 44,
+        "endLine": 191,
+        "endChar": 59
+      },
+      "revId": "145a81dd1a78d0f7e8431c7ede10732ea640effb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
