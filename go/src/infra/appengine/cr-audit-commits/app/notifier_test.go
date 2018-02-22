@@ -202,5 +202,62 @@ func TestNotifier(t *testing.T) {
 				So(rc.NotifiedAll, ShouldBeTrue)
 			})
 		})
+		Convey("Failed audits - email only", func() {
+			RuleMap["old-repo-email"] = &RepoConfig{
+				BaseRepoURL:     "https://old.googlesource.com/old-email.git",
+				GerritURL:       "https://old-review.googlesource.com",
+				BranchName:      "master",
+				StartingCommit:  "000000",
+				MonorailAPIURL:  "https://monorail-fake.appspot.com/_ah/api/monorail/v1",
+				MonorailProject: "fakeproject",
+				NotifierEmail:   "notifier@cr-audit-commits-test.appspotmail.com",
+				Rules: map[string]RuleSet{"rulesEmail": AccountRules{
+					Account: "author@test.com",
+					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
+						return &RuleResult{"Dummy rule", rulePassed, ""}
+					}},
+					notificationFunction: sendEmailsForFinditViolation,
+				}},
+			}
+			repoState := &RepoState{
+				RepoURL:            "https://old.googlesource.com/old-email.git/+/master",
+				LastKnownCommit:    "123456",
+				LastRelevantCommit: "999999",
+			}
+			ds.Put(ctx, repoState)
+			rsk := ds.KeyForObj(ctx, repoState)
+			rc := &RelevantCommit{
+				RepoStateKey:     rsk,
+				CommitHash:       "badc0de",
+				Status:           auditCompletedWithViolation,
+				Result:           []RuleResult{{"DummyRule", ruleFailed, "This commit is bad"}},
+				CommitterAccount: "committer@test.com",
+				AuthorAccount:    "author@test.com",
+				CommitMessage:    "This commit failed all audits.",
+			}
+			err := ds.Put(ctx, rc)
+			So(err, ShouldBeNil)
+
+			resp, err := client.Get(srv.URL + notifierPath + "?repo=old-repo-email")
+			So(err, ShouldBeNil)
+			So(resp.StatusCode, ShouldEqual, 200)
+			rc = &RelevantCommit{
+				RepoStateKey: rsk,
+				CommitHash:   "badc0de",
+			}
+			err = ds.Get(ctx, rc)
+			So(err, ShouldBeNil)
+			m := mail.GetTestable(ctx)
+			So(rc.NotifiedAll, ShouldBeTrue)
+			So(m.SentMessages()[0], ShouldResemble,
+				&mail.TestMessage{
+					Message: mail.Message{
+						Sender:  "notifier@cr-audit-commits-test.appspotmail.com",
+						To:      []string{"chrome-findit@google.com"},
+						Subject: "A violation was detected on commit badc0de due to breakage of the DummyRule policy",
+						Body:    "This commit is bad",
+					}})
+
+		})
 	})
 }

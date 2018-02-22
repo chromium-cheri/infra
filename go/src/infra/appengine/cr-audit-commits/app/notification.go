@@ -5,12 +5,14 @@
 package crauditcommits
 
 import (
+	"encoding/json"
 	"fmt"
 	"strings"
 
 	"golang.org/x/net/context"
 
 	"go.chromium.org/gae/service/info"
+	"go.chromium.org/gae/service/mail"
 
 	"infra/monorail"
 )
@@ -25,6 +27,52 @@ func fileBugForReleaseBotViolation(ctx context.Context, cfg *RepoConfig, rc *Rel
 	components := []string{"Infra>Client>Chrome>Release"}
 	labels := []string{"CommitLog-Audit-Violation", "Restrict-View-Google"}
 	return fileBugForViolation(ctx, cfg, rc, cs, state, components, labels)
+}
+
+func sendEmailsForFinditViolation(ctx context.Context, cfg *RepoConfig, rc *RelevantCommit, cs *Clients, state string) (string, error) {
+	recipients := []string{"chrome-findit@google.com"}
+	subject := "A violation was detected on commit %s due to breakage of the %s policy"
+	return sendEmailsForViolation(ctx, cfg, rc, cs, state, recipients, subject)
+}
+
+// failing rule to set the recipient list, subject and message. If any email
+// sending operation fails, it will stop and return that error.
+func sendEmailsForViolation(ctx context.Context, cfg *RepoConfig, rc *RelevantCommit, cs *Clients, state string, recipients []string, subject string) (string, error) {
+	flags := map[string]bool{}
+	if state != "" {
+		json.Unmarshal([]byte(state), flags)
+	}
+
+	for i := 0; i < len(rc.Result); i++ {
+		r := rc.Result[i]
+		if r.RuleResultStatus != ruleFailed {
+			continue
+		}
+		sent, ok := flags[r.RuleName]
+		if sent && ok {
+			continue
+		}
+		if len(recipients) == 0 {
+			return state, fmt.Errorf("Commit %s has a violation in rule %s, but no email recipients are specified",
+				r.RuleName, rc.CommitHash)
+		}
+		err := mail.Send(ctx, &mail.Message{
+			Sender:  cfg.NotifierEmail,
+			To:      recipients,
+			Subject: fmt.Sprintf(subject, rc.CommitHash, r.RuleName),
+			Body:    r.Message,
+		})
+		if err != nil {
+			return state, err
+		}
+		flags[r.RuleName] = true
+		stateBytes, err := json.Marshal(flags)
+		if err != nil {
+			return state, err
+		}
+		state = string(stateBytes[:])
+	}
+	return state, nil
 }
 
 // fileBugForViolation checks if the failure has already been reported to
