@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c1692657_c8eee7ff",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T21:16:43Z",
+      "side": 1,
+      "message": "Done (separate CL)",
+      "parentUuid": "5eb0bf04_26e061e2",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96bfe731_204bda87",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89cacd6f_41c0ac09",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T21:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96bfe731_204bda87",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 3
+      },
+      "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2e3e4cfd_3773ebe7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T21:16:43Z",
+      "side": 1,
+      "message": "This will match only BUG\u003d456 because I am checking that the substring index is exactly 0, not greater-or-equal than 0.",
+      "parentUuid": "50dee6c4_5f102cc9",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 34
+      },
+      "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "691cecb5_723f53f4",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
         "patchSetId": 7
@@ -82,6 +154,30 @@
       "writtenOn": "2018-02-22T18:08:11Z",
       "side": 1,
       "message": "Why this is better than letting audit app pass over the RuleResult list of violations instead of all RuleResult?",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f347cb7c_f705f175",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T21:16:43Z",
+      "side": 1,
+      "message": "We are not passing all RuleResult directly. We are passing the RelevantCommit object, that in turn contains all rule results.\n\nTo pass a filtered list of rule results *in addition* to the RelevantCommit object seems complicated and redundant.",
+      "parentUuid": "691cecb5_723f53f4",
       "range": {
         "startLine": 36,
         "startChar": 3,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "2f03c5b7_9f5d9fd4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T21:16:43Z",
+      "side": 1,
+      "message": "I said \u0027should\u0027 rather than \u0027must\u0027 because, even if the code will work correctly with colons in the state, the data will be less readable for debugging purposes as the colon is already used to separate the ruleset name from the state.\n\nI am okay removing this comment if it seems confusing.",
+      "parentUuid": "f1ce4441_31e76da0",
+      "range": {
+        "startLine": 49,
+        "startChar": 46,
+        "endLine": 49,
+        "endChar": 77
+      },
+      "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e41b099_be4f4925",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
         "patchSetId": 7
@@ -137,6 +257,30 @@
       "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a586ca10_b2ce89c4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T21:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e41b099_be4f4925",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 13
+      },
+      "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "3f0c0498_b4970ee5",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T21:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e4c0c0c_f59a6a03",
+      "range": {
+        "startLine": 148,
+        "startChar": 26,
+        "endLine": 148,
+        "endChar": 40
+      },
+      "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f82b81b_dd0a440b",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 7
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "12143f34_dd155a91",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T21:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f82b81b_dd0a440b",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c140773_86e2350e",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/templates/pages/status.html",
         "patchSetId": 7
@@ -206,6 +398,30 @@
       "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0162376b_92ce0501",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/templates/pages/status.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T21:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c140773_86e2350e",
+      "range": {
+        "startLine": 157,
+        "startChar": 20,
+        "endLine": 157,
+        "endChar": 135
+      },
+      "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
