@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b112d73a_426a732d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "371b0a62_6d424622",
+      "range": {
+        "startLine": 160,
+        "startChar": 47,
+        "endLine": 160,
+        "endChar": 63
+      },
+      "revId": "4490744a6b33c49dcc2d67140bb7ff8efb919a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2ba7ca4_f63cffd8",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4221ef65_e75f8b64",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T18:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2ba7ca4_f63cffd8",
+      "range": {
+        "startLine": 174,
+        "startChar": 47,
+        "endLine": 174,
+        "endChar": 63
+      },
+      "revId": "4490744a6b33c49dcc2d67140bb7ff8efb919a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a06e515_e905a133",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "4490744a6b33c49dcc2d67140bb7ff8efb919a99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1567be2e_f1954aca",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-22T18:37:19Z",
+      "side": 1,
+      "message": "Failed auditing currently files bugs. I will make it also use the escalator queue this q. (That change is pending, but shouldn\u0027t take longer than half a day)",
+      "parentUuid": "4a06e515_e905a133",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 58
+      },
+      "revId": "4490744a6b33c49dcc2d67140bb7ff8efb919a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
