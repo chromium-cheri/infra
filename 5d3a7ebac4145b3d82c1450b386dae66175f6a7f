@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "462dc151_ff2471d8",
+        "filename": "appengine/cr-buildbucket/test/config_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-02-23T19:38:22Z",
+      "side": 0,
+      "message": "this cleanup seems unrelated to proto2-\u003e3 change, right?",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "5d3a7ebac4145b3d82c1450b386dae66175f6a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
