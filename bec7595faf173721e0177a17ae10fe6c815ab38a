@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bad6d6d_7d5a2b96",
+        "filename": "appengine/monorail/templates/tracker/template-create-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-23T17:26:27Z",
+      "side": 1,
+      "message": "This \u003cform\u003e is missing the submit and cancel buttons.  Also, there is no \u003c/form\u003e.",
+      "revId": "bec7595faf173721e0177a17ae10fe6c815ab38a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66cd97b4_49c5f4ab",
+        "filename": "appengine/monorail/templates/tracker/template-create-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-23T17:26:27Z",
+      "side": 1,
+      "message": "You don\u0027t need it in this CL, but we\u0027ll eventually need JS here to turn on autocomplete on the various fields.",
+      "revId": "bec7595faf173721e0177a17ae10fe6c815ab38a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6f65245_dca3cae0",
+        "filename": "appengine/monorail/tracker/templatecreate.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-23T17:26:27Z",
+      "side": 1,
+      "message": "ofr -\u003e for.",
+      "revId": "bec7595faf173721e0177a17ae10fe6c815ab38a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "893a44f5_7e5dbfc0",
+        "filename": "appengine/monorail/tracker/templatecreate.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-23T17:26:27Z",
+      "side": 1,
+      "message": "You need two blank lines before top-level declaration.",
+      "revId": "bec7595faf173721e0177a17ae10fe6c815ab38a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40008c0c_13a41de7",
+        "filename": "appengine/monorail/tracker/templatecreate.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-23T17:26:27Z",
+      "side": 1,
+      "message": "Please add trailing comma.\nhttps://www.python.org/dev/peps/pep-0008/#when-to-use-trailing-commas",
+      "revId": "bec7595faf173721e0177a17ae10fe6c815ab38a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
