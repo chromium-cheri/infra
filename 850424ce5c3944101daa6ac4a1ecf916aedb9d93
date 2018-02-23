@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab7039c3_de8ed84f",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-02-23T23:20:15Z",
+      "side": 1,
+      "message": "JK this doesn\u0027t stick; seems to have been overridden when the table gets recreated. Well, maybe leave this? But it\u0027s not a permanent solution",
+      "range": {
+        "startLine": 235,
+        "startChar": 52,
+        "endLine": 238,
+        "endChar": 0
+      },
+      "revId": "850424ce5c3944101daa6ac4a1ecf916aedb9d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
