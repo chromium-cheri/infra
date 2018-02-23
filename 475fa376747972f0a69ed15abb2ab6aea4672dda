@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14afe8d7_1f5e0a29",
+        "filename": "infra/services/lkgr_finder/config/webrtc_cfg.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002301
+      },
+      "writtenOn": "2018-02-23T12:20:12Z",
+      "side": 1,
+      "message": "Reference the bug in a comment.",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "475fa376747972f0a69ed15abb2ab6aea4672dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
