@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38bad52a_ef0cf462",
+        "filename": "appengine/monorail/tracker/templatecreate.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-23T22:27:52Z",
+      "side": 1,
+      "message": "Please add a TODO here to implement services.config.CreateTemplate().  The batch-oriented approach of updating the whole config every time was just a side-effect of the old UI approach.",
+      "revId": "70f17a2a65114a549f172b7f86747243badce660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
