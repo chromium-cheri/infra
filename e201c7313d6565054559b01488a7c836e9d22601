@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd44898b_7ee582e9",
+        "filename": "appengine/monorail/features/componentlog.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-23T19:52:53Z",
+      "side": 1,
+      "message": "The logging functions can take a list of arguments, which is a bit cleaner and less error prone than using the % operator.  Also, I recommend always using %r for logging.  So this would be:\nlogging.info(\u0027Accepted suggestion: %r\\nIssue URL: %r\u0027, text[0][1], text[1][1])\n\nAlso, could this have in IndexException if the text has 0 parts?  Is there any harm in simply logging all of text without trying to index into it?",
+      "revId": "e201c7313d6565054559b01488a7c836e9d22601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acecf67a_4f96985c",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-23T19:52:53Z",
+      "side": 1,
+      "message": "The rest of the monorail code follows the Google python method name convention of using CapWords() for methods.  Please change to GetPrediction(), Predict(), GetComponentID(), GetComponent().",
+      "revId": "e201c7313d6565054559b01488a7c836e9d22601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac0a5c4b_dc4cf928",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-23T19:52:53Z",
+      "side": 1,
+      "message": "Same logging suggestion.",
+      "revId": "e201c7313d6565054559b01488a7c836e9d22601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "700353ec_62b54d48",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-23T19:52:53Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "e201c7313d6565054559b01488a7c836e9d22601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bb1d0a7_a406fa3a",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-23T19:52:53Z",
+      "side": 1,
+      "message": "Please use CleanText().",
+      "revId": "e201c7313d6565054559b01488a7c836e9d22601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9489f911_9d60deb0",
+        "filename": "appengine/monorail/framework/urls.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-23T19:52:53Z",
+      "side": 1,
+      "message": "Please use something to relate these URLs to this feature.  E.g., \"/suggest/component\" and \"/suggest/componentLog\".",
+      "revId": "e201c7313d6565054559b01488a7c836e9d22601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
