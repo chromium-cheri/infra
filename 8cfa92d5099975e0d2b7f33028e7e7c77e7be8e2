@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33b1d5c4_4bd0a55c",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-02-23T22:52:55Z",
+      "side": 1,
+      "message": "can gitiles_commits and gerrit_changes be used together?\ncan gitiles_commits nor gerrit_changes be specified at all?",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "8cfa92d5099975e0d2b7f33028e7e7c77e7be8e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f410df64_0e0999e7",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-02-23T22:52:55Z",
+      "side": 1,
+      "message": "what happened to 4?",
+      "range": {
+        "startLine": 59,
+        "startChar": 24,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "8cfa92d5099975e0d2b7f33028e7e7c77e7be8e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2fac4ab_e93c4a3f",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-02-23T22:52:55Z",
+      "side": 1,
+      "message": "hm.. these do not defined \"what to build/test\". They defined \"where to build/test\". Maybe they should be outside of Input (just like tags are). How did you decide that \u0027tags\u0027 should be outside, but \u0027dimensions\u0027 inside?",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 23
+      },
+      "revId": "8cfa92d5099975e0d2b7f33028e7e7c77e7be8e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bb9d01d_309be2bf",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-02-23T22:52:55Z",
+      "side": 1,
+      "message": "I think these also should be outside, or perhaps in BuildInfra.",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 39
+      },
+      "revId": "8cfa92d5099975e0d2b7f33028e7e7c77e7be8e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68808516_5c4c5d97",
+        "filename": "appengine/cr-buildbucket/proto/step.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-02-23T22:52:55Z",
+      "side": 1,
+      "message": "ordered how?",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "8cfa92d5099975e0d2b7f33028e7e7c77e7be8e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
