@@ -1,7 +1,6 @@
 (function(window) {
   // TODO: make this dynamic so it works on prod too.
-   const PREDICT_ENDPOINT =
-       'https://monorail-predict.appspot.com/_predict';
+   const PREDICT_ENDPOINT = '/p/chromium/issues/component.do';
    const LOG_ENDPOINT =
        'https://monorail-predict.appspot.com/_log';
 
@@ -141,7 +140,7 @@
 
     CS_doPost(PREDICT_ENDPOINT, function(evt) {
       if (evt.target.responseText) {
-        resp = JSON.parse(evt.target.responseText);
+        resp = CS_parseJSON(evt.target);
         updateComponents(resp);
       }
     }, data);
