@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "24b4b33b_5564c218",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-23T22:36:56Z",
+      "side": 1,
+      "message": "project_id",
+      "parentUuid": "27e3ccce_209191dd",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "ac63552f0395749fe4c8a1ea2a9d7635d09884e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e805e6c5_3fd70142",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-22T23:15:56Z",
       "side": 1,
       "message": "There are multiple concepts of project: Luci, Monorail, etc. Better to make it specific.\n\nWhy we want it to be here instead of within `issue`?",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 47
+      },
+      "revId": "ac63552f0395749fe4c8a1ea2a9d7635d09884e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6314ea13_d58d41f4",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-23T22:36:56Z",
+      "side": 1,
+      "message": "The comment says project id in monorail. I can reflect that in the naming as well.\n\nSince a Flake may not have an issue associated with it. Instead of just leaving the fields blank in the flake_issue, it\u0027s better to store this here so when an issue needs to be filed the information is on-hand.",
+      "parentUuid": "e805e6c5_3fd70142",
       "range": {
         "startLine": 26,
         "startChar": 2,
