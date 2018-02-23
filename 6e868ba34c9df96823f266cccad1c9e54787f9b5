@@ -116,6 +116,30 @@
       "revId": "6e868ba34c9df96823f266cccad1c9e54787f9b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05d0a52d_a66ff99a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-02-23T23:06:16Z",
+      "side": 1,
+      "message": "Well, Monorail already sends out an email to people cc\u0027ed on a bug at its creation or when it gets updated. So this might not be necessary in that case. But I see a use case where one might not want to create a crbug after a violation happens but would like to be emailed only instead. Then this becomes necessary.\n\nSending emails after a violation is a nice functionality to have but let\u0027s make sure it is only used when needed and not for all rules or all violations.",
+      "parentUuid": "9e4507e6_f1cd0715",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 4
+      },
+      "revId": "6e868ba34c9df96823f266cccad1c9e54787f9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
