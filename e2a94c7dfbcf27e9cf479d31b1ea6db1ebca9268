@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c21c4b6_044dd69a",
+        "filename": "appengine/monorail/templates/tracker/issue-meta-part.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-23T17:09:58Z",
+      "side": 1,
+      "message": "Now that this has words, I think the grey color should match out other grey text which is color:#555.",
+      "revId": "e2a94c7dfbcf27e9cf479d31b1ea6db1ebca9268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82c86436_ab6c6b81",
+        "filename": "appengine/monorail/templates/tracker/issue-meta-part.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-23T17:09:58Z",
+      "side": 1,
+      "message": "Let\u0027s put the flag icon in front of the text.",
+      "revId": "e2a94c7dfbcf27e9cf479d31b1ea6db1ebca9268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
