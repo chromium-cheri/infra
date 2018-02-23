@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4fcd253_835a7b51",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-23T07:52:24Z",
+      "side": 1,
+      "message": "found https://cs.chromium.org/chromium/infra/luci/appengine/components/components/utils.py?q\u003dcomponents/util\u0026sq\u003dpackage:chromium\u0026l\u003d142\n\nbut it does not work for \"2018-01-29T21:15:02.649750\", which does not appear to be a valid RFC 339 \"date-time\" string according to https://tools.ietf.org/html/rfc3339#section-5.6.\n\nbut that what Cloud Endpoints returns 🤷‍♂️",
+      "revId": "b69b809a3886e9ee8141e6a18e307aeb97642446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
