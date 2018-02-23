@@ -76,7 +76,8 @@ class GitilesRepository(GitRepository):
     # Gerrit prepends )]}' to json-formatted response.
     prefix = ')]}\'\n'
 
-    status_code, content = self.http_client.Get(url, params)
+    status_code, content = self.http_client.Get(
+        url, params, timeout_seconds=120)
     if status_code != 200:
       return None
     elif not content or not content.startswith(prefix):

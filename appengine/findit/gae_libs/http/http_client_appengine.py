@@ -46,7 +46,7 @@ class HttpClientAppengine(RetryHttpClient):
         payload=data,
         method=method,
         headers=headers,
-        deadline=timeout,
+        deadline=180,
         follow_redirects=self.follow_redirects,
         validate_certificate=True)
 

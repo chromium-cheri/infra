@@ -32,6 +32,10 @@ class WfTryJobData(BaseTryJobData):
   def build_number(self):
     return WfTryJob.GetBuildNumber(self.try_job_key)
 
+  @property
+  def build_id(self):
+    return self.key.pairs()[0][1]
+
   @staticmethod
   def _CreateKey(build_id):  # pragma: no cover
     return ndb.Key('WfTryJobData', build_id)
