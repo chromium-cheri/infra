@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7413428a_89b4b96b",
+        "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-23T01:35:03Z",
+      "side": 1,
+      "message": "return early instead of adding an else.",
+      "revId": "b0648bafd2822db1933cdf2b3fcbef47ce898b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
