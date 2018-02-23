@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ce169ef_cb10fe63",
+        "filename": "appengine/monorail/tracker/template_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-23T18:01:08Z",
+      "side": 1,
+      "message": "Also, you\u0027ll need the template_id for editing existing templates.  This can be in an upcoming CL.",
+      "revId": "bbb88034ce605a3e664b23345e8ba3682b90bf95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
