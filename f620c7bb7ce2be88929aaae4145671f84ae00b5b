@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "f99d7b8e_f64ed6ed",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-23T22:14:14Z",
+      "side": 1,
+      "message": "Yes, I\u0027ll do so on the next CL (as this function has been broken out of the current one.)",
+      "parentUuid": "7a9f8e79_863c85d8",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 34
+      },
+      "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "691cecb5_723f53f4",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
         "patchSetId": 7
@@ -235,6 +259,30 @@
       "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13404296_bf13b558",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-23T22:14:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87f716c6_68ed0041",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "f620c7bb7ce2be88929aaae4145671f84ae00b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

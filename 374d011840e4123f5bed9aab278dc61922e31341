@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "15bb1163_52f0cfb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-23T22:14:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64988e41_c42be9f3",
+      "range": {
+        "startLine": 9,
+        "startChar": 45,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "374d011840e4123f5bed9aab278dc61922e31341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "008b6cd2_45cdbb48",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "dad96a81_3a09f086",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-23T22:14:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "008b6cd2_45cdbb48",
+      "range": {
+        "startLine": 20,
+        "startChar": 49,
+        "endLine": 20,
+        "endChar": 71
+      },
+      "revId": "374d011840e4123f5bed9aab278dc61922e31341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a4ccfd3_1c876712",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 9
@@ -68,6 +116,30 @@
       "revId": "374d011840e4123f5bed9aab278dc61922e31341",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66acb90d_1ebf892c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-23T22:14:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4ccfd3_1c876712",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "374d011840e4123f5bed9aab278dc61922e31341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
