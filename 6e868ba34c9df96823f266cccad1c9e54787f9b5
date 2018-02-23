@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "43f8bd74_a2ae80f0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-23T22:59:53Z",
+      "side": 1,
+      "message": "Actually I am only using this for the unittest, but I don\u0027t foresee findit actually needing this notification function. Would it be okay if I add a comment explaining that?",
+      "parentUuid": "6ff7b953_d9f9b3e9",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "6e868ba34c9df96823f266cccad1c9e54787f9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b2f9546_9620171c",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-22T23:09:16Z",
       "side": 1,
       "message": "Is it necessary to send an email for each violated rule? Will that cause spamming?",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 4
+      },
+      "revId": "6e868ba34c9df96823f266cccad1c9e54787f9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e4507e6_f1cd0715",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-23T22:59:53Z",
+      "side": 1,
+      "message": "cmasso@, what do you think?",
+      "parentUuid": "2b2f9546_9620171c",
       "range": {
         "startLine": 59,
         "startChar": 2,
