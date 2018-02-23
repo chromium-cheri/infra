@@ -22,6 +22,30 @@
       "revId": "5d3a7ebac4145b3d82c1450b386dae66175f6a7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcce94e3_b3ddbfb1",
+        "filename": "appengine/cr-buildbucket/test/config_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-23T19:41:28Z",
+      "side": 0,
+      "message": "it is. when marshalled to text, fields with zero values are ommitted.\nREADER is zero. At the time, I didn\u0027t know about the convention for 0 to be FOO_UNSPECIFIED enum member.\n\nadding it now would be a breaking change because configs are stored in binary format in the datastore :(",
+      "parentUuid": "462dc151_ff2471d8",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "5d3a7ebac4145b3d82c1450b386dae66175f6a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
