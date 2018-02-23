@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "be72528a_33b28db0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-23T23:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a340449_67119350",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 63
+      },
+      "revId": "6e868ba34c9df96823f266cccad1c9e54787f9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b2f9546_9620171c",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
         "patchSetId": 1
@@ -140,6 +164,30 @@
       "revId": "6e868ba34c9df96823f266cccad1c9e54787f9b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a5c7859_9ee86269",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-23T23:57:03Z",
+      "side": 1,
+      "message": "After discussing offline it turns out that the expected use case is one email per ruleset, regardless of how many rules inside that ruleset were broken.\n\nDone.",
+      "parentUuid": "05d0a52d_a66ff99a",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 4
+      },
+      "revId": "6e868ba34c9df96823f266cccad1c9e54787f9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
