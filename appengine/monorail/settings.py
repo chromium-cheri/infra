@@ -331,8 +331,15 @@ alert_service_account = 'chrome-trooper-alerts@google.com'
 # Comments. This should be the same value that the model was trained with.
 spam_feature_hashes = 500
 
+# The nubmer of hash buckets to use when vectorizing text from Issues'
+# Comments. This should be the same value that the model was trained with.
+component_feature_hashes = 500
+
 # The name of the spam model in ML Engine.
 spam_model_name = 'spam_only_words'
+
+# The name of the component model in ML Engine
+component_model_name = 'component'
 
 ratelimiting_enabled = False
 
