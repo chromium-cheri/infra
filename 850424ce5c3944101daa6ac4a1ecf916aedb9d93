@@ -22,6 +22,30 @@
       "revId": "850424ce5c3944101daa6ac4a1ecf916aedb9d93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec865768_cbdb4a7c",
+        "filename": "doc/users/event_pipeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1167649
+      },
+      "writtenOn": "2018-02-23T23:28:08Z",
+      "side": 1,
+      "message": "Oh, you need to add that here: http://google3/configs/monitoring/chrome_infra/plx/completed_steps.sql?l\u003d118\u0026rcl\u003d164321576 \n\nYou can say something about adding read access via the materialization script and request a googler to do it.",
+      "parentUuid": "ab7039c3_de8ed84f",
+      "range": {
+        "startLine": 235,
+        "startChar": 52,
+        "endLine": 238,
+        "endChar": 0
+      },
+      "revId": "850424ce5c3944101daa6ac4a1ecf916aedb9d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
