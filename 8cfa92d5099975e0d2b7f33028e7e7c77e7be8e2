@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f60b2547_f57a29dc",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-24T17:59:02Z",
+      "side": 1,
+      "message": "yes, expanded comments. \nyes, in a cron job",
+      "parentUuid": "33b1d5c4_4bd0a55c",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "8cfa92d5099975e0d2b7f33028e7e7c77e7be8e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f410df64_0e0999e7",
         "filename": "appengine/cr-buildbucket/proto/build.proto",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "88ec1d83_89c05273",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-24T17:59:02Z",
+      "side": 1,
+      "message": "i preserved numbers from the doc.  4 was isolates.",
+      "parentUuid": "f410df64_0e0999e7",
+      "range": {
+        "startLine": 59,
+        "startChar": 24,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "8cfa92d5099975e0d2b7f33028e7e7c77e7be8e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2fac4ab_e93c4a3f",
         "filename": "appengine/cr-buildbucket/proto/build.proto",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2018-02-23T22:52:55Z",
       "side": 1,
       "message": "hm.. these do not defined \"what to build/test\". They defined \"where to build/test\". Maybe they should be outside of Input (just like tags are). How did you decide that \u0027tags\u0027 should be outside, but \u0027dimensions\u0027 inside?",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 23
+      },
+      "revId": "8cfa92d5099975e0d2b7f33028e7e7c77e7be8e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3614da8d_91cbc857",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-24T17:59:02Z",
+      "side": 1,
+      "message": "you are right.\ntags should not affect build result. in fact, you can attach a tag to an existing build in v2 RPC.\n\noriginally I had dimensions in BuildInfra.Swarming. I\u0027ve moved them back, and priority too.\nPriority, too, should not affect build result.",
+      "parentUuid": "c2fac4ab_e93c4a3f",
       "range": {
         "startLine": 61,
         "startChar": 4,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "7c6e9c21_cf60b758",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-24T17:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bb9d01d_309be2bf",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 39
+      },
+      "revId": "8cfa92d5099975e0d2b7f33028e7e7c77e7be8e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68808516_5c4c5d97",
         "filename": "appengine/cr-buildbucket/proto/step.proto",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "8cfa92d5099975e0d2b7f33028e7e7c77e7be8e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd08760b_93494824",
+        "filename": "appengine/cr-buildbucket/proto/step.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-24T17:59:02Z",
+      "side": 1,
+      "message": "clarified",
+      "parentUuid": "68808516_5c4c5d97",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "8cfa92d5099975e0d2b7f33028e7e7c77e7be8e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
