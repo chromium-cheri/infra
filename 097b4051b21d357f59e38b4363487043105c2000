@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55a74b0e_4d01678e",
+        "filename": "crdx/chopsui/chops-button.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-02-24T00:37:46Z",
+      "side": 1,
+      "message": "So I spent like 3 hours trying to figure out a small pickled related to adding accessbility features to this button, which currently doesn\u0027t have the accssbility features tha a native input button has. \n\nThat\u0027s because I wanted to style the host for this component to make a button because styling the host directly will allow users of the component to directly use CSS to style chops-button (as opposed to having to use CSS variables and mixins). \n\nMy dream would be to be able to just extend the native button element, which has a spec defined here ( https://developers.google.com/web/fundamentals/web-components/customelements#extendhtml ) which gets best of both worlds. But, this doesn\u0027t seem like it will be supported anytime soon. \n\nSo since accessibility capabilities are a blocker for using these buttons, I need to figure out what to do here. And I think I have one of two options: \n\n1. Use the approach taken by paper-button and \"convert\" the host element into a button. Then, add the iron-button-state behavior ( https://github.com/PolymerElements/iron-behaviors/blob/master/iron-button-state.html ) on top of this element. This will directly and indirectly add ~400 lines of JavaScript to chops-button to reimplement what the browser provides by default in a native button. However, by styling hsot directly, from a CSS perspective, chops-button would behave as you expect (ie: you could directly set the background color on it and such). Also, iron-button-state does already exist, which means that in theory, this is a drop-in improvement. However, this is adding more dependencies.  \n2. Use the approach taken by vaadin-button ( https://vaadin.com/elements/vaadin-button/html-api ) and nest a native button element. This would get us those sweet accessbility features that browses have by default for free. However, the CSS for the button will be both heavier and less flexible because we\u0027d have to expose mixins and variables to allow users to style buttons to their liking. \n3. Something else I haven\u0027t thought of? (like, for example, as hackish as it sounds, I think it\u0027d be possible to have the host element determine the style for the button then add an invisible native button on top of the host element to get the native button features while keeping styling based on the host element.) \n\nBasically neither of these options seem great to me, and I dug around and really can\u0027t seem to find a better way. But if we had to pick between these two things (or something else), I\u0027d be curious to know which you\u0027d prefer!",
+      "range": {
+        "startLine": 4,
+        "startChar": 2,
+        "endLine": 4,
+        "endChar": 12
+      },
+      "revId": "097b4051b21d357f59e38b4363487043105c2000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99444de7_fdb1669d",
+        "filename": "crdx/chopsui/chops-button.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-02-24T00:37:46Z",
+      "side": 1,
+      "message": "Noting that I wanted to try to make a hover effect that would automatically get a nice result if the user changed the base color of the button but didn\u0027t want to style the hover effect as well. It\u0027s not perfect but largely because CSS for this sort of thing is a bit limited... And partially because manually selected colors will always just look better. \n\nI was half tempted to create a set of predefined button and hover colors that users could choose with attributes, but I think this is a bad path.",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "097b4051b21d357f59e38b4363487043105c2000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
