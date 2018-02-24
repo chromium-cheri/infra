@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "186bb2f5_af200364",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-24T17:59:46Z",
+      "side": 1,
+      "message": "e.g. migration app specifies a CL and pins the base revision too",
+      "parentUuid": "f60b2547_f57a29dc",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "8cfa92d5099975e0d2b7f33028e7e7c77e7be8e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f410df64_0e0999e7",
         "filename": "appengine/cr-buildbucket/proto/build.proto",
         "patchSetId": 3
