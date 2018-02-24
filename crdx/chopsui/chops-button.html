@@ -1,0 +1,59 @@
+<link rel="import" href="../polymer/polymer.html">
+
+<dom-module id="chops-button">
+  <template>
+    <style>
+      :host {
+        -webkit-transition: background, border, filter .3s ease;
+        transition: background, border, filter .3s ease;
+        background: #f8f8f8;
+        border: 1px solid #ccc;
+        margin: 0.25em 4px;
+        padding: 0.5em 16px;
+        cursor: pointer;
+        border-radius: 3px;
+        text-align: center;
+        display: inline-block;
+        user-select: none;
+      }
+      :host(:hover) {
+        filter: brightness(95%);
+        border: 1px solid #888;
+      }
+      :host([disabled]),
+      :host([disabled]:hover) {
+        filter: grayscale(30%);
+        opacity: 0.4;
+        background: #ddd;
+        cursor: default;
+        pointer-events: none;
+      }
+    </style>
+    <slot></slot>
+  </template>
+  <script>
+    'use strict';
+
+    /**
+     * `<chops-button>` displays a styled button component with a few niceties.
+     *
+     * @customElement
+     * @polymer
+     * @demo /demo/chops-button_demo.html
+     */
+    class ChopsButton extends Polymer.Element {
+      static get is() { return 'chops-button'; }
+
+      static get properties() {
+        return {
+          /** Whether the button is available for input or not. */
+          disabled: {
+            type: Boolean,
+            reflectToAttribute: true,
+          },
+        };
+      }
+    }
+    customElements.define(ChopsButton.is, ChopsButton);
+  </script>
+<dom-module>
