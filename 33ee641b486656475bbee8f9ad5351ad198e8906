@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cec1a7a2_738e6fe4",
+        "filename": "appengine/monorail/features/componentlog.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-26T19:51:19Z",
+      "side": 1,
+      "message": "Is the purpose of this handler to log the accepted component predictions? (a new docstring will answer this question for me)",
+      "parentUuid": "f532212b_40f68f6e",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b87c2f4_e35b1349",
         "filename": "appengine/monorail/features/componentpredict.py",
         "patchSetId": 9
@@ -30,6 +48,108 @@
       "writtenOn": "2018-02-26T19:23:19Z",
       "side": 1,
       "message": "doc comment?",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c2d9420_6c841b27",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-26T19:51:19Z",
+      "side": 1,
+      "message": "Since setting up an instance of ml_engine now happens in two places (here and services/spam_svc.py), I think it\u0027d make sense to add a method to ml_helpers to create an instance of ml_engine and return it to save code in both places.",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9640ad56_dc99920a",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-26T19:51:19Z",
+      "side": 1,
+      "message": "Indentation here should match",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63631382_d2be5afc",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-26T19:51:19Z",
+      "side": 1,
+      "message": "Docstring here (esp. with Returns: section)",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6beecff2_ee0134fb",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-26T19:51:19Z",
+      "side": 1,
+      "message": "It\u0027d be cleaner to do `return scores.index(max(scores))` - the docstring can clarify what the return value is supposed to be.",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef57cdd_c2a16fc2",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-26T19:51:19Z",
+      "side": 1,
+      "message": "Docstring here (with Args: \u0026 Returns:)",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c18c79c1_d99febf2",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-26T19:51:19Z",
+      "side": 1,
+      "message": "I think this should be its own settings config value, e.g. `settings.component_ml_bucket`",
       "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +173,40 @@
     },
     {
       "key": {
+        "uuid": "1e647f39_9c191865",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-26T19:51:19Z",
+      "side": 1,
+      "message": "s/oppened/opened/",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d371148d_53ec2cd6",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-26T19:51:19Z",
+      "side": 1,
+      "message": "Since gcs_file talks and walks like a file object, I think you can condense these two lines into:\n\ncomponent_index \u003d json.load(gcs_file)",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd228815_a62e6374",
         "filename": "appengine/monorail/features/componentpredict.py",
         "patchSetId": 9
@@ -64,6 +218,74 @@
       "writtenOn": "2018-02-26T19:23:19Z",
       "side": 1,
       "message": "can probably # TODO: memcache this too.",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05b861a4_cb7eec72",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-26T19:51:19Z",
+      "side": 1,
+      "message": "I think you can eliminate the call to str() by doing:\nwhere\u003d[(\u0027id \u003d %d\u0027,[component_id])]",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fbe6e4a_46b6ead4",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-26T19:51:19Z",
+      "side": 1,
+      "message": "1. This could use a docstring with Args: and Returns: sections\n2. Is there a unit test for this fn?",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fef857e8_e1788427",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-26T19:51:19Z",
+      "side": 1,
+      "message": "Is the component predictor trained from comments but not descriptions? (trying to understand)",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09c76aa6_5ee78baf",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-26T19:51:19Z",
+      "side": 1,
+      "message": "Was this variable declared previously? If not it should have a var (or a const).",
       "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
