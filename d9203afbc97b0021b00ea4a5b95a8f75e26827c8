@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19fd9435_2e8ca9ae",
+        "filename": "appengine/findit/model/wf_try_bot_cache.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-26T22:58:36Z",
+      "side": 0,
+      "message": "These were never used, and we don\u0027t have plans of measuring these through the data store. If at all, these measurements should be streamed to monarch.",
+      "range": {
+        "startLine": 42,
+        "startChar": 76,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "d9203afbc97b0021b00ea4a5b95a8f75e26827c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
