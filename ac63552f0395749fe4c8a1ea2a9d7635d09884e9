@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "77a4f6f3_2425dee2",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-26T23:39:31Z",
+      "side": 1,
+      "message": "Apologies, we spoke offline about this. I was a bit confused by the question, so a bit of context here:\n1. Monorail project id isn\u0027t available directly from BQ data.\n2. The info available explicitly is cq_name and luci project id.\n3. Chromium-try-flakes ran into some issues with parsing the step_name.\n\nGiven this information the real question is how to derive monorail project id, and at which point it should be done. The monorail project id is only needed at bug filing time, so potentially, a cq_name can be stored here instead of the monorail project id. When the time comes to filing a bug, the cq_name can be mapped to a monorail project id.\n\nI don\u0027t think this distinction will have a large impact on how it\u0027s stored. Either way it will be a string stored here, and eventually the string stored there will be used to file a bug on monorail.\n\nimo keeping monorail project id as the info here is unambiguous, since the info is needed for bug filing and probably the best choice as it\u0027s the simplest.",
+      "parentUuid": "0b8f2832_000a8509",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "ac63552f0395749fe4c8a1ea2a9d7635d09884e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e805e6c5_3fd70142",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 5
