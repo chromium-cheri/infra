@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "662a613c_218f4654",
+        "filename": "crdx/chopsui/chops-button.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-26T20:13:19Z",
+      "side": 1,
+      "message": "yikes this is a pretty gnarly issue. I\u0027m reading through the github issue threads on \"is\u003d...\" and extend html.\n\nAt first glance I\u0027d prefer #1, just as a developer trying to use this component.\n\nI don\u0027t have a #3 to offer right now :/",
+      "parentUuid": "55a74b0e_4d01678e",
+      "range": {
+        "startLine": 4,
+        "startChar": 2,
+        "endLine": 4,
+        "endChar": 12
+      },
+      "revId": "097b4051b21d357f59e38b4363487043105c2000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99444de7_fdb1669d",
         "filename": "crdx/chopsui/chops-button.html",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-24T00:37:46Z",
       "side": 1,
       "message": "Noting that I wanted to try to make a hover effect that would automatically get a nice result if the user changed the base color of the button but didn\u0027t want to style the hover effect as well. It\u0027s not perfect but largely because CSS for this sort of thing is a bit limited... And partially because manually selected colors will always just look better. \n\nI was half tempted to create a set of predefined button and hover colors that users could choose with attributes, but I think this is a bad path.",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "097b4051b21d357f59e38b4363487043105c2000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "634b2ff7_a3becd61",
+        "filename": "crdx/chopsui/chops-button.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-26T20:13:19Z",
+      "side": 1,
+      "message": "agree using attributes to control styling isn\u0027t the right path, but it\u0027s good to have easy defaults that look decent for most use cases.",
+      "parentUuid": "99444de7_fdb1669d",
       "range": {
         "startLine": 19,
         "startChar": 6,
