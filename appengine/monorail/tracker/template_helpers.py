@@ -34,7 +34,7 @@ def ParseTemplateRequest(post_data, config):
   labels = post_data.getall('label')
   field_val_strs = collections.defaultdict(list)
   for fd in config.field_defs:
-    field_value_key = 'field_value_%d' % fd.field_id
+    field_value_key = 'custom_%d' % fd.field_id
     if post_data.get(field_value_key):
       field_val_strs[fd.field_id].append(post_data[field_value_key])
 

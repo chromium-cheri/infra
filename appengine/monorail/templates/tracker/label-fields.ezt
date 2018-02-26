@@ -6,11 +6,14 @@
      arg1: the ID prefix for the row divs.
 ]
 
+<input value="[label99]">
+<input value="[bs_label]">
+
 <div id="[arg1]LF_row1" class="nowrap">
  <input type="text" class="labelinput" id="[arg1]label0" size="20" autocomplete="off"
         name="label" value="[label0]">
  <input type="text" class="labelinput" id="[arg1]label1" size="20" autocomplete="off"
-        name="label" value="[label1]">
+        name="label" value="[label99]">
  <input type="text" class="labelinput" id="[arg1]label2" size="20" autocomplete="off"
         name="label" value="[label2]">
 </div>
