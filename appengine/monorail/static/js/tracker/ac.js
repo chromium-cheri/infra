@@ -228,12 +228,11 @@ function ac_keyevent_(event) {
 
   var source = event.target || event.srcElement;
   if (('INPUT' == source.tagName && source.type.match(/^text|email$/i))
-       || 'TEXTAREA' == source.tagName) {
+      || 'TEXTAREA' == source.tagName) {
     var code = GetKeyCode(event);
     var isDown = event.type == 'keydown';
     var isShiftKey = event.shiftKey;
     var storeFound = true;
-
     if ((source !== ac_focusedInput) || (ac_store === null)) {
       ac_focusedInput = source;
       storeFound = false;
@@ -696,7 +695,7 @@ function ac_handleKey_(code, isDown, isShiftKey) {
     }
 
   }
-
+  console.log(ac_focusedInput);
   if (ac_focusedInput) {
     ac_updateCompletionList(show);
   }
