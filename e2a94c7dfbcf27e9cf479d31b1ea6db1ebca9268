@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "46c09464_bc058c45",
+        "filename": "appengine/monorail/templates/tracker/issue-meta-part.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-26T23:20:01Z",
+      "side": 1,
+      "message": "Using #555 is probably easier here given that there is already a style\u003d\"\" attribute.  If you use .greytext, go ahead and make that one be #555.  I don\u0027t think it is used anywhere at the moment.",
+      "parentUuid": "b0ecb1cd_5fb19667",
+      "revId": "e2a94c7dfbcf27e9cf479d31b1ea6db1ebca9268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82c86436_ab6c6b81",
         "filename": "appengine/monorail/templates/tracker/issue-meta-part.ezt",
         "patchSetId": 4
