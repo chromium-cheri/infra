@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "0b8f2832_000a8509",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-26T23:33:15Z",
+      "side": 1,
+      "message": "Not sure luci project is relevant here. This info is stored for the sole purpose of filing bugs. \n\nI think the correct question here is to ask: Are there any step/test combinations that exist for multiple monorail projects?\nI don\u0027t think this is true for any step/tests. If this turns out to be an issue, then project_id can be factored into the uniqueness of a step/test.",
+      "parentUuid": "c466a5ad_dfc24777",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "ac63552f0395749fe4c8a1ea2a9d7635d09884e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e805e6c5_3fd70142",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 5
@@ -117,6 +141,30 @@
       "revId": "ac63552f0395749fe4c8a1ea2a9d7635d09884e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "085c8ddd_f58b15eb",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-26T23:33:15Z",
+      "side": 1,
+      "message": "Marking as resolved.",
+      "parentUuid": "6314ea13_d58d41f4",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 47
+      },
+      "revId": "ac63552f0395749fe4c8a1ea2a9d7635d09884e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

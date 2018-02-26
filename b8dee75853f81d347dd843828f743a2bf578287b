@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "207da018_7237f277",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-26T23:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8bef113_acb3a6ed",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "revId": "b8dee75853f81d347dd843828f743a2bf578287b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d8c5477_bbc9a1dc",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "32905e19_7280c7cf",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-26T23:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d8c5477_bbc9a1dc",
+      "range": {
+        "startLine": 22,
+        "startChar": 24,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "b8dee75853f81d347dd843828f743a2bf578287b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52fc5ed2_efc1d0b0",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2018-02-26T19:05:53Z",
       "side": 1,
       "message": "nit: Monorail/Chromium? (not sure about this one, not a big deal)",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "b8dee75853f81d347dd843828f743a2bf578287b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2890e02f_9ba954c2",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-26T23:33:15Z",
+      "side": 1,
+      "message": "https://bugs.chromium.org/p/chromium/issues/list\n\nthe monorail project id for Chromium is chromium.",
+      "parentUuid": "52fc5ed2_efc1d0b0",
       "range": {
         "startLine": 25,
         "startChar": 18,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d9a2aa27_5f8c42c6",
+        "filename": "appengine/findit/model/flake/detection/flake_issue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-26T23:33:15Z",
+      "side": 1,
+      "message": "Since the issue_id is not guaranteed to be numeric IIRC. The actual api returns a string, so I modeled that here.",
+      "parentUuid": "7d77ad94_0ec68035",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 17
+      },
+      "revId": "b8dee75853f81d347dd843828f743a2bf578287b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27f8b7c3_f9a805a3",
         "filename": "appengine/findit/model/flake/detection/flake_issue.py",
         "patchSetId": 7
@@ -114,6 +210,30 @@
       "revId": "b8dee75853f81d347dd843828f743a2bf578287b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef9fad00_b1f4c2f9",
+        "filename": "appengine/findit/model/flake/detection/flake_issue.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-26T23:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27f8b7c3_f9a805a3",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "b8dee75853f81d347dd843828f743a2bf578287b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "9b9da8b5_0a95ca67",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-26T23:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26266bd3_30419ba9",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 53
+      },
+      "revId": "b8dee75853f81d347dd843828f743a2bf578287b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26171be8_ad65d302",
         "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
         "patchSetId": 7
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "2cda2f95_941aa5d8",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-26T23:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26171be8_ad65d302",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "b8dee75853f81d347dd843828f743a2bf578287b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d0acaa4_0bb700c3",
         "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
         "patchSetId": 7
@@ -183,6 +351,30 @@
       "revId": "b8dee75853f81d347dd843828f743a2bf578287b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4987729_7b830324",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-26T23:33:15Z",
+      "side": 1,
+      "message": "eventually build_number will be removed, I think. As well as others that can be derived from build_id. I thought that it was an encoding of master/builder, but not 100% sure how to do that atm.",
+      "parentUuid": "8d0acaa4_0bb700c3",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 46
+      },
+      "revId": "b8dee75853f81d347dd843828f743a2bf578287b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
