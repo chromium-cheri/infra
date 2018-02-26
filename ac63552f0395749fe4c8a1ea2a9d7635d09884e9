@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c466a5ad_dfc24777",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-26T21:43:25Z",
+      "side": 1,
+      "message": "As the project id is to file a bug on Monorail, is it possible for multiple different Luci projects to use the same Monorail project? I doubt about it, but it might be safer to double check.\n\nAs mentioned in the other comment, there are multiple concepts of project: Luci (nodir@), Gerrit/Gitiles (agable@), CQ(tandrii@), Monorail(jrobbin@), etc. It might worth considering which one is the best fit here.",
+      "parentUuid": "24b4b33b_5564c218",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "ac63552f0395749fe4c8a1ea2a9d7635d09884e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e805e6c5_3fd70142",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 5
