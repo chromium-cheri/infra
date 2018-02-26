@@ -52,6 +52,24 @@
       "revId": "4a27528d355e6ec40273abce0ad135a045569bc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "521ed4ec_a6c30015",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-26T18:01:30Z",
+      "side": 1,
+      "message": "yeah, only having those used is fine. but since it\u0027s not type, I don\u0027t mind much inlining either, since these values will *never* change.",
+      "parentUuid": "15e5fdd8_58690510",
+      "revId": "4a27528d355e6ec40273abce0ad135a045569bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
