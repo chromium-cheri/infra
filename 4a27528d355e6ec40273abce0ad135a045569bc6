@@ -16,6 +16,24 @@
       "revId": "4a27528d355e6ec40273abce0ad135a045569bc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1337ed47_10c28ede",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-02-26T14:44:00Z",
+      "side": 1,
+      "message": "You are missing status T. It\u0027s vaguely described at https://git-scm.com/docs/git-diff-files\n\n\"have their type (i.e. regular file, symlink, submodule, …​) changed (T)\"",
+      "parentUuid": "f83dac0e_95d717e4",
+      "revId": "4a27528d355e6ec40273abce0ad135a045569bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
