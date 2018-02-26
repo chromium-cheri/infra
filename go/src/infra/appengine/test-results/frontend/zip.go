@@ -6,6 +6,7 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
+	"io"
 	"io/ioutil"
 	"net/http"
 	"strings"
@@ -308,6 +309,44 @@ func unexpected(expected, actual []string) []string {
 	return ret
 }
 
+type streamingGSReader struct {
+	cl    gs.Client
+	path  gs.Path
+	c     context.Context
+	cache map[int64][]byte
+}
+
+func (s *streamingGSReader) ReadAt(p []byte, off int64) (n int, err error) {
+	if len(p) > megabyte*16 {
+		panic(fmt.Sprintf("bad size %v", len(p)))
+	}
+
+	var found []byte
+	for offset, dat := range s.cache {
+		if offset <= off && offset+int64(len(dat)) >= off+int64(len(p)) {
+			relativeOff := off - offset
+			found = dat[relativeOff : relativeOff+int64(len(p))]
+		}
+	}
+	if len(found) == 0 {
+		logging.Warningf(s.c, "caching read for %v %v", len(p), off)
+		r, err := s.cl.NewReader(s.path, off, megabyte*15)
+		if err != nil && err != storage.ErrObjectNotExist {
+			return 0, fmt.Errorf("while creating reader: %v", err)
+		}
+		if err == storage.ErrObjectNotExist {
+			return 0, nil
+		}
+		readBytes, err := ioutil.ReadAll(r)
+		if err != nil {
+			return 0, fmt.Errorf("while reading bytes: %v", err)
+		}
+		found = readBytes
+		s.cache[off] = readBytes
+	}
+	return copy(p, found), nil
+}
+
 var readZipFile = func(c context.Context, gsPath gs.Path) (*zip.Reader, error) {
 	transport, err := auth.GetRPCTransport(c, auth.NoAuth)
 	if err != nil {
@@ -321,29 +360,52 @@ var readZipFile = func(c context.Context, gsPath gs.Path) (*zip.Reader, error) {
 
 	var offset int64
 	allBytes := []byte{}
-	for {
-		cloudReader, err := cl.NewReader(gsPath, offset, chunkSize)
-		if err != nil && err != storage.ErrObjectNotExist {
-			return nil, fmt.Errorf("while creating reader: %v", err)
-		}
-		if err == storage.ErrObjectNotExist {
-			return nil, nil
-		}
 
-		readBytes, err := ioutil.ReadAll(cloudReader)
-		if err != nil {
-			return nil, fmt.Errorf("while reading bytes: %v", err)
-		}
+	// Get total size
+	attrs, err := cl.Attrs(gsPath)
+	if err != nil && err != storage.ErrObjectNotExist {
+		return nil, fmt.Errorf("while reading file size: %v", err)
+	}
+	if err == storage.ErrObjectNotExist {
+		return nil, nil
+	}
+	totalSize := attrs.Size
+	logging.Warningf(c, "size %v", totalSize)
 
-		allBytes = append(allBytes, readBytes...)
-		offset += int64(len(readBytes))
-		if len(readBytes) < chunkSize {
-			break
+	var reader io.ReaderAt
+
+	if totalSize > 500*megabyte {
+		logging.Warningf(c, "oh shit big file")
+		reader = &streamingGSReader{
+			cl:    cl,
+			path:  gsPath,
+			c:     c,
+			cache: map[int64][]byte{},
 		}
+	} else {
+		for {
+			cloudReader, err := cl.NewReader(gsPath, offset, chunkSize)
+			if err != nil && err != storage.ErrObjectNotExist {
+				return nil, fmt.Errorf("while creating reader: %v", err)
+			}
+			if err == storage.ErrObjectNotExist {
+				return nil, nil
+			}
+			readBytes, err := ioutil.ReadAll(cloudReader)
+			if err != nil {
+				return nil, fmt.Errorf("while reading bytes: %v", err)
+			}
+
+			allBytes = append(allBytes, readBytes...)
+			offset += int64(len(readBytes))
+			if len(readBytes) < chunkSize {
+				break
+			}
+		}
+		reader = bytes.NewReader(allBytes)
 	}
 
-	bytesReader := bytes.NewReader(allBytes)
-	zr, err := zip.NewReader(bytesReader, int64(len(allBytes)))
+	zr, err := zip.NewReader(reader, totalSize)
 	if err != nil {
 		return nil, fmt.Errorf("while creating zip reader: %v", err)
 	}
