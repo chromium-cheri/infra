@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16913d60_128f51b3",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-26T23:12:09Z",
+      "side": 1,
+      "message": "As the notification is per ruleset and the violation here is for the whole commit which might violate 2+ rulesets, is it expected to send an email for all the violations?\n\nThis seems OK for release branches before we enable 2+ rulesets for the same repo references. But a TODO with a bug seems appropriate.",
+      "range": {
+        "startLine": 40,
+        "startChar": 20,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "8b95c7e1c5c852735593ae7028e53275ac1ab663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "938ec342_72fd531f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-26T23:12:09Z",
+      "side": 1,
+      "message": "inline?",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "8b95c7e1c5c852735593ae7028e53275ac1ab663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14a39f1f_3ef1d344",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-26T23:12:09Z",
+      "side": 1,
+      "message": "Could we use dummy email address instead?",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 49
+      },
+      "revId": "8b95c7e1c5c852735593ae7028e53275ac1ab663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
