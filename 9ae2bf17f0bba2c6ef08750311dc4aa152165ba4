@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "080ecf3e_5966d3d0",
+        "filename": "appengine/findit/services/flake_detection/detection_filing_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-26T19:14:24Z",
+      "side": 1,
+      "message": "nit: using \u003e makes it sound like \"exceeded\" rather than \"reached\", how about use \u003e\u003d or change the name?",
+      "range": {
+        "startLine": 34,
+        "startChar": 30,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "9ae2bf17f0bba2c6ef08750311dc4aa152165ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4159c1e4_e6637309",
+        "filename": "appengine/findit/services/flake_detection/detection_filing_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-26T19:14:24Z",
+      "side": 1,
+      "message": "nit: probably not necessary to include these values here as they\u0027re in the constant above which you\u0027ve marked as needing to be configurable, which will invalidate these comments. I think it\u0027s fine just to omit them from here.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 55
+      },
+      "revId": "9ae2bf17f0bba2c6ef08750311dc4aa152165ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
