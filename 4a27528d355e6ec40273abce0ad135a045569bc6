@@ -70,6 +70,24 @@
       "revId": "4a27528d355e6ec40273abce0ad135a045569bc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32de5e91_397333e9",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-02-26T20:36:40Z",
+      "side": 1,
+      "message": "That\u0027s true. I think I like having constants though, so I clarified the comment and kept a list of constants.",
+      "parentUuid": "521ed4ec_a6c30015",
+      "revId": "4a27528d355e6ec40273abce0ad135a045569bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
