@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba39124e_00dc8f33",
+        "filename": "appengine/findit/services/test/git_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-26T22:11:07Z",
+      "side": 1,
+      "message": "This test is exactly the same as the one above it. And the test coverage is not 100% anymore for git.py. Could you make a quick fix for this?",
+      "revId": "0b8e38aef3b2782d58ac6f3c8338dd6e634356a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
