@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "05623fcd_62b73ddc",
+        "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-02-26T23:06:06Z",
+      "side": 1,
+      "message": "Removed this, it was a debugging aid.",
+      "parentUuid": "da112a70_647b8a67",
+      "range": {
+        "startLine": 373,
+        "startChar": 9,
+        "endLine": 373,
+        "endChar": 17
+      },
+      "revId": "25be257c3f4998863daed104985a43aa71827645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6d4611d_10c81ffa",
         "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "25be257c3f4998863daed104985a43aa71827645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "338007d4_618fbeab",
+        "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-02-26T23:06:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c6d4611d_10c81ffa",
+      "range": {
+        "startLine": 378,
+        "startChar": 23,
+        "endLine": 378,
+        "endChar": 39
+      },
+      "revId": "25be257c3f4998863daed104985a43aa71827645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
