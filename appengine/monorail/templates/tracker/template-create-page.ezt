@@ -68,7 +68,7 @@
   <tr>
     <th>Components:</th>
     <td>
-       <input type="text" name="components" size="75" class="acob" value=""
+       <input type="text" name="components" size="75" class="acob"
               autocomplete="off" value="[initial_components]">
       <span id="fieldnamefeedback" class="fielderror" style="margin-left:1em">
           [if-any errors.components][errors.components][end]
@@ -121,3 +121,8 @@
 
 </table>
 </form>
+
+
+[include "../framework/footer-script.ezt"]
+
+[include "../framework/master-footer.ezt"]

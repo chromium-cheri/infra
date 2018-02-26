@@ -71,6 +71,8 @@ class TemplateCreate(servlet.Servlet):
         'initial_component_required': ezt.boolean(False),
         'initial_admins': '',
         'fields': field_views,
+        'label99': 'first',
+        'bs_label': 'hey',
         }
 
   def ProcessFormData(self, mr, post_data):
@@ -121,6 +123,8 @@ class TemplateCreate(servlet.Servlet):
                                            fd_id_to_fvs[fd.field_id], {})
           for fd in config.field_defs if not fd.is_deleted]
 
+      labels = {'label3': 'blah blah', 'label1': 'hahahah'}
+
       self.PleaseCorrect(
           mr,
           initial_members_only=ezt.boolean(parsed.members_only),
@@ -132,10 +136,12 @@ class TemplateCreate(servlet.Servlet):
           initial_owner=parsed.owner_str,
           initial_owner_defaults_to_member=ezt.boolean(
               parsed.owner_defaults_to_member),
-          initial_components=','.join(parsed.component_paths),
+          initial_components=', '.join(parsed.component_paths),
           initial_component_required=ezt.boolean(parsed.component_required),
           initial_admins=admin_str,
-          fields=field_views
+          fields=field_views,
+          label0='sldfkjsdlfkj',
+          **labels
       )
       return
 

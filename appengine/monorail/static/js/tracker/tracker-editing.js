@@ -198,6 +198,7 @@ function TKR_setFieldIDs(fieldIDs) {
  * @param {Element} widget The list widget containing the list of templates.
  */
 function TKR_selectTemplate(widget) {
+  console.log('HEY WTF');
   TKR_showHidden($('edit_panel'));
   TKR_currentTemplateIndex = widget.value;
   $(TKR_CURRENT_TEMPLATE_INDEX_ID).value = TKR_currentTemplateIndex;
@@ -465,6 +466,7 @@ function TKR_makeDefined(el) {
  * Called when the user has edited the text of a issue template.
  */
 function TKR_saveTemplate() {
+  console.log('HEY WHY THE FUCK');
   if (TKR_currentTemplateIndex) {
     $('members_only_' + TKR_currentTemplateIndex).value =
         $(TKR_PROMPT_MEMBERS_ONLY_CHECKBOX_ID).checked ? 'yes' : '';
