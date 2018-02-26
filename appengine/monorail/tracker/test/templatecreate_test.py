@@ -96,8 +96,8 @@ class TemplateCreateTest(unittest.TestCase):
       status=['Accepted'],
       owner=['someone@world.com'],
       label=['label-One', 'label-Two'],
-      field_value_1=['NO'],
-      field_value_2=['MOOD'],
+      custom_1=['NO'],
+      custom_2=['MOOD'],
       components=['hey, hey2,he3'],
       component_required=['yes'],
       owner_defaults_to_memeber=['no']
@@ -143,7 +143,7 @@ class TemplateCreateTest(unittest.TestCase):
         content=['HEY WHY'],
         status=['Accepted'],
         label=['label-One', 'label-Two'],
-        field_value_1=['NO'],
+        custom_1=['NO'],
         component_required=['yes'],
         owner_defaults_to_memeber=['no'])
 
