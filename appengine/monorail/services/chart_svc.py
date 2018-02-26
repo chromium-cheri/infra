@@ -1,0 +1,115 @@
+# Copyright 2018 The Chromium Authors. All rights reserved.
+# Use of this source code is govered by a BSD-style
+# license that can be found in the LICENSE file or at
+# https://developers.google.com/open-source/licenses/bsd
+
+"""A service for querying data for charts.
+
+Functions for querying the IssueSnapshot table and associated join tables.
+"""
+
+from framework import sql
+from search import search_helpers
+
+
+ISSUESNAPSHOT_TABLE_NAME = 'IssueSnapshot'
+LABELDEF_TABLE_NAME = 'LabelDef'
+
+LABELDEF_COLS = ['id', 'project_id', 'label', 'rank', 'docstring',
+  'deprecated']
+
+
+class ChartService(object):
+  """Class for querying chart data."""
+
+  def __init__(self):
+    self.issuesnapshot_tbl = sql.SQLTableManager(ISSUESNAPSHOT_TABLE_NAME)
+    self.labeldef_tbl = sql.SQLTableManager(LABELDEF_TABLE_NAME)
+
+  def QueryIssueSnapshots(self, cnxn, config_svc, unixtime, bucketby,
+                          effective_ids, project, perms, label_prefix=None):
+    """Queries historical issue counts grouped by label or component.
+
+    Args:
+      cnxn: A MonorailConnection instance.
+      config_svc: A ConfigService instance.
+      unixtime: An integer representing the Unix time in seconds.
+      bucketby: Which dimension to group by. Either 'label' or 'component'.
+      effective_ids: The effective User IDs associated with the current user.
+      project: A project object representing the current project.
+      perms: A permissions object associated with the current user.
+    Returns:
+      A list of doubles with values:
+        (label or component name,
+         number of occurrences for the given timestamp)
+    """
+    eff_ids_strs = [str(eid) for eid in effective_ids]
+
+
+    restricted_label_ids = search_helpers.GetPersonalAtRiskLabelIDs(
+      cnxn, config_svc, effective_ids, project, perms)
+
+    left_joins = [
+      ('Issue ON IssueSnapshot.issue_id = Issue.id', []),
+      ('IssueSnapshot2Cc AS Is2cc'
+       ' ON IssueSnapshot.id = Is2cc.issuesnapshot_id'
+       ' AND Is2cc.cc_id IN (%s)' % sql.PlaceHolders(effective_ids),
+       eff_ids_strs),
+      (('IssueSnapshot2Label AS Forbidden_label'
+        ' ON IssueSnapshot.id = Forbidden_label.issuesnapshot_id'
+        ' AND Forbidden_label.label_id IN (%s)' % (
+          sql.PlaceHolders(restricted_label_ids)
+      )), [str(x) for x in restricted_label_ids]),
+    ]
+
+    # TODO(jeffcarp, monorail:3534): Add support for user's query params.
+    # TODO(jeffcarp): Handle case where there are issues with no labels.
+    where = [
+      ('IssueSnapshot.period_start <= %s', [unixtime]),
+      ('IssueSnapshot.period_end > %s', [unixtime]),
+      ('IssueSnapshot.project_id = %s', [project.project_id]),
+      ('IssueSnapshot.is_open = %s', [1]),
+      ('Issue.is_spam = %s', [0]),
+      ('Issue.is_deleted = %s', [0]),
+      ((
+        '(IssueSnapshot.reporter_id IN (%s) '
+        'OR IssueSnapshot.owner_id IN (%s) '
+        'OR Is2cc.cc_id IS NOT NULL '
+        'OR Forbidden_label.label_id IS NULL)'
+      ) % (sql.PlaceHolders(effective_ids), sql.PlaceHolders(effective_ids)),
+        eff_ids_strs + eff_ids_strs
+      ),
+    ]
+
+    if bucketby == 'component':
+      cols = ['Comp.path', 'COUNT(Comp.id)']
+      left_joins.extend([
+        (('IssueSnapshot2Component AS Is2c ON'
+          ' Is2c.issuesnapshot_id = IssueSnapshot.id'), []),
+        ('ComponentDef AS Comp ON Comp.id = Is2c.component_id', []),
+      ])
+      group_by = ['Comp.path']
+    elif bucketby == 'label':
+      cols = ['Lab.label', 'COUNT(Lab.id)']
+      left_joins.extend([
+        (('IssueSnapshot2Label AS Is2l'
+          ' ON Is2l.issuesnapshot_id = IssueSnapshot.id'), []),
+        ('LabelDef AS Lab ON Lab.id = Is2l.label_id', []),
+      ])
+
+      if not label_prefix:
+        raise ValueError('`label_prefix` required when grouping by label.')
+
+      where.append(('Lab.label LIKE "%s%%"', [label_prefix]))
+      group_by = ['Lab.label']
+    else:
+      raise ValueError('`bucketby` must be in (component, label)')
+
+    result = self.issuesnapshot_tbl.Select(
+      cnxn,
+      cols=cols,
+      left_joins=left_joins,
+      where=where,
+      group_by=group_by)
+
+    return result
