@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f532212b_40f68f6e",
+        "filename": "appengine/monorail/features/componentlog.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-26T19:23:19Z",
+      "side": 1,
+      "message": "needs doc comment?",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b87c2f4_e35b1349",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-26T19:23:19Z",
+      "side": 1,
+      "message": "doc comment?",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "969df8ef_033e0617",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-26T19:23:19Z",
+      "side": 1,
+      "message": "should at least add a # TODO: memcache the index file so we don\u0027t hit gcs on every request",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd228815_a62e6374",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-26T19:23:19Z",
+      "side": 1,
+      "message": "can probably # TODO: memcache this too.",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
