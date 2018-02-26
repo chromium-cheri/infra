@@ -9,6 +9,7 @@ STAGING_APPID := "findit-for-me-staging"
 # Should come with infra repository, if this step fails run
 # ...$ gclient sync
 PROTOC := "../../cipd/protoc"
+CIPD_BIN := "../../cipd/bin"
 MODULES := default waterfall-frontend waterfall-backend
 LOCAL_VERSION := `$(INFRAPYTHON) $(GAE_PY) version`
 LOCAL_HASH := `git rev-parse --short HEAD`
@@ -122,8 +123,7 @@ BOWER := $(shell command -v bower 2> /dev/null)
 
 polymer-install: clean
 ifndef NPM
-	@echo "Please install npm with " \
-	      "\`sudo apt-get install nodejs-legacy npm\`" && false
+	@echo "Please add ../../cipd/bin to the PATH in .bashrc" && false
 endif
 ifndef BOWER
 	npm install -g bower

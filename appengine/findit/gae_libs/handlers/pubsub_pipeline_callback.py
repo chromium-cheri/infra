@@ -10,6 +10,7 @@ import logging
 from gae_libs import token
 from gae_libs.handlers.base_handler import BaseHandler
 from gae_libs.handlers.base_handler import Permission
+from gae_libs.http import auth_util
 from gae_libs.pipelines import AsynchronousPipeline
 
 
@@ -23,7 +24,7 @@ class PubSubPipelineCallback(BaseHandler):
   callback.
   """
 
-  PERMISSION_LEVEL = Permission.ADMIN
+  PERMISSION_LEVEL = Permission.ANYONE  # Proected with login:admin.
   auth_scope = None  # The auth token scope for the PubSub message.
   user_id = None  # The user who pushed the PubSub message.
 
