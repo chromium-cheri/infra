@@ -22,6 +22,30 @@
       "revId": "89eaf63b2de8a9d0dbcf61472a17322745930224",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59004d67_a40a0626",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-26T19:18:12Z",
+      "side": 1,
+      "message": "we always rebase.\n\ni talked to tandrii@ offline: with a high rate of commits, such as in Chromium, not rebasing means there is a *very* high chance that the patchset will be applied to something old. If that old is problematic, we\u0027d effectively make users of all patchsets created on top of [bad_commit..good_commit) to manually click Rebase button. Gerrit team specifically asked to avoid clicking Rebase button too many times because it creates a new ref for them, they wouldn\u0027t sustain the load.\n\nWe transparently rebase when landing a CL. Not transparently rebasing when verifying the CL (in the build) would be inconsistent.",
+      "parentUuid": "ed003ac8_ce051903",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "89eaf63b2de8a9d0dbcf61472a17322745930224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
