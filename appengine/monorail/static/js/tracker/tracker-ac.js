@@ -1125,6 +1125,9 @@ function TKR_gotIssueOptionsFeed(xhr) {
       indMemerDefs.push(member);
     }
   }
+  console.log(json_data.labels);
+  console.log(json_data.components);
+  console.log(json_data.members);
   TKR_setUpHotlistsStore(json_data.hotlists);
   TKR_setUpStatusStore(json_data.open, json_data.closed);
   TKR_setUpSearchStore(

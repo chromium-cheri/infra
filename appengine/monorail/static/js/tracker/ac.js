@@ -135,7 +135,7 @@ function _ac_install() {
  * @param storeConstructor a function like
  *   _AC_Store myStoreConstructor(HtmlInputElement|HtmlTextArea, Event)
  */
-function _ac_register(storeConstructor) {
+function _ac_register(storeConstructor) {console.log(storeConstructor);
   // check that not already registered
   for (var i = ac_storeConstructors.length; --i >= 0;) {
     if (ac_storeConstructors[i] === storeConstructor) { return; }
@@ -228,17 +228,20 @@ function ac_keyevent_(event) {
 
   var source = event.target || event.srcElement;
   if (('INPUT' == source.tagName && source.type.match(/^text|email$/i))
-       || 'TEXTAREA' == source.tagName) {
+      || 'TEXTAREA' == source.tagName) {
     var code = GetKeyCode(event);
     var isDown = event.type == 'keydown';
     var isShiftKey = event.shiftKey;
     var storeFound = true;
-
     if ((source !== ac_focusedInput) || (ac_store === null)) {
       ac_focusedInput = source;
       storeFound = false;
       if (ENTER_KEYCODE !== code && ESC_KEYCODE !== code) {
         for (var i = 0; i < ac_storeConstructors.length; ++i) {
+	  console.log('store');
+	  console.log(ac_storeConstructors);
+	  console.log(source);
+	  console.log(event);
           var store = (ac_storeConstructors[i])(source, event);
           if (store) {
             ac_store = store;
@@ -248,7 +251,7 @@ function ac_keyevent_(event) {
             break;
           }
         }
-
+	console.log(storeFound);
         // There exists an odd condition where an edit box with autocomplete
         // attached can be removed from the DOM without blur being called
         // In which case we are left with a store around that will try to
@@ -636,7 +639,7 @@ var ac_max_options = 100;
  * element, performing substitutions, etc.
  * @private
  */
-function ac_handleKey_(code, isDown, isShiftKey) {
+function ac_handleKey_(code, isDown, isShiftKey) {console.log('reached handlekye');
   // check completions
   ac_checkCompletions();
   var show = true;
@@ -696,8 +699,8 @@ function ac_handleKey_(code, isDown, isShiftKey) {
     }
 
   }
-
-  if (ac_focusedInput) {
+  console.log(ac_focusedInput); console.log('lskdfj');
+  if (ac_focusedInput) {console.log('ac_handleyKey');
     ac_updateCompletionList(show);
   }
 }
@@ -713,12 +716,12 @@ function _ac_select(optionIndex) {
   }
 
   // check completions
-  ac_checkCompletions();
+  ac_checkCompletions(); console.log('select');
   ac_updateCompletionList(true);
 }
 
 function _ac_mouseover(optionIndex) {
-  ac_selected = optionIndex;
+  ac_selected = optionIndex; console.log('mouseover');
   ac_updateCompletionList(true);
 }
 
@@ -806,6 +809,7 @@ function ac_checkCompletions() {
  */
 function ac_updateCompletionList(show) {
   var clist = document.getElementById('ac-list');
+  console.log(show);
   if (show && ac_completions && ac_completions.length) {
     if (!clist) {
       clist = document.createElement('DIV');
