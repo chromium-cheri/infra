@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "1bf046fe_3a10263d",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-27T00:01:41Z",
+      "side": 1,
+      "message": "Cool, thanks for sorting all this out!\n\nThe project id serves more than just filing a bug on monorail. It also serves a 2nd purpose to distinguish flakes in different projects like chromium/webrtc/etc.\n\nAs you also mentioned offline that Monorail project id could serve the 2nd purpose, the approach sgtm.",
+      "parentUuid": "77a4f6f3_2425dee2",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "ac63552f0395749fe4c8a1ea2a9d7635d09884e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e805e6c5_3fd70142",
         "filename": "appengine/findit/model/flake/detection/flake.py",
         "patchSetId": 5
