@@ -65,6 +65,8 @@ class TestBigQueryHelper(unittest.TestCase):
     with self.assertRaises(helper.BigQueryInsertError):
       helper.send_rows(self.bq_client, self.dataset_id, self.table_id, rows)
 
+  maxDiff=None
+
   def test_message_to_dict(self):
     struct0 = struct_pb2.Struct()
     struct0['a'] = 0
@@ -110,13 +112,13 @@ class TestBigQueryHelper(unittest.TestCase):
       'str': u'a',
       'strs': [u'a', u'b'],
 
-      'num': 1,
-      'nums': [0, 1, 2],
+      'num': 1L,
+      'nums': [0L, 1L, 2L],
 
-      'nested': {'num': 1L, 'str': 'a'},
+      'nested': {'num': 1L, 'str': u'a'},
       'nesteds': [
-        {'num': 1L, 'str': 'a'},
-        {'num': 2L, 'str': 'b'},
+        {'num': 1L, 'str': u'a'},
+        {'num': 2L, 'str': u'b'},
       ],
 
       # empty messages are omitted
@@ -130,7 +132,7 @@ class TestBigQueryHelper(unittest.TestCase):
       'timestamp': dt0.isoformat(),
       'timestamps': [dt0.isoformat(), dt1.isoformat()],
 
-      'repeated_container': {'nums': [1, 2]},
+      'repeated_container': {'nums': [1L, 2L]},
     }
     self.assertEqual(row, expected)
 
