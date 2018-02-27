@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8251b806_50a3ba60",
+        "filename": "infra/services/gsubtreed/gsubtreed.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-02-27T05:41:17Z",
+      "side": 1,
+      "message": "I think that these 3 lines are the only thing which should be skipped on a dry_run.\n\nSetting the subtree repo to \u0027dry_run\u0027 mode will cause ~nothing to happen, IIRC.",
+      "range": {
+        "startLine": 235,
+        "startChar": 6,
+        "endLine": 235,
+        "endChar": 12
+      },
+      "revId": "5dc801511b6f61c4d5c5cf393e85f82ca6a95290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
