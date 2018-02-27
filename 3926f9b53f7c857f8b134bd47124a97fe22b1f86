@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75eb1949_3551e205",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-27T23:38:18Z",
+      "side": 1,
+      "message": "super nit: how about \"A test flakes by first failing multiple times before passing.\"",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 58
+      },
+      "revId": "3926f9b53f7c857f8b134bd47124a97fe22b1f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "548cc86e_eb2950c6",
+        "filename": "appengine/findit/model/flake/detection/test/flake_issue_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-27T23:38:18Z",
+      "side": 1,
+      "message": "nit: in some of these files you have that extra empty line before the first import which I kind of like (though I don\u0027t think the formatter cares much about this). How about adding one from now on for new files?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 15
+      },
+      "revId": "3926f9b53f7c857f8b134bd47124a97fe22b1f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
