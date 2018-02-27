@@ -199,21 +199,7 @@ class AdminTemplates(IssueAdminBase):
     Returns:
       Dict of values used by EZT for rendering the page.
     """
-    page_data = super(AdminTemplates, self).GatherPageData(mr)
-    config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
-    field_views = [
-        tracker_views.MakeFieldValueView(fd, config, [], [], [], {})
-        # TODO(jrobbins): field-level view restrictions, display options
-        for fd in config.field_defs
-        if not fd.is_deleted]
-
-    user_is_project_member = framework_bizobj.UserIsInProject(
-        mr.project, mr.auth.effective_ids)
-    page_data.update({
-        'fields': field_views,
-        'user_is_project_member': ezt.boolean(user_is_project_member),
-        })
-    return page_data
+    return super(AdminTemplates, self).GatherPageData(mr)
 
   def ProcessSubtabForm(self, post_data, mr):
     """Process changes to new issue templates.
