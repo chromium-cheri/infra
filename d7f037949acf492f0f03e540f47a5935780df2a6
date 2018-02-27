@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db41fc81_f56ffe38",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-27T18:29:59Z",
+      "side": 1,
+      "message": "nit: 2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "d7f037949acf492f0f03e540f47a5935780df2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4110642e_04a1fae6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-27T18:29:59Z",
+      "side": 1,
+      "message": "nit: add a space or new line after the \u0027!\u0027 so that the next sentence is separated.",
+      "range": {
+        "startLine": 34,
+        "startChar": 99,
+        "endLine": 34,
+        "endChar": 102
+      },
+      "revId": "d7f037949acf492f0f03e540f47a5935780df2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a34d719_486dc1b1",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-27T18:29:59Z",
+      "side": 1,
+      "message": "nit: There\u0027s no need for \"No.\" I think it\u0027s clear that the commit hash corresponds to the revision, I\u0027d just say \u0027Revision %s was merged...\u0027",
+      "range": {
+        "startLine": 34,
+        "startChar": 41,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "d7f037949acf492f0f03e540f47a5935780df2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b41b610_4f225fb8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-27T18:29:59Z",
+      "side": 1,
+      "message": "I wonder if we should just continue to the next bug instead of failing immediately.\n\nE.g. If the line is `Bug: b/12345678, 802030` and bug 802030 actually does have the approval label, we would fail incorrectly, no?.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "d7f037949acf492f0f03e540f47a5935780df2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72e188bc_cbdc824d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-27T18:29:59Z",
+      "side": 1,
+      "message": "nit: same here.",
+      "range": {
+        "startLine": 42,
+        "startChar": 42,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "d7f037949acf492f0f03e540f47a5935780df2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84bbe53d_5da1f152",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/merge_approval_rules_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-27T18:29:59Z",
+      "side": 1,
+      "message": "I would also check that the message contains the information that we want (at least the Revision hash).",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 51
+      },
+      "revId": "d7f037949acf492f0f03e540f47a5935780df2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d86f449_55be9048",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-27T18:29:59Z",
+      "side": 1,
+      "message": "Just add a comment that this is only intended for release branches.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "d7f037949acf492f0f03e540f47a5935780df2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
