@@ -110,13 +110,13 @@ class TestBigQueryHelper(unittest.TestCase):
       'str': u'a',
       'strs': [u'a', u'b'],
 
-      'num': 1,
-      'nums': [0, 1, 2],
+      'num': 1L,
+      'nums': [0L, 1L, 2L],
 
-      'nested': {'num': 1L, 'str': 'a'},
+      'nested': {'num': 1L, 'str': u'a'},
       'nesteds': [
-        {'num': 1L, 'str': 'a'},
-        {'num': 2L, 'str': 'b'},
+        {'num': 1L, 'str': u'a'},
+        {'num': 2L, 'str': u'b'},
       ],
 
       # empty messages are omitted
@@ -124,13 +124,13 @@ class TestBigQueryHelper(unittest.TestCase):
       'e': 'E1',
       'es': ['E0', 'E2'],
 
-      'struct': '{\n  "a": 0\n}',
-      'structs': ['{\n  "a": 0\n}', '{\n  "a": 1\n}'],
+      'struct': '{\n  "a": 0.0\n}',
+      'structs': ['{\n  "a": 0.0\n}', '{\n  "a": 1.0\n}'],
 
       'timestamp': dt0.isoformat(),
       'timestamps': [dt0.isoformat(), dt1.isoformat()],
 
-      'repeated_container': {'nums': [1, 2]},
+      'repeated_container': {'nums': [1L, 2L]},
     }
     self.assertEqual(row, expected)
 
