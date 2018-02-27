@@ -109,18 +109,12 @@ func compare(groups []*group, minCorrectnessGroups int, currentStatus storage.Mi
 		}
 	}
 
-	correctnessGroups := comp.CorrectnessGroups()
-	if correctnessGroups == 0 || correctnessGroups < minCorrectnessGroups {
-		comp.Status = storage.StatusInsufficientData
-		comp.StatusReason = ("Insufficient LUCI and Buildbot builds that " +
-			"share same patchsets and can be used for correctness estimation")
-		return comp
-	}
 	if avgBuildbotTimeSecs == 0.0 {
 		comp.Status = storage.StatusInsufficientData
 		comp.StatusReason = "Buildbot avg duration is 0"
 		return comp
 	}
+	correctnessGroups := comp.CorrectnessGroups()
 	badGroups := len(comp.FalseSuccesses) + len(comp.FalseFailures)
 	comp.Correctness = 1.0 - float64(badGroups)/float64(correctnessGroups)
 
@@ -133,6 +127,11 @@ func compare(groups []*group, minCorrectnessGroups int, currentStatus storage.Mi
 	comp.InfraHealth = 1.0 - float64(len(comp.LUCIOnlyInfraFailures))/float64(comp.TotalGroups)
 
 	switch {
+	case correctnessGroups == 0 || correctnessGroups < minCorrectnessGroups:
+		// Collect available data but indicate low confidence.
+		comp.Status = storage.StatusInsufficientData
+		comp.StatusReason = ("Insufficient LUCI and Buildbot builds that " +
+			"share same patchsets and can be used for correctness estimation")
 	case comp.Correctness < 1.0:
 		comp.Status = storage.StatusLUCINotWAI
 		comp.StatusReason = "Incorrect"

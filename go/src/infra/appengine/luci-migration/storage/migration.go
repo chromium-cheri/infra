@@ -77,7 +77,7 @@ func (s MigrationStatus) String() string {
 		return "LUCI WAI"
 
 	case StatusInsufficientData:
-		return "Not enough data to analyze"
+		return "Low confidence (not enough data)"
 
 	case StatusMigrated:
 		return "Migrated"
