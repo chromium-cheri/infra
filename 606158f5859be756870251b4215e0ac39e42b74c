@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1125b8f_5a444cee",
+        "filename": "appengine/findit/model/build_ahead_try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-27T23:13:32Z",
+      "side": 1,
+      "message": "Have you considered BaseTryJobData?",
+      "range": {
+        "startLine": 13,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 42
+      },
+      "revId": "606158f5859be756870251b4215e0ac39e42b74c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07aced4e_df816411",
+        "filename": "appengine/findit/model/build_ahead_try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-27T23:13:32Z",
+      "side": 1,
+      "message": "Is it like BaseTryJobData.last_buildbucket_response?\n\nIf so, I think maybe it\u0027s reasonable to make this model inherit from BaseTryJobData",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "606158f5859be756870251b4215e0ac39e42b74c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c598e7e_090c1141",
+        "filename": "appengine/findit/model/build_ahead_try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-27T23:13:32Z",
+      "side": 1,
+      "message": "To simplify a bit:\n\nquery \u003d BuildAheadTryJob.query(BuildAheadTryJob.running \u003d\u003d True)\nif platform:\n  query \u003d query.filter(BuildAheadTryJob.platform \u003d\u003d platform)",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 70
+      },
+      "revId": "606158f5859be756870251b4215e0ac39e42b74c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
