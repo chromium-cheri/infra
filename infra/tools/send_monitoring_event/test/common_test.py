@@ -6,7 +6,7 @@ import argparse
 import os
 import unittest
 
-import google.protobuf
+from google.protobuf import message
 
 import infra_libs
 from infra_libs import event_mon
@@ -171,7 +171,7 @@ class TestInputModesFile(unittest.TestCase):
          os.path.join(DATA_DIR, 'garbage')])
       self.assertEquals(args.event_mon_run_type, 'file')
       event_mon.process_argparse_options(args)
-      with self.assertRaises(google.protobuf.message.DecodeError):
+      with self.assertRaises(message.DecodeError):
         common.send_build_event(args)
 
   def test_send_build_event_with_goma_error_unknown(self):
@@ -601,7 +601,7 @@ class TestProcessRequestPath(SendingEventBaseTest):
 
     opts = _parse_arguments([])
     opts.event_logrequest_path = os.path.join(DATA_DIR, 'garbage')
-    with self.assertRaises(google.protobuf.message.DecodeError):
+    with self.assertRaises(message.DecodeError):
       common.process_argparse_options(opts)
 
   def test_logrequest_with_missing_file(self):
