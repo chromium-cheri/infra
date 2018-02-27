@@ -22,3 +22,10 @@ cron:
 - description: Refresh bot git caches
   url: /waterfall/cron/periodic-bot-update
   schedule: every 4 hours
+
+- description: Query and store new detected flakes.
+  url: /waterfall/cron/detect-flakes
+  schedule: every 30 minutes
+  retry_parameters:
+      min_backoff_seconds: 60
+      max_doublings: 3
