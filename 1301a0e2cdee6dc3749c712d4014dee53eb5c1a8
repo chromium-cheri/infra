@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "361be7fe_ac5c854c",
+        "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-27T18:06:44Z",
+      "side": 1,
+      "message": "return early here instead of using if () on 333?",
+      "revId": "1301a0e2cdee6dc3749c712d4014dee53eb5c1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a499eaa6_fb6f66ef",
+        "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-27T18:06:44Z",
+      "side": 1,
+      "message": "if this creates a new streamingGSReader on every request, how does cache ever get re-used?",
+      "revId": "1301a0e2cdee6dc3749c712d4014dee53eb5c1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
