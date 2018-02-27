@@ -53,7 +53,7 @@ class BackendNonviewableTest(unittest.TestCase):
     """Check the special case for users who are never restricted."""
     perms = permissions.OWNER_ACTIVE_PERMISSIONSET
     nonviewable_iids = self.servlet.GetNonviewableIIDs(
-      self.mr.cnxn, self.mr.auth.user_pb, {111L}, self.project, perms, 2)
+      self.mr.cnxn, {111L}, self.project, perms, 2)
     self.assertEqual([], nonviewable_iids)
 
   def testGetNonviewableIIDs_RegularUser(self):
@@ -67,7 +67,7 @@ class BackendNonviewableTest(unittest.TestCase):
     fake_restriction_label_rows = []
     fake_restriction_label_ids = []
     fake_at_risk_iids = []
-    self.mox.StubOutWithMock(self.services.config, 'GetLabelDefRowsAnyProject')    
+    self.mox.StubOutWithMock(self.services.config, 'GetLabelDefRowsAnyProject')
     self.services.config.GetLabelDefRowsAnyProject(
         self.mr.cnxn, where=[('LOWER(label) LIKE %s', ['restrict-view-%'])]
         ).AndReturn(fake_restriction_label_rows)
@@ -78,7 +78,7 @@ class BackendNonviewableTest(unittest.TestCase):
     self.mox.ReplayAll()
 
     at_risk_iids = self.servlet.GetAtRiskIIDs(
-        self.mr.cnxn, self.mr.auth.user_pb, self.mr.auth.effective_ids, 
+        self.mr.cnxn, self.mr.auth.effective_ids,
         self.project, self.mr.perms, self.mr.shard_id)
     self.mox.VerifyAll()
     self.assertEqual([], at_risk_iids)
@@ -102,7 +102,7 @@ class BackendNonviewableTest(unittest.TestCase):
     self.mox.ReplayAll()
 
     at_risk_iids = self.servlet.GetAtRiskIIDs(
-        self.mr.cnxn, self.mr.auth.user_pb, self.mr.auth.effective_ids, 
+        self.mr.cnxn, self.mr.auth.effective_ids, 
         self.project, self.mr.perms, self.mr.shard_id)
     self.mox.VerifyAll()
     self.assertEqual([], at_risk_iids)
@@ -126,13 +126,10 @@ class BackendNonviewableTest(unittest.TestCase):
     self.mox.ReplayAll()
 
     at_risk_iids = self.servlet.GetAtRiskIIDs(
-        self.mr.cnxn, self.mr.auth.user_pb, self.mr.auth.effective_ids, 
+        self.mr.cnxn, self.mr.auth.effective_ids,
         self.project, self.mr.perms, self.mr.shard_id)
     self.mox.VerifyAll()
     self.assertEqual([432, 543], at_risk_iids)
-
-  def testGetPersonalAtRiskLabelIDs(self):
-    pass  # TODO(jrobbins): For now, this is covered by GetAtRiskIIDs cases.
 
   def testGetViewableIIDs_Anon(self):
     """Anon users are never participants in any issues."""
