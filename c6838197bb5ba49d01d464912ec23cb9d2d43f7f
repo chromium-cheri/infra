@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66e15e9b_93910218",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-27T21:03:45Z",
+      "side": 1,
+      "message": "sorry, I meant cache the component_name not the database connection (which I do not believe are cache-able). Actually, just remove this comment since we don\u0027t know for sure this will be a problem.",
+      "revId": "c6838197bb5ba49d01d464912ec23cb9d2d43f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
