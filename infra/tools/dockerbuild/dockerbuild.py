@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 
+from . import builder
 from . import cipd
 from . import dockcross
 from . import markdown
@@ -104,7 +105,7 @@ def _main_wheel_build(args, system):
         pkg_path = build.build(w, system, rebuild=args.rebuild)
         if not pkg_path:
           continue
-      except wheel.PlatformNotSupported:
+      except builder.PlatformNotSupported:
         util.LOGGER.warning('Not supported on: %s', plat.name)
         continue
       util.LOGGER.info('Finished wheel for package: %s', package.name)
