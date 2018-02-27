@@ -16,6 +16,7 @@ type RepoConfig struct { // These are expected to be hard-coded.
 	BaseRepoURL     string
 	GerritURL       string
 	BranchName      string
+	MilestoneNumber int32
 	StartingCommit  string
 	MonorailAPIURL  string
 	MonorailProject string
@@ -66,6 +67,25 @@ var RuleMap = map[string]*RepoConfig{
 					OnlyModifiesVersionFile,
 				},
 				notificationFunction: fileBugForReleaseBotViolation,
+			},
+		},
+	},
+	"chromium-src-3325": {
+		BaseRepoURL:     "https://chromium.googlesource.com/chromium/src.git",
+		GerritURL:       "https://chromium-review.googlesource.com",
+		BranchName:      "3325",
+		MilestoneNumber: 65,
+		StartingCommit:  "1593920eed56dee727e7f78ae5d206052e4ad7e0",
+		MonorailAPIURL:  "https://monorail-prod.appspot.com/_ah/api/monorail/v1",
+		MonorailProject: "chromium",
+		NotifierEmail:   "notifier@cr-audit-commits.appspotmail.com",
+		Rules: map[string]RuleSet{
+			"merge-approval-rules": AccountRules{
+				Account: "*",
+				Funcs: []RuleFunc{
+					OnlyMergeApprovedChange,
+				},
+				notificationFunction: fileBugForMergeApprovalViolation,
 			},
 		},
 	},
