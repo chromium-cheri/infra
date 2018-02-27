@@ -6,7 +6,8 @@ from common.waterfall import failure_type
 from gae_libs.pipelines import GeneratorPipeline
 from gae_libs.pipelines import CreateInputObjectInstance
 from pipelines.create_revert_cl_pipeline import CreateRevertCLPipeline
-from pipelines.submit_revert_cl_pipeline import SubmitRevertCLPipeline
+from pipelines.test_failure.submit_test_revert_cl_pipeline import (
+    SubmitTestRevertCLPipeline)
 from services import culprit_action
 from services import gerrit
 from services.test_failure import test_culprit_action
@@ -44,13 +45,12 @@ class RevertAndNotifyTestCulpritPipeline(GeneratorPipeline):
                 build_id=build_id,
                 failure_type=build_failure_type))
 
-        if test_culprit_action.CanAutoCommitRevertByFindit(revert_status):
-          submit_revert_pipeline_input = self.CreateInputObjectInstance(
-              SubmitRevertCLParameters,
-              cl_key=culprit,
-              revert_status=revert_status,
-              failure_type=build_failure_type)
-          yield SubmitRevertCLPipeline(submit_revert_pipeline_input)
+        submit_revert_pipeline_input = self.CreateInputObjectInstance(
+            SubmitRevertCLParameters,
+            cl_key=culprit,
+            revert_status=revert_status,
+            failure_type=build_failure_type)
+        yield SubmitTestRevertCLPipeline(submit_revert_pipeline_input)
 
       # Checks if any of the culprits was also found by heuristic analysis,
       # if so send notification right away.

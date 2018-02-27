@@ -5,6 +5,7 @@
 import mock
 
 from model.wf_suspected_cl import WfSuspectedCL
+from services import culprit_action
 from services import gerrit
 from services.compile_failure import compile_culprit_action
 from waterfall import suspected_cl_util
@@ -41,16 +42,12 @@ class CompileCulpritActionTest(wf_testcase.WaterfallTestCase):
           'auto_commit_revert_compile': False
       })
   def testCanNotCommitRevertFeatureIsOff(self, _):
-    self.assertFalse(
-        compile_culprit_action.CanAutoCommitRevertByFindit(
-            gerrit.CREATED_BY_FINDIT))
+    self.assertFalse(compile_culprit_action.CanAutoCommitRevertByFindit())
 
   @mock.patch.object(
       compile_culprit_action, '_GetDailyNumberOfCommits', return_value=10)
   def testCannotCommitRevertFeatureCommitExceeds(self, _):
-    self.assertFalse(
-        compile_culprit_action.CanAutoCommitRevertByFindit(
-            gerrit.CREATED_BY_FINDIT))
+    self.assertFalse(compile_culprit_action.CanAutoCommitRevertByFindit())
 
   @mock.patch.object(suspected_cl_util, 'GetCulpritInfo')
   def testCanAutoCommitRevertByFindit(self, mock_info):
@@ -69,6 +66,18 @@ class CompileCulpritActionTest(wf_testcase.WaterfallTestCase):
     culprit = WfSuspectedCL.Create(repo_name, revision, 123)
     culprit.put()
 
-    self.assertTrue(
-        compile_culprit_action.CanAutoCommitRevertByFindit(
-            gerrit.CREATED_BY_FINDIT))
+    self.assertTrue(compile_culprit_action.CanAutoCommitRevertByFindit())
+
+  @mock.patch.object(
+      compile_culprit_action, 'CanAutoCommitRevertByFindit', return_value=True)
+  @mock.patch.object(
+      culprit_action, 'CommitRevert', return_value=gerrit.COMMITTED)
+  def testCommitRevert(self, *_):
+    self.assertEqual(gerrit.COMMITTED,
+                     compile_culprit_action.CommitRevert('parameters', 'id'))
+
+  @mock.patch.object(
+      compile_culprit_action, 'CanAutoCommitRevertByFindit', return_value=False)
+  def testCommitRevertSkipped(self, _):
+    self.assertEqual(gerrit.SKIPPED,
+                     compile_culprit_action.CommitRevert('parameters', 'id'))

@@ -5,7 +5,8 @@
 from common.waterfall import failure_type
 from gae_libs.pipelines import GeneratorPipeline
 from pipelines.create_revert_cl_pipeline import CreateRevertCLPipeline
-from pipelines.submit_revert_cl_pipeline import SubmitRevertCLPipeline
+from pipelines.compile_failure.submit_compile_revert_cl_pipeline import (
+    SubmitCompileRevertCLPipeline)
 from services import culprit_action
 from services import gerrit
 from services.compile_failure import compile_culprit_action
@@ -39,7 +40,6 @@ class RevertAndNotifyCompileCulpritPipeline(GeneratorPipeline):
 
     build_failure_type = failure_type.COMPILE
     revert_status = gerrit.SKIPPED
-    commit_status = gerrit.SKIPPED
     if compile_culprit_action.CanAutoCreateRevert():
       revert_status = yield CreateRevertCLPipeline(
           CreateRevertCLParameters(
@@ -47,14 +47,13 @@ class RevertAndNotifyCompileCulpritPipeline(GeneratorPipeline):
               build_id=build_id,
               failure_type=build_failure_type))
 
-      if compile_culprit_action.CanAutoCommitRevertByFindit(revert_status):
-        submit_revert_pipeline_input = self.CreateInputObjectInstance(
-            SubmitRevertCLParameters,
-            cl_key=culprit,
-            revert_status=revert_status,
-            failure_type=build_failure_type)
-        commit_status = yield SubmitRevertCLPipeline(
-            submit_revert_pipeline_input)
+      submit_revert_pipeline_input = self.CreateInputObjectInstance(
+          SubmitRevertCLParameters,
+          cl_key=culprit,
+          revert_status=revert_status,
+          failure_type=build_failure_type)
+      commit_status = yield SubmitCompileRevertCLPipeline(
+          submit_revert_pipeline_input)
 
       send_notification_to_irc_input = self.CreateInputObjectInstance(
           SendNotificationToIrcParameters,

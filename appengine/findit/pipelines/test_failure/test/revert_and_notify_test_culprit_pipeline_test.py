@@ -8,7 +8,8 @@ from common import constants
 from common.waterfall import failure_type
 from gae_libs.pipelines import pipeline_handlers
 from pipelines.create_revert_cl_pipeline import CreateRevertCLPipeline
-from pipelines.submit_revert_cl_pipeline import SubmitRevertCLPipeline
+from pipelines.test_failure.submit_test_revert_cl_pipeline import (
+    SubmitTestRevertCLPipeline)
 from pipelines.test_failure import revert_and_notify_test_culprit_pipeline
 from pipelines.test_failure.revert_and_notify_test_culprit_pipeline import (
     RevertAndNotifyTestCulpritPipeline)
@@ -34,8 +35,6 @@ class RevertAndNotifyTestCulpritPipelineTest(wf_testcase.WaterfallTestCase):
 
   @mock.patch.object(
       test_culprit_action, 'CanAutoCreateRevert', return_value=False)
-  @mock.patch.object(
-      test_culprit_action, 'CanAutoCommitRevertByFindit', return_value=False)
   @mock.patch.object(ci_failure, 'AnyNewBuildSucceeded', return_value=False)
   @mock.patch.object(revert_and_notify_test_culprit_pipeline,
                      'CreateInputObjectInstance')
@@ -124,7 +123,7 @@ class RevertAndNotifyTestCulpritPipelineTest(wf_testcase.WaterfallTestCase):
             build_id=build_id,
             failure_type=failure_type.TEST), gerrit.CREATED_BY_FINDIT)
     self.MockSynchronousPipeline(
-        SubmitRevertCLPipeline,
+        SubmitTestRevertCLPipeline,
         SubmitRevertCLParameters(
             cl_key=CLKey(repo_name=repo_name, revision=revision),
             revert_status=gerrit.CREATED_BY_FINDIT,
@@ -153,8 +152,6 @@ class RevertAndNotifyTestCulpritPipelineTest(wf_testcase.WaterfallTestCase):
       culprit_action, 'ShouldTakeActionsOnCulprit', return_value=True)
   @mock.patch.object(
       test_culprit_action, 'CanAutoCreateRevert', return_value=True)
-  @mock.patch.object(
-      test_culprit_action, 'CanAutoCommitRevertByFindit', return_value=False)
   def testCreatedRevertButNotCommitted(self, *_):
     master_name = 'm'
     builder_name = 'b'
@@ -182,7 +179,12 @@ class RevertAndNotifyTestCulpritPipelineTest(wf_testcase.WaterfallTestCase):
                                      force_notify=True,
                                      revert_status=gerrit.CREATED_BY_FINDIT,
                                      failure_type=failure_type.TEST), True)
-
+    self.MockSynchronousPipeline(
+        SubmitTestRevertCLPipeline,
+        SubmitRevertCLParameters(
+            cl_key=CLKey(repo_name=repo_name, revision=revision),
+            revert_status=gerrit.CREATED_BY_FINDIT,
+            failure_type=failure_type.TEST), gerrit.SKIPPED)
     pipeline = RevertAndNotifyTestCulpritPipeline(
         CulpritActionParameters(
             build_key=BuildKey(
