@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ff280295_49737ffe",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-27T23:25:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c84cf64_bd6234c7",
+      "revId": "5833867bea3b60b54d5b59f30d91f75da0c87434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8980f64e_4c158555",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 11
@@ -33,6 +51,24 @@
       "revId": "5833867bea3b60b54d5b59f30d91f75da0c87434",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42996d89_1fe2d60c",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-27T23:25:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8980f64e_4c158555",
+      "revId": "5833867bea3b60b54d5b59f30d91f75da0c87434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "bff94bed_1e42f485",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-27T23:25:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "523d74f0_d52f0f6f",
+      "revId": "5833867bea3b60b54d5b59f30d91f75da0c87434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43306070_ec977907",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 11
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "2eadef45_7f7695d8",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-27T23:25:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43306070_ec977907",
+      "revId": "5833867bea3b60b54d5b59f30d91f75da0c87434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b93e00d_e2d7b291",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 11
@@ -81,6 +153,24 @@
       "writtenOn": "2018-02-27T18:48:37Z",
       "side": 1,
       "message": "This is checking permissions to view the past state of the issue, but I thought that we decided that we need to check permissions based on the current state of the issue.   \n\nIn your design doc, the query has it this way, but there is also a paragraph: \"Permissions will apply based on the current state of the issue, regardless of the past snapshot being requested.  E.g., if a user used to be able to see an issue, but then that issue became restricted in a way that the user could no longer view, that issue will not be included in any past or present counts for that user.\"\n\nI think the paragraph is correct.  Sorry to not catch the mistake earlier in the SQL code in your design doc.  So, here, you would need to look at Issue2Cc and Issue2Label and the reporter and owner in the Issue table rather than in the snapshot table.   You still need the snapshot labels and components, etc. to filter and group.",
+      "revId": "5833867bea3b60b54d5b59f30d91f75da0c87434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba66aee_418f1dfc",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-27T23:25:31Z",
+      "side": 1,
+      "message": "You\u0027re right, thank you for catching that. Will update.",
+      "parentUuid": "0b93e00d_e2d7b291",
       "revId": "5833867bea3b60b54d5b59f30d91f75da0c87434",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
