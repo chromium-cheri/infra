@@ -134,6 +134,8 @@ class TestBigQueryHelper(unittest.TestCase):
     }
     self.assertEqual(row, expected)
 
+  maxDiff = None
+
   def test_message_to_dict_empty(self):
     row = helper.message_to_dict(testmessage_pb2.TestMessage())
     expected = {'e': 'E0', 'str': u'', 'num': 0}
