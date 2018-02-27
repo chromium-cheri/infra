@@ -69,6 +69,24 @@
       "revId": "1301a0e2cdee6dc3749c712d4014dee53eb5c1a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d38e98a_422bc29a",
+        "filename": "go/src/infra/appengine/test-results/frontend/zip.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-02-27T20:51:03Z",
+      "side": 1,
+      "message": "Is there evidence that it actually does get re-used during individual requests?",
+      "parentUuid": "ce7271fe_7c63f3c6",
+      "revId": "1301a0e2cdee6dc3749c712d4014dee53eb5c1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
