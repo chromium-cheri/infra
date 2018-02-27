@@ -46,6 +46,30 @@
       "revId": "5dc801511b6f61c4d5c5cf393e85f82ca6a95290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdc8627b_270ad2b8",
+        "filename": "infra/services/gsubtreed/gsubtreed.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-02-27T19:25:52Z",
+      "side": 1,
+      "message": "One thing that I notice, that seems to me maybe slightly weird, is that if you do a run with dry_run, that has changes that would have been pushed, then if you later do another run without dry_run, if there haven\u0027t been new recent changes in the source repo, then we basically do no processing, which means that the changes that were prevented from being pushed originally still do not get pushed.  They\u0027re still safely stored in the local copy of the shadow repo, and once a new change does land in the source repo, the next execution of gsubtreed will make all pending changes get pushed to the shadow.  But in the meantime, not.\n\nI guess it\u0027s not too terribly bad, since dry_run is presumably just used for ad hoc debugging and poking around.",
+      "parentUuid": "514c4a2b_fe351f7e",
+      "range": {
+        "startLine": 235,
+        "startChar": 6,
+        "endLine": 235,
+        "endChar": 12
+      },
+      "revId": "5dc801511b6f61c4d5c5cf393e85f82ca6a95290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
