@@ -473,6 +473,24 @@
       "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e88f2a6_d36050b9",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-27T18:48:37Z",
+      "side": 1,
+      "message": "Nope.  HasPerm() calls GetExtraPerms().",
+      "parentUuid": "5890f5a5_1aca84b1",
+      "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

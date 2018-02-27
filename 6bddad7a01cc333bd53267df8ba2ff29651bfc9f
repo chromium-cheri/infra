@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "3049bcf9_129b0596",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-27T18:48:37Z",
+      "side": 1,
+      "message": "We can go with this for now.  However, I think it would make sense to avoid the join as an optimization.  We already have the config objects and all label rows cached in RAM most of the time in frontends.  So, work_env could call services.config.LookupIDsOfLabelsMatching() with the prefix specified as a regex.  Then, that list of label IDs could be used to filter without joining in LabelDef.  I\u0027m not completely sure if it will reduce each request\u0027s total latency, but it will put less load on the DB.  Our DB\u0027s don\u0027t really scale up their capacity automatically, whereas GAE will spin up more instances as needed.",
+      "parentUuid": "98cf621a_b4f53171",
+      "revId": "6bddad7a01cc333bd53267df8ba2ff29651bfc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98539af9_a6a7b3a5",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 7
