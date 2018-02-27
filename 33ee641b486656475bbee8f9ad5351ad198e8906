@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d82d6543_522c045b",
+        "filename": "appengine/monorail/features/componentlog.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-27T02:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cec1a7a2_738e6fe4",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b87c2f4_e35b1349",
         "filename": "appengine/monorail/features/componentpredict.py",
         "patchSetId": 9
@@ -51,6 +69,24 @@
       "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28827fcd_9d9ea054",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-27T02:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b87c2f4_e35b1349",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "a2d4f044_194b8fcc",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-27T02:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c2d9420_6c841b27",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9640ad56_dc99920a",
         "filename": "appengine/monorail/features/componentpredict.py",
         "patchSetId": 9
@@ -85,6 +139,24 @@
       "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd215f9d_6fadfa42",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-27T02:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9640ad56_dc99920a",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "d99ff736_962fcb6b",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-27T02:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63631382_d2be5afc",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6beecff2_ee0134fb",
         "filename": "appengine/monorail/features/componentpredict.py",
         "patchSetId": 9
@@ -119,6 +209,24 @@
       "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3940bf44_26fe2b63",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-27T02:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6beecff2_ee0134fb",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "8d705624_15f45c0c",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-27T02:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ef57cdd_c2a16fc2",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c18c79c1_d99febf2",
         "filename": "appengine/monorail/features/componentpredict.py",
         "patchSetId": 9
@@ -153,6 +279,24 @@
       "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cceabc41_3b2a3b5d",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-27T02:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c18c79c1_d99febf2",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -173,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "69a0271f_192d2ba7",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-27T02:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "969df8ef_033e0617",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e647f39_9c191865",
         "filename": "appengine/monorail/features/componentpredict.py",
         "patchSetId": 9
@@ -187,6 +349,24 @@
       "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6357f8f2_65d23526",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-27T02:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e647f39_9c191865",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -207,6 +387,24 @@
     },
     {
       "key": {
+        "uuid": "d3203b57_e100f48a",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-27T02:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d371148d_53ec2cd6",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd228815_a62e6374",
         "filename": "appengine/monorail/features/componentpredict.py",
         "patchSetId": 9
@@ -221,6 +419,24 @@
       "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e70905f4_cf286534",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-27T02:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd228815_a62e6374",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -241,6 +457,24 @@
     },
     {
       "key": {
+        "uuid": "5ed08eee_41bbc981",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-27T02:52:22Z",
+      "side": 1,
+      "message": "The SelectValue function fails to recognize parameters that aren\u0027t strings, so I believe we need to keep this %s.",
+      "parentUuid": "05b861a4_cb7eec72",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fbe6e4a_46b6ead4",
         "filename": "appengine/monorail/features/generate_dataset.py",
         "patchSetId": 9
@@ -252,6 +486,24 @@
       "writtenOn": "2018-02-26T19:51:19Z",
       "side": 1,
       "message": "1. This could use a docstring with Args: and Returns: sections\n2. Is there a unit test for this fn?",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b4e6b0b_3ae4d4f9",
+        "filename": "appengine/monorail/features/generate_dataset.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-27T02:52:22Z",
+      "side": 1,
+      "message": "1. Done\n2. There is not :( Should that go in features/test? And in this CL or a future one?",
+      "parentUuid": "5fbe6e4a_46b6ead4",
       "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -275,6 +527,24 @@
     },
     {
       "key": {
+        "uuid": "ccfd84a4_89e04cb8",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-27T02:52:22Z",
+      "side": 1,
+      "message": "Trained from both-- I don\u0027t remember why I initially changed the description... changed it back",
+      "parentUuid": "fef857e8_e1788427",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09c76aa6_5ee78baf",
         "filename": "appengine/monorail/static/js/tracker/predict.js",
         "patchSetId": 9
@@ -289,6 +559,24 @@
       "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f42d50c1_a176a5f1",
+        "filename": "appengine/monorail/static/js/tracker/predict.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-02-27T02:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09c76aa6_5ee78baf",
+      "revId": "33ee641b486656475bbee8f9ad5351ad198e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
