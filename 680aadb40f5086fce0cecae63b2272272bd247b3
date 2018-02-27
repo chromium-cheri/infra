@@ -22,6 +22,98 @@
       "revId": "680aadb40f5086fce0cecae63b2272272bd247b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d88ec9b_b58c7095",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-27T23:48:37Z",
+      "side": 1,
+      "message": "nit: add .",
+      "range": {
+        "startLine": 38,
+        "startChar": 22,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "680aadb40f5086fce0cecae63b2272272bd247b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "875e1e92_7009cbf6",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-27T23:48:37Z",
+      "side": 1,
+      "message": "nit: to them --\u003e accordingly?",
+      "range": {
+        "startLine": 57,
+        "startChar": 68,
+        "endLine": 57,
+        "endChar": 72
+      },
+      "revId": "680aadb40f5086fce0cecae63b2272272bd247b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32b40394_dbfdc7db",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-27T23:48:37Z",
+      "side": 1,
+      "message": "Do we want to say \"Findit detected ...\"?",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "680aadb40f5086fce0cecae63b2272272bd247b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "431bc791_eb10f4ad",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-27T23:48:37Z",
+      "side": 1,
+      "message": "Since one of the requirements for this function is the bug also has to be open, how about naming it \"ActiveBugAlreadyExistsForId\" or \"OpenIssueAlreadyExistsForId\" or something that indicates as such in the name? Otherwise when reading the code in the calling context this detail can be lost",
+      "range": {
+        "startLine": 295,
+        "startChar": 43,
+        "endLine": 295,
+        "endChar": 47
+      },
+      "revId": "680aadb40f5086fce0cecae63b2272272bd247b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
