@@ -22,6 +22,30 @@
       "revId": "5dc801511b6f61c4d5c5cf393e85f82ca6a95290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "514c4a2b_fe351f7e",
+        "filename": "infra/services/gsubtreed/gsubtreed.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-02-27T17:38:26Z",
+      "side": 1,
+      "message": "Is that right, though?  It looks to me as if setting dry_run on the Repo object only disables \"push\" operations.\n\nhttps://cs.chromium.org/chromium/infra/infra/libs/git2/repo.py?l\u003d191\u0026rcl\u003dd358ebccb605973d340b520d346927998de5cba9\n\nOn a related topic, if we do allow the local mutations, and only disable the push-to-remote, is there any problem then on a subsequent run?  (I hope not -- if there were, then we would be at risk of corruption in the case of an ill-timed failure, I guess.)  I.e., does this code rely on any assumption that its local cache of the subtree is in sync with the remote?",
+      "parentUuid": "8251b806_50a3ba60",
+      "range": {
+        "startLine": 235,
+        "startChar": 6,
+        "endLine": 235,
+        "endChar": 12
+      },
+      "revId": "5dc801511b6f61c4d5c5cf393e85f82ca6a95290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
