@@ -124,8 +124,8 @@ class TestBigQueryHelper(unittest.TestCase):
       'e': 'E1',
       'es': ['E0', 'E2'],
 
-      'struct': '{\n  "a": 0\n}',
-      'structs': ['{\n  "a": 0\n}', '{\n  "a": 1\n}'],
+      'struct': '{\n  "a": 0.0\n}',
+      'structs': ['{\n  "a": 0.0\n}', '{\n  "a": 1.0\n}'],
 
       'timestamp': dt0.isoformat(),
       'timestamps': [dt0.isoformat(), dt1.isoformat()],
