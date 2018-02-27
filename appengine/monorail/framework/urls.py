@@ -126,7 +126,7 @@ WIKI_LIST = '/w/list'  # Wiki urls are just redirects to project.docs_url
 WIKI_PAGE = '/wiki/<wiki_page:.*>'
 SOURCE_PAGE = '/source/<source_page:.*>'
 ADMIN_INTRO = '/adminIntro'
-# TODO(jrbbins): move some editing from /admin to /adminIntro.
+# TODO(jrobbins): move some editing from /admin to /adminIntro.
 ADMIN_COMPONENTS = '/adminComponents'
 ADMIN_LABELS = '/adminLabels'
 ADMIN_RULES = '/adminRules'
@@ -158,3 +158,4 @@ CSP_REPORT = '/csp'
 TOKEN_REFRESH = '/hosting/tokenRefresh'
 
 SPAM_MODERATION_QUEUE = '/spamqueue'
+BURNDOWN_JSON_TEST_ENDPOINT = '/_burndownQuery'
