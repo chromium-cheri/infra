@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a8a6585_5b578568",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-27T23:29:23Z",
+      "side": 1,
+      "message": "nit: and",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "f33f4b01cd7b04ba82b8a304418a1c4c46a557ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bb8d7c6_ce5aaca6",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-27T23:29:23Z",
+      "side": 1,
+      "message": "nit: add . at the end",
+      "range": {
+        "startLine": 23,
+        "startChar": 40,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "f33f4b01cd7b04ba82b8a304418a1c4c46a557ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a848131_1092d911",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-27T23:29:23Z",
+      "side": 1,
+      "message": "Will this work after the LUCI migration?",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 13
+      },
+      "revId": "f33f4b01cd7b04ba82b8a304418a1c4c46a557ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d48b12_03f52906",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-02-27T23:29:23Z",
+      "side": 1,
+      "message": "Should this comma be deleted?",
+      "range": {
+        "startLine": 67,
+        "startChar": 27,
+        "endLine": 67,
+        "endChar": 28
+      },
+      "revId": "f33f4b01cd7b04ba82b8a304418a1c4c46a557ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
