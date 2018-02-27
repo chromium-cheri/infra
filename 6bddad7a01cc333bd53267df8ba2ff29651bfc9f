@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "98cf621a_b4f53171",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-27T00:53:28Z",
+      "side": 1,
+      "message": "Added a DISTINCT().\n\n\u003e Also, do you need the Comp.path?  You could avoid joining on ComponentDef if you group by component ID and return that.  Likewise for using label_id to avoid joining in LabelDef.\n\nRegarding this - for Components that would work but for Labels it brings up the following perf tradeoff. If we don\u0027t JOIN in the LabelDef table, we can\u0027t do `Lab.label LIKE \"%s%%\"\u0027, [label_prefix]` and would have to fetch all label IDs and then filter them afterwards in Python. I\u0027m not sure which one would be faster. My inclination is that the performance hit of JOINing is lower than the performance hit of fetching all LabelDefs (but I\u0027m not a MySQL expert).",
+      "parentUuid": "201e6de8_c49d0ee1",
+      "revId": "6bddad7a01cc333bd53267df8ba2ff29651bfc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98539af9_a6a7b3a5",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 7

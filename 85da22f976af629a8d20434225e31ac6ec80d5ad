@@ -177,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "0706e9ae_5aeacf54",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-27T00:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90865e07_259bf477",
+      "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4557f013_72d59fad",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 5
@@ -335,6 +353,24 @@
     },
     {
       "key": {
+        "uuid": "62427f52_a873118f",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-27T00:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db8ed6a5_5400af0f",
+      "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e3b74e7_150370b4",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 5
@@ -416,6 +452,24 @@
       "writtenOn": "2018-02-20T18:29:55Z",
       "side": 1,
       "message": "I\u0027m having trouble understanding when permissions.GetExtraPerms will return anything and how to use them. Should I call extra_perms \u003d GetExtraPerms() and then mix them into the perms passed as an argument?\n\nfor perm in permissions.GetExtraPerms():\n  perms.add(perm)",
+      "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5890f5a5_1aca84b1",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-27T00:53:28Z",
+      "side": 1,
+      "message": "Do we still need to call permissions.GetExtraPerms()?",
+      "parentUuid": "1a79c1ee_b06cf675",
       "revId": "85da22f976af629a8d20434225e31ac6ec80d5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
