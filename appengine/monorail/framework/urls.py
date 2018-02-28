@@ -161,3 +161,4 @@ CSP_REPORT = '/csp'
 TOKEN_REFRESH = '/hosting/tokenRefresh'
 
 SPAM_MODERATION_QUEUE = '/spamqueue'
+BURNDOWN_JSON_TEST_ENDPOINT = '/_burndownQuery'
