@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "5da8b0a0_bb5e534d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-28T20:20:31Z",
+      "side": 1,
+      "message": "i assume you meant \"no speed summary data\"\nthere is summary data",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "97f2fc64fa1df89d341263399b0f506b21e619bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c6107c3_e05d23f0",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-28T20:20:31Z",
+      "side": 1,
+      "message": "will panic if correctnessGroups is 0",
+      "range": {
+        "startLine": 119,
+        "startChar": 44,
+        "endLine": 119,
+        "endChar": 71
+      },
+      "revId": "97f2fc64fa1df89d341263399b0f506b21e619bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffd73f26_c2f99399",
         "filename": "go/src/infra/appengine/luci-migration/app/master.go",
         "patchSetId": 1
@@ -19,6 +65,47 @@
         "endLine": 91,
         "endChar": 58
       },
+      "revId": "97f2fc64fa1df89d341263399b0f506b21e619bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfececa5_1aeab30f",
+        "filename": "go/src/infra/appengine/luci-migration/app/master.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-28T20:20:31Z",
+      "side": 1,
+      "message": "a preview would be nice, but I *think* your change is good",
+      "parentUuid": "ffd73f26_c2f99399",
+      "range": {
+        "startLine": 91,
+        "startChar": 3,
+        "endLine": 91,
+        "endChar": 58
+      },
+      "revId": "97f2fc64fa1df89d341263399b0f506b21e619bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81896823_fbcf6930",
+        "filename": "go/src/infra/appengine/luci-migration/storage/migration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-28T20:20:31Z",
+      "side": 1,
+      "message": "these statuses are meant to be high level, whereas details (explanation of the high level status) is available on the builder page. Therefore, let\u0027s rename StatusInsufficientData to LowConfidence, return \"Low confidence\" here and move the explanation (\"not enough data\") to the builder page, the \"Why?\" section.",
       "revId": "97f2fc64fa1df89d341263399b0f506b21e619bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
