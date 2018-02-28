@@ -34,6 +34,24 @@
       "revId": "d99f072500a76cda4838c6dc6e1a4ce8046357c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26d75f8d_144e30fc",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-28T19:14:09Z",
+      "side": 1,
+      "message": "go/how-to-write-software:\n\"The system should always look like it was designed to do exactly what it does now. Refactor it continuously so that it always looks like this, either before a change or immediately after it.\"\nwhy not do this change in the CL where you actually need it?\n\nI will not block this CL, of course, but please consider this rule for future CLs.",
+      "parentUuid": "4f12dc83_3ffae718",
+      "revId": "d99f072500a76cda4838c6dc6e1a4ce8046357c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
