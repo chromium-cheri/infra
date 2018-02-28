@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a6a3c673_be71fec5",
+        "filename": "appengine/findit/services/flake_detection/detection_filing_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-28T02:18:24Z",
+      "side": 1,
+      "message": "GetBugForId will follow a chain of merges.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/935484/3/appengine/findit/services/issue_tracking_service.py#289",
+      "parentUuid": "225f2a8a_88a1a2c8",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 67
+      },
+      "revId": "680aadb40f5086fce0cecae63b2272272bd247b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d88ec9b_b58c7095",
         "filename": "appengine/findit/services/issue_tracking_service.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "680aadb40f5086fce0cecae63b2272272bd247b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50a1c1cd_8b5fd22e",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-28T02:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d88ec9b_b58c7095",
+      "range": {
+        "startLine": 38,
+        "startChar": 22,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "680aadb40f5086fce0cecae63b2272272bd247b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "769bbdf7_a729adc9",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-28T02:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "875e1e92_7009cbf6",
+      "range": {
+        "startLine": 57,
+        "startChar": 68,
+        "endLine": 57,
+        "endChar": 72
+      },
+      "revId": "680aadb40f5086fce0cecae63b2272272bd247b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32b40394_dbfdc7db",
         "filename": "appengine/findit/services/issue_tracking_service.py",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "e2b809d5_ffba074e",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-28T02:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32b40394_dbfdc7db",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "680aadb40f5086fce0cecae63b2272272bd247b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "431bc791_eb10f4ad",
         "filename": "appengine/findit/services/issue_tracking_service.py",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "680aadb40f5086fce0cecae63b2272272bd247b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf1b1140_48b87cff",
+        "filename": "appengine/findit/services/issue_tracking_service.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-28T02:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "431bc791_eb10f4ad",
+      "range": {
+        "startLine": 295,
+        "startChar": 43,
+        "endLine": 295,
+        "endChar": 47
+      },
+      "revId": "680aadb40f5086fce0cecae63b2272272bd247b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
