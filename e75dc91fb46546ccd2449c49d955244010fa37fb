@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fba8fc30_2628062a",
+        "filename": "appengine/findit/waterfall/flake/finish_build_analysis_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-02-28T21:03:45Z",
+      "side": 1,
+      "message": "nit: aborting --\u003e skipping, as \"abort\" sounds as though something has gone unexpectedly wrong",
+      "range": {
+        "startLine": 201,
+        "startChar": 42,
+        "endLine": 201,
+        "endChar": 50
+      },
+      "revId": "e75dc91fb46546ccd2449c49d955244010fa37fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
