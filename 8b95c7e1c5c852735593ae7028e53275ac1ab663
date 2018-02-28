@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0f21cf68_ceca2915",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-28T03:20:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16913d60_128f51b3",
+      "range": {
+        "startLine": 40,
+        "startChar": 20,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "8b95c7e1c5c852735593ae7028e53275ac1ab663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "938ec342_72fd531f",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "da35f240_6d7925e8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-28T03:20:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "938ec342_72fd531f",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "8b95c7e1c5c852735593ae7028e53275ac1ab663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14a39f1f_3ef1d344",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier_test.go",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "8b95c7e1c5c852735593ae7028e53275ac1ab663",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f570bab_f2237072",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-28T03:20:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14a39f1f_3ef1d344",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 49
+      },
+      "revId": "8b95c7e1c5c852735593ae7028e53275ac1ab663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
