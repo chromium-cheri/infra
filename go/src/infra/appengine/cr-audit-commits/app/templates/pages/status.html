@@ -154,7 +154,9 @@
               <td>
                 {{range .NotificationStates}}
                   {{if (isBug .)}}
-                    <a href="https://bugs.chromium.org/p/{{$rc.MonorailProject}}/issues/detail?id={{issueID .}}">Issue {{.IssueID}}</a>
+                    <a href="https://bugs.chromium.org/p/{{$rc.MonorailProject}}/issues/detail?id={{issueID .}}">
+                      {{issueComment .}} {{issueID .}}
+                    </a>
                     <br>
                   {{end}}
                 {{end}}

@@ -38,10 +38,25 @@ var (
 			return fmt.Sprintf("%.47s...", firstLine)
 		},
 		"isBug": func(state string) bool {
-			return strings.HasPrefix(state, "BUG=")
+			return strings.HasPrefix(state, "BUG=") || strings.HasPrefix(state, "CommentPosted=")
 		},
 		"issueID": func(state string) string {
-			return strings.TrimPrefix(state, "BUG=")
+			if strings.HasPrefix(state, "BUG=") {
+				return strings.TrimPrefix(state, "BUG=")
+			}
+			if strings.HasPrefix(state, "CommentPosted=") {
+				return strings.TrimPrefix(state, "CommentPosted=")
+			}
+			return ""
+		},
+		"issueComment": func(state string) string {
+			if strings.HasPrefix(state, "BUG=") {
+				return "Filed new issue: "
+			}
+			if strings.HasPrefix(state, "CommentPosted=") {
+				return "Commented on issue: "
+			}
+			return state
 		},
 	}
 )

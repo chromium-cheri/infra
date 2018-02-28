@@ -6,6 +6,7 @@ package crauditcommits
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 
 	"golang.org/x/net/context"
@@ -107,6 +108,43 @@ func fileBugForViolation(ctx context.Context, cfg *RepoConfig, rc *RelevantCommi
 		state = fmt.Sprintf("BUG=%d", issueID)
 	}
 	return state, nil
+}
+
+func commentOnBugForViolation(ctx context.Context, cfg *RepoConfig, rc *RelevantCommit, cs *Clients, state string) (string, error) {
+	if state != "" {
+		return state, nil
+	}
+	failures := []string{}
+	brokenRules := []string{}
+	bugID := 0
+	BugIDs, err := bugIDFromCommitMessage(rc.CommitMessage)
+	if err == nil {
+		for _, bugIDString := range strings.Split(BugIDs, ",") {
+			bugID, err = strconv.Atoi(bugIDString)
+			if bugID != 0 && err == nil {
+				break
+			}
+
+		}
+	}
+	if bugID == 0 && err == nil {
+		return "MissingBugID", fmt.Errorf("Commit %s does not specify a bug to comment on", rc.CommitHash)
+	}
+	if err != nil {
+		return "MissingBugID", err
+	}
+	for _, r := range rc.GetViolations() {
+		failures = append(failures, r.Message)
+		brokenRules = append(brokenRules, r.RuleName)
+	}
+	comment := fmt.Sprintf(
+		"Commit %s failed the following audit policies:\n%s\n\n with the following messages:\n%s",
+		rc.CommitHash, strings.Join(brokenRules, "\n"), strings.Join(failures, "\n"))
+	err = postComment(ctx, cfg, int32(bugID), comment, cs)
+	if err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("CommentPosted=%d", bugID), nil
 }
 
 // isValidIssue checks that the monorail issue was created by the app and
