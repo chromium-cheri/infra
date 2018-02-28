@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24b88d46_577ef48e",
+        "filename": "appengine/cr-buildbucket/v2.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-02-28T23:59:53Z",
+      "side": 1,
+      "message": "IIRC, the doc didn\u0027t mention this...",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 44
+      },
+      "revId": "bb5b6276b6596d9a976b8aed0e74d0246c78ff2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
