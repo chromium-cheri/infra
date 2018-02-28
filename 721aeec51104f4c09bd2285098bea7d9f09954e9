@@ -194,6 +194,30 @@
     },
     {
       "key": {
+        "uuid": "a029cc53_46acfa66",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-02-28T20:50:41Z",
+      "side": 1,
+      "message": "\u003e There are two cases:\n\u003e   * We are rebuilding a \u0027pinned\u0027 commit (i.e. build deadbeef), in which case we don\u0027t want to move the ref (since we have no reason to believe it\u0027s the latest version of that ref)\n\u003e   * We are building a new ref (refs/some/branch), but that points to an existing commit. We would like to identify that the package has NO value for \"refs/some/branch\", and then call set-ref for it.\n\nWhat\u0027s wrong with setting the ref unconditionally, to match what\u0027s in the repository?\n\n\u003e \n\u003e But since we only have `describe` level, the only thing we can tell is that deadbeef doesn\u0027t have the ref set for itself. It doesn\u0027t tell us if some other instance in the package has that ref set.\n\u003e \n\nErr... \"cipd describe \u003cpkg\u003e -version refs/heads/master\" tells you that some other (or same) instance has the ref.\n\n\u003e Ultimately I don\u0027t think it will be a big deal. If/when we really support branching recipes, we\u0027ll need to do a chunk of other work to make it work well too, so it\u0027s fine to defer it.",
+      "parentUuid": "58cec773_b7f168b7",
+      "range": {
+        "startLine": 268,
+        "startChar": 8,
+        "endLine": 269,
+        "endChar": 71
+      },
+      "revId": "721aeec51104f4c09bd2285098bea7d9f09954e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f06008a7_0bd3f23d",
         "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
         "patchSetId": 14
