@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "55de55cd_4b514450",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-02-28T21:43:27Z",
+      "side": 1,
+      "message": "Right! See it here https://chromium-review.googlesource.com/c/infra/infra/+/938978/4/go/src/infra/appengine/cr-audit-commits/app/utils.go\n\nRoberto, will you remove this method here before landing this change?",
+      "parentUuid": "6d720614_1e3f8fa5",
+      "range": {
+        "startLine": 133,
+        "startChar": 11,
+        "endLine": 133,
+        "endChar": 59
+      },
+      "revId": "ffc828182e367ce8de9f4b00de20a10c764e695f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22fa44f7_49b1f054",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
         "patchSetId": 1
