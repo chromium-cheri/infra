@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "22cb20e9_375ddc01",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-28T20:21:43Z",
+      "side": 1,
+      "message": "There was a reason I was converting to strings, but maybe it\u0027s no longer valid. I\u0027ll try it...\n\nIt works! I think using str() was a holdover from when I was using cnxn.Execute(). Removed.",
+      "parentUuid": "4c75640a_6df9e190",
+      "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18fdc7f3_b3344959",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 14
@@ -33,6 +51,24 @@
       "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bf44470_6d9153f7",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-28T20:21:43Z",
+      "side": 1,
+      "message": "Good catch, this fails _IsValidJoin. I\u0027ll add if-statements to match the style of the rest of the method.",
+      "parentUuid": "18fdc7f3_b3344959",
+      "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7bad01b1_46778897",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-28T20:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aeba0f2_258232cd",
+      "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4a7dc3d_af1a0b8f",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 14
@@ -67,6 +121,24 @@
       "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d6d198f_2f48815f",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-28T20:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4a7dc3d_af1a0b8f",
+      "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "a4f00386_6b6e48c6",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-28T20:21:43Z",
+      "side": 1,
+      "message": "You\u0027re totally right, that was dumb of me not to catch, fixed.",
+      "parentUuid": "26455d1a_8447ca83",
+      "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23e14d4b_667b83d7",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 14
@@ -101,6 +191,24 @@
       "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ed925a5_1c22db63",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-28T20:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23e14d4b_667b83d7",
+      "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "e2075c63_4b446753",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-28T20:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "370cc441_54dc64be",
+      "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c52fefa_29da36a8",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 14
@@ -135,6 +261,24 @@
       "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89426fee_94208654",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-02-28T20:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c52fefa_29da36a8",
+      "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
