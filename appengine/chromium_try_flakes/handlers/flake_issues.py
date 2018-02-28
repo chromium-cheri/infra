@@ -627,6 +627,26 @@ class CreateFlakyRun(webapp2.RequestHandler):
     util.add_occurrence_time_to_flake(flake, failure_time)
     flake.put()
 
+  @staticmethod
+  @ndb.non_transactional
+  def is_duplicate_occurrence(flake_id, flaky_run):
+      """Returns true if the given flaky run has already been reported."""
+      flake = Flake.get_by_id(flake_id)
+      if not flake:
+          return False
+
+      # Get the changelist/patchset.
+      patchset_builder_runs = flaky_run.failure_run.parent().get()
+      changelist_issue = patchset_builder_runs.issue
+
+      # Compare the changelist/patchset for uniqueness.
+      for occurrence in ndb.get_multi(flake.occurrences):
+          n_patchset_builder_runs = occurrence.failure_run.parent().get()
+          if n_patchset_builder_runs.issue == changelist_issue:
+              return True
+
+      return False
+
   @classmethod
   def _flatten_tests(cls, tests, delimiter):
     """Finds all passed, failed and skipped tests in tests trie.
@@ -838,6 +858,9 @@ class CreateFlakyRun(webapp2.RequestHandler):
 
     flaky_run_key = flaky_run.put()
     for flake, is_step in flakes_to_update:
+      if self.is_duplicate_occurrence(flake, flaky_run):
+        logging.info('Not adding duplicate occurrence for the same CL/Patchset')
+        continue
       self.add_failure_to_flake(flake, flaky_run_key, failure_time, is_step)
     self.flaky_runs.increment_by(1)
 
