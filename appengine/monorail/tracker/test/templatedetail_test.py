@@ -40,8 +40,8 @@ class TemplateDetailTest(unittest.TestCase):
 
     self.template = self.test_template = tracker_bizobj.MakeIssueTemplate(
         'TestTemplate', 'sum', 'New', 111L, 'content', ['label1', 'label2'],
-        [], [222L], [], summary_must_be_edited=False,
-        owner_defaults_to_member=False, component_required=False,
+        [], [222L], [], summary_must_be_edited=True,
+        owner_defaults_to_member=True, component_required=False,
         members_only=False)
     self.template.template_id = 12345
 
@@ -90,10 +90,19 @@ class TemplateDetailTest(unittest.TestCase):
                      page_data['admin_tab_mode'])
     self.assertTrue(page_data['allow_edit'])
     self.assertFalse(page_data['new_template_form'])
+    self.assertFalse(page_data['initial_members_only'])
+    self.assertEqual(page_data['template_name'], 'TestTemplate')
+    self.assertEqual(page_data['initial_summary'], 'sum')
+    self.assertTrue(page_data['initial_must_edit_summary'])
+    self.assertEqual(page_data['initial_content'], 'content')
+    self.assertEqual(page_data['initial_status'], 'New')
+    self.assertEqual(page_data['initial_owner'], 'gatsby@example.com')
+    self.assertTrue(page_data['initial_owner_defaults_to_member'])
+    # TODO(jojwang): initial_components
+    self.assertFalse(page_data['initial_component_required'])
+    # TODO(jojwang): fields
     self.assertItemsEqual(page_data['labels'], ['label1', 'label2'])
     self.assertEqual(page_data['initial_admins'], 'sport@example.com')
-    self.assertEqual(page_data['initial_owner'], 'gatsby@example.com')
-    # TODO(jojwang): test fields, components, and template_view
 
   def testProcessFormData(self):
     pass
