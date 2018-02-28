@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47dd105b_d84bc9ab",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-28T17:38:38Z",
+      "side": 1,
+      "message": "I don\u0027t understand this hunk. What was the problem with the inlined version? builder_cfg is there. recipe_swarming_tags is not dynamically constructed.",
+      "revId": "d99f072500a76cda4838c6dc6e1a4ce8046357c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
