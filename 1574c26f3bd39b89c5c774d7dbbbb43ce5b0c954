@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "682407f3_26c96508",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-28T19:11:08Z",
+      "side": 1,
+      "message": "Creates -\u003e Create.",
+      "revId": "1574c26f3bd39b89c5c774d7dbbbb43ce5b0c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6874ea36_8b38f753",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-28T19:11:08Z",
+      "side": 1,
+      "message": "All args should be filled in.",
+      "revId": "1574c26f3bd39b89c5c774d7dbbbb43ce5b0c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acd1df3f_4c3b0106",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1511,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-28T19:11:08Z",
+      "side": 1,
+      "message": "You can avoid each of these if-statements because InsertRows handles the case of an empty list.",
+      "revId": "1574c26f3bd39b89c5c774d7dbbbb43ce5b0c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
