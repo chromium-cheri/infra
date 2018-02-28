@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d6c84dc9_1b1204c8",
+        "filename": "appengine/findit/model/build_ahead_try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-28T01:39:54Z",
+      "side": 1,
+      "message": "I did, but it has a lot of things that we don\u0027t need in this model. Specifically, master_name and builder_name make no sense since this run does not have a try_job_key associated with it.",
+      "parentUuid": "e1125b8f_5a444cee",
+      "range": {
+        "startLine": 13,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 42
+      },
+      "revId": "606158f5859be756870251b4215e0ac39e42b74c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07aced4e_df816411",
         "filename": "appengine/findit/model/build_ahead_try_job.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-27T23:13:32Z",
       "side": 1,
       "message": "Is it like BaseTryJobData.last_buildbucket_response?\n\nIf so, I think maybe it\u0027s reasonable to make this model inherit from BaseTryJobData",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "606158f5859be756870251b4215e0ac39e42b74c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d948b38b_bba805af",
+        "filename": "appengine/findit/model/build_ahead_try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-28T01:39:54Z",
+      "side": 1,
+      "message": "I have changed this to JsonProperty and renamed to keep it consistent.",
+      "parentUuid": "07aced4e_df816411",
       "range": {
         "startLine": 22,
         "startChar": 2,
@@ -68,6 +116,30 @@
       "revId": "606158f5859be756870251b4215e0ac39e42b74c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62b1a40c_8f2ee23a",
+        "filename": "appengine/findit/model/build_ahead_try_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-28T01:39:54Z",
+      "side": 1,
+      "message": "Thank you, I was looking for this but didn\u0027t find it in the docco.",
+      "parentUuid": "2c598e7e_090c1141",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 70
+      },
+      "revId": "606158f5859be756870251b4215e0ac39e42b74c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
