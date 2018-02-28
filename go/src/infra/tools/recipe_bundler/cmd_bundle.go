@@ -77,9 +77,6 @@ https://stackoverflow.com/a/8841024`)
 			ret.Flags.StringVar(&ret.packageNamePrefix, "package-name-prefix", "infra/recipe_bundles",
 				`Set to override the default CIPD package name prefix.`)
 
-			ret.Flags.StringVar(&ret.packageNameInternalPrefix, "package-name-internal-prefix", "infra_internal/recipe_bundles",
-				`Set to override the default CIPD package name prefix for repos containing the word "internal".`)
-
 			ret.Flags.StringVar(&ret.cipd.serviceURL, "service-url", "",
 				`Set to override the default CIPD service URL.`)
 
@@ -102,12 +99,11 @@ type cmdBundle struct {
 
 	logCfg logging.Config
 
-	reposInput                stringmapflag.Value
-	localDest                 string
-	workdir                   string
-	packageNamePrefix         string
-	packageNameInternalPrefix string
-	cipd                      cipdClient
+	reposInput        stringmapflag.Value
+	localDest         string
+	workdir           string
+	packageNamePrefix string
+	cipd              cipdClient
 
 	env subcommands.Env
 
@@ -193,10 +189,6 @@ func (c *cmdBundle) parseFlags() (err error) {
 		return errors.Annotate(err, "validating -package-name-prefix").Err()
 	}
 
-	if err = cipd_common.ValidatePackageName(c.packageNameInternalPrefix); err != nil {
-		return errors.Annotate(err, "validating -package-name-prefix").Err()
-	}
-
 	if c.workdir, err = filepath.Abs(c.workdir); err != nil {
 		return errors.Annotate(err, "resolving workdir").Err()
 	}
@@ -256,13 +248,7 @@ func (c *cmdBundle) run(ctx context.Context) error {
 				resolvedSpec, err := repo.resolveSpec(ctx, spec)
 				logging.Infof(ctx, "got revision/ref: %q", spec)
 
-				pkgName := ""
-				if strings.Contains(repoName, "internal") {
-					pkgName = fmt.Sprintf("%s/%s", c.packageNameInternalPrefix, repoName)
-				} else {
-					pkgName = fmt.Sprintf("%s/%s", c.packageNamePrefix, repoName)
-				}
-
+				pkgName := fmt.Sprintf("%s/%s", c.packageNamePrefix, repoName)
 				if err := cipd_common.ValidatePackageName(pkgName); err != nil {
 					panic(errors.Reason("bug: %q doesn't result in a valid CIPD package", repoName).Err())
 				}
