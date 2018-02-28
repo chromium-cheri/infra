@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dd4cee27_2b1fed9f",
+        "filename": "appengine/findit/model/wf_try_bot_cache.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-28T01:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f8acb9d_e0511ae4",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "b5fb460cb15d97299f8f4fae45b7cb2501807477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ce178b0_6278ac88",
         "filename": "appengine/findit/model/wf_try_bot_cache.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3b44e66a_78c37176",
+        "filename": "appengine/findit/model/wf_try_bot_cache.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-28T01:22:17Z",
+      "side": 1,
+      "message": "Done. I changed the signature to get exactly what is needed (i.e. not pass the whole bot, but only the id and the dimensions)",
+      "parentUuid": "9ce178b0_6278ac88",
+      "range": {
+        "startLine": 116,
+        "startChar": 25,
+        "endLine": 116,
+        "endChar": 38
+      },
+      "revId": "b5fb460cb15d97299f8f4fae45b7cb2501807477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ded3d442_25f04e8c",
         "filename": "appengine/findit/model/wf_try_bot_cache.py",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2018-02-27T22:51:40Z",
       "side": 1,
       "message": "Should the bot_id be saved in recent_bots if not yet?",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "b5fb460cb15d97299f8f4fae45b7cb2501807477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bdfcfbb_753d73e7",
+        "filename": "appengine/findit/model/wf_try_bot_cache.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-28T01:22:17Z",
+      "side": 1,
+      "message": "Good point, I have refactored it to use AddBot, and changed AddBot to call SetCaches if dimensions are passed. PTAL.",
+      "parentUuid": "ded3d442_25f04e8c",
       "range": {
         "startLine": 119,
         "startChar": 4,
@@ -91,6 +163,30 @@
       "revId": "b5fb460cb15d97299f8f4fae45b7cb2501807477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f394e31_5b53a847",
+        "filename": "appengine/findit/model/wf_try_bot_cache.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-02-28T01:22:17Z",
+      "side": 1,
+      "message": "Yeah.",
+      "parentUuid": "44e22b3a_a56f6772",
+      "range": {
+        "startLine": 123,
+        "startChar": 15,
+        "endLine": 123,
+        "endChar": 37
+      },
+      "revId": "b5fb460cb15d97299f8f4fae45b7cb2501807477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
