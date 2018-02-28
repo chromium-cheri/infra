@@ -4,6 +4,7 @@
 
 import datetime
 import json
+import mock
 
 from components import auth
 from components import auth_testing
@@ -48,6 +49,8 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
           recipe {
             repository: "https://example.com"
             name: "presubmit"
+            properties: "foo:bar"
+            properties_j: "baz:1"
           }
         }
         builders {
@@ -133,12 +136,37 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
         {
           'name': 'luci.chromium.try',
           'builders': [
-            {'name': 'linux_chromium_rel_ng', 'category': 'Chromium'},
-            {'name': 'win_chromium_rel_ng', 'category': 'Chromium'},
+            {
+              'name': 'linux_chromium_rel_ng',
+              'category': 'Chromium',
+              'properties_json': json.dumps({'foo': 'bar', 'baz': 1})
+            },
+            {
+              'name': 'win_chromium_rel_ng',
+              'category': 'Chromium',
+              'properties_json': json.dumps({})
+            },
           ]
         }
       ]
     })
+
+  def test_properties_json(self):
+    recipe = mock.MagicMock()
+    # Empty
+    self.assertEquals(
+        swarmbucket_api.SwarmbucketApi.properties_json(recipe), '{}')
+    # Bad properties
+    recipe.properties = ['']
+    recipe.properties_j = ['', 'baz:bar']
+    self.assertEquals(
+        swarmbucket_api.SwarmbucketApi.properties_json(recipe), '{}')
+    # Good properties
+    recipe.properties = ['foo:bar']
+    recipe.properties_j = ['baz:1']
+    self.assertEquals(
+        swarmbucket_api.SwarmbucketApi.properties_json(recipe),
+        json.dumps({'foo': 'bar', 'baz': 1}))
 
   def test_get_task_def(self):
     req = {
@@ -189,6 +217,8 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
               'is_experimental': False,
               'is_luci': True,
             },
+            'foo': 'bar',
+            'baz': 1,
             'buildername': 'linux_chromium_rel_ng',
             'buildnumber': 0,
           }, sort_keys=True),
