@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c75640a_6df9e190",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-28T19:06:45Z",
+      "side": 1,
+      "message": "Do you need to convert to strings?  The code would be cleaner without this conversion, and the query text would be smaller.",
+      "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18fdc7f3_b3344959",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-28T19:06:45Z",
+      "side": 1,
+      "message": "Does this work in the case where restricted_label_ids \u003d\u003d []?  You could append -1 to it to make it be non-empty.  Or, you could use if-statements here and in the WHERE clauses below to only add these conditions when restricted_label_ids is not empty.",
+      "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aeba0f2_258232cd",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-28T19:06:45Z",
+      "side": 1,
+      "message": "Same: I think you can pass a list of ints rather than converting to strings.",
+      "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a7dc3d_af1a0b8f",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-28T19:06:45Z",
+      "side": 1,
+      "message": "Writing these three conditions with [True] and [False] would be a little more clear and I believe that it works the same.",
+      "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26455d1a_8447ca83",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-28T19:06:45Z",
+      "side": 1,
+      "message": "Comp.id -\u003e IssueSnapshot.issue_id.   Otherwise, I think every count would be 1.",
+      "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23e14d4b_667b83d7",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-28T19:06:45Z",
+      "side": 1,
+      "message": "Same: Lab.id -\u003e IssueSnapshot.issue_id.",
+      "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "370cc441_54dc64be",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-28T19:06:45Z",
+      "side": 1,
+      "message": "Let\u0027s make this case-insensitive:\n where.append((\u0027LOWER(Lab.label) LIKE \"%s%%\"\u0027, [label_prefix.lower()]))\nLater, if/when we do call LookupIDsOfLabelsMatching(), make sure to make the regex case insensitive.",
+      "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c52fefa_29da36a8",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-02-28T19:06:45Z",
+      "side": 1,
+      "message": "The style used in the rest of the code is to word-wrap arguments rather than do one per line.",
+      "revId": "c3c8c6b7156da098811bcc98bbafb4c9dd696d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
