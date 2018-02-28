@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9dded871_a985168f",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-28T18:39:14Z",
+      "side": 1,
+      "message": "Added a comment. The reason behind this is there are too many objects for a single transaction (even with xg\u003dTrue). Since this is a read only operation, no need for a transaction.",
+      "parentUuid": "dccbc810_f2855a72",
+      "range": {
+        "startLine": 631,
+        "startChar": 2,
+        "endLine": 631,
+        "endChar": 24
+      },
+      "revId": "1bf131c5a79fa08dc17944d915397c04e01550ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62cf87ab_e01fd32f",
         "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-28T02:38:58Z",
       "side": 1,
       "message": "Nit-picking: this is not precise since we check for similar flake of the same CL here, but it is not exactly the same builder. A FlakyRun refers to two builds of the same builder.",
+      "range": {
+        "startLine": 633,
+        "startChar": 25,
+        "endLine": 633,
+        "endChar": 44
+      },
+      "revId": "1bf131c5a79fa08dc17944d915397c04e01550ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ac7094f_baf43ba2",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-02-28T18:39:14Z",
+      "side": 1,
+      "message": "Good point, added builder as well.",
+      "parentUuid": "62cf87ab_e01fd32f",
       "range": {
         "startLine": 633,
         "startChar": 25,
