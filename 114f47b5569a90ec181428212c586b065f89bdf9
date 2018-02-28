@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0097dd40_26fe40bc",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-28T22:59:45Z",
+      "side": 1,
+      "message": "builders persisted in the datastore do not have recipe.properties. All properties are in properties_j, so this can be dropped",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "114f47b5569a90ec181428212c586b065f89bdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d621643_23ff5190",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-28T22:59:45Z",
+      "side": 1,
+      "message": "1",
+      "range": {
+        "startLine": 100,
+        "startChar": 35,
+        "endLine": 100,
+        "endChar": 36
+      },
+      "revId": "114f47b5569a90ec181428212c586b065f89bdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d104d9c_15024fc1",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-28T22:59:45Z",
+      "side": 1,
+      "message": "all properties_j persisted in the datastore have colon, so this can be dropped",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 16
+      },
+      "revId": "114f47b5569a90ec181428212c586b065f89bdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c9652ef_33741599",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-28T22:59:45Z",
+      "side": 1,
+      "message": "first of all, we shouldn\u0027t silently swallow such exceptions.\nsecondly, properties_j persisted in the datastore are valid, so this check should be dropped",
+      "revId": "114f47b5569a90ec181428212c586b065f89bdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b149d4d_cf935db9",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-28T22:59:45Z",
+      "side": 1,
+      "message": "the primary responsibility of this function is to parse a dict out of properties_j.\nadding JSON marshaling here is adding a second responsibility. Let\u0027s move to the callsite",
+      "revId": "114f47b5569a90ec181428212c586b065f89bdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "286697d1_265765da",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-28T22:59:45Z",
+      "side": 1,
+      "message": "one blank line between second-level statements",
+      "revId": "114f47b5569a90ec181428212c586b065f89bdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "919d4ea2_27d9b862",
+        "filename": "appengine/cr-buildbucket/swarming/test/swarmbucket_api_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-28T22:59:45Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "114f47b5569a90ec181428212c586b065f89bdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "209c56cf_436076de",
+        "filename": "appengine/cr-buildbucket/swarming/test/swarmbucket_api_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-02-28T22:59:45Z",
+      "side": 1,
+      "message": "2 space indent for dicts",
+      "range": {
+        "startLine": 141,
+        "startChar": 13,
+        "endLine": 141,
+        "endChar": 16
+      },
+      "revId": "114f47b5569a90ec181428212c586b065f89bdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
