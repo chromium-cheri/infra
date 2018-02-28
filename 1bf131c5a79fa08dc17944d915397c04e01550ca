@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dccbc810_f2855a72",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-28T02:38:58Z",
+      "side": 1,
+      "message": "What\u0027s the reason for no transaction? Add a comment?",
+      "range": {
+        "startLine": 631,
+        "startChar": 2,
+        "endLine": 631,
+        "endChar": 24
+      },
+      "revId": "1bf131c5a79fa08dc17944d915397c04e01550ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62cf87ab_e01fd32f",
+        "filename": "appengine/chromium_try_flakes/handlers/flake_issues.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-02-28T02:38:58Z",
+      "side": 1,
+      "message": "Nit-picking: this is not precise since we check for similar flake of the same CL here, but it is not exactly the same builder. A FlakyRun refers to two builds of the same builder.",
+      "range": {
+        "startLine": 633,
+        "startChar": 25,
+        "endLine": 633,
+        "endChar": 44
+      },
+      "revId": "1bf131c5a79fa08dc17944d915397c04e01550ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
