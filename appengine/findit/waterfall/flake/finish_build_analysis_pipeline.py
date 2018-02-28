@@ -196,7 +196,10 @@ class FinishBuildAnalysisPipeline(BasePipeline):
         build_confidence_score=build_confidence_score)
 
     suspected_data_point = analysis.GetDataPointOfSuspectedBuild()
-    assert suspected_data_point
+    if not suspected_data_point:
+      analysis.LogInfo(
+          'No suspected data point found, aborting culprit analysis')
+      return
 
     # Run heuristic analysis before triggering try jobs.
     http_client = FinditHttpClient()
