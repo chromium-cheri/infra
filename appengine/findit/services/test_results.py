@@ -5,6 +5,7 @@
 
 from common.findit_http_client import FinditHttpClient
 from services import gtest
+from services import isolate
 from services import service_constants
 from services.gtest import GtestResults
 from waterfall import swarming_util
@@ -40,8 +41,7 @@ def RetrieveShardedTestResultsFromIsolatedServer(list_isolated_data,
   """Gets test results from isolated server and merge the results."""
   shard_results = []
   for isolated_data in list_isolated_data:
-    output_json, _ = swarming_util.DownloadTestResults(isolated_data,
-                                                       http_client)
+    output_json, _ = isolate.DownloadTestResults(isolated_data, http_client)
     if not output_json:
       # TODO(lijeffrey): Report/handle error returned from _DownloadTestResults.
       return None

@@ -5,6 +5,7 @@
 import mock
 
 from services import gtest
+from services import isolate
 from services import test_results
 from services.gtest import GtestResults
 from waterfall import swarming_util
@@ -31,7 +32,7 @@ class TestResultsTest(wf_testcase.WaterfallTestCase):
                          [], None))
 
   @mock.patch.object(gtest, 'IsTestResultsInExpectedFormat', return_value=True)
-  @mock.patch.object(swarming_util, 'DownloadTestResults')
+  @mock.patch.object(isolate, 'DownloadTestResults')
   def testRetrieveShardedTestResultsFromIsolatedServer(self, mock_data, _):
     isolated_data = [{
         'digest':
@@ -89,7 +90,7 @@ class TestResultsTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(expected_result, result)
 
   @mock.patch.object(gtest, 'IsTestResultsInExpectedFormat', return_value=True)
-  @mock.patch.object(swarming_util, 'DownloadTestResults')
+  @mock.patch.object(isolate, 'DownloadTestResults')
   def testRetrieveShardedTestResultsFromIsolatedServerOneShard(
       self, mock_data, _):
     isolated_data = [{
@@ -109,7 +110,7 @@ class TestResultsTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(data, result)
 
   @mock.patch.object(gtest, 'IsTestResultsInExpectedFormat', return_value=True)
-  @mock.patch.object(swarming_util, 'DownloadTestResults')
+  @mock.patch.object(isolate, 'DownloadTestResults')
   def testRetrieveShardedTestResultsFromIsolatedServerFailed(
       self, mock_data, _):
     isolated_data = [{
