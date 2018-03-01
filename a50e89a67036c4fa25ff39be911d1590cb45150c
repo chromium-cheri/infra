@@ -22,6 +22,30 @@
       "revId": "a50e89a67036c4fa25ff39be911d1590cb45150c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb7ae305_8376a334",
+        "filename": "appengine/cr-buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-01T01:34:13Z",
+      "side": 1,
+      "message": "extra what? blank line? there is blank line in L26 too",
+      "parentUuid": "c7ce5346_3b4d64d1",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 0
+      },
+      "revId": "a50e89a67036c4fa25ff39be911d1590cb45150c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
