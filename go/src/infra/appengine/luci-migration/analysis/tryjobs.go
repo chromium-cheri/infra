@@ -171,12 +171,20 @@ func (f *fetcher) Fetch(c context.Context) ([]*group, error) {
 		}
 	}()
 
+	// fetch can take long. Give it 30sec less.
+	deadline, ok := c.Deadline()
+	if !ok {
+		panic("context does not have a deadline")
+	}
+	fetchC, _ := context.WithDeadline(c, deadline.Add(-30*time.Second))
+
 	// fetchGroups will return when keys channel is closed.
 	// cancelKeyFetcher causes keys channel to close.
-	result, err := f.fetchGroups(c, keys, cancelKeyFetcher)
+	result, err := f.fetchGroups(fetchC, keys, cancelKeyFetcher)
+	fetchTimedOut := err == context.DeadlineExceeded && c.Err() != context.DeadlineExceeded
 	// All goroutine defined above must exit by this time.
 	switch {
-	case err != nil:
+	case err != nil && !fetchTimedOut:
 		return nil, errors.Annotate(err, "could not fetch build groups").Err()
 	case keysErr != nil:
 		return nil, errors.Annotate(keysErr, "could not fetch build group keys").Err()
