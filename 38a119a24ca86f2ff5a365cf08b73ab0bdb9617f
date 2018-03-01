@@ -22,6 +22,30 @@
       "revId": "38a119a24ca86f2ff5a365cf08b73ab0bdb9617f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d67b7b69_2872a369",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-01T22:48:35Z",
+      "side": 1,
+      "message": "I remember I looked at that option but it was a little more complex to use than the current approach. For one, each new key in the property map creates a new field in the entity. What we wanted was a dict that could live inside a single field in the entity, right?",
+      "parentUuid": "3354f1e7_1f911a83",
+      "range": {
+        "startLine": 137,
+        "startChar": 14,
+        "endLine": 137,
+        "endChar": 29
+      },
+      "revId": "38a119a24ca86f2ff5a365cf08b73ab0bdb9617f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
