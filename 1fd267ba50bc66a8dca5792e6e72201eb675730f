@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ffd021ef_4e6a8747",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-01T04:57:24Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "1e856a02_dc1cbd3d",
+      "range": {
+        "startLine": 34,
+        "startChar": 43,
+        "endLine": 34,
+        "endChar": 50
+      },
+      "revId": "1fd267ba50bc66a8dca5792e6e72201eb675730f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfa72c11_4246af64",
         "filename": "appengine/findit/services/build_ahead.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7cea3388_4f5e99aa",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-01T04:57:24Z",
+      "side": 1,
+      "message": "Linux builders are used for building android, chromeos and linux, right?",
+      "parentUuid": "dfa72c11_4246af64",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 12
+      },
+      "revId": "1fd267ba50bc66a8dca5792e6e72201eb675730f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fef7ea01_99b9dad2",
         "filename": "appengine/findit/services/build_ahead.py",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2018-03-01T01:51:04Z",
       "side": 1,
       "message": "I don\u0027t understand, why do you compare number of available bots with number of running jobs?\n\nEven if  len(_AvailableBotsByPlatform(platform)) \u003c len(platform_jobs), as long as len(_AvailableBotsByPlatform(platform)) \u003e0, we can still schedule new jobs, right?",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 69
+      },
+      "revId": "1fd267ba50bc66a8dca5792e6e72201eb675730f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6b26f53_5b9289a5",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-01T04:57:24Z",
+      "side": 1,
+      "message": "The idea is to cap usage of the fleet to 50% at any one time.",
+      "parentUuid": "fef7ea01_99b9dad2",
       "range": {
         "startLine": 69,
         "startChar": 9,
