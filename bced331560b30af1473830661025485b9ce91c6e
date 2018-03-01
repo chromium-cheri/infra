@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "642e56e2_10813941",
+        "filename": "appengine/findit/services/service_constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-01T23:56:51Z",
+      "side": 1,
+      "message": "How about naming this services/constants.py?\n\nAnd if there is ever an clash with other constants.py just do `from services import constants as service_connstants` just like we do with wf_swarming_util.",
+      "revId": "bced331560b30af1473830661025485b9ce91c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e2d1c0c_a630702b",
+        "filename": "appengine/findit/services/service_constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-01T23:56:51Z",
+      "side": 1,
+      "message": "Avoid mismatches and make more readable by using the existing constant:\n{\n\u0027BOT_DIED\u0027: BOT_DIED,\n\u0027CANCELED\u0027: CANCELED,\n...\n}",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "bced331560b30af1473830661025485b9ce91c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d9549b7_2a78524d",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-01T23:56:51Z",
+      "side": 1,
+      "message": "Remember to use `git mv`/`git cp` when possible so that we can compare the moved files with their previous versions.",
+      "revId": "bced331560b30af1473830661025485b9ce91c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7397a4e4_a50011d9",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-01T23:56:51Z",
+      "side": 1,
+      "message": "Isn\u0027t this logic specific to dimensions? Or are there other dicts that need to be converted this way?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "bced331560b30af1473830661025485b9ce91c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
