@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b15932f1_03858dde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-01T02:27:50Z",
+      "side": 1,
+      "message": "nvm this comment, i forgot to delete it",
+      "parentUuid": "5da8b0a0_bb5e534d",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "97f2fc64fa1df89d341263399b0f506b21e619bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c6107c3_e05d23f0",
         "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
         "patchSetId": 1
