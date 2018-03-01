@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24bbad7d_62d47f57",
+        "filename": "appengine/findit/common/http_client_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-01T23:36:55Z",
+      "side": 1,
+      "message": "Might be worth adding something about the fact that this retries exceptions and not failed requests (non/200s) as those are handled further down by the client.",
+      "revId": "5d702caeb417eb992dab832db98212fd1862cafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf651aaa_b21e16ef",
+        "filename": "appengine/findit/common/http_client_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-01T23:36:55Z",
+      "side": 1,
+      "message": "retry_parameters?",
+      "revId": "5d702caeb417eb992dab832db98212fd1862cafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c23ed0f_c67c0938",
+        "filename": "appengine/findit/common/http_client_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-01T23:36:55Z",
+      "side": 1,
+      "message": "I wonder if we could somehow surface the exception? Maybe include error in the message, or use logging.exception?",
+      "revId": "5d702caeb417eb992dab832db98212fd1862cafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d404bf08_bb2987ee",
+        "filename": "appengine/findit/common/test/http_client_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-01T23:36:55Z",
+      "side": 1,
+      "message": "If the max backoff is 1, you don\u0027t know if you are getting 1 because of the max backoff or because it\u0027s the first retry, making the testcase a little ambiguous.",
+      "range": {
+        "startLine": 19,
+        "startChar": 66,
+        "endLine": 19,
+        "endChar": 67
+      },
+      "revId": "5d702caeb417eb992dab832db98212fd1862cafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "410c5fc0_42ba10a1",
+        "filename": "appengine/findit/common/test/http_client_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-01T23:36:55Z",
+      "side": 1,
+      "message": "Remove if not needed.",
+      "revId": "5d702caeb417eb992dab832db98212fd1862cafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab17d3c1_36f7f7a7",
+        "filename": "appengine/findit/infra_api_clients/swarming_isolate_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-01T23:36:55Z",
+      "side": 1,
+      "message": "Should this be private?\n\nIf not, we need a docstring to make it clear that the parameters are specific to swarming.",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "5d702caeb417eb992dab832db98212fd1862cafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7148133c_eb9f02d7",
+        "filename": "appengine/findit/infra_api_clients/test/swarming_isolate_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-01T23:36:55Z",
+      "side": 1,
+      "message": "Can we assert anything about the retry parameters?",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "5d702caeb417eb992dab832db98212fd1862cafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
