@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cf7e24d_c090d93a",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-01T17:24:01Z",
+      "side": 1,
+      "message": "nit: switch",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 3
+      },
+      "revId": "f621fb6d77afad98da6c9a6e1673099cd084c757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db2b6eaa_3a381214",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-01T17:24:01Z",
+      "side": 1,
+      "message": "for a user, this is not very useful:\n\n  The reason of status \"no data\" is \"No data for comparison\"\n\nlet\u0027s be more detailed here. How about \"No LUCI builds found\" or something",
+      "range": {
+        "startLine": 119,
+        "startChar": 23,
+        "endLine": 119,
+        "endChar": 45
+      },
+      "revId": "f621fb6d77afad98da6c9a6e1673099cd084c757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4f5e3cd_1589f232",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-01T17:24:01Z",
+      "side": 1,
+      "message": "i think this is incorrect. correctnessGroups \u003d\u003d 0 does not mean there is no data. It means, there are no trustworthy groups\n\nI think the state that you want to represent by \"no data\" is basically \"we didn\u0027t even start to migrate this builder\" or \"we did a month ago and stopped, we didn\u0027t run this builder on LUCI for s while now\". That is len(groups)\u003d\u003d0 to me. Note that the groups are derived from LUCI builds, so (no luci builds) \u003d\u003e (no groups).",
+      "revId": "f621fb6d77afad98da6c9a6e1673099cd084c757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad117824_78819fcf",
+        "filename": "go/src/infra/appengine/luci-migration/app/master.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-01T17:24:01Z",
+      "side": 1,
+      "message": "now that we have \"no data\" status, we should not show scores if don\u0027t have any data",
+      "revId": "f621fb6d77afad98da6c9a6e1673099cd084c757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d98ab51_227f2101",
+        "filename": "go/src/infra/appengine/luci-migration/storage/migration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-01T17:24:01Z",
+      "side": 1,
+      "message": "\"no data\" does not match const name \"StatusInsufficientData\". Let\u0027s rename to StatusNoData",
+      "range": {
+        "startLine": 56,
+        "startChar": 43,
+        "endLine": 56,
+        "endChar": 50
+      },
+      "revId": "f621fb6d77afad98da6c9a6e1673099cd084c757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
