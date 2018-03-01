@@ -32,6 +32,7 @@ import (
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/sync/parallel"
 
 	"infra/appengine/luci-migration/storage"
@@ -209,7 +210,7 @@ func (f *fetcher) fetchGroupKeys(c context.Context, keys chan groupKey) error {
 	var searchErr error
 	go func() {
 		defer close(foundBuilds)
-		searchErr = req.Run(foundBuilds, 0, nil)
+		searchErr = req.Run(foundBuilds, 0, retry.Default)
 	}()
 
 	seen := make(map[groupKey]struct{}, DefaultMaxGroups+groupFetchWorkers)
@@ -357,7 +358,7 @@ func (f *fetcher) fetchGroup(c context.Context, g *fetchGroup) error {
 			"builds(url)",
 		)
 		var msgs []*bbapi.ApiCommonBuildMessage
-		msgs, *err = req.Fetch(0, nil)
+		msgs, *err = req.Fetch(0, retry.Default)
 		if *err != nil {
 			return
 		}
