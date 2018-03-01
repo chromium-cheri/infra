@@ -14,6 +14,7 @@ import settings
 from features import autolink
 from features import dateaction
 from features import banspammer
+from features import burndown
 from features import hotlistcreate
 from features import hotlistdetails
 from features import hotlistissues
@@ -269,6 +270,7 @@ class ServletRegistry(object):
         urls.ISSUE_RERANK_BLOCKED_ON: issuererank.IssueRerank,
         urls.COMPONENT_SUGGESTION: componentpredict.ComponentPredict,
         urls.COMPONENT_LOG: componentlog.ComponentLog,
+        urls.BURNDOWN_JSON_TEST_ENDPOINT: burndown.BurndownQuery,
         })
 
     self._SetupUserServlets({
