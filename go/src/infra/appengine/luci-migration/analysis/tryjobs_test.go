@@ -132,8 +132,23 @@ func TestAnalyze(t *testing.T) {
 		Convey("no luci builds", func() {
 			So(analyze(), ShouldResemble, &storage.BuilderMigration{
 				AnalysisTime: clock.Now(c),
-				Status:       storage.StatusInsufficientData,
+				Status:       storage.StatusNoData,
 			})
+		})
+
+		Convey("no common build sets", func() {
+			buildSets = []mockedBuildSet{
+				{
+					Buildbot: mockedBuilds{failures: 3},
+				},
+				{
+					LUCI: mockedBuilds{failures: 1, successes: 1},
+				},
+				{
+					Buildbot: mockedBuilds{failures: 1, successes: 1},
+				},
+			}
+			So(analyze().Status, ShouldEqual, storage.StatusNoData)
 		})
 
 		Convey("insufficient common build sets", func() {
@@ -150,7 +165,7 @@ func TestAnalyze(t *testing.T) {
 				},
 			}
 			tryjobs.MinTrustworthyGroups = 2
-			So(analyze().Status, ShouldEqual, storage.StatusInsufficientData)
+			So(analyze().Status, ShouldEqual, storage.StatusLowConfidence)
 		})
 
 		Convey("LUCI is correct", func() {
