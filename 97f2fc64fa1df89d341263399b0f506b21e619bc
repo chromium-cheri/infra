@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "178ca41c_c180997b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-03-01T05:47:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b15932f1_03858dde",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "97f2fc64fa1df89d341263399b0f506b21e619bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c6107c3_e05d23f0",
         "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "97f2fc64fa1df89d341263399b0f506b21e619bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31bccb89_19897965",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-03-01T05:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c6107c3_e05d23f0",
+      "range": {
+        "startLine": 119,
+        "startChar": 44,
+        "endLine": 119,
+        "endChar": 71
+      },
+      "revId": "97f2fc64fa1df89d341263399b0f506b21e619bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -130,6 +178,24 @@
       "writtenOn": "2018-02-28T20:20:31Z",
       "side": 1,
       "message": "these statuses are meant to be high level, whereas details (explanation of the high level status) is available on the builder page. Therefore, let\u0027s rename StatusInsufficientData to LowConfidence, return \"Low confidence\" here and move the explanation (\"not enough data\") to the builder page, the \"Why?\" section.",
+      "revId": "97f2fc64fa1df89d341263399b0f506b21e619bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e986fd4_754b9060",
+        "filename": "go/src/infra/appengine/luci-migration/storage/migration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-03-01T05:47:46Z",
+      "side": 1,
+      "message": "I forgot that at the beginning there will indeed be no groups for comparison :P (as you pointed out above).\n\nGiven that, there really are two separate statuses, StatusInsufficientData, and StatusLowConfidence. I\u0027ve introduced the additional one, but if you want to go for simplicity I\u0027m happy to consolidate too.\n\nIIUC the explanation is what\u0027s presented from StatusReason, so I\u0027ll keep that string as it is.",
+      "parentUuid": "81896823_fbcf6930",
       "revId": "97f2fc64fa1df89d341263399b0f506b21e619bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
