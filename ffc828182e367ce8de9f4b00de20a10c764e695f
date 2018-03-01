@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "0459b607_5d518656",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-01T21:41:14Z",
+      "side": 1,
+      "message": "Yest, I removed this function, and I am using instead the one you implemented.",
+      "parentUuid": "55de55cd_4b514450",
+      "range": {
+        "startLine": 133,
+        "startChar": 11,
+        "endLine": 133,
+        "endChar": 59
+      },
+      "revId": "ffc828182e367ce8de9f4b00de20a10c764e695f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22fa44f7_49b1f054",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
         "patchSetId": 1
