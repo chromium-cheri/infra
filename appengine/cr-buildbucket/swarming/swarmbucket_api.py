@@ -45,6 +45,7 @@ def swarmbucket_api_method(
 class BuilderMessage(messages.Message):
   name = messages.StringField(1)
   category = messages.StringField(2)
+  properties_json = messages.StringField(3)
 
 
 class BucketMessage(messages.Message):
@@ -83,6 +84,18 @@ class SetNextBuildNumberRequest(messages.Message):
 class SwarmbucketApi(remote.Service):
   """API specific to swarmbucket."""
 
+  @staticmethod
+  def properties_json(recipe):
+    """Return a json properties dict from project_config_pb2.Builder.Recipe."""
+    result = {}
+    # These property values are valid json.
+    for prop in recipe.properties_j:
+      # This is guaranteed to only have one colon.
+      k, vs = prop.split(':', 1)
+      # This is guaranteed to be valid.
+      result[k] = json.loads(vs)
+    return result
+
   @swarmbucket_api_method(
       message_types.VoidMessage,
       GetBuildersResponseMessage,
@@ -108,6 +121,7 @@ class SwarmbucketApi(remote.Service):
           BuilderMessage(
             name=builder.name,
             category=builder.category,
+            properties_json=json.dumps(self.properties_json(builder.recipe)),
           )
           for builder in bucket.swarming.builders
         ],
