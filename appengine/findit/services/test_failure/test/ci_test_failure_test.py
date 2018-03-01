@@ -8,6 +8,7 @@ import os
 
 from common.findit_http_client import FinditHttpClient
 from model.wf_step import WfStep
+from services import swarming
 from services import test_results
 from services.parameters import TestFailureInfo
 from services.parameters import TestFailedStep
@@ -458,7 +459,7 @@ class CITestFailureTest(wf_testcase.WaterfallTestCase):
             master_name, builder_name, build_number, step_name, failed_step,
             None))
 
-  @mock.patch.object(swarming_util, 'GetIsolatedDataForStep', return_value=None)
+  @mock.patch.object(swarming, 'GetIsolatedDataForStep', return_value=None)
   def testGetSameStepFromBuildNotIsolated(self, _):
     master_name = 'm'
     builder_name = 'b'
@@ -474,7 +475,7 @@ class CITestFailureTest(wf_testcase.WaterfallTestCase):
       return_value={
           'per_iteration_data': 'invalid'
       })
-  @mock.patch.object(swarming_util, 'GetIsolatedDataForStep')
+  @mock.patch.object(swarming, 'GetIsolatedDataForStep')
   def testGetSameStepFromBuildReslutLogInvalid(self, mock_isolated_data, _):
     master_name = 'm'
     builder_name = 'b'
@@ -492,7 +493,7 @@ class CITestFailureTest(wf_testcase.WaterfallTestCase):
         ci_test_failure._GetSameStepFromBuild(master_name, builder_name,
                                               build_number, step_name, None))
 
-  @mock.patch.object(swarming_util, 'GetIsolatedDataForStep')
+  @mock.patch.object(swarming, 'GetIsolatedDataForStep')
   @mock.patch.object(test_results,
                      'RetrieveShardedTestResultsFromIsolatedServer')
   def testGetSameStepFromBuild(self, mock_step_log, mock_isolated_data):
@@ -532,7 +533,7 @@ class CITestFailureTest(wf_testcase.WaterfallTestCase):
     self.assertTrue(
         ci_test_failure.AnyTestHasFirstTimeFailure(tests, build_number))
 
-  @mock.patch.object(swarming_util, 'ListSwarmingTasksDataByTags')
+  @mock.patch.object(swarming, 'ListSwarmingTasksDataByTags')
   def testUpdateSwarmingSteps(self, mock_data):
     master_name = 'm'
     builder_name = 'b'
@@ -678,8 +679,7 @@ class CITestFailureTest(wf_testcase.WaterfallTestCase):
     self.assertTrue(result)
     self.assertEqual(expected_failed_steps, failed_steps.ToSerializable())
 
-  @mock.patch.object(
-      swarming_util, 'ListSwarmingTasksDataByTags', return_value=[])
+  @mock.patch.object(swarming, 'ListSwarmingTasksDataByTags', return_value=[])
   def testUpdateSwarmingStepsDownloadFailed(self, _):
     master_name = 'm'
     builder_name = 'download_failed'

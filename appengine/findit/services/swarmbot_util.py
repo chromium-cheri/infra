@@ -10,9 +10,10 @@ import logging
 from common.waterfall import buildbucket_client
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from infra_api_clients import swarming_isolate_util
+from infra_api_clients import swarming_util
 from model.wf_try_bot_cache import WfTryBot
 from model.wf_try_bot_cache import WfTryBotCache
-from waterfall import swarming_util
+from services import swarming
 from waterfall.flake import flake_constants
 
 # Swarming URL templates.
@@ -52,8 +53,9 @@ def GetBuilderCacheName(build):
 
 
 def GetBotsByDimension(dimensions, http_client):
-  url = BOT_LIST_URL % (swarming_util.SwarmingHost(),
-                        swarming_util.DimensionsToQueryString(dimensions))
+  url = BOT_LIST_URL % (
+      swarming_util.SwarmingHost(),
+      swarming.ParametersToQueryString(dimensions, 'dimensions'))
 
   content, error = swarming_isolate_util.SendRequestToServerWithRetry(
       url, http_client)
