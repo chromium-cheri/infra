@@ -28,7 +28,8 @@ class ChartService(object):
     Args:
       cnxn: A MonorailConnection instance.
       config_svc: A ConfigService instance.
-      unixtime: An integer representing the Unix time in seconds.
+      unixtime: An integer representing the Unix time in seconds. Will return
+        the IssueSnapshot count for exactly this timestamp.
       bucketby: Which dimension to group by. Either 'label' or 'component'.
       effective_ids: The effective User IDs associated with the current user.
       project: A project object representing the current project.
