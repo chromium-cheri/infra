@@ -66,7 +66,14 @@ func TestAnalyze(t *testing.T) {
 
 		// Mock buildbucket server.
 		var buildSets []mockedBuildSet
+		buildbot403 := false
 		bbServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			bucket := r.FormValue("bucket")
+			if buildbot403 && bucket == "master.tryserver.chromium.linux" {
+				w.WriteHeader(http.StatusForbidden)
+				return
+			}
+
 			res := &bbapi.ApiSearchResponseMessage{}
 			defer func() {
 				err := json.NewEncoder(w).Encode(res)
@@ -91,7 +98,7 @@ func TestAnalyze(t *testing.T) {
 			testCtx.So(cl, ShouldResemble, &key.GerritChange)
 
 			var spec mockedBuilds
-			switch r.FormValue("bucket") {
+			switch bucket {
 			case "luci.chromium.try":
 				spec = buildSets[cl.PatchSet-1].LUCI
 			case "master.tryserver.chromium.linux":
@@ -172,6 +179,12 @@ func TestAnalyze(t *testing.T) {
 			So(mig.Status, ShouldEqual, storage.StatusLUCIWAI)
 			So(mig.Correctness, ShouldAlmostEqual, 1.0)
 			So(mig.InfraHealth, ShouldAlmostEqual, 1.0)
+		})
+
+		Convey("Buildbot bucket is deleted", func() {
+			buildbot403 = true
+			mig := analyze()
+			So(mig.Status, ShouldEqual, storage.StatusInsufficientData)
 		})
 
 		Convey("fetch", func() {
