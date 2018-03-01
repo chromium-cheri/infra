@@ -69,6 +69,24 @@
       "revId": "d3906a6fe74b54a384f1a76077afa801c06571bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9ffac56_225fc5a7",
+        "filename": "appengine/monorail/framework/urls.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-01T20:34:29Z",
+      "side": 1,
+      "message": "OK, you are right, \"histogram\" is a certain kind of bar chart visualization of a distribution of counts.  So, maybe go with something using the word \"counts\".  I like names to be kind of short, and we don\u0027t use underscores in any of our other URLs.  Maybe \"/feeds/snapshotCounts\".",
+      "parentUuid": "1bcff9b2_7dd0cb75",
+      "revId": "d3906a6fe74b54a384f1a76077afa801c06571bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
