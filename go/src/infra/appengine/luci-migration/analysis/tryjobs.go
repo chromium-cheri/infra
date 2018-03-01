@@ -25,6 +25,7 @@ import (
 	"time"
 
 	"golang.org/x/net/context"
+	"google.golang.org/api/googleapi"
 
 	"go.chromium.org/luci/buildbucket"
 	bbapi "go.chromium.org/luci/common/api/buildbucket/buildbucket/v1"
@@ -40,6 +41,10 @@ import (
 // DefaultMaxGroups is the default number of build groups to fetch.
 const DefaultMaxGroups = 100
 const groupFetchWorkers = 10
+
+var buildbotBucketDoesNotExist = errors.BoolTag{
+	Key: errors.NewTagKey("buildbot bucket does not exist"),
+}
 
 // Tryjobs compares LUCI and Buildbot tryjobs.
 type Tryjobs struct {
@@ -403,8 +408,12 @@ func (f *fetcher) fetchGroup(c context.Context, g *fetchGroup) error {
 	go fetchSide(f.LUCIBucket, &g.LUCI, &luciErr)
 	wg.Wait()
 
+	buildbotAPIErr, _ := buildbotErr.(*googleapi.Error)
+	buildbot403 := buildbotAPIErr != nil && buildbotAPIErr.Code == http.StatusForbidden
 	switch {
-	case buildbotErr != nil:
+	// If the buildbot bucket is deleted, buildbucket returns 403.
+	// Treat it as there are no builds, so skip this error.
+	case buildbotErr != nil && !buildbot403:
 		return errors.Annotate(buildbotErr, "could not fetch buildbot builds of key %q", &g.Key).Err()
 	case luciErr != nil:
 		return errors.Annotate(luciErr, "could not fetch LUCI builds of key %q", &g.Key).Err()
