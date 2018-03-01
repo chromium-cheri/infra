@@ -1,0 +1,3 @@
+dispatch:
+  - url: "*/prpc/*"
+    service: default
