@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74193f9b_82012459",
+        "filename": "appengine/monorail/features/burndown.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-01T00:23:17Z",
+      "side": 1,
+      "message": "You can eliminate this and just use self.services.",
+      "revId": "d3906a6fe74b54a384f1a76077afa801c06571bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f583c2b_d0bad71c",
+        "filename": "appengine/monorail/framework/urls.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-01T00:23:17Z",
+      "side": 1,
+      "message": "Could this be HISTOGRAM_JSON \u003d \u0027/feeds/histogram\u0027?  And, the \u0027burndown\u0027 word in the servlet filename and class name would be changed to histogram?  The reason is that the burndown chart is really more of a presentation concept about how to visualize a series of histogram values.  Another presentation option could be a pie chart, but it would still call the same servlet to get histogram count values.",
+      "revId": "d3906a6fe74b54a384f1a76077afa801c06571bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
