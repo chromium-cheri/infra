@@ -13,6 +13,7 @@ import base64
 from collections import defaultdict
 import cStringIO
 
+from dto.test_location import TestLocation
 from services import service_constants
 
 _PRE_TEST_PREFIX = 'PRE_'
@@ -107,22 +108,22 @@ class GtestResults(object):
     else:
       return base64.b64encode(str1 + str2)
 
-  def GetConsistentTestFailureLog(self, gtest_result):
+  def GetConsistentTestFailureLog(self, test_results_log):
     """Analyzes the archived gtest json results and extract reliable failures.
 
     Args:
-      gtest_result (dict): A JSON file for failed step log.
+      test_results_log (dict): A JSON file for failed step log.
 
     Returns:
       A string contains the names of reliable test failures and related
       log content.
-      If gtest_results_log in gtest json result is 'invalid', we will return
+      If test_results_logs_log in gtest json result is 'invalid', we will return
       'invalid' as the result.
       If we find out that all the test failures in this step are flaky, we will
       return 'flaky' as result.
     """
     sio = cStringIO.StringIO()
-    for iteration in gtest_result['per_iteration_data']:
+    for iteration in test_results_log['per_iteration_data']:
       for test_name in iteration.keys():
         is_reliable_failure = True
 
@@ -144,11 +145,11 @@ class GtestResults(object):
 
     return failed_test_log
 
-  def DoesTestExist(self, gtest_result, test_name):
-    """Determines whether test_name is in gtest_result's 'all_tests' field.
+  def DoesTestExist(self, test_results_log, test_name):
+    """Determines whether test_name is in test_results_log's 'all_tests' field.
 
     Args:
-      gtest_result (dict): A gtest's json output expected to be in the format:
+      test_results_log (dict): A gtest's json output in the format:
           {
               'all_tests': [(str)],
               ...,
@@ -156,17 +157,17 @@ class GtestResults(object):
       test_name (str): The name of the test to check.
 
     Returns:
-      True if the test exists according to gtest_result, False otherwise.
+      True if the test exists according to test_results_log, False otherwise.
     """
-    return test_name in (gtest_result.get('all_tests') or [])
+    return test_name in (test_results_log.get('all_tests') or [])
 
-  def IsTestEnabled(self, test_name, gtest_result):
+  def IsTestEnabled(self, test_results_log, test_name):
     """Returns True if the test is enabled, False otherwise."""
-    if not gtest_result:
+    if not test_results_log:
       return False
 
-    all_tests = gtest_result.get('all_tests', [])
-    disabled_tests = gtest_result.get('disabled_tests', [])
+    all_tests = test_results_log.get('all_tests', [])
+    disabled_tests = test_results_log.get('disabled_tests', [])
 
     # Checks if one test was enabled by checking the test results.
     # If the disabled tests array is empty, we assume the test is enabled.
@@ -271,3 +272,17 @@ class GtestResults(object):
             tests_statuses[test_name][test['status']] += 1
 
     return tests_statuses
+
+  def GetTestLocation(self, test_results_log, test_name):
+    test_locations = test_results_log.get('test_locations')
+
+    if not test_locations:
+      error_str = 'test_locations not found.'
+      return None, error_str
+
+    test_location = test_locations.get(test_name)
+
+    if not test_location:
+      error_str = 'test_location not found for %s.' % test_name
+      return None, error_str
+    return TestLocation.FromSerializable(test_location), None
