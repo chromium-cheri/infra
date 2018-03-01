@@ -22,6 +22,30 @@
       "revId": "bb5b6276b6596d9a976b8aed0e74d0246c78ff2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83c5a823_0ea18f7b",
+        "filename": "appengine/cr-buildbucket/v2.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-01T01:16:23Z",
+      "side": 1,
+      "message": "shortening of of bucket names is an explicit motivation of the original PRD.\nhttps://chromium-review.googlesource.com/c/infra/infra/+/934863/7/appengine/cr-buildbucket/proto/build.proto#201\nhas an example of the bucket \"try\"",
+      "parentUuid": "24b88d46_577ef48e",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 44
+      },
+      "revId": "bb5b6276b6596d9a976b8aed0e74d0246c78ff2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
