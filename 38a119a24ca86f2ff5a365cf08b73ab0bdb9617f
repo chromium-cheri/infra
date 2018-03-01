@@ -46,6 +46,30 @@
       "revId": "38a119a24ca86f2ff5a365cf08b73ab0bdb9617f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66b9846d_ef85c788",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-01T23:00:02Z",
+      "side": 1,
+      "message": "I might have misunderstood: if we define a ds.PropertyMap field, could we assign key-value with arbitrary key to it?",
+      "parentUuid": "d67b7b69_2872a369",
+      "range": {
+        "startLine": 137,
+        "startChar": 14,
+        "endLine": 137,
+        "endChar": 29
+      },
+      "revId": "38a119a24ca86f2ff5a365cf08b73ab0bdb9617f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
