@@ -417,6 +417,7 @@ def _create_task_def_async(
   }
 
   extra_swarming_tags = []
+  extra_cipd_packages = []
 
   if builder_cfg.HasField('recipe'):  # pragma: no branch
     build_properties = swarmingcfg_module.read_properties(builder_cfg.recipe)
@@ -459,16 +460,35 @@ def _create_task_def_async(
       emails = [c.get('author', {}).get('email') for c in changes]
       build_properties['blamelist'] = filter(None, emails)
 
+
     task_template_params.update({
-      'repository': builder_cfg.recipe.repository,
-      'revision': 'HEAD',
       'recipe': builder_cfg.recipe.name,
       'properties_json': json.dumps(build_properties, sort_keys=True),
     })
-    extra_swarming_tags.extend([
-      'recipe_repository:%s' % builder_cfg.recipe.repository,
+    extra_swarming_tags = [
       'recipe_name:%s' % builder_cfg.recipe.name,
-    ])
+    ]
+
+    if builder_cfg.recipe.cipd_package:
+      task_template_params.update({
+        'repository': '',
+        'revision':   '',
+      })
+      extra_swarming_tags.append(
+        'recipe_package:' + builder_cfg.recipe.cipd_package)
+      extra_cipd_packages.append({
+        'path':         'kitchen-checkout',  # kitchen's default
+        'package_name': builder_cfg.recipe.cipd_package,
+        'version':      builder_cfg.recipe.cipd_version or 'head',
+      })
+
+    else:
+      task_template_params.update({
+        'repository': builder_cfg.recipe.repository,
+        'revision': 'HEAD',
+      })
+      extra_swarming_tags.append(
+        'recipe_repository:' + builder_cfg.recipe.repository)
 
   # Render task template.
   task_template_params = {
@@ -498,10 +518,15 @@ def _create_task_def_async(
 
   task = apply_if_tags(task)
 
+  task_properties = task.setdefault('properties', {})
+
+  task_properties \
+    .setdefault('cipd_input', {})   \
+    .setdefault('packages', [])     \
+    .extend(extra_cipd_packages)
+
   if builder_cfg.expiration_secs > 0:
     task['expiration_secs'] = str(builder_cfg.expiration_secs)
-
-  task_properties = task.setdefault('properties', {})
 
   dimensions = list(builder_cfg.dimensions)
   if (builder_cfg.auto_builder_dimension == project_config_pb2.YES and
