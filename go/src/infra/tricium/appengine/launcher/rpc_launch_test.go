@@ -155,6 +155,7 @@ func TestLaunchRequest(t *testing.T) {
 			err := launch(ctx, &admin.LaunchRequest{
 				RunId:   runID,
 				Project: project,
+				GitRepo: "https://example.com",
 				GitRef:  "ref/test",
 				Paths: []string{
 					"README.md",
@@ -192,7 +193,86 @@ func TestLaunchRequest(t *testing.T) {
 			Convey("Succeeding launch request for the same run enqueues no track request", func() {
 				So(len(tq.GetTestable(ctx).GetScheduledTasks()[common.TrackerQueue]), ShouldEqual, 1)
 			})
+		})
 
+		Convey("Launch request with empty path list", func() {
+			// A run will still be launched if there are no paths.
+			err := launch(ctx, &admin.LaunchRequest{
+				RunId:   runID,
+				Project: project,
+				GitRef:  "ref/test",
+				Paths:   []string{},
+			}, &mockConfigProvider{}, common.MockIsolator, common.MockSwarmingAPI, common.MockPubSub)
+			So(err, ShouldBeNil)
+
+			Convey("Enqueues track request", func() {
+				So(len(tq.GetTestable(ctx).GetScheduledTasks()[common.TrackerQueue]), ShouldEqual, 1)
+			})
+
+			Convey("Stores workflow config", func() {
+				wf := &config.Workflow{ID: runID}
+				err := ds.Get(ctx, wf)
+				So(err, ShouldBeNil)
+			})
+
+			Convey("Enqueues driver requests", func() {
+				So(len(tq.GetTestable(ctx).GetScheduledTasks()[common.DriverQueue]), ShouldEqual, 2)
+			})
+		})
+	})
+}
+
+func TestValidateLaunchRequest(t *testing.T) {
+	Convey("Test Environment", t, func() {
+		Convey("Validates config with all fields", func() {
+			So(validateLaunchRequest(&admin.LaunchRequest{
+				RunId:   int64(1234),
+				Project: "myproject",
+				GitRepo: "https://example.com",
+				GitRef:  "ref/test",
+				Paths:   []string{"README.md"},
+			}), ShouldBeNil)
+		})
+		Convey("Missing run ID is not allowed", func() {
+			So(validateLaunchRequest(&admin.LaunchRequest{
+				Project: "myproject",
+				GitRepo: "https://example.com",
+				GitRef:  "ref/test",
+				Paths:   []string{"README.md"},
+			}), ShouldNotBeNil)
+		})
+		Convey("Missing project is not allowed", func() {
+			So(validateLaunchRequest(&admin.LaunchRequest{
+				RunId:   int64(1234),
+				GitRepo: "https://example.com",
+				GitRef:  "ref/test",
+				Paths:   []string{"README.md"},
+			}), ShouldNotBeNil)
+		})
+		Convey("Missing repo is not allowed", func() {
+			So(validateLaunchRequest(&admin.LaunchRequest{
+				RunId:   int64(1234),
+				Project: "myproject",
+				GitRef:  "ref/test",
+				Paths:   []string{"README.md"},
+			}), ShouldNotBeNil)
+		})
+		Convey("Missing git ref is not allowed", func() {
+			So(validateLaunchRequest(&admin.LaunchRequest{
+				RunId:   int64(1234),
+				Project: "myproject",
+				GitRepo: "https://example.com",
+				Paths:   []string{"README.md"},
+			}), ShouldNotBeNil)
+		})
+		Convey("Empty paths is allowed", func() {
+			So(validateLaunchRequest(&admin.LaunchRequest{
+				RunId:   int64(1234),
+				Project: "myproject",
+				GitRepo: "https://example.com",
+				GitRef:  "ref/test",
+				Paths:   []string{},
+			}), ShouldBeNil)
 		})
 	})
 }
