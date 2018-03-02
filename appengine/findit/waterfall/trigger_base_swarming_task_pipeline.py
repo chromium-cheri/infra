@@ -10,11 +10,12 @@ import time
 from common.findit_http_client import FinditHttpClient
 from common.waterfall.pubsub_callback import MakeSwarmingPubsubCallback
 from gae_libs.pipeline_wrapper import BasePipeline
+from infra_api_clients import swarming_util
 from libs import analysis_status
 from libs import time_util
 from model.flake.flake_swarming_task import FlakeSwarmingTask
+from services import swarming
 from waterfall import buildbot
-from waterfall import swarming_util
 from waterfall import waterfall_config
 
 NO_TASK = 'no_task'
@@ -87,7 +88,7 @@ class TriggerBaseSwarmingTaskPipeline(BasePipeline):  # pragma: no cover.
     # of the Android test runner that are used here.
     new_request.extra_args.append('--gtest_repeat=%s' % iterations)
 
-    ref_os = swarming_util.GetTagValue(ref_request.tags, 'os') or ''
+    ref_os = swarming.GetTagValue(ref_request.tags, 'os') or ''
     if ref_os.lower() == 'android':  # Workaround. pragma: no cover.
       new_request.extra_args.append('--num_retries=0')
     else:
@@ -117,7 +118,7 @@ class TriggerBaseSwarmingTaskPipeline(BasePipeline):  # pragma: no cover.
     ]
 
     # Reset tags for searching and monitoring.
-    ref_name = swarming_util.GetTagValue(ref_request.tags, 'name')
+    ref_name = swarming.GetTagValue(ref_request.tags, 'name')
     new_request.tags = []
     new_request.tags.append('ref_master:%s' % master_name)
     new_request.tags.append('ref_buildername:%s' % builder_name)
@@ -248,7 +249,7 @@ class TriggerBaseSwarmingTaskPipeline(BasePipeline):  # pragma: no cover.
     Args:
       master_name (str): The master name.
       builder_name (str): The builder name.
-      build_number (str): The build number.
+      build_number (int): The build number.
       step_name (str): The failed test step name.
       tests (list): A list of test cases, eg: ['suite1.test1', 'suite2.testw2']
       overridden_isolated_sha (str): The isolated sha of the compiled binaries
@@ -275,10 +276,8 @@ class TriggerBaseSwarmingTaskPipeline(BasePipeline):  # pragma: no cover.
     http_client = FinditHttpClient()
 
     # 0. Retrieve existing Swarming task ids for the given step.
-    swarming_task_items = swarming_util.ListSwarmingTasksDataByTags(
-        master_name, builder_name, build_number, http_client, {
-            'stepname': step_name
-        })
+    swarming_task_items = swarming.ListSwarmingTasksDataByTags(
+        http_client, master_name, builder_name, build_number, step_name)
     if len(swarming_task_items) < 1:
       if self.GetBuildDataFromMilo(master_name, builder_name, build_number,
                                    http_client):
@@ -306,7 +305,7 @@ class TriggerBaseSwarmingTaskPipeline(BasePipeline):  # pragma: no cover.
         hard_timeout_seconds=hard_timeout_seconds)
 
     # 3. Trigger a new Swarming task to re-run the failed tests.
-    task_id, error = swarming_util.TriggerSwarmingTask(new_request, http_client)
+    task_id, error = swarming.TriggerSwarmingTask(new_request, http_client)
 
     # Update swarming task info.
     swarming_task = self._GetSwarmingTask(*call_args)
@@ -318,7 +317,7 @@ class TriggerBaseSwarmingTaskPipeline(BasePipeline):  # pragma: no cover.
     swarming_task.timeout_seconds = hard_timeout_seconds
     swarming_task.parameters['tests'] = tests
     swarming_task.parameters['iterations_to_rerun'] = iterations_to_rerun
-    swarming_task.parameters['ref_name'] = swarming_util.GetTagValue(
+    swarming_task.parameters['ref_name'] = swarming.GetTagValue(
         new_request.tags, 'ref_name')
 
     if error:

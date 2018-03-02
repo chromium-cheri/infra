@@ -9,12 +9,14 @@ import mock
 
 from google.appengine.api import taskqueue
 
+from infra_api_clients import swarming_util
 from libs import analysis_status
 from model.flake.flake_swarming_task import FlakeSwarmingTask
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from model.wf_swarming_task import WfSwarmingTask
+from services import constants
 from services import test_results
-from waterfall import swarming_util
+from waterfall import swarming_util as wf_swarming_util
 from waterfall.process_base_swarming_task_result_pipeline import (
     ProcessBaseSwarmingTaskResultPipeline)
 from waterfall.process_flake_swarming_task_result_pipeline import (
@@ -283,7 +285,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
           'message': 'error'
       }))
   @mock.patch.object(
-      swarming_util,
+      wf_swarming_util,
       'GetSwarmingTaskFailureLog',
       return_value=(_SAMPLE_FAILURE_LOG, None))
   def testMonitorSwarmingTaskGetSwarmingTaskResultIdErrorRecovered(self, *_):
@@ -301,7 +303,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(task.error, {'code': 1, 'message': 'error'})
 
   @mock.patch.object(
-      swarming_util,
+      wf_swarming_util,
       'GetSwarmingTaskFailureLog',
       return_value=(None, {
           'code': 1,
@@ -348,7 +350,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
 
     self.assertEqual(analysis_status.ERROR, task.status)
     self.assertEqual(task.error, {
-        'code': swarming_util.NO_TASK_OUTPUTS,
+        'code': constants.NO_TASK_OUTPUTS,
         'message': 'outputs_ref is None'
     })
 
@@ -365,12 +367,12 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
 
     self.assertEqual(analysis_status.ERROR, task.status)
     self.assertEqual(task.error, {
-        'code': swarming_util.BOT_DIED,
+        'code': constants.BOT_DIED,
         'message': 'BOT_DIED'
     })
 
   @mock.patch.object(
-      swarming_util,
+      wf_swarming_util,
       'GetSwarmingTaskFailureLog',
       return_value=(_SAMPLE_FAILURE_LOG, None))
   def testProcessSwarmingTaskResultPipeline(self, _):
@@ -408,7 +410,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     self.assertEqual('abc_tests', task.canonical_step_name)
 
   @mock.patch.object(
-      swarming_util,
+      wf_swarming_util,
       'GetSwarmingTaskFailureLog',
       return_value=(_SAMPLE_FAILURE_LOG, None))
   def testProcessSwarmingTaskResultPipelineSerializedCallback(self, _):
@@ -517,7 +519,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     self.assertIsNotNone(task.error)
 
   @mock.patch.object(
-      swarming_util,
+      wf_swarming_util,
       'GetSwarmingTaskFailureLog',
       return_value=(_SAMPLE_FAILURE_LOG, None))
   @mock.patch.object(test_results, 'IsTestResultsValid', return_value=True)
@@ -570,7 +572,7 @@ class ProcessBaseSwarmingTaskResultPipelineTest(wf_testcase.WaterfallTestCase):
     self.assertTrue(mocked_logging.called)
 
   @mock.patch.object(
-      swarming_util,
+      wf_swarming_util,
       'GetSwarmingTaskFailureLog',
       return_value=(_SAMPLE_FAILURE_LOG, None))
   def testProcessSwarmingTaskResultPipelineBackwardCompatibleCallback(self, _):

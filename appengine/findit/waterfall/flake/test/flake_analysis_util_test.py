@@ -8,7 +8,7 @@ import mock
 
 from model.flake.master_flake_analysis import DataPoint
 from model.flake.master_flake_analysis import MasterFlakeAnalysis
-from waterfall import swarming_util
+from services import swarming
 from waterfall.flake import flake_analysis_util
 from waterfall.test import wf_testcase
 from waterfall.test.wf_testcase import DEFAULT_CONFIG_DATA
@@ -180,7 +180,7 @@ class FlakeAnalysisUtilTest(wf_testcase.WaterfallTestCase):
       self.assertEqual(mocked_utc_eta,
                        flake_analysis_util.GetETAToStartAnalysis(False))
 
-  @mock.patch.object(swarming_util, 'GetSwarmingBotCounts')
+  @mock.patch.object(swarming, 'GetSwarmingBotCounts')
   def testCheckBotsAvailability(self, mock_fn):
     step_metadata = {'dimensions': {'os': 'OS'}}
 

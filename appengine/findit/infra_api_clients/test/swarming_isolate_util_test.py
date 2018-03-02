@@ -9,7 +9,7 @@ from infra_api_clients import swarming_isolate_util
 from waterfall.test import wf_testcase
 
 
-class HttpClientUtilTest(wf_testcase.WaterfallTestCase):
+class SwarmingIsolateUtilTest(wf_testcase.WaterfallTestCase):
 
   @mock.patch.object(
       http_client_util, 'SendRequestToServer', return_value=('content', None))
