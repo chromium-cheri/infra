@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a1595b6a_08d01430",
+        "filename": "appengine/findit/infra_api_clients/isolate_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T21:29:30Z",
+      "side": 1,
+      "message": "Yeah I agree *_client may better describe the usage of these modules. \n\nI can have a follow up CL to change the module names if we have consensus.",
+      "parentUuid": "b301bd02_7a0b6ac9",
+      "revId": "cc47aa342845a1cfc2c946872e56ad2885797953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b977a47_d3aa0d55",
         "filename": "appengine/findit/services/isolate.py",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "cc47aa342845a1cfc2c946872e56ad2885797953",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e860bc97_6876d469",
+        "filename": "appengine/findit/services/isolate.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T21:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b977a47_d3aa0d55",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 46
+      },
+      "revId": "cc47aa342845a1cfc2c946872e56ad2885797953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
