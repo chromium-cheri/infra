@@ -1,13 +1,14 @@
-hash: 6fabb7a44fb08173a82b4d467811ca7b9f5ef50ba1d94fa92954444f1875f266
-updated: 2018-02-20T14:21:13.955684689-08:00
+hash: 2a03f0add4fd77552718f1011dea8c9ad52de9f9083fdb35645270d30fc60c75
+updated: 2018-02-20T18:50:19.064620849-08:00
 imports:
 - name: cloud.google.com/go
-  version: 977ff9734558eb9c014a8201d777baad2baa38d6
+  version: cf555a6f15e9db85c41392d14c9018daceeace40
   repo: https://code.googlesource.com/gocloud.git
   subpackages:
   - bigtable
   - compute/metadata
   - pubsub
+  - spanner
   - storage
 - name: github.com/andygrunwald/go-gerrit
   version: e9ccf52c3c4d921081717ab10859dfc7af1c4d8a
@@ -218,6 +219,11 @@ imports:
   repo: https://chromium.googlesource.com/external/github.com/yosuke-furukawa/json5.git
   subpackages:
   - encoding/json5
+- name: go.opencensus.io
+  version: c9774183e3e14211cf87f61752279f6b8eb55682
+  subpackages:
+  - '...'
+  - plugin/grpc
 - name: golang.org/x/build
   version: 1cf306ea29af714ae6f446eda4fc3ac8abb37e6d
   repo: https://go.googlesource.com/build.git
@@ -254,7 +260,7 @@ imports:
   version: 4e4a3210bb54bb31f6ab2cdca2edcc0b50c420c1
   repo: https://go.googlesource.com/text.git
 - name: golang.org/x/tools
-  version: ce871d178848e3eea1e8795e5cfb74053dde4bb9
+  version: 2c624306892e9c0e84204c42a08978beb847b185
   repo: https://go.googlesource.com/tools.git
   subpackages:
   - cmd/callgraph
@@ -267,7 +273,7 @@ imports:
   - cmd/oracle
   - cmd/stringer
 - name: google.golang.org/api
-  version: c76a25da6c114df45a86acb8873ae83eda1430b9
+  version: 72da3bdb731b5ba7cd69f3885fd094768b548fc4
   repo: https://code.googlesource.com/google-api-go-client.git
   subpackages:
   - bigquery/v2
