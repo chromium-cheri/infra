@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fdc7e6cd_776136da",
+        "filename": "appengine/findit/common/http_client_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T18:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24bbad7d_62d47f57",
+      "revId": "5d702caeb417eb992dab832db98212fd1862cafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf651aaa_b21e16ef",
         "filename": "appengine/findit/common/http_client_util.py",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "25d533f9_998ef90d",
+        "filename": "appengine/findit/common/http_client_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T18:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf651aaa_b21e16ef",
+      "revId": "5d702caeb417eb992dab832db98212fd1862cafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c23ed0f_c67c0938",
         "filename": "appengine/findit/common/http_client_util.py",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2018-03-01T23:36:55Z",
       "side": 1,
       "message": "I wonder if we could somehow surface the exception? Maybe include error in the message, or use logging.exception?",
+      "revId": "5d702caeb417eb992dab832db98212fd1862cafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf8ea01b_52fb7ca6",
+        "filename": "appengine/findit/common/http_client_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T18:09:16Z",
+      "side": 1,
+      "message": "I\u0027m actually not sure what you meant... Added the error in the message. Let me know if I understood wrong.",
+      "parentUuid": "4c23ed0f_c67c0938",
       "revId": "5d702caeb417eb992dab832db98212fd1862cafc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "26c39fd2_4d792451",
+        "filename": "appengine/findit/common/test/http_client_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T18:09:16Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "d404bf08_bb2987ee",
+      "range": {
+        "startLine": 19,
+        "startChar": 66,
+        "endLine": 19,
+        "endChar": 67
+      },
+      "revId": "5d702caeb417eb992dab832db98212fd1862cafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "410c5fc0_42ba10a1",
         "filename": "appengine/findit/common/test/http_client_util_test.py",
         "patchSetId": 3
@@ -90,6 +168,24 @@
       "revId": "5d702caeb417eb992dab832db98212fd1862cafc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21ce5795_cc16257a",
+        "filename": "appengine/findit/common/test/http_client_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T18:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "410c5fc0_42ba10a1",
+      "revId": "5d702caeb417eb992dab832db98212fd1862cafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "4e285578_c3ed319e",
+        "filename": "appengine/findit/infra_api_clients/swarming_isolate_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T18:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab17d3c1_36f7f7a7",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "5d702caeb417eb992dab832db98212fd1862cafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7148133c_eb9f02d7",
         "filename": "appengine/findit/infra_api_clients/test/swarming_isolate_util_test.py",
         "patchSetId": 3
@@ -136,6 +256,30 @@
       "revId": "5d702caeb417eb992dab832db98212fd1862cafc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f86f6a53_09d92aef",
+        "filename": "appengine/findit/infra_api_clients/test/swarming_isolate_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T18:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7148133c_eb9f02d7",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "5d702caeb417eb992dab832db98212fd1862cafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
