@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ef840d11_061549aa",
+        "filename": "appengine/findit/services/gtest.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T21:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbf7152e_4241884b",
+      "range": {
+        "startLine": 120,
+        "startChar": 9,
+        "endLine": 120,
+        "endChar": 30
+      },
+      "revId": "c4a7bd06e3741cbc0eb4e4fd43713c86cdb34af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ab83776_b7ffd632",
         "filename": "appengine/findit/services/swarmed_test_util.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "c4a7bd06e3741cbc0eb4e4fd43713c86cdb34af0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6b6704e_9b3ea020",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T21:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ab83776_b7ffd632",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "c4a7bd06e3741cbc0eb4e4fd43713c86cdb34af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e29af14f_cca51c9e",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T21:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58972df3_a5e4b2a3",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "c4a7bd06e3741cbc0eb4e4fd43713c86cdb34af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89d61908_87e140a3",
         "filename": "appengine/findit/services/swarmed_test_util.py",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2018-03-02T00:27:30Z",
       "side": 1,
       "message": "Is this still true?",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 50
+      },
+      "revId": "c4a7bd06e3741cbc0eb4e4fd43713c86cdb34af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f688bdea_5a82b2a3",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T21:46:11Z",
+      "side": 1,
+      "message": "Yes. I just log the error here, and return test_location only.",
+      "parentUuid": "89d61908_87e140a3",
       "range": {
         "startLine": 50,
         "startChar": 4,
@@ -108,6 +204,24 @@
       "revId": "c4a7bd06e3741cbc0eb4e4fd43713c86cdb34af0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38d9845f_fcc7025e",
+        "filename": "appengine/findit/services/test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T21:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b472d0fe_f4ffba28",
+      "revId": "c4a7bd06e3741cbc0eb4e4fd43713c86cdb34af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
