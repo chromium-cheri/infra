@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a37283a9_09741ed5",
+        "filename": "build/packages/recipe_builder.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-02T19:09:31Z",
+      "side": 1,
+      "message": "nah, remove\notherwise it will be built for armv6, arm64, ...",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "9613427322e3c2410862375540c05db56c37ff2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f1a94a6_303cd67c",
+        "filename": "build/packages/recipe_builder.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-02T19:09:31Z",
+      "side": 1,
+      "message": "I think we can remove this too, it\u0027s no big deal for this particular binary",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 62
+      },
+      "revId": "9613427322e3c2410862375540c05db56c37ff2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
