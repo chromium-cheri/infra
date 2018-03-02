@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbf7152e_4241884b",
+        "filename": "appengine/findit/services/gtest.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-02T00:27:30Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 120,
+        "startChar": 9,
+        "endLine": 120,
+        "endChar": 30
+      },
+      "revId": "c4a7bd06e3741cbc0eb4e4fd43713c86cdb34af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ab83776_b7ffd632",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-02T00:27:30Z",
+      "side": 1,
+      "message": "nit: I wish we named variable for what their contents are rather than what the format is. Would it be better to name it task_result_data? or task_result_json?",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "c4a7bd06e3741cbc0eb4e4fd43713c86cdb34af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58972df3_a5e4b2a3",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-02T00:27:30Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "c4a7bd06e3741cbc0eb4e4fd43713c86cdb34af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89d61908_87e140a3",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-02T00:27:30Z",
+      "side": 1,
+      "message": "Is this still true?",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 50
+      },
+      "revId": "c4a7bd06e3741cbc0eb4e4fd43713c86cdb34af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b472d0fe_f4ffba28",
+        "filename": "appengine/findit/services/test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-02T00:27:30Z",
+      "side": 1,
+      "message": "Docstring?",
+      "revId": "c4a7bd06e3741cbc0eb4e4fd43713c86cdb34af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
