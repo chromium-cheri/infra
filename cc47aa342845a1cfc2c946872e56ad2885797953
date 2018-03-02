@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b301bd02_7a0b6ac9",
+        "filename": "appengine/findit/infra_api_clients/isolate_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-02T00:16:15Z",
+      "side": 1,
+      "message": "Not for this CL, but we should think about how we name modules a bit more. I wonder if there\u0027s any assumptions we can safely make about *_util.py vs *.py vs *_client.py\n\nI also wonder what the best place would be to have that discussion and document resulting conventions.",
+      "revId": "cc47aa342845a1cfc2c946872e56ad2885797953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b977a47_d3aa0d55",
+        "filename": "appengine/findit/services/isolate.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-02T00:16:15Z",
+      "side": 1,
+      "message": "nit: if single line, close \"\"\" in same line.\n\nAlso: This module contains swarming-specific logic to retrieve information from isolate server.  (Or something like that)",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 46
+      },
+      "revId": "cc47aa342845a1cfc2c946872e56ad2885797953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
