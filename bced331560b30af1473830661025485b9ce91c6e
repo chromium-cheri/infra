@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "13e0761d_3ff2852f",
+        "filename": "appengine/findit/services/service_constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T21:13:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "642e56e2_10813941",
+      "revId": "bced331560b30af1473830661025485b9ce91c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e2d1c0c_a630702b",
         "filename": "appengine/findit/services/service_constants.py",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "c7784087_3a9c36c1",
+        "filename": "appengine/findit/services/service_constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T21:13:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e2d1c0c_a630702b",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "bced331560b30af1473830661025485b9ce91c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d9549b7_2a78524d",
         "filename": "appengine/findit/services/swarming.py",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "bced331560b30af1473830661025485b9ce91c6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e81bb7f_f4abff95",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T21:13:40Z",
+      "side": 1,
+      "message": "Thank you for the tip.\n\nBut it actually not applies in this case, since I just move some functions to this new module, but not move the whole waterfall/swarming_util.py.",
+      "parentUuid": "8d9549b7_2a78524d",
+      "revId": "bced331560b30af1473830661025485b9ce91c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +139,30 @@
       "revId": "bced331560b30af1473830661025485b9ce91c6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10059d30_0a9d2f3a",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-02T21:13:40Z",
+      "side": 1,
+      "message": "I extracted some common code for constructing query string for both dimensions and tags.",
+      "parentUuid": "7397a4e4_a50011d9",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "bced331560b30af1473830661025485b9ce91c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
