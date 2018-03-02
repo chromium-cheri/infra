@@ -57,6 +57,8 @@ func validateAnalyzeRequest(c context.Context, req *tricium.AnalyzeRequest) erro
 		logging.Errorf(c, msg)
 		return grpc.Errorf(codes.InvalidArgument, msg)
 	}
+	// TODO(qyearsley): Remove requirement for paths field in
+	// Analyze request.
 	if len(req.Paths) == 0 {
 		msg := "missing 'paths' field in Analyze request"
 		logging.Errorf(c, msg)
