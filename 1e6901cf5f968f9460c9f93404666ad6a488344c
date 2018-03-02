@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "117eea46_46329d00",
+        "filename": "build/packages/recipe_builder.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-02T19:20:48Z",
+      "side": 1,
+      "message": "either make this enforced and document in README.md or move to a comment",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "1e6901cf5f968f9460c9f93404666ad6a488344c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "511e9de1_cb927e1c",
+        "filename": "build/packages/recipe_builder.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-02T19:20:48Z",
+      "side": 1,
+      "message": "you may need to add ${exe_suffix} here to satisfy presubmit on Windows :-/",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 55
+      },
+      "revId": "1e6901cf5f968f9460c9f93404666ad6a488344c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
