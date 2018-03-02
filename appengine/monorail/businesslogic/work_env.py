@@ -40,6 +40,10 @@ Responsibilities of the Services layer:
 """
 
 import logging
+import settings
+import time
+
+from datetime import date, datetime, timedelta
 
 from framework import exceptions
 from search import frontendsearchpipeline
@@ -457,6 +461,26 @@ class WorkEnv(object):
       return self.services.issue_star.LookupStarredItemIDs(
           self.mr.cnxn, self.mr.auth.user_id)
 
+  def SnapshotCountsQuery(self, timestamp, bucketby='label', label_prefix=None):
+    """Query IssueSnapshots for daily counts.
+
+    See chart_svc.QueryIssueSnapshots for more detail on arguments.
+
+    Args:
+      timestamp (int): Will query for snapshots at this timestamp.
+      bucketby (str): 2nd dimension, see QueryIssueSnapshots for options.
+      label_prefix (str): Required for label queries. Only returns results
+        with the supplied prefix.
+
+    Returns:
+      A list of tuples: [(name, count), (name, count)] for each secondary
+        dimension.
+    """
+    with self.mr.profiler.Phase('querying snapshot counts'):
+      return self.services.chart.QueryIssueSnapshots(
+        self.mr.cnxn, self.services.config, timestamp,
+        bucketby, self.mr.auth.effective_ids, self.mr.project, self.mr.perms,
+        label_prefix=label_prefix)
 
   ### User methods
 
