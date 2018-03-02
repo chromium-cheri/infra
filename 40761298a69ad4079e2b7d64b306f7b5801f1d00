@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "7fdafde8_98b08e6a",
+        "filename": "appengine/monorail/features/snapshot_counts.py",
+        "patchSetId": 23
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-02T19:51:18Z",
+      "side": 1,
+      "message": "Oops - I\u0027m still in the process of debugging \u0026 writing unit tests for the date iteration logic",
+      "parentUuid": "21e240e1_2577c621",
+      "revId": "40761298a69ad4079e2b7d64b306f7b5801f1d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "910234b7_8dcf0a84",
         "filename": "appengine/monorail/features/snapshot_counts.py",
         "patchSetId": 23
@@ -64,6 +82,24 @@
       "writtenOn": "2018-03-02T19:19:04Z",
       "side": 1,
       "message": "Fill in.",
+      "revId": "40761298a69ad4079e2b7d64b306f7b5801f1d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "576bb3b5_dc710ac5",
+        "filename": "appengine/monorail/features/snapshot_counts.py",
+        "patchSetId": 23
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-02T19:51:18Z",
+      "side": 1,
+      "message": "Will do (I\u0027m using TODO(CL) for anything that needs to be done before the CL is landed)",
+      "parentUuid": "c1c909e1_6b3e4062",
       "revId": "40761298a69ad4079e2b7d64b306f7b5801f1d00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
