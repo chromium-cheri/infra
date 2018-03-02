@@ -46,6 +46,99 @@
       "revId": "58398b8487d632811d5b4c82884818dffad011f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e96b8fb7_e2b90622",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-02T08:23:28Z",
+      "side": 1,
+      "message": "Many thanks for the confirmation! I can\u0027t tell based on the description here though.",
+      "parentUuid": "988c3694_ff81adfe",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "58398b8487d632811d5b4c82884818dffad011f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4732ca9_b5856d6b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-02T08:23:28Z",
+      "side": 1,
+      "message": "add comment on its functionality and expectation of input parameters?",
+      "range": {
+        "startLine": 113,
+        "startChar": 5,
+        "endLine": 113,
+        "endChar": 29
+      },
+      "revId": "58398b8487d632811d5b4c82884818dffad011f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c36b990_b4b383e7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-02T08:23:28Z",
+      "side": 1,
+      "message": "Is it expected to just comment on one bug instead of all? If so, should we state that in the function description/comment?",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 3
+      },
+      "revId": "58398b8487d632811d5b4c82884818dffad011f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca6c68eb_e780ead0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/templates/pages/status.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-02T08:23:28Z",
+      "side": 1,
+      "message": "If not a bug, we should show the state as well?",
+      "range": {
+        "startLine": 156,
+        "startChar": 18,
+        "endLine": 156,
+        "endChar": 34
+      },
+      "revId": "58398b8487d632811d5b4c82884818dffad011f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
