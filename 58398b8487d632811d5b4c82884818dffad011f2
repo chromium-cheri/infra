@@ -22,6 +22,30 @@
       "revId": "58398b8487d632811d5b4c82884818dffad011f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "988c3694_ff81adfe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-03-02T00:05:38Z",
+      "side": 1,
+      "message": "Oh yes! This is very important for the Chrome release rules I am currently implementing. The action to take on some of the violations will be to comment on an existing bug instead of creating a new one. Thank you!",
+      "parentUuid": "1d5690ab_a00da4ac",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "58398b8487d632811d5b4c82884818dffad011f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
