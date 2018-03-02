@@ -250,10 +250,11 @@ def CheckFirstKnownFailureForSwarmingTests(master_name, builder_name,
                                                  failed_step, http_client)
 
     if result:  # pragma: no branch
+      failed_builds = sorted(failure_info.builds.keys(), reverse=True)
       # Iterates backwards to get a more precise failed_steps info.
       _UpdateFirstFailureOnTestLevel(master_name, builder_name, build_number,
-                                     step_name, failed_step,
-                                     failure_info.builds.keys(), http_client)
+                                     step_name, failed_step, failed_builds,
+                                     http_client)
 
   _UpdateFailureInfoBuilds(failed_steps, failure_info.builds)
 
