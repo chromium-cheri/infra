@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "978f9174_29b96d2d",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-02T08:11:10Z",
+      "side": 1,
+      "message": "Is it possible to have a testcase?",
+      "range": {
+        "startLine": 253,
+        "startChar": 6,
+        "endLine": 253,
+        "endChar": 70
+      },
+      "revId": "1dac2ea926ea8b1490d1a1e636557adef117199b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40cb3547_046f4869",
+        "filename": "appengine/findit/services/test_failure/ci_test_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-02T08:11:10Z",
+      "side": 1,
+      "message": "could we update its docstring for the expectation of the input parameters?",
+      "range": {
+        "startLine": 255,
+        "startChar": 6,
+        "endLine": 255,
+        "endChar": 36
+      },
+      "revId": "1dac2ea926ea8b1490d1a1e636557adef117199b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
