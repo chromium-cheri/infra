@@ -31,26 +31,33 @@ var server = &launcherServer{}
 // Launch processes one launch request to the Tricium Launcher.
 func (r *launcherServer) Launch(c context.Context, req *admin.LaunchRequest) (*admin.LaunchResponse, error) {
 	logging.Infof(c, "[launcher] Launch request (run ID: %d)", req.RunId)
-	if req.RunId == 0 {
-		return nil, grpc.Errorf(codes.InvalidArgument, "missing run ID")
-	}
-	if req.Project == "" {
-		return nil, grpc.Errorf(codes.InvalidArgument, "missing project")
-	}
-	if req.GitRepo == "" {
-		return nil, grpc.Errorf(codes.InvalidArgument, "missing git repo")
-	}
-	if req.GitRef == "" {
-		return nil, grpc.Errorf(codes.InvalidArgument, "missing git ref")
+	if err := validateLaunchRequest(req); err != nil {
+		return nil, err
 	}
 	if len(req.Paths) == 0 {
-		return nil, grpc.Errorf(codes.InvalidArgument, "missing paths to analyze")
+		logging.Warningf(c, "[launcher] Got request with no paths: %s", req.RunId)
 	}
 	if err := launch(c, req, config.LuciConfigServer, common.IsolateServer,
 		common.SwarmingServer, common.PubsubServer); err != nil {
 		return nil, grpc.Errorf(codes.Internal, "failed to launch workflow: %v", err)
 	}
 	return &admin.LaunchResponse{}, nil
+}
+
+func validateLaunchRequest(req *admin.LaunchRequest) error {
+	if req.RunId == 0 {
+		return grpc.Errorf(codes.InvalidArgument, "missing run ID")
+	}
+	if req.Project == "" {
+		return grpc.Errorf(codes.InvalidArgument, "missing project")
+	}
+	if req.GitRepo == "" {
+		return grpc.Errorf(codes.InvalidArgument, "missing git repo")
+	}
+	if req.GitRef == "" {
+		return grpc.Errorf(codes.InvalidArgument, "missing git ref")
+	}
+	return nil
 }
 
 func launch(c context.Context, req *admin.LaunchRequest, cp config.ProviderAPI, isolator common.IsolateAPI,
