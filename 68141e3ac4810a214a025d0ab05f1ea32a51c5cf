@@ -22,6 +22,30 @@
       "revId": "68141e3ac4810a214a025d0ab05f1ea32a51c5cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67cd103a_bf4e0056",
+        "filename": "appengine/cr-buildbucket/v2/annotations.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-03T14:37:54Z",
+      "side": 1,
+      "message": "it is correct and not a problem. This function is scoped to parsing one step. The parse_steps below takes care of step hierarchies.",
+      "parentUuid": "385ae7c2_35992323",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "68141e3ac4810a214a025d0ab05f1ea32a51c5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
