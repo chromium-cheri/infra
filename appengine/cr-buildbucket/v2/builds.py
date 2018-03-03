@@ -2,20 +2,21 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-"""V2-specific code.
+"""Provides functions specific to v2 builds."""
 
-This module contains Buildbucket v2 specific code, while the rest of the
-code in this app is v1. In particular, this file implements a function that
-converts a v1 Build datastore entity to buildbucket.v2.Build message.
-"""
-
+import base64
 import logging
+import posixpath
+import urlparse
 
 from google.protobuf import struct_pb2
 from google.protobuf import timestamp_pb2
 
+from third_party import annotations_pb2
+
 from proto import common_pb2
 from proto import build_pb2
+from proto import step_pb2
 import model
 
 
@@ -24,6 +25,10 @@ BUILDER_PARAMETER = 'builder_name'
 
 class UnsupportedBuild(Exception):
   """A build cannot be converted to v2 format."""
+
+
+class MalformedBuild(Exception):
+  """A build has unexpected format."""
 
 
 def build_to_v2(build):
@@ -166,6 +171,19 @@ def _get_status(build):
 
   raise ValueError(  # pragma: no cover
       'invalid status in build %d', build.key.id())
+
+
+def _parse_logdog_url(url):
+  # LogDog URL example:
+  # logdog://logs.chromium.org/chromium/buildbucket/cr-buildbucket.appspot.com/8953190917205316816/+/annotations
+  u = urlparse.urlparse(url)
+  full_path = posixpath.split(u.path)
+  if (u.scheme != 'logdog' or u.params or u.query or u.fragment or
+      len(full_path) < 2):
+    raise ValueError('invalid logdog URL %r' % url)
+  project = full_path[0]
+  stream_path = posixpath.join(*full_path[1:])
+  return u.netloc, project, stream_path
 
 
 def _dict_to_struct(d):
