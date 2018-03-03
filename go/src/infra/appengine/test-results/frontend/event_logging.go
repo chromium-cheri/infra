@@ -2,6 +2,7 @@ package frontend
 
 import (
 	"fmt"
+	"net/http"
 	"time"
 
 	"github.com/golang/protobuf/ptypes"
@@ -11,9 +12,13 @@ import (
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/grpc/prpc"
 
+	tr "infra/appengine/shamwow/api/testresults"
 	"infra/appengine/test-results/model"
 	"infra/appengine/test-results/model/gen"
+
+	"go.chromium.org/luci/server/auth"
 
 	"cloud.google.com/go/bigquery"
 )
@@ -21,6 +26,7 @@ import (
 const (
 	bqTestResultsDataset = "events"
 	bqTestResultsTable   = "test_results"
+	serverAddr           = "13900-f88d8d9-tainted-seanmcculloug-dot-shamwow-191817.appspot.com"
 )
 
 func sendEventsToBigQuery(c context.Context, tres []*gen.TestResultEvent) error {
@@ -37,6 +43,42 @@ func sendEventsToBigQuery(c context.Context, tres []*gen.TestResultEvent) error 
 	up.SkipInvalidRows = true
 	up.IgnoreUnknownValues = true
 	return up.Put(c, tres)
+}
+
+func getAsSelfOAuthClient(c context.Context) (*http.Client, error) {
+	// Note: "https://www.googleapis.com/auth/userinfo.email" is the default
+	// scope used by GetRPCTransport(AsSelf). Use auth.WithScopes(...) option to
+	// override.
+	t, err := auth.GetRPCTransport(c, auth.AsSelf)
+	if err != nil {
+		return nil, err
+	}
+	return &http.Client{Transport: t}, nil
+}
+
+func sendEventsToShamWow(c context.Context, tres []*gen.TestResultEvent) error {
+	for _, tre := range tres {
+		if tre.TestType == "" {
+			return errors.Reason("TestResultEvent is missing required field").Err()
+		}
+	}
+
+	httpClient, err := getAsSelfOAuthClient(c)
+	if err != nil {
+		return err
+	}
+
+	prpcClient := &prpc.Client{
+		C:    httpClient,
+		Host: serverAddr,
+	}
+
+	client := tr.NewTestResultsPRPCClient(prpcClient)
+	_, err = client.Put(context.Background(), &tr.PutTestResultsRequest{
+		Event: tres[0],
+	})
+
+	return err
 }
 
 func createTestResultEvents(c context.Context, f *model.FullResult, p *UploadParams) ([]*gen.TestResultEvent, error) {
@@ -139,6 +181,10 @@ func logTestResultEvents(c context.Context, f *model.FullResult, p *UploadParams
 			logging.WithError(err).Errorf(c, "error sending event")
 		}
 	}
+	if err = sendEventsToShamWow(c, tres); err != nil {
+		logging.WithError(err).Errorf(c, "error calling shamwow")
+	}
+
 	return
 }
 
