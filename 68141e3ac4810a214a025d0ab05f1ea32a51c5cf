@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "385ae7c2_35992323",
+        "filename": "appengine/cr-buildbucket/v2/annotations.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-03T01:18:42Z",
+      "side": 1,
+      "message": "is this correct and/or a problem?",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "68141e3ac4810a214a025d0ab05f1ea32a51c5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
