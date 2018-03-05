@@ -22,6 +22,30 @@
       "revId": "787520fde2a813d3035d2a2aa57e04a523b61fde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e90dd6a5_8f147223",
+        "filename": "appengine/cr-buildbucket/test/test_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-05T20:49:42Z",
+      "side": 1,
+      "message": "added a long docstring\n\nyou reviewed this before https://chromium-review.googlesource.com/c/infra/infra/+/942223/5/appengine/cr-buildbucket/test/v2_test.py#272",
+      "parentUuid": "9c9aff7e_6e346a22",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 55
+      },
+      "revId": "787520fde2a813d3035d2a2aa57e04a523b61fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
