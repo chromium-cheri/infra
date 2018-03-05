@@ -35,10 +35,4 @@ def future_exception(ex):  # pragma: no cover
 
 
 def msg_to_dict(message):  # pragma: no cover
-  """Converts a protobuf message to dict.
-
-  Very inefficient. Use only in tests.
-  Useful to compare protobuf messages, because unittest.assertEqual has special
-  support for dicts, but not protobuf messages.
-  """
   return json.loads(json_format.MessageToJson(message))

@@ -9,3 +9,11 @@ class UnsupportedBuild(Exception):
 
 class MalformedBuild(Exception):
   """A build has unexpected format."""
+
+
+class StepFetchError(Exception):
+  """Failed to fetch steps from LogDog."""
+
+
+class StepsTemporarilyUnavailable(Exception):
+  """Returned when the LogDog stream is not terminated yet."""
