@@ -275,7 +275,6 @@ class V2BuildsTest(testing.AppengineTestCase):
     with self.assertRaises(errors.UnsupportedBuild):
       builds.build_to_v2_partial(build)
 
-
 def mkbuild(**kwargs):
   args = dict(
       id=1,

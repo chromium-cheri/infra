@@ -68,9 +68,11 @@ class CronExportBuildsExperimental(CronExportBuilds):
 
 
 def _process_pull_task_batch(queue_name, dataset):
+  now = utils.utcnow()
+
   # Lease tasks.
   lease_duration = datetime.timedelta(minutes=5)
-  lease_deadline = utils.utcnow() + lease_duration
+  lease_deadline = now + lease_duration
   q = taskqueue.Queue(queue_name)
   tasks = q.lease_tasks(lease_duration.total_seconds(), 1000)
   if not tasks:
@@ -82,22 +84,48 @@ def _process_pull_task_batch(queue_name, dataset):
 
   # Fetch builds for the tasks and convert to v2 format.
   builds = ndb.get_multi([ndb.Key(model.Build, bid) for bid in build_ids])
-  v2_builds = []
+  v2_builds_futs = []
   for bid, b in zip(build_ids, builds):
     if not b:
       logging.error('build %d not found', bid)
     elif b.status != model.BuildStatus.COMPLETED:
       logging.error('build %d is not complete', bid)
     else:
-      try:
-        v2_builds.append(v2.build_to_v2(b))
-      except v2.UnsupportedBuild as ex:
-        logging.warning(
-            'skipping build %d: not supported by v2 conversion: %s',
-            bid, ex)
-      except Exception:
-        ids_to_retry.add(bid)
-        logging.exception('failed to convert build to v2\nBuild id: %d', bid)
+      v2_builds_futs.append((b, v2.build_to_v2_async(b)))
+  v2_builds = []
+  for b, fut in v2_builds_futs:
+    bid = b.key.id()
+    try:
+      v2_build, last_steps = fut.get_result()
+      if not last_steps:
+        build_age = now - b.complete_time
+        task_state = (
+            (b.result_details or {})
+            .get('swarming', {})
+            .get('task_result', {})
+            .get('state')
+        )
+        if task_state == 'BOT_DIED' and build_age > datetime.timedelta(hours=1):
+          logging.warning(
+              'build %d died >=1h ago and its steps are not last. '
+              'Will not wait longer.', bid)
+        else:
+          logging.warning(
+              'steps of build %d are not last. Build age: %s',
+              bid, build_age)
+          if build_age > datetime.timedelta(hours=2):  # pragma: no branch
+            # Poor man's monitoring.
+            logging.error('steps are unavailable for >=2h')
+          ids_to_retry.add(bid)
+          continue
+      v2_builds.append(v2_build)
+    except v2.errors.UnsupportedBuild as ex:
+      logging.warning(
+          'skipping build %d: not supported by v2 conversion: %s',
+          bid, ex)
+    except Exception:
+      ids_to_retry.add(bid)
+      logging.exception('failed to convert build to v2\nBuild id: %d', bid)
 
   row_count = 0
   if v2_builds:
@@ -106,7 +134,7 @@ def _process_pull_task_batch(queue_name, dataset):
     ids_to_retry.update(not_inserted_ids)
 
   if ids_to_retry:
-    logging.error('will retry builds %r later', sorted(build_ids))
+    logging.warning('will retry builds %r later', sorted(build_ids))
 
   done_tasks = [
     t
