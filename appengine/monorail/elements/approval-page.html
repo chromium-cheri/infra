@@ -1,23 +1,57 @@
+<script src="../bower_components/webcomponentsjs/webcomponents-lite.js"></script>
 <link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/app-layout/app-header/app-header.html">
+<link rel="import" href="../bower_components/app-layout/app-toolbar/app-toolbar.html">
+<link rel="import" href="../bower_components/paper-dialog/paper-dialog.html">
+<link rel="import" href="../bower_components/paper-button/paper-button.html">
+<link rel="import" href="../bower_components/iron-flex-layout/iron-flex-layout-classes.html">
+<link rel="import" href="../bower_components/iron-media-query/iron-media-query.html">
+<link rel="import" href="../elements/issue-details.html">
+<link rel="import" href="../elements/phase-carousel.html">
+<link rel="import" href="../elements/single-phase.html">
+<link rel="import" href="../elements/launch-overview.html">
 
 <dom-module id="approval-page">
   <template>
     <style>
-    </style>
-    <div>
-      hoppityHop
-    </div>
-  </template>
-  <script>
-    'use strict';
+      app-header-layout {
 
-    class ApprovalPage extends Polymer.Element {
-      static get is() { return 'approval-page'; }
-
-      ready() {
-        super.ready();
       }
-    }
-    customElements.define(ApprovalPage.is, ApprovalPage);
-  </script>
+      .flex-center{
+        width: 100%;
+        display: flex;
+      #        flex-wrap: wrap;
+      #       flex-direction: row;
+        flex-flow: row wrap;
+        justify-content: center;
+      }
+      app-header {
+        --app-header-shadow: {
+          box-shadow: inset 0px 5px 2px -3px rgba(0, 0, 0, 0.9);
+        };
+        background-color: var(--paper-indigo-900);
+        color: white;
+      }
+    </style>
+    <app-header-layout>
+      <app-header slot="header" reveals>
+        <app-toolbar>
+        <div main-title>Feature Launch Issue</div>
+        </app-toolbar>
+      </app-header>
+
+
+      <div class="flex-center">
+        <issue-details summary="[[issueSummary]]"
+                       description="[[issueDescription]]"
+                       links="[[url_types]]" strings="[[str_types]]" labels="[[enum_types]]" users="[[user_types]]" comments="[[comments]]">
+        </issue-details>
+        <!---Check if multiple phases-->
+        <div><launch-overview on-phase-chosen="overviewPhaseSelected" phases="[[phases]]"></launch-overview></div>
+      </div>
+
+      <phase-carousel id="carousel" phases="[[phases]]"></phase-carousel>
+    </app-header-layout>
+  </template>
+  <script src="../elements/approval-page.js"></script>
 </dom-module>
