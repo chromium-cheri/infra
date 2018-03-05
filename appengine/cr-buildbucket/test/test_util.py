@@ -2,6 +2,10 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import json
+
+from google.protobuf import json_format
+
 from google.appengine.ext import ndb
 
 
@@ -28,3 +32,7 @@ def future_exception(ex):  # pragma: no cover
   f = ndb.Future()
   f.set_exception(ex)
   return f
+
+
+def msg_to_dict(message):  # pragma: no cover
+  return json.loads(json_format.MessageToJson(message))
