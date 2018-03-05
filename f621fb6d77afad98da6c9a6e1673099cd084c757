@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "76c37f84_f018056a",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-05T17:30:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b4a254c3_a996c3b2",
+      "revId": "f621fb6d77afad98da6c9a6e1673099cd084c757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad117824_78819fcf",
         "filename": "go/src/infra/appengine/luci-migration/app/master.go",
         "patchSetId": 3
@@ -163,6 +181,24 @@
       "revId": "f621fb6d77afad98da6c9a6e1673099cd084c757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d85c4f6_fb019fec",
+        "filename": "go/src/infra/appengine/luci-migration/app/master.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-05T17:30:45Z",
+      "side": 1,
+      "message": "yes, in addition, sorry I could be more clear.",
+      "parentUuid": "f054e8af_dc2954c3",
+      "revId": "f621fb6d77afad98da6c9a6e1673099cd084c757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
