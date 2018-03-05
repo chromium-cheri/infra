@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "328a468c_dd6bb4cd",
+        "filename": "recipes/recipes/recipe_bundler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-05T19:26:59Z",
+      "side": 1,
+      "message": "maybe run them as separate steps, so we visually see how many repos we have, how long it takes to process each one, and see which one fail?",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 37
+      },
+      "revId": "993f96755b2eb210c35c4017cc3abdd67a8febaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
