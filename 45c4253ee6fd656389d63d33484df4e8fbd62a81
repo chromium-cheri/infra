@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc67f3f5_5c62a178",
+        "filename": "appengine/predator/analysis/linear/changelist_features/test/touch_crashed_directory_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2018-03-06T00:07:59Z",
+      "side": 1,
+      "message": "This comment seems incorrect.",
+      "revId": "45c4253ee6fd656389d63d33484df4e8fbd62a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba306102_956b3a5c",
+        "filename": "appengine/predator/analysis/linear/changelist_features/touch_crashed_directory.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2018-03-06T00:07:59Z",
+      "side": 1,
+      "message": "At minimum these should be renamed to something a bit more meaningful, and the docstrings below should explain the reasoning behind each one rather than copying/pasting a description.",
+      "revId": "45c4253ee6fd656389d63d33484df4e8fbd62a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fb273ca_53bcee2f",
+        "filename": "appengine/predator/app/frontend/templates/clusterfuzz_dashboard.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2018-03-06T00:07:59Z",
+      "side": 1,
+      "message": "Nit: since this file is cleaned up anyway, remove trailing whitespace",
+      "range": {
+        "startLine": 161,
+        "startChar": 25,
+        "endLine": 161,
+        "endChar": 26
+      },
+      "revId": "45c4253ee6fd656389d63d33484df4e8fbd62a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
