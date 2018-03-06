@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a7a95c4_1ed5bb0f",
+        "filename": "appengine/monorail/templates/tracker/admin-templates-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-06T20:46:54Z",
+      "side": 1,
+      "message": "Try this with a template name that includes a space, a plus, a less than, a quotation mark, or some other odd character.  I think you need [format \"url\"][config.templates.name][end] here.  If things get double escaped, you might need to add a [format ...] directive in the \u003ca href\u003d\"...\"\u003e line below as well.",
+      "revId": "3f400a9cb3b61c3aa33f3f69a281f98d14c88aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
