@@ -46,6 +46,30 @@
       "revId": "98df65bbcdaacde95e916fa017846f0760ead5a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b80050b_ed1b0514",
+        "filename": "go/src/infra/appengine/luci-migration/analysis/compare.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-06T14:45:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "76302e8e_38d6c3c9",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 13
+      },
+      "revId": "98df65bbcdaacde95e916fa017846f0760ead5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
