@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cf2ec5f_20d8077b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-06T23:20:42Z",
+      "side": 1,
+      "message": "how about just swarming.py ?",
+      "range": {
+        "startLine": 11,
+        "startChar": 18,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "882c6836_5bc65290",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-06T23:20:42Z",
+      "side": 1,
+      "message": "This one should be swarming_util.py instead, if it is a wrapper of the above.",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dcc1c68_5d258857",
+        "filename": "appengine/findit/infra_api_clients/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-06T23:20:42Z",
+      "side": 1,
+      "message": "This dependency should be reversed: waterfall/services depends on. infr_api_clients instead. Within infra_api_clients, it is purely talk to the relevant service and knows nothing on Findit.\n\nhttps://chromium.googlesource.com/infra/infra/+/master/appengine/findit/infra_api_clients/README.md",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 63
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a2f2008_d7970811",
+        "filename": "appengine/findit/infra_api_clients/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-06T23:20:42Z",
+      "side": 1,
+      "message": "is this correct -- no separate after \u0027count\u0027? Same for below.",
+      "range": {
+        "startLine": 14,
+        "startChar": 49,
+        "endLine": 14,
+        "endChar": 56
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30773e24_81cd08e1",
+        "filename": "appengine/findit/infra_api_clients/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-06T23:20:42Z",
+      "side": 1,
+      "message": "This is not consistent with below which use HttpClient",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 32
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f8df4bb_06533b91",
+        "filename": "appengine/findit/infra_api_clients/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-06T23:20:42Z",
+      "side": 1,
+      "message": "have you considered return a list of SwarmingTaskRequest instead? Which one looks better to you?",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 5
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75d5b896_4e6f087c",
+        "filename": "appengine/findit/services/constants.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-06T23:20:42Z",
+      "side": 1,
+      "message": "Are these Swarming specific? If so, what\u0027s the consideration to put them here instead of in infra_api_clients/ ?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 14
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35362f5a_9003fa78",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-06T23:20:42Z",
+      "side": 1,
+      "message": "Isn\u0027t HttpClient handling this for us already? https://cs.chromium.org/chromium/infra/appengine/findit/libs/http/retry_http_client.py?q\u003durllib.urlencode",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 41
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5425d0b3_ac0f039d",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-06T23:20:42Z",
+      "side": 1,
+      "message": "What\u0027s the consideration of putting this function here instead of infra_api_clients/ ?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a89848f_c92c00b7",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-06T23:20:42Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 16
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4137b35_fe9c77e9",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-06T23:20:42Z",
+      "side": 1,
+      "message": "This is unrelated to this function. Usage is up to the caller.",
+      "range": {
+        "startLine": 180,
+        "startChar": 58,
+        "endLine": 180,
+        "endChar": 77
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da85c462_8c57d450",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-06T23:20:42Z",
+      "side": 1,
+      "message": "Will the sha in the isolate_input be more reliable? Tags are usually for monitoring or searching. But you may confirm with maruel@.",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 33
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
