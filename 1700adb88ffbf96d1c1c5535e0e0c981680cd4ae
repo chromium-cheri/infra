@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1838e9d_68768aa6",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-06T00:08:34Z",
+      "side": 1,
+      "message": "nit: \u0027finalized\u0027 or \u0027is_final\u0027.\n\nWhen I read \u0027last_steps\u0027 I see an array of last steps, not boolean.",
+      "range": {
+        "startLine": 99,
+        "startChar": 16,
+        "endLine": 99,
+        "endChar": 26
+      },
+      "revId": "1700adb88ffbf96d1c1c5535e0e0c981680cd4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89607a0f_7f06fd13",
+        "filename": "appengine/cr-buildbucket/v2/steps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-06T00:08:34Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 22,
+        "startChar": 48,
+        "endLine": 22,
+        "endChar": 55
+      },
+      "revId": "1700adb88ffbf96d1c1c5535e0e0c981680cd4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e6dcc9d_cfb35849",
+        "filename": "appengine/cr-buildbucket/v2/steps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-06T00:08:34Z",
+      "side": 1,
+      "message": "As far as I can tell, raising this will cause the conversion be retried again later, which again will fail.\n\nSkia builds, for example, do not have logdog annotations.\n\nI think MalformedBuild should inherit from UnsupportedBuild, so we skip loading them. Or maybe skip populating steps for them.",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "1700adb88ffbf96d1c1c5535e0e0c981680cd4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef74d5c5_896e38d3",
+        "filename": "appengine/cr-buildbucket/v2/steps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-06T00:08:34Z",
+      "side": 1,
+      "message": "This should pass through a whitelist (which is pretty much [\"luci-logdog.appspot.com\", \"logs.chromium.org\"] currently), otherwise a malicious build can direct Buildbucket to send its OAuth tokens to some random host. Buildbucket OAuth tokens are pretty powerful.",
+      "range": {
+        "startLine": 49,
+        "startChar": 49,
+        "endLine": 49,
+        "endChar": 53
+      },
+      "revId": "1700adb88ffbf96d1c1c5535e0e0c981680cd4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e52476c3_edaa8949",
+        "filename": "appengine/cr-buildbucket/v2/steps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-06T00:08:34Z",
+      "side": 1,
+      "message": "Are you absolutely sure there are no race conditions here? Is it possible for Buildbucket build be marked as \"done\", while Tail still returned \"not found\"?",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "1700adb88ffbf96d1c1c5535e0e0c981680cd4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
