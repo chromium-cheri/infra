@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49141990_86153d9c",
+        "filename": "recipes/recipes/lkgr_finder.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-03-06T01:00:11Z",
+      "side": 1,
+      "message": "I think it\u0027d be a good idea to say why (because lkgr_finder already sends an e-mail so we don\u0027t need another notification).",
+      "range": {
+        "startLine": 103,
+        "startChar": 52,
+        "endLine": 103,
+        "endChar": 53
+      },
+      "revId": "d044ec7de3ecd9aa60dc87a56de408ed681a5f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
