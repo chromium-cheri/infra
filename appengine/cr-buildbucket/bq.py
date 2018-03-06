@@ -18,6 +18,7 @@ from components import net
 from components import utils
 import bqh
 
+import config
 import model
 import v2
 
@@ -54,7 +55,9 @@ class CronExportBuilds(webapp2.RequestHandler):  # pragma: no cover
   def get(self):
     assert self.queue_name
     assert self.dataset
-    _process_pull_task_batch(self.queue_name, self.dataset)
+
+    settings = config.get_settings_async().get_result()
+    _process_pull_task_batch(self.queue_name, self.dataset, settings.bq_export)
 
 
 class CronExportBuildsProd(CronExportBuilds):
@@ -67,10 +70,13 @@ class CronExportBuildsExperimental(CronExportBuilds):
   dataset = 'builds_experimental'
 
 
-def _process_pull_task_batch(queue_name, dataset):
+def _process_pull_task_batch(queue_name, dataset, bq_settings):
+  now = utils.utcnow()
+  allowed_logdog_hosts = set(bq_settings.allowed_logdog_hosts)
+
   # Lease tasks.
   lease_duration = datetime.timedelta(minutes=5)
-  lease_deadline = utils.utcnow() + lease_duration
+  lease_deadline = now + lease_duration
   q = taskqueue.Queue(queue_name)
   tasks = q.lease_tasks(lease_duration.total_seconds(), 1000)
   if not tasks:
@@ -82,22 +88,22 @@ def _process_pull_task_batch(queue_name, dataset):
 
   # Fetch builds for the tasks and convert to v2 format.
   builds = ndb.get_multi([ndb.Key(model.Build, bid) for bid in build_ids])
-  v2_builds = []
+  v2_builds_futs = []
   for bid, b in zip(build_ids, builds):
     if not b:
       logging.error('build %d not found', bid)
     elif b.status != model.BuildStatus.COMPLETED:
       logging.error('build %d is not complete', bid)
     else:
-      try:
-        v2_builds.append(v2.build_to_v2(b))
-      except v2.UnsupportedBuild as ex:
-        logging.warning(
-            'skipping build %d: not supported by v2 conversion: %s',
-            bid, ex)
-      except Exception:
-        ids_to_retry.add(bid)
-        logging.exception('failed to convert build to v2\nBuild id: %d', bid)
+      fut = _build_to_v2_async(b, allowed_logdog_hosts)
+      v2_builds_futs.append((bid, fut))
+  v2_builds = []
+  for bid, fut in v2_builds_futs:
+    v2_build, retry = fut.get_result()
+    if retry:
+      ids_to_retry.add(bid)
+    elif v2_build:
+      v2_builds.append(v2_build)
 
   row_count = 0
   if v2_builds:
@@ -106,7 +112,7 @@ def _process_pull_task_batch(queue_name, dataset):
     ids_to_retry.update(not_inserted_ids)
 
   if ids_to_retry:
-    logging.error('will retry builds %r later', sorted(build_ids))
+    logging.warning('will retry builds %r later', sorted(build_ids))
 
   done_tasks = [
     t
@@ -116,6 +122,75 @@ def _process_pull_task_batch(queue_name, dataset):
   q.delete_tasks(done_tasks)
   logging.info(
       'inserted %d rows, processed %d tasks', row_count, len(done_tasks))
+
+
+@ndb.tasklet
+def _build_to_v2_async(build, allowed_logdog_hosts):
+  """Returns (v2_build, should_retry) tuple.
+
+  Logs reasons for returning v2_build=None or retry=True.
+  """
+  try:
+    v2_build, finalized = yield v2.build_to_v2_async(
+        build, allowed_logdog_hosts)
+  except v2.errors.UnsupportedBuild as ex:
+    logging.warning(
+        'skipping build %d: not supported by v2 conversion: %s',
+        build.key.id(), ex)
+    raise ndb.Return(None, False)
+  except Exception:
+    logging.exception(
+        'failed to convert build to v2\nBuild id: %d', build.key.id())
+    raise ndb.Return(None, True)
+
+  if finalized:
+    raise ndb.Return(v2_build, False)
+
+  build_age = utils.utcnow() - build.complete_time
+  if _is_bot_died(build) and build_age > datetime.timedelta(hours=1):
+    logging.warning(
+        'build %d died >=1h ago and its steps are not finalized. '
+        'Will not wait longer.', build.key.id())
+    raise ndb.Return(v2_build, False)
+
+  if (_is_kitchen_error(build) and not v2_build.steps and
+      build_age > datetime.timedelta(hours=1)):
+    logging.warning(
+        'build %d failed with kitchen error >=1h ago and has no steps. '
+        'Will not wait longer.', build.key.id())
+    raise ndb.Return(v2_build, False)
+
+  logging.warning(
+      'steps of build %d are not last. Build age: %s',
+      build.key.id(), build_age)
+  if build_age > datetime.timedelta(hours=2):  # pragma: no branch
+    # Poor man's monitoring.
+    logging.error('steps are unavailable for >=2h')
+  raise ndb.Return(build, True)
+
+
+def _is_bot_died(build):
+  """Returns True if swarming task result state is BOT_DIED."""
+  task_state = (
+      (build.result_details or {})
+      .get('swarming', {})
+      .get('task_result', {})
+      .get('state')
+  )
+  return task_state == 'BOT_DIED'
+
+
+def _is_kitchen_error(build):
+  """Returns True if build has infra-failed with BOOTSTRAPPER_ERROR."""
+  # Example build:
+  # https://cr-buildbucket.appspot.com/_ah/api/buildbucket/v1/builds/8955397430730014416
+  infra_failure_type =  (
+      (build.result_details or {})
+      .get('build_run_result', {})
+      .get('infraFailure', {})
+      .get('type')
+  )
+  return infra_failure_type == 'BOOTSTRAPPER_ERROR'
 
 
 def _export_builds(dataset, v2_builds, deadline):
