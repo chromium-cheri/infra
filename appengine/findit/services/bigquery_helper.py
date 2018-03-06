@@ -211,6 +211,15 @@ def QueryRequest(client,
   return True, _RowsResponseToDicts(response['schema']['fields'],
                                     response['rows'])
 
+def RunQueryAndReturnResults(project_id, query, timeout=_TIMEOUT_MS,
+                             use_legacy_sql=_USE_LEGACY_SQL):
+  """Run the query and return the results."""
+  success, rows = QueryRequest(_CreateBigqueryClient(), project_id,
+                               timeout=timeout, use_legacy_sql=use_legacy_sql)
+  if not success:
+    return []
+  return rows
+
 
 def ReportEventsToBigquery(events_and_ids, project_id, dataset_id, table_id):
   """Reports the given events to the dataset/table.

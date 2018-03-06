@@ -24,3 +24,18 @@ class Flake(ndb.Model):
 
   # Project id in monorail (e.g. chromium).
   project_id = ndb.StringProperty(indexed=True)
+
+  @staticmethod
+  def Get(step_name, test_name):
+    """Get a flake for step/test if it exists."""
+    flake_key = ndb.Key(Flake, '{}/{}'.format(step_name, test_name))
+    return flake_key.get()
+
+  @staticmethod
+  def Create(step_name, test_name, flake_issue=None, project_id=''):
+    """Create a flake for step/test and any other kwargs."""
+    assert step_name
+    assert test_name
+
+    flake_id = '{}/{}'.format(step_name, test_name)
+    return Flake(step_name=step_name, test_name=test_name, flake_issue=flake_issue, project_id=project_id, id=flake_id)
