@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb7e69c8_d5ac8357",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-06T02:48:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1838e9d_68768aa6",
+      "range": {
+        "startLine": 99,
+        "startChar": 16,
+        "endLine": 99,
+        "endChar": 26
+      },
+      "revId": "1700adb88ffbf96d1c1c5535e0e0c981680cd4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89607a0f_7f06fd13",
         "filename": "appengine/cr-buildbucket/v2/steps.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "1700adb88ffbf96d1c1c5535e0e0c981680cd4ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32308af3_6734dd8c",
+        "filename": "appengine/cr-buildbucket/v2/steps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-06T02:48:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89607a0f_7f06fd13",
+      "range": {
+        "startLine": 22,
+        "startChar": 48,
+        "endLine": 22,
+        "endChar": 55
+      },
+      "revId": "1700adb88ffbf96d1c1c5535e0e0c981680cd4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ba926ed1_18ea5f75",
+        "filename": "appengine/cr-buildbucket/v2/steps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-06T02:48:02Z",
+      "side": 1,
+      "message": "this was intentional. I absolutely don\u0027t want to let a build slip unnoticed because of a kind of build that I didn\u0027t take care of here. I prefer a loud exception in the logs, a ereporter2 report and retries until I fix the bug.\n\nI\u0027ve modified this code to raise UnsupportedBuild, but also modified _get_annotation_location to raise MalformedBuild",
+      "parentUuid": "9e6dcc9d_cfb35849",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "1700adb88ffbf96d1c1c5535e0e0c981680cd4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef74d5c5_896e38d3",
         "filename": "appengine/cr-buildbucket/v2/steps.py",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "dddb354a_446da4ed",
+        "filename": "appengine/cr-buildbucket/v2/steps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-06T02:48:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef74d5c5_896e38d3",
+      "range": {
+        "startLine": 49,
+        "startChar": 49,
+        "endLine": 49,
+        "endChar": 53
+      },
+      "revId": "1700adb88ffbf96d1c1c5535e0e0c981680cd4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e52476c3_edaa8949",
         "filename": "appengine/cr-buildbucket/v2/steps.py",
         "patchSetId": 5
@@ -114,6 +210,30 @@
       "revId": "1700adb88ffbf96d1c1c5535e0e0c981680cd4ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76541a23_54f1d7c1",
+        "filename": "appengine/cr-buildbucket/v2/steps.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-06T02:48:02Z",
+      "side": 1,
+      "message": "you are right. When I writing this code, I was thinking that prefix registration is strongly consistent, so this should be strongly consistent too, however this is loading a STREAM, not a prefix. STREAMs are created in a pubsub handler, so this is not strongly consistent.\n\nThis code was meant to handle the case where prefix wasn\u0027t registered (due to invalid credentials or whatever).\nI don\u0027t see an RPC to get state of a prefix in\nhttps://logs.chromium.org/rpcexplorer/services/logdog.Logs/\nso I will resort to returning finalized\u003dFalse here.\n\nin bq.py now check for BOOTSTRAPPER_ERROR which is *any* error at the kitchen level. I think this is good enough.",
+      "parentUuid": "e52476c3_edaa8949",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "1700adb88ffbf96d1c1c5535e0e0c981680cd4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
