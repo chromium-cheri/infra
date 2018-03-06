@@ -22,6 +22,30 @@
       "revId": "8bb3ef36e3e87837c08701d8526fdc04fd4630ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8e94cfb_efcf819f",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-06T18:08:08Z",
+      "side": 1,
+      "message": "\u003e Maybe we should skip only steps generation\n\nhow do you propose to define this? \"list of bucket regexes for which we are OK not being able to find log location, even if we have a bug\"? this would be too specific. I think the hardcoding that I had before was better than this. \n\nI am fine with either of\n- hardcode \"luci.\" and \"master.\" prefix like i had before\n- do this filtering at enqueue-task time. Skia build support would be a separate CL.\n\nwhich one do you prefer?",
+      "parentUuid": "8dd18883_00316253",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "8bb3ef36e3e87837c08701d8526fdc04fd4630ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
