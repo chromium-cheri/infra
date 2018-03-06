@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c261bf8e_3ca23538",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-06T03:43:18Z",
+      "side": 1,
+      "message": "please document in the doc string what it does to UnsupportedBuilds and MalformedBuilds. It\u0027s not obvious from the glance.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "4be1931339aabfdf65bf87e3d68ae9b77e4e8de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c06c54ed_1ae59c3b",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-06T03:43:18Z",
+      "side": 1,
+      "message": "This logic is too nested and hard to read. Consider refactoring it to:\n\ntry:\n  v2_build, finalized \u003d fut.get_result()\nexcept v2.errors.UnsupportedBuild as ex:\n  ...\nexcept Exception:\n  ...\nelse:\n  if finalized or _should_force_finalize(b, v2_build):\n    v2_builds.append(v2_build)\n  else:\n    ids_to_retry.add(bid)",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 125,
+        "endChar": 18
+      },
+      "revId": "4be1931339aabfdf65bf87e3d68ae9b77e4e8de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09570c0f_6297b198",
+        "filename": "appengine/cr-buildbucket/v2/__init__.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-06T03:43:18Z",
+      "side": 1,
+      "message": "document that it also raises MalformedBuild and StepFetchError",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "4be1931339aabfdf65bf87e3d68ae9b77e4e8de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "648cc74f_0301ab0d",
+        "filename": "appengine/cr-buildbucket/v2/steps.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-06T03:43:18Z",
+      "side": 1,
+      "message": "document that it raises UnsupportedBuild",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 9
+      },
+      "revId": "4be1931339aabfdf65bf87e3d68ae9b77e4e8de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1908e99b_7998945d",
+        "filename": "appengine/cr-buildbucket/v2/steps.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-06T03:43:18Z",
+      "side": 1,
+      "message": "Do we really have to hardcode the bucket suffixes (esp. \u0027luci.\u0027 one)? It will make it more difficult to change them.\n\nSince we have bq_export config now anyway, can we do the following:\n\n1. Add \u0027supported_buckets\u0027 repeated field with a list of regexps (or just prefixes) for buckets names we know must have logdog enabled. It will be \u0027luci.*\u0027, \u0027master.*\u0027 and \u0027skia.swarmbucket\u0027 currently.\n2. Here, if the bucket is in \u0027supported_buckets\u0027, look at the tag, look at the log_location property and raise MalformedBuild if both are missing.\n\nOr alternatively we can have a blacklist (which will include only Skia and Cast buckets?) instead of whitelist. Then we\u0027ll have a place that \"documents\" all our \"odd\" buckets.",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 39
+      },
+      "revId": "4be1931339aabfdf65bf87e3d68ae9b77e4e8de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ca0014e_cfff75b0",
+        "filename": "appengine/cr-buildbucket/v2/steps.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-06T03:43:18Z",
+      "side": 1,
+      "message": "does Buildbucket validate that swarming_tag:* can\u0027t be overridden by Buildbucket API users? I can imagine a someone with write access to public builds supplying bad tags causing Buildbucket read internal logs and do something with them... (not sure what exactly...).",
+      "range": {
+        "startLine": 105,
+        "startChar": 13,
+        "endLine": 105,
+        "endChar": 23
+      },
+      "revId": "4be1931339aabfdf65bf87e3d68ae9b77e4e8de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
