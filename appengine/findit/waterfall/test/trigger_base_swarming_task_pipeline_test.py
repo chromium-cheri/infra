@@ -40,6 +40,90 @@ class TriggerBaseSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
                            tests, overridden_isolated_sha)
     self.assertEqual('task_id', task_id)
 
+  @mock.patch.object(
+      swarming_util,
+      'ListSwarmingTasksDataByTags',
+      return_value=[{
+          'task_id': 'fdsa',
+          'a': 'b'
+      }, {
+          'task_id': 'fdsa',
+          'b': 'a'
+      }])
+  @mock.patch.object(
+      TriggerBaseSwarmingTaskPipeline,
+      '_NeedANewSwarmingTask',
+      return_value=True)
+  @mock.patch.object(TriggerBaseSwarmingTaskPipeline, '_OnTaskTriggered')
+  @mock.patch.object(swarming_util, 'GetSwarmingTaskRequest')
+  @mock.patch.object(TriggerBaseSwarmingTaskPipeline,
+                     '_CreateNewSwarmingTaskRequest')
+  @mock.patch.object(swarming_util, 'TriggerSwarmingTask')
+  def testAdminPriorityBump(self, mock_trigger_fn, mock_create_swarming_task,
+                            *_):
+    data = {
+        'expiration_secs': 50,
+        'name': 'a swarming task',
+        'parent_task_id': 'jsalf',
+        'priority': 150,
+        'tags': ['a'],
+        'user': 'someone',
+        'pubsub_topic': 'topic',
+        'pubsub_auth_token': 'token',
+        'pubsub_userdata': 'data',
+        'properties': {
+            'command': 'path/to/binary',
+            'dimensions': [{
+                'key': 'cpu',
+                'value': 'x86-64',
+            },],
+            'env': [{
+                'key': 'name',
+                'value': '1',
+            },],
+            'execution_timeout_secs': 10,
+            'grace_period_secs': 5,
+            'extra_args': ['--arg=value'],
+            'idempotent': True,
+            'inputs_ref': {
+                'namespace': 'default-gzip',
+                'isolated': 'a-hash',
+            },
+            'io_timeout_secs': 10,
+        }
+    }
+
+    mock_create_swarming_task.return_value = SwarmingTaskRequest.Deserialize(
+        data)
+    mock_trigger_fn.return_value = ('task_id', None)
+
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 1
+    step_name = 's'
+    tests = ['a.b']
+    overridden_isolated_sha = None
+    force = True
+
+    swarming_task = WfSwarmingTask.Create(master_name, builder_name,
+                                          build_number, step_name)
+    swarming_task.status = analysis_status.RUNNING
+    swarming_task.task_id = 'task_id'
+    swarming_task.put()
+
+    pipeline = TriggerSwarmingTaskPipeline()
+    task_id = pipeline.run(
+        master_name,
+        builder_name,
+        build_number,
+        step_name,
+        tests,
+        overridden_isolated_sha,
+        force=force)
+    self.assertEqual('task_id', task_id)
+
+    self.assertEqual(50, mock_trigger_fn.call_args_list[0][0][0].priority)
+
   def testNeedSwarmingTaskWhenOneExistsButForceSpecified(self):
     master_name = 'm'
     builder_name = 'b'
