@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cab29fb7_3ed9752b",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-06T06:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c261bf8e_3ca23538",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "4be1931339aabfdf65bf87e3d68ae9b77e4e8de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c06c54ed_1ae59c3b",
         "filename": "appengine/cr-buildbucket/bq.py",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "4be1931339aabfdf65bf87e3d68ae9b77e4e8de8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed278bd6_ed1b00ac",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-06T06:38:08Z",
+      "side": 1,
+      "message": "i\u0027ve refactored it differently at the same time when you reviewed this patchset. Please take a look again.",
+      "parentUuid": "c06c54ed_1ae59c3b",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 125,
+        "endChar": 18
+      },
+      "revId": "4be1931339aabfdf65bf87e3d68ae9b77e4e8de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "47f58de9_baf5180c",
+        "filename": "appengine/cr-buildbucket/v2/__init__.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-06T06:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09570c0f_6297b198",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "4be1931339aabfdf65bf87e3d68ae9b77e4e8de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "648cc74f_0301ab0d",
         "filename": "appengine/cr-buildbucket/v2/steps.py",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "4be1931339aabfdf65bf87e3d68ae9b77e4e8de8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "250948b3_6b9ce8f5",
+        "filename": "appengine/cr-buildbucket/v2/steps.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-06T06:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "648cc74f_0301ab0d",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 9
+      },
+      "revId": "4be1931339aabfdf65bf87e3d68ae9b77e4e8de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "e4ac4e21_56246658",
+        "filename": "appengine/cr-buildbucket/v2/steps.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-06T06:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1908e99b_7998945d",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 39
+      },
+      "revId": "4be1931339aabfdf65bf87e3d68ae9b77e4e8de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ca0014e_cfff75b0",
         "filename": "appengine/cr-buildbucket/v2/steps.py",
         "patchSetId": 8
@@ -137,6 +257,30 @@
       "revId": "4be1931339aabfdf65bf87e3d68ae9b77e4e8de8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d49c519d_7c39bd42",
+        "filename": "appengine/cr-buildbucket/v2/steps.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-06T06:38:08Z",
+      "side": 1,
+      "message": "i\u0027ve replaced tags with annotation_url from build_run_result. It is set by buildbucket",
+      "parentUuid": "0ca0014e_cfff75b0",
+      "range": {
+        "startLine": 105,
+        "startChar": 13,
+        "endLine": 105,
+        "endChar": 23
+      },
+      "revId": "4be1931339aabfdf65bf87e3d68ae9b77e4e8de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
