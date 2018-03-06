@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dd18883_00316253",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-06T17:59:38Z",
+      "side": 1,
+      "message": "Maybe we should skip only steps generation, but still upload the build? I can imagine Skia or Cast being interested in their builds. (Ideally we can configure a BQ dataset to upload stuff from skia/.* buckets to, but this seems like an overkill right now).\n\nIf you want to skip the build entirely, we should also not add such builds to the pull queue in the first place, it\u0027s a waste of resources.",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "8bb3ef36e3e87837c08701d8526fdc04fd4630ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
