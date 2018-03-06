@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70e3d53a_b6250154",
+        "filename": "appengine/findit/common/http_client_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-06T21:35:11Z",
+      "side": 1,
+      "message": "Should we get rid of the retry here? IIRC, Roberto already added retry in HttpClient upon transient exceptions.\n\n@robertocn",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 13
+      },
+      "revId": "5a3d1a1c6ecac872fb31f955c9dd2443d7e294e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "742219ca_b4d0566e",
+        "filename": "appengine/findit/infra_api_clients/swarming_isolate_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-06T21:35:11Z",
+      "side": 1,
+      "message": "As we go with callback for long-running operations, what\u0027s the consideration of have hours as timeout?",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 67
+      },
+      "revId": "5a3d1a1c6ecac872fb31f955c9dd2443d7e294e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4994bec_efa377ca",
+        "filename": "appengine/findit/infra_api_clients/swarming_isolate_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-06T21:35:11Z",
+      "side": 1,
+      "message": "See comment above. HttpClient should support such retries already.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "5a3d1a1c6ecac872fb31f955c9dd2443d7e294e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
