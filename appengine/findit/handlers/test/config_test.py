@@ -65,6 +65,7 @@ _MOCK_TRY_JOB_SETTINGS = {
 
 _MOCK_SWARMING_SETTINGS = {
     'server_host': 'chromium-swarm.appspot.com',
+    'admin_request_priority': 50,
     'default_request_priority': 150,
     'request_expiration_hours': 20,
     'server_query_interval_seconds': 60,

@@ -20,6 +20,8 @@ from waterfall import waterfall_config
 NO_TASK = 'no_task'
 NO_TASK_EXCEPTION = 'no_task - exception'
 
+_DEFAULT_ADMIN_TASK_PRIORITY = 50
+
 
 class TriggerBaseSwarmingTaskPipeline(BasePipeline):  # pragma: no cover.
   """A pipeline to trigger a Swarming task to re-run selected tests of a step.
@@ -304,6 +306,11 @@ class TriggerBaseSwarmingTaskPipeline(BasePipeline):  # pragma: no cover.
         iterations_to_rerun,
         overridden_isolated_sha,
         hard_timeout_seconds=hard_timeout_seconds)
+
+    # For admin triggered requests, bump the priority up.
+    if force:
+      new_request.priority = waterfall_config.GetSwarmingSettings().get(
+          'admin_request_priority', _DEFAULT_ADMIN_TASK_PRIORITY)
 
     # 3. Trigger a new Swarming task to re-run the failed tests.
     task_id, error = swarming_util.TriggerSwarmingTask(new_request, http_client)

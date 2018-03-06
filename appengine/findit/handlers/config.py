@@ -372,6 +372,7 @@ _CONFIG_SPEC = {  # yapf: disable
     'steps_for_masters_rules': (dict, True,
                                 _ValidateMastersAndStepsRulesMapping),
     'swarming_settings': (dict, True, {
+        'admin_request_priority': int,
         'default_request_priority': int,
         'get_swarming_task_id_timeout_seconds': int,
         'get_swarming_task_id_wait_seconds': int,
