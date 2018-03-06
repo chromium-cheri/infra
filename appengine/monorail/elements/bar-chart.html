@@ -1,0 +1,76 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/google-chart/google-chart.html">
+
+<dom-module id="bar-chart">
+  <template>
+    <style>
+      #container {
+      }
+      #chart {
+        margin: 0 auto;
+      }
+    </style>
+    <div id="container">
+
+      <google-chart
+        id="chart"
+        type="column"
+        options='{{ chartOptions }}'
+        cols='[{"label": "Name", "type": "string"},{"label": "Count", "type": "number"}]'
+        rows='{{ chartRows }}'>
+      </google-chart>
+
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    class BarChart extends Polymer.Element {
+      static get is() { return 'bar-chart'; }
+
+      async ready() {
+        super.ready();
+
+        const timestamp = Math.round((new Date()).getTime() / 1000);
+
+        const response = await fetch(`/p/rutabaga/feeds/snapshotCounts?bucketby=label&start_timestamp=${timestamp}&label_prefix=Type`)
+        const text = await response.text()
+        // Strip JSONP prevention prefix.
+        const chartData = JSON.parse(text.substr(5))
+        console.log('sup', chartData)
+        let rows = [];
+        chartData.daily_results[0].forEach((count, index) => {
+          if (index === 0) return;
+          let name = chartData.columns[index];
+          if (!name) {
+            name = '(none)'
+          }
+          rows.push([name, count])
+        });
+        console.log(rows)
+        this.chartRows = rows;
+      }
+
+      static get properties() {
+        return {
+          chartOptions: {
+            type: Object,
+            legend: {
+              position: 'none'
+            },
+            value: {
+              title: 'Current counts by component',
+              width: 400,
+            }
+          },
+          chartRows: {
+            type: Array,
+            value: []
+          }
+        }
+      }
+
+    }
+    customElements.define(BarChart.is, BarChart);
+  </script>
+</dom-module>

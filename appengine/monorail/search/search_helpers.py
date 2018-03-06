@@ -27,7 +27,7 @@ def GetPersonalAtRiskLabelIDs(
   label_def_rows = config_svc.GetLabelDefRowsAnyProject(
     cnxn, where=[('LOWER(label) LIKE %s', [RESTRICT_VIEW_PATTERN])])
 
-  for label_id, _pid, _rank, label, _docstring, _hidden in label_def_rows:
+  for label_id, project_id, _rank, label, _docstring, _hidden in label_def_rows:
     label_lower = label.lower()
     needed_perm = label_lower.split('-', 2)[-1]
 
