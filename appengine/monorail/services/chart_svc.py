@@ -8,6 +8,9 @@
 Functions for querying the IssueSnapshot table and associated join tables.
 """
 
+import settings
+
+from framework import framework_helpers
 from framework import sql
 from search import search_helpers
 
@@ -122,5 +125,22 @@ class ChartService(object):
     else:
       raise ValueError('`bucketby` must be in (component, label)')
 
-    return self.issuesnapshot_tbl.Select(cnxn, cols=cols,
-      left_joins=left_joins, where=where, group_by=group_by)
+    promises = []
+    for shard_id in range(settings.num_logical_shards):
+      thread_where = where + [('IssueSnapshot.shard = %s', [shard_id])]
+      p = framework_helpers.Promise(self.issuesnapshot_tbl.Select,
+        cnxn=cnxn, cols=cols, left_joins=left_joins, where=thread_where,
+        group_by=group_by, shard_id=shard_id)
+      promises.append(p)
+
+    shard_values_dict = {}
+    for promise in promises:
+      shard_values = promise.WaitAndGetValue(
+        timeout=settings.chart_query_shard_timeout)
+      if not shard_values:
+        continue
+      for name, count in shard_values:
+        shard_values_dict.setdefault(name, 0)
+        shard_values_dict[name] += count
+
+    return shard_values_dict.items()
