@@ -36,7 +36,10 @@ def build_to_v2_async(build, allowed_logdog_hosts):  # pragma: no cover
   ret = builds.build_to_v2_partial(build)
   finalized = True
 
-  if build.result != model.BuildResult.CANCELED:
+  load_steps = (
+      build.result != model.BuildResult.CANCELED and
+      build.failure_reason != model.FailureReason.INVALID_BUILD_DEFINITION)
+  if load_steps:
     build_steps, finalized = yield steps.fetch_steps_async(
         build, allowed_logdog_hosts)
     ret.steps.extend(build_steps)
