@@ -238,9 +238,7 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
       return_value=False)
   @mock.patch.object(pass_rate_util, 'TestDoesNotExist', return_value=False)
   @mock.patch.object(
-      pass_rate_util,
-      'HasSufficientInformationForConvergence',
-      return_value=True)
+      pass_rate_util, 'HasSufficientInformation', return_value=True)
   def testDetermineApproximatePassRateConverged(self, *_):
     commit_position = 1000
     incoming_pass_count = 15
