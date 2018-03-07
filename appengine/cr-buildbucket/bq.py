@@ -208,12 +208,8 @@ def _build_to_v2_async(bid, build, bucket_re, allowed_logdog_hosts):
 
 def _is_bot_died(build):
   """Returns True if swarming task result state is BOT_DIED."""
-  task_state = (
-      (build.result_details or {})
-      .get('swarming', {})
-      .get('task_result', {})
-      .get('state')
-  )
+  task_state = _dict_get(
+      build.result_details, 'swarming', 'task_result', 'state')
   return task_state == 'BOT_DIED'
 
 
@@ -221,12 +217,8 @@ def _is_kitchen_error(build):
   """Returns True if build has infra-failed with BOOTSTRAPPER_ERROR."""
   # Example build:
   # https://cr-buildbucket.appspot.com/_ah/api/buildbucket/v1/builds/8955397430730014416
-  infra_failure_type =  (
-      (build.result_details or {})
-      .get('build_run_result', {})
-      .get('infraFailure', {})
-      .get('type')
-  )
+  infra_failure_type = _dict_get(
+      build.result_details, 'build_run_result', 'infraFailure', 'type')
   return infra_failure_type == 'BOOTSTRAPPER_ERROR'
 
 
@@ -279,3 +271,10 @@ def _compile_bucket_re(bq_settings):
       '(%s)' % r
       for r in bq_settings.buckets_re or ['^$']
   ))
+
+
+def _dict_get(d, *keys):
+  v = d
+  for k in keys:
+    v = (v or {}).get(k)
+  return v
