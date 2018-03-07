@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e04fe146_e41a14bf",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-07T19:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a1e84af_423c1512",
+      "range": {
+        "startLine": 210,
+        "startChar": 19,
+        "endLine": 210,
+        "endChar": 27
+      },
+      "revId": "59fd6e0907cb394c212f18878def942b5473c03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2f82104_2902165f",
         "filename": "appengine/cr-buildbucket/bq.py",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "59fd6e0907cb394c212f18878def942b5473c03f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8475aaf_ad48b72e",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-07T19:45:57Z",
+      "side": 1,
+      "message": "Done\n\nnote that it does not returns None if a key does not exist",
+      "parentUuid": "e2f82104_2902165f",
+      "revId": "59fd6e0907cb394c212f18878def942b5473c03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
