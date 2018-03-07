@@ -1,7 +1,6 @@
 # Copyright 2018 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-
 """Utility functions for processing a flaky test's pass rates."""
 
 from waterfall import waterfall_config
@@ -96,8 +95,8 @@ def HasPassRateConverged(overall_pass_rate,
   return abs(pass_rate_without_partials - overall_pass_rate) <= margin
 
 
-def HasSufficientInformationForConvergence(
-    overall_pass_rate, total_iterations, partial_pass_rate, partial_iterations):
+def HasSufficientInformation(overall_pass_rate, total_iterations,
+                             partial_pass_rate, partial_iterations):
   """Determines whether a pass rate is enough for an analysis to proceed.
 
   Args:
@@ -114,6 +113,18 @@ def HasSufficientInformationForConvergence(
     Whether the overall pass rate with number of iterations is sufficient to
         proceed.
   """
+  flake_settings = waterfall_config.GetCheckFlakeSettings()
+  lower_flake_threshold = flake_settings.get(
+      'lower_flake_threshold', flake_constants.DEFAULT_LOWER_FLAKE_THRESHOLD)
+  upper_flake_threshold = flake_settings.get(
+      'upper_flake_threshold', flake_constants.DEFAULT_UPPER_FLAKE_THRESHOLD)
+
+  # The pass rate is already flaky to begin with.
+  if not IsStable(overall_pass_rate, lower_flake_threshold,
+                  upper_flake_threshold):
+    return True
+
+  # Ensure pass rates that are stable also have a minimum number of iterations.
   return (MinimumIterationsReached(total_iterations) and
           HasPassRateConverged(overall_pass_rate, total_iterations,
                                partial_pass_rate, partial_iterations))
@@ -122,8 +133,8 @@ def HasSufficientInformationForConvergence(
 def IsFullyStable(pass_rate):
   """Determines whether a pass rate is fully stable.
 
-      Fully stable data points have pass rates that are either -1 (nonexistent)
-      test, 0%, or 100%.
+      Fully stable data points have pass rates that are -1 (nonexistent
+      test), 0%, or 100%.
 
   Args:
     pass_rate (float): A data point's pass rate.
@@ -133,8 +144,30 @@ def IsFullyStable(pass_rate):
         in the analysis' lower/upper flake thresholds.
   """
   assert pass_rate is not None
-  return (TestDoesNotExist(pass_rate) or pass_rate <= flake_constants.EPSILON or
-          abs(pass_rate - 1.0) <= flake_constants.EPSILON)
+  return IsStable(pass_rate, 0, 1.0)
+
+
+def IsStable(pass_rate, lower_flake_threshold, upper_flake_threshold):
+  """Determines whether a pass rate is stable, with tolerances.
+
+    Flake Analyzer should allow for a slight tolerance when determining a test
+    is flaky or stable, for example 98% passing or above and 2% or below are
+    still considered stable. If this tolerance is not to be used, use
+    IsFullyStable instead which ensures 100% and 0% as the thresholds.
+
+  Args:
+    pass_rate (float): A floating point value between 0 and 1 to check whether
+        it is within tolerable bounds.
+    lower_flake_threshold (float): The lower bound value a pass rate must be
+        under to be considered stable. Should be between 0 and 1.
+    upper_flake_threshold (float): the upper bound value a pass rate must be
+        over in order to be considered stable. Shoul be between 0 and 1 and
+        greater than upper_flake_threshold.
+  """
+  assert upper_flake_threshold > lower_flake_threshold
+  return (TestDoesNotExist(pass_rate) or
+          pass_rate < lower_flake_threshold + flake_constants.EPSILON or
+          pass_rate > upper_flake_threshold - flake_constants.EPSILON)
 
 
 def MinimumIterationsReached(iterations):
