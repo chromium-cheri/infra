@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b9d7140_c49eba78",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-07T01:35:13Z",
+      "side": 1,
+      "message": "nit: tries to convert them",
+      "range": {
+        "startLine": 81,
+        "startChar": 45,
+        "endLine": 81,
+        "endChar": 66
+      },
+      "revId": "02433f9140c5743988f8b97cbd9f95c534ded856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

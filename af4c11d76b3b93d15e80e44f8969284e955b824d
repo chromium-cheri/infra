@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c342debb_60401057",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-07T01:35:13Z",
+      "side": 1,
+      "message": "how does this handle canceled builds?",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 22
+      },
+      "revId": "af4c11d76b3b93d15e80e44f8969284e955b824d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "627aca40_597e2748",
+        "filename": "appengine/cr-buildbucket/v2/__init__.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-07T01:35:13Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "af4c11d76b3b93d15e80e44f8969284e955b824d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
