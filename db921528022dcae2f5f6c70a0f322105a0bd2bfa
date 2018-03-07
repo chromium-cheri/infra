@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "be9b4cad_cf4f45a1",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1179484
+      },
+      "writtenOn": "2018-03-07T15:28:30Z",
+      "side": 1,
+      "message": "I think that\u0027s confusing -- why should it send mail if email_errors is false? This shouldn\u0027t be a choice between one or the other kind of email, but rather 2 separate choices -- for build failures and for LKGR lag.\nOr, disregarding the notification, why should email_errors affect the build\u0027s success/failure?",
+      "parentUuid": "f7825c54_75651b81",
+      "range": {
+        "startLine": 293,
+        "startChar": 10,
+        "endLine": 293,
+        "endChar": 28
+      },
+      "revId": "db921528022dcae2f5f6c70a0f322105a0bd2bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2354f8c_f99623b3",
         "filename": "recipes/recipes/lkgr_finder.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "db921528022dcae2f5f6c70a0f322105a0bd2bfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58efb55b_d74a3593",
+        "filename": "recipes/recipes/lkgr_finder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1179484
+      },
+      "writtenOn": "2018-03-07T15:28:30Z",
+      "side": 1,
+      "message": "You\u0027re right, previously the \u0027push\u0027 did not happen, so I added a `return`.",
+      "parentUuid": "d2354f8c_f99623b3",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 29
+      },
+      "revId": "db921528022dcae2f5f6c70a0f322105a0bd2bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
