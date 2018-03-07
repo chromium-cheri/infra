@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf5e1d39_3c98aad8",
+        "filename": "appengine/cr-buildbucket/v2/steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-03-07T22:15:58Z",
+      "side": 1,
+      "message": "Maybe change this to take annotation_url instead then?",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "9f7c4ab21c0ba24ffceb376f16a56d5116153b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
