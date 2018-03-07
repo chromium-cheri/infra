@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cfb9bbb_b0c371d3",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-07T01:15:27Z",
+      "side": 1,
+      "message": "here\u0027s some more debug info",
+      "range": {
+        "startLine": 257,
+        "startChar": 44,
+        "endLine": 257,
+        "endChar": 45
+      },
+      "revId": "386c24d9128062f3e242738ea461afd56dbfce61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "207ff16a_9d9fc1a6",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-07T01:15:27Z",
+      "side": 1,
+      "message": "this will prevent a bad buildbucket config from breaking all repos",
+      "range": {
+        "startLine": 267,
+        "startChar": 5,
+        "endLine": 267,
+        "endChar": 11
+      },
+      "revId": "386c24d9128062f3e242738ea461afd56dbfce61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb38159b_68660fcd",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-07T01:15:27Z",
+      "side": 1,
+      "message": "here\u0027s the bug fix",
+      "range": {
+        "startLine": 271,
+        "startChar": 25,
+        "endLine": 271,
+        "endChar": 26
+      },
+      "revId": "386c24d9128062f3e242738ea461afd56dbfce61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
