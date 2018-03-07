@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7825c54_75651b81",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-07T09:40:13Z",
+      "side": 1,
+      "message": "The claim in CL desc is that it always also sends a mail. But that\u0027s not necessarily true (probably true the way we use it). Maybe only return 2 as part of this condition and keep 1 otherwise?",
+      "range": {
+        "startLine": 293,
+        "startChar": 10,
+        "endLine": 293,
+        "endChar": 28
+      },
+      "revId": "db921528022dcae2f5f6c70a0f322105a0bd2bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2354f8c_f99623b3",
+        "filename": "recipes/recipes/lkgr_finder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-07T09:40:13Z",
+      "side": 1,
+      "message": "Maybe we should still return in the else case? Otherwise, will new_lkgr in line 123 be useful? Is it possible that it\u0027s just looking good in the test simulation, but in reality might not receive any value from the underlying script on error?",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 29
+      },
+      "revId": "db921528022dcae2f5f6c70a0f322105a0bd2bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
