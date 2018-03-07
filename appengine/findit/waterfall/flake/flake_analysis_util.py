@@ -7,7 +7,7 @@ import random
 
 from common.findit_http_client import FinditHttpClient
 from libs import time_util
-from waterfall import swarming_util
+from services import swarming
 from waterfall import waterfall_config
 from waterfall.flake import flake_constants
 
@@ -192,8 +192,7 @@ def BotsAvailableForTask(step_metadata):
           'minimum_percentage_of_available_bots',
           DEFAULT_MINIMUM_PERCENTAGE_AVAILABLE_BOTS))
   dimensions = step_metadata.get('dimensions')
-  bot_counts = swarming_util.GetSwarmingBotCounts(dimensions,
-                                                  FinditHttpClient())
+  bot_counts = swarming.GetSwarmingBotCounts(dimensions, FinditHttpClient())
 
   total_count = bot_counts.get('count') or -1
   available_count = bot_counts.get('available', 0)

@@ -10,7 +10,7 @@ from common.waterfall import pubsub_callback
 from gae_libs import token
 from libs import analysis_status
 from model.wf_swarming_task import WfSwarmingTask
-from waterfall import swarming_util
+from services import swarming
 from waterfall import waterfall_config
 from waterfall.swarming_task_request import SwarmingTaskRequest
 from waterfall.test import wf_testcase
@@ -99,7 +99,7 @@ class TriggerBaseSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
     def MockedDownloadSwarmingTaskData(*_):
       return [{'task_id': '1'}, {'task_id': '2'}]
 
-    self.mock(swarming_util, 'ListSwarmingTasksDataByTags',
+    self.mock(swarming, 'ListSwarmingTasksDataByTags',
               MockedDownloadSwarmingTaskData)
 
     def MockedGetSwarmingTaskRequest(ref_task_id, *_):
@@ -151,8 +151,7 @@ class TriggerBaseSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
           'user': 'user',
       })
 
-    self.mock(swarming_util, 'GetSwarmingTaskRequest',
-              MockedGetSwarmingTaskRequest)
+    self.mock(swarming, 'GetSwarmingTaskRequest', MockedGetSwarmingTaskRequest)
 
     new_request_json = {}
 
@@ -160,7 +159,7 @@ class TriggerBaseSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
       new_request_json.update(new_request.Serialize())
       return 'new_task_id', None
 
-    self.mock(swarming_util, 'TriggerSwarmingTask', MockedTriggerSwarmingTask)
+    self.mock(swarming, 'TriggerSwarmingTask', MockedTriggerSwarmingTask)
 
     def MockedGetSwarmingTaskName(*_):
       return 'new_task_name'
@@ -256,7 +255,7 @@ class TriggerBaseSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
   @mock.patch.object(
       pubsub_callback, 'GetVerificationToken', return_value='blah')
   @mock.patch.object(
-      swarming_util,
+      swarming,
       'ListSwarmingTasksDataByTags',
       return_value=[{
           'task_id': '1'
@@ -264,12 +263,12 @@ class TriggerBaseSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
           'task_id': '2'
       }])
   @mock.patch.object(
-      swarming_util, 'TriggerSwarmingTask', return_value=('new_task_id', None))
+      swarming, 'TriggerSwarmingTask', return_value=('new_task_id', None))
   @mock.patch.object(
       TriggerBaseSwarmingTaskPipeline,
       '_GetSwarmingTaskName',
       return_value='new_task_name')
-  @mock.patch.object(swarming_util, 'GetSwarmingTaskRequest')
+  @mock.patch.object(swarming, 'GetSwarmingTaskRequest')
   def testNoNewSwarmingTaskIsNeededButForceSpecified(self, task_fn, *_):
     request_json = {
         'expiration_secs': 3600,

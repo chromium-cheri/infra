@@ -4,9 +4,10 @@
 
 import mock
 
+from infra_api_clients import swarming_util
 from libs import analysis_status
 from model.flake.flake_swarming_task import FlakeSwarmingTask
-from waterfall import swarming_util
+from services import swarming
 from waterfall.swarming_task_request import SwarmingTaskRequest
 from waterfall.test import wf_testcase
 from waterfall.trigger_flake_swarming_task_pipeline import (
@@ -72,18 +73,16 @@ class TriggerFlakeSwarmingTaskPipelineTest(wf_testcase.WaterfallTestCase):
                      TriggerFlakeSwarmingTaskPipeline()._GetIterationsToRerun())
 
   @mock.patch.object(
-      swarming_util,
-      'ListSwarmingTasksDataByTags',
-      return_value=[{
+      swarming, 'ListSwarmingTasksDataByTags', return_value=[{
           'task_id': '1'
       }])
   @mock.patch.object(
-      swarming_util, 'TriggerSwarmingTask', return_value=('new_task_id', None))
+      swarming, 'TriggerSwarmingTask', return_value=('new_task_id', None))
   @mock.patch.object(
       TriggerFlakeSwarmingTaskPipeline,
       '_GetSwarmingTaskName',
       return_value='new_task_id')
-  @mock.patch.object(swarming_util, 'GetSwarmingTaskRequest')
+  @mock.patch.object(swarming, 'GetSwarmingTaskRequest')
   def testRerunSwarmingTaskForSameBuild(self, mock_fn, *_):
     master_name = 'm'
     builder_name = 'b'
