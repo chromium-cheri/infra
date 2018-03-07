@@ -16,6 +16,24 @@
       "revId": "10de7a950f9f7745113cb1f3d380ab703a8a20c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d4bf26a_426cefa4",
+        "filename": "appengine/cr-buildbucket/v2/steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-07T20:41:09Z",
+      "side": 1,
+      "message": "it means the build is saved without steps. This can happen only on non-swarmbucket builds where a build in datastore may not have annotation URL. This might happen in a lot of different cases, e.g. it is a skia/cast build where they don\u0027t upload steps to logdog, or the build failed during bootstrap (builder name is invalid), or some weird master that was never updated to use logdog.\n\nThere may be some non-swarmbucket builds for which should have retrieved steps somehow. It is OK to lose those while we are in beta. We will use BQ to analyze which builds were saved without steps that are not one of those weird cases above.\n\nadded a warning.",
+      "parentUuid": "6e8b26c3_291bad73",
+      "revId": "10de7a950f9f7745113cb1f3d380ab703a8a20c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
