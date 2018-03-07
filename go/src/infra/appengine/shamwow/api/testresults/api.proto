@@ -1,0 +1,38 @@
+// Copyright 2018 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package testresults;
+
+// The ShamWow test results API.
+//
+// TestResults provides methods for collecting, indexing and querying
+// test results.
+service TestResults {
+  // CollectSwarmingTask fetches the test results from the task's Isolated output and and indexes them.
+  rpc CollectSwarmingTask (CollectTestResultsRequest) returns (CollectTestResultsResponse) {}
+}
+
+message CollectTestResultsRequest {
+  // RequestId is useful for deduplicating retries.
+  string request_id = 1;
+
+  message SwarmingTask {
+    // SwarmingHost is the swarming host to use.
+    string host = 1;
+
+    // SwarmingTaskId is the task ID for which to collect the test results.
+    string task_id = 2;
+  }
+
+  // SwarmingTask identifies a swarming task whose results we want collected.
+  SwarmingTask swarming_task = 2;
+}
+
+message CollectTestResultsResponse {
+  // NumResultsCollected is the number of tests that were indexed by the request.
+  int64 num_results_collected = 1;
+}
+
