@@ -27,10 +27,13 @@ Given the urlsafe encoding of the key of a CrashAnalysis, we can run local
 version of Predator on this crash.
 
 For example:
-Given a crash id ahpzfmdvb2dsZS5jb2 (This is a fake id for demonstration)
+For a clusterfuzz crash:
+https://predator-for-me.appspot.com/clusterfuzz/result-feedback?key=ahFzfnByZWRhdG9yLWZvci1tZXJBCxITQ2x1c3RlcmZ1enpBbmFseXNpcyIoZDNhN2RhNDcyYzE2YmQ5ODkwMWM2ZjhjNmUwNWQ1YjIxMzU1ZDA2Mww
+The key is ahFzfnByZWRhdG9yLWZvci1tZXJBCxITQ2x1c3RlcmZ1enpBbmFseXNpcyIoZDNhN2RhNDcyYzE2YmQ5ODkwMWM2ZjhjNmUwNWQ1YjIxMzU1ZDA2Mww
+Given the key, we can run local command:
+  infra/appengine/predator/scripts/run-predator -k ahFzfnByZWRhdG9yLWZvci1tZXJBCxITQ2x1c3RlcmZ1enpBbmFseXNpcyIoZDNhN2RhNDcyYzE2YmQ5ODkwMWM2ZjhjNmUwNWQ1YjIxMzU1ZDA2Mww -v
 
-From command line, run:
-  infra/appengine/predator/scripts/run-predator -k ahpzfmdvb2dsZS5jb2 -v
+In this way, we can experiment local changes using real testcases.
 
 Debug:
   you can set breakpoint anywhere when running Predator using this script by:
