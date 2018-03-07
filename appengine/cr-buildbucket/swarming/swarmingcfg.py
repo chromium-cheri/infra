@@ -19,6 +19,10 @@ CACHE_NAME_RE = re.compile(ur'^[a-z0-9_]{1,4096}$')
 # See https://chromium.googlesource.com/infra/luci/luci-py/+/master/appengine/swarming/server/service_accounts.py
 SERVICE_ACCOUNT_RE = re.compile(r'^[0-9a-zA-Z_\-\.\+\%]+@[0-9a-zA-Z_\-\.]+$')
 
+BUILDER_NAME_VALID_CHARS = (
+    '()-.0123456789ABCDEFGHIKLMNOPQRSTUVWXY_abcdefghijklmnopqrstuvwxyz')
+BUILDER_NAME_VALID_CHAR_SET = set(BUILDER_NAME_VALID_CHARS)
+
 
 def validate_hostname(hostname, ctx):
   if not hostname:
@@ -218,6 +222,12 @@ def validate_builder_cfg(builder, mixin_names, final, ctx):
   """
   if final and not builder.name:
     ctx.error('name unspecified')
+  else:
+    invalid_chars = ''.join(sorted(set(
+        c for c in builder.name if c not in BUILDER_NAME_VALID_CHAR_SET)))
+    if invalid_chars:
+      ctx.error('name uses invalid char(s) %r. Alphabet: "%s"',
+      invalid_chars, BUILDER_NAME_VALID_CHARS)
 
   for i, t in enumerate(builder.swarming_tags):
     with ctx.prefix('tag #%d: ', i + 1):

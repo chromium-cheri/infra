@@ -73,7 +73,6 @@ class ProjectCfgTest(testing.AppengineTestCase):
           map(config_test.errmsg, expected_errors),
           ctx.result().messages)
 
-
     test([], [], [])
 
     runtime = '$recipe_engine/runtime:' + json.dumps({
@@ -129,6 +128,19 @@ class ProjectCfgTest(testing.AppengineTestCase):
           'builder #1: name unspecified',
           'builder #1: recipe: name unspecified',
           'builder #1: recipe: repository unspecified',
+        ])
+
+    self.cfg_test(
+        '''
+          hostname: "example.com"
+          builders {
+            name: ":/:"
+          }
+        ''',
+        '',
+        [
+          ('builder :/:: name uses invalid char(s) u\'/:\'. '
+          'Alphabet: "%s"') % swarmingcfg.BUILDER_NAME_VALID_CHARS,
         ])
 
     self.cfg_test(
