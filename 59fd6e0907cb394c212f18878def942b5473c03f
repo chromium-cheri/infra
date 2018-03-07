@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a1e84af_423c1512",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-03-07T19:28:31Z",
+      "side": 1,
+      "message": "Or just None? since this is dropped.",
+      "range": {
+        "startLine": 210,
+        "startChar": 19,
+        "endLine": 210,
+        "endChar": 27
+      },
+      "revId": "59fd6e0907cb394c212f18878def942b5473c03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2f82104_2902165f",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-03-07T19:28:31Z",
+      "side": 1,
+      "message": "Comment would be nice.  \"Get nested items from a dict.  Returns {} if it does not exist\"",
+      "revId": "59fd6e0907cb394c212f18878def942b5473c03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
