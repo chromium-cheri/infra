@@ -35,8 +35,7 @@ class AbsolutePath(config_types.BasePath):
 class SyncSubmodulesApi(recipe_api.RecipeApi):
   def __call__(self, source, dest, source_ref='refs/heads/master',
                dest_ref='refs/heads/master', extra_submodules=None,
-               deps_path_prefix=None, enable_recurse_deps=False,
-               disable_path_prefix=False):
+               deps_path_prefix=None, enable_recurse_deps=False):
     """
     Args:
       source: URL of the git repository to mirror.
@@ -48,7 +47,6 @@ class SyncSubmodulesApi(recipe_api.RecipeApi):
       deps_path_prefix: path prefix used to filter out DEPS. DEPS with the
           prefix are included.
       enable_recurse_deps: enable collecting submodules for recurse deps repos
-      disable_path_prefix: disable filtering out DEPS by path prefix.
     """
 
     if extra_submodules is None:  # pragma: nocover
@@ -92,22 +90,14 @@ class SyncSubmodulesApi(recipe_api.RecipeApi):
     self.m.git.checkout(
         dest, ref='master', dir_path=overlay_repo_dir, submodules=False)
 
-    # Create submodule references.
-    deps2submodules_cmd = [
-        'python',
-        self.resource('deps2submodules.py'),
-        '--path-prefix', deps_path_prefix,
-        self.m.path.join(checkout_dir, 'DEPS'),
-    ]
-    if enable_recurse_deps:
-      deps2submodules_cmd.append('--enable-recurse-deps')
-    if disable_path_prefix:
-      deps2submodules_cmd.append('--disable-path-prefix')
-    for extra_submodule in extra_submodules:
-      deps2submodules_cmd.extend(['--extra-submodule', extra_submodule])
-    with self.m.context(cwd=overlay_repo_dir):
-      self.m.step('deps2submodules', deps2submodules_cmd)
+    self.m.deps2submodules(
+      checkout_dir, overlay_repo_dir, 'DEPS',
+      enable_recurse_deps=enable_recurse_deps,
+      deps_path_prefix=deps_path_prefix,
+      extra_submodules=extra_submodules
+    )
 
+    with self.m.context(cwd=overlay_repo_dir):
       # Check whether deps2submodules changed anything.
       try:
         self.m.git('diff-index', '--quiet', '--cached', 'HEAD')

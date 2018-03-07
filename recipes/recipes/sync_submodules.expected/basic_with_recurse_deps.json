@@ -174,11 +174,11 @@
   {
     "cmd": [
       "python",
-      "RECIPE_MODULE[infra::sync_submodules]/resources/deps2submodules.py",
-      "--path-prefix",
-      "src/",
+      "RECIPE_MODULE[depot_tools::deps2submodules]/resources/deps2submodules.py",
       "[HACK]/foo_builder/DEPS",
-      "--enable-recurse-deps"
+      "--enable-recurse-deps",
+      "--path-prefix",
+      "src/"
     ],
     "cwd": "[START_DIR]/overlay",
     "name": "deps2submodules"
