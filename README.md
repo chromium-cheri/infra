@@ -32,7 +32,7 @@ The rest of this page is specific to this repo.
 * [utils/](utils): purpose? utils?
 * Need to bump infra/deployed to pick up changes?
     * `git push origin <updated hash>:deployed`
-    * mail chrome-troopers@, include:
+    * mail chrome-troopers@, include:  
         * previously deployed hash (for quick rollback)
         * the hash you just pushed
         * the list of CLs that made this push necessary
@@ -42,7 +42,7 @@ The rest of this page is specific to this repo.
 
 If you've added a new module, integrate your tests with test.py:
 
-1. Create a .coveragerc file in the root directory of the module you want to
+	 1. Create a .coveragerc file in the root directory of the module you want to
    test. Take a look at another .coveragerc to see what to include in that.
 1. Create a "test" directory in the root directory of the module you want to
    test. More your *_test.py files to this directory.
