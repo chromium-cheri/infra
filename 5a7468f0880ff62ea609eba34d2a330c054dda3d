@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6defb96_62cf5c6b",
+        "filename": "appengine/findit/handlers/test/change_auto_revert_setting_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-07T19:15:49Z",
+      "side": 1,
+      "message": "nit: ...GetBothFailureTypes\nHere and above.",
+      "range": {
+        "startLine": 151,
+        "startChar": 6,
+        "endLine": 151,
+        "endChar": 51
+      },
+      "revId": "5a7468f0880ff62ea609eba34d2a330c054dda3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a7015bd_ff6e8864",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-07T19:15:49Z",
+      "side": 1,
+      "message": "Could we add a note here saying something like: Findit administrators may selectively disable parts of the auto-revert feature for some or all failure types by manually editing the configuration in the config page.",
+      "revId": "5a7468f0880ff62ea609eba34d2a330c054dda3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
