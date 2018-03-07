@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e8b26c3_291bad73",
+        "filename": "appengine/cr-buildbucket/v2/steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-03-07T20:32:06Z",
+      "side": 1,
+      "message": "For all intents and purposes this means the build is dropped right? Maybe log a warning.",
+      "revId": "10de7a950f9f7745113cb1f3d380ab703a8a20c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
