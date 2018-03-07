@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "900d2fb2_7dee10e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-07T05:30:22Z",
+      "side": 1,
+      "message": "see below.",
+      "parentUuid": "7cf2ec5f_20d8077b",
+      "range": {
+        "startLine": 11,
+        "startChar": 18,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "882c6836_5bc65290",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-06T23:20:42Z",
       "side": 1,
       "message": "This one should be swarming_util.py instead, if it is a wrapper of the above.",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26f8e5ff_42defdde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-07T05:30:22Z",
+      "side": 1,
+      "message": "I think the convention we had is not name the modules with _util in services/ ? If you check what we have right now in services/",
+      "parentUuid": "882c6836_5bc65290",
       "range": {
         "startLine": 12,
         "startChar": 9,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "eb009e18_e24cf0a9",
+        "filename": "appengine/findit/infra_api_clients/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-07T05:30:22Z",
+      "side": 1,
+      "message": "This is correct.",
+      "parentUuid": "4a2f2008_d7970811",
+      "range": {
+        "startLine": 14,
+        "startChar": 49,
+        "endLine": 14,
+        "endChar": 56
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30773e24_81cd08e1",
         "filename": "appengine/findit/infra_api_clients/swarming_util.py",
         "patchSetId": 2
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "7fcdc618_2a66591b",
+        "filename": "appengine/findit/infra_api_clients/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-07T05:30:22Z",
+      "side": 1,
+      "message": "I think this just indicates the base class? I can change it to FinditHttpClient since that\u0027s what we\u0027re using.",
+      "parentUuid": "30773e24_81cd08e1",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 32
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f8df4bb_06533b91",
         "filename": "appengine/findit/infra_api_clients/swarming_util.py",
         "patchSetId": 2
@@ -128,6 +224,30 @@
       "writtenOn": "2018-03-06T23:20:42Z",
       "side": 1,
       "message": "have you considered return a list of SwarmingTaskRequest instead? Which one looks better to you?",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 5
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e773de7d_3aef909d",
+        "filename": "appengine/findit/infra_api_clients/swarming_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-07T05:30:22Z",
+      "side": 1,
+      "message": "This will not return request, but the real task info. Besides, that\u0027ll contradict with your comment above about this module should know nothing about Findit, right?",
+      "parentUuid": "1f8df4bb_06533b91",
       "range": {
         "startLine": 97,
         "startChar": 5,
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "15e3cc1f_eadc2a4e",
+        "filename": "appengine/findit/services/constants.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-07T05:30:22Z",
+      "side": 1,
+      "message": "It feels scattered when the constants are spread out in each services. Especially they all work as error codes when process swarming task result.",
+      "parentUuid": "75d5b896_4e6f087c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 14
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35362f5a_9003fa78",
         "filename": "appengine/findit/services/swarming.py",
         "patchSetId": 2
@@ -174,6 +318,30 @@
       "writtenOn": "2018-03-06T23:20:42Z",
       "side": 1,
       "message": "Isn\u0027t HttpClient handling this for us already? https://cs.chromium.org/chromium/infra/appengine/findit/libs/http/retry_http_client.py?q\u003durllib.urlencode",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 41
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18967475_cabca2c2",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-07T05:30:22Z",
+      "side": 1,
+      "message": "The code you referred cannot handle this case I think?\n\nBecause the query string we want to have is like \"dimensions\u003dos:Windows-7-SP1\u0026dimensions\u003dcpu:x86-64\", but we cannot pass params with the same key, right?",
+      "parentUuid": "35362f5a_9003fa78",
       "range": {
         "startLine": 42,
         "startChar": 2,
@@ -209,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "75dc86d2_1af02d59",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-07T05:30:22Z",
+      "side": 1,
+      "message": "infra_api_clients/swarming_util.GetBotCounts is the logic that directly talks with server. This function calls that and processes data, so, in service/.",
+      "parentUuid": "5425d0b3_ac0f039d",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a89848f_c92c00b7",
         "filename": "appengine/findit/services/swarming.py",
         "patchSetId": 2
@@ -220,6 +412,30 @@
       "writtenOn": "2018-03-06T23:20:42Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 16
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d5a0a81_2d29cc91",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-07T05:30:22Z",
+      "side": 1,
+      "message": "infra_api_clients/ handles functions that directly interact with server.\n\nThis is just a util function.",
+      "parentUuid": "0a89848f_c92c00b7",
       "range": {
         "startLine": 78,
         "startChar": 0,
@@ -255,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "bae3846c_7799334e",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-07T05:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4137b35_fe9c77e9",
+      "range": {
+        "startLine": 180,
+        "startChar": 58,
+        "endLine": 180,
+        "endChar": 77
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da85c462_8c57d450",
         "filename": "appengine/findit/services/swarming.py",
         "patchSetId": 2
@@ -266,6 +506,30 @@
       "writtenOn": "2018-03-06T23:20:42Z",
       "side": 1,
       "message": "Will the sha in the isolate_input be more reliable? Tags are usually for monitoring or searching. But you may confirm with maruel@.",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 33
+      },
+      "revId": "5b733f183123f217d57eb27cb390952c332a409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59f74f9e_dfe9dc2d",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-07T05:30:22Z",
+      "side": 1,
+      "message": "I checked a random task and it looks like data in tags is the solution.\n\nJeff, do you have any input on this?",
+      "parentUuid": "da85c462_8c57d450",
       "range": {
         "startLine": 200,
         "startChar": 2,
