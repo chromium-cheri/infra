@@ -10,6 +10,8 @@ from google.appengine.ext import ndb
 import webapp2
 from webapp2_extras import jinja2
 
+from components import auth
+
 import gatekeeper_mailer
 import gae_ts_mon
 
@@ -19,7 +21,7 @@ class MailerSecret(ndb.Model):
   secret = ndb.StringProperty()
 
 
-class BaseHandler(webapp2.RequestHandler):
+class BaseHandler(auth.AuthenticatingHandler):
   """Provide a cached Jinja environment to each request."""
   @webapp2.cached_property
   def jinja2(self):
@@ -33,6 +35,7 @@ class BaseHandler(webapp2.RequestHandler):
 
 
 class MainPage(BaseHandler):
+  @auth.public
   def get(self):
     context = {'title': 'Chromium Gatekeeper Mailer'}
     self.render_response('main_mailer.html', **context)
@@ -115,10 +118,18 @@ class Email(BaseHandler):
         if field not in step:
           logging.error('build_step did not contain field %s' % field)
           return False
+        if step[field] is None:
+          logging.error('build_step[%s] is None' % field)
+          return False
 
     return True
 
+  # Temporary; will remove once authentication is enforced and working
+  xsrf_token_enforce_on = []
+
+  @auth.public
   def post(self):
+    logging.info('current identity is %s', auth.get_current_identity())
     blob = self.request.get('json')
     if not blob:
       self.response.out.write('no json data sent')
@@ -197,7 +208,7 @@ class Email(BaseHandler):
     self.response.out.write('email sent')
 
 
-app = webapp2.WSGIApplication([('/mailer', MainPage),
+app = webapp2.WSGIApplication([('/mailer/', MainPage),
                                ('/mailer/email', Email)],
                               debug=True)
 gae_ts_mon.initialize(app)
