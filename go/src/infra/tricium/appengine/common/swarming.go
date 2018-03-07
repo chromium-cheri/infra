@@ -10,12 +10,12 @@ import (
 	"strings"
 	"time"
 
+	"golang.org/x/net/context"
+
 	"go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/isolatedclient"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"
-
-	"golang.org/x/net/context"
 
 	admin "infra/tricium/api/admin/v1"
 )
@@ -33,7 +33,8 @@ type SwarmingAPI interface {
 	// The provided worker isolate is used for the task. At completion,
 	// the swarming service will publish a message, including the provided
 	// user data, to the worker completion pubsub topic.
-	Trigger(c context.Context, serverURL, isolateServerURL string, worker *admin.Worker, workerIsolate, pubsubUserdata string) (string, error)
+	Trigger(c context.Context, serverURL, isolateServerURL string,
+		worker *admin.Worker, workerIsolate, pubsubUserdata string) (string, error)
 
 	// Collect collects results for a swarming task with the provided ID.
 	//
@@ -52,17 +53,11 @@ type swarmingServer struct {
 // Trigger implements the SwarmingAPI.
 func (s swarmingServer) Trigger(c context.Context, serverURL, isolateServerURL string, worker *admin.Worker, workerIsolate, pubsubUserdata string) (string, error) {
 	pubsubTopic := topic(c)
-	// Prepare task dimensions.
-	dims := []*swarming.SwarmingRpcsStringPair{}
-	for _, d := range worker.Dimensions {
-		// Extracting dimension key and value.
-		// Note that ':' may appear in the value but not the key.
-		dim := strings.SplitN(d, ":", 2)
-		if len(dim) != 2 {
-			return "", fmt.Errorf("failed to split dimension: %q", d)
-		}
-		dims = append(dims, &swarming.SwarmingRpcsStringPair{Key: dim[0], Value: dim[1]})
+	dims, err := taskDimensions(worker.Dimensions)
+	if err != nil {
+		return "", err
 	}
+
 	// Prepare CIPD input packages.
 	cipd := &swarming.SwarmingRpcsCipdInput{}
 	for _, p := range worker.CipdPackages {
@@ -108,6 +103,7 @@ func (s swarmingServer) Trigger(c context.Context, serverURL, isolateServerURL s
 		Properties:     props,
 		PubsubTopic:    pubsubTopic,
 		PubsubUserdata: pubsubUserdata,
+		Tags:           []string{"tricium:1"},
 	}).Do()
 	if err != nil {
 		logging.WithError(err).Errorf(c, "failed to trigger swarming task: %v", err)
@@ -116,6 +112,20 @@ func (s swarmingServer) Trigger(c context.Context, serverURL, isolateServerURL s
 	logging.Infof(c, "Worker triggered, ID: %q, name: %q, dimensions: %v, pubsub topic: %q, input isolate: %q",
 		res.TaskId, worker.Name, dims, pubsubTopic, workerIsolate)
 	return res.TaskId, nil
+}
+
+// Prepare task dimensions from strings with colon-separated key/value pairs.
+func taskDimensions(dimensions []string) ([]*swarming.SwarmingRpcsStringPair, error) {
+	pairs := []*swarming.SwarmingRpcsStringPair{}
+	for _, d := range dimensions {
+		// Note that ':' may appear in the value but not the key.
+		dim := strings.SplitN(d, ":", 2)
+		if len(dim) != 2 {
+			return nil, fmt.Errorf("failed to split dimension: %q", d)
+		}
+		pairs = append(pairs, &swarming.SwarmingRpcsStringPair{Key: dim[0], Value: dim[1]})
+	}
+	return pairs, nil
 }
 
 // Collect implements the SwarmingAPI.
@@ -146,9 +156,9 @@ func (s swarmingServer) Collect(c context.Context, serverURL, taskID string) (st
 }
 
 func getOAuthClient(c context.Context) (*http.Client, error) {
-	// Note: "https://www.googleapis.com/auth/userinfo.email" is the default
-	// scope used by GetRPCTransport(AsSelf). Use auth.WithScopes(...) option to
-	// override.
+	// Note: "https://www.googleapis.com/auth/userinfo.email" is the
+	// default scope used by GetRPCTransport(AsSelf). Use the
+	// auth.WithScopes(...) option to override.
 	t, err := auth.GetRPCTransport(c, auth.AsSelf)
 	if err != nil {
 		return nil, err
