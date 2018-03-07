@@ -21,6 +21,8 @@ from third_party import annotations_pb2
 def fetch_steps_async(build, allowed_logdog_hosts):
   """Fetches steps of a model.Build and returns them in step_pb2.Step format.
 
+  If the build is not a swarmbucket build, returns ([], True).
+
   Returns:
     A tuple (steps, finalized) where
     - steps is list of step_pb2.Step messages
@@ -32,9 +34,6 @@ def fetch_steps_async(build, allowed_logdog_hosts):
     errors.MalformedBuild: failed to retrieve/parse logdog annotation URL.
     errors.StepFetchError: failed to fetch steps.
   """
-  # Both LUCI and Buildbot builds have steps in "annotations"
-  # LogDog stream, so we can have same implementation for both.
-
   annotation_url = _get_annotation_url(build)
   if not annotation_url:
     logging.warning(
@@ -103,12 +102,9 @@ def _get_annotation_url(build):
     raise errors.MalformedBuild(
         'swarmbucket build %d does not have an annotation URL' % build.key.id())
 
-  # Buildbot builds have log_location in properties.
-  result_details = build.result_details or {}
-  annotation_url = result_details.get('properties', {}).get('log_location')
-  if annotation_url:
-    return annotation_url
-
+  # Not all Buildbot builds have annotation URL.
+  # For those that do, not all have valid annotations, i.e. some of them are
+  # not valid annotation protos.
   return None
 
 
