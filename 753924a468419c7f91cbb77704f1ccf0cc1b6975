@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6cc48c8_ccb13c10",
+        "filename": "appengine/findit/services/gtest.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-07T18:31:08Z",
+      "side": 1,
+      "message": "Add docstrings?",
+      "range": {
+        "startLine": 276,
+        "startChar": 6,
+        "endLine": 276,
+        "endChar": 21
+      },
+      "revId": "753924a468419c7f91cbb77704f1ccf0cc1b6975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f607a8f7_45ccece4",
+        "filename": "appengine/findit/services/gtest.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-07T18:31:08Z",
+      "side": 1,
+      "message": "json? How about making it clear whether it is still a string or already a dict after json.loads?",
+      "range": {
+        "startLine": 276,
+        "startChar": 41,
+        "endLine": 276,
+        "endChar": 44
+      },
+      "revId": "753924a468419c7f91cbb77704f1ccf0cc1b6975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41764ac3_358b7547",
+        "filename": "appengine/findit/services/test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-07T18:31:08Z",
+      "side": 1,
+      "message": "json? Same for others.",
+      "range": {
+        "startLine": 30,
+        "startChar": 33,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "753924a468419c7f91cbb77704f1ccf0cc1b6975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
