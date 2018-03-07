@@ -37,8 +37,7 @@ def fetch_steps_async(build, allowed_logdog_hosts):
 
   logdog_url = _get_annotation_url(build)
   if not logdog_url:
-    raise errors.MalformedBuild(
-        'build %d does not have log location' % build.key.id())
+    raise ndb.Return([], True)
   try:
     host, project, prefix, stream_name = _parse_logdog_url(logdog_url)
   except ValueError:
@@ -91,17 +90,21 @@ def fetch_steps_async(build, allowed_logdog_hosts):
 def _get_annotation_url(build):
   """Returns a LogDog URL of the annotations datagram stream."""
 
+  if build.swarming_task_id:
+    # It is a Swarmbucket build.
+    # It MUST have annotation URL in tags.
+    prefix = 'swarming_tag:log_location:'
+    for t in build.tags:
+      if t.startswith(prefix):
+        return t[len(prefix):]
+    raise errors.MalformedBuild(
+        'swarmbucket build %d does not have an annotation URL' % build.key.id())
+
   # Buildbot builds have log_location in properties.
   result_details = build.result_details or {}
   annotation_url = result_details.get('properties', {}).get('log_location')
   if annotation_url:
     return annotation_url
-
-  # LUCI builds have the logdog URL in tags.
-  prefix = 'swarming_tag:log_location:'
-  for t in build.tags:
-    if t.startswith(prefix):
-      return t[len(prefix):]
 
   return None
 
