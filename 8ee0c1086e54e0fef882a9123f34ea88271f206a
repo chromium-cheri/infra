@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b2d4faa_5beb72e0",
+        "filename": "appengine/monorail/tracker/templatedetail.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-07T00:32:56Z",
+      "side": 1,
+      "message": "Try adding deleted\u003d1 to get a little alert banner at the top of the page that says \"Item deleted\".",
+      "revId": "8ee0c1086e54e0fef882a9123f34ea88271f206a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
