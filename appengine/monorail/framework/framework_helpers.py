@@ -142,9 +142,9 @@ class Promise(object):
       self.has_value = True
       self.event.set()
 
-  def WaitAndGetValue(self):
+  def WaitAndGetValue(self, timeout=None):
     """Block until my value is available, then return it or raise exception."""
-    self.event.wait()
+    self.event.wait(timeout)
     if self.exception:
       raise self.exception  # pylint: disable=raising-bad-type
     return self.value

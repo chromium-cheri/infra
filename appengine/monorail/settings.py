@@ -401,3 +401,8 @@ date_action_ping_author = 'monorail'
 # potentially differ. It is equal to the maximum unsigned 32 bit integer,
 # because the `int(10) unsigned` column type in MySQL is 32 bits.
 maximum_snapshot_period_end = 4294967295
+
+# Maximum time in seconds a charts query on an single shard is allowed
+# to execute. Maximum total timeout becomes:
+# chart_query_shard_timeout * num_logical_shards
+chart_query_shard_timeout = 2
