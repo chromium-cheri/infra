@@ -16,6 +16,24 @@
       "revId": "3f400a9cb3b61c3aa33f3f69a281f98d14c88aaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b995554_8d40816b",
+        "filename": "appengine/monorail/templates/tracker/admin-templates-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-03-07T00:51:17Z",
+      "side": 1,
+      "message": "confirmed that [format \"url\"] is needed\nadded.",
+      "parentUuid": "3a7a95c4_1ed5bb0f",
+      "revId": "3f400a9cb3b61c3aa33f3f69a281f98d14c88aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
