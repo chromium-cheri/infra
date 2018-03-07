@@ -35,15 +35,17 @@ def fetch_steps_async(build, allowed_logdog_hosts):
   # Both LUCI and Buildbot builds have steps in "annotations"
   # LogDog stream, so we can have same implementation for both.
 
-  logdog_url = _get_annotation_url(build)
-  if not logdog_url:
-    raise errors.MalformedBuild(
-        'build %d does not have log location' % build.key.id())
+  annotation_url = _get_annotation_url(build)
+  if not annotation_url:
+    # TODO(nodir): turn this into errors.MalformedBuild when we are confident
+    # we are not loosing data.
+    logging.warning('annotation_url is not found in build %d', build.key.id())
+    raise ndb.Return([], True)
   try:
-    host, project, prefix, stream_name = _parse_logdog_url(logdog_url)
+    host, project, prefix, stream_name = _parse_logdog_url(annotation_url)
   except ValueError:
     raise errors.MalformedBuild(
-        'invalid LogDog URL %r in build %d' % (logdog_url, build.key.id()))
+        'invalid LogDog URL %r in build %d' % (annotation_url, build.key.id()))
 
   if host not in allowed_logdog_hosts:
     msg = (
@@ -66,7 +68,7 @@ def fetch_steps_async(build, allowed_logdog_hosts):
   except net.NotFoundError:
     # This stream wasn't even registered.
     # It should have been registered in the beginning of the build.
-    logging.warning('logdog stream does not exist: %s', logdog_url)
+    logging.warning('logdog stream does not exist: %s', annotation_url)
     raise ndb.Return([], False)
   except net.Error as ex:
     # This includes auth errors.

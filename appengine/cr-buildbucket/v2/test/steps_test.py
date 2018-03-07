@@ -114,8 +114,10 @@ class FetchStepsTest(testing.AppengineTestCase):
     net.json_request_async.side_effect = AssertionError
     build = model.Build(id=1)
 
-    with self.assertRaises(errors.MalformedBuild):
-      steps.fetch_steps_async(build, self.allowed_logdog_hosts).get_result()
+    res, finalized = steps.fetch_steps_async(
+        build, self.allowed_logdog_hosts).get_result()
+    self.assertEqual(res, [])
+    self.assertTrue(finalized)
 
   def test_invalid_logdog_url(self):
     net.json_request_async.side_effect = AssertionError
