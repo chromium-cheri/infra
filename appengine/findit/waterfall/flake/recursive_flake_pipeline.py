@@ -235,6 +235,7 @@ class RecursiveFlakePipeline(BasePipeline):
     # Check for bot availability. If force is specified or we've already retried
     # past the max amount, continue regardless of bot availability.
     if not throttled or _CanStartAnalysis(step_metadata, retries, force):
+      print 'schedule'
       # Bots are available or pipeline starts off peak hours,
       # trigger the task.
       logging.info(('%s/%s/%s/%s/%s Bots are avialable to analyze build %s'),
@@ -294,6 +295,7 @@ class RecursiveFlakePipeline(BasePipeline):
             retries=retries,
             force=force)
     else:  # Can't start analysis, reschedule.
+      print 'delay'
       retries += 1
       delay_seconds = _GetDelaySeconds(analysis, retries,
                                        self.manually_triggered)
