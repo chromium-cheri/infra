@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7f9ec961_7237d4a9",
+        "filename": "go/src/infra/appengine/shamwow/api/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-08T21:42:14Z",
+      "side": 1,
+      "message": "I did add shamwow to that group, which worked when fetching the task\u0027s root output isolate, but when I tried to fetch the individual \"[...]/full_results.json\" file\u0027s isolate, I got 403s. I tried adding the shamwow service account to isolate\u0027s IAM Project Viewer role and started getting 200s.\n\nIs there another c-i-a group it needs to be in (perhaps if isloate forwards to gcs instead of serving the bytes itself?)?\n\nI\u0027ll delete this text regardless and we can discuss in more detail outside of this CL.",
+      "parentUuid": "eb1de48d_ac7bf0d7",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "a9dd8d06508b5ba3c727ae8cc6f3fedc94aacf53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f692559f_7bc7def7",
         "filename": "go/src/infra/appengine/shamwow/api/app.yaml",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "df8b4fce_d1f93d56",
+        "filename": "go/src/infra/appengine/shamwow/api/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-08T21:42:14Z",
+      "side": 1,
+      "message": "removed (also the rest of this, since it\u0027s just for gRPCs)",
+      "parentUuid": "f692559f_7bc7def7",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "a9dd8d06508b5ba3c727ae8cc6f3fedc94aacf53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9264955_6fa5e489",
         "filename": "go/src/infra/appengine/shamwow/api/main.go",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2018-03-08T21:09:07Z",
       "side": 1,
       "message": "This doesn\u0027t work on Flex. Portal stuff (and other supporting handlers, e.g. tsmon cron) will have to live in a companion GAE standard module. Routing between the two can be handled by dispatch.yaml.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 39
+      },
+      "revId": "a9dd8d06508b5ba3c727ae8cc6f3fedc94aacf53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cccd7a7_7cc98e64",
+        "filename": "go/src/infra/appengine/shamwow/api/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-08T21:42:14Z",
+      "side": 1,
+      "message": "oh right, I actually do have the companion GAE standard env app, but that\u0027s in a separate CL. It\u0027s probably next after this one.\n\nremoved these.",
+      "parentUuid": "d9264955_6fa5e489",
       "range": {
         "startLine": 51,
         "startChar": 1,
