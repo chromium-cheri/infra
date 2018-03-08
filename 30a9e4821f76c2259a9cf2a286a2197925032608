@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c4a12f7d_49c67997",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-08T01:28:58Z",
+      "side": 1,
+      "message": "Good point, I\u0027ll do that.",
+      "parentUuid": "bc79820c_76e66f7c",
+      "revId": "30a9e4821f76c2259a9cf2a286a2197925032608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7444c8bd_c2bac703",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 26
@@ -30,6 +48,24 @@
       "writtenOn": "2018-03-08T01:14:13Z",
       "side": 1,
       "message": "Would it be a good idea to pass the data all the way back to JS as a dict rather than a list of key-value pairs?  Either way is fine with me.",
+      "revId": "30a9e4821f76c2259a9cf2a286a2197925032608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6374947_148dc933",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-08T01:28:58Z",
+      "side": 1,
+      "message": "The Google charts API takes its data in that format:\nhttps://developers.google.com/chart/interactive/docs/quick_start\n\nBut we\u0027ll also need to get the unique keys from the array, which would be easier with Object.keys(dict) on the front-end. Also a dict would be friendlier for API users. I\u0027ll switch to that.",
+      "parentUuid": "7444c8bd_c2bac703",
       "revId": "30a9e4821f76c2259a9cf2a286a2197925032608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
