@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb1de48d_ac7bf0d7",
+        "filename": "go/src/infra/appengine/shamwow/api/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-08T21:09:07Z",
+      "side": 1,
+      "message": "This is not correct, no one should touch isolateserver Cloud Project. There are groups that control access, e.g. https://chrome-infra-auth.appspot.com/auth/groups/isolateserver-readonly-access",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "a9dd8d06508b5ba3c727ae8cc6f3fedc94aacf53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f692559f_7bc7def7",
+        "filename": "go/src/infra/appengine/shamwow/api/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-08T21:09:07Z",
+      "side": 1,
+      "message": "This has no effect on Flex: https://cloud.google.com/appengine/docs/flexible/python/upgrading#appyaml_changes",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "a9dd8d06508b5ba3c727ae8cc6f3fedc94aacf53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9264955_6fa5e489",
+        "filename": "go/src/infra/appengine/shamwow/api/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-08T21:09:07Z",
+      "side": 1,
+      "message": "This doesn\u0027t work on Flex. Portal stuff (and other supporting handlers, e.g. tsmon cron) will have to live in a companion GAE standard module. Routing between the two can be handled by dispatch.yaml.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 39
+      },
+      "revId": "a9dd8d06508b5ba3c727ae8cc6f3fedc94aacf53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
