@@ -3,14 +3,18 @@
 [Predator site](https://sites.google.com/a/chromium.org/cr-culprit-finder/predator)
 
 Predator is a culprit finder for Chrome crashes identified or reported on
-[ClusterFuzz](https://cluster-fuzz.appspot.com), [Fracas] and [Cracas]. Key features include:
+[ClusterFuzz](https://cluster-fuzz.appspot.com), Fracas, Cracas and UMA Sampling Profiler. Key features include:
 * Suggest suspected CLs for a Chrome crash which has a regression range.
   * For crashes on Fracas and Cracas, we use metadata to infer the regression range.
-* Suggest components for bug filing for all Chrome crashes.
+* Suggest components for bug filing for all Chrome crashes/regressions.
 
 Currently, the source code is public, but the AppEngine app is still internal.
 # TODO(katesonia): Add links for Fracas and Cracas after moving to appspot.
-Predator has 2 dashboards for Fracas and Cracas.
+Predator has dashboards to monitor results for all clients:
+Clusterfuzz (aarya@, mbarbella@): https://predator-for-me.appspot.com/clusterfuzz/dashboard
+Fracas (jchinlee@): https://predator-for-me.appspot.com/fracas/dashboard
+Cracas (ivanpe@): https://predator-for-me.appspot.com/cracas/dashboard
+UMA Sampling Profiler (wittman@): https://predator-for-me.appspot.com/uma-sampling-profiler/dashboard
 
 # Integration with other systems
 * Predator is integrated with Fracas/Cracas to publicly-reported Chrome crashes. Analysis results are reported back to Fracas/Cracas and surface on Fracas/Cracas UI for stability sheriffs.
