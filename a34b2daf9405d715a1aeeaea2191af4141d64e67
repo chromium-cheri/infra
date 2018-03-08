@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76a3e886_6d1e676e",
+        "filename": "appengine/cr-buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-08T01:12:45Z",
+      "side": 0,
+      "message": "don\u0027t forget to update the configs, since they will become broken (unknown fields in text proto is an error)",
+      "revId": "a34b2daf9405d715a1aeeaea2191af4141d64e67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
