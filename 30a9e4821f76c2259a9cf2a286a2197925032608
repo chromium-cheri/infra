@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc79820c_76e66f7c",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-08T01:14:13Z",
+      "side": 1,
+      "message": "I\u0027m not sure that a timeout on the promise helps much here.  If the DB query takes longer than 2 seconds, then users will see incorrect results with no explanation.  And, the DB will still be grinding away on the query even though the python code will be ignoring the result.\n\nI think it only helps to have a timeout if this code can detect the timeout and retry with hopes that the new try will succeed within the time limit and still generate a response before the GAE deadline, e.g., 25 seconds.   You could add a TODO for that and just take this out for now.",
+      "revId": "30a9e4821f76c2259a9cf2a286a2197925032608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7444c8bd_c2bac703",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-08T01:14:13Z",
+      "side": 1,
+      "message": "Would it be a good idea to pass the data all the way back to JS as a dict rather than a list of key-value pairs?  Either way is fine with me.",
+      "revId": "30a9e4821f76c2259a9cf2a286a2197925032608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
