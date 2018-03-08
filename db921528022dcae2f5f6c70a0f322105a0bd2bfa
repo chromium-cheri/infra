@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "8ed65b9a_05defae2",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1179484
+      },
+      "writtenOn": "2018-03-08T07:55:24Z",
+      "side": 1,
+      "message": "allowed_gap and email_errors are configs of the lkgr finder script itself. email_errors\u003dfalse does not stop it from returning error status 2.\n\nThe recipe *always* sets email_errors and so can afford to treat status 2 specially.",
+      "parentUuid": "46048794_6719bc9a",
+      "range": {
+        "startLine": 293,
+        "startChar": 10,
+        "endLine": 293,
+        "endChar": 28
+      },
+      "revId": "db921528022dcae2f5f6c70a0f322105a0bd2bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2354f8c_f99623b3",
         "filename": "recipes/recipes/lkgr_finder.py",
         "patchSetId": 4
