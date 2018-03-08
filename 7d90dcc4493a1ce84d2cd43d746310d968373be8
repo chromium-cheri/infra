@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99f81614_6da55828",
+        "filename": "appengine/findit/waterfall/flake/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-08T04:02:43Z",
+      "side": 1,
+      "message": "this should be moved to services, i\u0027m thinking flake_failure/flake_analysis_util.py",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 46
+      },
+      "revId": "7d90dcc4493a1ce84d2cd43d746310d968373be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
