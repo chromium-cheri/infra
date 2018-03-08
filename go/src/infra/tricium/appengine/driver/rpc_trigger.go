@@ -9,6 +9,7 @@ import (
 	"fmt"
 
 	"github.com/golang/protobuf/proto"
+	ds "go.chromium.org/gae/service/datastore"
 	tq "go.chromium.org/gae/service/taskqueue"
 	"go.chromium.org/luci/common/logging"
 
@@ -18,8 +19,10 @@ import (
 	"google.golang.org/grpc/codes"
 
 	admin "infra/tricium/api/admin/v1"
+	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common"
 	"infra/tricium/appengine/common/config"
+	"infra/tricium/appengine/common/track"
 )
 
 // DriverServer represents the Tricium pRPC Driver server.
@@ -53,6 +56,7 @@ func trigger(c context.Context, req *admin.TriggerRequest, wp config.WorkflowCac
 	if err != nil {
 		return fmt.Errorf("unknown worker in workflow, worker: %s", worker.Name)
 	}
+	tags := swarmingTags(c, req.RunId)
 	// TODO(emso): Auth check.
 	// TODO(emso): Runtime type check.
 	workerIsolate, err := isolator.IsolateWorker(c, workflow.IsolateServer, worker, req.IsolatedInputHash)
@@ -69,7 +73,7 @@ func trigger(c context.Context, req *admin.TriggerRequest, wp config.WorkflowCac
 	userdata := base64.StdEncoding.EncodeToString(b)
 	logging.Infof(c, "[driver] PubSub userdata for trigger: %q", userdata)
 	// Trigger worker.
-	taskID, err := sw.Trigger(c, workflow.SwarmingServer, workflow.IsolateServer, worker, workerIsolate, userdata)
+	taskID, err := sw.Trigger(c, workflow.SwarmingServer, workflow.IsolateServer, worker, workerIsolate, userdata, tags)
 	if err != nil {
 		return fmt.Errorf("failed to call trigger on swarming API: %v", err)
 	}
@@ -86,4 +90,25 @@ func trigger(c context.Context, req *admin.TriggerRequest, wp config.WorkflowCac
 	t := tq.NewPOSTTask("/tracker/internal/worker-launched", nil)
 	t.Payload = b
 	return tq.Add(c, common.TrackerQueue, t)
+}
+
+// swarmingTags makes a slice of tags to send when triggering tasks.
+//
+// These tags can be used later when querying tasks.
+func swarmingTags(c context.Context, runID int64) []string {
+	tags := []string{"tricium:1"}
+	request := &track.AnalyzeRequest{ID: runID}
+	if err := ds.Get(c, request); err != nil {
+		logging.WithError(err).Errorf(
+			c, "failed to get AnalyzeRequest when making swarming tags, run ID: %d", runID)
+		return tags
+	}
+	if request.Consumer == tricium.Consumer_GERRIT {
+		tags = append(
+			tags,
+			fmt.Sprintf("gerrit_project:%s", request.GerritProject),
+			fmt.Sprintf("gerrit_change:%s", request.GerritChange),
+			fmt.Sprintf("gerrit_revision:%s", request.GerritRevision))
+	}
+	return tags
 }

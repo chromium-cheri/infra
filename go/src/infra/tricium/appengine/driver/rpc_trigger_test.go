@@ -10,12 +10,14 @@ import (
 	"golang.org/x/net/context"
 
 	. "github.com/smartystreets/goconvey/convey"
+	ds "go.chromium.org/gae/service/datastore"
 	tq "go.chromium.org/gae/service/taskqueue"
 
 	"infra/tricium/api/admin/v1"
 	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common"
 	trit "infra/tricium/appengine/common/testing"
+	"infra/tricium/appengine/common/track"
 )
 
 // mockConfigProvider mocks common.WorkflowProvider.
@@ -58,6 +60,39 @@ func TestTriggerRequest(t *testing.T) {
 			Convey("Enqueues track request", func() {
 				So(len(tq.GetTestable(ctx).GetScheduledTasks()[common.TrackerQueue]), ShouldEqual, 1)
 			})
+		})
+	})
+}
+
+func TestHelperFunctions(t *testing.T) {
+	Convey("Test Environment", t, func() {
+		tt := &trit.Testing{}
+		ctx := tt.Context()
+
+		So(ds.Put(ctx, &track.AnalyzeRequest{
+			ID:             1234,
+			Project:        "my-luci-config-project-id",
+			GitRepo:        "http://my-gerrit.com/my-project",
+			GitRef:         "refs/changes/97/97/1",
+			Paths:          []string{"README.md"},
+			Consumer:       tricium.Consumer_GERRIT,
+			GerritProject:  "my-project",
+			GerritChange:   "my-project~master~I8473b95934b5732ac55d26311a706c9c2bde9940",
+			GerritRevision: "refs/changes/97/97/1",
+		}), ShouldBeNil)
+
+		Convey("Swarming tags include Gerrit details when available", func() {
+			So(swarmingTags(ctx, 1234), ShouldResemble, []string{
+				"tricium:1",
+				"gerrit_project:my-project",
+				"gerrit_change:my-project~master~I8473b95934b5732ac55d26311a706c9c2bde9940",
+				"gerrit_revision:refs/changes/97/97/1",
+			})
+
+		})
+
+		Convey("Swarming tags include tricium:1 even for nonexistent runs", func() {
+			So(swarmingTags(ctx, 1), ShouldResemble, []string{"tricium:1"})
 		})
 	})
 }
