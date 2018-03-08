@@ -28,6 +28,14 @@ type Number int
 // an error.
 func (n *Number) UnmarshalJSON(data []byte) error {
 	data = bytes.Trim(data, `"`)
+	// webkit_layout_tests (possibly others) apparently use this value.
+	// This only causes problems when trying to parse *un*merged test results
+	// directly from isolate. The recipes' merge steps probably fill out this
+	// value in the final merged results json file.
+	if string(data) == "DUMMY_BUILD_NUMBER" {
+		return nil
+	}
+
 	num, err := strconv.Atoi(string(data))
 	if err != nil {
 		return err
