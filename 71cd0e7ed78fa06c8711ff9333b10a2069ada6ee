@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "088712db_4068f775",
+        "filename": "appengine/predator/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2018-03-08T17:20:40Z",
+      "side": 1,
+      "message": "nit: brackets can be dropped since these aren\u0027t linking to anything",
+      "range": {
+        "startLine": 6,
+        "startChar": 49,
+        "endLine": 6,
+        "endChar": 95
+      },
+      "revId": "71cd0e7ed78fa06c8711ff9333b10a2069ada6ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
