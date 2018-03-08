@@ -16,6 +16,24 @@
       "revId": "a34b2daf9405d715a1aeeaea2191af4141d64e67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "485b5eae_79777ab6",
+        "filename": "appengine/cr-buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-08T01:18:03Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "76a3e886_6d1e676e",
+      "revId": "a34b2daf9405d715a1aeeaea2191af4141d64e67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
