@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1c84e9b9_4a9bad28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T23:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31dbbe5e_d7cf3530",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 61
+      },
+      "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cef487bd_51ca00e0",
         "filename": "appengine/findit/infra_api_clients/swarming/swarming_bot_counts.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8965dca4_72c7be02",
+        "filename": "appengine/findit/infra_api_clients/swarming/swarming_bot_counts.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T23:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cef487bd_51ca00e0",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 74
+      },
+      "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8c94328f_fded2b75",
+        "filename": "appengine/findit/infra_api_clients/swarming/swarming_task_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T23:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "270e8714_c0a22a7f",
+      "range": {
+        "startLine": 6,
+        "startChar": 4,
+        "endLine": 6,
+        "endChar": 15
+      },
+      "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5232f3ff_5197ac2a",
         "filename": "appengine/findit/infra_api_clients/swarming/swarming_task_data.py",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3e8c079_ce4e1f0f",
+        "filename": "appengine/findit/infra_api_clients/swarming/swarming_task_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T23:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5232f3ff_5197ac2a",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "4b2cc5b4_7bcec61d",
+        "filename": "appengine/findit/infra_api_clients/swarming/swarming_task_data.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T23:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cf98ee3_0a7418a0",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "169be69c_1e9dea40",
         "filename": "appengine/findit/infra_api_clients/swarming/swarming_util.py",
         "patchSetId": 4
@@ -128,6 +248,30 @@
       "writtenOn": "2018-03-08T21:13:31Z",
       "side": 1,
       "message": "We\u0027d better not have this dependency on common/.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 35
+      },
+      "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a81a67f6_c391e85a",
+        "filename": "appengine/findit/infra_api_clients/swarming/swarming_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T23:10:35Z",
+      "side": 1,
+      "message": "I don\u0027t see README in common/ so what code should be in common/? Noted that FinditHttpClient is also in common/ and it\u0027s used everywhere.",
+      "parentUuid": "169be69c_1e9dea40",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "cfe3f22c_5de9b2a3",
+        "filename": "appengine/findit/infra_api_clients/swarming/swarming_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T23:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1880e3a0_97d8b005",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 61
+      },
+      "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b32e7d0_07322a57",
         "filename": "appengine/findit/infra_api_clients/swarming/swarming_util.py",
         "patchSetId": 4
@@ -183,6 +351,30 @@
       "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "813468b2_e8ff2a13",
+        "filename": "appengine/findit/infra_api_clients/swarming/swarming_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T23:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b32e7d0_07322a57",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 41
+      },
+      "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "515b8f28_ce4c0b6d",
+        "filename": "appengine/findit/infra_api_clients/swarming/swarming_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T23:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57e9994d_cd2e36ac",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 11
+      },
+      "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69305363_e6208614",
         "filename": "appengine/findit/services/swarming.py",
         "patchSetId": 4
@@ -229,6 +445,30 @@
       "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfb196c8_b7748b09",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T23:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69305363_e6208614",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 11
+      },
+      "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "6ad9f97e_e6dfc0bb",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T23:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23ecc6a8_314eb78c",
+      "range": {
+        "startLine": 124,
+        "startChar": 32,
+        "endLine": 124,
+        "endChar": 56
+      },
+      "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2532d96_90892b31",
         "filename": "appengine/findit/services/swarming.py",
         "patchSetId": 4
@@ -275,6 +539,30 @@
       "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1fbe65e_e11c90f3",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T23:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2532d96_90892b31",
+      "range": {
+        "startLine": 163,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 6
+      },
+      "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "2fa0cd79_2cbf7dc3",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T23:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4c57d7e_e6735653",
+      "range": {
+        "startLine": 171,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 9
+      },
+      "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7444f085_24d5ba14",
         "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
         "patchSetId": 4
@@ -321,6 +633,30 @@
       "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3db3223d_934af497",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T23:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7444f085_24d5ba14",
+      "range": {
+        "startLine": 198,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 50
+      },
+      "revId": "e23cfacae5fd78019f99d5331472e4b585892f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
