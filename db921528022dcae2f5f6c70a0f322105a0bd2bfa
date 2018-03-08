@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "46048794_6719bc9a",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-08T07:46:55Z",
+      "side": 1,
+      "message": "hmm, I don\u0027t have a strong opinion here, since of all the ways one could use this script, we only use a few.\n\nI just find it strange if somebody configures \u0027allowed_gap\u0027 but not email_errors, what signal would a violated \u0027allowed_gap\u0027 give then? It\u0027d be silent in that case.",
+      "parentUuid": "be9b4cad_cf4f45a1",
+      "range": {
+        "startLine": 293,
+        "startChar": 10,
+        "endLine": 293,
+        "endChar": 28
+      },
+      "revId": "db921528022dcae2f5f6c70a0f322105a0bd2bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2354f8c_f99623b3",
         "filename": "recipes/recipes/lkgr_finder.py",
         "patchSetId": 4
