@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "19212d39_55c7fdb5",
+        "filename": "appengine/findit/infra_api_clients/isolate_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T20:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0ebcadc_c4479efc",
+      "range": {
+        "startLine": 11,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 55
+      },
+      "revId": "5c55a88a1d418a988af9d5783004a120f58ab935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b088a15_01c67a84",
         "filename": "appengine/findit/infra_api_clients/isolate_util.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-07T18:19:37Z",
       "side": 1,
       "message": "Is the other option also considered -- expand the three values into parameters to be more explicit?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 77
+      },
+      "revId": "5c55a88a1d418a988af9d5783004a120f58ab935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ac6de78_0f6ee0ff",
+        "filename": "appengine/findit/infra_api_clients/isolate_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T20:15:32Z",
+      "side": 1,
+      "message": "I don\u0027t think I understand this comment... Could you elaborate?",
+      "parentUuid": "4b088a15_01c67a84",
       "range": {
         "startLine": 21,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6b0ef8cb_50c73946",
+        "filename": "appengine/findit/services/isolate.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T20:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63490251_c69103db",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 46
+      },
+      "revId": "5c55a88a1d418a988af9d5783004a120f58ab935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90242a21_1a2a1d10",
         "filename": "appengine/findit/services/isolate.py",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "5c55a88a1d418a988af9d5783004a120f58ab935",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9603990d_6a2164fc",
+        "filename": "appengine/findit/services/isolate.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-08T20:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90242a21_1a2a1d10",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "5c55a88a1d418a988af9d5783004a120f58ab935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
