@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dde48b26_efd000a9",
+        "filename": "appengine/findit/pipelines/flake_failure/test/determine_approximate_pass_rate_pipeline_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-08T21:14:18Z",
+      "side": 1,
+      "message": "Add a testcase for this.",
+      "revId": "021f73bb9f2663d7661d6004a0ccf0b54c19ccbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c817df29_76eba4fb",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-08T21:14:18Z",
+      "side": 1,
+      "message": "This actually factor in if the test could be stable when considering MINIMUM_REQUIRED_ITERATIONS - total_iterations_completed all failed.\n\nIn this instance you could get a 25% pass rate with very few iterations, but it could still be stable when running the rest of the iterations.",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 15
+      },
+      "revId": "021f73bb9f2663d7661d6004a0ccf0b54c19ccbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
