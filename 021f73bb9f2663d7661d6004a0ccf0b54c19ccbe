@@ -39,6 +39,30 @@
       "revId": "021f73bb9f2663d7661d6004a0ccf0b54c19ccbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "908d3907_35d535d8",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-08T21:39:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand the first part of this comment?\n\nIsn\u0027t a 25% pass rate with few iterations still flaky? It would have to be astronomically lucky to get 25% passing with say 4 iterations for something that\u0027s stable which IIRC Dirk mentioned isn\u0027t worth trying to correctly classify those cases\n\nAre you suggesting just check minimum iterations reached and not bother with the convergence part?",
+      "parentUuid": "c817df29_76eba4fb",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 15
+      },
+      "revId": "021f73bb9f2663d7661d6004a0ccf0b54c19ccbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
