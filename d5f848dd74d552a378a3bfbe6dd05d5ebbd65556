@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27b7f6d6_76dfbcf3",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-08T21:50:44Z",
+      "side": 1,
+      "message": "As the setting is per failure type, should we surface that on UI as well instead of just one? Is that necessary?",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 52
+      },
+      "revId": "d5f848dd74d552a378a3bfbe6dd05d5ebbd65556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e07b17c_c8ea185c",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-08T21:50:44Z",
+      "side": 1,
+      "message": "List the supported types here?",
+      "range": {
+        "startLine": 37,
+        "startChar": 95,
+        "endLine": 37,
+        "endChar": 116
+      },
+      "revId": "d5f848dd74d552a378a3bfbe6dd05d5ebbd65556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8daaf3c7_1172d308",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-08T21:50:44Z",
+      "side": 1,
+      "message": "Saying \"it is expected to\"?",
+      "range": {
+        "startLine": 37,
+        "startChar": 37,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "revId": "d5f848dd74d552a378a3bfbe6dd05d5ebbd65556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
