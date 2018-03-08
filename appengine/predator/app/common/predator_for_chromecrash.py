@@ -20,7 +20,7 @@ from analysis.linear.changelist_features.top_frame_index import (
 from analysis.linear.changelist_features.touch_crashed_component import (
     TouchCrashedComponentFeature)
 from analysis.linear.changelist_features.touch_crashed_directory import (
-    TouchCrashedDirectoryFeature)
+    TouchCrashedDirectory0Feature)
 from analysis.linear.changelist_features.touch_crashed_file import (
     TouchCrashedFileFeature)
 from analysis.linear.changelist_features.touch_crashed_file_meta import (
@@ -61,7 +61,7 @@ class PredatorForChromeCrash(PredatorApp):  # pylint: disable=W0223
             'TouchCrashedFile': Weight(1.),
             'FilePathIdf': Weight(1.)
         }),
-        'TouchCrashedDirectory': Weight(1.),
+        'TouchCrashedDirectory0': Weight(1.),
         'NumberOfTouchedFiles': Weight(0.5)
     })
 
@@ -75,7 +75,7 @@ class PredatorForChromeCrash(PredatorApp):  # pylint: disable=W0223
                                       top_frame_index_feature,
                                       touch_crashed_file_feature,
                                       file_path_idf_feature]),
-         TouchCrashedDirectoryFeature(options=config.feature_options[
+         TouchCrashedDirectory0Feature(options=config.feature_options[
              'TouchCrashedDirectory']),
          TouchCrashedComponentFeature(
              self._component_classifier,
