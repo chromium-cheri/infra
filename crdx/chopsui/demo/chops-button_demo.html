@@ -1,0 +1,34 @@
+<link rel="import" href="../../polymer/polymer.html">
+<link rel="import" href="../../iron-demo-helpers/demo-snippet.html">
+<link rel="import" href="../chops-button.html">
+
+<demo-snippet>
+  <template>
+    <style>
+    .blue {
+      background-color: #2196F3;
+      color: #FFF;
+    }
+    .green {
+      background-color: #4CAF50;
+      color: #FFF;
+    }
+    .red {
+      background-color: #F44336;
+      color: #FFF;
+    }
+    .text-shadow {
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    </style>
+    <chops-button onclick="console.log('You clicked a basic button!');">Basic Button</chops-button>
+    <chops-button raised>Raised Button</chops-button>
+    <chops-button disabled>Disabled Button</chops-button>
+    <chops-button class="blue">Blue</chops-button>
+    <chops-button class="blue" raised>Raised Blue</chops-button>
+    <chops-button class="blue text-shadow" raised>Subtle Text Shadow</chops-button>
+    <chops-button class="blue" disabled>Disabled Blue</chops-button>
+    <chops-button class="green" raised>Green</chops-button>
+    <chops-button class="red" raised>Warning!</chops-button>
+  </template>
+</demo-snippet>
