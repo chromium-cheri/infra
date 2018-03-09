@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "87ad34ff_8534d099",
+        "filename": "crdx/chopsui/chops-button.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-03-09T22:04:45Z",
+      "side": 1,
+      "message": "Renamed this. Thanks!",
+      "parentUuid": "c785259c_7ddc8050",
+      "revId": "48a563dbca63203963b27809036b50906ee03139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "474955e0_e0b04f41",
         "filename": "crdx/chopsui/chops-button.html",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2018-03-09T21:34:06Z",
       "side": 1,
       "message": "it\u0027s good practice to remove event listeners on external elements once you\u0027re done with them to avoid memory leaks. It looks like polymer has some lifecycle callbacks to support this:\nhttps://www.polymer-project.org/2.0/docs/devguide/events#listener-on-outside-elements",
+      "revId": "48a563dbca63203963b27809036b50906ee03139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d107a11_505c0839",
+        "filename": "crdx/chopsui/chops-button.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-03-09T22:04:45Z",
+      "side": 1,
+      "message": "Thanks for the tip! The lifecycle functions are super convenient! \n\nI made this change, but just to verify my understanding: This should only need to be done on the event listener attached to window, right? I believe the element listeners get deattached when the element dies?",
+      "parentUuid": "474955e0_e0b04f41",
       "revId": "48a563dbca63203963b27809036b50906ee03139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
