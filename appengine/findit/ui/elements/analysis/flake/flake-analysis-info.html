@@ -89,7 +89,7 @@
               </template>
 
               <template is="dom-if" if="[[shouldShowRegressionRange(_regressionRangeStatus, regressionRangeLower, regressionRangeUpper)]]">
-                <a href$="[[_regressionRangeUrl]]">[[_regressionRangeText]]</a>
+                <a href$="[[regressionRangeLink]]">[[_regressionRangeText]]</a>
                 <template is="dom-if" if="[[regressionRangeConfidence]]">
                   (Confidence [[regressionRangeConfidence]]%)
                 </template>
@@ -165,6 +165,7 @@
           regressionRangeConfidence: String,
           regressionRangeUpper: String,
           regressionRangeLower: String,
+          regressionRangeLink: String,
 
           heuristicAnalysisResults: Array,
 
