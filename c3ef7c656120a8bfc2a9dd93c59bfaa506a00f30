@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "dcbe1354_56312235",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-09T22:24:10Z",
+      "side": 1,
+      "message": "https://crrev.com/500000..500005 works too.\n\nIt seems better to produce the link on the template side.",
+      "range": {
+        "startLine": 524,
+        "startChar": 31,
+        "endLine": 524,
+        "endChar": 55
+      },
+      "revId": "c3ef7c656120a8bfc2a9dd93c59bfaa506a00f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ac35a5f_d2987c0d",
         "filename": "appengine/findit/handlers/flake/check_flake.py",
         "patchSetId": 1
