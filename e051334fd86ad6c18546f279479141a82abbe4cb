@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "2dc07e6e_9c2224a5",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-09T23:57:00Z",
+      "side": 1,
+      "message": "What\u0027s the consideration to keep the json decoding here? Only the caller code knows what format the file content is, right? Upon failure, decompression a second time is not good either.",
+      "parentUuid": "1490e299_f5fbe5be",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "e051334fd86ad6c18546f279479141a82abbe4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f85c6daa_9094e1d6",
         "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
         "patchSetId": 6
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "I would keep it since we should need this file for new test types as well when we support them plus some other files.",
       "parentUuid": "f85c6daa_9094e1d6",
+      "range": {
+        "startLine": 70,
+        "startChar": 44,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "e051334fd86ad6c18546f279479141a82abbe4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e616695_dce26fca",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-09T23:57:00Z",
+      "side": 1,
+      "message": "As you mentioned, the caller code knows about this file for those test types, but this file is not known to a general isolate client. I\u0027d encourage you to leave it out and make caller code to specify it each call, since that would improve the readability of the caller code; otherwise, reading the caller code won\u0027t know which file is retrieved.\n\nThinking more, I have two thoughts:\n1. isolate.py needs to provide a functionality: Given the output_ref of a Swarming task, return the list of output files with metadata. IIUC, this could be reused for WebKit Layout Test if we want to grab the stdout/stderr of each failed test, besides pulling the output.json file.\n2. isolate_util.py here needs to provide a single functionality: given the isolate_ref of a specific file, return the content of that file.\n\nWill this separation make the code more clear?",
+      "parentUuid": "21df1d6f_90d290e3",
       "range": {
         "startLine": 70,
         "startChar": 44,
