@@ -69,6 +69,24 @@
       "revId": "48a563dbca63203963b27809036b50906ee03139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b90b9f_3a80e87e",
+        "filename": "crdx/chopsui/chops-button.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-09T22:08:59Z",
+      "side": 1,
+      "message": "That is my understanding (only on external elements). If that\u0027s not the case, Polymer probably has a ton of leaks. Hmmmm 🤔",
+      "parentUuid": "1d107a11_505c0839",
+      "revId": "48a563dbca63203963b27809036b50906ee03139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
