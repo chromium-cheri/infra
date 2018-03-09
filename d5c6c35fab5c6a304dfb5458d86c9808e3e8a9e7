@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd582c19_c452a333",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-03-09T19:07:09Z",
+      "side": 1,
+      "message": "easier reading if \nif spec.isPinned(){return nil}\n...",
+      "range": {
+        "startLine": 283,
+        "startChar": 5,
+        "endLine": 293,
+        "endChar": 0
+      },
+      "revId": "d5c6c35fab5c6a304dfb5458d86c9808e3e8a9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
