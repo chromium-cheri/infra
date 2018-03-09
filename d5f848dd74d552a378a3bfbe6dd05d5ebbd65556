@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0f32e51d_cadfae26",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-09T00:41:43Z",
+      "side": 1,
+      "message": "That\u0027s true for troopers, but how about ourself during piloting revert for a new type?",
+      "parentUuid": "529706e6_be580605",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 52
+      },
+      "revId": "d5f848dd74d552a378a3bfbe6dd05d5ebbd65556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e07b17c_c8ea185c",
         "filename": "appengine/findit/templates/change_auto_revert_setting.html",
         "patchSetId": 2
