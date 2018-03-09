@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fda55bd0_02f5fea3",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-09T23:13:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2182381c_b8d955a0",
+      "range": {
+        "startLine": 49,
+        "startChar": 71,
+        "endLine": 49,
+        "endChar": 74
+      },
+      "revId": "e051334fd86ad6c18546f279479141a82abbe4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "797fd339_4448adaf",
         "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1490e299_f5fbe5be",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-09T23:13:58Z",
+      "side": 1,
+      "message": "Good catch!\n\nI changed it to use zlib.decompress(get_content) if cannot json loads.",
+      "parentUuid": "797fd339_4448adaf",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "e051334fd86ad6c18546f279479141a82abbe4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f85c6daa_9094e1d6",
         "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2018-03-09T22:19:18Z",
       "side": 1,
       "message": "maybe get rid of this default as well?",
+      "range": {
+        "startLine": 70,
+        "startChar": 44,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "e051334fd86ad6c18546f279479141a82abbe4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21df1d6f_90d290e3",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-09T23:13:58Z",
+      "side": 1,
+      "message": "I would keep it since we should need this file for new test types as well when we support them plus some other files.",
+      "parentUuid": "f85c6daa_9094e1d6",
       "range": {
         "startLine": 70,
         "startChar": 44,
@@ -91,6 +163,30 @@
       "revId": "e051334fd86ad6c18546f279479141a82abbe4cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1726faf7_3b3274e9",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-09T23:13:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c4fc7c7_caa52dc7",
+      "range": {
+        "startLine": 75,
+        "startChar": 33,
+        "endLine": 75,
+        "endChar": 45
+      },
+      "revId": "e051334fd86ad6c18546f279479141a82abbe4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
