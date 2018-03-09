@@ -233,14 +233,14 @@ function ac_keyevent_(event) {
     var isDown = event.type == 'keydown';
     var isShiftKey = event.shiftKey;
     var storeFound = true;
-
+    console.log(ac_focusedInput); console.log(source);
     if ((source !== ac_focusedInput) || (ac_store === null)) {
       ac_focusedInput = source;
-      storeFound = false;
-      if (ENTER_KEYCODE !== code && ESC_KEYCODE !== code) {
+      storeFound = false; console.log(code);
+      if (ENTER_KEYCODE !== code && ESC_KEYCODE !== code) {console.log('ENTER');
         for (var i = 0; i < ac_storeConstructors.length; ++i) {
           var store = (ac_storeConstructors[i])(source, event);
-          if (store) {
+          if (store) {console.log('saving'); console.log(store);
             ac_store = store;
             ac_oldBlurHandler = ac_addHandler_(
                 ac_focusedInput, 'onblur', _ac_ob);
@@ -642,7 +642,7 @@ function ac_handleKey_(code, isDown, isShiftKey) {
   var show = true;
   var numCompletions = ac_completions ? ac_completions.length : 0;
   // handle enter and tab on key press and the rest on key down
-  if (ac_store.isCompletionKey(code, isDown, isShiftKey)) {
+  if (ac_store.isCompletionKey(code, isDown, isShiftKey)) {console.log('isCompletion');
     if (ac_selected < 0 && numCompletions >= 1 &&
         ac_store.autoselectFirstRow()) {
       ac_selected = 0;
@@ -674,6 +674,7 @@ function ac_handleKey_(code, isDown, isShiftKey) {
          ac_selected = Math.min(
               ac_max_options - 1, Math.min(numCompletions - 1, ac_selected + 1));
       }
+	ac_complete();
       break;
     }
 
@@ -729,7 +730,7 @@ function ac_complete() {
 
   ac_focusedInput.value = ac_store.substitute(
       ac_focusedInput.value, caret,
-      ac_lastCompletable, completion);
+      ac_lastCompletable, completion); console.log(ac_focusedInput.value); console.log(ac_completions);
   // When the prefix starts with '*' we want to return the complete set of all
   // possible completions. We treat the ac_lastCompletable value as empty so
   // that the caret is correctly calculated (i.e. the caret should not consider
@@ -751,11 +752,11 @@ function ac_complete() {
     new_caret++;  // To account for the comma.
     new_caret++;  // To account for the space after the comma.
   }
-  ac_selected = -1;
-  ac_completions = null;
-  ac_lastCompletable = null;
-  ac_everTyped = false;
-  SetCursorPos(window, ac_focusedInput, new_caret);
+//  ac_selected = -1;
+//  ac_completions = null;
+//  ac_lastCompletable = null;
+//  ac_everTyped = false;
+//  SetCursorPos(window, ac_focusedInput, new_caret);
 }
 
 /**
