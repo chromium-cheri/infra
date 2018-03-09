@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "529706e6_be580605",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-09T00:32:32Z",
+      "side": 1,
+      "message": "I think for troopers they don\u0027t really care for which failure type they should turn off auto-commit?",
+      "parentUuid": "27b7f6d6_76dfbcf3",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 52
+      },
+      "revId": "d5f848dd74d552a378a3bfbe6dd05d5ebbd65556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e07b17c_c8ea185c",
         "filename": "appengine/findit/templates/change_auto_revert_setting.html",
         "patchSetId": 2
@@ -68,6 +92,54 @@
       "revId": "d5f848dd74d552a378a3bfbe6dd05d5ebbd65556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df59a735_05a48fe3",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-09T00:32:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8daaf3c7_1172d308",
+      "range": {
+        "startLine": 37,
+        "startChar": 37,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "revId": "d5f848dd74d552a378a3bfbe6dd05d5ebbd65556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c099d499_98e78c9e",
+        "filename": "appengine/findit/templates/change_auto_revert_setting.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-09T00:32:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e07b17c_c8ea185c",
+      "range": {
+        "startLine": 37,
+        "startChar": 95,
+        "endLine": 37,
+        "endChar": 116
+      },
+      "revId": "d5f848dd74d552a378a3bfbe6dd05d5ebbd65556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
