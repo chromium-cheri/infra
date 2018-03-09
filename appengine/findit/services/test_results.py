@@ -4,6 +4,7 @@
 """This module is for test results related operations."""
 
 from common.findit_http_client import FinditHttpClient
+from infra_api_clients.isolate import isolate_util
 from services import gtest
 from services import constants
 from services.gtest import GtestResults
@@ -40,10 +41,9 @@ def RetrieveShardedTestResultsFromIsolatedServer(list_isolated_data,
   """Gets test results from isolated server and merge the results."""
   shard_results = []
   for isolated_data in list_isolated_data:
-    output_json, _ = swarming_util.DownloadTestResults(isolated_data,
-                                                       http_client)
+    output_json, _ = isolate_util.DownloadFileFromIsolatedServer(
+        isolated_data, http_client)
     if not output_json:
-      # TODO(lijeffrey): Report/handle error returned from _DownloadTestResults.
       return None
     shard_results.append(output_json)
 
