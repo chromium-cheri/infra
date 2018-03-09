@@ -16,6 +16,24 @@
       "revId": "0124917882dad8f69d6e8457ba07dd945d334b34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "124a3b48_476a173c",
+        "filename": "appengine/findit/services/flake_failure/test/pass_rate_util_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-09T21:22:43Z",
+      "side": 1,
+      "message": "I could have swore we had tests for IsStable but I guess not. Good catch.",
+      "parentUuid": "d681c7eb_977f00bf",
+      "revId": "0124917882dad8f69d6e8457ba07dd945d334b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
