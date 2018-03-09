@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e2e1c8d_896ae395",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-09T00:44:58Z",
+      "side": 1,
+      "message": "Is there an easier way to get Hotlists by issue ID than using the features service? If I use services.features.GetHotlistsByIssueID I\u0027d need to pass services.features or the list of hotlists all the way down through InsertIssue and _StoreIssueSnapshots which would require adding it as an argument in a bunch of exported methods in this file.",
+      "revId": "3e9b571f69d43fd5ef368a2f69c98886dd3805fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
