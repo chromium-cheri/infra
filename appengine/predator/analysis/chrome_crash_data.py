@@ -160,6 +160,10 @@ class ChromeCrashData(CrashData):
     """The class of stacktrace parser."""
     raise NotImplementedError()
 
+  @property
+  def redo(self):
+    return True
+
 
 class FracasCrashData(ChromeCrashData):
 
@@ -179,7 +183,3 @@ class CracasCrashData(ChromeCrashData):
   @property
   def raw_stacktrace(self):
     return json.dumps(self._raw_stacktrace)
-
-  @property
-  def redo(self):
-    return True

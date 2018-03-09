@@ -170,6 +170,7 @@ class CrashAnalysisPipeline(CrashBasePipeline):
     analysis.put()
 
     # Actually do the analysis.
+    logging.warning('Check check!!!!')
     culprit = self._predator.FindCulprit(analysis)
     result, tags = culprit.ToDicts()
 
@@ -258,6 +259,7 @@ class CrashWrapperPipeline(BasePipeline):
     model.put()
 
     need_analysis = predator_client.NeedsNewAnalysis(crash_data)
+    logging.warning('we do need analysis, %s', need_analysis)
     if need_analysis:
       logging.info('New %s analysis is scheduled for %s',
                    self._client_id, crash_data.identifiers)

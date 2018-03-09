@@ -87,6 +87,8 @@ def ParseDEPSContent(deps_content, keys=('deps', 'deps_os')):
           'src/b': 'https://b.git@123b'
       }
   """
+  import logging
+  logging.info(deps_content)
   local_scope = {
       'vars': {},
       'allowed_hosts': [],
@@ -107,6 +109,8 @@ def ParseDEPSContent(deps_content, keys=('deps', 'deps_os')):
       'skip_child_includes': [],
       'hooks': [],
   }
+  logging.info(global_scope)
+  logging.info(local_scope)
   exec deps_content in global_scope, local_scope
 
   # We assume that the returned values have the same order of input ``keys``.

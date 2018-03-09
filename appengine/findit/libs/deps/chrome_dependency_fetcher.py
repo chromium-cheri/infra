@@ -31,6 +31,8 @@ class DEPSDownloader(deps_parser.DEPSLoader):
 
   def Load(self, repo_url, revision, deps_file):
     repository = self._get_repository(repo_url)
+    import logging
+    logging.info('The deps url is:\n%s/+/%s/%s', repo_url, revision, deps_file)
     content = None
     if deps_file == 'DEPS' and repo_url == _CHROMIUM_REPO_MASTER:
       # Try .DEPS.git instead of DEPS first, for commits during the Git chaos.
@@ -83,7 +85,6 @@ class ChromeDependencyFetcher(object):
 
     deps_parser.UpdateDependencyTree(root_dep, [platform],
                                      DEPSDownloader(self._get_repository))
-
     dependencies = {}
 
     # Flatten the dependency tree into a one-level dict.
@@ -93,10 +94,13 @@ class ChromeDependencyFetcher(object):
         FlattenDepTree(child)
 
     FlattenDepTree(root_dep)
-
     # Make sure that DEPS file in buildspec/ overwrite the chromium repo.
     dependencies[_CHROMIUM_ROOT_DIR] = root_dep
 
+    import logging
+    logging.info('Dependencies for %s, %s', revision, platform)
+    import json
+    logging.info(json.dumps([(dep.path, dep.repo_url, dep.revision) for dep in dependencies.itervalues()], indent=2, sort_keys=True))
     return dependencies
 
   def GetDependencyRolls(self,
