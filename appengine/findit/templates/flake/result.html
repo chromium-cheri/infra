@@ -461,8 +461,8 @@
                      test-name="{{test_name}}">
     </flake-test-info>
     <flake-analysis-info regression-range-analysis-status="{{analysis_status}}"
-                         regression-range-upper="{{regression_range_upper}}"
-                         regression-range-lower="{{regression_range_lower}}"
+                         regression-range-upper="{{suspected_flake.commit_position}}"
+                         regression-range-lower="{{suspected_flake.lower_bound_commit_position}}"
                          regression-range-confidence="{{regression_range_confidence}}"
                          heuristic-analysis-results="{{suspected_culprits|tojson}}"
                          culprit-analysis-status="{{culprit_analysis_status}}"
