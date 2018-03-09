@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02f77e57_2c356073",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-09T20:54:00Z",
+      "side": 1,
+      "message": "Unrelated to this CL: what\u0027s the consideration of using findit/chromium/compile.py instead of findit/chromium/preemptive_bot_update.py ?",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 23
+      },
+      "revId": "0e6f4f48c3893db885b1eca36b5dbc70dbbcfb74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1cd70d9_4c5dbc8c",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-09T20:54:00Z",
+      "side": 1,
+      "message": "Will the builder have more dimension than just the os?",
+      "range": {
+        "startLine": 261,
+        "startChar": 10,
+        "endLine": 263,
+        "endChar": 11
+      },
+      "revId": "0e6f4f48c3893db885b1eca36b5dbc70dbbcfb74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42286948_0ab7b9a0",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-09T20:54:00Z",
+      "side": 1,
+      "message": "Since we run the cron job very tightly like every 5 minutes, could we leave this out for simplicity?",
+      "range": {
+        "startLine": 302,
+        "startChar": 4,
+        "endLine": 302,
+        "endChar": 28
+      },
+      "revId": "0e6f4f48c3893db885b1eca36b5dbc70dbbcfb74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
