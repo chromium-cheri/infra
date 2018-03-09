@@ -87,6 +87,24 @@
       "revId": "48a563dbca63203963b27809036b50906ee03139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87858803_c6dbcc9f",
+        "filename": "crdx/chopsui/chops-button.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-03-09T22:11:25Z",
+      "side": 1,
+      "message": "Haha, works for me. I might play around with internal event listeners to double check another day.",
+      "parentUuid": "b8b90b9f_3a80e87e",
+      "revId": "48a563dbca63203963b27809036b50906ee03139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
