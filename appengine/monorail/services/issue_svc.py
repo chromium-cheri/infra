@@ -61,6 +61,7 @@ ISSUESNAPSHOT_TABLE_NAME = 'IssueSnapshot'
 ISSUESNAPSHOT2CC_TABLE_NAME = 'IssueSnapshot2Cc'
 ISSUESNAPSHOT2COMPONENT_TABLE_NAME = 'IssueSnapshot2Component'
 ISSUESNAPSHOT2LABEL_TABLE_NAME = 'IssueSnapshot2Label'
+ISSUESNAPSHOT2HOTLIST_TABLE_NAME = 'IssueSnapshot2Hotlist'
 
 
 ISSUE_COLS = [
@@ -105,6 +106,7 @@ ISSUESNAPSHOT_COLS = ['id', 'issue_id', 'shard', 'project_id', 'local_id',
 ISSUESNAPSHOT2CC_COLS = ['issuesnapshot_id', 'cc_id']
 ISSUESNAPSHOT2COMPONENT_COLS = ['issuesnapshot_id', 'component_id']
 ISSUESNAPSHOT2LABEL_COLS = ['issuesnapshot_id', 'label_id']
+ISSUESNAPSHOT2HOTLIST_COLS = ['issuesnapshot_id', 'hotlist_id']
 
 CHUNK_SIZE = 1000
 
@@ -381,6 +383,8 @@ class IssueService(object):
         ISSUESNAPSHOT2COMPONENT_TABLE_NAME)
     self.issuesnapshot2label_tbl = sql.SQLTableManager(
         ISSUESNAPSHOT2LABEL_TABLE_NAME)
+    self.issuesnapshot2hotlist_tbl = sql.SQLTableManager(
+        ISSUESNAPSHOT2HOTLIST_TABLE_NAME)
 
     # Tables that represent comments.
     self.comment_tbl = sql.SQLTableManager(COMMENT_TABLE_NAME)
@@ -1243,6 +1247,23 @@ class IssueService(object):
           cnxn, ISSUESNAPSHOT2COMPONENT_COLS,
           component_rows,
           replace=True, commit=commit)
+
+      # Add all components to IssueSnapshot2Hotlist.
+      # TODO(CL): Also call this when the AJAX hotlist update handler is called
+
+      # TODO(CL): What's the best way to get the features service? (so we
+      #   can call GetHotlistsByIssueID)
+      '''
+      hotlist_rows = [
+        (issuesnapshot_id, hotlist_id)
+        for hotlist_id in services.features.GetHotlistsByIssueID(issue.issue_id)
+      ]
+      print 'hotlist_rows', hotlist_rows
+      self.issuesnapshot2component_tbl.InsertRows(
+          cnxn, ISSUESNAPSHOT2COMPONENT_COLS,
+          component_rows,
+          replace=True, commit=commit)
+      '''
 
   def _currentTime(self):
     """This is a separate method so it can be mocked by tests."""

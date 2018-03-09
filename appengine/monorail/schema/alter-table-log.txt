@@ -1290,3 +1290,15 @@ ALTER TABLE IssueSnapshot MODIFY period_end INT UNSIGNED NOT NULL;
 ALTER TABLE IssueSnapshot MODIFY status_id int;
 ALTER TABLE IssueSnapshot DROP INDEX issue_id;
 ALTER TABLE IssueSnapshot ADD INDEX (`issue_id`,`period_start`,`period_end`);
+
+================================================================
+2018-03-08: Add Hotlist support to IssueSnapshots.
+
+CREATE TABLE IssueSnapshot2Hotlist(
+  issuesnapshot_id INT NOT NULL,
+  hotlist_id INT UNSIGNED NOT NULL,
+
+  PRIMARY KEY (issuesnapshot_id, hotlist_id),
+  FOREIGN KEY (issuesnapshot_id) REFERENCES IssueSnapshot(id),
+  FOREIGN KEY (hotlist_id) REFERENCES Hotlist(id)
+) ENGINE=INNODB;
