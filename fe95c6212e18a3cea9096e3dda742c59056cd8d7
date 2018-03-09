@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5c33181_df9ed6f8",
+        "filename": "appengine/findit/infra_api_clients/http_client_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-09T22:06:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b7c3081_396bd620",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "fe95c6212e18a3cea9096e3dda742c59056cd8d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20b33b48_459c4d77",
         "filename": "appengine/findit/infra_api_clients/http_client_util.py",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5ebe5c01_54c57cd3",
+        "filename": "appengine/findit/infra_api_clients/http_client_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-09T22:06:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20b33b48_459c4d77",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 45
+      },
+      "revId": "fe95c6212e18a3cea9096e3dda742c59056cd8d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6599e7e_ba4b03fe",
         "filename": "appengine/findit/infra_api_clients/swarming/swarming_task_data.py",
         "patchSetId": 7
@@ -68,6 +116,30 @@
       "revId": "fe95c6212e18a3cea9096e3dda742c59056cd8d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd623469_6db792bb",
+        "filename": "appengine/findit/infra_api_clients/swarming/swarming_task_data.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-09T22:06:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6599e7e_ba4b03fe",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 68
+      },
+      "revId": "fe95c6212e18a3cea9096e3dda742c59056cd8d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
