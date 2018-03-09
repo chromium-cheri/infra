@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b2a73f8_1ab65e79",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-09T23:47:45Z",
+      "side": 1,
+      "message": "The commit position used in the template seems to be from this one though.",
+      "range": {
+        "startLine": 536,
+        "startChar": 8,
+        "endLine": 537,
+        "endChar": 28
+      },
+      "revId": "41b229743bd0902e9274f4d499ed3faaa62ca8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2a54f41_4a346f20",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-09T23:47:45Z",
+      "side": 1,
+      "message": "fallback to git hash if commit position is not available?",
+      "range": {
+        "startLine": 570,
+        "startChar": 8,
+        "endLine": 573,
+        "endChar": 73
+      },
+      "revId": "41b229743bd0902e9274f4d499ed3faaa62ca8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
