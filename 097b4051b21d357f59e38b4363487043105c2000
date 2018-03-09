@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d508369c_74bfa5c4",
+        "filename": "crdx/chopsui/chops-button.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-03-09T01:34:51Z",
+      "side": 1,
+      "message": "Thanks for the input! So I just ended up reading up on accessibility and buttons, and I *think* it might work well enough to set a role attribute, a tabindex attribute, and a handler to convert keypresses to onclick when the button is focused. ( https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/Using_the_button_role ) So I tried implementing just these things and they seem to pass some sanity checks. \n\nHere\u0027s a blog post I found which talks about this problem and claims that those three things are good enough to replicate a button: https://www.marcozehe.de/2013/04/24/easy-aria-tip-6-making-clickables-accessible/ There\u0027s still a bit of a loss here, I think, in that if users have their browsers configured to activate buttons with something other than Space or Enter then our custom buttons would activate on a different key. Another thing I noticed while trying to write tests for this is that it seems the HTMLElement.focus() function doesn\u0027t seem to fire onfocus for tabindex elements. \n\nBut I think that\u0027s probably good enough for now? \n\nFun fact: I did actually get putting an invisible button over the main \"button\" to work pretty well but it felt too unstable for me to feel comfortable using that option. ie: super susceptible to completely breaking if the user adjusts the CSS for the button wrong.",
+      "parentUuid": "662a613c_218f4654",
+      "range": {
+        "startLine": 4,
+        "startChar": 2,
+        "endLine": 4,
+        "endChar": 12
+      },
+      "revId": "097b4051b21d357f59e38b4363487043105c2000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99444de7_fdb1669d",
         "filename": "crdx/chopsui/chops-button.html",
         "patchSetId": 1
