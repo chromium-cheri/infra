@@ -68,13 +68,24 @@ class PassRateUtilTest(WaterfallTestCase):
     self.assertTrue(
         pass_rate_util.HasPassRateConverged(0.5, 100, 1.0, 50, margin=0.5))
 
+  def testHasSSufficientInformationNoPassRate(self):
+    self.assertFalse(pass_rate_util.HasSufficientInformation(None, 0, 0, 0))
+
+  def testHasSSufficientInformationEarlyFlakyInsufficientIterations(self):
+    self.assertFalse(pass_rate_util.HasSufficientInformation(0.5, 2, 0.5, 2))
+
+  def testHasSSufficientInformationEarlyFlaky(self):
+    self.assertTrue(pass_rate_util.HasSufficientInformation(0.5, 20, 0.5, 20))
+
+  def testHasSufficientInformationFlaky(self):
+    self.assertTrue(pass_rate_util.HasSufficientInformation(0.5, 100, 0.5, 30))
+
   @mock.patch.object(
       pass_rate_util, 'MinimumIterationsReached', return_value=True)
-  @mock.patch.object(pass_rate_util, 'HasPassRateConverged', return_value=True)
-  def testHasSufficientInformationForConvergence(self, *_):
-    self.assertTrue(
-        pass_rate_util.HasSufficientInformationForConvergence(
-            0.5, 100, 0.5, 30))
+  @mock.patch.object(pass_rate_util, 'HasPassRateConverged', return_value=False)
+  def testHasSufficientInformationStable(self, *_):
+    self.assertFalse(
+        pass_rate_util.HasSufficientInformation(1.0, 100, 0.97, 30))
 
   def testIsFullyStable(self):
     self.assertTrue(pass_rate_util.IsFullyStable(-1))
