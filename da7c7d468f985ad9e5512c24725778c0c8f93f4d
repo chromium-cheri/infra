@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82c43929_66e85be2",
+        "filename": "appengine/findit/services/flake_failure/data_point_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-09T17:39:40Z",
+      "side": 1,
+      "message": "Delete all the prints here and other files below.",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 29
+      },
+      "revId": "da7c7d468f985ad9e5512c24725778c0c8f93f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "048aa420_7f246799",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-09T17:39:40Z",
+      "side": 1,
+      "message": "We\u0027d better also check for 0 in case some wired thing happens.",
+      "range": {
+        "startLine": 58,
+        "startChar": 10,
+        "endLine": 58,
+        "endChar": 37
+      },
+      "revId": "da7c7d468f985ad9e5512c24725778c0c8f93f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
