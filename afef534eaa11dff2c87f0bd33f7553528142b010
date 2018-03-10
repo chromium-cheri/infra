@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45ae8fa1_e3df5624",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-10T01:18:07Z",
+      "side": 1,
+      "message": "With this change, Should we also get rid of the support for this case as well? Otherwise, we might run into more cases like that.\n\nhttps://findit-for-me.appspot.com/waterfall/flake?key\u003dag9zfmZpbmRpdC1mb3ItbWVysQELEhdNYXN0ZXJGbGFrZUFuYWx5c2lzUm9vdCJ7Y2hyb21pdW0ud2luL1dpbjcgVGVzdHMgKDEpLzc3OTAwL2NvbnRlbnRfYnJvd3NlcnRlc3RzL1EyOXVkR1Z1ZEVKeWIzZHpaWEpVWlhOMExraHBaR1ZFYjNkdWJHOWhaRVp5YjIxVmJtMXZaR2xtYVdWa1RtVjNWR0ZpDAsSE01hc3RlckZsYWtlQW5hbHlzaXMYAQw",
+      "range": {
+        "startLine": 9,
+        "startChar": 15,
+        "endLine": 10,
+        "endChar": 41
+      },
+      "revId": "afef534eaa11dff2c87f0bd33f7553528142b010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6b99b3d_09ba397a",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-10T01:18:07Z",
+      "side": 1,
+      "message": "What\u0027s the assumption here? All iterations up to the minimum will fail? How do we handle the case: it is a consistent test failure, and the first 20 runs all failed while the minimum iteration is 100?\n\nWhat\u0027s the consideration of not using the overall_pass_rate up to now?",
+      "range": {
+        "startLine": 139,
+        "startChar": 22,
+        "endLine": 140,
+        "endChar": 14
+      },
+      "revId": "afef534eaa11dff2c87f0bd33f7553528142b010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
