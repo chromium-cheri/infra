@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e66f5be_4823bf60",
+        "filename": "appengine/cr-buildbucket/swarming/test/swarmingcfg_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-10T18:04:25Z",
+      "side": 1,
+      "message": "i think this will fail the test: builder name is not unique",
+      "range": {
+        "startLine": 65,
+        "startChar": 19,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "e0dec4c89507cc712567e133415be9c43615ce48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d79dda8a_686a6584",
+        "filename": "appengine/cr-buildbucket/swarming/test/swarmingcfg_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-10T18:04:25Z",
+      "side": 1,
+      "message": "let\u0027s remove this, it is unrelated to this  test case",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 13
+      },
+      "revId": "e0dec4c89507cc712567e133415be9c43615ce48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6fd3731_bf067b6f",
+        "filename": "appengine/cr-buildbucket/swarming/test/swarmingcfg_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-10T18:04:25Z",
+      "side": 1,
+      "message": "nit: argh, I assume you copied it from above where there are 4 spaces",
+      "range": {
+        "startLine": 297,
+        "startChar": 14,
+        "endLine": 297,
+        "endChar": 16
+      },
+      "revId": "e0dec4c89507cc712567e133415be9c43615ce48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
