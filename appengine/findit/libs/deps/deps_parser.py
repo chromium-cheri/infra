@@ -118,8 +118,13 @@ def ParseDEPSContent(deps_content, keys=('deps', 'deps_os')):
       if isinstance(dep_content, dict):
         if dep_content.get('url'):
           deps[dep_path] = dep_content['url']
+
         else:  # Should be cipd packages, ignore.
           del deps[dep_path]
+      # They might also use python string formatting (i.e. "{var}"), instead
+      # of Var(), so make sure any substitutions are applied.
+      if dep_path in deps:
+        deps[dep_path] = deps[dep_path].format(**local_scope['vars'])
 
   return key_to_deps.values()
 
