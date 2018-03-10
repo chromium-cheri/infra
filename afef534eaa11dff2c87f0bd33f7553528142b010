@@ -45,6 +45,30 @@
       "revId": "afef534eaa11dff2c87f0bd33f7553528142b010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c3bd883_1909472a",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-10T01:22:18Z",
+      "side": 1,
+      "message": "The idea here is to pad the actual pass_count \u0026 iterations with all fails and all passes.\n\nbail out if the following conditions are satisfied:\nLOWER_FLAKE \u003c pass_count / minimum_iterations \u003c UPPER_FLAKE\nLOWER_FLAKE \u003c pass_count + (minimum_iterations - iterations) \u003c UPPER_FLAKE\n\nI see one of those cases covered here, but not the other.",
+      "parentUuid": "d6b99b3d_09ba397a",
+      "range": {
+        "startLine": 139,
+        "startChar": 22,
+        "endLine": 140,
+        "endChar": 14
+      },
+      "revId": "afef534eaa11dff2c87f0bd33f7553528142b010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
