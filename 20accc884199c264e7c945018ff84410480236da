@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0aa25153_48a6de46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-10T00:35:45Z",
+      "side": 1,
+      "message": "mind explaining why this doesn\u0027t impact ChromeCrash and ClusterFuzz?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 87
+      },
+      "revId": "20accc884199c264e7c945018ff84410480236da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
