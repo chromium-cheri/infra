@@ -109,6 +109,21 @@ class CachedTest(unittest.TestCase):
     self.assertIsNone(func())
     self.assertEqual({}, dummy_cache.cached_data)
 
+  def testCachedDecoratorWhenResultFailedToGenerateKey(self):
+    dummy_cache = _DummyCache({})
+
+    def _NoneKeyGenerator(_func, _args, _kwargs, namespace=None):
+      _ = namespace
+      return None
+
+    @cache_decorator.Cached(
+        namespace='n', key_generator=_NoneKeyGenerator, cache=dummy_cache)
+    def func():
+      return 'function call'
+
+    self.assertEqual('function call', func())
+    self.assertEqual({}, dummy_cache.cached_data)
+
   def testCachedDecoratorWithMethodInAClass(self):
 
     class A(object):
