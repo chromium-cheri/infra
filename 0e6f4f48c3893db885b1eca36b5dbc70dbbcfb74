@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "24657d5d_cc8f3deb",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-12T19:05:47Z",
+      "side": 1,
+      "message": "Build aheads remove the need for preemptive bot update. I will remove preemptive bot update code as soon as build aheads are enabled by default.",
+      "parentUuid": "02f77e57_2c356073",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 23
+      },
+      "revId": "0e6f4f48c3893db885b1eca36b5dbc70dbbcfb74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1cd70d9_4c5dbc8c",
         "filename": "appengine/findit/services/build_ahead.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "05076c85_0e1ba61c",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-12T19:05:47Z",
+      "side": 1,
+      "message": "Right. Fixed. We actually have a function called _AvailableBotsByPlatform where it adds the \u0027pool\u0027 dimension too.\n\nFor now, we are going with the assumption (so far correct) that any bot for a given platform can build all configurations in that platform.",
+      "parentUuid": "a1cd70d9_4c5dbc8c",
+      "range": {
+        "startLine": 261,
+        "startChar": 10,
+        "endLine": 263,
+        "endChar": 11
+      },
+      "revId": "0e6f4f48c3893db885b1eca36b5dbc70dbbcfb74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42286948_0ab7b9a0",
         "filename": "appengine/findit/services/build_ahead.py",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "0e6f4f48c3893db885b1eca36b5dbc70dbbcfb74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23913e9a_b8830606",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-12T19:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42286948_0ab7b9a0",
+      "range": {
+        "startLine": 302,
+        "startChar": 4,
+        "endLine": 302,
+        "endChar": 28
+      },
+      "revId": "0e6f4f48c3893db885b1eca36b5dbc70dbbcfb74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
