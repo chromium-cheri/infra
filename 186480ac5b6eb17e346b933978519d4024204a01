@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "609f8e5c_a61cbd57",
+        "filename": "infra/services/cros_docker/containers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2018-03-12T22:53:31Z",
+      "side": 1,
+      "message": "nit: If DockerClient.create_container returns the container instance, should this be doing the same?",
+      "revId": "186480ac5b6eb17e346b933978519d4024204a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
