@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "02fc9eb2_c1a6811f",
+        "filename": "appengine/predator/analysis/linear/changelist_features/touch_crashed_directory.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-03-12T21:55:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ef6208b_4dc5dec5",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "revId": "c17ed74e23426af183e26eb1193e85746ee69d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "677fffc2_2be50cd0",
         "filename": "appengine/predator/analysis/linear/changelist_features/touch_crashed_directory.py",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-10T00:42:27Z",
       "side": 1,
       "message": "what if below?\n\nnew_path \u003d \u0027a/b/c/prefix_linux.cc\u0027\ncrashed_directory.value \u003d \u0027a/b/c/prefix\u0027",
+      "range": {
+        "startLine": 82,
+        "startChar": 44,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "c17ed74e23426af183e26eb1193e85746ee69d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddc5eea5_4446b45f",
+        "filename": "appengine/predator/analysis/linear/changelist_features/touch_crashed_directory.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-03-12T21:55:06Z",
+      "side": 1,
+      "message": "Good catch. Add \u0027/\u0027 in the end of crashed_directory.value when matching.",
+      "parentUuid": "677fffc2_2be50cd0",
       "range": {
         "startLine": 82,
         "startChar": 44,
