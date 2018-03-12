@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97d07b87_784eff3e",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-12T23:34:47Z",
+      "side": 1,
+      "message": "Done. Rename it to just \u0027content\u0027",
+      "parentUuid": "c922c4d6_297a7833",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3485be8_08cb55a0",
         "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
         "patchSetId": 10
@@ -39,6 +63,24 @@
       "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "186a7b5b_3daa8e3d",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-12T23:34:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3485be8_08cb55a0",
+      "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "c50ad8ce_4cd689ff",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-12T23:34:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "118103c4_6ae4d354",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 59
+      },
+      "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "638d781d_f6e4caa6",
         "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
         "patchSetId": 10
@@ -85,6 +151,30 @@
       "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2daae25_b5ecbc0a",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-12T23:34:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "638d781d_f6e4caa6",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 71
+      },
+      "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "a22016f8_c7f3531b",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-12T23:34:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51ca430d_523c6af0",
+      "range": {
+        "startLine": 72,
+        "startChar": 9,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d107dad_5b570a62",
         "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
         "patchSetId": 10
@@ -131,6 +245,30 @@
       "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a56fff2b_5b4e483f",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-12T23:34:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d107dad_5b570a62",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "c30e1bed_edd5560b",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-12T23:34:47Z",
+      "side": 1,
+      "message": "Directly merged logic.",
+      "parentUuid": "fef527d3_444a9a06",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 32
+      },
+      "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25961ec9_480baa6b",
         "filename": "appengine/findit/libs/cache_decorator.py",
         "patchSetId": 10
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "3549f91e_63f7336d",
+        "filename": "appengine/findit/libs/cache_decorator.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-12T23:34:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25961ec9_480baa6b",
+      "range": {
+        "startLine": 178,
+        "startChar": 6,
+        "endLine": 178,
+        "endChar": 12
+      },
+      "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a959b292_40f79a6e",
         "filename": "appengine/findit/services/isolate.py",
         "patchSetId": 10
@@ -200,6 +386,30 @@
       "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b41e2d17_098d02e8",
+        "filename": "appengine/findit/services/isolate.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-12T23:34:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a959b292_40f79a6e",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
