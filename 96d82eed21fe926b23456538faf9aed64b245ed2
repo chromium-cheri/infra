@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e0d2fe36_5f6b992a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-03-12T18:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baf9de40_c5d75471",
+      "range": {
+        "startLine": 11,
+        "startChar": 11,
+        "endLine": 11,
+        "endChar": 109
+      },
+      "revId": "96d82eed21fe926b23456538faf9aed64b245ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb5da49c_d14cfe28",
         "filename": "appengine/findit/libs/deps/deps_parser.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-12T18:42:54Z",
       "side": 1,
       "message": "How about adding the code here instead to avoid the if condition?",
+      "range": {
+        "startLine": 120,
+        "startChar": 27,
+        "endLine": 120,
+        "endChar": 45
+      },
+      "revId": "96d82eed21fe926b23456538faf9aed64b245ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea2a11aa_459176cc",
+        "filename": "appengine/findit/libs/deps/deps_parser.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-03-12T18:52:17Z",
+      "side": 1,
+      "message": "This is intended behavior, in case situation like below:\n\"build_internal/symsrc\":{chrome_git}/chrome/tools/symsrc.git@8da00480557278ce862569202e91eda2a4ddf701\",\n\nWhen the entry is not a dict, the url can still be the {chrome_git}... format.",
+      "parentUuid": "bb5da49c_d14cfe28",
       "range": {
         "startLine": 120,
         "startChar": 27,
