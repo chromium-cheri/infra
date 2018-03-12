@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2db9bc2d_9213a753",
+        "filename": "recipes/recipes/master_manager_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-03-12T08:54:54Z",
+      "side": 1,
+      "message": "just delete it all of this, it\u0027s not necessary any more.",
+      "range": {
+        "startLine": 21,
+        "startChar": 44,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "3597c8f79b0d6343cacbb9fa40a41605d9d3eaba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
