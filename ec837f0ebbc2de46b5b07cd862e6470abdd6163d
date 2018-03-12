@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cd8c2e76_f6039dae",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-12T22:18:45Z",
+      "side": 1,
+      "message": "The change is more of a workaround than a real fix for this. It seems better for an assertion to be added here for digest instead.",
+      "parentUuid": "78108c9b_43e740ce",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "ec837f0ebbc2de46b5b07cd862e6470abdd6163d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56da86fe_1e7a6a05",
         "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
         "patchSetId": 9
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "We need to get test results repeatedly during heuristic analysis and the follow up flake analysis. \n\nWhat\u0027s more, if we support webkit_layout_tests, we may need to refer the file-to-hash mapping more often.\n\nSo I think maybe it\u0027s worth caching the response for 1 day for findit analysis and flake analysis.",
       "parentUuid": "0cdf7ffe_d9cca8ef",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "ec837f0ebbc2de46b5b07cd862e6470abdd6163d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1593be3_8028aea8",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-12T22:18:45Z",
+      "side": 1,
+      "message": "My 2nd question above is not answered yet.\n\nIf cache is really needed, why it is not the processed results (e.g. the failed test list for the given test step) which might be way more smaller? Keep in mind that test results could be huge in size and memcache has limit of a single cached entity -- 1Mb or 1MB (can\u0027t remember the exact unit).\n\nRegarding the webkit_layout_tests, could we add it when it is really needed?",
+      "parentUuid": "3405ebe7_e27ae846",
       "range": {
         "startLine": 40,
         "startChar": 0,
