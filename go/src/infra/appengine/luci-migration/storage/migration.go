@@ -71,7 +71,7 @@ const (
 func (s MigrationStatus) String() string {
 	switch s {
 	case StatusUnknown:
-		return "Unknown"
+		return ""
 
 	case StatusLUCINotWAI:
 		return "LUCI not WAI"
