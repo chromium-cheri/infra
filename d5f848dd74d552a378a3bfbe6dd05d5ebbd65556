@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "5863939e_fc8bce63",
+        "filename": "appengine/findit/handlers/change_auto_revert_setting.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-12T20:42:44Z",
+      "side": 1,
+      "message": "As I mentioned in docstring, we can always use config page to change settings.\n\nI will land this change as it is. We can change it later if we decide to add more functionality to the page.",
+      "parentUuid": "0f32e51d_cadfae26",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 52
+      },
+      "revId": "d5f848dd74d552a378a3bfbe6dd05d5ebbd65556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e07b17c_c8ea185c",
         "filename": "appengine/findit/templates/change_auto_revert_setting.html",
         "patchSetId": 2
