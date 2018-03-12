@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b739ca8_da50cfdc",
+        "filename": "appengine/findit/.coveragerc",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-12T20:38:43Z",
+      "side": 1,
+      "message": "Is this an  expected change?",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "48147e5695dcf08812b04c8fa5ba094e6c9be19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4f62721_6bb9bbf7",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-12T20:38:43Z",
+      "side": 1,
+      "message": "Does the isolate client need to know about this concept?",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 30
+      },
+      "revId": "48147e5695dcf08812b04c8fa5ba094e6c9be19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3144d86_8715d536",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-12T20:38:43Z",
+      "side": 1,
+      "message": "Does this return only the content of the file?",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "48147e5695dcf08812b04c8fa5ba094e6c9be19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b13d9cb9_8810e1d9",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-12T20:38:43Z",
+      "side": 1,
+      "message": "Do we need to expose this function? IMO, this seems more like an isolate client internal function to figure out whether a redirect is needed or not.",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "48147e5695dcf08812b04c8fa5ba094e6c9be19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "191b94c6_705593ab",
+        "filename": "appengine/findit/services/isolate.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-12T20:38:43Z",
+      "side": 1,
+      "message": "name it isolate_output_ref instead so that we could match it with the output of a Swarming task?",
+      "range": {
+        "startLine": 10,
+        "startChar": 30,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "48147e5695dcf08812b04c8fa5ba094e6c9be19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec2b5c3a_cd0c6443",
+        "filename": "appengine/findit/services/isolate.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-12T20:38:43Z",
+      "side": 1,
+      "message": "Should this be merged into the isolate client instead?",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "48147e5695dcf08812b04c8fa5ba094e6c9be19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c29c286b_0481efcb",
+        "filename": "appengine/findit/services/isolate.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-12T20:38:43Z",
+      "side": 1,
+      "message": "there is an assumption that this points to a list of files, but the assumption is not stated here.",
+      "range": {
+        "startLine": 40,
+        "startChar": 35,
+        "endLine": 40,
+        "endChar": 48
+      },
+      "revId": "48147e5695dcf08812b04c8fa5ba094e6c9be19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dced5b71_10fb3c7a",
+        "filename": "appengine/findit/services/isolate.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-12T20:38:43Z",
+      "side": 1,
+      "message": "Should this be handled by the isolate client itself instead?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 50
+      },
+      "revId": "48147e5695dcf08812b04c8fa5ba094e6c9be19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

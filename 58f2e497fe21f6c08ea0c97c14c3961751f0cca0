@@ -46,6 +46,30 @@
       "revId": "58f2e497fe21f6c08ea0c97c14c3961751f0cca0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7195e013_c1375b5e",
+        "filename": "appengine/findit/infra_api_clients/isolate/test/isolate_util_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-12T20:38:43Z",
+      "side": 1,
+      "message": "Sorry, this seems a wrong location. Now I can\u0027t remember which function\u0027s docstring was not updated. Will comment on new code if I spot it.",
+      "parentUuid": "5f5e9673_2b1c89c3",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "58f2e497fe21f6c08ea0c97c14c3961751f0cca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
