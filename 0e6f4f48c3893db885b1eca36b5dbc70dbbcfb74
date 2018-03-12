@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e18d573e_25d74690",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-12T22:39:59Z",
+      "side": 1,
+      "message": "My thought was to not have extra-recipes if not needed, and I had initially thought that the time gained by build-aheads would be more than the one lost by disabling periodic bot_update. \n\nI am now thinking that we should merge the features in to a single flow that keeps the caches updated and built.",
+      "parentUuid": "c14de14b_6af9ba15",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 23
+      },
+      "revId": "0e6f4f48c3893db885b1eca36b5dbc70dbbcfb74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1cd70d9_4c5dbc8c",
         "filename": "appengine/findit/services/build_ahead.py",
         "patchSetId": 3
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Mind double checking other code that causes state change to bots via try-job to make sure they are all in the findit pool?",
       "parentUuid": "05076c85_0e1ba61c",
+      "range": {
+        "startLine": 261,
+        "startChar": 10,
+        "endLine": 263,
+        "endChar": 11
+      },
+      "revId": "0e6f4f48c3893db885b1eca36b5dbc70dbbcfb74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2baafac_9d2ae056",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-12T22:39:59Z",
+      "side": 1,
+      "message": "https://cs.chromium.org/chromium/infra/appengine/findit/waterfall/waterfall_config.py?rcl\u003d4c4a5e5d6cf44fc9bd8b2ebd383112486a8e8b73\u0026l\u003d208\n\nThis function always adds the _DEFAULT_DIMENSIONS, which contains findit\u0027s dedicated pool. All code that schedules try jobs seems top use this function to get the dimensions.",
+      "parentUuid": "8369d600_b4ed523e",
       "range": {
         "startLine": 261,
         "startChar": 10,
