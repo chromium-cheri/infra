@@ -22,6 +22,30 @@
       "revId": "58f2e497fe21f6c08ea0c97c14c3961751f0cca0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f5e9673_2b1c89c3",
+        "filename": "appengine/findit/infra_api_clients/isolate/test/isolate_util_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-12T18:42:57Z",
+      "side": 1,
+      "message": "What\u0027s not updated?",
+      "parentUuid": "9f66a2ba_190d2667",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "58f2e497fe21f6c08ea0c97c14c3961751f0cca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
