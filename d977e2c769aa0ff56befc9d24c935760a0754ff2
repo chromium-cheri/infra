@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d11c4fc1_08b0aaf0",
+        "filename": "go/src/infra/tricium/appengine/driver/rpc_trigger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-03-12T21:57:28Z",
+      "side": 1,
+      "message": "generates?",
+      "range": {
+        "startLine": 95,
+        "startChar": 16,
+        "endLine": 95,
+        "endChar": 21
+      },
+      "revId": "d977e2c769aa0ff56befc9d24c935760a0754ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "804e405a_aba622ab",
+        "filename": "go/src/infra/tricium/appengine/driver/rpc_trigger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-03-12T21:57:28Z",
+      "side": 1,
+      "message": "Would it be possible to not do a DB op here? I\u0027m a bit confused by the flow.",
+      "revId": "d977e2c769aa0ff56befc9d24c935760a0754ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
