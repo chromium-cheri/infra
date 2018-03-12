@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c922c4d6_297a7833",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-03-12T21:50:41Z",
+      "side": 1,
+      "message": "From what I understand, this is processing the reply of a retrieve request, right?\n\nThen it\u0027s not \"file_content\".",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3485be8_08cb55a0",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-03-12T21:50:41Z",
+      "side": 1,
+      "message": "lines 27 is unnecessary. I\u0027d name it \"compressed_content\".",
+      "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51ca430d_523c6af0",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-03-12T21:50:41Z",
+      "side": 1,
+      "message": "I recommend passing the 3 arguments: the digest, the namespace and the server.\nThat\u0027s clearer than passing a dict.",
+      "range": {
+        "startLine": 72,
+        "startChar": 9,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d107dad_5b570a62",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-03-12T21:50:41Z",
+      "side": 1,
+      "message": "It\u0027s an RPC response, not \"file_content\"",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fef527d3_444a9a06",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-03-12T21:50:41Z",
+      "side": 1,
+      "message": "I think it\u0027ll be clearer if you inline this function.",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 32
+      },
+      "revId": "73975b504c4d4feaed73a3e274af7419d77f6562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
