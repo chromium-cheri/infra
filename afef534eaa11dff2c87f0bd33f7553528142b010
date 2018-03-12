@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cee825e8_6f00d120",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-12T19:48:42Z",
+      "side": 1,
+      "message": "In the linked analysis, the suspect seems to be identified as the result of a dive rather than stable --\u003e flaky. Dives are no longer supported in the new lookback_algorithm due to the high rate of false positives, so we shouldn\u0027t see any more cases like the one mentioned here in the new pipelines.",
+      "parentUuid": "45ae8fa1_e3df5624",
+      "range": {
+        "startLine": 9,
+        "startChar": 15,
+        "endLine": 10,
+        "endChar": 41
+      },
+      "revId": "afef534eaa11dff2c87f0bd33f7553528142b010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6b99b3d_09ba397a",
         "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
         "patchSetId": 5
@@ -69,6 +93,30 @@
       "revId": "afef534eaa11dff2c87f0bd33f7553528142b010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05c25602_933d2762",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-12T19:48:42Z",
+      "side": 1,
+      "message": "My mistake, I had made an incorrect mathematical reduction that originally appeared we only need to check for passes and fails, but that turns out to be incorrect. e.g. 3 iterations ran, 100 required. If all 3 iterations fail, and we pad with all passes, it\u0027ll yeild a 97% pass rate meaning it\u0027s flaky and the test will move on (possibly incorrectly), but it misses out on the stable fail case where if we pad it with 97 fails it\u0027ll give a 0% pass rate meaning stable. We indeed need to check both and only if both cases are flaky then we can confidently move on.",
+      "parentUuid": "2c3bd883_1909472a",
+      "range": {
+        "startLine": 139,
+        "startChar": 22,
+        "endLine": 140,
+        "endChar": 14
+      },
+      "revId": "afef534eaa11dff2c87f0bd33f7553528142b010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
