@@ -1,0 +1,4 @@
+package: infra/tricium/function/pylint
+install_mode: symlink
+data:
+  - file: pylint
