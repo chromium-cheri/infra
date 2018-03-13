@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5332718_8f3103ae",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-13T21:58:15Z",
+      "side": 1,
+      "message": "I think this will only work if the children pipelines have been yielded. This is how it should work, but I think the new pipelines are added to the taskqueue manually. Moving forward we should keep an eye out that the new pipelines for flake analyzer are yielded.",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 61
+      },
+      "revId": "b3af5158a4412fe7d65bcd54401eec7afe952a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
