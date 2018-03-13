@@ -5,6 +5,7 @@
     * pipeline inputs and outputs
     * Parameters for service functions."""
 
+from dto.try_job_report import TryJobReport
 from libs.structured_object import StructuredObject
 from libs.structured_object import TypedDict
 from libs.structured_object import TypedList
@@ -101,14 +102,6 @@ class RunCompileTryJobParameters(RunTryJobParameters):
 class RunTestTryJobParameters(RunTryJobParameters):
   """Input for ScheduleTestTryJobPipeline."""
   targeted_tests = dict
-
-
-class TryJobReport(StructuredObject):
-  """Common info in reports of waterfall and flake try jobs."""
-  last_checked_out_revision = basestring
-  previously_checked_out_revision = basestring
-  previously_cached_revision = basestring
-  metadata = dict
 
 
 class CompileTryJobReport(TryJobReport):
