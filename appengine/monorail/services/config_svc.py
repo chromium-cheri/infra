@@ -32,6 +32,8 @@ TEMPLATE2LABEL_TABLE_NAME = 'Template2Label'
 TEMPLATE2ADMIN_TABLE_NAME = 'Template2Admin'
 TEMPLATE2COMPONENT_TABLE_NAME = 'Template2Component'
 TEMPLATE2FIELDVALUE_TABLE_NAME = 'Template2FieldValue'
+TEMPLATE2MILESTONE_TABLE_NAME = 'Template2Milestone'
+TEMPLATE2APPROVAL_TABLE_NAME = 'Template2Approval'
 PROJECTISSUECONFIG_TABLE_NAME = 'ProjectIssueConfig'
 LABELDEF_TABLE_NAME = 'LabelDef'
 FIELDDEF_TABLE_NAME = 'FieldDef'
@@ -53,6 +55,9 @@ TEMPLATE2ADMIN_COLS = ['template_id', 'admin_id']
 TEMPLATE2FIELDVALUE_COLS = [
     'template_id', 'field_id', 'int_value', 'str_value', 'user_id',
     'date_value', 'url_value']
+TEMPLATE2MILESTONE_COLS = ['id', 'template_id', 'name', 'rank']
+TEMPLATE2APPROVAL_COLS = [
+    'approval_id', 'template_id', 'milestone_id', 'launch_status']
 PROJECTISSUECONFIG_COLS = [
     'project_id', 'statuses_offer_merge', 'exclusive_label_prefixes',
     'default_template_for_developers', 'default_template_for_users',
@@ -520,6 +525,10 @@ class ConfigService(object):
     self.template2admin_tbl = sql.SQLTableManager(TEMPLATE2ADMIN_TABLE_NAME)
     self.template2fieldvalue_tbl = sql.SQLTableManager(
         TEMPLATE2FIELDVALUE_TABLE_NAME)
+    self.template2milestone_tbl = sql.SQLTableManager(
+        TEMPLATE2MILESTONE_TABLE_NAME)
+    self.template2approval_tbl = sql.SQLTableManager(
+        TEMPLATE2APPROVAL_TABLE_NAME)
     self.projectissueconfig_tbl = sql.SQLTableManager(
         PROJECTISSUECONFIG_TABLE_NAME)
     self.statusdef_tbl = sql.SQLTableManager(STATUSDEF_TABLE_NAME)

@@ -26,6 +26,14 @@ class FieldValue(messages.Message):
   derived = messages.BooleanField(5, default=False)
 
 
+class ApprovalValue(messages.Message):
+  """Holds a single approval field value in an issue."""
+  approval_id = messages.IntegerField(1)
+  status = messages.EnumField(2, ApprovalStatus)
+  setter_id = messages.IntegerField(3)
+
+
+
 class DanglingIssueRef(messages.Message):
   """Holds a reference to an issue still on Google Codesite."""
   project = messages.StringField(1, required=True)
