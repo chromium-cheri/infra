@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5327a1b4_4b3b1ae8",
+        "filename": "appengine/monorail/search/test/ast2select_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-13T19:34:23Z",
+      "side": 1,
+      "message": "This isn\u0027t feedback on this CL but this looks like a good thing to unit test (since I was only running into IsValidJoin errors for charts when I actually tried to exercise the endpoint)",
+      "revId": "f6e0715a9afd908c96a88cea11d709ca603b7731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
