@@ -22,6 +22,30 @@
       "revId": "4c4a5e5d6cf44fc9bd8b2ebd383112486a8e8b73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ad188b4_aadf6c39",
+        "filename": "appengine/findit/services/parameters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-13T22:24:14Z",
+      "side": 0,
+      "message": "I\u0027d rather not for this CL if that\u0027s alright, as it\u0027ll quickly blow up to all the places. The dependency tree on that one grows quite large quite quickly (TryJobResult, TryJobReport, CompileTryJobResult, IdentifyTestTryJobCulpritParameters, etc.) and will end up touching dozens of files in non Flake-Analyzer related areas.",
+      "parentUuid": "c4bb57d7_53f3a43d",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 18
+      },
+      "revId": "4c4a5e5d6cf44fc9bd8b2ebd383112486a8e8b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
