@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a57f659_cd2079ac",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-13T00:01:32Z",
+      "side": 1,
+      "message": "Not used anymore?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 41
+      },
+      "revId": "36726d149f5b6ea95dea6038a8d28e81a3eb2ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5953f4e6_74164458",
+        "filename": "appengine/findit/infra_api_clients/isolate/isolate_util.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-13T00:01:32Z",
+      "side": 1,
+      "message": "nit: be specific that url and content are missing?",
+      "range": {
+        "startLine": 38,
+        "startChar": 44,
+        "endLine": 38,
+        "endChar": 53
+      },
+      "revId": "36726d149f5b6ea95dea6038a8d28e81a3eb2ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa36b41d_5065fcd2",
+        "filename": "appengine/findit/libs/cache_decorator.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-13T00:01:32Z",
+      "side": 1,
+      "message": "nit: add a message like \"cache key should not be None or empty\".",
+      "revId": "36726d149f5b6ea95dea6038a8d28e81a3eb2ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ffb4da8_38b150f7",
+        "filename": "appengine/findit/services/isolate.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-13T00:01:32Z",
+      "side": 1,
+      "message": "nit: rename to GetIsolatedOuptputFiles? That context is missing now.",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "36726d149f5b6ea95dea6038a8d28e81a3eb2ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0943da8_28056d74",
+        "filename": "appengine/findit/services/isolate.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-13T00:01:32Z",
+      "side": 1,
+      "message": "maybe worth an assertion for \u0027files\u0027, because that is the assumption for this function.",
+      "range": {
+        "startLine": 28,
+        "startChar": 45,
+        "endLine": 28,
+        "endChar": 61
+      },
+      "revId": "36726d149f5b6ea95dea6038a8d28e81a3eb2ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
