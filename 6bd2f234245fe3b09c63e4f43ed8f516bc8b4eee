@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc0d522e_14101f83",
+        "filename": "appengine/chromium_build/mailer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-03-13T22:03:54Z",
+      "side": 1,
+      "message": "you may need to do sys.path manipulations first, see https://chromium.googlesource.com/infra/luci/luci-py/+/master/appengine/components/components/auth/README.md",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "6bd2f234245fe3b09c63e4f43ed8f516bc8b4eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
