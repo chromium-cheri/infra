@@ -22,6 +22,30 @@
       "revId": "efe09a0e1fc9240a2cfb58c2e43e0854ae479879",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba32cd2a_05190905",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-13T00:37:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20e333f0_06bee6d1",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 57
+      },
+      "revId": "efe09a0e1fc9240a2cfb58c2e43e0854ae479879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
