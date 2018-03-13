@@ -7,6 +7,7 @@ import time
 from google.appengine.api import app_identity
 from google.appengine.api import mail
 from google.appengine.ext import ndb
+from google.appengine.api import oauth
 import webapp2
 from webapp2_extras import jinja2
 
@@ -36,6 +37,17 @@ class MainPage(BaseHandler):
   def get(self):
     context = {'title': 'Chromium Gatekeeper Mailer'}
     self.render_response('main_mailer.html', **context)
+
+
+def _get_user():
+  """Returns the email of the oauth client user."""
+  try:
+    user = oauth.get_current_user([
+        "https://www.googleapis.com/auth/userinfo.email"])
+  # TODO (crbug/766768): Retry when meets OAuthServiceFailureError.
+  except (oauth.OAuthRequestError, oauth.OAuthServiceFailureError):
+    user = None  # Invalid oauth token or experienced oauth service failure.
+  return user.email() if user else None
 
 
 class Email(BaseHandler):
@@ -121,7 +133,12 @@ class Email(BaseHandler):
 
     return True
 
+  # Temporary; will remove once authentication is enforced and working
+  xsrf_token_enforce_on = []
+
   def post(self):
+    user = _get_user()
+    logging.info('current user is %s', user)
     blob = self.request.get('json')
     if not blob:
       self.response.out.write('no json data sent')
@@ -200,7 +217,7 @@ class Email(BaseHandler):
     self.response.out.write('email sent')
 
 
-app = webapp2.WSGIApplication([('/mailer', MainPage),
+app = webapp2.WSGIApplication([('/mailer/', MainPage),
                                ('/mailer/email', Email)],
                               debug=True)
 gae_ts_mon.initialize(app)
