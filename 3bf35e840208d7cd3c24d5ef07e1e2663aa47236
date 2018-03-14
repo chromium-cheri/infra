@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b69f4ffe_fa3749f7",
+        "filename": "go/src/infra/tools/led/cmd_edit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-03-14T07:43:27Z",
+      "side": 1,
+      "message": "this is cryptic, at least after midnight. imo \"if not using bundle or cipd package\" will be easier to read and interpret.",
+      "range": {
+        "startLine": 55,
+        "startChar": 42,
+        "endLine": 55,
+        "endChar": 65
+      },
+      "revId": "3bf35e840208d7cd3c24d5ef07e1e2663aa47236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9f9c569_8af61eef",
+        "filename": "go/src/infra/tools/led/job_edit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-03-14T07:43:27Z",
+      "side": 1,
+      "message": "begs for switch",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 12
+      },
+      "revId": "3bf35e840208d7cd3c24d5ef07e1e2663aa47236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
