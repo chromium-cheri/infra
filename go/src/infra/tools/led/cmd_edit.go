@@ -49,10 +49,16 @@ led get-builder ... |
 				"override the recipe bundle `hash` (such as you might get from the isolate command).")
 
 			ret.Flags.StringVar(&ret.recipeURL, "ru", "",
-				"override the recipe repo `url` (if not using a bundle).")
+				"override the recipe repo `url` (rCP+rCV OR ru+rr OR rbh).")
 
 			ret.Flags.StringVar(&ret.recipeRevision, "rr", "",
-				"override the recipe repo `revision` (if not using a bundle).")
+				"override the recipe repo `revision` (rCP+rCV OR ru+rr OR rbh).")
+
+			ret.Flags.StringVar(&ret.recipeCIPDPkg, "rCP", "",
+				"override the recipe CIPD Package (rCP+rCV OR ru+rr OR rbh).")
+
+			ret.Flags.StringVar(&ret.recipeCIPDVer, "rCV", "",
+				"override the recipe CIPD Version (rCP+rCV OR ru+rr OR rbh).")
 
 			ret.Flags.StringVar(&ret.recipeName, "r", "",
 				"override the `recipe` to run.")
@@ -76,6 +82,8 @@ type cmdEdit struct {
 	recipeURL      string
 	recipeRevision string
 	recipeName     string
+	recipeCIPDPkg  string
+	recipeCIPDVer  string
 
 	swarmingHost string
 }
@@ -119,7 +127,7 @@ func (c *cmdEdit) Run(a subcommands.Application, args []string, env subcommands.
 
 	err := editMode(ctx, func(jd *JobDefinition) error {
 		ejd := jd.Edit()
-		ejd.RecipeSource(c.recipeIsolate, c.recipeURL, c.recipeRevision)
+		ejd.RecipeSource(c.recipeIsolate, c.recipeURL, c.recipeRevision, c.recipeCIPDPkg, c.recipeCIPDVer)
 		ejd.Dimensions(c.dimensions)
 		ejd.Properties(c.properties)
 		ejd.Recipe(c.recipeName)

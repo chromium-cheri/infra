@@ -86,19 +86,31 @@ func (ejd *EditJobDefinition) Recipe(recipe string) {
 // RecipeSource modifies the source for the recipes. This can either be an
 // isolated hash (i.e. bundled recipes) or it can be a repo/revision pair (i.e.
 // production or gerrit CL recipes).
-func (ejd *EditJobDefinition) RecipeSource(isolated, repo, revision string) {
-	if isolated == "" && repo == "" && revision == "" {
+func (ejd *EditJobDefinition) RecipeSource(isolated, repo, revision, cipdPkg, cipdVer string) {
+	if isolated == "" && repo == "" && revision == "" && cipdPkg == "" && cipdVer == "" {
 		return
 	}
 	ejd.tweakUserland(func(u *Userland) error {
 		if isolated != "" && (repo != "" || revision != "") {
 			return errors.New("specify either isolated or (repo||revision), but not both")
 		}
+		if isolated != "" && (cipdPkg != "" || cipdVer != "") {
+			return errors.New("specify either isolated or (cipdPkg||cipdVer), but not both")
+		}
+		if cipdPkg != "" && repo != "" {
+			return errors.New("specify either repo or cipdPkg, but not both")
+		}
 		if isolated != "" {
+			u.RecipeCIPDSource = nil
+			u.RecipeGitSource = nil
 			u.RecipeIsolatedHash = isolated
-			u.RecipeProdSource = nil
+		} else if repo != "" {
+			u.RecipeCIPDSource = nil
+			u.RecipeGitSource = &RecipeGitSource{repo, revision}
+			u.RecipeIsolatedHash = ""
 		} else {
-			u.RecipeProdSource = &RecipeProdSource{repo, revision}
+			u.RecipeCIPDSource = &RecipeCIPDSource{cipdPkg, cipdVer}
+			u.RecipeGitSource = nil
 			u.RecipeIsolatedHash = ""
 		}
 		return nil
