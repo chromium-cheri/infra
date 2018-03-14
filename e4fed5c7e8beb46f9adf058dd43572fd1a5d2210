@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eeebe79_8ed9a3a0",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-14T05:22:32Z",
+      "side": 1,
+      "message": "Should this be updated to reflect the change?",
+      "range": {
+        "startLine": 18,
+        "startChar": 26,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "e4fed5c7e8beb46f9adf058dd43572fd1a5d2210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
