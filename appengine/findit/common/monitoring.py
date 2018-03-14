@@ -75,3 +75,8 @@ cache_evictions = gae_ts_mon.CounterMetric(
     'findit/cache-evictions', 'Caches evicted from Findit trybots', [
         gae_ts_mon.StringField('platform'),
     ])
+
+pipeline_times = gae_ts_mon.CounterMetric('findit/pipeline-times',
+                                          'Current age of ongoing pipelines', [
+                                              gae_ts_mon.StringField('type'),
+                                          ])
