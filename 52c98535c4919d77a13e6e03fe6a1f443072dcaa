@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b22278aa_7ad1c7f7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-14T21:39:53Z",
+      "side": 1,
+      "message": "I think that since repo url and branch are the same, this should really be merged with chromium-src-master. What we need to do instead is move MonorailProject to be defined at the RuleSet level.\n\nThis won\u0027t work as is because early on I made a mistake and use the RepoURL (repo + branch) as the key to the RepoState model. Anyway, this configuration is really scanning the same commits as \u0027chromium-src-master\u0027 but auditing a different set.\n\nIf you have the bandwidth and want to take a stab at moving MonorailProject to be a field of the AccountRules struct, go ahead, else, I\u0027ll do it early next week.",
+      "range": {
+        "startLine": 73,
+        "startChar": 22,
+        "endLine": 73,
+        "endChar": 33
+      },
+      "revId": "52c98535c4919d77a13e6e03fe6a1f443072dcaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
