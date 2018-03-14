@@ -54,6 +54,8 @@ func init() {
 	r.GET("/testfile", getMW, getHandler)
 	r.GET("/revision_range", frontendMW, revisionHandler)
 
+	r.GET("/debug", baseMW, debugHandler)
+
 	// POST endpoints.
 	r.POST("/testfile/upload", authMW.Extend(withParsedUploadForm), uploadHandler)
 

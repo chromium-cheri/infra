@@ -195,7 +195,8 @@ func uploadHandler(ctx *router.Context) {
 	if !info.IsDevAppServer(c) {
 		c = appengine.WithContext(c, r)
 	}
-	logging.Infof(c, "%d files in this upload", len(fileheaders))
+	logging.Infof(c, "%d files in this upload, %d bytes total", len(fileheaders), r.ContentLength)
+
 	for _, fh := range fileheaders {
 		if err := doFileUpload(c, fh); err != nil {
 			msg := logging.WithError(err)
@@ -345,6 +346,10 @@ func updateFullResults(c context.Context, data io.Reader) error {
 		return statusError{err, http.StatusBadRequest}
 	}
 
+	if !info.IsDevAppServer(c) {
+		logTestResultEvents(c, &f, p)
+	}
+
 	// Validate timestamp for the results: it should be within a day from now.
 	maxTimestamp := float64(time.Now().Add(24 * time.Hour).Unix())
 	if f.SecondsEpoch <= 0 || f.SecondsEpoch >= maxTimestamp {
@@ -361,6 +366,16 @@ func updateFullResults(c context.Context, data io.Reader) error {
 		return statusError{err, http.StatusInternalServerError}
 	}
 
+	// The orininally uploaded full results file has been written. Now update the
+	// aggregate file with the new set of results.
+	// Consider calling runtime.GC() at this point to free up memory.
+
+	// One would expect the AggregateResult to be not much larger than the
+	// uploaded full_results.json file, since it should contain the same
+	// set of test names, but adds a smaller run-length encoded test history
+	// capped at 500 entries.
+
+	// Some of the aggregates are 5x the size of the full_results.json files though.
 	incr, err := f.AggregateResult()
 	if err != nil {
 		logging.WithError(err).Errorf(c, "updateFullResults: convert to AggregateResult")
@@ -378,10 +393,6 @@ func updateFullResults(c context.Context, data io.Reader) error {
 			}
 		}
 		return statusError{err, code}
-	}
-
-	if !info.IsDevAppServer(c) {
-		logTestResultEvents(c, &f, p)
 	}
 
 	return nil
