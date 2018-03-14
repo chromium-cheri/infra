@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad6f388b_457fe22e",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-14T21:08:08Z",
+      "side": 1,
+      "message": "It would be better to pass in a config_service object as an argument to __init__().  What you have will work because it only calls a method that invalidates memcache.  However, the config_service object that you create here has its own TwoLevel caches for label rows, status rows, and config objects.  If some future code change adds more calls to self.config_service then it will lead to very confusing defects where one cache is invalidated whereas the services.config object used by servlets would still have stale data.",
+      "revId": "7861cf195b3a457fb4d007f177145c0abcc8d078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
