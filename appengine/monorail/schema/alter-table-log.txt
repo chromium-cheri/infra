@@ -1323,3 +1323,8 @@ CREATE TABLE Template2ApprovalValue (
 
 ALTER TABLE Template2ApprovalValue CHANGE launch_status status ENUM (
   'needs_review', 'na', 'review_requested', 'started', 'need_info', 'approved', 'not_approved');
+
+
+================================================================
+2018-03-14: Soft-delete Hotlists.
+ALTER TABLE Hotlist ADD COLUMN is_deleted BOOLEAN DEFAULT FALSE;

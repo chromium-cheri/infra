@@ -46,7 +46,8 @@ SAVEDQUERYEXECUTESINPROJECT_COLS = ['query_id', 'project_id']
 USER2SAVEDQUERY_COLS = ['user_id', 'rank', 'query_id', 'subscription_mode']
 FILTERRULE_COLS = ['project_id', 'rank', 'predicate', 'consequence']
 HOTLIST_COLS = [
-    'id', 'name', 'summary', 'description', 'is_private', 'default_col_spec']
+    'id', 'name', 'summary', 'description', 'is_private', 'default_col_spec',
+    'is_deleted']
 HOTLIST_ABBR_COLS = ['id', 'name', 'summary', 'is_private']
 HOTLIST2ISSUE_COLS = [
     'hotlist_id', 'issue_id', 'rank', 'adder_id', 'added', 'note']
@@ -88,7 +89,10 @@ class HotlistTwoLevelCache(caches.AbstractTwoLevelCache):
 
     for hotlist_row in hotlist_rows:
       (hotlist_id, hotlist_name, summary, description, is_private,
-       default_col_spec) = hotlist_row
+       default_col_spec, is_deleted) = hotlist_row
+      # TODO(CL): Is there a cleaner way to accomplish this?
+      if is_deleted:
+        continue
       hotlist = features_pb2.MakeHotlist(
           hotlist_name, hotlist_id=hotlist_id, summary=summary,
           description=description, is_private=bool(is_private),
@@ -123,7 +127,7 @@ class HotlistTwoLevelCache(caches.AbstractTwoLevelCache):
   def FetchItems(self, cnxn, keys):
     """On RAM and memcache miss, hit the database to get missing hotlists."""
     hotlist_rows = self.features_service.hotlist_tbl.Select(
-        cnxn, cols=HOTLIST_COLS, id=keys)
+        cnxn, cols=HOTLIST_COLS, is_deleted=False, id=keys)
     issue_rows = self.features_service.hotlist2issue_tbl.Select(
         cnxn, cols=HOTLIST2ISSUE_COLS, hotlist_id=keys,
         order_by=[('rank DESC', []), ('issue_id', [])])
@@ -779,7 +783,7 @@ class FeaturesService(object):
     if missed_keys:
       missed_names, missed_owners = map(list, zip(*missed_keys))
       hotlist_rows = self.hotlist_tbl.Select(
-          cnxn, cols=['id', 'name'], name=missed_names)
+          cnxn, cols=['id', 'name'], is_deleted=False, name=missed_names)
       if hotlist_rows:
         id_to_name = dict(hotlist_rows)
         hotlist_ids = [row[0] for row in hotlist_rows]
@@ -801,8 +805,12 @@ class FeaturesService(object):
     id_dict, missed_ids = self.hotlist_user_to_ids.GetAll(user_ids)
     if missed_ids:
       retrieved_dict = {user_id: [] for user_id in missed_ids}
+      # TODO(CL): Is this a performance hit?
+      # TODO(CL): Is there a better way to do this?
       id_rows = self.hotlist2user_tbl.Select(
-          cnxn, cols=['user_id', 'hotlist_id'], user_id=user_ids)
+          cnxn, cols=['user_id', 'hotlist_id'], user_id=user_ids,
+          left_joins=[('Hotlist ON hotlist_id = id', [])],
+          where=[('Hotlist.is_deleted = %s', [False])])
       for (user_id, hotlist_id) in id_rows:
         retrieved_dict[user_id].append(hotlist_id)
       self.hotlist_user_to_ids.CacheAll(retrieved_dict)
@@ -814,8 +822,11 @@ class FeaturesService(object):
     """Return a dict of {issue_id: [hotlist_id,...]} for all issue_ids."""
     # TODO(jojwang): create hotlist_issue_to_ids cache
     retrieved_dict = {issue_id: [] for issue_id in issue_ids}
+    # TODO(CL): Is there a better way to do this?
     id_rows = self.hotlist2issue_tbl.Select(
-        cnxn, cols=['hotlist_id', 'issue_id'], issue_id=issue_ids)
+        cnxn, cols=['hotlist_id', 'issue_id'], issue_id=issue_ids,
+        left_joins=[('Hotlist ON hotlist_id = id', [])],
+        where=[('Hotlist.is_deleted = %s', [False])])
     for hotlist_id, issue_id in id_rows:
       retrieved_dict[issue_id].append(hotlist_id)
     return retrieved_dict
@@ -913,19 +924,21 @@ class FeaturesService(object):
     if not hotlist:
       raise NoSuchHotlistException()
 
-    self.hotlist2issue_tbl.Delete(cnxn, hotlist_id=hotlist_id, commit=False)
-    self.hotlist2user_tbl.Delete(cnxn, hotlist_id=hotlist_id, commit=False)
-    self.hotlist_tbl.Delete(cnxn, id=hotlist_id, commit=commit)
+    delta = {'is_deleted': True}
+    self.hotlist_tbl.Update(cnxn, delta, id=hotlist_id)
 
     self.hotlist_2lc.InvalidateKeys(cnxn, [hotlist_id])
     self.hotlist_user_to_ids.InvalidateKeys(cnxn, hotlist.owner_ids)
     self.hotlist_user_to_ids.InvalidateKeys(cnxn, hotlist.editor_ids)
     if not hotlist.owner_ids:  # Should never happen.
-      logging.warn('Deleting unowned Hotlist: id:%r, name:%r',
+      logging.warn('Soft-deleting unowned Hotlist: id:%r, name:%r',
         hotlist_id, hotlist.name)
     for owner_id in hotlist.owner_ids:
       self.hotlist_names_owner_to_ids.InvalidateKeys(cnxn,
           (hotlist.name, owner_id))
+
+    # TODO(CL): Is this a good idea after deleting hotlists?
+    self.InvalidateMemcacheForEntireProject(project_id)
 
 
 class HotlistAlreadyExists(Exception):
