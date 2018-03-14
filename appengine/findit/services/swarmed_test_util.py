@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 """Functions for operating on tests run in swarming."""
 
+import json
 import logging
 
 from common.findit_http_client import FinditHttpClient
@@ -17,8 +18,9 @@ _FINDIT_HTTP_CLIENT = FinditHttpClient()
 def GetSwarmingTaskFailureLog(outputs_ref, http_client):
   """Downloads failure log from isolated server."""
   isolated_data = swarming_util.GenerateIsolatedData(outputs_ref)
-  return isolate.DownloadFileFromIsolatedServer(isolated_data, http_client,
-                                                'output.json')
+  file_content, error = isolate.DownloadFileFromIsolatedServer(
+      isolated_data, http_client, 'output.json')
+  return json.loads(file_content) if file_content else None, error
 
 
 def GetIsolatedOutputForTask(task_id, http_client):
@@ -77,7 +79,7 @@ def RetrieveShardedTestResultsFromIsolatedServer(list_isolated_data,
         isolated_data, http_client, 'output.json')
     if not test_result_log:
       return None
-    shard_results.append(test_result_log)
+    shard_results.append(json.loads(test_result_log))
 
   if not shard_results:
     return []

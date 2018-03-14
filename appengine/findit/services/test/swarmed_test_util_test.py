@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import json
 import mock
 
 from dto.test_location import TestLocation
@@ -39,7 +40,11 @@ class SwarmedTestUtilTest(wf_testcase.WaterfallTestCase):
         swarmed_test_util.GetTestLocation('task', test_name))
 
   @mock.patch.object(
-      isolate, 'DownloadFileFromIsolatedServer', return_value=('content', None))
+      isolate,
+      'DownloadFileFromIsolatedServer',
+      return_value=(json.dumps({
+          'all_tests': ['test1']
+      }), None))
   def testGetSwarmingTaskFailureLog(self, _):
     outputs_ref = {
         'isolatedserver': 'isolated_server',
@@ -50,7 +55,7 @@ class SwarmedTestUtilTest(wf_testcase.WaterfallTestCase):
     result, error = swarmed_test_util.GetSwarmingTaskFailureLog(
         outputs_ref, None)
 
-    self.assertEqual('content', result)
+    self.assertEqual({'all_tests': ['test1']}, result)
     self.assertIsNone(error)
 
   @mock.patch.object(
@@ -124,7 +129,7 @@ class SwarmedTestUtilTest(wf_testcase.WaterfallTestCase):
         'isolatedserver': 'isolated_server'
     }]
 
-    mock_data.side_effect = [({
+    mock_data.side_effect = [(json.dumps({
         'all_tests': ['test1', 'test2'],
         'per_iteration_data': [{
             'test1': [{
@@ -133,7 +138,7 @@ class SwarmedTestUtilTest(wf_testcase.WaterfallTestCase):
                 'status': 'SUCCESS'
             }]
         }]
-    }, 200), ({
+    }), 200), (json.dumps({
         'all_tests': ['test1', 'test2'],
         'per_iteration_data': [{
             'test2': [{
@@ -142,7 +147,7 @@ class SwarmedTestUtilTest(wf_testcase.WaterfallTestCase):
                 'status': 'SUCCESS'
             }]
         }]
-    }, 200)]
+    }), 200)]
     result = swarmed_test_util.RetrieveShardedTestResultsFromIsolatedServer(
         isolated_data, None)
     expected_result = {
@@ -172,13 +177,14 @@ class SwarmedTestUtilTest(wf_testcase.WaterfallTestCase):
         'namespace': 'default-gzip',
         'isolatedserver': 'isolated_server'
     }]
-    data = {'all_tests': ['test'], 'per_iteration_data': []}
-    mock_data.return_value = (data, 200)
+    data_json = {'all_tests': ['test'], 'per_iteration_data': []}
+    data_str = json.dumps(data_json)
+    mock_data.return_value = (data_str, 200)
 
     result = swarmed_test_util.RetrieveShardedTestResultsFromIsolatedServer(
         isolated_data, None)
 
-    self.assertEqual(data, result)
+    self.assertEqual(data_json, result)
 
   @mock.patch.object(gtest, 'IsTestResultsInExpectedFormat', return_value=True)
   @mock.patch.object(isolate, 'DownloadFileFromIsolatedServer')
