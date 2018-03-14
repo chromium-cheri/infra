@@ -16,6 +16,24 @@
       "revId": "44540c99590d39b80bb2dc7e6b7de2f83c29a379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feed5bc0_0865a723",
+        "filename": "infra/services/lkgr_finder/config/chromium_cfg.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-03-14T10:55:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c7b2d6bf_55671305",
+      "revId": "44540c99590d39b80bb2dc7e6b7de2f83c29a379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
