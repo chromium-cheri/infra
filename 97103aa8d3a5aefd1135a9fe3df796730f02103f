@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35fdef78_cd8d6986",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-14T16:22:03Z",
+      "side": 1,
+      "message": "Since you are only retrieving the non-deleted rows, I don\u0027t think that you even need to list is_deleted in HOTLIST_COLS, so it would not be included in this tuple.",
+      "revId": "97103aa8d3a5aefd1135a9fe3df796730f02103f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a030f7f_a28b17e5",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-14T16:22:03Z",
+      "side": 1,
+      "message": "This looks OK.  Getting this list is not too performance critical and the DB does not have a huge number of these rows.",
+      "revId": "97103aa8d3a5aefd1135a9fe3df796730f02103f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73402e09_85b6e403",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-14T16:22:03Z",
+      "side": 1,
+      "message": "That looks OK.",
+      "revId": "97103aa8d3a5aefd1135a9fe3df796730f02103f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a1b3ed8_d81ad3b6",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-14T16:22:03Z",
+      "side": 1,
+      "message": "Yes, but a hotlist can include issues from multiple projects.  So, you would need to retrieve the issues, or at least query for their project IDs, and then invalidate each project.",
+      "revId": "97103aa8d3a5aefd1135a9fe3df796730f02103f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
