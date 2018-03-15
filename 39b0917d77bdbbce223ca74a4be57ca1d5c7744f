@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3100e97f_7f2d4001",
+        "filename": "appengine/findit/libs/deps/deps_parser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-15T23:19:29Z",
+      "side": 1,
+      "message": "Nit: in a separate line",
+      "range": {
+        "startLine": 120,
+        "startChar": 11,
+        "endLine": 120,
+        "endChar": 14
+      },
+      "revId": "39b0917d77bdbbce223ca74a4be57ca1d5c7744f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
