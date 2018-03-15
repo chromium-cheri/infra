@@ -22,6 +22,30 @@
       "revId": "52c98535c4919d77a13e6e03fe6a1f443072dcaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ee3ead_2eee094b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118354
+      },
+      "writtenOn": "2018-03-15T13:15:24Z",
+      "side": 1,
+      "message": "Okay, I played with this a bit, but it looks like it\u0027s going to require a lot of plumbing, for example supplying an AccountRules instance in addition to (or instead of) the RepoConfig instance to utility functions like postIssue.  I\u0027ll leave that to you if you\u0027re planning to get to it relatively soon.",
+      "parentUuid": "b22278aa_7ad1c7f7",
+      "range": {
+        "startLine": 73,
+        "startChar": 22,
+        "endLine": 73,
+        "endChar": 33
+      },
+      "revId": "52c98535c4919d77a13e6e03fe6a1f443072dcaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
