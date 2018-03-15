@@ -19,7 +19,6 @@ type RepoConfig struct { // These are expected to be hard-coded.
 	MilestoneNumber int32
 	StartingCommit  string
 	MonorailAPIURL  string // Only intended for release branches
-	MonorailProject string
 	// Do not use "AuditFailure" as a key in this map, it may cause a clash
 	// with the notification state for failed audits.
 	Rules         map[string]RuleSet
@@ -43,11 +42,18 @@ var RuleMap = map[string]*RepoConfig{
 		GerritURL:   "https://chromium-review.googlesource.com",
 		BranchName:  "master",
 		// No special meaning, ToT as of the time this line was added.
-		StartingCommit:  "bafa682dc0ce1dde367ba44f31f8ec1ad07e569e",
-		MonorailAPIURL:  "https://monorail-prod.appspot.com/_ah/api/monorail/v1",
-		MonorailProject: "chromium",
-		NotifierEmail:   "notifier@cr-audit-commits.appspotmail.com",
+		StartingCommit: "bafa682dc0ce1dde367ba44f31f8ec1ad07e569e",
+		MonorailAPIURL: "https://monorail-prod.appspot.com/_ah/api/monorail/v1",
+		NotifierEmail:  "notifier@cr-audit-commits.appspotmail.com",
 		Rules: map[string]RuleSet{
+			"autoroll-rules-skia": AccountRules{
+				Account: "skia-chromium-autoroll@skia-buildbots.google.com.iam.gserviceaccount.com",
+				Funcs: []RuleFunc{
+					OnlyModifiesDEPSFile,
+				},
+				MonorailProject:      "skia",
+				notificationFunction: fileBugForAutoRollViolation,
+			},
 			"findit-rules": AccountRules{
 				Account: "findit-for-me@appspot.gserviceaccount.com",
 				Funcs: []RuleFunc{
@@ -59,6 +65,7 @@ var RuleMap = map[string]*RepoConfig{
 					RevertOfCulprit,
 					OnlyCommitsOwnChange,
 				},
+				MonorailProject:      "chromium",
 				notificationFunction: fileBugForFinditViolation,
 			},
 			"release-bot-rules": AccountRules{
@@ -66,6 +73,7 @@ var RuleMap = map[string]*RepoConfig{
 				Funcs: []RuleFunc{
 					OnlyModifiesVersionFile,
 				},
+				MonorailProject:      "chromium",
 				notificationFunction: fileBugForReleaseBotViolation,
 			},
 		},
@@ -107,6 +115,7 @@ type RuleSet interface {
 type AccountRules struct {
 	Account              string
 	Funcs                []RuleFunc
+	MonorailProject      string
 	notificationFunction NotificationFunc
 }
 
