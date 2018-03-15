@@ -584,6 +584,14 @@ class PermissionsTest(unittest.TestCase):
     self.assertTrue(permissions.IsBanned(user, user_view))
     settings.banned_user_domains = orig_banned_user_domains
 
+  def testIsBanned_PlusAddressUser(self):
+    """We don't allow users who have + in their email address."""
+    user = user_pb2.User(email='user@example.com')
+    self.assertFalse(permissions.IsBanned(user, None))
+
+    user.email = 'user+shadystuff@example.com'
+    self.assertTrue(permissions.IsBanned(user, None))
+
   def testGetCustomPermissions(self):
     project = project_pb2.Project()
     self.assertListEqual([], permissions.GetCustomPermissions(project))
