@@ -21,6 +21,8 @@ import re
 import sys
 import googleapiclient
 
+from googleapiclient import discovery
+from googleapiclient import errors
 from google.cloud.storage import client, bucket, blob
 import ml_helpers
 from apiclient.discovery import build
@@ -29,7 +31,7 @@ from oauth2client.client import GoogleCredentials
 credentials = GoogleCredentials.get_application_default()
 
 # This must be identical with settings.spam_feature_hashes.
-COMPONENT_FEATURE_HASHES = 500
+COMPONENT_FEATURE_HASHES = 5000
 
 MODEL_NAME = 'component'
 
@@ -41,7 +43,8 @@ def Predict(args):
     content = f.read()
 
   instance = ml_helpers.GenerateFeaturesRaw([content],
-    COMPONENT_FEATURE_HASHES)
+                                            COMPONENT_FEATURE_HASHES,
+                                            getTopWords(args.project))
 
   project_ID = 'projects/%s' % args.project
   full_model_name = '%s/models/%s' % (project_ID, MODEL_NAME)
@@ -75,6 +78,28 @@ def Predict(args):
   except googleapiclient.errors.HttpError, err:
     print('There was an error. Check the details:')
     print(err._get_reason())
+
+
+def getTopWords(project_id):
+  storage = discovery.build('storage', 'v1', credentials=credentials)
+  objects = storage.objects()
+
+  project_bucket = project_id + '-mlengine'
+  request = objects.list(bucket=project_bucket, prefix='topwords.txt')
+  response = request.execute()
+
+  print(response)
+  if 'items' in response:
+    request = objects.get_media(bucket=project_bucket, object='topwords.txt')
+    response = request.execute()
+    top_list = response.split()
+    top_words = {}
+    print(top_list)
+    for i in range(len(top_list)):
+      top_words[top_list[i]] = i
+    print(top_words)
+  print("Done with if!")
+  return top_words
 
 
 def read_indexes(response, component_index):

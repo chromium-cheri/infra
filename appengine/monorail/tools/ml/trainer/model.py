@@ -35,6 +35,7 @@ def build_estimator(config, trainer_type, class_count):
   Returns:
     A LinearClassifier
   """
+  tf.logging.info("Building estimator")
   return tf.contrib.learn.DNNClassifier(
     config=config,
     feature_columns=(INPUT_COLUMNS[trainer_type]),
