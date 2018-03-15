@@ -46,7 +46,7 @@ class Issue(messages.Message):
   Summary, Status, Owner, CC, reporter, and opened_timestamp are hard
   fields that are always there.  All other metadata is stored as
   labels or custom fields.
-  Next available tag: 55.
+  Next available tag: 59.
   """
   # Globally unique issue ID.
   issue_id = messages.IntegerField(42)
@@ -136,6 +136,8 @@ class Issue(messages.Message):
   # assume_stale is used in RAM to ensure that a value saved to the DB was
   # loaded from the DB in the same request handler (not via the cache).
   assume_stale = messages.BooleanField(57, default=True)
+
+  milestones = messages.MessageField(Milestone, 58, repeated=True)
 
 
 class FieldID(messages.Enum):

@@ -501,7 +501,8 @@ class IssueServiceTest(unittest.TestCase):
     self.mox.VerifyAll()
     self.assertEqual(locations, [(781, 1), (782, 11)])
 
-  def SetUpInsertIssue(self, label_rows=None, store_label=False):
+  def SetUpInsertIssue(
+      self, label_rows=None, store_label=False, ms_row=None, av_rows=None):
     row = (789, 1, 1, 111L, 111L,
            self.now, 0, self.now, self.now, self.now, self.now,
            None, 0,
@@ -520,6 +521,7 @@ class IssueServiceTest(unittest.TestCase):
     self.SetUpUpdateIssuesCc()
     self.SetUpUpdateIssuesNotify()
     self.SetUpUpdateIssuesRelation()
+    self.SetUpCreateIssueMilestones(ms_row=ms_row, av_rows=av_rows)
     self.SetUpUpdateIssuesStoreSnapshots(store_label=label_rows or store_label)
 
   def SetUpInsertSpamIssue(self):
@@ -605,6 +607,16 @@ class IssueServiceTest(unittest.TestCase):
     self.services.issue.danglingrelation_tbl.InsertRows(
         self.cnxn, issue_svc.DANGLINGRELATION_COLS, dangling_relation_rows,
         ignore=True, commit=False)
+
+  def SetUpCreateIssueMilestones(self, ms_row=None, av_rows=None):
+    if ms_row:
+      (issue_id, name, rank) = ms_row
+      self.issue2milestones_tbl.InsertRow(
+          self.cnxn, issue_id=issue_id, name=name,
+          rank=rank, commit=False).AndReturn(1)
+      av_rows=av_rows or []
+      self.issue2approvalvalue_tbl.InsertRows(
+          self.cnxn, issue_svc.ISSUE2APPROVALVALUE_COLS, av_rows, commit=False)
 
   def SetUpUpdateIssuesStoreSnapshots(self, store_label, replace_now=None,
                                       found_id=None, project_id=789,
