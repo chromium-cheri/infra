@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28b0532d_9d22bd53",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-15T18:22:11Z",
+      "side": 1,
+      "message": "Will this also be true for flake analysis?",
+      "range": {
+        "startLine": 95,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 43
+      },
+      "revId": "208605d70bbb53953bc4b95d2f1f6399596b9f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
