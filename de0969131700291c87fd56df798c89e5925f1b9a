@@ -22,6 +22,30 @@
       "revId": "de0969131700291c87fd56df798c89e5925f1b9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3380aef7_f651675e",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-15T20:33:40Z",
+      "side": 1,
+      "message": "From my understanding, yes. try_job_result is a future so it\u0027s fields can\u0027t be extracted directly by the calling code that is responsible for running the tryjob, so the extraction has to be wrapped in a pipeline",
+      "parentUuid": "1186fef8_43e0cec7",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "de0969131700291c87fd56df798c89e5925f1b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
