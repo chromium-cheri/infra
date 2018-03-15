@@ -46,6 +46,30 @@
       "revId": "de0969131700291c87fd56df798c89e5925f1b9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "438aebda_bedcc9f5",
+        "filename": "appengine/findit/pipelines/flake_failure/get_isolate_sha_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-15T21:48:37Z",
+      "side": 1,
+      "message": "I have a similar question. If we do need a pipeline for this sort of stuff, we should wrap it up in something like extract futures pipeline.\n\nstgao@ will probably have some ideas on this since he designed the new pipeline abstraction \u0026 structured objects. Any advice on this Shuotao?",
+      "parentUuid": "3380aef7_f651675e",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "de0969131700291c87fd56df798c89e5925f1b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
