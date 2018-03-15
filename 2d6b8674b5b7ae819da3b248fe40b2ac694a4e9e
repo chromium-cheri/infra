@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2204d738_349a5423",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-03-15T21:16:24Z",
+      "side": 1,
+      "message": "THis should not corrupt the DB.\nIf two people get the same generated issue_id there should be a 500 error on one of the Issue table insert and the commit will not proceed.\n\nIf two people get the same milstone_id, there should be a 500 error on one of the issue2milestone_tbl inserts and the commit will not proceed.",
+      "revId": "2d6b8674b5b7ae819da3b248fe40b2ac694a4e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
