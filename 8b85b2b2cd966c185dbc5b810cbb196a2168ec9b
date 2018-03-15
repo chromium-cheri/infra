@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e2506ab_3d656253",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-15T16:16:26Z",
+      "side": 1,
+      "message": "I just remembered that you can do: DROP TABLE IF EXISTS ...",
+      "revId": "8b85b2b2cd966c185dbc5b810cbb196a2168ec9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
