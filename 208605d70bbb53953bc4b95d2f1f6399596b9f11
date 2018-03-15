@@ -22,6 +22,30 @@
       "revId": "208605d70bbb53953bc4b95d2f1f6399596b9f11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9952b0b1_58cbf354",
+        "filename": "appengine/findit/services/event_reporting.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-15T18:28:40Z",
+      "side": 1,
+      "message": "Yes, event reporting always happens at the end of an analysis.",
+      "parentUuid": "28b0532d_9d22bd53",
+      "range": {
+        "startLine": 95,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 43
+      },
+      "revId": "208605d70bbb53953bc4b95d2f1f6399596b9f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
