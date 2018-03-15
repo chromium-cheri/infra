@@ -16,6 +16,24 @@
       "revId": "7861cf195b3a457fb4d007f177145c0abcc8d078",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7637189a_0152de87",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-15T01:00:21Z",
+      "side": 1,
+      "message": "Done - is that because ConfigService caches things in memory as well as memcached? So as a rule there should only be one instance in the app at any given time?",
+      "parentUuid": "ad6f388b_457fe22e",
+      "revId": "7861cf195b3a457fb4d007f177145c0abcc8d078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
