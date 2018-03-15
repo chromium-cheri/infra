@@ -34,6 +34,24 @@
       "revId": "7861cf195b3a457fb4d007f177145c0abcc8d078",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cbdbc95_c18c1566",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-15T17:33:17Z",
+      "side": 1,
+      "message": "Yeah.  I suppose it should be a singleton class.  There is probably some canonical way to express singleton-ness in python.",
+      "parentUuid": "7637189a_0152de87",
+      "revId": "7861cf195b3a457fb4d007f177145c0abcc8d078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
