@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55741eec_9e210187",
+        "filename": "go/src/infra/appengine/test-results/model/aggregate_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-03-15T01:30:27Z",
+      "side": 1,
+      "message": "Nit: delete",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 4
+      },
+      "revId": "4d1a41ffb0fbb40817b5b6227b33a437fe1a2d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
