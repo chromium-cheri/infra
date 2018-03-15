@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e21d9779_8311903a",
+        "filename": "appengine/predator/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2018-03-15T16:30:25Z",
+      "side": 1,
+      "message": "This can be removed, as well as the TODO below.",
+      "revId": "c31ff0e4381e9156f6606c2370d504b47cb5742d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5952065_f68dc000",
         "filename": "appengine/predator/README.md",
         "patchSetId": 3
