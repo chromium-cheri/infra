@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5952065_f68dc000",
+        "filename": "appengine/predator/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-15T15:32:00Z",
+      "side": 1,
+      "message": "remove as already done?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 305
+      },
+      "revId": "c31ff0e4381e9156f6606c2370d504b47cb5742d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d39815c_aacd73c4",
+        "filename": "appengine/predator/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-15T15:32:00Z",
+      "side": 1,
+      "message": "some more notes on how to handle requests from different clients? where is the entry point of an analysis, etc.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "c31ff0e4381e9156f6606c2370d504b47cb5742d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
