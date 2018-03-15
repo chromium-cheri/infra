@@ -22,6 +22,30 @@
       "revId": "39b0917d77bdbbce223ca74a4be57ca1d5c7744f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eee0c44_10803b94",
+        "filename": "appengine/findit/libs/deps/deps_parser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-03-15T23:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3100e97f_7f2d4001",
+      "range": {
+        "startLine": 120,
+        "startChar": 11,
+        "endLine": 120,
+        "endChar": 14
+      },
+      "revId": "39b0917d77bdbbce223ca74a4be57ca1d5c7744f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
