@@ -24,7 +24,7 @@ from google.cloud.storage import blob, bucket, client
 import trainer.dataset
 import trainer.model
 import trainer.ml_helpers
-
+import trainer.top_words
 
 def generate_experiment_fn(**experiment_args):
   """Create an experiment function.
@@ -59,8 +59,9 @@ def generate_experiment_fn(**experiment_args):
       X, y = trainer.ml_helpers.transform_spam_csv_to_features(
           training_data)
     else:
+      top_list = trainer.top_words.make_top_words_list()
       X, y, index_to_component = trainer.ml_helpers \
-          .transform_component_csv_to_features(training_data)
+          .transform_component_csv_to_features(training_data, top_list)
 
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2,
       random_state=42)
@@ -89,6 +90,7 @@ def generate_experiment_fn(**experiment_args):
                                     class_count=len(set(y))),
       train_input_fn=train_input_fn,
       eval_input_fn=eval_input_fn,
+      #checkpoint_and_export=True,
       **experiment_args
     )
   return _experiment_fn

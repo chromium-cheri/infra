@@ -29,7 +29,42 @@ DELIMITERS = ['\s', '\,', '\.', '\?', '!', '\:', '\(', '\)']
 # Must be identical to settings.spam_feature_hashes.
 SPAM_FEATURE_HASHES = 500
 # Must be identical to settings.component_feature_hashes.
-COMPONENT_FEATURE_HASHES = 500
+COMPONENT_FEATURE_HASHES = 5000
+
+
+def _HashFeaturesC(content, num_features, top):
+  """
+    Feature hashing is a fast and compact way to turn a string of text into a
+    vector of feature values for classification and training.
+    See also: https://en.wikipedia.org/wiki/Feature_hashing
+    This is a simple implementation that doesn't try to minimize collisions
+    or anything else fancy.
+  """
+
+  features = [0] * num_features
+  for blob in content:
+    words = re.split('|'.join(DELIMITERS), blob)
+    for word in words:
+      if word in top:
+        features[top[word]] += 1
+
+  return features
+
+
+def GenerateFeaturesRawC(content, num_hashes, top):
+  """Generates a vector of features for a given issue or comment.
+
+  Args:
+    content: The content of the issue's description and comments.
+    num_hashes: The number of feature hashes to generate.
+  """
+  # If we've been passed real unicode strings, convert them to just bytestrings.
+  for idx, value in enumerate(content):
+    if isinstance(value, unicode):
+      content[idx] = value.encode('utf-8')
+
+  return { 'word_hashes': _HashFeaturesC(content, num_hashes, top)}
+
 
 
 def _HashFeatures(content, num_features):
@@ -82,10 +117,12 @@ def transform_spam_csv_to_features(csv_training_data):
   return X, y
 
 
-def transform_component_csv_to_features(csv_training_data):
+def transform_component_csv_to_features(csv_training_data, top_list):
   X = []
   y = []
-
+  top = {}
+  for i in range(len(top_list)):
+    top[top_list[i]] = i
   component_to_index = {}
   index_to_component = {}
   component_index = 0
@@ -98,7 +135,7 @@ def transform_component_csv_to_features(csv_training_data):
       index_to_component[component_index] = component
       component_index += 1
 
-    X.append(GenerateFeaturesRaw([str(content)], COMPONENT_FEATURE_HASHES))
+    X.append(GenerateFeaturesRawC([content], COMPONENT_FEATURE_HASHES, top))
     y.append(component_to_index[component])
 
   return X, y, index_to_component
