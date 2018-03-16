@@ -25,6 +25,98 @@
     },
     {
       "key": {
+        "uuid": "cb74e05a_6074d49d",
+        "filename": "appengine/findit/dto/swarming_task_request.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-16T21:26:11Z",
+      "side": 1,
+      "message": "nit: separate words with underscore.",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "8e582373b865fd00d3474577638de4678ce70a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66a2f28e_1acb9ec5",
+        "filename": "appengine/findit/dto/swarming_task_request.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-16T21:26:11Z",
+      "side": 1,
+      "message": "add comment",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "8e582373b865fd00d3474577638de4678ce70a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a0fcf48_eeb2f702",
+        "filename": "appengine/findit/dto/swarming_task_request.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-16T21:26:11Z",
+      "side": 1,
+      "message": "store as int or convert it to a datetime?",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 13
+      },
+      "revId": "8e582373b865fd00d3474577638de4678ce70a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7002ae5e_36507d70",
+        "filename": "appengine/findit/dto/swarming_task_request.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-16T21:26:11Z",
+      "side": 1,
+      "message": "store as int or convert to timedelta?",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "8e582373b865fd00d3474577638de4678ce70a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d8ecff5_4460aeac",
         "filename": "appengine/findit/dto/swarming_task_request.py",
         "patchSetId": 1
