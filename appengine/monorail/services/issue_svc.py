@@ -105,6 +105,10 @@ ISSUESNAPSHOT_COLS = ['id', 'issue_id', 'shard', 'project_id', 'local_id',
 ISSUESNAPSHOT2CC_COLS = ['issuesnapshot_id', 'cc_id']
 ISSUESNAPSHOT2COMPONENT_COLS = ['issuesnapshot_id', 'component_id']
 ISSUESNAPSHOT2LABEL_COLS = ['issuesnapshot_id', 'label_id']
+ISSUE2MILESTONE_COLS = ['id', 'issue_id', 'name', 'rank']
+ISSUE2APPROVALVALUE_COLS = ['issue_id', 'approval_id', 'milestone_id',
+                            'status', 'setter_id', 'set_on']
+ISSUEAPPROVAL2APPROVERS_COLS = ['issue_id', 'approval_id', 'approver_id']
 
 CHUNK_SIZE = 1000
 
@@ -219,7 +223,7 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
   def _DeserializeIssues(
       self, cnxn, issue_rows, summary_rows, label_rows, component_rows,
       cc_rows, notify_rows, fieldvalue_rows, relation_rows,
-      dangling_relation_rows):
+      dangling_relation_rows, milestone_rows, approvalvalue_rows):
     """Convert the given DB rows into a dict of Issue PBs."""
     results_dict = {}
     for issue_row in issue_rows:
@@ -262,6 +266,16 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
     for fv_row in fieldvalue_rows:
       fv, issue_id = self._UnpackFieldValue(fv_row)
       results_dict[issue_id].field_values.append(fv)
+
+    milestone_avs_dict = collections.defaultdict(list)
+    for av_row in approvalvalue_rows:
+      av, issue_id, ms_id = self._UnpackApprovalValue(av_row)
+      milestone_avs_dict[ms_id, issue_id].append(av)
+
+    for ms_row in milestone_rows:
+      ms, issue_id = self._UnpackMilestone(ms_row)
+      ms.approval_values = milestone_avs_dict[ms.milestone_id, issue_id]
+      results_dict[issue_id].milestones.append(ms)
 
     for issue_id, dst_issue_id, kind, rank in relation_rows:
       src_issue = results_dict.get(issue_id)
@@ -318,6 +332,10 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
     fieldvalue_rows = self.issue_service.issue2fieldvalue_tbl.Select(
         cnxn, cols=ISSUE2FIELDVALUE_COLS, shard_id=shard_id,
         issue_id=issue_ids)
+    milestone_rows = self.issue_service.issue2milestone_tbl.Select(
+        cnxn, cols=ISSUE2MILESTONE_COLS, issue_id=issue_ids)
+    approvalvalue_rows = self.issue_service.issue2approvalvalue_tbl.Select(
+        cnxn, cols=ISSUE2APPROVALVALUE_COLS, issue_id=issue_ids)
     if issue_ids:
       ph = sql.PlaceHolders(issue_ids)
       blocked_on_rows = self.issue_service.issuerelation_tbl.Select(
@@ -342,7 +360,8 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
 
     issue_dict = self._DeserializeIssues(
         cnxn, issue_rows, summary_rows, label_rows, component_rows, cc_rows,
-        notify_rows, fieldvalue_rows, relation_rows, dangling_relation_rows)
+        notify_rows, fieldvalue_rows, relation_rows, dangling_relation_rows,
+        milestone_rows, approvalvalue_rows)
     logging.info('IssueTwoLevelCache.FetchItems returning: %r', issue_dict)
     return issue_dict
 
