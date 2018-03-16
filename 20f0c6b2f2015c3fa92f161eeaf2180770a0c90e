@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e2649bb8_0d703a6b",
+        "filename": "appengine/findit/common/monitoring.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-16T20:26:04Z",
+      "side": 1,
+      "message": "As I understand it, analysis durations are only recorded when the analysis finishes. What I want to find out if any ongoing analysis is taking forever.",
+      "parentUuid": "2df1e5cc_282a617d",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "20f0c6b2f2015c3fa92f161eeaf2180770a0c90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2784ea57_d9e541a6",
         "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2018-03-15T21:37:57Z",
       "side": 1,
       "message": "I actually don\u0027t understand how this could work. There is nothing to identify this pipeline or analysis, right?",
+      "revId": "20f0c6b2f2015c3fa92f161eeaf2180770a0c90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "256bd979_c79b00f5",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-16T20:26:04Z",
+      "side": 1,
+      "message": "That\u0027s right. For the purposes of the metric we only care for the time the pipeline has been waiting for, each point is anonymous so we\u0027ll have several increasing points for the same pipeline. Since we are only making sure that the maximum value does not exceed certain threshold, this should be fine.",
+      "parentUuid": "2784ea57_d9e541a6",
       "revId": "20f0c6b2f2015c3fa92f161eeaf2180770a0c90e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
