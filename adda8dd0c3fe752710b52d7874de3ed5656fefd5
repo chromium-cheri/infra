@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea67f632_5c3a074c",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-16T16:56:04Z",
+      "side": 1,
+      "message": "Yeah, the dependencies here are getting tricky.  How about this proposal?\n+ All snapshot storing code moves to chart_svc.py\n+ IssueService and FeatureService constructors take a ChartService object and store it.  FeatureService will also need an IssueService.\n+ InsertIssue() and UpdateIssues() will need to call self.chart_service.StoreIssueSnapshots().\n+ UpdateHotlist() will call IssueService to retrieve issues and call ChartService to store the snapshots.\n\nOr, here\u0027s another proposal:\n+ All snapshot storing code moves to chart_svc.py.  No additional dependencies between services.\n+ WorkEnvironment calls StoreIssueSnapshot() after each call to mutation methods in other services.\n+ Servlets and API handlers need to go through WorkEnvironment, which is a refactoring that is only about 20% completed so far.",
+      "revId": "adda8dd0c3fe752710b52d7874de3ed5656fefd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
