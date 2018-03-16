@@ -1,0 +1,86 @@
+# Copyright 2018 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+from common.findit_http_client import FinditHttpClient
+from libs import analysis_status
+from model.wf_swarming_task import WfSwarmingTask
+from services import monitoring
+from services import swarming
+from waterfall import waterfall_config
+
+
+def _NeedANewSwarmingTask(master_name, builder_name, build_number, step_name,
+                          force):
+  """Checks if a WfSwarmingTask for the given params exists, or creates it."""
+  swarming_task = WfSwarmingTask.Get(master_name, builder_name, build_number,
+                                     step_name)
+
+  if not swarming_task:
+    swarming_task = WfSwarmingTask.Create(master_name, builder_name,
+                                          build_number, step_name)
+    swarming_task.status = analysis_status.PENDING
+    swarming_task.put()
+    return True, swarming_task
+
+  if force:
+    swarming_task.Reset()
+    swarming_task.put()
+    return True, swarming_task
+
+  # TODO(http://crbug.com/585676): Rerun the Swarming task if it runs into
+  # unexpected infra errors.
+  return False, swarming_task
+
+
+def CreateNewSwarmingTaskRequest(runner_id, ref_task_id, ref_request,
+                                 master_name, builder_name, build_number,
+                                 step_name, tests, iterations):
+  new_request = swarming.CreateNewSwarmingTaskRequest(
+      runner_id, ref_task_id, ref_request, master_name, builder_name,
+      build_number, step_name, tests, iterations)
+
+  # Add additional tags.
+  new_request.tags.append('purpose:identify-flake')
+  return new_request
+
+
+def TriggerSwarmingTask(runner_id,
+                        master_name,
+                        builder_name,
+                        build_number,
+                        step_name,
+                        base_tests,
+                        iterations_to_rerun=None,
+                        force=False):
+  """Triggers a swarming rerun for the given tests in a given build."""
+  need_new_task, swarming_task = _NeedANewSwarmingTask(
+      master_name, builder_name, build_number, step_name, force)
+  if not need_new_task:
+    return swarming.GetSwarmingTaskId(swarming_task.key.urlsafe()), None
+
+  assert base_tests, 'No tests to trigger swarming task for.'
+  http_client = FinditHttpClient()
+
+  # 1. Retrieve Swarming task parameters from a given Swarming task id.
+  ref_task_id, ref_request = swarming.GetReferredSwarmingTaskRequestInfo(
+      master_name, builder_name, build_number, step_name, http_client)
+
+  # 2. Update/Overwrite parameters for the re-run.
+  iterations_to_rerun = (
+      iterations_to_rerun or
+      waterfall_config.GetSwarmingSettings().get('iterations_to_rerun'))
+  new_request = CreateNewSwarmingTaskRequest(
+      runner_id, ref_task_id, ref_request, master_name, builder_name,
+      build_number, step_name, base_tests, iterations_to_rerun)
+
+  # 3. Trigger a new Swarming task to re-run the failed tests.
+  task_id, error = swarming.TriggerSwarmingTask(new_request, http_client)
+
+  # 4. Update swarming task.
+  swarming_task.task_id = task_id
+  swarming_task.put()
+
+  monitoring.OnSwarmingTaskStatusChange('trigger', 'identify-flake')
+
+  return task_id, error

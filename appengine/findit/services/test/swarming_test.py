@@ -2,11 +2,19 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from datetime import datetime
+import json
 import mock
+import time
 
+from common.waterfall import pubsub_callback
+from gae_libs import token
 from infra_api_clients.swarming import swarming_util
 from infra_api_clients.swarming.swarming_task_data import SwarmingTaskData
 from infra_api_clients.swarming.swarming_task_request import SwarmingTaskRequest
+from libs import analysis_status
+from libs import time_util
+from model.wf_swarming_task import WfSwarmingTask
 from services import swarming
 from services.parameters import TestFailedSteps
 from waterfall import waterfall_config
@@ -59,6 +67,57 @@ _SAMPLE_BUILD_STEP_DATA = [{
         'isolated': 'isolatedhashunittests1'
     }
 }]
+
+_REF_REQUEST = {
+    'expiration_secs': 3600,
+    'name': 'ref_task_request',
+    'parent_task_id': 'pti',
+    'priority': 25,
+    'properties': {
+        'command':
+            'cmd',
+        'dimensions': [{
+            'key': 'k',
+            'value': 'v'
+        }],
+        'env': [
+            {
+                'key': 'a',
+                'value': '1'
+            },
+            {
+                'key': 'GTEST_SHARD_INDEX',
+                'value': '1'
+            },
+            {
+                'key': 'GTEST_TOTAL_SHARDS',
+                'value': '5'
+            },
+        ],
+        'execution_timeout_secs':
+            3600,
+        'extra_args': [
+            '--flag=value',
+            '--gtest_filter=d.f',
+            '--test-launcher-filter-file=path/to/filter/file',
+        ],
+        'grace_period_secs':
+            30,
+        'idempotent':
+            True,
+        'inputs_ref': {
+            'a': 1
+        },
+        'io_timeout_secs':
+            1200,
+    },
+    'tags': ['master:%s' % 'b',
+             'buildername:%s' % 'b', 'name:a_tests'],
+    'user': 'user',
+    'pubsub_topic': None,
+    'pubsub_auth_token': None,
+    'pubsub_userdata': None,
+}
 
 
 class SwarmingTest(wf_testcase.WaterfallTestCase):
@@ -374,6 +433,247 @@ class SwarmingTest(wf_testcase.WaterfallTestCase):
     self.assertEqual({},
                      swarming.GetIsolatedDataForFailedStepsInABuild(
                          'm', 'b', 1, [], None))
+
+  def testGetSwarmingTaskId(self):
+    swarming_task = WfSwarmingTask.Create('m', 'b', 123, 's')
+    swarming_task.task_id = 'task_id'
+    swarming_task.put()
+
+    self.assertEqual('task_id',
+                     swarming.GetSwarmingTaskId(swarming_task.key.urlsafe()))
+
+  def testGetSwarmingTaskIdNoTask(self):
+    swarming_task = WfSwarmingTask.Create('m', 'b', 200, 's')
+    swarming_task.put()
+    key = swarming_task.key.urlsafe()
+    swarming_task.key.delete()
+    with self.assertRaises(Exception):
+      swarming.GetSwarmingTaskId(key)
+
+  @mock.patch.object(
+      waterfall_config,
+      'GetSwarmingSettings',
+      return_value={
+          'get_swarming_task_id_wait_seconds': 0,
+          'get_swarming_task_id_timeout_seconds': -1
+      })
+  def testGetSwarmingTaskIdTimeOut(self, _):
+    swarming_task = WfSwarmingTask.Create('m', 'b', 123, 's')
+    swarming_task.put()
+    with self.assertRaises(Exception):
+      swarming.GetSwarmingTaskId(swarming_task.key.urlsafe())
+
+  def testWaitingForTheTaskId(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 1
+    step_name = 's'
+
+    swarming_task = WfSwarmingTask.Create(master_name, builder_name,
+                                          build_number, step_name)
+    swarming_task.status = analysis_status.PENDING
+    swarming_task.put()
+
+    def MockedSleep(*_):
+      swarming_task = WfSwarmingTask.Get(master_name, builder_name,
+                                         build_number, step_name)
+      self.assertEqual(analysis_status.PENDING, swarming_task.status)
+      swarming_task.status = analysis_status.RUNNING
+      swarming_task.task_id = 'task_id'
+      swarming_task.put()
+
+    self.mock(time, 'sleep', MockedSleep)
+
+    self.assertEqual('task_id',
+                     swarming.GetSwarmingTaskId(swarming_task.key.urlsafe()))
+
+  @mock.patch.object(
+      swarming,
+      'ListSwarmingTasksDataByTags',
+      return_value=[{
+          'task_id': 'task_id'
+      }])
+  @mock.patch.object(
+      swarming_util,
+      'GetSwarmingTaskRequest',
+      return_value=SwarmingTaskRequest.Deserialize(_REF_REQUEST))
+  def testGetReferredSwarmingTaskRequestInfo(self, *_):
+    task_id, ref_request = swarming.GetReferredSwarmingTaskRequestInfo(
+        'm', 'b', 123, 's', None)
+    self.assertEqual('task_id', task_id)
+    self.assertEqual(_REF_REQUEST, ref_request.Serialize())
+
+  @mock.patch.object(token, 'GenerateAuthToken', return_value='auth_token')
+  @mock.patch.object(
+      time_util, 'GetUTCNow', return_value=datetime(2018, 03, 15, 0, 0, 0))
+  @mock.patch.object(
+      pubsub_callback,
+      'GetSwarmingTopic',
+      return_value='projects/findit-for-me/topics/swarm')
+  def testCreateNewSwarmingTaskRequestFlake(self, *_):
+    ref_task_id = 'ref_task_id'
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 234
+    step_name = 'a_tests on platform'
+    tests = ['a.b', 'a.c']
+    iterations = 100
+    overridden_isolated_sha = 'overridden_sha'
+    hard_timeout_seconds = 10
+
+    ref_request = SwarmingTaskRequest.Deserialize(_REF_REQUEST)
+
+    new_request = swarming.CreateNewSwarmingTaskRequest(
+        'runner_id', ref_task_id, ref_request, master_name, builder_name,
+        build_number, step_name, tests, iterations, overridden_isolated_sha,
+        hard_timeout_seconds)
+
+    expected_new_request_json = {
+        'expiration_secs':
+            3600,
+        'name':
+            'findit/ref_task_id/ref_task_id/2018-03-15 00:00:00 000000',
+        'parent_task_id':
+            '',
+        'priority':
+            25,
+        'properties': {
+            'command':
+                'cmd',
+            'dimensions': [{
+                'key': 'k',
+                'value': 'v'
+            }],
+            'env': [{
+                'key': 'a',
+                'value': '1'
+            },],
+            'execution_timeout_secs':
+                10,
+            'extra_args': [
+                '--flag=value',
+                '--gtest_filter=a.b:a.c',
+                '--gtest_repeat=%d' % iterations,
+                '--test-launcher-retry-limit=0',
+                '--gtest_also_run_disabled_tests',
+            ],
+            'grace_period_secs':
+                30,
+            'idempotent':
+                False,
+            'inputs_ref': {
+                'a': 1,
+                'isolated': overridden_isolated_sha
+            },
+            'io_timeout_secs':
+                1200,
+        },
+        'tags': [
+            'ref_master:%s' % master_name,
+            'ref_buildername:%s' % builder_name,
+            'ref_buildnumber:%s' % build_number,
+            'ref_stepname:%s' % step_name,
+            'override_task_id:%s' % ref_task_id,
+            'ref_name:a_tests',
+        ],
+        'user':
+            '',
+        'pubsub_auth_token':
+            'auth_token',
+        'pubsub_topic':
+            'projects/findit-for-me/topics/swarm',
+        'pubsub_userdata':
+            json.dumps({
+                'Message-Type': 'SwarmingTaskStatusChange',
+                'Notification-Id': 'runner_id'
+            }),
+    }
+
+    self.assertEqual(expected_new_request_json, new_request.Serialize())
+
+  @mock.patch.object(token, 'GenerateAuthToken', return_value='auth_token')
+  @mock.patch.object(
+      time_util, 'GetUTCNow', return_value=datetime(2018, 03, 15, 0, 0, 0))
+  @mock.patch.object(
+      pubsub_callback,
+      'GetSwarmingTopic',
+      return_value='projects/findit-for-me/topics/swarm')
+  def testCreateNewSwarmingTaskRequest(self, *_):
+    ref_task_id = 'ref_task_id'
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 234
+    step_name = 'a_tests on platform'
+    tests = ['a.b', 'a.c']
+    iterations = 100
+
+    ref_request = SwarmingTaskRequest.Deserialize(_REF_REQUEST)
+
+    new_request = swarming.CreateNewSwarmingTaskRequest(
+        'runner_id', ref_task_id, ref_request, master_name, builder_name,
+        build_number, step_name, tests, iterations)
+
+    expected_new_request_json = {
+        'expiration_secs':
+            3600,
+        'name':
+            'findit/ref_task_id/ref_task_id/2018-03-15 00:00:00 000000',
+        'parent_task_id':
+            '',
+        'priority':
+            25,
+        'properties': {
+            'command':
+                'cmd',
+            'dimensions': [{
+                'key': 'k',
+                'value': 'v'
+            }],
+            'env': [{
+                'key': 'a',
+                'value': '1'
+            },],
+            'execution_timeout_secs':
+                3600,
+            'extra_args': [
+                '--flag=value',
+                '--gtest_filter=a.b:a.c',
+                '--gtest_repeat=%d' % iterations,
+                '--test-launcher-retry-limit=0',
+                '--gtest_also_run_disabled_tests',
+            ],
+            'grace_period_secs':
+                30,
+            'idempotent':
+                False,
+            'inputs_ref': {
+                'a': 1,
+            },
+            'io_timeout_secs':
+                1200,
+        },
+        'tags': [
+            'ref_master:%s' % master_name,
+            'ref_buildername:%s' % builder_name,
+            'ref_buildnumber:%s' % build_number,
+            'ref_stepname:%s' % step_name,
+            'ref_task_id:%s' % ref_task_id,
+            'ref_name:a_tests',
+        ],
+        'user':
+            '',
+        'pubsub_auth_token':
+            'auth_token',
+        'pubsub_topic':
+            'projects/findit-for-me/topics/swarm',
+        'pubsub_userdata':
+            json.dumps({
+                'Message-Type': 'SwarmingTaskStatusChange',
+                'Notification-Id': 'runner_id'
+            }),
+    }
+
+    self.assertEqual(expected_new_request_json, new_request.Serialize())
 
   @mock.patch.object(swarming, 'ListSwarmingTasksDataByTags', return_value=[])
   def testCanFindSwarmingTaskFromBuildForAStep(self, _):

@@ -5,15 +5,161 @@
 """
 
 from collections import defaultdict
+import copy
 import logging
+import time
 
+from google.appengine.ext import ndb
+
+from common.waterfall.pubsub_callback import MakeSwarmingPubsubCallback
 from infra_api_clients.swarming import swarming_util
 from infra_api_clients.swarming.swarming_task_request import SwarmingTaskRequest
+from libs import time_util
 from waterfall import waterfall_config
 
 
 def SwarmingHost():
   return waterfall_config.GetSwarmingSettings().get('server_host')
+
+
+def GetSwarmingTaskId(urlsafe_task_key):
+  """Gets swarming task id from SwarmingTask. Waits and polls if needed."""
+  swarming_settings = waterfall_config.GetSwarmingSettings()
+  wait_seconds = swarming_settings.get('get_swarming_task_id_wait_seconds')
+  timeout_seconds = swarming_settings.get(
+      'get_swarming_task_id_timeout_seconds')
+  deadline = time.time() + timeout_seconds
+
+  while time.time() < deadline:
+    swarming_task = ndb.Key(urlsafe=urlsafe_task_key).get()
+
+    if not swarming_task:
+      raise Exception('Swarming task was deleted unexpectedly!')
+
+    if swarming_task.task_id:
+      return swarming_task.task_id
+    # Wait for the existing pipeline to start the Swarming task.
+    time.sleep(wait_seconds)
+
+  raise Exception('Timed out waiting for task_id.')
+
+
+def GetReferredSwarmingTaskRequestInfo(master_name, builder_name, build_number,
+                                       step_name, http_client):
+  """Gets referred swarming task request.
+
+  Returns:
+    (ref_task_id, ref_request): Referred swarming task id and request.
+  """
+  swarming_task_items = ListSwarmingTasksDataByTags(
+      http_client, master_name, builder_name, build_number, step_name)
+
+  ref_task_id = swarming_task_items[0]['task_id']
+  ref_request = swarming_util.GetSwarmingTaskRequest(SwarmingHost(),
+                                                     ref_task_id, http_client)
+  return ref_task_id, ref_request
+
+
+def CreateNewSwarmingTaskRequest(runner_id,
+                                 ref_task_id,
+                                 ref_request,
+                                 master_name,
+                                 builder_name,
+                                 build_number,
+                                 step_name,
+                                 tests,
+                                 iterations,
+                                 overridden_isolated_sha=None,
+                                 hard_timeout_seconds=None):
+  """Returns a SwarmingTaskRequest instance to run the given tests only."""
+  # Make a copy of the referred request and drop or overwrite some fields.
+  new_request = copy.deepcopy(ref_request)
+  new_request.name = 'findit/ref_task_id/%s/%s' % (
+      ref_task_id, time_util.GetUTCNow().strftime('%Y-%m-%d %H:%M:%S %f'))
+  new_request.parent_task_id = ''
+  new_request.user = ''
+
+  if hard_timeout_seconds:
+    new_request.execution_timeout_secs = hard_timeout_seconds
+
+  if overridden_isolated_sha:
+    # A swarming task is being triggered at a specific revision and not
+    # necessarily a build number.
+    new_request.inputs_ref['isolated'] = overridden_isolated_sha
+
+  _pubsub_callback = MakeSwarmingPubsubCallback(runner_id)
+  new_request.pubsub_topic = _pubsub_callback.get('topic')
+  new_request.pubsub_auth_token = _pubsub_callback.get('auth_token')
+  new_request.pubsub_userdata = _pubsub_callback.get('user_data')
+
+  # To force a fresh re-run and ignore cached result of any equivalent run.
+  new_request.idempotent = False
+
+  # Set the gtest_filter to run the given tests only.
+  # Remove existing test filter first.
+  new_request.extra_args = [
+      a for a in new_request.extra_args
+      if (not a.startswith('--gtest_filter') and
+          not a.startswith('--test-launcher-filter-file'))
+  ]
+  new_request.extra_args.append('--gtest_filter=%s' % ':'.join(tests))
+
+  # On Android, --gtest_repeat is only supported for gtest, but not for other
+  # test types. E.g. instrumentation tests currently support it via
+  # --test-repeat.
+  #
+  # Here we blindly treat all tests on Android as gtest, and let other test
+  # types fail out, because it is hard to distinguish them programmatically
+  # while the majority is gtest.
+  #
+  # https://crbug.com/669632 tracks the effort to unify the command switches
+  # of the Android test runner that are used here.
+  new_request.extra_args.append('--gtest_repeat=%s' % iterations)
+
+  ref_os = swarming_util.GetTagValue(ref_request.tags, 'os') or ''
+  if ref_os.lower() == 'android':  # Workaround. pragma: no cover.
+    new_request.extra_args.append('--num_retries=0')
+  else:
+    new_request.extra_args.append('--test-launcher-retry-limit=0')
+
+  # Also rerun disabled tests. Scenario: the test was disabled before Findit
+  # runs any analysis. One possible case:
+  #   1. A gtest became flaky on CQ, but Findit was not automatically
+  #      triggered to run any analysis because:
+  #      * the test is not flaky enough
+  #      * chromium-try-flakes has filed/updated too many bugs
+  #   2. The test got disabled, but no culprit was identified.
+  #   3. Some developer starts the investigation and requests Findit to
+  #      analyze the flaky test.
+  #   4. Findit picks the latest Waterfall build of the matching configuration
+  #      for the CQ build in which the flaky test is found.
+  #   5. In the picked Waterfall build, the test is already disabled.
+  #
+  # Note: test runner on Android ignores this flag because it is not supported
+  # yet even though it exists.
+  new_request.extra_args.append('--gtest_also_run_disabled_tests')
+
+  # Remove the env setting for sharding.
+  sharding_settings = ['GTEST_SHARD_INDEX', 'GTEST_TOTAL_SHARDS']
+  new_request.env = [
+      e for e in new_request.env if e['key'] not in sharding_settings
+  ]
+
+  # Reset tags for searching and monitoring.
+  ref_name = swarming_util.GetTagValue(ref_request.tags, 'name')
+  new_request.tags = []
+  new_request.tags.append('ref_master:%s' % master_name)
+  new_request.tags.append('ref_buildername:%s' % builder_name)
+  new_request.tags.append('ref_buildnumber:%s' % build_number)
+
+  new_request.tags.append('ref_stepname:%s' % step_name)
+
+  task_id_tag = ('override_task_id:%s'
+                 if overridden_isolated_sha else 'ref_task_id:%s')
+  new_request.tags.append(task_id_tag % ref_task_id)
+  new_request.tags.append('ref_name:%s' % ref_name)
+
+  return new_request
 
 
 def TriggerSwarmingTask(request, http_client):
