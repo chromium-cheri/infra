@@ -1377,3 +1377,10 @@ CREATE TABLE IssueApproval2Approvers (
 
 ALTER TABLE Template2ApprovalValue MODIFY status ENUM (
   'needs_review', 'na', 'review_requested', 'started', 'need_info', 'approved', 'not_approved', 'not_set') DEFAULT 'not_set' NOT NULL;
+
+
+================================================================
+2018-03-16: Un-relax constraints on IssueSnapshots.
+
+ALTER TABLE IssueSnapshot DROP INDEX issue_id;
+ALTER TABLE IssueSnapshot ADD UNIQUE KEY (`issue_id`,`period_start`,`period_end`);

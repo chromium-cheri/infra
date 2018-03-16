@@ -1207,6 +1207,7 @@ class IssueService(object):
         issue.local_id, issue.reporter_id, owner_id, status_id, right_now,
         period_end, is_open)]
 
+      # TODO(CL): Test that replace=True works even with unique key
       ids = self.issuesnapshot_tbl.InsertRows(
           cnxn, ISSUESNAPSHOT_COLS[1:],
           issuesnapshot_rows,
