@@ -47,3 +47,9 @@ class MonitoringTest(wf_testcase.WaterfallTestCase):
         'builder_name': builder_name
     }
     mock_mo.assert_called_once_with(parameters)
+
+  @mock.patch.object(mo.swarming_tasks, 'increment')
+  def testOnSwarmingTaskStatusChange(self, mock_mo):
+    monitoring.OnSwarmingTaskStatusChange('operation', 'category')
+    parameters = {'operation': 'operation', 'category': 'category'}
+    mock_mo.assert_called_once_with(parameters)
