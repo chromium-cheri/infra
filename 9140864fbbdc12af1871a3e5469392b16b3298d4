@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6818bdd4_2c16c3ee",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-16T20:21:34Z",
+      "side": 1,
+      "message": "\"\"\"Gets the SwarmingTask from datastore, returns its task id. Waits and polls if needed.\"\"\"  (Or something.)",
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39855a0a_01ebcbb4",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-16T20:21:34Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ffea3f2_592ecefc",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-16T20:21:34Z",
+      "side": 1,
+      "message": "Timed out waiting for swarming_task entity to be created (or something like that).",
+      "range": {
+        "startLine": 44,
+        "startChar": 19,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdd7f13b_c4d33de8",
+        "filename": "appengine/findit/services/test/monitoring_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-16T20:21:34Z",
+      "side": 1,
+      "message": "Nit: change in this file to common_monitoring, and mock_mo to mock_increment",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 23
+      },
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26866eeb_79e8bc20",
+        "filename": "appengine/findit/services/test/swarming_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-16T20:21:34Z",
+      "side": 1,
+      "message": "Nit: could you explain what this function is intended to do? it seems to do more than a fake implementation of time.sleep",
+      "range": {
+        "startLine": 477,
+        "startChar": 8,
+        "endLine": 477,
+        "endChar": 19
+      },
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9ac7d5f_a1bc6b04",
+        "filename": "appengine/findit/services/test_failure/test/test_swarming_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-16T20:21:34Z",
+      "side": 1,
+      "message": "it\u0027s a little confusing that you are mocking A in the method to test A.\n\nIs it because we are testing test_swarming.A and mocking swarming.A?\n\nIf so, add a comment to explain.",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 54
+      },
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37829ca_3915c8d4",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-16T20:21:34Z",
+      "side": 1,
+      "message": "\"\"\"Checks if a WfSwarmingTask for the given params exists, or creates it.\"\"\"",
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ed61ae0_e5bc08d1",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-16T20:21:34Z",
+      "side": 1,
+      "message": "docstring.",
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a274777_24f070ca",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-16T20:21:34Z",
+      "side": 1,
+      "message": "assert base_tests, \"Message explaining what\u0027s wrong\"",
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
