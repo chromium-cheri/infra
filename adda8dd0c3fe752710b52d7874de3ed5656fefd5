@@ -34,6 +34,24 @@
       "revId": "adda8dd0c3fe752710b52d7874de3ed5656fefd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd480d58_482cdc5c",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-16T19:10:42Z",
+      "side": 1,
+      "message": "\u003e + UpdateHotlist() will call IssueService to retrieve issues and call ChartService to store the snapshots.\n\nDoes updating a hotlists\u0027s information require a new row in IssueSnapshots? I don\u0027t see any changes to any issues in that method.",
+      "parentUuid": "c260da03_31a764e1",
+      "revId": "adda8dd0c3fe752710b52d7874de3ed5656fefd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
