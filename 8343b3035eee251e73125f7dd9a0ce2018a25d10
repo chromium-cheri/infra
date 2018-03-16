@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b4989d6_3985744e",
+        "filename": "packages/dataflow/cq_attempts.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-16T18:19:35Z",
+      "side": 1,
+      "message": "nit: space before",
+      "range": {
+        "startLine": 142,
+        "startChar": 44,
+        "endLine": 142,
+        "endChar": 45
+      },
+      "revId": "8343b3035eee251e73125f7dd9a0ce2018a25d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
