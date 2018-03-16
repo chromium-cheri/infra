@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57a54158_196e9bb5",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-16T23:00:06Z",
+      "side": 1,
+      "message": "If you intend on using exceptions, I\u0027d suggest using one that\u0027s as specific as possible as it\u0027s good style.\n\nHere are a list of built-in exceptions: https://docs.python.org/2/library/exceptions.html#exception-hierarchy\n\nIf you don\u0027t find one, I\u0027d suggest subclassing an exception.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 64
+      },
+      "revId": "16c57ba0dbbb7615eb2ed33aa1a41b8573d5be84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f21987c2_676878a0",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-16T23:00:06Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "16c57ba0dbbb7615eb2ed33aa1a41b8573d5be84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "095c1cfa_cda7716f",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-16T23:00:06Z",
+      "side": 1,
+      "message": "Handle the case where swarming_task_items is [] or None?",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 49
+      },
+      "revId": "16c57ba0dbbb7615eb2ed33aa1a41b8573d5be84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b484400_65b49fb7",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-16T23:00:06Z",
+      "side": 1,
+      "message": "Can you document the large list of arguments coming in? As a caller, I\u0027d have no idea how to use this method (at least some of the more ambiguous ones like runner_id, ref_task_id and ref_request.",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 75
+      },
+      "revId": "16c57ba0dbbb7615eb2ed33aa1a41b8573d5be84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
