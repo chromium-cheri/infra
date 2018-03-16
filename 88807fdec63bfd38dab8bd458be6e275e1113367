@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "56337f94_c8deaaa8",
+        "filename": "appengine/monorail/proto/tracker_pb2.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-03-16T17:24:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25606fc5_5cd4b49e",
+      "revId": "88807fdec63bfd38dab8bd458be6e275e1113367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d27c51e4_31fb24c3",
         "filename": "appengine/monorail/services/issue_svc.py",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "88807fdec63bfd38dab8bd458be6e275e1113367",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "164521ac_0843f75d",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-03-16T17:24:06Z",
+      "side": 1,
+      "message": "Ack. Will do in next CL.",
+      "parentUuid": "d27c51e4_31fb24c3",
+      "revId": "88807fdec63bfd38dab8bd458be6e275e1113367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
