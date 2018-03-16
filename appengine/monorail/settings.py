@@ -354,7 +354,7 @@ spam_feature_hashes = 500
 
 # The number of hash buckets to use when vectorizing text from Issues and
 # Comments. This should be the same value that the model was trained with.
-component_feature_hashes = 500
+component_feature_hashes = 5000
 
 # The name of the spam model in ML Engine.
 spam_model_name = 'spam_only_words'
