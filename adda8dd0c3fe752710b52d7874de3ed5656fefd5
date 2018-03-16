@@ -52,6 +52,24 @@
       "revId": "adda8dd0c3fe752710b52d7874de3ed5656fefd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d583e923_27a21ba0",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-16T20:37:27Z",
+      "side": 1,
+      "message": "It is like adding a label or CC, except that Issue.modified is not changed either.  It does not change anything in the Issue row, but it adds or removes rows in a dependent table.  You\u0027ll need a new snapshot row with a new ID to associate all the dependent snapshot table rows with that new snapshot.",
+      "parentUuid": "bd480d58_482cdc5c",
+      "revId": "adda8dd0c3fe752710b52d7874de3ed5656fefd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
