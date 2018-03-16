@@ -163,6 +163,9 @@ class IssueTwoLevelCacheTest(unittest.TestCase):
     self.dangling_relation_rows = [
         (78901, 'codesite', 5001, 'blocking'),
         (78901, 'codesite', 5002, 'blockedon')]
+    self.milestone_rows = [(1, 78901, 'Canary', 1), (2, 78901, 'Stable', 11)]
+    self.approvalvalue_rows = [(21, 78901, 789, 'needs_review', None, None),
+                               (22, 78901, 789, 'not_set', None, None)]
 
   def tearDown(self):
     self.mox.UnsetStubs()
@@ -170,14 +173,15 @@ class IssueTwoLevelCacheTest(unittest.TestCase):
 
   def testDeserializeIssues_Empty(self):
     issue_dict = self.issue_2lc._DeserializeIssues(
-        self.cnxn, [], [], [], [], [], [], [], [], [])
+        self.cnxn, [], [], [], [], [], [], [], [], [], [], [])
     self.assertEqual({}, issue_dict)
 
   def testDeserializeIssues_Normal(self):
     issue_dict = self.issue_2lc._DeserializeIssues(
         self.cnxn, self.issue_rows, self.summary_rows, self.label_rows,
         self.component_rows, self.cc_rows, self.notify_rows,
-        self.fieldvalue_rows, self.relation_rows, self.dangling_relation_rows)
+        self.fieldvalue_rows, self.relation_rows, self.dangling_relation_rows,
+        self.milestone_rows, self.approvalvalue_rows)
     self.assertItemsEqual([78901], issue_dict.keys())
 
   def testDeserializeIssues_UnexpectedLabel(self):
@@ -189,7 +193,8 @@ class IssueTwoLevelCacheTest(unittest.TestCase):
       self.issue_2lc._DeserializeIssues,
       self.cnxn, self.issue_rows, self.summary_rows, unexpected_label_rows,
       self.component_rows, self.cc_rows, self.notify_rows,
-      self.fieldvalue_rows, self.relation_rows, self.dangling_relation_rows)
+      self.fieldvalue_rows, self.relation_rows, self.dangling_relation_rows,
+      self.milestone_rows, self.approvalvalue_rows)
 
   def testDeserializeIssues_UnexpectedIssueRelation(self):
     unexpected_relation_rows = [
@@ -201,7 +206,7 @@ class IssueTwoLevelCacheTest(unittest.TestCase):
       self.cnxn, self.issue_rows, self.summary_rows, self.label_rows,
       self.component_rows, self.cc_rows, self.notify_rows,
       self.fieldvalue_rows, unexpected_relation_rows,
-      self.dangling_relation_rows)
+      self.dangling_relation_rows, self.milestone_rows, self.approvalvalue_rows)
 
   def SetUpFetchItems(self, issue_ids):
     shard_id = None
@@ -226,6 +231,12 @@ class IssueTwoLevelCacheTest(unittest.TestCase):
     self.issue_service.issue2fieldvalue_tbl.Select(
         self.cnxn, cols=issue_svc.ISSUE2FIELDVALUE_COLS, shard_id=shard_id,
         issue_id=issue_ids).AndReturn(self.fieldvalue_rows)
+    self.issue_service.issue2milestone_tbl.Select(
+        self.cnxn, cols=issue_svc.ISSUE2MILESTONE_COLS,
+        issue_id=issue_ids).AndReturn(self.milestone_rows)
+    self.issue_service.issue2approvalvalue_tbl.Select(
+        self.cnxn, cols=issue_svc.ISSUE2APPROVALVALUE_COLS,
+        issue_id=issue_ids).AndReturn(self.approvalvalue_rows)
     self.issue_service.issuerelation_tbl.Select(
         self.cnxn, cols=issue_svc.ISSUERELATION_COLS,
         issue_id=issue_ids, kind='blockedon',
