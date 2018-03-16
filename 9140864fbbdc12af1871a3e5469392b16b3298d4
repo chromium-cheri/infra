@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bab4950a_8a50d858",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-16T21:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6818bdd4_2c16c3ee",
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39855a0a_01ebcbb4",
         "filename": "appengine/findit/services/swarming.py",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10d2c4f7_fe99253e",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-16T21:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39855a0a_01ebcbb4",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "0f40dca0_cee4154c",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-16T21:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ffea3f2_592ecefc",
+      "range": {
+        "startLine": 44,
+        "startChar": 19,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdd7f13b_c4d33de8",
         "filename": "appengine/findit/services/test/monitoring_test.py",
         "patchSetId": 1
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "7d538e36_8a226fcd",
+        "filename": "appengine/findit/services/test/monitoring_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-16T21:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdd7f13b_c4d33de8",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 23
+      },
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26866eeb_79e8bc20",
         "filename": "appengine/findit/services/test/swarming_test.py",
         "patchSetId": 1
@@ -99,6 +189,30 @@
       "writtenOn": "2018-03-16T20:21:34Z",
       "side": 1,
       "message": "Nit: could you explain what this function is intended to do? it seems to do more than a fake implementation of time.sleep",
+      "range": {
+        "startLine": 477,
+        "startChar": 8,
+        "endLine": 477,
+        "endChar": 19
+      },
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4eb3dad_59fa5c0f",
+        "filename": "appengine/findit/services/test/swarming_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-16T21:17:16Z",
+      "side": 1,
+      "message": "Right. This is a copy from trigger_swarming_task_pipeline_test, I use this mock to also change add the task_id field we need to the WfSwarmingTask entity to test the loop.",
+      "parentUuid": "26866eeb_79e8bc20",
       "range": {
         "startLine": 477,
         "startChar": 8,
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "f2c07051_a4cd9c98",
+        "filename": "appengine/findit/services/test_failure/test/test_swarming_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-16T21:17:16Z",
+      "side": 1,
+      "message": "Yes, the mocked function is in swarming.py. Changed the test name.",
+      "parentUuid": "d9ac7d5f_a1bc6b04",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 54
+      },
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c37829ca_3915c8d4",
         "filename": "appengine/findit/services/test_failure/test_swarming.py",
         "patchSetId": 1
@@ -148,6 +286,24 @@
       "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00118c92_70b3f752",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-16T21:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c37829ca_3915c8d4",
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -168,6 +324,24 @@
     },
     {
       "key": {
+        "uuid": "61ca482a_3c62b70f",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-16T21:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ed61ae0_e5bc08d1",
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a274777_24f070ca",
         "filename": "appengine/findit/services/test_failure/test_swarming.py",
         "patchSetId": 1
@@ -182,6 +356,24 @@
       "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cc36e6a_d120c803",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-16T21:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a274777_24f070ca",
+      "revId": "9140864fbbdc12af1871a3e5469392b16b3298d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
