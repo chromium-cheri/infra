@@ -163,6 +163,8 @@ class IssueTwoLevelCacheTest(unittest.TestCase):
     self.dangling_relation_rows = [
         (78901, 'codesite', 5001, 'blocking'),
         (78901, 'codesite', 5002, 'blockedon')]
+    self.milestone_rows = [(1, 78901, 'Canary', 1), (2, 78901, 'Stable', 11)]
+    self.approvalvalue_rows = []
 
   def tearDown(self):
     self.mox.UnsetStubs()
@@ -177,7 +179,8 @@ class IssueTwoLevelCacheTest(unittest.TestCase):
     issue_dict = self.issue_2lc._DeserializeIssues(
         self.cnxn, self.issue_rows, self.summary_rows, self.label_rows,
         self.component_rows, self.cc_rows, self.notify_rows,
-        self.fieldvalue_rows, self.relation_rows, self.dangling_relation_rows)
+        self.fieldvalue_rows, self.relation_rows, self.dangling_relation_rows,
+        self.mileston_rows, self.approvalvalue_rows)
     self.assertItemsEqual([78901], issue_dict.keys())
 
   def testDeserializeIssues_UnexpectedLabel(self):
