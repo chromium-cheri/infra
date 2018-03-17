@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4c98c96e_92c9b9fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-17T00:35:01Z",
+      "side": 1,
+      "message": "I must have missed some context, but would you mind explaining why we need this besides https://cs.chromium.org/chromium/infra/appengine/findit/infra_api_clients/swarming/swarming_task_request.py?",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "8e582373b865fd00d3474577638de4678ce70a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03351ee9_1faab96b",
         "filename": "appengine/findit/dto/swarming_task_request.py",
         "patchSetId": 1
