@@ -138,12 +138,14 @@ class HotlistTwoLevelCache(caches.AbstractTwoLevelCache):
 class FeaturesService(object):
   """The persistence layer for servlets in the features directory."""
 
-  def __init__(self, cache_manager, config_service):
+  def __init__(self, cache_manager, config_service, chart_service, issue_service):
     """Initialize this object so that it is ready to use.
 
     Args:
       cache_manager: local cache with distributed invalidation.
       config_service: an instance of ConfigService.
+      chart_service: TODO(CL)
+      issue_service: TODO(CL)
     """
     self.quickedithistory_tbl = sql.SQLTableManager(QUICKEDITHISTORY_TABLE_NAME)
     self.quickeditmostrecent_tbl = sql.SQLTableManager(
@@ -170,6 +172,8 @@ class FeaturesService(object):
     self.hotlist_user_to_ids = caches.RamCache(cache_manager, 'hotlist')
 
     self.config_service = config_service
+    self.chart_service = chart_service
+    self.issue_service = issue_service
 
   ### QuickEdit command history
 
@@ -616,6 +620,9 @@ class FeaturesService(object):
     """
     self.AddIssuesToHotlists(cnxn, hotlist_ids, [issue_tuple], commit=commit)
 
+    issue = self.issue_service.GetIssues(cnxn, [issue_tuple[0]])
+    self.chart_service.StoreIssueSnapshots(self, cnxn, [issue], commit=commit)
+
   def AddIssuesToHotlists(self, cnxn, hotlist_ids, added_tuples, commit=True):
     """Add the issues given in the added_tuples list to the given hotlists.
 
@@ -628,6 +635,9 @@ class FeaturesService(object):
     for hotlist_id in hotlist_ids:
       self.UpdateHotlistItems(cnxn, hotlist_id, [], added_tuples, commit=commit)
 
+    issues = self.issue_service.GetIssues(cnxn, [added_tuple[0] for added_tuple in added_tuples])
+    self.chart_service.StoreIssueSnapshots(self, cnxn, issues, commit=commit)
+
   def RemoveIssueFromHotlist(self, cnxn, hotlist_id, issue_id, commit=True):
     """Remove a single issue from a hotlist.
 
@@ -637,6 +647,8 @@ class FeaturesService(object):
       issue_id: issue_id of the issue to be removed.
     """
     self.UpdateHotlistItems(cnxn, hotlist_id, [issue_id], [], commit=commit)
+    issue = self.issue_service.GetIssues(cnxn, [issue_id])
+    self.chart_service.StoreIssueSnapshots(self, cnxn, [issue], commit=commit)
 
   def RemoveIssuesFromHotlist(self, cnxn, hotlist_id, issue_ids, commit=True):
     """Remove the issues given in issue_ids from a hotlist.
@@ -647,6 +659,8 @@ class FeaturesService(object):
       issue_ids: a list of issue_ids to be removed.
     """
     self.UpdateHotlistItems(cnxn, hotlist_id, issue_ids, [], commit=commit)
+    issues = self.issue_service.GetIssues(cnxn, [issue_ids])
+    self.chart_service.StoreIssueSnapshots(self, cnxn, issues, commit=commit)
 
   def UpdateHotlistItems(
       self, cnxn, hotlist_id, remove, added_tuples, commit=True):

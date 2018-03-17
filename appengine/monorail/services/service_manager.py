@@ -57,7 +57,6 @@ def set_up_services():
     # issue (which depends on project and config), things with no deps.
     cache_manager = cachemanager_svc.CacheManager()
     config = config_svc.ConfigService(cache_manager)
-    features = features_svc.FeaturesService(cache_manager, config)
     hotlist_star = star_svc.HotlistStarService(cache_manager)
     issue_star = star_svc.IssueStarService(cache_manager)
     project = project_svc.ProjectService(cache_manager)
@@ -65,10 +64,11 @@ def set_up_services():
     user = user_svc.UserService(cache_manager)
     user_star = star_svc.UserStarService(cache_manager)
     usergroup = usergroup_svc.UserGroupService(cache_manager)
-    issue = issue_svc.IssueService(project, config, cache_manager)
+    chart = chart_svc.ChartService(config)
+    issue = issue_svc.IssueService(project, config, cache_manager, chart)
+    features = features_svc.FeaturesService(cache_manager, config, chart, issue)
     autolink_obj = autolink.Autolink()
     spam = spam_svc.SpamService()
-    chart = chart_svc.ChartService()
     svcs = Services(
       cache_manager=cache_manager, config=config, features=features,
       issue_star=issue_star, project=project, project_star=project_star,

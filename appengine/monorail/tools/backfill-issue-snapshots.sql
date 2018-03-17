@@ -8,6 +8,7 @@
 DROP PROCEDURE IF EXISTS BackfillIssueSnapshotsCcs;
 DROP PROCEDURE IF EXISTS BackfillIssueSnapshotsComponents;
 DROP PROCEDURE IF EXISTS BackfillIssueSnapshotsLabels;
+DROP PROCEDURE IF EXISTS BackfillIssueSnapshotsHotlists;
 DROP PROCEDURE IF EXISTS BackfillIssueSnapshotsChunk;
 DROP PROCEDURE IF EXISTS BackfillIssueSnapshotsManyChunks;
 
@@ -109,6 +110,38 @@ BEGIN
 END;
 
 
+CREATE PROCEDURE BackfillIssueSnapshotsHotlists(IN c_issue_id INT, IN c_issuesnapshot_id INT)
+BEGIN
+
+  DECLARE done INT DEFAULT FALSE;
+
+  DECLARE c_hotlist_id INT;
+
+  DECLARE curs CURSOR FOR
+    SELECT hotlist_id
+    FROM Hotlist2Issue
+    WHERE issue_id = c_issue_id;
+
+  DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+  OPEN curs;
+
+  hotlist_loop: LOOP
+    FETCH curs INTO c_hotlist_id;
+    IF done THEN
+      LEAVE hotlist_loop;
+    END IF;
+
+    INSERT INTO IssueSnapshot2Hotlist
+      (issuesnapshot_id, hotlist_id)
+      VALUES
+      (c_issuesnapshot_id, c_hotlist_id);
+
+  END LOOP;
+
+  CLOSE curs;
+END;
+
+
 CREATE PROCEDURE BackfillIssueSnapshotsChunk(IN chunk_size INT UNSIGNED,
   IN chunk_offset INT UNSIGNED)
 BEGIN
@@ -201,6 +234,7 @@ BEGIN
     CALL BackfillIssueSnapshotsLabels(c_issue_id, c_issuesnapshot_id);
     CALL BackfillIssueSnapshotsCcs(c_issue_id, c_issuesnapshot_id);
     CALL BackfillIssueSnapshotsComponents(c_issue_id, c_issuesnapshot_id);
+    CALL BackfillIssueSnapshotsHotlists(c_issue_id, c_issuesnapshot_id);
 
   END LOOP;
 
