@@ -269,6 +269,9 @@ else:
     send_all_email_to = None  # Deliver it to the intended users.
     # The Google Cloud SQL databases to use.
     db_cloud_project = app_id
+    db_master_name = 'master-g2'
+    db_region = 'us-central1'
+    db_replica_prefix = 'replica-g2-'
     analytics_id = 'UA-55762617-14'
     banner_message = 'This site will be read-only for 3-4 hours starting at '
     banner_time = (2018, 3, 18, 8, 0)

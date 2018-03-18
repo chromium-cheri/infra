@@ -2033,7 +2033,9 @@ class IssueService(object):
   def GetComments(
       self, cnxn, where=None, order_by=None, content_only=False, **kwargs):
     """Retrieve comments from SQL."""
-    shard_id = sql.RandomShardID()
+    # DB Replication is not working yet, I think it needs to wait until
+    # an automated backup succeeds.
+    shard_id = None  # sql.RandomShardID()
     order_by = order_by or [('created', [])]
     comment_rows = self.comment_tbl.Select(
         cnxn, cols=COMMENT_COLS, where=where,
@@ -2092,7 +2094,9 @@ class IssueService(object):
       A list of the IssueComment protocol buffers for the description
       and comments on this issue.
     """
-    shard_id = sql.RandomShardID()
+    # DB Replication is not working yet, I think it needs to wait until
+    # an automated backup succeeds.
+    shard_id = None # sql.RandomShardID()
     order_by = [('created ASC', [])]
     comment_rows = self.comment_tbl.Select(
         cnxn, cols=COMMENT_COLS, order_by=order_by, id=comment_ids,
@@ -2117,7 +2121,9 @@ class IssueService(object):
 
   def GetAbbrCommentsForIssue(self, cnxn, issue_id):
     """Get all abbreviated comments for the specified issue."""
-    shard_id = sql.RandomShardID()
+    # DB Replication is not working yet, I think it needs to wait until
+    # an automated backup succeeds.
+    shard_id = None  # sql.RandomShardID()
     order_by = [('created ASC', [])]
     comment_rows = self.comment_tbl.Select(
         cnxn, cols=ABBR_COMMENT_COLS, issue_id=[issue_id], order_by=order_by,
