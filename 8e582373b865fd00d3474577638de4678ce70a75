@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7f1decd6_5f0df9f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-19T16:01:06Z",
+      "side": 1,
+      "message": "We want to avoid nested dicts and as part of refactoring we should use DTOs when possible, especially for flake analyzer when swarming_task.parameters is a dict, as is inputs_ref inside. Because in FA this field needs to be overwritten this is better done as a DTO so we may as well make the entire SwarmingTaskRequest a DTO and eventually deprecate https://cs.chromium.org/chromium/infra/appengine/findit/infra_api_clients/swarming/swarming_task_request.py",
+      "parentUuid": "4c98c96e_92c9b9fc",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "8e582373b865fd00d3474577638de4678ce70a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03351ee9_1faab96b",
         "filename": "appengine/findit/dto/swarming_task_request.py",
         "patchSetId": 1
