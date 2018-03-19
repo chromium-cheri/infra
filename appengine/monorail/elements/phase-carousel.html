@@ -1,0 +1,179 @@
+<script src="../bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+<link rel="import" href="../bower_components/neon-animation/web-animations.html">
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/paper-button/paper-button.html">
+<link rel="import" href="../bower_components/paper-dropdown-menu/paper-dropdown-menu.html">
+<link rel="import" href="../bower_components/paper-listbox/paper-listbox.html">
+<link rel="import" href="../bower_components/paper-item/paper-item.html">
+<link rel="improt" href="../elements/single-phase.html">
+<link rel="import" href="../elements/launch-overview.html">
+
+
+<dom-module id="phase-carousel">
+  <template>
+    <style>
+      :host {
+        display: block;
+        postiion: relative;
+        overflow: hidden;
+        margin-top: 15px;
+      }
+      .cards :not([selected]) {
+        display: none !important;
+      }
+      .navigation {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+
+      .phaseName {
+        font-size: 1.5em;
+        text-decoration: underline;
+      }
+
+      .phaseNav {
+        height: 50px;
+        background-color: #0069c0;
+        color: white;
+        margin: 0px 50px;
+      }
+
+      .phaseNav[disabled] {
+         opacity: 0.4;
+      }
+      paper-dropdown-menu {
+
+
+      }
+    </style>
+    <div class="navigation">
+      <paper-button class="phaseNav" id="prevBtn" on-click="previous">Previous</paper-button>
+      <div class="phaseName"><b>Milestone: [[currPhaseName]]</b></div>
+      <paper-button class="phaseNav" id="nextBtn" on-click="next">Next</paper-button>
+    </div>
+    <div id="approvalSection" class="cards">
+      <template is="dom-repeat" items="[[phases]]">
+        <single-phase id$="phase[[index]]" approvals="[[item.approvals]]"></single-phase>
+      </template>
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    /**
+     * `<phase-carousel>` ....
+     *
+     *   Element description here.
+     *
+     * @customElement
+     * @polymer
+     * @demo
+     */
+    class PhaseCarousel extends Polymer.Element {
+      static get is() { return 'phase-carousel'; }
+
+      connectedCallback() {
+        super.connectedCallback();
+
+      }
+
+      ready() {
+        super.ready();
+        Polymer.RenderStatus.afterNextRender(this, () => {
+          this._resetSelected();
+        });
+
+      }
+
+      static get properties() {
+        return {
+          selected: {
+            type: Object,
+            observer: '_selectedChanged',
+          },
+          phases: {
+            type: Array,
+            value: () => { return []; }
+          },
+          currPhaseIdx: {
+            type: Number,
+            value: 0,
+          },
+          currPhaseName: {
+            type: String,
+            value: "bal",
+            computed: '_computeCurrPhaseName(currPhaseIdx)'
+          },
+          multiplePhases: {
+            type: Boolean,
+            value: false,
+            computed: '_computeMultPhases(phases.length)',
+          },
+        };
+      }
+
+      _computeMultPhases(numPhases) {
+        return numPhases > 1;
+      }
+
+      _computeSelected(idx) {
+        let selected = this.$.phase;
+        return selected;
+      }
+
+      _resetSelected() {
+        if (!this.selected || this.selected.parentElement !== this) {
+          this.selected = this.shadowRoot.querySelector('#phase0');
+        }
+      }
+
+      _selectedChanged(selected, oldSelected) {
+        if (oldSelected) oldSelected.removeAttribute('selected');
+        if (selected) selected.setAttribute('selected', '');
+
+        if (selected && this.multiplePhases) {
+        this.$.prevBtn.disabled = this.currPhaseIdx < 1;
+        this.$.nextBtn.disabled = this.currPhaseIdx > (this.phases.length - 2);
+        } else {
+          this.$.prevBtn.disabled = true;
+          this.$.nextBtn.disabled = true;
+        }
+      }
+
+      previous() {
+        this.currPhaseIdx--;
+        let elem = this.shadowRoot.querySelector(`#phase${this.currPhaseIdx}`);
+
+        if (elem) {
+          this.selected = elem;
+        }
+      }
+
+      next() {
+        this.currPhaseIdx++;
+        let elem = this.shadowRoot.querySelector(`#phase${this.currPhaseIdx}`);
+
+        if (elem) {
+          this.selected = elem;
+        }
+      }
+
+      _computeCurrPhaseName(idx) {
+        return this.phases[idx].phaseName;
+      }
+
+      overviewPhaseSelected(e) {
+        this.changePhase(e.detail.phaseIdx);
+      }
+
+      changePhase(phaseIdx) {
+        this.currPhaseIdx = phaseIdx;
+        this.selected = this.shadowRoot.querySelector(`#phase${this.currPhaseIdx}`);
+      }
+
+
+    }
+    customElements.define(PhaseCarousel.is, PhaseCarousel);
+  </script>
+<dom-module>

@@ -1,0 +1,94 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/paper-card/paper-card.html">
+<link rel="import" href="../bower_components/paper-item/paper-icon-item.html">
+<link rel="import" href="../bower_components/paper-item/paper-item-body.html">
+<link rel="import" href="../bower_components/paper-item/paper-item.html">
+<link rel="import" href="../bower_components/paper-listbox/paper-listbox.html">
+
+<dom-module id="launch-overview">
+  <template>
+    <style>
+      :host {
+        width: 100%;
+        display: flex;
+        flex-flow: column;
+        justify-content: center;
+      }
+
+      paper-icon-item.approval-item {
+        color: black;
+        font-size: 1em;
+        --paper-item-min-height: 30px;
+      }
+
+      paper-card {
+        width: 150px;
+        margin: 5px 10px;
+        font-size: .8em;
+      }
+      .phase-header {
+        background-color: #0069c0;
+        font-size: 1.1em;
+        color: white;
+        cursor: pointer;
+        --paper-item-min-height: 37px;
+      }
+      iron-icon.status-icon {
+        --iron-icon-fill-color: green;
+      }
+    </style>
+    <template is="dom-repeat" items="[[phases]]" as="phase">
+      <paper-card elevation=0>
+        <paper-item value$="[[index]]" on-click="handlePhaseFocus" class="phase-header">
+          [[phase.phaseName]]
+        </paper-item>
+        <template is="dom-repeat" items="[[phase.approvals]]" as="approval">
+          <paper-icon-item disabled class="approval-item">
+            <iron-icon class="status-icon" icon="done" slot="item-icon"></iron-icon>
+            <paper-item-body>
+              <div>[[approval.title]]</div>
+              <div secondary>[[approval.approvers]]</div>
+            </paper-item-body>
+          </paper-icon-item>
+        </template>
+        <template is="dom-if" if="[[!phase.approvals.length]]">
+          <div class="card-content">No tasks for this gate</div>
+        </template>
+      </paper-card>
+    </template>
+
+  </template>
+  <script>
+    'use strict';
+
+    /**
+     * `<launch-overview>` ....
+     *
+     *   Element description here.
+     *
+     * @customElement
+     * @polymer
+     * @demo
+     */
+    class LaunchOverview extends Polymer.Element {
+      static get is() { return 'launch-overview'; }
+
+      static get properties() {
+        return {
+          phases: {
+            type: Array,
+            value: () => { return []; }
+          },
+
+        }
+      }
+
+      handlePhaseFocus(e) {
+        let idx = e.target.getAttribute('value');
+        this.dispatchEvent(new CustomEvent('phase-chosen', {detail: {phaseIdx: idx}}))
+      }
+
+    }
+    customElements.define(LaunchOverview.is, LaunchOverview);
+  </script>
+<dom-module>

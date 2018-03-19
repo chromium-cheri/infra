@@ -1,0 +1,60 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../elements/approval-card.html">
+
+
+<dom-module id="single-phase">
+  <template>
+    <style>
+      div {
+        width: 100%;
+        display: flex;
+        flex-flow: row wrap;
+        justify-content: center;
+      }
+    </style>
+    <div>
+      <template is="dom-if" if="[[!approvals.length]]">
+        <p>No tasks for this gate</p>
+      </template>
+      <template is="dom-repeat" items="[[approvals]]">
+        <approval-card team-title="[[item.title]]"
+                       approval-comments="[[item.comments]]"
+                       survey-dicts="[[item.survey]]"
+                       urls="[[item.urls]]"
+                       labels="[[item.labels]]"
+                       users="[[item.users]]"></approval-card>
+      </template>
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    /**
+     * `<single-phase>` ....
+     *
+     *   Element description here.
+     *
+     * @customElement
+     * @polymer
+     * @demo
+     */
+    class SinglePhase extends Polymer.Element {
+      static get is() { return 'single-phase'; }
+
+      ready() {
+        super.ready();
+      }
+
+      static get properties() {
+        return {
+          approvals: {
+            type: Array,
+            value: () => { return []; }
+          },
+        }
+      }
+
+    }
+    customElements.define(SinglePhase.is, SinglePhase);
+  </script>
+<dom-module>

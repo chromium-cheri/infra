@@ -1,0 +1,108 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/paper-card/paper-card.html">
+<link rel="import" href="../bower_components/paper-dialog/paper-dialog.html">
+<link rel="import" href="../bower_components/paper-fab/paper-fab.html">
+<link rel="import" href="../bower_components/iron-flex-layout/iron-flex-layout-classes.html">
+<link rel="import" href="../bower_components/iron-collapse/iron-collapse.html">
+<link rel="import" href="../elements/meta-data.html">
+
+<dom-module id="issue-details">
+  <template>
+    <style is="custom-style" include="iron-flex iron-flex-alignment"></style>
+    <style>
+      button.link {
+        background: none;
+        border: none;
+        color: grey;
+      }
+      button.link:hover {
+        cursor: pointer;
+        text-decoration: underline;
+      }
+      .card-comment {
+        border-bottom: thin dashed #d3d3d3;
+        font-size: 80%;
+      }
+      .description {
+        background-color: #E1E2E1;
+        padding: 3px;
+      }
+      paper-card.details {
+        width: 650px;
+        --paper-card-header-color: white;
+        --paper-card-header: { background-color: var(--paper-indigo-500); };
+        --paper-card-content: { font-size: 85%; };
+        --paper-card: { margin: 2px; };
+      }
+      paper-fab {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        background-color: #757de8;
+      }
+    </style>
+      <paper-card elevation=0 class="details" heading="[[summary]]">
+        <div class="card-content">
+          <p>[[description]]</p>
+          <meta-data links="[[links]]" strings="[[strings]]" labels="[[labels]]" users="[[users]]">
+          </meta-data>
+          <paper-fab on-click="editData" icon="create"></paper-fab>
+        </div>
+        <div class="card-actions">
+          <button on-click="toggleComments" class="link">Toggle comments</button>
+          <iron-collapse id="collapse" class="comment-section">
+            <template is="dom-repeat" items="[[comments]]">
+              <div class="card-comment">
+                <p>[[item]]
+              </div>
+            </template>
+            <paper-textarea label="Add a comment"></paper-textarea>
+          </iron-collapse>
+        </div>
+      </paper-card>
+      <paper-dialog id="editDialog">
+        <h2>Edit general information here</h2>
+        <p>When the viewer has permission to edit information, the edit button will be shown</p>
+        <p>Without editing permission, users will only see the data w/out the edit button</p>
+      </paper-dialog>
+   </template>
+  <script>
+    'use strict';
+
+    /**
+     * `<issue-details>` ....
+     *
+     *   Element description here.
+     *
+     * @customElement
+     * @polymer
+     * @demo
+     */
+    class IssueDetails extends Polymer.Element {
+      static get is() { return 'issue-details'; }
+
+      static get properties() {
+        return {
+          summary: String,
+          description: String,
+          comments: Array,
+          strings: Array,
+          labels: Array,
+          links: Array,
+          users: Array,
+        }
+      }
+
+      toggleComments() {
+        this.$.collapse.toggle();
+      }
+
+      editData() {
+        this.$.editDialog.open();
+
+      }
+
+    }
+    customElements.define(IssueDetails.is, IssueDetails);
+  </script>
+<dom-module>
