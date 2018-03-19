@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d0ec3353_a45989e6",
+        "filename": "appengine/monorail/api/proto/projects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-19T15:53:15Z",
+      "side": 1,
+      "message": "Yeah, we just put in the current year whenever we start a new file.  I think that we could actually update all the old files whenever we want, but we don\u0027t bother.",
+      "parentUuid": "d39eb58b_ff2dd49a",
+      "revId": "24ff3312ae1d8d4f803f2a31e746560a2cef6620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50b9f90c_3d403114",
         "filename": "appengine/monorail/api/proto/projects.proto",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7c64720a_7a2b2ea4",
+        "filename": "appengine/monorail/api/proto/projects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-19T15:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50b9f90c_3d403114",
+      "revId": "24ff3312ae1d8d4f803f2a31e746560a2cef6620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abf22441_c11af601",
         "filename": "appengine/monorail/api/test/issues_servicer_test.py",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2018-03-19T04:51:44Z",
       "side": 1,
       "message": "Could this be _context\u003dNone? (same for line 54) (and for the other test files)",
+      "revId": "24ff3312ae1d8d4f803f2a31e746560a2cef6620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e066c6a6_9fc99eaf",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-19T15:53:15Z",
+      "side": 1,
+      "message": "The leading underscore indicates an unused variable or argument, otherwise pylint will complain about it.  Here, I am using the variable.  It\u0027s just None for now, but this is a placeholder for more detailed code that will eventually create a request context.",
+      "parentUuid": "abf22441_c11af601",
       "revId": "24ff3312ae1d8d4f803f2a31e746560a2cef6620",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
