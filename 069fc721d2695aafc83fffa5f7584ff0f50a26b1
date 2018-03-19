@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d4f5d77_b9fa13f6",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-03-19T14:03:57Z",
+      "side": 0,
+      "message": "I\u0027ll keep both options as it is easier on recipe-level to pass one file with input and one with output-text:\nhttps://cs.chromium.org/chromium/infra/recipes/recipes/lkgr_finder.py?q\u003dlkgr_finder.py\u0026dr\u0026l\u003d85\n\nBut I added another TODO below to let this script write the ref directly. When we do that, we can also rip out writing the file.",
+      "range": {
+        "startLine": 225,
+        "startChar": 21,
+        "endLine": 225,
+        "endChar": 47
+      },
+      "revId": "069fc721d2695aafc83fffa5f7584ff0f50a26b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
