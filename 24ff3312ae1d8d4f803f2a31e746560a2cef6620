@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d39eb58b_ff2dd49a",
+        "filename": "appengine/monorail/api/proto/projects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-19T04:51:44Z",
+      "side": 1,
+      "message": "Is updating this year fair game? I\u0027m not familiar with its purpose (e.g. does it mark when the copyright claim begins?)\n\n// TODO(jeffcarp): go to law school",
+      "revId": "24ff3312ae1d8d4f803f2a31e746560a2cef6620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50b9f90c_3d403114",
+        "filename": "appengine/monorail/api/proto/projects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-19T04:51:44Z",
+      "side": 1,
+      "message": "This puts two spaces in between each definition but there\u0027s still only one space between the definitions below.",
+      "revId": "24ff3312ae1d8d4f803f2a31e746560a2cef6620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abf22441_c11af601",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-19T04:51:44Z",
+      "side": 1,
+      "message": "Could this be _context\u003dNone? (same for line 54) (and for the other test files)",
+      "revId": "24ff3312ae1d8d4f803f2a31e746560a2cef6620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
