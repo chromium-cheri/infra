@@ -46,7 +46,7 @@ def MakeIssueService(project_service, config_service, cache_manager, my_mox):
       'reindexqueue_tbl', 'localidcounter_tbl', 'issuesnapshot2label_tbl',
       'issuesnapshot2cc_tbl', 'issuesnapshot2component_tbl',
       'issue2milestone_tbl', 'issue2approvalvalue_tbl',
-      'issueapproval2approver']:
+      'issueapproval2approver_tbl']:
     setattr(issue_service, table_var, my_mox.CreateMock(sql.SQLTableManager))
 
   return issue_service
@@ -458,6 +458,18 @@ class IssueServiceTest(unittest.TestCase):
     self.mox.ReplayAll()
     self.services.issue.UpdateIssueApprovalValue(
         self.cnxn, 78901, av, commit=False)
+    self.mox.VerifyAll()
+
+  def testUpdateIssueApprovalApprovers(self):
+    self.services.issue.issueapproval2approver_tbl.Delete(
+        self.cnxn, issue_id=78901, approval_id=23, commit=False)
+    self.services.issue.issueapproval2approver_tbl.InsertRows(
+        self.cnxn, issue_svc.ISSUEAPPROVAL2APPROVER_COLS,
+        [(23, 111, 78901), (23, 222, 78901), (23, 444, 78901)], commit=False)
+
+    self.mox.ReplayAll()
+    self.services.issue.UpdateIssueApprovalApprovers(
+        self.cnxn, 78901, 23, [111, 222, 444], commit=False)
     self.mox.VerifyAll()
 
   def testGetAllIssuesInProject_NoIssues(self):
