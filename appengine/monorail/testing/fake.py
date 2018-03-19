@@ -1410,6 +1410,17 @@ class IssueService(object):
           return
     return
 
+  def UpdateIssueApprovalApprovers(
+      self, cnxn, issue_id, approval_id, approver_ids, commit=True):
+    logging.info(issue_id)
+    issue = self.GetIssue(cnxn, issue_id)
+    for ms in issue.milestones:
+      for av in ms.approval_values:
+        if av.approval_id == approval_id:
+          av.approver_ids = approver_ids
+          return
+    return
+
   def SetUsedLocalID(self, cnxn, project_id):
     self.next_id = self.GetHighestLocalID(cnxn, project_id) + 1
 
