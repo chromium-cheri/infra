@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a0ba785c_185ed862",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-19T17:41:02Z",
+      "side": 1,
+      "message": "Replacing the existing one sgtm.\nHowever, we need to figure out how to avoid more dependency of infra_api_clients.",
+      "parentUuid": "7f1decd6_5f0df9f0",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "8e582373b865fd00d3474577638de4678ce70a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03351ee9_1faab96b",
         "filename": "appengine/findit/dto/swarming_task_request.py",
         "patchSetId": 1
