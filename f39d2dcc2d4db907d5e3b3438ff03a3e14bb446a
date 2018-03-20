@@ -22,6 +22,30 @@
       "revId": "f39d2dcc2d4db907d5e3b3438ff03a3e14bb446a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37de01d6_d019ca9c",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-20T19:02:15Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "1b27c652_a2b34adf",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 70
+      },
+      "revId": "f39d2dcc2d4db907d5e3b3438ff03a3e14bb446a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
