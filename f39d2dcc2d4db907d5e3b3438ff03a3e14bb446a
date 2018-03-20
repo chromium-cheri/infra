@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b27c652_a2b34adf",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-20T18:59:04Z",
+      "side": 1,
+      "message": "any way to reuse the methods you already have in Flake.py since you\u0027re importing it?",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 70
+      },
+      "revId": "f39d2dcc2d4db907d5e3b3438ff03a3e14bb446a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
