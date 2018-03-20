@@ -228,7 +228,10 @@ class SupportPrefix(util.ModuleShim):
         './configure',
         '--prefix=%s' % (prefix,),
       ] + (configure_args or []))
-      self.m.step('make', ['make', 'install'])
+      self.m.step('make', [
+        'make', 'install',
+        '-j', str(self.m.platform.cpu_count),
+        ])
     return Source(
         prefix=self._ensure_and_build_archive(
           name, tag, build_fn, archive_name=archive_name),
