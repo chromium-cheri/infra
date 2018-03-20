@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c40b0ff_b5a9c46c",
+        "filename": "appengine/findit/util_scripts/remote_queries/flake_analyzer_report.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-20T15:49:12Z",
+      "side": 1,
+      "message": "nit: textwrap.dedent? Not sure if it even matters so if not feel free to ignore this",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "94153e837b7ec967af3e5f234e52debbe37a8ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
