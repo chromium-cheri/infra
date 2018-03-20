@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77a12d23_d3b2ba22",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-20T15:44:24Z",
+      "side": 1,
+      "message": "is there a reason this is \u0027\u0027 and not None? If it matters add a docstring explaining this nuance",
+      "range": {
+        "startLine": 32,
+        "startChar": 64,
+        "endLine": 32,
+        "endChar": 66
+      },
+      "revId": "8406be0b1f77f621411e12cb67bb78d3b56c2517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa8b9317_89df9c79",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-20T15:44:24Z",
+      "side": 1,
+      "message": "hmm using \u0027Flake\u0027 sounds dangerous, how about import Flake and use Flake.__name__ or __class__ one of those properties? (I don\u0027t know the actual syntax or what best practices here are)",
+      "range": {
+        "startLine": 47,
+        "startChar": 24,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "8406be0b1f77f621411e12cb67bb78d3b56c2517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e36f13fd_62140a7f",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-20T15:44:24Z",
+      "side": 1,
+      "message": "nit: move this part to a function, can be locally scoped like",
+      "range": {
+        "startLine": 47,
+        "startChar": 33,
+        "endLine": 47,
+        "endChar": 69
+      },
+      "revId": "8406be0b1f77f621411e12cb67bb78d3b56c2517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
