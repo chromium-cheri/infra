@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "117d6412_7d28aa8c",
+        "filename": "recipes/recipe_modules/third_party_packages/support_prefix.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-03-20T02:46:26Z",
+      "side": 1,
+      "message": "copy-pasta, but I don\u0027t know any better place to stick it other than the shim class. Do you have a better place in mind?",
+      "range": {
+        "startLine": 206,
+        "startChar": 34,
+        "endLine": 206,
+        "endChar": 71
+      },
+      "revId": "65a97d9d92dc520b71c6e5c3d3d0a503375c7d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
