@@ -48,16 +48,50 @@ pre.prettyprint {
     top: 0;
 }
 #meta-float th { white-space: nowrap; }
+/* TODO(CL): position sticky breaks scrolling in mobile */
+.sticky-top { position: sticky; top: 0; }
 .labelediting input { margin: 0 3px 4px 0; }
 .labelediting input { color: #060; }
 .collapse .ifExpand { display: none }
 .expand .ifCollapse { display: none }
 .inplace input { width: 100%; }
 .inplace td { border: 0; }
-td.issueheader { background: #e5ecf9; }
 
-.closed_colors td.issueheader, .closed_colors td.issueheader a {
-    background: #888; color: #fff;
+#meta-container {
+    display: flex;
+}
+
+.meta-left-column {
+    flex: 1;
+}
+
+#issuemaincolumn {
+    flex: 5;
+}
+
+.issueheader {
+    background: #e5ecf9;
+}
+.issuetitleinfo {
+    flex: 9;
+    padding-left: 6px;
+    border-right: 2px solid white;
+}
+.issueflipper {
+    /* background: #e5ecf9; */
+    flex: 1;
+    text-align: center;
+}
+.issueheader_line {
+    padding: 2px;
+}
+
+/* TODO(CL): Confirm these still work */
+.closed_colors .issueheader,
+.closed_colors .issueheader a,
+.closed_colors .issueheader .ichcommands a {
+    background-color: #888;
+    color: #fff;
 }
 
 #spam_banner {
@@ -128,6 +162,7 @@ td.issueheader { background: #e5ecf9; }
     padding: 1em 5px 5px 5px;
 }
 
+/* TODO(CL): Remove or reapply these
 #issuemeta td, #issuemeta td div, #issuemeta div.widemeta {
     max-width: 14em;
     overflow-x: hidden;
@@ -136,25 +171,41 @@ td.issueheader { background: #e5ecf9; }
 #issuemeta td.widemeta,  #issuemeta td.widemeta div, #issuemeta div.widemeta {
     max-width: 20em;
 }
+*/
 
 .issuemetaheader {
     padding: 0 5px;
 }
 
 #issuemeta {
+    flex: 1;
     background: #eef8ee;
     border-right: 3px solid #fff;
+    min-width: 220px;
+}
+
+@media (max-width: 600px) {
+    #issuemeta {
+        flex-direction: column;
+    }
+}
+
+/* TODO(CL): Don't mix hyphens */
+.issue-main-column {
+    flex: 6;
 }
 
 .closed_colors #issuemeta {
     background: #eee;
 }
 
+/*
 #issuemeta table td, #issuemeta table th {
     margin: 0;
     padding: 0;
     padding-top: 5px;
 }
+*/
 
 .rel_issues a { white-space: nowrap; }
 

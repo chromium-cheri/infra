@@ -19,122 +19,119 @@
 
 <div id="color_control" class="[if-any issue.is_open][else]closed_colors[end]">
 
-<table width="100%" cellpadding="0" cellspacing="0" border="0" class="issuepage" id="meta-container">
+<div class="issuepage" id="meta-container">
 
-<tbody class="collapse"> [# collapse/expand controls undelete-able comments]
- <tr>
-  <td class="vt" style="width:12em; padding:0" rowspan="3" id="issuemeta">
-   <div id="meta-float">
+  <div class="meta-left-column" id="issuemeta">
+    <div id="meta-float">
 
-   <div class="h3 issuemetaheader">
-     [define user_can_star]false[end]
-     [if-any page_perms.SetStar]
+      <div class="h3 issuemetaheader">
+      [define user_can_star]false[end]
+      [if-any page_perms.SetStar]
       [if-any read_only][else]
-       [define user_can_star]true[end]
-       <a class="star" id="star"
-        style="color:[if-any starred]cornflowerblue[else]gray[end]"
-        title="[if-any starred]Un-s[else]S[end]tar this issue">
-       [if-any starred]&#9733;[else]&#9734;[end]
-       </a>
+      [define user_can_star]true[end]
+      <a class="star" id="star"
+      style="color:[if-any starred]cornflowerblue[else]gray[end]"
+      title="[if-any starred]Un-s[else]S[end]tar this issue">
+      [if-any starred]&#9733;[else]&#9734;[end]
+      </a>
       [end]
-     [end]
-     <h1 class="not_styled_as_heading"><a href="detail?id=[issue.local_id]">Issue [issue.local_id]</a></h1>
+      [end]
+      <h1 class="not_styled_as_heading"><a href="detail?id=[issue.local_id]">Issue [issue.local_id]</a></h1>
+      </div> [# end issuemetaheader]
 
-   </div> [# end issuemetaheader]
-
-   <div class="issuemetaheader">
-    Starred by [issue.star_count]
-    [is issue.star_count "1"] user [else] users [end]
-   </div>
+      <div class="issuemetaheader">
+      Starred by [issue.star_count]
+      [is issue.star_count "1"] user [else] users [end]
+      </div>
 
 
-   [if-any noisy]
-    <br>
-    Comments by non-members will not trigger notification emails to users who starred this issue.
-   [end]
-   <div id="issue_meta_details">
-   [include "issue-meta-part.ezt" "show make changes below"]
+      [if-any noisy]
+        <br>
+        Comments by non-members will not trigger notification emails to users who starred this issue.
+      [end]
 
-   [is any_visible_deleted "true"]
-    <br><br>
-    <div style="text-align:right; margin-right:.3em; font-size:90%">
-     <a class="ifCollapse toggleCollapse" href="#"
-        style="white-space:nowrap">Show deleted comments</a>
-     <a class="ifExpand toggleCollapse" href="#"
-        style="white-space:nowrap">Hide deleted comments</a>
+      <div id="issue_meta_details">
+        [include "issue-meta-part.ezt" "show make changes below"]
+
+        [is any_visible_deleted "true"]
+          <br><br>
+          <div style="text-align:right; margin-right:.3em; font-size:90%">
+            <a class="ifCollapse toggleCollapse" href="#"
+            style="white-space:nowrap">Show deleted comments</a>
+            <a class="ifExpand toggleCollapse" href="#"
+            style="white-space:nowrap">Hide deleted comments</a>
+          </div>
+        [end]
+      </div>
+
+    </div> [# end meta-float]
+  </div> [# end meta-left-column]
+
+  <div class="issue-main-column">
+    <div class="issueheader" style="border-right: 2px solid white">
+      [if-any issue.flagged_spam_bool]
+       <div id="spam_banner">You have reported this issue as spam. To undo this, click the flag again.</div>
+      [else][if-any issue.is_spam_bool]
+        <div id="spam_banner">
+          This issue has been classified as spam.
+          Please <a
+          href="/p/monorail/issues/entry?template=spam+classification&owner=jeffcarp@chromium.org&labels=proj-[projectname],spam-fp&comment=Please check [currentPageURLEncoded]"
+          >report incorrect spam classification</a>.
+        </div>
+      [end][end]
+      <h1 class="not_styled_as_heading"><span class="h3" style="padding-left:4px">[issue.summary]</span></h1>
     </div>
-   [end]
+    <div class="issueheader">
+      [if-any flipper.show]
+       <div class="pagination">
+       [if-any flipper.prev_url]<a href="[flipper.prev_url]" title="Prev">&lsaquo; Prev</a>[else][end]
+        [flipper.current] of [flipper.total_count]
+       [if-any flipper.next_url]<a href="[flipper.next_url]" title="Next">Next &rsaquo;</a>[else][end]
+      </div>[end]
+    </div>
+   <div>
+    <div class="issueheader" style="padding-left:6px; border-right: 2px solid white">
+        [if-any first_description.creator_role]<span class="role_label">Project Member</span>[end]
+        Reported by
+        [include "../framework/user-link.ezt" first_description.creator],
+        <span class="date" title="[first_description.date_tooltip] UTC">
+          [first_description.date_string]
+          [if-any first_description.date_relative]([first_description.date_relative])[end]
+        </span>
+        [# Note: initial issue description cannot have come via email]
+        [if-any page_perms.EditIssue]
+        <div style="float:right; margin-right:.3em; text-align:right" class="ichcommands">
+          <a href="#" id="edit-desc-btn">Edit description</a>
+        </div>
+        [end][# page_perms.EditIssue]
+    </div>
+    <div align="center" nowrap="nowrap" class="issueheader">
+     [if-any back_to_list_url]
+       <a href="[back_to_list_url]">Back to list</a>
+     [end]
+    </div>
    </div>
-  </div> [# end meta-float]
-
-  </td>
-  <td width="90%" class="vt issueheader" style="border-right: 2px solid white">
-    [if-any issue.flagged_spam_bool]
-     <div id="spam_banner">You have reported this issue as spam. To undo this, click the flag again.</div>
-    [else][if-any issue.is_spam_bool]
-      <div id="spam_banner">
-        This issue has been classified as spam.
-        Please <a
-        href="/p/monorail/issues/entry?template=spam+classification&owner=jeffcarp@chromium.org&labels=proj-[projectname],spam-fp&comment=Please check [currentPageURLEncoded]"
-        >report incorrect spam classification</a>.
-      </div>
-    [end][end]
-    <h1 class="not_styled_as_heading"><span class="h3" style="padding-left:4px">[issue.summary]</span></h1>
-  </td>
-  <td class="issueheader">
-    [if-any flipper.show]
-     <div class="pagination">
-     [if-any flipper.prev_url]<a href="[flipper.prev_url]" title="Prev">&lsaquo; Prev</a>[else][end]
-      [flipper.current] of [flipper.total_count]
-     [if-any flipper.next_url]<a href="[flipper.next_url]" title="Next">Next &rsaquo;</a>[else][end]
-    </div>[end]
-  </td>
- </tr>
- <tr>
-  <td class="issueheader" style="padding-left:6px; border-right: 2px solid white">
-      [if-any first_description.creator_role]<span class="role_label">Project Member</span>[end]
-      Reported by
-      [include "../framework/user-link.ezt" first_description.creator],
-      <span class="date" title="[first_description.date_tooltip] UTC">
-        [first_description.date_string]
-        [if-any first_description.date_relative]([first_description.date_relative])[end]
-      </span>
-      [# Note: initial issue description cannot have come via email]
-      [if-any page_perms.EditIssue]
-      <div style="float:right; margin-right:.3em; text-align:right" class="ichcommands">
-        <a href="#" id="edit-desc-btn">Edit description</a>
-      </div>
-      [end][# page_perms.EditIssue]
-  </td>
-  <td align="center" nowrap="nowrap" class="issueheader">
-   [if-any back_to_list_url]
-     <a href="[back_to_list_url]">Back to list</a>
-   [end]
-  </td>
- </tr>
 
 
- <tr>
-  <td class="vt issuedescription" width="100%" height="100%" id="cursorarea" colspan="2">
-    <h3 class="visually_hidden">Issue description</h3>
-    [include "issue-comments-part.ezt" "show-delete-comment-link"]
-  </td>
- </tr>
+    <div class="issuedescription" id="cursorarea">
+      <h3 class="visually_hidden">Issue description</h3>
+      [include "issue-comments-part.ezt" "show-delete-comment-link"]
+    </div>
+
+  </div> [# end issue-main-column]
 
 [if-any read_only][else]
  [if-any logged_in_user][else]
-  <tr>
-   <td></td>
-   <td class="vt issuecomment">
+  <div>
+   <div class="vt issuecomment">
      <div class="issuecommentheader" style="margin-bottom:1em"></div>
      <span class="indicator">&#9658;</span>
      <h2 class="not_styled_as_heading"><a href="[login_url]" >Sign in</a> to add a comment</h2>
-   </td>
-  </tr>
+   </div>
+  </div>
  [end]
 [end]
-</tbody>
-</table>
+</div>
 <br>
 
 [include "../framework/footer-script.ezt"]
