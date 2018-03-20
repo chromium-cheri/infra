@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c194a502_ed49bc1a",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-20T17:51:17Z",
+      "side": 1,
+      "message": "No, fixed.",
+      "parentUuid": "77a12d23_d3b2ba22",
+      "range": {
+        "startLine": 32,
+        "startChar": 64,
+        "endLine": 32,
+        "endChar": 66
+      },
+      "revId": "8406be0b1f77f621411e12cb67bb78d3b56c2517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa8b9317_89df9c79",
         "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
         "patchSetId": 3
@@ -92,6 +116,30 @@
       "revId": "8406be0b1f77f621411e12cb67bb78d3b56c2517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "247d3dae_1a1c0be9",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-20T17:51:17Z",
+      "side": 1,
+      "message": "Trying to avoid unnecessary deps, but I guess it\u0027s fine.",
+      "parentUuid": "fa8b9317_89df9c79",
+      "range": {
+        "startLine": 47,
+        "startChar": 24,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "8406be0b1f77f621411e12cb67bb78d3b56c2517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
