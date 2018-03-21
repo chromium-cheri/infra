@@ -224,6 +224,8 @@ message Builder {
   // Colon-delimited key-value pair of task dimensions.
   //
   // If value is not specified ("<key>:"), then it excludes a default value.
+  //
+  // Dimension "pool" is defaulted to the bucket name.
   repeated string dimensions = 3;
   // Specifies that a recipe to run.
   Recipe recipe = 4;
