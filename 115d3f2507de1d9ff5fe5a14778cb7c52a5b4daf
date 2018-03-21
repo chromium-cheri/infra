@@ -23,6 +23,30 @@
       "revId": "115d3f2507de1d9ff5fe5a14778cb7c52a5b4daf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ff5d758_131973de",
+        "filename": "appengine/monorail/framework/test/permissions_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-03-21T22:54:16Z",
+      "side": 1,
+      "message": "Haha, but really repetitive in this file :-P\n\nNote, this is the one case of Tricium finding something in the past week.",
+      "parentUuid": "d59f3581_3d3cc5b5",
+      "range": {
+        "startLine": 517,
+        "startChar": 60,
+        "endLine": 517,
+        "endChar": 60
+      },
+      "revId": "115d3f2507de1d9ff5fe5a14778cb7c52a5b4daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
