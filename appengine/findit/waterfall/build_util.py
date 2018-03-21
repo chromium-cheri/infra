@@ -69,6 +69,64 @@ def GetBuildInfo(master_name, builder_name, build_number):
   return status_code, build_info
 
 
+def GetEarliestBuild(master_name, builder_name, max_retries=10):
+  """Gets the earliest build available on a master/builder.
+
+    Assumes builds are contiguous.
+
+  Args:
+    master_name (str): The name of the master to check.
+    builder_name (str): The name of the builder to check.
+    max_retries (int): The maximum number of builds to try before giving up.
+
+  Returns:
+    (int, BuildInfo): The status code and earliest BuildInfo available.
+  """
+  assert max_retries > 0
+
+  lower_bound_build_number = 0
+  upper_bound_build_number = 2**max_retries
+
+  status_code, lower_bound_build = GetBuildInfo(master_name, builder_name,
+                                                lower_bound_build_number)
+
+  if lower_bound_build:
+    # The specified lower bound is the earliest build available within range.
+    return status_code, lower_bound_build
+
+  status_code, upper_bound_build = GetBuildInfo(master_name, builder_name,
+                                                upper_bound_build_number)
+
+  if not upper_bound_build:
+    # Earliest build number cannot be determined within the specified range.
+    return status_code, None
+
+  status_code = None
+  lower_bound_build = None
+  upper_bound_build = None
+  status_code_found = None
+
+  # Binary search for the earliest available build.
+  while upper_bound_build_number > lower_bound_build_number + 1:
+    candidate_build_number = (
+        lower_bound_build_number +
+        ((upper_bound_build_number - lower_bound_build_number) / 2))
+    status_code, candidate_build = GetBuildInfo(master_name, builder_name,
+                                                candidate_build_number)
+
+    if candidate_build:
+      upper_bound_build_number = candidate_build_number
+      upper_bound_build = candidate_build
+      status_code_found = status_code
+    else:
+      lower_bound_build_number = candidate_build_number
+      lower_bound_build = candidate_build
+
+  found_build = lower_bound_build or upper_bound_build
+  return ((status_code_found, found_build)
+          if found_build else (status_code, found_build))
+
+
 def GetBuildEndTime(master_name, builder_name, build_number):
   _, build = DownloadBuildData(master_name, builder_name, build_number)
   build_info = buildbot.ExtractBuildInfo(master_name, builder_name,
