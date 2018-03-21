@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75d29bd4_8c29fa97",
+        "filename": "appengine/findit/services/flake_failure/confidence_score_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-21T05:43:55Z",
+      "side": 1,
+      "message": "where did you get this number? Is it based on the minimum confidence needed to send a notification/file a bug? I\u0027d just use that constant so it\u0027s more clear and add a comment such as \"Consecutive points that go from stable to flaky are likely to be correct so a notification should be sent\" (also if you did any data analysis to come up with 0.8 that\u0027d be great too but probably overkill)",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "22ab373bb02f39ad7ed11e7746631449401aecf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8de77af1_80da1747",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-21T05:43:55Z",
+      "side": 1,
+      "message": "optional nit: I think this name can be even better, how about \"IsStableWithinDefaultThreholds\" or something? (or maybe not quite as verbose, I\u0027ll leave it up to you)",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 19
+      },
+      "revId": "22ab373bb02f39ad7ed11e7746631449401aecf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58b52c4e_db13d617",
+        "filename": "appengine/findit/services/flake_failure/pass_rate_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-21T05:43:55Z",
+      "side": 1,
+      "message": "this is totally testable, why not add a quick test case?",
+      "range": {
+        "startLine": 169,
+        "startChar": 33,
+        "endLine": 169,
+        "endChar": 51
+      },
+      "revId": "22ab373bb02f39ad7ed11e7746631449401aecf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
