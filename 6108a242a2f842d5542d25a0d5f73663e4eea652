@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d6d1f4a_1c363b35",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-21T21:59:13Z",
+      "side": 1,
+      "message": "The order of these questions is not determined unless you add a rank column or some other way to order them.",
+      "revId": "6108a242a2f842d5542d25a0d5f73663e4eea652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
