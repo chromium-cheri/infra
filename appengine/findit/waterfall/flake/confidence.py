@@ -30,8 +30,13 @@ def _Steppiness(data_points, index_picker, split_index_value):
     values = padding + map(abs, values)
     split_index += len(padding)
 
-  if len(values) < 5:  # Without enough data, the result is unreliable.
-    return 0
+  # If the data isn't long enough, pad the edges with continuation of existing
+  # data.
+  if len(values) < 5:
+    diff = 5 - len(values)
+    values = ([values[0] for _ in range(0, diff / 2 + 1)] + values +
+              [values[-1] for _ in range(0, diff / 2)])
+    split_index += diff / 2 + 1
 
   return find_step.Steppiness(values, split_index)
 
