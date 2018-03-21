@@ -59,13 +59,14 @@ func CommitScanner(rc *router.Context) {
 		http.Error(resp, fmt.Sprintf("No audit rules defined for %s", repo), 400)
 		return
 	}
-	repoState := &RepoState{RepoURL: cfg.RepoURL()}
+	repoState := &RepoState{Name: repo}
 	switch err := ds.Get(ctx, repoState); err {
 	case ds.ErrNoSuchEntity:
 		// This is the first time the scanner runs, use the hard-coded
 		// starting commit.
 		rev = cfg.StartingCommit
 		repoState = &RepoState{
+			Name:            repo,
 			RepoURL:         cfg.RepoURL(),
 			LastKnownCommit: rev,
 		}

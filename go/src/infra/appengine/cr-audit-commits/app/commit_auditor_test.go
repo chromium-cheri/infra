@@ -61,6 +61,7 @@ func TestCommitAuditor(t *testing.T) {
 			}},
 		}
 		repoState := &RepoState{
+			Name:               "new-repo",
 			RepoURL:            "https://new.googlesource.com/new.git/+/master",
 			LastKnownCommit:    "222222",
 			LastRelevantCommit: "222222",

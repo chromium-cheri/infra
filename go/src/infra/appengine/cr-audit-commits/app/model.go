@@ -108,10 +108,11 @@ func (rs RuleStatus) ColorCode() string {
 
 // RepoState contains the state for each repository we audit.
 type RepoState struct {
+	Name string `gae:"$id"`
+
 	// RepoURL is expected to point to a branch e.g.
 	// https://chromium.googlesource.com/chromium/src.git/+/master
-	RepoURL string `gae:"$id"`
-
+	RepoURL                string
 	LastKnownCommit        string
 	LastKnownCommitTime    time.Time
 	LastRelevantCommit     string

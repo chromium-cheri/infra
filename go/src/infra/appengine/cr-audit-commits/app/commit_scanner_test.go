@@ -94,7 +94,7 @@ func TestCommitScanner(t *testing.T) {
 				resp, err := client.Get(srv.URL + scannerPath + "?repo=new-repo")
 				So(err, ShouldBeNil)
 				So(resp.StatusCode, ShouldEqual, 200)
-				rs := &RepoState{RepoURL: "https://new.googlesource.com/new.git/+/master"}
+				rs := &RepoState{Name: "new-repo"}
 				err = datastore.Get(ctx, rs)
 				So(err, ShouldBeNil)
 				So(rs.LastKnownCommit, ShouldEqual, "000000")
@@ -115,7 +115,7 @@ func TestCommitScanner(t *testing.T) {
 				resp, err := client.Get(srv.URL + scannerPath + "?repo=new-repo")
 				So(err, ShouldBeNil)
 				So(resp.StatusCode, ShouldEqual, 200)
-				rs := &RepoState{RepoURL: "https://new.googlesource.com/new.git/+/master"}
+				rs := &RepoState{Name: "new-repo"}
 				err = datastore.Get(ctx, rs)
 				So(err, ShouldBeNil)
 				So(rs.LastKnownCommit, ShouldEqual, "abcdef000123123")
@@ -160,7 +160,7 @@ func TestCommitScanner(t *testing.T) {
 				resp, err := client.Get(srv.URL + scannerPath + "?repo=new-repo")
 				So(err, ShouldBeNil)
 				So(resp.StatusCode, ShouldEqual, 200)
-				rs := &RepoState{RepoURL: "https://new.googlesource.com/new.git/+/master"}
+				rs := &RepoState{Name: "new-repo"}
 				err = datastore.Get(ctx, rs)
 				So(err, ShouldBeNil)
 				So(rs.LastKnownCommit, ShouldEqual, "deadbeef")
@@ -189,6 +189,7 @@ func TestCommitScanner(t *testing.T) {
 				}},
 			}
 			datastore.Put(ctx, &RepoState{
+				Name:               "old-repo",
 				RepoURL:            "https://old.googlesource.com/old.git/+/master",
 				LastKnownCommit:    "123456",
 				LastRelevantCommit: "999999",
@@ -210,7 +211,7 @@ func TestCommitScanner(t *testing.T) {
 				resp, err := client.Get(srv.URL + scannerPath + "?repo=old-repo")
 				So(err, ShouldBeNil)
 				So(resp.StatusCode, ShouldEqual, 200)
-				rs := &RepoState{RepoURL: "https://old.googlesource.com/old.git/+/master"}
+				rs := &RepoState{Name: "old-repo"}
 				err = datastore.Get(ctx, rs)
 				So(err, ShouldBeNil)
 				So(rs.LastKnownCommit, ShouldEqual, "abcdef000123123")
@@ -245,7 +246,7 @@ func TestCommitScanner(t *testing.T) {
 				resp, err := client.Get(srv.URL + scannerPath + "?repo=old-repo")
 				So(err, ShouldBeNil)
 				So(resp.StatusCode, ShouldEqual, 200)
-				rs := &RepoState{RepoURL: "https://old.googlesource.com/old.git/+/master"}
+				rs := &RepoState{Name: "old-repo"}
 				err = datastore.Get(ctx, rs)
 				So(err, ShouldBeNil)
 				So(rs.LastKnownCommit, ShouldEqual, "deadbeef")

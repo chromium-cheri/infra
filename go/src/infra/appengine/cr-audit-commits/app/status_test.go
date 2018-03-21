@@ -67,6 +67,7 @@ func TestStatusPage(t *testing.T) {
 			}
 			Convey("No interesting revisions", func() {
 				rs := &RepoState{
+					Name:               "new-repo",
 					RepoURL:            "https://new.googlesource.com/new.git/+/master",
 					LastRelevantCommit: "",
 					LastKnownCommit:    "000000",
@@ -84,6 +85,7 @@ func TestStatusPage(t *testing.T) {
 			})
 			Convey("Some interesting revisions", func() {
 				rs := &RepoState{
+					Name:               "new-repo",
 					RepoURL:            RuleMap["new-repo"].RepoURL(),
 					LastRelevantCommit: "111111",
 					LastKnownCommit:    "121212",
