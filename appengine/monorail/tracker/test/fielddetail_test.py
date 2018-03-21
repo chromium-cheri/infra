@@ -50,7 +50,7 @@ class FieldDetailTest(unittest.TestCase):
 
     # Approvals
     self.approval_def = tracker_pb2.ApprovalDef(
-        approval_id=234, approver_ids=[111L], survey='')
+        approval_id=234, approver_ids=[111L], survey_questions=[])
     self.config.approval_defs.append(self.approval_def)
     self.approval_fd = tracker_bizobj.MakeFieldDef(
         234, 789, 'UIReview', tracker_pb2.FieldTypes.APPROVAL_TYPE, None,

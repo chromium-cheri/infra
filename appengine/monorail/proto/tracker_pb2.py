@@ -411,7 +411,7 @@ class ApprovalDef(messages.Message):
   # Note: approval_id and is semantically required
   approval_id = messages.IntegerField(1)
   approver_ids = messages.IntegerField(4, repeated=True)
-  survey = messages.StringField(5)
+  survey_questions = messages.StringField(5, repeated=True)
 
 
 class TemplateDef(messages.Message):
