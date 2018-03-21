@@ -16,6 +16,24 @@
       "revId": "92744f64103cf14364fdc759599c1a4ae88552a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3253e3f8_659f1a7f",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-21T22:05:45Z",
+      "side": 1,
+      "message": "I think passing in the entire services object is more than you need, just passing in a chart_service would be better.",
+      "parentUuid": "12401b2a_61055e6e",
+      "revId": "92744f64103cf14364fdc759599c1a4ae88552a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
