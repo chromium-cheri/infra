@@ -70,7 +70,7 @@ func ViolationNotifier(rc *router.Context) {
 		return
 	}
 
-	repoState := &RepoState{RepoURL: cfg.RepoURL()}
+	repoState := &RepoState{Name: repo}
 	if err := ds.Get(ctx, repoState); err != nil {
 		http.Error(resp, fmt.Sprintf("The specified repository %s is not configured", repo), 400)
 		return
