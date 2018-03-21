@@ -852,6 +852,18 @@ CREATE TABLE ApprovalDef2Approver (
   FOREIGN KEY (project_id) REFERENCES Project(project_id)
 ) ENGINE=INNODB;
 
+CREATE TABLE ApprovalDef2SurveyQuestion (
+  approval_id INT NOT NULL,
+  question TEXT,
+  project_id SMALLINT UNSIGNED NOT NULL,
+
+  INDEX (approval_id),
+  INDEX (project_id),
+
+  FOREIGN KEY (approval_id) REFERENCES FieldDef(id),
+  FOREIGN KEY (project_id) REFERENCES Project(project_id)
+) ENGINE=INNODB;
+
 CREATE TABLE IssueSnapshot (
   id INT NOT NULL AUTO_INCREMENT,
   issue_id INT NOT NULL,

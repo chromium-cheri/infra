@@ -136,7 +136,7 @@ class BizobjTest(unittest.TestCase):
     config = tracker_pb2.ProjectIssueConfig()
     approval_fd = tracker_pb2.FieldDef(field_id=1, field_name='UIApproval')
     approval_def = tracker_pb2.ApprovalDef(
-        approval_id=1, approver_ids=[111L], survey='')
+        approval_id=1, approver_ids=[111L], survey_questions=[])
     config.field_defs = [approval_fd]
     config.approval_defs = [approval_def]
     self.assertEqual(approval_def, tracker_bizobj.FindApprovalDef(
@@ -155,7 +155,7 @@ class BizobjTest(unittest.TestCase):
   def testFindApprovalDefByID_Normal(self):
     config = tracker_pb2.ProjectIssueConfig()
     approval_def = tracker_pb2.ApprovalDef(
-        approval_id=1, approver_ids=[111L, 222L], survey='')
+        approval_id=1, approver_ids=[111L, 222L], survey_questions=[])
     config.approval_defs = [approval_def]
     self.assertEqual(approval_def, tracker_bizobj.FindApprovalDefByID(
         1, config))

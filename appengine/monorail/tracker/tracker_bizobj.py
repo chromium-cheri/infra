@@ -430,9 +430,10 @@ def SetConfigLabels(project_config, well_known_labels):
 def SetConfigApprovals(project_config, approval_def_tuples):
   """Internal method to set up approval defs of a ProjectissueConfig."""
   project_config.approval_defs = []
-  for approval_id, approver_ids, survey in approval_def_tuples:
+  for approval_id, approver_ids, survey_questions in approval_def_tuples:
     project_config.approval_defs.append(tracker_pb2.ApprovalDef(
-        approval_id=approval_id, approver_ids=approver_ids, survey=survey))
+        approval_id=approval_id, approver_ids=approver_ids,
+        survey_questions=survey_questions))
 
 
 def SetConfigTemplates(project_config, template_dict_list):
