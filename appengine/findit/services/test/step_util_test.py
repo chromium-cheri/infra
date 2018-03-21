@@ -42,6 +42,24 @@ class StepUtilTest(wf_testcase.WaterfallTestCase):
 
   @mock.patch.object(
       swarming, 'CanFindSwarmingTaskFromBuildForAStep', return_value=True)
+  @mock.patch.object(build_util, 'GetLatestBuildNumber', return_value=100)
+  @mock.patch.object(build_util, 'GetBuildInfo')
+  def testGetValidBoundingBuildsForStepLowerBoundBuildUnavailable(
+      self, mocked_build_info, *_):
+
+    def MockedGetBuildInfo(master_name, builder_name, build_number):
+      if build_number < 1:
+        return 404, None
+      return _MockedGetBuildInfo(master_name, builder_name, build_number)
+
+    mocked_build_info.side_effect = MockedGetBuildInfo
+    lower_bound, upper_bound = step_util.GetValidBoundingBuildsForStep(
+        'm', 'b', 's', None, None, 70)
+    self.assertEqual(5, lower_bound.build_number)
+    self.assertEqual(6, upper_bound.build_number)
+
+  @mock.patch.object(
+      swarming, 'CanFindSwarmingTaskFromBuildForAStep', return_value=True)
   @mock.patch.object(build_util, 'GetBuildInfo', _MockedGetBuildInfo)
   def testGetValidBoundingBuildsForStepCommitBeforeEarliestBuild(self, *_):
     lower_bound_build_number = 3

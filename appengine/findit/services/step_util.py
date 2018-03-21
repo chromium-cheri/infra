@@ -7,8 +7,8 @@ import logging
 
 from common.findit_http_client import FinditHttpClient
 from services import swarming
-from waterfall import buildbot
 from waterfall import build_util
+from waterfall import buildbot
 
 
 # TODO(crbug/804617): Modify this function to use new LUCI API when ready.
@@ -77,6 +77,13 @@ def GetValidBoundingBuildsForStep(
   lower_bound_build_number = lower_bound_build_number or 0
   _, earliest_build_info = build_util.GetBuildInfo(master_name, builder_name,
                                                    lower_bound_build_number)
+
+  # Fallback to what's the earliest available on the master/builder should the
+  # specified lower bound build not be available.
+  if not earliest_build_info:
+    _, earliest_build_info = build_util.GetEarliestBuild(
+        master_name, builder_name)
+
   assert earliest_build_info
   assert earliest_build_info.commit_position is not None
 
