@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e38a7747_4bf73c94",
+        "filename": "appengine/findit/model/flake/detection/flake.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-21T05:53:45Z",
+      "side": 1,
+      "message": "nit: GetID already does the assert so you can remove these, doesn\u0027t hurt to keep them either",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 20
+      },
+      "revId": "ae11d7c2f0a4f298eddfe68304c0226d7efdcb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d86ca2b_d8791d65",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-21T05:53:45Z",
+      "side": 1,
+      "message": "nit: not sure if pylint has objections to this but can this be simplified to\n\nreturn flake_occurrences[0] if flake_occurrences else None?\n\nFeel free to ignore if it doesn\u0027t work",
+      "range": {
+        "startLine": 52,
+        "startChar": 32,
+        "endLine": 52,
+        "endChar": 61
+      },
+      "revId": "ae11d7c2f0a4f298eddfe68304c0226d7efdcb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
