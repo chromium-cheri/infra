@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68b145bd_d0069bce",
+        "filename": "appengine/monorail/templates/tracker/admin-templates-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-03-21T17:07:18Z",
+      "side": 1,
+      "message": "If it\u0027s read only couldn\u0027t we still show users the list of templates? I think this could be moved to line 39 to hide editing the default templates.",
+      "revId": "d8ad1767080b010ffeedc474f6e248129272092a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8f2bc94_a64ca9c2",
+        "filename": "appengine/monorail/templates/tracker/template-detail-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-03-21T17:07:18Z",
+      "side": 1,
+      "message": "If it\u0027s read_only is it possible to change the value of \u0027allow_edit\u0027 to False here?\nThen users could still see the template details they just can\u0027t edit anything even if they usually have permission to do so.",
+      "revId": "d8ad1767080b010ffeedc474f6e248129272092a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
