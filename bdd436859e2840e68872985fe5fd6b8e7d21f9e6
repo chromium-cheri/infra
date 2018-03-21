@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41832ec8_ae8d534b",
+        "filename": "appengine/findit/waterfall/flake/confidence.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-21T22:21:51Z",
+      "side": 1,
+      "message": "This looks really cryptic, how about move it to another well-named function (but probably ok to keep the math the same) and call into it here? This way it\u0027s easy to test the padding in isolation",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "bdd436859e2840e68872985fe5fd6b8e7d21f9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
