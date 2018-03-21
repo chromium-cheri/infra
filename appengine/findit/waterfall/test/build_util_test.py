@@ -146,6 +146,49 @@ class BuildUtilTest(wf_testcase.WaterfallTestCase):
 
     self.assertEqual(build.data, 'Test get build data from milo updated')
 
+  @mock.patch.object(build_util, 'GetBuildInfo', return_value=(404, None))
+  def testGetEarliestBuildNoBuilds(self, _):
+    status_code, build = build_util.GetEarliestBuild('m', 'b')
+    self.assertEqual(404, status_code)
+    self.assertIsNone(build)
+
+  @mock.patch.object(build_util, 'GetBuildInfo')
+  def testGetEarliestBuildEarliestBuildAvailable(self, mocked_build_info):
+    mocked_build_info.return_value = 200, BuildInfo('m', 'b', 0)
+    status_code, build = build_util.GetEarliestBuild('m', 'b')
+    self.assertEqual(200, status_code)
+    self.assertEqual(0, build.build_number)
+
+  @mock.patch.object(build_util, 'GetBuildInfo')
+  def testGetEarliestBuildEvenBuild(self, mocked_build_info):
+
+    def MockedGetBuildInfo(master_name, builder_name, build_number):
+      if build_number > 5:
+        return 200, BuildInfo(master_name, builder_name, build_number)
+      else:
+        return 404, None
+
+    mocked_build_info.side_effect = MockedGetBuildInfo
+
+    status_code, build = build_util.GetEarliestBuild('m', 'b')
+    self.assertEqual(200, status_code)
+    self.assertEqual(6, build.build_number)
+
+  @mock.patch.object(build_util, 'GetBuildInfo')
+  def testGetEarliestBuildOddBuild(self, mocked_build_info):
+
+    def MockedGetBuildInfo(master_name, builder_name, build_number):
+      if build_number > 438:
+        return 200, BuildInfo(master_name, builder_name, build_number)
+      else:
+        return 404, None
+
+    mocked_build_info.side_effect = MockedGetBuildInfo
+
+    status_code, build = build_util.GetEarliestBuild('m', 'b')
+    self.assertEqual(200, status_code)
+    self.assertEqual(439, build.build_number)
+
   def testGetBuildEndTime(self):
     cases = {
         'null': None,
