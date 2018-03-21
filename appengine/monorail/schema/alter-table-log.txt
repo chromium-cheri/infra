@@ -1380,3 +1380,18 @@ ALTER TABLE Template2ApprovalValue MODIFY status ENUM (
 ================================================================
 2018-03-15: Soft-delete Hotlists.
 ALTER TABLE Hotlist ADD COLUMN is_deleted BOOLEAN DEFAULT FALSE;
+
+=================================================================
+2018-03-22: Add ApprovalDef Survey table.
+
+CREATE TABLE ApprovalDef2SurveyQuestion (
+  approval_id INT NOT NULL,
+  question TEXT,
+  project_id SMALLINT UNSIGNED NOT NULL,
+
+  INDEX (approval_id),
+  INDEX (project_id),
+
+  FOREIGN KEY (approval_id) REFERENCES FieldDef(id),
+  FOREIGN KEY (project_id) REFERENCES Project(project_id)
+) ENGINE=INNODB;

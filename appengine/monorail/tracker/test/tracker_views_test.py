@@ -518,7 +518,7 @@ class FieldDefViewTest(unittest.TestCase):
         None, 'no_action', 'descriptive docstring', False, None)
 
     self.approval_def = tracker_pb2.ApprovalDef(
-        approval_id=1, approver_ids=[111L], survey='question?')
+        approval_id=1, approver_ids=[111L], survey_questions=['question?'])
 
     self.field_def = tracker_bizobj.MakeFieldDef(
         2, 789, 'AffectedUsers', tracker_pb2.FieldTypes.INT_TYPE, None,
@@ -541,7 +541,7 @@ class FieldDefViewTest(unittest.TestCase):
     self.assertEqual(view.approval_id, 1)
     self.assertEqual(view.is_approval_sub_field, ezt.boolean(True))
     self.assertEqual(view.approvers, [])
-    self.assertEqual(view.survey, None)
+    self.assertEqual(view.survey_questions, [])
 
   def testFieldDefView_Approval(self):
     config = _MakeConfig()
@@ -552,7 +552,8 @@ class FieldDefViewTest(unittest.TestCase):
         self.approval_fd, config,
         user_views= user_views, approval_def=self.approval_def)
     self.assertEqual(view.approvers, [approver_view])
-    self.assertEqual(view.survey, self.approval_def.survey)
+    self.assertItemsEqual(
+        view.survey_questions, self.approval_def.survey_questions)
 
 
 class IssueTemplateViewTest(unittest.TestCase):
