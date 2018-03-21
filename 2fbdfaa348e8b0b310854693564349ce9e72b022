@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fbd1cd3_234116f6",
+        "filename": "appengine/cr-buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2018-03-21T01:57:32Z",
+      "side": 1,
+      "message": "Could you add:\n\n(see definition of \"Bucket\", below)\n\n?",
+      "revId": "2fbdfaa348e8b0b310854693564349ce9e72b022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
