@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf73a6f6_e9ad917d",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-22T18:41:12Z",
+      "side": 1,
+      "message": "I think I\u0027ve commented on some other CL. But repeat it here.\n\nThis recipe is for culprit finding with more complex logic and should not be used for the full build.\nInstead, the bot-update recipe should be used which is to update checkout and could be extended to do compile after checkout as well.\n\nIf no bug is filed for this, please do so.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "190e48dd49a3e3857d7e6a60e80b4d33b852b59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
