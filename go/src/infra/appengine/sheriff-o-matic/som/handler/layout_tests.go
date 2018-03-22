@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
-	"net/url"
+	//"net/url"
 	"sort"
 	"strconv"
 	"time"
@@ -14,10 +14,10 @@ import (
 	te "infra/appengine/sheriff-o-matic/som/testexpectations"
 
 	"go.chromium.org/gae/service/datastore"
-	"go.chromium.org/gae/service/info"
-	"go.chromium.org/gae/service/taskqueue"
+	//"go.chromium.org/gae/service/info"
+	//"go.chromium.org/gae/service/taskqueue"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/server/auth"
+	//"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 
 	gerrit "github.com/andygrunwald/go-gerrit"
@@ -221,58 +221,29 @@ func PostLayoutTestExpectationChangeHandler(ctx *router.Context) {
 		return
 	}
 
-	user := auth.CurrentIdentity(c)
-
-	queuedUpdate := &QueuedUpdate{
-		Requester: user.Email(),
-	}
-
-	if err := datastore.RunInTransaction(c, func(c context.Context) error {
-		if err := datastore.AllocateIDs(c, queuedUpdate); err != nil {
-			logging.Errorf(c, "allocating id: %v", err)
-			return err
-		}
-		return datastore.Put(c, queuedUpdate)
-	}, nil); err != nil {
-		logging.Errorf(c, "allocating id: %v", err)
-		errStatus(c, w, http.StatusInternalServerError, err.Error())
-		return
-	}
-
-	params := url.Values{}
-	params.Set("requester", user.Email())
-	params.Set("updateID", fmt.Sprintf("%d", queuedUpdate.ID))
-	body, err := json.Marshal(newExp)
+	fs, err := te.LoadAll(c)
 	if err != nil {
-		logging.Errorf(c, "marshaling newExp: %v", err)
 		errStatus(c, w, http.StatusInternalServerError, err.Error())
 		return
 	}
 
-	params.Set("change", string(body))
-	task := taskqueue.NewPOSTTask("/_ah/queue/changetestexpectations", params)
+	stmt := &te.ExpectationStatement{
+		TestName:     newExp.TestName,
+		Expectations: newExp.Expectations,
+		Modifiers:    newExp.Modifiers,
+		Bugs:         newExp.Bugs,
+	}
 
-	workerHost, err := info.ModuleHostname(c, "analyzer", "", "")
+	logging.Infof(c, "new expectation: %+v", *stmt)
+
+	if err := fs.UpdateExpectation(stmt); err != nil {
+		errStatus(c, w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	cl := fs.ToCL()
+	respBytes, err := json.Marshal(cl)
 	if err != nil {
-		logging.Errorf(c, "getting worker backend hostname: %v", err)
-		errStatus(c, w, http.StatusInternalServerError, err.Error())
-		return
-	}
-	task.Header["Host"] = []string{workerHost}
-
-	if err := taskqueue.Add(c, changeQueue, task); err != nil {
-		logging.Errorf(c, "adding to task queue: %v", err)
-		errStatus(c, w, http.StatusInternalServerError, err.Error())
-		return
-	}
-
-	resp := map[string]interface{}{
-		"QueuedRequestID": queuedUpdate.ID,
-	}
-
-	respBytes, err := json.Marshal(resp)
-	if err != nil {
-		logging.Errorf(c, "marshaling response: %v", err)
 		errStatus(c, w, http.StatusInternalServerError, err.Error())
 		return
 	}
