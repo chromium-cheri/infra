@@ -34,6 +34,24 @@
       "revId": "92744f64103cf14364fdc759599c1a4ae88552a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e56e86a_c1c60660",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-22T18:49:05Z",
+      "side": 1,
+      "message": "The problem I\u0027m running into here is:\n\nIn order to call StoreIssueSnapshots, the Features service needs both the chart service and the issue service (to look up issues from issue IDs). It passes the features service into StoreIssueSnapshots.\n\nIn order for the Issue service to call StoreIssueSnapshots, it needs the features service, which would need to be passed into any function above InsertIssue or UpdateIssue in the call stack. This requires a massive amount of changes.\n\nAlternatively if I try calling StoreIssueSnapshots at the end of any handler that modifies an issue, this also requires a lot of additions and I\u0027m not sure how to ensure they\u0027re comprehensive.\n\nAs a third alternative, what would you think about doing this in StoreIssueSnapshots?\n\ncnxn.Execute(\u0027\u0027\u0027                                               \n  INSERT INTO IssueSnapshot2Hotlist (issuesnapshot_id, hotlist_id)\n  SELECT %s, hotlist_id FROM Hotlist2Issue WHERE issue_id \u003d %s    \n\u0027\u0027\u0027, [issuesnapshot_id, issue.issue_id])                          \n\nIt has the upside of being super clean and eliminating all service dependencies, but has the downside of not using the framework/sql module.",
+      "parentUuid": "3253e3f8_659f1a7f",
+      "revId": "92744f64103cf14364fdc759599c1a4ae88552a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
