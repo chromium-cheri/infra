@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4ff729ea_ec4c1d55",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-22T22:57:04Z",
+      "side": 1,
+      "message": "Can the contents of topwords.txt ever change?",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "076d07cb_a6ad3ebe",
         "filename": "appengine/monorail/features/componentpredict.py",
         "patchSetId": 10
@@ -36,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "b37ba602_ff87df8e",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-22T22:57:04Z",
+      "side": 1,
+      "message": "As an addition to Sean\u0027s comment above, if possible it looks like it\u0027d be preferable to fetch this when the server starts up, not during the first request to this endpoint.",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d867c70_64da83e4",
         "filename": "appengine/monorail/services/ml_helpers.py",
         "patchSetId": 10
@@ -59,6 +93,23 @@
     },
     {
       "key": {
+        "uuid": "41cacf6c_e2b90d40",
+        "filename": "appengine/monorail/services/test/ml_helpers_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-22T22:57:04Z",
+      "side": 1,
+      "message": "Since this is just for _SpamHashFeatures now, are there any tests for _ComponentHashFeatures?",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43b25039_d7f4d630",
         "filename": "appengine/monorail/settings.py",
         "patchSetId": 10
@@ -70,6 +121,74 @@
       "writtenOn": "2018-03-22T22:17:07Z",
       "side": 1,
       "message": "update this comment and change property name to just \"component_features\"?",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fb61062_28f9f744",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-22T22:57:04Z",
+      "side": 1,
+      "message": "These two should be in the above section",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "028ef6a3_aa54904c",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-22T22:57:04Z",
+      "side": 1,
+      "message": "You can combine the above two lines",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bab318f4_cb552f29",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-22T22:57:04Z",
+      "side": 1,
+      "message": "There\u0027s an extra space in \"\"\" Returns",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdebceb7_4e3fdf33",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-22T22:57:04Z",
+      "side": 1,
+      "message": "Is that file stored alongside the model? If not, is it versioned?",
       "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +212,40 @@
     },
     {
       "key": {
+        "uuid": "9578f709_10bedac2",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-22T22:57:04Z",
+      "side": 1,
+      "message": "You can remove this indented else block due to the return in the if statement above, it\u0027d be a bit more readable imo",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8bf25fd_8db07ff8",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-22T22:57:04Z",
+      "side": 1,
+      "message": "(general question) Does the generation of topwords.txt take up a lot of system resources in training? Or is it more the training itself? If it\u0027s the generation of this file, it looks like there are ways to parallelize and/or stream the process.",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b362f5d_25230ff8",
         "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
         "patchSetId": 10
@@ -104,6 +257,40 @@
       "writtenOn": "2018-03-22T22:17:07Z",
       "side": 1,
       "message": "these are already lower cased?",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "091acffc_32f336c5",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-22T22:57:04Z",
+      "side": 1,
+      "message": "Should this be:\nword_dict[word] \u003d 1",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bc26a60_f4a1041e",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-22T22:57:04Z",
+      "side": 1,
+      "message": "These lines can also be condensed",
       "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
