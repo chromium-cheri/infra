@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "076d07cb_a6ad3ebe",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-22T22:17:07Z",
+      "side": 1,
+      "message": "when running this locally, does this logging.info call make it look like InitializeTopWords only gets called once for the life of the server, or does it get called on every request?",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d6c6540_9995b587",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-22T22:17:07Z",
+      "side": 1,
+      "message": "Would logging just the length be sufficient? 5k words seems like it would make a large log line (though maybe it isn\u0027t, compared to other stuff in the logs).",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d867c70_64da83e4",
+        "filename": "appengine/monorail/services/ml_helpers.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-22T22:17:07Z",
+      "side": 1,
+      "message": "_ComponentFeatures (since it\u0027s not really using hashing any more)?",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43b25039_d7f4d630",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-22T22:17:07Z",
+      "side": 1,
+      "message": "update this comment and change property name to just \"component_features\"?",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "254a2049_348d7465",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-22T22:17:07Z",
+      "side": 1,
+      "message": "probably don\u0027t need to do this in prod :)",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b362f5d_25230ff8",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-22T22:17:07Z",
+      "side": 1,
+      "message": "these are already lower cased?",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
