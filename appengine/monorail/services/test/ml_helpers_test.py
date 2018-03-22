@@ -13,13 +13,13 @@ NUM_WORD_HASHES = 5
 class MLHelpersTest(unittest.TestCase):
 
   def testHashFeatures(self):
-    hashes = ml_helpers._HashFeatures(tuple(), NUM_WORD_HASHES)
+    hashes = ml_helpers._SpamHashFeatures(tuple(), NUM_WORD_HASHES)
     self.assertEquals([0, 0, 0, 0, 0], hashes)
 
-    hashes = ml_helpers._HashFeatures(('', ''), NUM_WORD_HASHES)
+    hashes = ml_helpers._SpamHashFeatures(('', ''), NUM_WORD_HASHES)
     self.assertEquals([1.0, 0, 0, 0, 0], hashes)
 
-    hashes = ml_helpers._HashFeatures(('abc', 'abc def'), NUM_WORD_HASHES)
+    hashes = ml_helpers._SpamHashFeatures(('abc', 'abc def'), NUM_WORD_HASHES)
     self.assertEquals([0, 0, 2/3, 0, 1/3], hashes)
 
   def testGenerateFeaturesRaw(self):
