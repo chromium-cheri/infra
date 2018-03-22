@@ -44,6 +44,7 @@ COMPONENT2CC_TABLE_NAME = 'Component2Cc'
 COMPONENT2LABEL_TABLE_NAME = 'Component2Label'
 STATUSDEF_TABLE_NAME = 'StatusDef'
 APPROVALDEF2APPROVER_TABLE_NAME = 'ApprovalDef2Approver'
+APPROVALDEF2SURVEY_TABLE_NAME = 'ApprovalDef2Survey'
 
 TEMPLATE_COLS = [
     'id', 'project_id', 'name', 'content', 'summary', 'summary_must_be_edited',
@@ -81,6 +82,7 @@ COMPONENT2ADMIN_COLS = ['component_id', 'admin_id']
 COMPONENT2CC_COLS = ['component_id', 'cc_id']
 COMPONENT2LABEL_COLS = ['component_id', 'label_id']
 APPROVALDEF2APPROVER_COLS = ['approval_id', 'approver_id', 'project_id']
+APPROVALDEF2SURVEY_COLS = ['approval_id', 'survey']
 
 NOTIFY_ON_ENUM = ['never', 'any_comment']
 DATE_ACTION_ENUM = ['no_action', 'ping_owner_only', 'ping_participants']
@@ -564,6 +566,8 @@ class ConfigService(object):
     self.component2label_tbl = sql.SQLTableManager(COMPONENT2LABEL_TABLE_NAME)
     self.approvaldef2approver_tbl = sql.SQLTableManager(
         APPROVALDEF2APPROVER_TABLE_NAME)
+    self.approvaldef2survey_tbl = sql.SQLTableManager(
+        APPROVALDEF2SURVEY_TABLE_NAME)
 
     self.config_2lc = ConfigTwoLevelCache(cache_manager, self)
     self.label_row_2lc = LabelRowTwoLevelCache(cache_manager, self)
