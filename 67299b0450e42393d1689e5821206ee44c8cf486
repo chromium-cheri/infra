@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e3d5a01_eb1c342a",
+        "filename": "appengine/findit/services/build_ahead.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-22T18:57:14Z",
+      "side": 1,
+      "message": "How should we handle the case that we keep failing to get the status of a running build?\n\nThis edge case is not handled here.",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 18
+      },
+      "revId": "67299b0450e42393d1689e5821206ee44c8cf486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
