@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "e22d1248_d8d2ac4a",
+        "filename": "appengine/findit/dto/swarming_task_request.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-22T21:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03351ee9_1faab96b",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "8e582373b865fd00d3474577638de4678ce70a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb74e05a_6074d49d",
         "filename": "appengine/findit/dto/swarming_task_request.py",
         "patchSetId": 1
@@ -119,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "8e3b7ec7_b39f9940",
+        "filename": "appengine/findit/dto/swarming_task_request.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-22T21:17:45Z",
+      "side": 1,
+      "message": "This field is defined by swarming, so we don\u0027t have control over the naming (agreed, looks totally weird without the _ in the middle)",
+      "parentUuid": "cb74e05a_6074d49d",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "8e582373b865fd00d3474577638de4678ce70a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66a2f28e_1acb9ec5",
         "filename": "appengine/findit/dto/swarming_task_request.py",
         "patchSetId": 1
@@ -130,6 +178,30 @@
       "writtenOn": "2018-03-16T21:26:11Z",
       "side": 1,
       "message": "add comment",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "8e582373b865fd00d3474577638de4678ce70a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40461239_8ff9e226",
+        "filename": "appengine/findit/dto/swarming_task_request.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-22T21:17:45Z",
+      "side": 1,
+      "message": "Added comments the best I could for most of the fields, some of them (e.g. cipd_input) I just flat out have no idea what they are but they\u0027re fields returned by swarming.\n\nLeaving the unsure ones blank for now, as we don\u0027t need to alter them as far as I can tell. We can always come back and populate the other fields when we know more or if they become more relevant",
+      "parentUuid": "66a2f28e_1acb9ec5",
       "range": {
         "startLine": 35,
         "startChar": 1,
@@ -165,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "edd90e11_63ebe528",
+        "filename": "appengine/findit/dto/swarming_task_request.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-22T21:17:45Z",
+      "side": 1,
+      "message": "These are to match exactly with what\u0027s coming in/expected from swarming, we\u0027d better not mess around with conversions until accessing the field is needed since the serialized version of this DTO is what Swarming expects/understands",
+      "parentUuid": "5a0fcf48_eeb2f702",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 13
+      },
+      "revId": "8e582373b865fd00d3474577638de4678ce70a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7002ae5e_36507d70",
         "filename": "appengine/findit/dto/swarming_task_request.py",
         "patchSetId": 1
@@ -176,6 +272,30 @@
       "writtenOn": "2018-03-16T21:26:11Z",
       "side": 1,
       "message": "store as int or convert to timedelta?",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "8e582373b865fd00d3474577638de4678ce70a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7c862ed_5d95d9d9",
+        "filename": "appengine/findit/dto/swarming_task_request.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-22T21:17:45Z",
+      "side": 1,
+      "message": "these are to match exactly what\u0027s coming in/expected from swarming",
+      "parentUuid": "7002ae5e_36507d70",
       "range": {
         "startLine": 37,
         "startChar": 2,
@@ -208,6 +328,30 @@
       "revId": "8e582373b865fd00d3474577638de4678ce70a75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2558b4fb_a7cf86c0",
+        "filename": "appengine/findit/dto/swarming_task_request.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-22T21:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d8ecff5_4460aeac",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 35
+      },
+      "revId": "8e582373b865fd00d3474577638de4678ce70a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
