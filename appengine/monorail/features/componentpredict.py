@@ -9,19 +9,53 @@ import re
 import settings
 
 import cloudstorage
-
-from framework import sql
-from services import ml_helpers
-from framework import jsonfeed
-from framework import framework_helpers
+from googleapiclient import discovery
+from googleapiclient import errors
+from oauth2client.client import GoogleCredentials
 
 from features import generate_dataset
+from framework import sql
+from framework import jsonfeed
+from framework import framework_helpers
+from services import ml_helpers
 
 
 class ComponentPredict(jsonfeed.JsonFeed):
   """Serves suggestions for components by getting a prediction from the default
   component model given the provided text.
   """
+
+  top_words = {}
+
+  def InitializeTopWords(self):
+    """Gets list of top words from GCS to be used as features for component
+    prediction.
+    """
+
+    credentials = GoogleCredentials.get_application_default()
+    storage = discovery.build('storage', 'v1', credentials=credentials)
+    objects = storage.objects()
+
+    project_bucket = settings.classifier_project_id + '-mlengine'
+    request = objects.list(bucket=project_bucket, prefix='topwords.txt')
+    response = request.execute()
+
+    logging.info(response)
+
+    # If there is no file in the bucket named 'topwords.txt', there will be no
+    # 'items' attribute in the response.
+    if 'items' in response:
+      request = objects.get_media(bucket=project_bucket, object='topwords.txt')
+      response = request.execute()
+      top_list = response.split()
+
+      # This turns the top words list into a dictionary for faster feature
+      # generation
+      for i in range(len(top_list)):
+        self.top_words[top_list[i]] = i
+
+      logging.info(self.top_words)
+
 
   def Predict(self, instance):
     ml_engine = ml_helpers.setup_ml_engine()
@@ -125,9 +159,14 @@ class ComponentPredict(jsonfeed.JsonFeed):
     logging.info('text: %r', text)
     clean_text = generate_dataset.CleanText(text)
 
+    if self.top_words == {}:
+      self.InitializeTopWords()
+
     instance = ml_helpers.GenerateFeaturesRaw(
         [clean_text],
-        settings.component_feature_hashes)
+        settings.component_feature_hashes,
+        self.top_words
+    )
 
     prediction = self.Predict(instance)
     logging.info('prediction: %r', str(prediction))
