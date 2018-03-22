@@ -1,1 +1,23 @@
+[if-any dev_mode]
+<link rel="import" href="/elements/burndown-chart.html?version=[app_version]" nonce="[nonce]">
+[else]
+<link rel="import" href="/elements/burndown-chart.vulcanized.html?version=[app_version]" nonce="[nonce]">
+<script src="/elements/burndown-chart.vulcanized.js?version=[app_version]" nonce="[nonce]"></script>
+[end]
+
 <h1>Charts</h1>
+
+
+
+<div>
+  <burndown-chart
+    project-name="[projectname]"
+    label-prefixes="[label_prefixes]" />
+</div>
+
+<div style="display: flex;">
+
+  <div style="flex: 1;">chart1</div>
+  <div style="flex: 1;">chart2</div>
+
+</div>

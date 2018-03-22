@@ -42,7 +42,8 @@ function TKR_goToAnchor(anchor) {
  * @return {Element} user editable colspec form field.
  */
 function TKR_getColspecElement() {
- return document.getElementById('colspec_field').firstChild;
+ // TODO(CL): Fix this for charts page
+ document.getElementById('colspec_field').firstChild;
 }
 
 
@@ -100,7 +101,11 @@ window.setInterval(TKR_autosizeArtifactSerchField, 700);
  */
 function TKR_formatContextQueryArgs() {
   var args = "";
-  var colspec = TKR_getColspecElement().value;
+  try {
+    var colspec = TKR_getColspecElement().value;
+  } catch (TypeError) {
+    return;
+  }
   if (_ctxHotlistID != "") args += "&hotlist_id=" + _ctxHotlistID;
   if (_ctxCan != 2) args += "&can=" + _ctxCan;
   args += "&q=" + encodeURIComponent(_ctxQuery);

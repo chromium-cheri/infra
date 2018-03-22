@@ -1,0 +1,205 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/polymer/lib/elements/dom-repeat.html">
+<link rel="import" href="../bower_components/google-chart/google-chart.html">
+
+
+<dom-module id="burndown-chart">
+  <template>
+    <style>
+      #container {
+        display: flex;
+      }
+      #controls {
+        flex: 2;
+        background-color: #eee;
+      }
+      #chart-container {
+        flex: 8;
+      }
+      #chart {
+      }
+    </style>
+    <div id="container">
+
+      <div id="controls">
+        <div>
+          <button
+            on-click="handleChangeBucket"
+            data-bucketby="component"
+            >By component</button>
+        </div>
+
+        <template is="dom-repeat" items="{{labelPrefixes}}" as="prefix">
+          <div>
+            <button
+              on-click="handleChangeBucket"
+              data-bucketby="label"
+              data-label-prefix$="{{ prefix }}"
+              >By label: {{prefix}}</button>
+          </div>
+        </template>
+      </div>
+
+      <div id="chart-container">
+        <google-chart
+          id="chart"
+          type="line"
+          options='{{ chartOptions }}'
+          cols='{{ chartColumns }}'
+          rows='{{ chartRows }}'>
+        </google-chart>
+      </div>
+
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    class BurndownChart extends Polymer.Element {
+      static get is() { return 'burndown-chart'; }
+
+      ready() {
+        super.ready();
+        this.validateAttributes();
+        // this.updateChart()
+      }
+
+      updateChart() {
+        this._debouncer = Polymer.Debouncer.debounce(
+          this._debouncer, Polymer.Async.timeOut.after(100),
+          () => {
+            this.loadChartRange().then(chartData => {
+              const columns = chartData[0]
+              const rows = chartData[1]
+              const formattedColumns = [{
+                label: 'Date',
+                type: 'datetime',
+              }].concat(columns.map(c => ({
+                label: c,
+                type: 'number',
+              })))
+
+              console.log('chartColumns', formattedColumns)
+              console.log('chartRows', rows)
+
+              this.set('chartColumns', formattedColumns);
+              this.set('chartRows', rows);
+            })
+          }
+        );
+      }
+
+      validateAttributes() {
+        if (!this.projectName) {
+          throw new Error('No project specified for chart, exiting.');
+        }
+      }
+
+      async loadChartRange() {
+        const daysBack = 2; // parameterize
+        const dayInSeconds = 60 * 60 * 24;
+        const currentTimestamp = Math.round((new Date()).getTime() / 1000);
+        let chartRows = [];
+        let dateRange = [];
+        let uniqueColumns = new Set();
+
+        let loadingPromises = [];
+
+        for (let i = 0; i <= daysBack; i++) {
+          let ts = currentTimestamp - (i * dayInSeconds);
+          dateRange.push(currentTimestamp - (i * dayInSeconds));
+        }
+
+        const allData = await Promise.all(dateRange.map((timestamp) => (
+          this.loadChartData(timestamp)
+        )));
+
+        // Build unique column names.
+        allData.forEach((chartResponse) => {
+          const columnNames = chartResponse[1].map(d => d[0])
+          for (name of columnNames) {
+            uniqueColumns.add(name)
+          }
+        });
+        const columnNamesArr = Array.from(uniqueColumns)
+
+        allData.forEach((chartResponse) => {
+          const tsDateTime = new Date(chartResponse[0] * 1000);
+          const data = chartResponse[1]
+
+          // Initialize array of zeros.
+          const row = Array.from({length: columnNamesArr.length}, () => 0)
+          for (let datum of data) {
+            const index = columnNamesArr.indexOf(datum[0])
+            row[index] += datum[1]
+          }
+
+          chartRows.push([tsDateTime].concat(row))
+        });
+
+        return [columnNamesArr, chartRows]
+      }
+
+      loadChartData(timestamp) {
+        const url = `/p/${this.projectName}/feeds/snapshotCounts?bucketby=${this.bucketBy}&timestamp=${timestamp}&label_prefix=${this.labelPrefix}`
+        return fetch(url, { credentials: 'include' }).then((response) => {
+          return response.text();
+        }).then((text) => {
+          // Strip CSSI prefix.
+          const chartData = JSON.parse(text.substr(5));
+          return [timestamp, Object.keys(chartData).map((key) => [key, chartData[key]])];
+        });
+      }
+
+      handleChangeBucket(e) {
+        this.bucketBy = e.target.dataset.bucketby
+        this.labelPrefix = e.target.dataset.labelPrefix
+      }
+
+      static get properties() {
+        return {
+          chartOptions: {
+            type: Object,
+            legend: {
+              position: 'none'
+            },
+            value: {
+              title: 'Issue Burndown Chart',
+              width: 800,
+              height: 400,
+              hAxis: {
+                format: 'M/d/yy',
+              },
+            },
+          },
+          chartRows: {
+            type: Array,
+            value: []
+          },
+          chartColumns: {
+            type: Array,
+            value: []
+          },
+          projectName: {
+            type: String
+          },
+          bucketBy: {
+            type: String,
+            observer: 'updateChart',
+            value: 'label',
+          },
+          labelPrefix: {
+            type: String,
+            observer: 'updateChart',
+            value: 'Type',
+          },
+          labelPrefixes: {
+            type: Array,
+          }
+        }
+      }
+
+    }
+    customElements.define(BurndownChart.is, BurndownChart);
+  </script>
+</dom-module>
