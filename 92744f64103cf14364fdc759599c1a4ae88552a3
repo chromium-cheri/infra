@@ -52,6 +52,24 @@
       "revId": "92744f64103cf14364fdc759599c1a4ae88552a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bd912df_ab09232f",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-22T22:33:09Z",
+      "side": 1,
+      "message": "Sure, chart_service doing a read directly from Hotlist2Issue is OK.  We are going to be blurring the lines of encapsulation of the service classes one way or another, so go ahead for now.  This would be a good place to add:\n# TODO(jrobbins): sort out dependencies between service classes.",
+      "parentUuid": "1e56e86a_c1c60660",
+      "revId": "92744f64103cf14364fdc759599c1a4ae88552a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
