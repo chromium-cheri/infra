@@ -118,6 +118,30 @@
       "revId": "b96c70f1ff3ad20ffa4d44d7907482c51d3bcdae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddf406db_dd5df96b",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-22T20:23:09Z",
+      "side": 1,
+      "message": "if it didn\u0027t fit in 10min, that wouldn\u0027t be good, to me.\n\nare overruns bad? i can increase freq\n\n+Vadim",
+      "parentUuid": "fae3c42a_07d0e396",
+      "range": {
+        "startLine": 339,
+        "startChar": 42,
+        "endLine": 339,
+        "endChar": 49
+      },
+      "revId": "b96c70f1ff3ad20ffa4d44d7907482c51d3bcdae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
