@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46bff4c0_aa24d8b8",
+        "filename": "appengine/findit/handlers/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-22T20:21:18Z",
+      "side": 1,
+      "message": "nit: move this to HandleGet? Or does that not work?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 18
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ac4ea34_e07ba989",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-22T20:21:18Z",
+      "side": 1,
+      "message": "is this final? or is it supposed to be some template or something?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
