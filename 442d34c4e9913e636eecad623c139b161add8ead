@@ -16,6 +16,24 @@
       "revId": "442d34c4e9913e636eecad623c139b161add8ead",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feb253cf_c028d868",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-03-23T23:03:25Z",
+      "side": 1,
+      "message": "OK re. LUCIIsProd.\n\nRe. ExperimentPercentage, that was an afterthought considering that the user might find it confusing to see a non-zero percentage while the builder is marked as being on LUCI in prod, but with experiments still set. I don\u0027t see where that would be changed by the app, however. Am I overlooking somewhere, or should we just skip zeroing the experiment percentage?",
+      "parentUuid": "7db75fe2_bb4af0d5",
+      "revId": "442d34c4e9913e636eecad623c139b161add8ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
