@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "eeb49578_488f69d4",
+        "filename": "appengine/findit/.coveragerc",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-23T21:06:00Z",
+      "side": 1,
+      "message": "I forgot to change it back... Wanted to fix it in my self review patch.",
+      "parentUuid": "e83d3aa8_88f28c04",
+      "revId": "f42546d1ae365aac58344530458351a3e084a8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2d10995_82674639",
         "filename": "appengine/findit/services/swarmed_test_util.py",
         "patchSetId": 5
@@ -39,6 +57,30 @@
       "revId": "f42546d1ae365aac58344530458351a3e084a8af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f491f8c4_1abdfece",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-23T21:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2d10995_82674639",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 21
+      },
+      "revId": "f42546d1ae365aac58344530458351a3e084a8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "14ae5a7f_582eaf5c",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-23T21:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81b16be4_56a66f9b",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 21
+      },
+      "revId": "f42546d1ae365aac58344530458351a3e084a8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cd15a6f_43bb5aa0",
         "filename": "appengine/findit/services/swarming.py",
         "patchSetId": 5
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "ddcde573_94a3da29",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-23T21:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cd15a6f_43bb5aa0",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "f42546d1ae365aac58344530458351a3e084a8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6aa869dd_55e227c3",
         "filename": "appengine/findit/services/swarming.py",
         "patchSetId": 5
@@ -99,6 +189,30 @@
       "writtenOn": "2018-03-23T19:44:56Z",
       "side": 1,
       "message": "aren\u0027t these already set in the template? (feel free to ignore if the",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 23
+      },
+      "revId": "f42546d1ae365aac58344530458351a3e084a8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ede052b9_9c5b9801",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-23T21:06:00Z",
+      "side": 1,
+      "message": "? This is the function to create the template?",
+      "parentUuid": "6aa869dd_55e227c3",
       "range": {
         "startLine": 91,
         "startChar": 2,
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "ed5f717b_f8b47adc",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-23T21:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09f38f6e_ee410f36",
+      "range": {
+        "startLine": 228,
+        "startChar": 2,
+        "endLine": 228,
+        "endChar": 36
+      },
+      "revId": "f42546d1ae365aac58344530458351a3e084a8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "159cf9f8_a7276b7d",
         "filename": "appengine/findit/services/test_failure/test_swarming.py",
         "patchSetId": 5
@@ -154,6 +292,30 @@
       "revId": "f42546d1ae365aac58344530458351a3e084a8af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5600d035_c8c50b84",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-23T21:06:00Z",
+      "side": 1,
+      "message": "No big difference to me. I\u0027ll keep it as is.",
+      "parentUuid": "159cf9f8_a7276b7d",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 62
+      },
+      "revId": "f42546d1ae365aac58344530458351a3e084a8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
