@@ -224,6 +224,9 @@ def HeuristicAnalysisForTest(heuristic_params):
       suspected_cls, failure_info.master_name, failure_info.builder_name,
       failure_info.build_number, failure_info.failure_type)
 
+  import json
+  print json.dumps(heuristic_result)
+
   return TestHeuristicAnalysisOutput(
       failure_info=failure_info,
       heuristic_result=TestHeuristicResult.FromSerializable(heuristic_result))
