@@ -19,6 +19,98 @@
     },
     {
       "key": {
+        "uuid": "e2d10995_82674639",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-23T19:44:56Z",
+      "side": 1,
+      "message": "nit: how about \"GetTaskIdFromSwarmingTask\" as the name? This is to avoid confusion in FA which won\u0027t write swarming tasks to/from ndb (FlakeSwarmingTask to be deprecated)",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 21
+      },
+      "revId": "f42546d1ae365aac58344530458351a3e084a8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81b16be4_56a66f9b",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-23T19:44:56Z",
+      "side": 1,
+      "message": "@transactional? (feel free to ignore if it doesn\u0027t matter)",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 21
+      },
+      "revId": "f42546d1ae365aac58344530458351a3e084a8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cd15a6f_43bb5aa0",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-23T19:44:56Z",
+      "side": 1,
+      "message": "nit: add a space, same below",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "f42546d1ae365aac58344530458351a3e084a8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aa869dd_55e227c3",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-23T19:44:56Z",
+      "side": 1,
+      "message": "aren\u0027t these already set in the template? (feel free to ignore if the",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 23
+      },
+      "revId": "f42546d1ae365aac58344530458351a3e084a8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09f38f6e_ee410f36",
         "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
         "patchSetId": 5
@@ -35,6 +127,29 @@
         "startChar": 2,
         "endLine": 228,
         "endChar": 36
+      },
+      "revId": "f42546d1ae365aac58344530458351a3e084a8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "159cf9f8_a7276b7d",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-23T19:44:56Z",
+      "side": 1,
+      "message": "nit: instead of # pragma: no branch, to make this testable how about always call OnTaskTriggered and have OnTaskTriggered check if no task_id just bail out?",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 62
       },
       "revId": "f42546d1ae365aac58344530458351a3e084a8af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
