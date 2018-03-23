@@ -22,6 +22,30 @@
       "revId": "8f9e6c82f9d0047e3781d55210bfb72ef5512082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bf19f29_b65be1a8",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-03-23T21:48:07Z",
+      "side": 1,
+      "message": "Will change that to %s here since that seems better.\n\nI looked at the documentation but wasn\u0027t really sure if %s would have the intended effect since it says:\n\t%s\tthe uninterpreted bytes of the string or slice\nbut after actually testing it, I see that %s does do what I want.",
+      "parentUuid": "10b99a64_8583c7aa",
+      "range": {
+        "startLine": 79,
+        "startChar": 43,
+        "endLine": 79,
+        "endChar": 45
+      },
+      "revId": "8f9e6c82f9d0047e3781d55210bfb72ef5512082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
