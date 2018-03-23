@@ -7,6 +7,10 @@ from datetime import datetime
 from datetime import time
 from datetime import timedelta
 
+def GetNow():  # pragma: no cover.
+  """Wrap datetime.now for testability."""
+  return datetime.now()
+
 
 def GetPSTNow():
   # For simplicity, assume PST is UTC - 8 hours.
