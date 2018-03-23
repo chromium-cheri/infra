@@ -15,6 +15,7 @@ import (
 	"infra/monitoring/messages"
 
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/milo/api/buildbot"
 )
 
 // NewSnapshot returns a client which will record responses to baseDir for later replay.
@@ -33,7 +34,7 @@ type snapshot struct {
 
 // Build fetches the build summary for master master, builder builder and build id buildNum
 // from build.chromium.org.
-func (c *snapshot) Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*messages.Build, error) {
+func (c *snapshot) Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*buildbot.Build, error) {
 	b, err := c.wrapped.Build(ctx, master, builder, buildNum)
 	if err != nil {
 		return nil, err

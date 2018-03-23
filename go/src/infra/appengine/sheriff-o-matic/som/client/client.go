@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/gae/service/urlfetch"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
+	"go.chromium.org/luci/milo/api/buildbot"
 	"go.chromium.org/luci/milo/api/proto"
 	"go.chromium.org/luci/server/auth"
 )
@@ -77,14 +78,14 @@ func BuilderURL(master *messages.MasterLocation, builder string) *url.URL {
 }
 
 // BuildURL returns the build URL for the given master, builder and build number.
-func BuildURL(master *messages.MasterLocation, builder string, buildNum int64) *url.URL {
+func BuildURL(master *messages.MasterLocation, builder string, buildNum int) *url.URL {
 	newURL := master.URL
 	newURL.Path += fmt.Sprintf("/builders/%s/builds/%d", builder, buildNum)
 	return &newURL
 }
 
 // StepURL returns the step URL for the given master, builder, step and build number.
-func StepURL(master *messages.MasterLocation, builder, step string, buildNum int64) *url.URL {
+func StepURL(master *messages.MasterLocation, builder, step string, buildNum int) *url.URL {
 	newURL := master.URL
 	newURL.Path += fmt.Sprintf("/builders/%s/builds/%d/steps/%s",
 		builder, buildNum, step)
@@ -95,15 +96,15 @@ func StepURL(master *messages.MasterLocation, builder, step string, buildNum int
 // developer infrastructure. TODO(seanmccullough): Change all of these to start lowercase
 // now that the type isn't exported.
 type readerType interface {
-	Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*messages.Build, error)
+	Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int) (*buildbot.Build, error)
 
 	BuildExtract(ctx context.Context, master *messages.MasterLocation) (*messages.BuildExtract, error)
 
-	StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64) ([]string, error)
+	StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int) ([]string, error)
 
 	CrbugItems(ctx context.Context, label string) ([]messages.CrbugItem, error)
 
-	Findit(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64, failedSteps []string) ([]*messages.FinditResult, error)
+	Findit(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int, failedSteps []string) ([]*messages.FinditResult, error)
 }
 
 // Writer writes out data to other services, most notably sheriff-o-matic.
@@ -114,7 +115,7 @@ type Writer interface {
 
 // Build fetches the build summary for master, builder and buildNum
 // from build.chromium.org.
-func Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*messages.Build, error) {
+func Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int) (*buildbot.Build, error) {
 	return GetReader(ctx).Build(ctx, master, builder, buildNum)
 }
 
@@ -125,7 +126,7 @@ func BuildExtract(ctx context.Context, master *messages.MasterLocation) (*messag
 
 // StdioForStep fetches the standard output for a given build step, and an error if any
 // occurred.
-func StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64) ([]string, error) {
+func StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int) ([]string, error) {
 	return GetReader(ctx).StdioForStep(ctx, master, builder, step, buildNum)
 }
 
@@ -135,7 +136,7 @@ func CrbugItems(ctx context.Context, label string) ([]messages.CrbugItem, error)
 }
 
 // Findit fetches items from the findit service, which identifies possible culprit CLs for a failed build.
-func Findit(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64, failedSteps []string) ([]*messages.FinditResult, error) {
+func Findit(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int, failedSteps []string) ([]*messages.FinditResult, error) {
 	return GetReader(ctx).Findit(ctx, master, builder, buildNum, failedSteps)
 }
 
@@ -153,7 +154,7 @@ type trackingHTTPClient struct {
 type reader struct {
 	hc *trackingHTTPClient
 	// bCache is a map of build cache key to Build message.
-	bCache map[string]*messages.Build
+	bCache map[string]*buildbot.Build
 	// bLock protects bCache
 	bLock sync.Mutex
 }
@@ -194,7 +195,7 @@ func newReader(ctx context.Context, httpClient *http.Client) (*reader, error) {
 		hc: &trackingHTTPClient{
 			c: httpClient,
 		},
-		bCache: map[string]*messages.Build{},
+		bCache: map[string]*buildbot.Build{},
 	}
 
 	return r, nil
@@ -206,12 +207,12 @@ func NewReader(ctx context.Context) (readerType, error) {
 	return newReader(ctx, http.DefaultClient)
 }
 
-func cacheKeyForBuild(master *messages.MasterLocation, builder string, number int64) string {
+func cacheKeyForBuild(master *messages.MasterLocation, builder string, number int) string {
 	return filepath.FromSlash(
 		fmt.Sprintf("%s/%s/%d.json", url.QueryEscape(master.String()), url.QueryEscape(builder), number))
 }
 
-func (r *reader) StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64) ([]string, error) {
+func (r *reader) StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int) ([]string, error) {
 	URL := fmt.Sprintf("https://build.chromium.org/p/%s/builders/%s/builds/%d/steps/%s/logs/stdio/text", master, builder, buildNum, step)
 
 	expvars.Add("StdioForStep", 1)
@@ -253,7 +254,7 @@ type FinditAPIResponse struct {
 	Results []*messages.FinditResult `json:"results"`
 }
 
-func (r *reader) Findit(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64, failedSteps []string) ([]*messages.FinditResult, error) {
+func (r *reader) Findit(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int, failedSteps []string) ([]*messages.FinditResult, error) {
 	findit := GetFindit(ctx)
 
 	ret, err := findit.Findit(ctx, master, builder, buildNum, failedSteps)
@@ -262,10 +263,6 @@ func (r *reader) Findit(ctx context.Context, master *messages.MasterLocation, bu
 	}
 
 	return ret, nil
-}
-
-func cacheable(b *messages.Build) bool {
-	return len(b.Times) > 1 && b.Times[1] != 0
 }
 
 // NewWriter returns a new Client, which will post alerts to alertsBase.

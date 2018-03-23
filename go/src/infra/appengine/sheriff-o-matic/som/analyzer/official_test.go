@@ -16,7 +16,7 @@ import (
 func TestGetVersionNumberFromConfigure(t *testing.T) {
 	Convey("TestGetVersionNumberFromConfigure", t, func() {
 		Convey("no configure", func() {
-			b := &messages.Build{
+			b := &buildbot.Build{
 				Steps: []messages.Step{
 					{
 						Name: "foobar",
@@ -29,7 +29,7 @@ func TestGetVersionNumberFromConfigure(t *testing.T) {
 		})
 
 		Convey("has configure", func() {
-			b := &messages.Build{
+			b := &buildbot.Build{
 				Steps: []messages.Step{
 					{
 						Name: "Configure",
@@ -50,7 +50,7 @@ func TestGetVersionNumberFromConfigure(t *testing.T) {
 func TestGetVersionNumberFromProperties(t *testing.T) {
 	Convey("TestGetVersionNumberFromProperties", t, func() {
 		Convey("no configure", func() {
-			b := &messages.Build{
+			b := &buildbot.Build{
 				Steps: []messages.Step{
 					{
 						Name: "foobar",
@@ -63,7 +63,7 @@ func TestGetVersionNumberFromProperties(t *testing.T) {
 		})
 
 		Convey("has chrome_version property", func() {
-			b := &messages.Build{
+			b := &buildbot.Build{
 				Properties: [][]interface{}{
 					{"chrome_version", "22.0.blah", "buildbucket"},
 				},
@@ -79,7 +79,7 @@ func TestGetVersionNumberFromProperties(t *testing.T) {
 func TestOfficialImportantFailures(t *testing.T) {
 	Convey("TestOfficialImportantFailures", t, func() {
 		mr := &clientTest.MockReader{
-			BuildValue: &messages.Build{
+			BuildValue: &buildbot.Build{
 				Number: 2,
 				Steps: []messages.Step{
 					{

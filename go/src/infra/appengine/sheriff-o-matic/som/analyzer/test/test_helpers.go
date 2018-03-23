@@ -5,6 +5,8 @@ import (
 	"net/url"
 
 	"infra/monitoring/messages"
+
+	"go.chromium.org/luci/milo/api/buildbot"
 )
 
 func urlParse(s string) *url.URL {
@@ -31,19 +33,19 @@ Or by chaining them together inline. The fakers contain references to their
 parent fakers if you need to back out of the chain from step to build to
 builder.
 
-After construction, b.Builds contains a map[string]*messages.Build that you
+After construction, b.Builds contains a map[string]*buildbot.Build that you
 can use in either alert contents or in analyzer input for testing.
 */
 
 // BuilderFaker helps build example build log messages for testing purposes.
 type BuilderFaker struct {
 	MasterName, BuilderName string
-	Builds                  map[string]*messages.Build
+	Builds                  map[string]*buildbot.Build
 }
 
 // NewBuilderFaker returns a new BuilderFaker.
 func NewBuilderFaker(masterName, builderName string) *BuilderFaker {
-	return &BuilderFaker{masterName, builderName, map[string]*messages.Build{}}
+	return &BuilderFaker{masterName, builderName, map[string]*buildbot.Build{}}
 }
 
 // Build constructs a new BuildFaker for buildNum in f if it doesn't already
@@ -53,7 +55,7 @@ func (f *BuilderFaker) Build(buildNum int) *BuildFaker {
 	path := fmt.Sprintf("%s/%s/%d", f.MasterName, f.BuilderName, buildNum)
 	b, ok := f.Builds[path]
 	if !ok {
-		b = &messages.Build{Number: int64(buildNum)}
+		b = &buildbot.Build{Number: int64(buildNum)}
 		f.Builds[path] = b
 	}
 	b.Master = f.MasterName
@@ -64,8 +66,8 @@ func (f *BuilderFaker) Build(buildNum int) *BuildFaker {
 }
 
 // GetBuilds returns an array of builds.
-func (f *BuilderFaker) GetBuilds() []*messages.Build {
-	ret := []*messages.Build{}
+func (f *BuilderFaker) GetBuilds() []*buildbot.Build {
+	ret := []*buildbot.Build{}
 	for _, b := range f.Builds {
 		ret = append(ret, b)
 	}
@@ -103,7 +105,7 @@ func StepsAtFault(f *BuilderFaker, builds []int, stepNames []string) []messages.
 
 // BuildFaker helps construct individual build records.
 type BuildFaker struct {
-	Build        *messages.Build
+	Build        *buildbot.Build
 	BuilderFaker *BuilderFaker
 }
 
@@ -131,7 +133,7 @@ func (f *BuildFaker) IncludeChanges(URL string, positions ...string) *BuildFaker
 			Revision:   revision,
 		}
 		change.Comments = fmt.Sprintf("some change comment\n\nCr-Commit-Position: %s\n\n", pos)
-		f.Build.SourceStamp.Changes = append(f.Build.SourceStamp.Changes, change)
+		f.Build.Sourcestamp.Changes = append(f.Build.Sourcestamp.Changes, change)
 	}
 	return f
 }

@@ -13,6 +13,7 @@ import (
 	"golang.org/x/net/context"
 
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/milo/api/buildbot"
 
 	"infra/monitoring/messages"
 )
@@ -31,8 +32,8 @@ type replay struct {
 
 // Build fetches the build summary for master master, builder builder and build id buildNum
 // from build.chromium.org.
-func (c *replay) Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*messages.Build, error) {
-	b := &messages.Build{}
+func (c *replay) Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*buildbot.Build, error) {
+	b := &buildbot.Build{}
 	err := read(ctx, filepath.Join(c.baseDir, "build", master.Name(), builder, fmt.Sprintf("%d", buildNum)), b)
 	return b, err
 }

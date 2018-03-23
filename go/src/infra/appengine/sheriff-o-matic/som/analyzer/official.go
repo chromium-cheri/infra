@@ -11,12 +11,13 @@ import (
 	"infra/monitoring/messages"
 
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/milo/api/buildbot"
 )
 
 var versionConfigureRegexp = regexp.MustCompile(`Version: ([0-9]+\.[0-9]+)\..*`)
 var versionPropertiesRegexp = regexp.MustCompile(`([0-9]+\.[0-9]+)\..*`)
 
-func getVersionNumberFromConfigure(b *messages.Build) (string, error) {
+func getVersionNumberFromConfigure(b *buildbot.Build) (string, error) {
 	version := ""
 	for _, step := range b.Steps {
 		if step.Name == "Configure" {
@@ -37,7 +38,7 @@ func getVersionNumberFromConfigure(b *messages.Build) (string, error) {
 	return version, nil
 }
 
-func getVersionNumberFromProperties(b *messages.Build) (string, error) {
+func getVersionNumberFromProperties(b *buildbot.Build) (string, error) {
 	if len(b.Properties) == 0 {
 		return "", fmt.Errorf("build message had no properties, couldn't check it for version number")
 	}

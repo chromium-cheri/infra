@@ -41,7 +41,7 @@ func TestCompileFailureAnalyzer(t *testing.T) {
 								Host:   "build.chromium.org",
 								Path:   "/p/fake.Master",
 							}},
-							Build: &messages.Build{
+							Build: &buildbot.Build{
 								BuilderName: "fake_builder",
 							},
 							Step: &messages.Step{
@@ -62,7 +62,7 @@ func TestCompileFailureAnalyzer(t *testing.T) {
 								Host:   "build.chromium.org",
 								Path:   "/p/fake.Master",
 							}},
-							Build: &messages.Build{
+							Build: &buildbot.Build{
 								BuilderName: "fake_builder",
 							},
 							Step: &messages.Step{

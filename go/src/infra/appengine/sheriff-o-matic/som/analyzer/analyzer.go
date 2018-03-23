@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/milo/api/buildbot"
 )
 
 const (
@@ -239,22 +240,22 @@ func (a buildNums) Less(i, j int) bool { return a[i] > a[j] }
 
 // latestBuildStep returns the latest build step name and update time, and an error
 // if there were any errors.
-func (a *Analyzer) latestBuildStep(b *messages.Build) (lastStep string, lastUpdate messages.EpochTime, err error) {
+func (a *Analyzer) latestBuildStep(b *buildbot.Build) (lastStep string, lastUpdate buildbot.Time, err error) {
 	if len(b.Steps) == 0 {
-		return "", messages.TimeToEpochTime(a.Now()), errNoBuildSteps
+		return "", buildbot.Time{a.Now()}, errNoBuildSteps
 	}
-	if len(b.Times) > 1 && b.Times[1] != 0 {
-		return StepCompletedRun, b.Times[1], nil
+	if !b.Times.Finish.IsZero() {
+		return StepCompletedRun, b.Times.Finish, nil
 	}
 
 	for _, step := range b.Steps {
-		if len(step.Times) > 1 && step.Times[1] > lastUpdate {
+		if step.Times.Finish.Unix() > lastUpdate.Unix() {
 			// Step is done.
-			lastUpdate = step.Times[1]
+			lastUpdate = step.Times.Finish
 			lastStep = step.Name
-		} else if len(step.Times) > 0 && step.Times[0] > lastUpdate {
+		} else if step.Times.Start.Unix() > lastUpdate.Unix() {
 			// Step has started.
-			lastUpdate = step.Times[0]
+			lastUpdate = step.Times.Start
 			lastStep = step.Name
 		}
 	}
@@ -263,13 +264,13 @@ func (a *Analyzer) latestBuildStep(b *messages.Build) (lastStep string, lastUpda
 
 // lastBuild returns the last build (which may or may not have completed) and the last completed build (which may be
 // the same as the last build), and any error that occurred while finding them.
-func (a *Analyzer) lastBuilds(ctx context.Context, master *messages.MasterLocation, builderName string, recentBuildIDs []int64) (lastBuild, lastCompletedBuild *messages.Build, err error) {
+func (a *Analyzer) lastBuilds(ctx context.Context, master *messages.MasterLocation, builderName string, recentBuildIDs []int64) (lastBuild, lastCompletedBuild *buildbot.Build, err error) {
 	// Check for stale/idle/offline builders.  Latest build is the first in the list.
 
 	for i, buildNum := range recentBuildIDs {
 		logging.Infof(ctx, "Checking last %s/%s build ID: %d", master.Name(), builderName, buildNum)
 
-		var build *messages.Build
+		var build *buildbot.Build
 		build, err = client.Build(ctx, master, builderName, buildNum)
 		if err != nil {
 			return
@@ -324,7 +325,7 @@ func (a *Analyzer) builderAlerts(ctx context.Context, tree string, master *messa
 		errs = append(errs, fmt.Errorf("Couldn't get latest build step for %s.%s: %v", master.Name(), builderName, err))
 		return alerts, errs
 	}
-	elapsed := a.Now().Sub(lastUpdated.Time())
+	elapsed := a.Now().Sub(lastUpdated.Time)
 	links := []messages.Link{
 		{Title: "Builder", Href: client.BuilderURL(master, builderName).String()},
 		{Title: "Last build", Href: client.BuildURL(master, builderName, lastBuild.Number).String()},
@@ -339,7 +340,7 @@ func (a *Analyzer) builderAlerts(ctx context.Context, tree string, master *messa
 				Title:     fmt.Sprintf("%s.%s is hung in step %s.", master.Name(), builderName, lastStep),
 				Severity:  messages.HungBuilder,
 				Time:      messages.TimeToEpochTime(a.Now()),
-				StartTime: messages.TimeToEpochTime(lastUpdated.Time()),
+				StartTime: messages.TimeToEpochTime(lastUpdated.Time),
 				Links:     links,
 				Type:      messages.AlertHungBuilder,
 			})
@@ -353,7 +354,7 @@ func (a *Analyzer) builderAlerts(ctx context.Context, tree string, master *messa
 				Title:     fmt.Sprintf("%s.%s is offline.", master.Name(), builderName),
 				Severity:  messages.OfflineBuilder,
 				Time:      messages.TimeToEpochTime(a.Now()),
-				StartTime: messages.TimeToEpochTime(lastUpdated.Time()),
+				StartTime: messages.TimeToEpochTime(lastUpdated.Time),
 				Links:     links,
 				Type:      messages.AlertOfflineBuilder,
 			})
@@ -366,7 +367,7 @@ func (a *Analyzer) builderAlerts(ctx context.Context, tree string, master *messa
 				Title:     fmt.Sprintf("%s.%s is idle with %d pending builds.", master.Name(), builderName, b.PendingBuilds),
 				Severity:  messages.IdleBuilder,
 				Time:      messages.TimeToEpochTime(a.Now()),
-				StartTime: messages.TimeToEpochTime(lastUpdated.Time()),
+				StartTime: messages.TimeToEpochTime(lastUpdated.Time),
 				Links:     links,
 				Type:      messages.AlertIdleBuilder,
 			})
@@ -851,8 +852,8 @@ func (a *Analyzer) stepFailureAlerts(ctx context.Context, tree string, failures 
 				}
 			}
 
-			for _, change := range failure.Build.SourceStamp.Changes {
-				branch, pos, err := change.CommitPosition()
+			for _, change := range failure.Build.Sourcestamp.Changes {
+				branch, pos, err := messages.CommitPosition(change)
 				if err != nil {
 					logging.Errorf(ctx, "while getting commit position for %v: %s", change, err)
 					continue

@@ -14,6 +14,7 @@ import (
 	"infra/monitoring/messages"
 
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/milo/api/buildbot"
 	milo "go.chromium.org/luci/milo/api/proto"
 )
 
@@ -36,7 +37,7 @@ func GetMiloBuildbot(c context.Context) milo.BuildbotClient {
 func WithMiloBuildInfo(c context.Context, mc milo.BuildInfoClient) context.Context {
 	return context.WithValue(c, miloBuildInfoKey, mc)
 }
-func (r *reader) Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*messages.Build, error) {
+func (r *reader) Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*buildbot.Build, error) {
 	bbClient := GetMiloBuildbot(ctx)
 
 	req := &milo.BuildbotBuildRequest{
@@ -51,7 +52,7 @@ func (r *reader) Build(ctx context.Context, master *messages.MasterLocation, bui
 		return nil, err
 	}
 
-	build := &messages.Build{}
+	build := &buildbot.Build{}
 	if err := json.Unmarshal(resp.Data, build); err != nil {
 		return nil, err
 	}
@@ -61,16 +62,16 @@ func (r *reader) Build(ctx context.Context, master *messages.MasterLocation, bui
 	return build, nil
 }
 
-func stripUnusedFields(b *messages.Build) {
+func stripUnusedFields(b *buildbot.Build) {
 	b.Logs = nil
 
-	strippedChanges := []messages.Change{}
+	strippedChanges := []buildbot.Change{}
 
-	for _, change := range b.SourceStamp.Changes {
+	for _, change := range b.Sourcestamp.Changes {
 		change.Files = nil
 		strippedChanges = append(strippedChanges, change)
 	}
-	b.SourceStamp.Changes = strippedChanges
+	b.Sourcestamp.Changes = strippedChanges
 }
 
 func (r *reader) BuildExtract(ctx context.Context, master *messages.MasterLocation) (*messages.BuildExtract, error) {

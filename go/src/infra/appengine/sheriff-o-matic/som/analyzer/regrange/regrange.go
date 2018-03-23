@@ -9,6 +9,8 @@ import (
 	"strings"
 
 	"infra/monitoring/messages"
+
+	"go.chromium.org/luci/milo/api/buildbot"
 )
 
 // URLToNameMapping is a mapping of URL to project name.
@@ -31,7 +33,7 @@ func getNameForURL(URL string) string {
 }
 
 // Finder is a function which finds regression ranges for a given build.
-type Finder func(build *messages.Build) []*messages.RegressionRange
+type Finder func(build *buildbot.Build) []*messages.RegressionRange
 
 /* FIXME: Re-enable v8 and nacl revision range tracking
 * builder_alerts detects revision changes in a different manner than we do.
@@ -44,7 +46,7 @@ type Finder func(build *messages.Build) []*messages.RegressionRange
 
 // Default returns the regression ranges this build contains. It is the default
 // Finder provided by package regrange.
-func Default(build *messages.Build) []*messages.RegressionRange {
+func Default(build *buildbot.Build) []*messages.RegressionRange {
 	regRanges := []*messages.RegressionRange(nil)
 
 	revisionsByRepo := map[string][]string{}
@@ -52,10 +54,10 @@ func Default(build *messages.Build) []*messages.RegressionRange {
 
 	// TODO(seanmccullough):  Nix this? It adds a lot to the alerts json size.
 	// Consider posting this information to a separate endpoint.
-	for _, change := range build.SourceStamp.Changes {
+	for _, change := range build.Sourcestamp.Changes {
 		revisionsByRepo[change.Repository] = append(revisionsByRepo[change.Repository], change.Revision)
 
-		branch, position, err := change.CommitPosition()
+		branch, position, err := messages.ChangeCommitPosition(&change)
 
 		if err != nil || branch == "" || position == 0 {
 			// Skipping this change, since it doesn't seem to have a commit position

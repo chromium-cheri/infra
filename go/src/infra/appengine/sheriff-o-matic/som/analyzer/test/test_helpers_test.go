@@ -24,8 +24,8 @@ func TestBuilderFaker(t *testing.T) {
 		"refs/heads/master@{3}",
 		"refs/heads/master@{123}")
 
-	if len(b.Builds["some master/some builder/0"].SourceStamp.Changes) != 4 {
-		t.Errorf("Didn't create changes in SourceStamp")
+	if len(b.Builds["some master/some builder/0"].Sourcestamp.Changes) != 4 {
+		t.Errorf("Didn't create changes in Sourcestamp")
 	}
 
 	b.Build(0).Step("bot update").Results(0)
@@ -53,7 +53,7 @@ func TestBuilderFaker(t *testing.T) {
 		Build(0).Times(0, 1).IncludeChanges("http://repo", "refs/heads/master@{#291569}").
 		Step("fake_step").Results(2).BuildFaker.
 		Step("other step").Results(2).BuilderFaker
-	expected := &messages.Build{
+	expected := &buildbot.Build{
 		Master:      "fake.master",
 		BuilderName: "fake.builder",
 		Number:      0,
@@ -70,8 +70,8 @@ func TestBuilderFaker(t *testing.T) {
 				Results:    []interface{}{float64(2)},
 			},
 		},
-		SourceStamp: messages.SourceStamp{
-			Changes: []messages.Change{
+		Sourcestamp: buildbot.SourceStamp{
+			Changes: []buildbot.Change{
 				{
 					Repository: "http://repo",
 					Revision:   "291569",

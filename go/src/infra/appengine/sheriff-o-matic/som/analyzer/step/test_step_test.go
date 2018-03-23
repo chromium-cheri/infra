@@ -71,7 +71,7 @@ func TestTestStepFailureAlerts(t *testing.T) {
 								Host:   "build.chromium.org",
 								Path:   "/p/fake.Master",
 							}},
-							Build: &messages.Build{
+							Build: &buildbot.Build{
 								BuilderName: "fake_builder",
 							},
 							Step: &messages.Step{
@@ -92,7 +92,7 @@ func TestTestStepFailureAlerts(t *testing.T) {
 								Host:   "build.chromium.org",
 								Path:   "/p/fake.Master",
 							}},
-							Build: &messages.Build{
+							Build: &buildbot.Build{
 								BuilderName: "fake_builder",
 							},
 							Step: &messages.Step{
@@ -151,7 +151,7 @@ func TestTestStepFailureAlerts(t *testing.T) {
 								Host:   "build.chromium.org",
 								Path:   "/p/fake.Master",
 							}},
-							Build: &messages.Build{
+							Build: &buildbot.Build{
 								BuilderName: "fake_builder",
 							},
 							Step: &messages.Step{
@@ -246,7 +246,7 @@ func TestTestStepFailureAlerts(t *testing.T) {
 								Host:   "build.chromium.org",
 								Path:   "/p/fake.Master",
 							}},
-							Build: &messages.Build{
+							Build: &buildbot.Build{
 								BuilderName: "fake_builder",
 							},
 							Step: &messages.Step{
@@ -305,7 +305,7 @@ func TestTestStepFailureAlerts(t *testing.T) {
 								Host:   "build.chromium.org",
 								Path:   "/p/chromium.perf",
 							}},
-							Build: &messages.Build{
+							Build: &buildbot.Build{
 								BuilderName: "fake_builder",
 							},
 							Step: &messages.Step{
@@ -335,7 +335,7 @@ func TestTestStepFailureAlerts(t *testing.T) {
 								Host:   "build.chromium.org",
 								Path:   "/p/fake.Master",
 							}},
-							Build: &messages.Build{
+							Build: &buildbot.Build{
 								BuilderName: "fake_builder",
 							},
 							Step: &messages.Step{
@@ -368,7 +368,7 @@ func TestTestStepFailureAlerts(t *testing.T) {
 								Host:   "build.chromium.org",
 								Path:   "/p/fake.Master",
 							}},
-							Build: &messages.Build{
+							Build: &buildbot.Build{
 								BuilderName: "fake_builder",
 							},
 							Step: &messages.Step{
@@ -499,7 +499,7 @@ func TestBasicFailure(t *testing.T) {
 		title := bf.Title([]*messages.BuildStep{
 			{
 				Master: &messages.MasterLocation{},
-				Build:  &messages.Build{BuilderName: "basic.builder"},
+				Build:  &buildbot.Build{BuilderName: "basic.builder"},
 				Step:   &messages.Step{Name: "step"},
 			},
 		})

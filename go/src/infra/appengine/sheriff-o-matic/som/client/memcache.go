@@ -7,6 +7,7 @@ import (
 
 	"go.chromium.org/gae/service/memcache"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/milo/api/buildbot"
 
 	"golang.org/x/net/context"
 )
@@ -22,11 +23,11 @@ type memcacheReader struct {
 }
 
 type res struct {
-	b   *messages.Build
+	b   *buildbot.Build
 	err error
 }
 
-func (m *memcacheReader) Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*messages.Build, error) {
+func (m *memcacheReader) Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*buildbot.Build, error) {
 	key := fmt.Sprintf("%s/%s/%d", master.Name(), builder, buildNum)
 	itm := memcache.NewItem(ctx, key)
 	err := memcache.Get(ctx, itm)
@@ -58,7 +59,7 @@ func (m *memcacheReader) Build(ctx context.Context, master *messages.MasterLocat
 		return res, nil
 	}
 
-	dec := &messages.Build{}
+	dec := &buildbot.Build{}
 	if err = json.Unmarshal(itm.Value(), dec); err != nil {
 		return nil, fmt.Errorf("failed to decode data in memcache (data probably corrupt: %d bytes). key %s err %s", len(itm.Value()), key, err)
 	}

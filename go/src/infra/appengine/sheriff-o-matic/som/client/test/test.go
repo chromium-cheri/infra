@@ -18,9 +18,9 @@ func fakeNow(t time.Time) func() time.Time {
 
 // MockReader is a mock reader used for testing.
 type MockReader struct {
-	BCache            map[string]*messages.Build
-	BuildValue        *messages.Build
-	Builds            map[string]*messages.Build
+	BCache            map[string]*buildbot.Build
+	BuildValue        *buildbot.Build
+	Builds            map[string]*buildbot.Build
 	TestResultsValue  *model.FullResult
 	StdioForStepValue []string
 	FinditResults     []*messages.FinditResult
@@ -32,7 +32,7 @@ type MockReader struct {
 }
 
 // Build implements the Reader interface.
-func (m MockReader) Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*messages.Build, error) {
+func (m MockReader) Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*buildbot.Build, error) {
 	if m.BuildValue != nil || m.BuildFetchError != nil {
 		return m.BuildValue, m.BuildFetchError
 	}
