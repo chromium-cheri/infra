@@ -34,6 +34,24 @@
       "revId": "442d34c4e9913e636eecad623c139b161add8ead",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2585e886_c787f15e",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-03-23T23:06:08Z",
+      "side": 1,
+      "message": "Oops, looks like StatusMigrated already does that, nvm :)",
+      "parentUuid": "feb253cf_c028d868",
+      "revId": "442d34c4e9913e636eecad623c139b161add8ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
