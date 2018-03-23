@@ -22,6 +22,30 @@
       "revId": "d9552738f25700307c534f46b665ce4a020892e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdf24b4d_f7c38dd7",
+        "filename": "appengine/findit/dto/run_swarming_task_parameters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-23T22:03:46Z",
+      "side": 1,
+      "message": "Since it\u0027s a list of strings, I think a plain list could serve our needs. WDYT?",
+      "parentUuid": "8a3c732d_3b460afb",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 14
+      },
+      "revId": "d9552738f25700307c534f46b665ce4a020892e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
