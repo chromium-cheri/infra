@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7db75fe2_bb4af0d5",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-23T22:39:04Z",
+      "side": 1,
+      "message": "we should change the status, not LUCIIsProd. LUCIIsProd is changed only by clients of the app, not by app.\nsame for ExperimentPercentage",
+      "revId": "442d34c4e9913e636eecad623c139b161add8ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
