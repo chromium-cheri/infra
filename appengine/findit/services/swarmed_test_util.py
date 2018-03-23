@@ -11,7 +11,9 @@ from google.appengine.ext import ndb
 
 from common.findit_http_client import FinditHttpClient
 from infra_api_clients.swarming import swarming_util
+from libs import analysis_status
 from services import isolate
+from services import constants
 from services import swarming
 from services import test_results
 from waterfall import waterfall_config
@@ -27,22 +29,48 @@ def GetOutputJsonByOutputsRef(outputs_ref, http_client):
   return json.loads(file_content) if file_content else None, error
 
 
+def GetSwarmingTaskData(task_id, http_client=_FINDIT_HTTP_CLIENT):
+  """Gets information about a swarming task.
+
+  Returns:
+       (str, dict, dict): The state, test result and error for a swarming task.
+  """
+  data, error = swarming_util.GetSwarmingTaskResultById(swarming.SwarmingHost(),
+                                                        task_id, http_client)
+
+  if not data:
+    return None, None, error
+
+  task_state = data['state']
+  output_json = None
+  if task_state not in constants.STATE_NOT_STOP:
+    if task_state == constants.STATE_COMPLETED:
+      outputs_ref = data.get('outputs_ref')
+
+      # If swarming task aborted because of errors in request arguments,
+      # it's possible that there is no outputs_ref.
+      if not outputs_ref:
+        error = error or constants.GenerateError(constants.NO_TASK_OUTPUTS)
+      else:
+        output_json, error = GetOutputJsonByOutputsRef(outputs_ref, http_client)
+        if not output_json:
+          error = error or constants.GenerateError(constants.NO_OUTPUT_JSON)
+        elif not test_results.IsTestResultsValid(output_json):
+          error = error or constants.GenerateError(constants.UNRECOGNIZABLE)
+          output_json = None
+    else:
+      # The swarming task did not complete successfully.
+      logging.error('Swarming task stopped with status: %s', task_state)
+      error = {
+          'code': constants.STATES_NOT_RUNNING_TO_ERROR_CODES[task_state],
+          'message': task_state
+      }
+  return task_state, output_json, error
+
+
 def GetTestResultForSwarmingTask(task_id, http_client):
   """Get isolated output for a swarming task based on it's id."""
-  task_result_data, error = swarming_util.GetSwarmingTaskResultById(
-      swarming.SwarmingHost(), task_id, http_client)
-
-  if error or not task_result_data:
-    return None
-
-  outputs_ref = task_result_data.get('outputs_ref')
-  if not outputs_ref:
-    return None
-
-  test_result_log, error = GetOutputJsonByOutputsRef(outputs_ref, http_client)
-
-  if error:
-    return None
+  _state, test_result_log, _error = GetSwarmingTaskData(task_id, http_client)
   return test_result_log
 
 
@@ -113,12 +141,49 @@ def GetSwarmingTaskId(urlsafe_task_key):
   raise Exception('Timed out waiting for task_id.')
 
 
-def OnTaskTriggered(swarming_task, task_id, tests, iterations_to_rerun,
-                    new_request):
-  swarming_task.task_id = task_id
-  swarming_task.parameters['tests'] = tests
-  swarming_task.parameters['iterations_to_rerun'] = iterations_to_rerun
-  swarming_task.parameters['ref_name'] = swarming_util.GetTagValue(
-      new_request.tags, 'ref_name')
-  swarming_task.parameters['priority'] = new_request.priority
-  swarming_task.put()
+def OnSwarmingTaskTriggered(task, task_id, tests, iterations_to_rerun,
+                            new_request):
+  task.task_id = task_id
+  task.parameters['tests'] = tests
+  task.parameters['iterations_to_rerun'] = iterations_to_rerun
+  canonical_step_name = swarming_util.GetTagValue(new_request.tags, 'ref_name')
+  task.parameters['ref_name'] = canonical_step_name
+  task.canonical_step_name = canonical_step_name
+  task.parameters['priority'] = new_request.priority
+  task.put()
+
+
+def OnSwarmingTaskError(task, error, should_complete_pipeline=True):
+  logging.error('Error %s when processing a swarming task %s', error['message'],
+                task.key.urlsafe())
+  task.error = error
+  if should_complete_pipeline:
+    task.status = analysis_status.ERROR
+  task.put()
+
+
+def OnSwarmingTaskCompleted(task, output_json):
+  tests_statuses = test_results.GetTestsRunStatuses(output_json)
+  task.status = analysis_status.COMPLETED
+  task.tests_statuses = tests_statuses
+  task.put()
+
+
+def OnSwarmingTaskRunning(task):
+  task.status = analysis_status.RUNNING
+  task.put()
+
+
+def OnSwarmingTaskTimeout(task, task_id):
+  task.error = constants.GenerateError(constants.TIMED_OUT)
+
+  # Tries one more time to get test results.
+  _state, output_json, _error = GetSwarmingTaskData(task_id)
+  if output_json:
+    tests_statuses = test_results.GetTestsRunStatuses(output_json)
+    task.status = analysis_status.COMPLETED
+    task.tests_statuses = tests_statuses
+  else:
+    task.status = analysis_status.ERROR
+
+  task.put()

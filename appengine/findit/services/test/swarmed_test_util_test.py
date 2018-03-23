@@ -11,6 +11,7 @@ from infra_api_clients.swarming import swarming_util
 from infra_api_clients.swarming.swarming_task_request import SwarmingTaskRequest
 from libs import analysis_status
 from model.wf_swarming_task import WfSwarmingTask
+from services import constants
 from services import gtest
 from services import isolate
 from services import swarmed_test_util
@@ -67,7 +68,8 @@ class SwarmedTestUtilTest(wf_testcase.WaterfallTestCase):
       swarming_util,
       'GetSwarmingTaskResultById',
       return_value=({
-          'outputs_ref': 'ref'
+          'outputs_ref': 'ref',
+          'state': constants.STATE_COMPLETED
       }, None))
   @mock.patch.object(
       swarmed_test_util,
@@ -81,7 +83,7 @@ class SwarmedTestUtilTest(wf_testcase.WaterfallTestCase):
       swarming_util,
       'GetSwarmingTaskResultById',
       return_value=({
-          'a': []
+          'state': constants.STATE_COMPLETED
       }, None))
   def testGetTestResultForSwarmingTaskNoOutputRef(self, _):
     self.assertIsNone(
@@ -93,6 +95,7 @@ class SwarmedTestUtilTest(wf_testcase.WaterfallTestCase):
     self.assertIsNone(
         swarmed_test_util.GetTestResultForSwarmingTask(None, None))
 
+  @mock.patch.object(test_results, 'IsTestResultsValid', return_value=True)
   @mock.patch.object(
       swarmed_test_util,
       'GetOutputJsonByOutputsRef',
@@ -101,9 +104,10 @@ class SwarmedTestUtilTest(wf_testcase.WaterfallTestCase):
       swarming_util,
       'GetSwarmingTaskResultById',
       return_value=({
-          'outputs_ref': 'ref'
+          'outputs_ref': 'ref',
+          'state': constants.STATE_COMPLETED
       }, None))
-  def testGetTestResultForSwarmingTask(self, mock_fn, _):
+  def testGetTestResultForSwarmingTask(self, mock_fn, *_):
     task_id = '2944afa502297110'
     result = swarmed_test_util.GetTestResultForSwarmingTask(task_id, None)
 
@@ -265,7 +269,7 @@ class SwarmedTestUtilTest(wf_testcase.WaterfallTestCase):
                      swarmed_test_util.GetSwarmingTaskId(
                          swarming_task.key.urlsafe()))
 
-  def testOnTaskTriggered(self):
+  def testOnSwarmingTaskTriggered(self):
     task = WfSwarmingTask.Create('m', 'b', 123, 's')
     task.put()
     task_id = 'task_id'
@@ -329,9 +333,164 @@ class SwarmedTestUtilTest(wf_testcase.WaterfallTestCase):
                 'runner_id': 'runner_id'
             }),
     }
-    swarmed_test_util.OnTaskTriggered(
+    swarmed_test_util.OnSwarmingTaskTriggered(
         task, task_id, tests, iterations,
         SwarmingTaskRequest.FromSerializable(new_request))
 
     task = WfSwarmingTask.Get('m', 'b', 123, 's')
     self.assertEqual(task.task_id, task_id)
+
+  @mock.patch.object(
+      swarming_util, 'GetSwarmingTaskResultById', return_value=(None, 'error'))
+  def testGetSwarmingTaskDataNoData(self, _):
+    self.assertEqual((None, None, 'error'),
+                     swarmed_test_util.GetSwarmingTaskData('task_id', None))
+
+  @mock.patch.object(constants, 'GenerateError', return_value='error')
+  @mock.patch.object(
+      swarmed_test_util,
+      'GetOutputJsonByOutputsRef',
+      return_value=('content', None))
+  @mock.patch.object(
+      swarming_util,
+      'GetSwarmingTaskResultById',
+      return_value=({
+          'state': constants.STATE_COMPLETED,
+          'outputs_ref': 'outputs_ref'
+      }, None))
+  def testGetSwarmingTaskDataTestResultInvalid(self, *_):
+    self.assertEqual((constants.STATE_COMPLETED, None, 'error'),
+                     swarmed_test_util.GetSwarmingTaskData('task_id', None))
+
+  @mock.patch.object(
+      swarming_util,
+      'GetSwarmingTaskResultById',
+      return_value=({
+          'state': 'BOT_DIED',
+          'outputs_ref': 'outputs_ref'
+      }, None))
+  def testGetSwarmingTaskDataFailedState(self, _):
+    error = {'code': constants.BOT_DIED, 'message': 'BOT_DIED'}
+    self.assertEqual(('BOT_DIED', None, error),
+                     swarmed_test_util.GetSwarmingTaskData('task_id', None))
+
+  @mock.patch.object(
+      swarming_util,
+      'GetSwarmingTaskResultById',
+      return_value=({
+          'state': constants.STATE_RUNNING,
+          'outputs_ref': 'outputs_ref'
+      }, None))
+  def testGetSwarmingTaskDataRunning(self, _):
+    self.assertEqual((constants.STATE_RUNNING, None, None),
+                     swarmed_test_util.GetSwarmingTaskData('task_id', None))
+
+  def testOnSwarmingTaskErrorShouldCompletePipeline(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 11
+    step_name = 's'
+    swarming_task = WfSwarmingTask.Create(master_name, builder_name,
+                                          build_number, step_name)
+    swarming_task.put()
+    error = {'code': 1, 'message': 'error'}
+    swarmed_test_util.OnSwarmingTaskError(swarming_task, error)
+
+    swarming_task = WfSwarmingTask.Get(master_name, builder_name, build_number,
+                                       step_name)
+    self.assertEqual(error, swarming_task.error)
+    self.assertEqual(analysis_status.ERROR, swarming_task.status)
+
+  def testOnSwarmingTaskErrorShouldNotCompletePipeline(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 12
+    step_name = 's'
+    swarming_task = WfSwarmingTask.Create(master_name, builder_name,
+                                          build_number, step_name)
+    swarming_task.put()
+    error = {'code': 1, 'message': 'error'}
+    swarmed_test_util.OnSwarmingTaskError(swarming_task, error, False)
+
+    swarming_task = WfSwarmingTask.Get(master_name, builder_name, build_number,
+                                       step_name)
+    self.assertEqual(error, swarming_task.error)
+    self.assertEqual(analysis_status.PENDING, swarming_task.status)
+
+  @mock.patch.object(
+      test_results, 'GetTestsRunStatuses', return_value='tests_statuses')
+  def testOnSwarmingTaskCompleted(self, _):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 13
+    step_name = 's'
+    swarming_task = WfSwarmingTask.Create(master_name, builder_name,
+                                          build_number, step_name)
+    swarming_task.put()
+    swarmed_test_util.OnSwarmingTaskCompleted(swarming_task, 'output_json')
+
+    swarming_task = WfSwarmingTask.Get(master_name, builder_name, build_number,
+                                       step_name)
+    self.assertEqual('tests_statuses', swarming_task.tests_statuses)
+    self.assertEqual(analysis_status.COMPLETED, swarming_task.status)
+
+  def testOnSwarmingTaskRunning(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 14
+    step_name = 's'
+    swarming_task = WfSwarmingTask.Create(master_name, builder_name,
+                                          build_number, step_name)
+    swarming_task.put()
+    swarmed_test_util.OnSwarmingTaskRunning(swarming_task)
+
+    swarming_task = WfSwarmingTask.Get(master_name, builder_name, build_number,
+                                       step_name)
+    self.assertEqual(analysis_status.RUNNING, swarming_task.status)
+
+  @mock.patch.object(
+      test_results, 'GetTestsRunStatuses', return_value='tests_statuses')
+  @mock.patch.object(
+      swarmed_test_util,
+      'GetSwarmingTaskData',
+      return_value=(constants.STATE_COMPLETED, 'content', None))
+  def testOnSwarmingTaskTimeoutGotResult(self, *_):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 15
+    step_name = 's'
+    swarming_task = WfSwarmingTask.Create(master_name, builder_name,
+                                          build_number, step_name)
+    swarming_task.put()
+    swarmed_test_util.OnSwarmingTaskTimeout(swarming_task, 'task_id')
+
+    swarming_task = WfSwarmingTask.Get(master_name, builder_name, build_number,
+                                       step_name)
+    self.assertEqual(analysis_status.COMPLETED, swarming_task.status)
+    self.assertEqual('tests_statuses', swarming_task.tests_statuses)
+    self.assertEqual({
+        'code': constants.TIMED_OUT,
+        'message': 'Process swarming task result timed out'
+    }, swarming_task.error)
+
+  @mock.patch.object(
+      swarmed_test_util,
+      'GetSwarmingTaskData',
+      return_value=(None, None, 'error'))
+  def testOnSwarmingTaskTimeout(self, _):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 16
+    step_name = 's'
+    swarming_task = WfSwarmingTask.Create(master_name, builder_name,
+                                          build_number, step_name)
+    swarming_task.put()
+    swarmed_test_util.OnSwarmingTaskTimeout(swarming_task, 'task_id')
+
+    swarming_task = WfSwarmingTask.Get(master_name, builder_name, build_number,
+                                       step_name)
+    self.assertEqual(analysis_status.ERROR, swarming_task.status)
+    self.assertEqual({
+        'code': constants.TIMED_OUT,
+        'message': 'Process swarming task result timed out'
+    }, swarming_task.error)

@@ -6,6 +6,7 @@ from common.findit_http_client import FinditHttpClient
 from infra_api_clients.swarming import swarming_util
 from libs import analysis_status
 from model.wf_swarming_task import WfSwarmingTask
+from services import constants
 from services import monitoring
 from services import swarmed_test_util
 from services import swarming
@@ -84,16 +85,52 @@ def TriggerSwarmingTask(run_swarming_task_parameters, runner_id):
 
   if task_id:  # pragma: no branch.
     # 4. Update swarming task.
-    OnTaskTriggered(master_name, builder_name, build_number, step_name, tests,
-                    task_id, iterations_to_rerun, new_request)
+    OnSwarmingTaskTriggered(master_name, builder_name, build_number, step_name,
+                            tests, task_id, iterations_to_rerun, new_request)
 
   return task_id
 
 
-def OnTaskTriggered(master_name, builder_name, build_number, step_name, tests,
-                    task_id, iterations_to_rerun, new_request):
+def OnSwarmingTaskTriggered(master_name, builder_name, build_number, step_name,
+                            tests, task_id, iterations_to_rerun, new_request):
   task = WfSwarmingTask.Get(master_name, builder_name, build_number, step_name)
   assert task
-  swarmed_test_util.OnTaskTriggered(task, task_id, tests, iterations_to_rerun,
-                                    new_request)
+  swarmed_test_util.OnSwarmingTaskTriggered(task, task_id, tests,
+                                            iterations_to_rerun, new_request)
   monitoring.OnSwarmingTaskStatusChange('trigger', 'identify-flake')
+
+
+def OnSwarmingTaskTimeout(run_swarming_task_params, task_id):
+  master_name, builder_name, build_number = (
+      run_swarming_task_params.build_key.GetParts())
+  step_name = run_swarming_task_params.step_name
+  task = WfSwarmingTask.Get(master_name, builder_name, build_number, step_name)
+  assert task
+  swarmed_test_util.OnSwarmingTaskTimeout(task, task_id)
+
+
+def OnSwarmingTaskCompleted(task, output_json):
+  swarmed_test_util.OnSwarmingTaskCompleted(task, output_json)
+  return True
+
+
+def OnSwarmingTaskStateChanged(run_swarming_task_parameters, task_id):
+  master_name, builder_name, build_number = (
+      run_swarming_task_parameters.build_key.GetParts())
+  step_name = run_swarming_task_parameters.step_name
+  task = WfSwarmingTask.Get(master_name, builder_name, build_number, step_name)
+  assert task
+
+  task_state, output_json, error = swarmed_test_util.GetSwarmingTaskData(
+      task_id)
+  if not task_state:
+    # Error when get task state. Should wait for next callback or timeout task.
+    swarmed_test_util.OnSwarmingTaskError(task, error, False)
+  elif task_state == constants.STATE_COMPLETED and output_json:
+    return OnSwarmingTaskCompleted(task, output_json)
+  elif task_state in constants.STATE_NOT_STOP:
+    if task_state == constants.STATE_RUNNING:  # pragma: no branch
+      swarmed_test_util.OnSwarmingTaskRunning(task)
+  else:
+    # Handles error.
+    return swarmed_test_util.OnSwarmingTaskError(task, error)

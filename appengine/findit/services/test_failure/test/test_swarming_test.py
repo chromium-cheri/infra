@@ -12,6 +12,7 @@ from infra_api_clients.swarming.swarming_task_request import SwarmingTaskRequest
 from infra_api_clients.swarming import swarming_util
 from libs import analysis_status
 from model.wf_swarming_task import WfSwarmingTask
+from services import constants
 from services.parameters import BuildKey
 from services import swarmed_test_util
 from services import swarming
@@ -149,8 +150,8 @@ class TestSwarmingTest(wf_testcase.WaterfallTestCase):
     mock_trigger.assert_called_once_with('chromium-swarm.appspot.com',
                                          new_request, None)
 
-  @mock.patch.object(swarmed_test_util, 'OnTaskTriggered')
-  def testOnTaskTriggered(self, mock_fn):
+  @mock.patch.object(swarmed_test_util, 'OnSwarmingTaskTriggered')
+  def testOnSwarmingTaskTriggered(self, mock_fn):
     master_name = 'm'
     builder_name = 'b'
     build_number = 6
@@ -159,7 +160,143 @@ class TestSwarmingTest(wf_testcase.WaterfallTestCase):
                                           build_number, step_name)
     swarming_task.put()
 
-    test_swarming.OnTaskTriggered(master_name, builder_name, build_number,
-                                  step_name, ['test'], 'task_id', 100, None)
+    test_swarming.OnSwarmingTaskTriggered(master_name, builder_name,
+                                          build_number, step_name, ['test'],
+                                          'task_id', 100, None)
     mock_fn.assert_called_once_with(swarming_task, 'task_id', ['test'], 100,
                                     None)
+
+  @mock.patch.object(swarmed_test_util, 'OnSwarmingTaskTimeout')
+  def testOnSwarmingTaskTimeout(self, mock_fn):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 6
+    step_name = 's'
+    swarming_task = WfSwarmingTask.Create(master_name, builder_name,
+                                          build_number, step_name)
+    swarming_task.put()
+
+    parameters = RunSwarmingTaskParameters(
+        build_key=BuildKey(
+            master_name=master_name,
+            builder_name=builder_name,
+            build_number=build_number),
+        step_name=step_name,
+        tests=['tests'])
+
+    test_swarming.OnSwarmingTaskTimeout(parameters, 'task_id')
+    mock_fn.assert_called_once_with(swarming_task, 'task_id')
+
+  @mock.patch.object(swarmed_test_util, 'OnSwarmingTaskCompleted')
+  def testOnSwarmingTaskCompleted(self, _):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 7
+    step_name = 's'
+    swarming_task = WfSwarmingTask.Create(master_name, builder_name,
+                                          build_number, step_name)
+    swarming_task.put()
+    self.assertTrue(
+        test_swarming.OnSwarmingTaskCompleted(swarming_task, 'output'))
+
+  @mock.patch.object(
+      swarmed_test_util,
+      'GetSwarmingTaskData',
+      return_value=(constants.STATE_COMPLETED, 'content', None))
+  @mock.patch.object(
+      test_swarming, 'OnSwarmingTaskCompleted', return_value=True)
+  def testOnSwarmingTaskStateChangedCompleted(self, mock_complete, _):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 8
+    step_name = 's'
+    task = WfSwarmingTask.Create(master_name, builder_name, build_number,
+                                 step_name)
+    task.put()
+    parameters = RunSwarmingTaskParameters(
+        build_key=BuildKey(
+            master_name=master_name,
+            builder_name=builder_name,
+            build_number=build_number),
+        step_name=step_name,
+        tests=['test'])
+
+    result = test_swarming.OnSwarmingTaskStateChanged(parameters, 'task_id')
+    self.assertTrue(result)
+    mock_complete.assert_called_once_with(task, 'content')
+
+  @mock.patch.object(
+      swarmed_test_util,
+      'GetSwarmingTaskData',
+      return_value=(constants.STATE_RUNNING, None, None))
+  @mock.patch.object(swarmed_test_util, 'OnSwarmingTaskRunning')
+  def testOnSwarmingTaskStateChangedRunning(self, mock_running, _):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 9
+    step_name = 's'
+    task = WfSwarmingTask.Create(master_name, builder_name, build_number,
+                                 step_name)
+    task.put()
+    parameters = RunSwarmingTaskParameters(
+        build_key=BuildKey(
+            master_name=master_name,
+            builder_name=builder_name,
+            build_number=build_number),
+        step_name=step_name,
+        tests=['test'])
+
+    result = test_swarming.OnSwarmingTaskStateChanged(parameters, 'task_id')
+    self.assertIsNone(result)
+    mock_running.assert_called_once_with(task)
+
+  @mock.patch.object(
+      swarmed_test_util,
+      'GetSwarmingTaskData',
+      return_value=(constants.STATE_COMPLETED, None, 'error'))
+  @mock.patch.object(swarmed_test_util, 'OnSwarmingTaskError')
+  def testOnSwarmingTaskStateChangedError(self, mock_error, _):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 10
+    step_name = 's'
+    task = WfSwarmingTask.Create(master_name, builder_name, build_number,
+                                 step_name)
+    task.put()
+    parameters = RunSwarmingTaskParameters(
+        build_key=BuildKey(
+            master_name=master_name,
+            builder_name=builder_name,
+            build_number=build_number),
+        step_name=step_name,
+        tests=['test'])
+
+    result = test_swarming.OnSwarmingTaskStateChanged(parameters, 'task_id')
+    self.assertTrue(result)
+    mock_error.assert_called_once_with(task, 'error')
+
+
+  @mock.patch.object(
+      swarmed_test_util,
+      'GetSwarmingTaskData',
+      return_value=(None, None, 'error'))
+  @mock.patch.object(swarmed_test_util, 'OnSwarmingTaskError')
+  def testOnSwarmingTaskStateChangedNoTaskData(self, mock_error, _):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 11
+    step_name = 's'
+    task = WfSwarmingTask.Create(master_name, builder_name, build_number,
+                                 step_name)
+    task.put()
+    parameters = RunSwarmingTaskParameters(
+        build_key=BuildKey(
+            master_name=master_name,
+            builder_name=builder_name,
+            build_number=build_number),
+        step_name=step_name,
+        tests=['test'])
+
+    result = test_swarming.OnSwarmingTaskStateChanged(parameters, 'task_id')
+    self.assertIsNone(result)
+    mock_error.assert_called_once_with(task, 'error', False)
