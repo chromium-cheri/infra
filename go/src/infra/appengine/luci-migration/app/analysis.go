@@ -119,6 +119,30 @@ func handleAnalyzeBuilder(c *router.Context) error {
 	if err != nil {
 		return errors.Annotate(err, "could not get RPC transport").Err()
 	}
+
+	// If the builder bug has been closed, mark builder as migrated and skip analysis.
+	logging.Infof(c.Context, "Checking if builder bug closed so we can skip analysis")
+	status, err := bugs.GetStatus(c.Context, bugs.DefaultFactory(transport), builder)
+	if err != nil {
+		return err
+	}
+
+	logging.Debugf(
+		c.Context,
+		"querying builder %s's bug %s:%d, got status %s",
+		builder.ID, builder.IssueID.Project, builder.IssueID.ID, status)
+	if status == "Fixed" || status == "Verified" {
+		return datastore.RunInTransaction(c.Context, func(c context.Context) error {
+			if err := datastore.Get(c, builder); err != nil {
+				return err
+			}
+			builder.LUCIIsProd = true
+			builder.ExperimentPercentage = 0
+			return datastore.Put(c, builder)
+		}, nil)
+	}
+
+	// Otherwise, prepare to fetch builds.
 	httpClient := &http.Client{Transport: transport}
 	bb, err := buildbucket.New(httpClient)
 	if err != nil {
