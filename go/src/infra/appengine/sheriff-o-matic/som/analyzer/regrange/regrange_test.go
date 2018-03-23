@@ -34,8 +34,8 @@ func Test(t *testing.T) {
 		})
 
 		Convey("Default", func() {
-			b := &messages.Build{
-				SourceStamp: messages.SourceStamp{
+			b := &buildbot.Build{
+				Sourcestamp: buildbot.SourceStamp{
 					Changes:    []messages.Change{},
 					Repository: "http://foo",
 				},
@@ -44,7 +44,7 @@ func Test(t *testing.T) {
 				So(Default(b), ShouldResemble, []*messages.RegressionRange(nil))
 			})
 
-			b.SourceStamp.Changes = []messages.Change{
+			b.Sourcestamp.Changes = []messages.Change{
 				{
 					Revision:   "deadbeef",
 					Repository: "http://foo",
@@ -60,7 +60,7 @@ func Test(t *testing.T) {
 				})
 			})
 
-			b.SourceStamp.Changes[0].Comments = "Cr-Commit-Position: branch/thing@{#1234}"
+			b.Sourcestamp.Changes[0].Comments = "Cr-Commit-Position: branch/thing@{#1234}"
 			Convey("change", func() {
 				So(Default(b), ShouldResemble, []*messages.RegressionRange{
 					{
@@ -72,17 +72,17 @@ func Test(t *testing.T) {
 				})
 			})
 
-			b.SourceStamp.Changes = append(b.SourceStamp.Changes, messages.Change{
+			b.Sourcestamp.Changes = append(b.Sourcestamp.Changes, messages.Change{
 				Revision:   "deadbee5",
 				Repository: "http://foo",
 				Comments:   "Cr-Commit-Position: branch/thing@{#1235}",
 			})
-			b.SourceStamp.Changes = append(b.SourceStamp.Changes, messages.Change{
+			b.Sourcestamp.Changes = append(b.Sourcestamp.Changes, messages.Change{
 				Revision:   "deadbee6",
 				Repository: "http://foo",
 				Comments:   "Cr-Commit-Position: branch/thing@{#1236}",
 			})
-			b.SourceStamp.Changes = append(b.SourceStamp.Changes, messages.Change{
+			b.Sourcestamp.Changes = append(b.Sourcestamp.Changes, messages.Change{
 				Revision:   "deadbee7",
 				Repository: "http://foo",
 				Comments:   "Cr-Commit-Position: branch/thing@{#1237}",
@@ -108,7 +108,7 @@ func Test(t *testing.T) {
 
 			URLToNameMapping["http://thing"] = "bestrepo"
 
-			b.SourceStamp.Changes = append(b.SourceStamp.Changes, messages.Change{
+			b.Sourcestamp.Changes = append(b.Sourcestamp.Changes, messages.Change{
 				Revision:   "deadbeef",
 				Repository: "http://thing",
 				Comments:   "Cr-Commit-Position: branch/other_thing@{#2222}",

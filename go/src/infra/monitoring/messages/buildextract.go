@@ -11,6 +11,8 @@ import (
 	"fmt"
 	"regexp"
 	"strconv"
+
+	"go.chromium.org/luci/milo/api/buildbot"
 )
 
 const (
@@ -127,7 +129,7 @@ var cpRE = regexp.MustCompile("(?m:^Cr-Commit-Position: (.*)@{#([0-9]+)})")
 
 // CommitPosition parses the comments of a change to find something which
 // looks like a commit position git footer.
-func (c *Change) CommitPosition() (string, int, error) {
+func ChangeCommitPosition(c *buildbot.Change) (string, int, error) {
 	parts := cpRE.FindAllStringSubmatch(c.Comments, -1)
 	branch, pos := "", 0
 	if len(parts) > 0 {

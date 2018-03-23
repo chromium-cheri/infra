@@ -235,7 +235,7 @@ func TestGenerateAlerts(t *testing.T) {
 		c = client.WithMiloBuildInfo(c, biMock)
 
 		c = client.WithReader(c, testhelper.MockReader{
-			BuildExtracts: map[string]*messages.BuildExtract{
+			BuildExtracts: map[string]*buildbot.Master{
 				"chromium": {},
 			},
 		})
@@ -265,7 +265,7 @@ func TestGenerateAlerts(t *testing.T) {
 		})
 		c = urlfetch.Set(c, &testhelper.MockGitilesTransport{})
 		c = client.WithReader(c, testhelper.MockReader{
-			BuildExtracts: map[string]*messages.BuildExtract{
+			BuildExtracts: map[string]*buildbot.Master{
 				"chromium": {},
 			},
 		})

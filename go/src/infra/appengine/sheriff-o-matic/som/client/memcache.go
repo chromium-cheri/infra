@@ -7,6 +7,7 @@ import (
 
 	"go.chromium.org/gae/service/memcache"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/milo/api/buildbot"
 
 	"golang.org/x/net/context"
 )
@@ -22,11 +23,11 @@ type memcacheReader struct {
 }
 
 type res struct {
-	b   *messages.Build
+	b   *buildbot.Build
 	err error
 }
 
-func (m *memcacheReader) Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64) (*messages.Build, error) {
+func (m *memcacheReader) Build(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int) (*buildbot.Build, error) {
 	key := fmt.Sprintf("%s/%s/%d", master.Name(), builder, buildNum)
 	itm := memcache.NewItem(ctx, key)
 	err := memcache.Get(ctx, itm)
@@ -58,7 +59,7 @@ func (m *memcacheReader) Build(ctx context.Context, master *messages.MasterLocat
 		return res, nil
 	}
 
-	dec := &messages.Build{}
+	dec := &buildbot.Build{}
 	if err = json.Unmarshal(itm.Value(), dec); err != nil {
 		return nil, fmt.Errorf("failed to decode data in memcache (data probably corrupt: %d bytes). key %s err %s", len(itm.Value()), key, err)
 	}
@@ -66,11 +67,11 @@ func (m *memcacheReader) Build(ctx context.Context, master *messages.MasterLocat
 	return dec, nil
 }
 
-func (m *memcacheReader) BuildExtract(ctx context.Context, master *messages.MasterLocation) (*messages.BuildExtract, error) {
+func (m *memcacheReader) BuildExtract(ctx context.Context, master *messages.MasterLocation) (*buildbot.Master, error) {
 	return m.r.BuildExtract(ctx, master)
 }
 
-func (m *memcacheReader) StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int64) ([]string, error) {
+func (m *memcacheReader) StdioForStep(ctx context.Context, master *messages.MasterLocation, builder, step string, buildNum int) ([]string, error) {
 	return m.r.StdioForStep(ctx, master, builder, step, buildNum)
 }
 
@@ -78,6 +79,6 @@ func (m *memcacheReader) CrbugItems(ctx context.Context, label string) ([]messag
 	return m.r.CrbugItems(ctx, label)
 }
 
-func (m *memcacheReader) Findit(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64, failedSteps []string) ([]*messages.FinditResult, error) {
+func (m *memcacheReader) Findit(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int, failedSteps []string) ([]*messages.FinditResult, error) {
 	return m.r.Findit(ctx, master, builder, buildNum, failedSteps)
 }

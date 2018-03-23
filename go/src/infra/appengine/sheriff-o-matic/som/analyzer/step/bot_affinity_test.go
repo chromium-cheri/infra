@@ -25,7 +25,7 @@ func TestDeviceAnalyzer(t *testing.T) {
 					Host:   "build.chromium.org",
 					Path:   "/p/fake.Master",
 				}},
-				Build: &messages.Build{
+				Build: &buildbot.Build{
 					BuilderName: "fake_builder",
 					Steps:       steps,
 				},

@@ -35,7 +35,7 @@ func TestLogDiffJSONHandler(t *testing.T) {
 		})
 		c = client.WithReader(c, testhelper.MockReader{
 			StdioForStepValue: []string{" ", " "},
-			BuildExtracts: map[string]*messages.BuildExtract{
+			BuildExtracts: map[string]*buildbot.Master{
 				"chromium": {},
 			},
 		})
@@ -76,7 +76,7 @@ func TestLogDiffJSONHandler(t *testing.T) {
 		})
 		c = client.WithReader(c, testhelper.MockReader{
 			StdioForStepValue: []string{" ", " "},
-			BuildExtracts: map[string]*messages.BuildExtract{
+			BuildExtracts: map[string]*buildbot.Master{
 				"chromium": {},
 			},
 		})
@@ -117,7 +117,7 @@ func TestLogDiffJSONHandler(t *testing.T) {
 		})
 		c = client.WithReader(c, testhelper.MockReader{
 			StdioForStepValue: []string{" ", " "},
-			BuildExtracts: map[string]*messages.BuildExtract{
+			BuildExtracts: map[string]*buildbot.Master{
 				"chromium": {},
 			},
 		})
@@ -154,7 +154,7 @@ func TestLogDiffJSONHandler(t *testing.T) {
 		})
 		c = client.WithReader(c, testhelper.MockReader{
 			StdioForStepValue: []string{" ", " "},
-			BuildExtracts: map[string]*messages.BuildExtract{
+			BuildExtracts: map[string]*buildbot.Master{
 				"chromium": {},
 			},
 		})
@@ -194,7 +194,7 @@ func TestLogDiffJSONHandler(t *testing.T) {
 		})
 		c = client.WithReader(c, testhelper.MockReader{
 			StdioForStepValue: []string{" ", " "},
-			BuildExtracts: map[string]*messages.BuildExtract{
+			BuildExtracts: map[string]*buildbot.Master{
 				"chromium": {},
 			},
 		})
@@ -234,7 +234,7 @@ func TestLogDiffJSONHandler(t *testing.T) {
 		})
 		c = client.WithReader(c, testhelper.MockReader{
 			StdioForStepValue: []string{" ", " "},
-			BuildExtracts: map[string]*messages.BuildExtract{
+			BuildExtracts: map[string]*buildbot.Master{
 				"chromium": {},
 			},
 		})
@@ -284,7 +284,7 @@ func TestLogdiffWorker(t *testing.T) {
 
 		c = client.WithReader(c, testhelper.MockReader{
 			StdioForStepValue: []string{" ", " "},
-			BuildExtracts: map[string]*messages.BuildExtract{
+			BuildExtracts: map[string]*buildbot.Master{
 				"chromium": {},
 			},
 		})
@@ -338,7 +338,7 @@ func TestLogdiffWorker(t *testing.T) {
 
 		c = client.WithReader(c, testhelper.MockReader{
 			StdioForStepValue: []string{" ", " "},
-			BuildExtracts: map[string]*messages.BuildExtract{
+			BuildExtracts: map[string]*buildbot.Master{
 				"chromium": {},
 			},
 		})
@@ -392,7 +392,7 @@ func TestLogdiffWorker(t *testing.T) {
 
 		c = client.WithReader(c, testhelper.MockReader{
 			StdioForStepValue: []string{" ", " "},
-			BuildExtracts: map[string]*messages.BuildExtract{
+			BuildExtracts: map[string]*buildbot.Master{
 				"chromium": {},
 			},
 		})

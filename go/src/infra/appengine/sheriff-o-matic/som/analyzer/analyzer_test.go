@@ -21,6 +21,8 @@ import (
 	"infra/libs/testing/ansidiff"
 	"infra/monitoring/messages"
 
+	"go.chromium.org/luci/milo/api/buildbot"
+
 	. "github.com/smartystreets/goconvey/convey"
 )
 
@@ -88,7 +90,7 @@ func TestMasterAlerts(t *testing.T) {
 	tests := []struct {
 		name   string
 		master string
-		be     messages.BuildExtract
+		be     buildbot.Master
 		t      time.Time
 		want   []messages.Alert
 	}{
@@ -100,7 +102,7 @@ func TestMasterAlerts(t *testing.T) {
 		{
 			name:   "Not stale master",
 			master: "fake-not-stale",
-			be: messages.BuildExtract{
+			be: buildbot.Master{
 				CreatedTimestamp: messages.EpochTime(100),
 			},
 			t:    time.Unix(100, 0),
@@ -109,7 +111,7 @@ func TestMasterAlerts(t *testing.T) {
 		{
 			name:   "Stale master",
 			master: "fake.master",
-			be: messages.BuildExtract{
+			be: buildbot.Master{
 				CreatedTimestamp: messages.EpochTime(100),
 			},
 			t: time.Unix(100, 0).Add(20 * time.Minute),
@@ -129,7 +131,7 @@ func TestMasterAlerts(t *testing.T) {
 		{
 			name:   "Future master",
 			master: "fake.master",
-			be: messages.BuildExtract{
+			be: buildbot.Master{
 				CreatedTimestamp: messages.EpochTime(110),
 			},
 			t:    time.Unix(100, 0),
@@ -155,7 +157,7 @@ func TestBuilderAlerts(t *testing.T) {
 	tests := []struct {
 		name         string
 		url          string
-		be           messages.BuildExtract
+		be           buildbot.Master
 		filter       string
 		t            time.Time
 		wantBuilders []messages.Alert
@@ -170,7 +172,7 @@ func TestBuilderAlerts(t *testing.T) {
 		{
 			name: "No Builders",
 			url:  "https://build.chromium.org/p/fake.master/json",
-			be: messages.BuildExtract{
+			be: buildbot.Master{
 				CreatedTimestamp: messages.EpochTime(100),
 			},
 			t:            time.Unix(100, 0),
@@ -180,7 +182,7 @@ func TestBuilderAlerts(t *testing.T) {
 		{
 			name: "No Alerts",
 			url:  "https://build.chromium.org/p/fake.master/json",
-			be: messages.BuildExtract{
+			be: buildbot.Master{
 				CreatedTimestamp: messages.EpochTime(100),
 				Builders: map[string]messages.Builder{
 					"fake.builder": {},
@@ -212,7 +214,7 @@ func TestLittleBBuilderAlerts(t *testing.T) {
 			master     string
 			builder    string
 			b          messages.Builder
-			builds     map[string]*messages.Build
+			builds     map[string]*buildbot.Build
 			time       time.Time
 			wantAlerts []messages.Alert
 			wantErrs   []error
@@ -1036,7 +1038,7 @@ func TestBuilderStepAlerts(t *testing.T) {
 			ctx := context.Background()
 			Convey(test.name, func() {
 				a.Now = fakeNow(time.Unix(0, 0))
-				var builds map[string]*messages.Build
+				var builds map[string]*buildbot.Build
 				if test.testData != nil {
 					builds = test.testData.Builds
 				}
@@ -1085,9 +1087,9 @@ func TestStepFailures(t *testing.T) {
 		tests := []struct {
 			name            string
 			master, builder string
-			b               *messages.Build
+			b               *buildbot.Build
 			buildNum        int64
-			bCache          map[string]*messages.Build
+			bCache          map[string]*buildbot.Build
 			want            []*messages.BuildStep
 			wantErr         error
 		}{
@@ -1107,7 +1109,7 @@ func TestStepFailures(t *testing.T) {
 				want: []*messages.BuildStep{
 					{
 						Master: &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/stepCheck.master", t)},
-						Build: &messages.Build{
+						Build: &buildbot.Build{
 							Master:      "stepCheck.master",
 							BuilderName: "fake.builder",
 							Steps: []messages.Step{
@@ -1169,7 +1171,7 @@ func TestStepFailureAlerts(t *testing.T) {
 				failures: []*messages.BuildStep{
 					{
 						Master: &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/fake.master", t)},
-						Build: &messages.Build{
+						Build: &buildbot.Build{
 							Master:      "fake.master",
 							BuilderName: "fake.builder",
 							Number:      2,
@@ -1181,7 +1183,7 @@ func TestStepFailureAlerts(t *testing.T) {
 					},
 					{
 						Master: &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/fake.master", t)},
-						Build: &messages.Build{
+						Build: &buildbot.Build{
 							Master:      "fake.master",
 							BuilderName: "fake.builder",
 							Number:      42,
@@ -1216,7 +1218,7 @@ func TestStepFailureAlerts(t *testing.T) {
 							},
 							StepAtFault: &messages.BuildStep{
 								Master: &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/fake.master", t)},
-								Build: &messages.Build{
+								Build: &buildbot.Build{
 									Master:      "fake.master",
 									BuilderName: "fake.builder",
 									Number:      42,
@@ -1235,7 +1237,7 @@ func TestStepFailureAlerts(t *testing.T) {
 				failures: []*messages.BuildStep{
 					{
 						Master: &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/fake.master", t)},
-						Build: &messages.Build{
+						Build: &buildbot.Build{
 							Master:      "fake.master",
 							BuilderName: "fake.builder",
 							Number:      2,
@@ -1247,7 +1249,7 @@ func TestStepFailureAlerts(t *testing.T) {
 					},
 					{
 						Master: &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/fake.master", t)},
-						Build: &messages.Build{
+						Build: &buildbot.Build{
 							Master:      "fake.master",
 							BuilderName: "fake.builder",
 							Number:      42,
@@ -1284,7 +1286,7 @@ func TestStepFailureAlerts(t *testing.T) {
 							},
 							StepAtFault: &messages.BuildStep{
 								Master: &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/fake.master", t)},
-								Build: &messages.Build{
+								Build: &buildbot.Build{
 									Master:      "fake.master",
 									BuilderName: "fake.builder",
 									Number:      42,
@@ -1312,7 +1314,7 @@ func TestStepFailureAlerts(t *testing.T) {
 				failures: []*messages.BuildStep{
 					{
 						Master: &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/fake.master", t)},
-						Build: &messages.Build{
+						Build: &buildbot.Build{
 							Master:      "fake.master",
 							BuilderName: "fake.builder",
 							Number:      2,
@@ -1324,7 +1326,7 @@ func TestStepFailureAlerts(t *testing.T) {
 					},
 					{
 						Master: &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/fake.master", t)},
-						Build: &messages.Build{
+						Build: &buildbot.Build{
 							Master:      "fake.master",
 							BuilderName: "fake.builder",
 							Number:      42,
@@ -1362,7 +1364,7 @@ func TestStepFailureAlerts(t *testing.T) {
 							},
 							StepAtFault: &messages.BuildStep{
 								Master: &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/fake.master", t)},
-								Build: &messages.Build{
+								Build: &buildbot.Build{
 									Master:      "fake.master",
 									BuilderName: "fake.builder",
 									Number:      42,
@@ -1384,7 +1386,7 @@ func TestStepFailureAlerts(t *testing.T) {
 				failures: []*messages.BuildStep{
 					{
 						Master: &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/fake.master", t)},
-						Build: &messages.Build{
+						Build: &buildbot.Build{
 							Master:      "fake.master",
 							BuilderName: "fake.builder",
 							Number:      2,
@@ -1396,7 +1398,7 @@ func TestStepFailureAlerts(t *testing.T) {
 					},
 					{
 						Master: &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/fake.master", t)},
-						Build: &messages.Build{
+						Build: &buildbot.Build{
 							Master:      "fake.master",
 							BuilderName: "fake.builder",
 							Number:      42,
@@ -1431,7 +1433,7 @@ func TestStepFailureAlerts(t *testing.T) {
 							},
 							StepAtFault: &messages.BuildStep{
 								Master: &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/fake.master", t)},
-								Build: &messages.Build{
+								Build: &buildbot.Build{
 									Master:      "fake.master",
 									BuilderName: "fake.builder",
 									Number:      42,
@@ -1450,7 +1452,7 @@ func TestStepFailureAlerts(t *testing.T) {
 				failures: []*messages.BuildStep{
 					{
 						Master: &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/fake.master", t)},
-						Build: &messages.Build{
+						Build: &buildbot.Build{
 							Master:      "fake.master",
 							BuilderName: "fake.builder",
 							Number:      2,
@@ -1462,7 +1464,7 @@ func TestStepFailureAlerts(t *testing.T) {
 					},
 					{
 						Master: &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/fake.master", t)},
-						Build: &messages.Build{
+						Build: &buildbot.Build{
 							Master:      "fake.master",
 							BuilderName: "fake.builder",
 							Number:      42,
@@ -1498,7 +1500,7 @@ func TestStepFailureAlerts(t *testing.T) {
 							},
 							StepAtFault: &messages.BuildStep{
 								Master: &messages.MasterLocation{URL: *urlParse("https://build.chromium.org/p/fake.master", t)},
-								Build: &messages.Build{
+								Build: &buildbot.Build{
 									Master:      "fake.master",
 									BuilderName: "fake.builder",
 									Number:      42,
@@ -1537,7 +1539,7 @@ func TestStepFailureAlerts(t *testing.T) {
 func TestLatestBuildStep(t *testing.T) {
 	tests := []struct {
 		name       string
-		b          messages.Build
+		b          buildbot.Build
 		wantStep   string
 		wantUpdate messages.EpochTime
 		wantErr    error
@@ -1548,7 +1550,7 @@ func TestLatestBuildStep(t *testing.T) {
 		},
 		{
 			name: "done time is latest",
-			b: messages.Build{
+			b: buildbot.Build{
 				Times: []messages.EpochTime{0},
 				Steps: []messages.Step{
 					{
@@ -1565,7 +1567,7 @@ func TestLatestBuildStep(t *testing.T) {
 		},
 		{
 			name: "started time is latest",
-			b: messages.Build{
+			b: buildbot.Build{
 				Times: []messages.EpochTime{0},
 				Steps: []messages.Step{
 					{
@@ -1581,7 +1583,7 @@ func TestLatestBuildStep(t *testing.T) {
 		},
 		{
 			name: "started time is latest, multiple steps",
-			b: messages.Build{
+			b: buildbot.Build{
 				Times: []messages.EpochTime{0},
 				Steps: []messages.Step{
 					{
@@ -1605,7 +1607,7 @@ func TestLatestBuildStep(t *testing.T) {
 		},
 		{
 			name: "done time is latest, multiple steps",
-			b: messages.Build{
+			b: buildbot.Build{
 				Times: []messages.EpochTime{0},
 				Steps: []messages.Step{
 					{
@@ -1629,7 +1631,7 @@ func TestLatestBuildStep(t *testing.T) {
 		},
 		{
 			name: "build is done",
-			b: messages.Build{
+			b: buildbot.Build{
 				Times: []messages.EpochTime{
 					messages.TimeToEpochTime(time.Unix(0, 0)),
 					messages.TimeToEpochTime(time.Unix(42, 0)),

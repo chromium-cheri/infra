@@ -28,7 +28,7 @@ func urlParse(s string, t *testing.T) *url.URL {
 func TestMemcacheReader(t *testing.T) {
 	Convey("MemcacheReader", t, func() {
 		mr := &clientTest.MockReader{
-			BuildValue: &messages.Build{
+			BuildValue: &buildbot.Build{
 				Master:   "fake.master",
 				Finished: true,
 			},
@@ -49,7 +49,7 @@ func TestMemcacheReader(t *testing.T) {
 				itm, err := memcache.GetKey(ctx, key)
 				So(err, ShouldBeNil)
 
-				dec := &messages.Build{}
+				dec := &buildbot.Build{}
 				So(json.Unmarshal(itm.Value(), dec), ShouldBeNil)
 				So(dec, ShouldResemble, mr.BuildValue)
 			})
@@ -82,7 +82,7 @@ func TestMemcacheReader(t *testing.T) {
 			So(memcache.Set(ctx, itm), ShouldBeNil)
 
 			oldVal := mr.BuildValue
-			mr.BuildValue = &messages.Build{
+			mr.BuildValue = &buildbot.Build{
 				Master: "other.master",
 			}
 
@@ -93,7 +93,7 @@ func TestMemcacheReader(t *testing.T) {
 			itm, err = memcache.GetKey(ctx, key)
 			So(err, ShouldBeNil)
 
-			dec := &messages.Build{}
+			dec := &buildbot.Build{}
 			So(json.Unmarshal(itm.Value(), dec), ShouldBeNil)
 			So(dec, ShouldResemble, oldVal)
 		})
