@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import datetime
 import logging
 
 from google.appengine.ext import ndb
@@ -558,7 +559,7 @@ class CheckFlake(BaseHandler):
         'duration':
             str(analysis.end_time - analysis.request_time).split('.')[0],
         'last_updated':
-            str(time_util.GetUTCNow() - analysis.updated_time).split('.')[0],
+            str(datetime.datetime.now() - analysis.updated_time).split('.')[0],
         'analysis_complete':
             analysis_complete,
         'build_level_number':
