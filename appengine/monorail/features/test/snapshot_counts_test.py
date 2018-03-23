@@ -23,7 +23,7 @@ class SnapshotCountsTest(unittest.TestCase):
     self.cnxn = 'fake cnxn'
     self.mox = mox.Mox()
     self.services = service_manager.Services(
-      chart=chart_svc.ChartService())
+      chart=chart_svc.ChartService(fake.ConfigService()))
     self.servlet = snapshot_counts.SnapshotCounts('req', 'res',
       services=self.services)
     self.path_base = '/p/proj%s' % urls.SNAPSHOT_COUNTS
