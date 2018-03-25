@@ -6,6 +6,8 @@
 import copy
 from collections import defaultdict
 
+from google.appengine.ext import ndb
+
 from common.findit_http_client import FinditHttpClient
 from model.wf_analysis import WfAnalysis
 from services import build_failure_analysis
@@ -253,3 +255,52 @@ def UpdateAnalysisResultWithFlakeInfo(analysis_result, flaky_failures):
         all_flaked = False
 
   return updated_result, all_flaked
+
+
+@ndb.transactional
+def GetsFirstFailureAtTestLevel(master_name, builder_name, build_number,
+                                failure_info, force):
+  """Gets first time failed steps and tests and also
+    updates analysis.failure_result_map if there are new failures in the build.
+
+   Gets first time failed steps and tests in the build that has not been
+   de-flaked.
+   Gets all first time failed steps and tests for reruns.
+  """
+  analysis = WfAnalysis.Get(master_name, builder_name, build_number)
+
+  if not analysis:
+    return {}
+
+  result_steps = defaultdict(list)
+  failure_result_map = analysis.failure_result_map
+
+  # A dict to store all the first time failed steps and/ or tests which
+  # have not triggered a swarming task yet.
+  for failed_step, step_failure in failure_info['failed_steps'].iteritems():
+    if not step_failure.get('tests'):
+      # Not a test type Findit currently handles.
+      continue
+
+    if not force:
+      if failure_result_map.get(failed_step):
+        # The step has been processed.
+        continue
+      else:
+        failure_result_map[failed_step] = {}
+
+    for failed_test, test_failure in step_failure['tests'].iteritems():
+      if not force:
+        # Updates analysis.failure_result_map only when the analysis runs at the
+        # first time.
+        task_key = '%s/%s/%s' % (master_name, builder_name,
+                                 test_failure['first_failure'])
+        failure_result_map[failed_step][failed_test] = task_key
+
+      if test_failure['first_failure'] == test_failure['current_failure']:
+        # First time failure, add to result_steps.
+        result_steps[failed_step].append(test_failure['base_test_name'])
+
+  if not force:
+    analysis.put()
+  return result_steps
