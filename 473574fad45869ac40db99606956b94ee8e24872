@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2c5b98e_6b0cf3b9",
+        "filename": "appengine/findit/pipelines/test_failure/run_test_swarming_task_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-25T17:53:27Z",
+      "side": 1,
+      "message": "nit: how about just \"task_id\" since it\u0027s already clear that this is under the context of swarming? Also I believe the field in the entity is .task_id which should help with consistency",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "473574fad45869ac40db99606956b94ee8e24872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eb22f6d_1ad82188",
+        "filename": "appengine/findit/services/constants.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-25T17:53:27Z",
+      "side": 1,
+      "message": "similar to the other comment, how about use the dto/swarming_task_error.py?\n\nAlso I think this function is in the wrong place, since it\u0027s not actually a constant and takes input to generate custom output. If you end up using the dto version how about move it there as a static method?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 3
+      },
+      "revId": "473574fad45869ac40db99606956b94ee8e24872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ff8bcdd_43927298",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-25T17:53:27Z",
+      "side": 1,
+      "message": "There is a DTO of swarming task error, how about use that and return a DTO to avoid using dicts? If this gets stored to the WfSwarmingTask the calling code can always use .ToSerializable()",
+      "range": {
+        "startLine": 63,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 7
+      },
+      "revId": "473574fad45869ac40db99606956b94ee8e24872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
