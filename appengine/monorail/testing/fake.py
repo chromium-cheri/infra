@@ -1481,7 +1481,7 @@ class IssueService(object):
   def _MakeIssueComment(
       self, project_id, user_id, content, inbound_message=None,
       amendments=None, attachments=None, kept_attachments=None, timestamp=None,
-      is_spam=False, is_description=False):
+      is_spam=False, is_description=False, approval_id=None):
     comment = tracker_pb2.IssueComment()
     comment.project_id = project_id
     comment.user_id = user_id
@@ -1594,7 +1594,7 @@ class IssueService(object):
       self, _cnxn, issue, user_id, content,
       inbound_message=None, amendments=None, attachments=None,
       kept_attachments=None, timestamp=None, is_spam=False,
-      is_description=False, commit=True):
+      is_description=False, approval_id=None, commit=True):
     # Add a comment to an issue
     comment = tracker_pb2.IssueComment()
     comment.id = len(self.comments_by_cid)
