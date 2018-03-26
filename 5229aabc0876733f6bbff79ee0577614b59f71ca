@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "842b4599_d8352720",
+        "filename": "appengine/findit/services/flake_detection/test/detect_flakes_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-26T20:03:22Z",
+      "side": 1,
+      "message": "this might be a good place to use assert_called_with (if applicable, if not feel free to ignore)",
+      "range": {
+        "startLine": 165,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 35
+      },
+      "revId": "5229aabc0876733f6bbff79ee0577614b59f71ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
