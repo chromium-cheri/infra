@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce55c652_57f36611",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-03-26T23:38:32Z",
+      "side": 1,
+      "message": "My main hypothesis right now is that this is nil, since I see that GetState may return nil (https://chromium.googlesource.com/infra/luci/luci-go/+/master/server/auth/state.go#76).\n\nI\u0027m not sure why this would not be set though...",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 13
+      },
+      "revId": "d5ac4667b71dbc6fdcf807aebd0eca31008e577d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
