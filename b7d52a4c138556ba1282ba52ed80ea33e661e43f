@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38272203_06315cec",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T17:17:22Z",
+      "side": 1,
+      "message": "FWIU, this should go away. When receiving a bunch of project configs from luci-config, each of them is associated with a project id",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 18
+      },
+      "revId": "b7d52a4c138556ba1282ba52ed80ea33e661e43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18748f77_39f59da7",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T17:17:22Z",
+      "side": 1,
+      "message": "this seems to be redundant with git_details field?\n\nif we ever have hg for example:\n\noneof kind {\n  GitRepoDetails git_detials \u003d 2;\n  HGRepoDetails hg_details \u003d 4;\n}\n\nnot for this CL",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 16
+      },
+      "revId": "b7d52a4c138556ba1282ba52ed80ea33e661e43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69e4ae08_50e8f0aa",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T17:17:22Z",
+      "side": 1,
+      "message": "i wonder why this is not part of GitRepoDetails? do we expect Gerrit to support non-git repos?\n\nif GerritDetails is a part of GitRepoDetails, I think it could be simplified: no need for host or project. Currently they are redundant with git_details.repository and ref, right? Further, if host and project are part of GerritDetails, why ref isn\u0027t?\n\nalternatively, did you consider something like\n\noneof kind {\n  GitRepoDetails git \u003d 2; // generic git repo\n  GerritDetails gerrit \u003d 3; // a gerrit-based git repo\n}\n\nthen we don\u0027t have to specify project and host twice (as a field value, and as a part of repository URL)",
+      "revId": "b7d52a4c138556ba1282ba52ed80ea33e661e43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
