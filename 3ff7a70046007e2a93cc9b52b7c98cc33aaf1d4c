@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "1009a9bd_07961d9f",
+        "filename": "appengine/findit/dispatch.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T22:46:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7b1d4be_06ee2f4a",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46bff4c0_aa24d8b8",
         "filename": "appengine/findit/handlers/detect_flakes.py",
         "patchSetId": 5
@@ -391,6 +415,54 @@
       "side": 1,
       "message": "It\u0027s better to create a new task queue and execute all flake detection, bug filing tasks in the specific queue so that when there is a fire, we could pause that specific queue to mitigate.\n\nSimilarly, all those tasks should be run in the new target (module/service name in module-cq-backend.yaml) for isolation of code execution and log, etc.",
       "parentUuid": "2750cc33_ff45796d",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d0318cf_40e01d2d",
+        "filename": "appengine/findit/handlers/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T22:46:28Z",
+      "side": 1,
+      "message": "I\u0027ll take out deferred until it\u0027s needed. That simplifies it a bit I think.",
+      "parentUuid": "256bdd3e_aec1e501",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e11889a_6474ce5f",
+        "filename": "appengine/findit/handlers/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T22:46:28Z",
+      "side": 1,
+      "message": "I\u0027ll add when it becomes necessary (not using the taskqueue atm).",
+      "parentUuid": "27668f39_50214759",
       "range": {
         "startLine": 19,
         "startChar": 4,
