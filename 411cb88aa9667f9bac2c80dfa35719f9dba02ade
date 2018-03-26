@@ -169,6 +169,30 @@
     },
     {
       "key": {
+        "uuid": "fcc8c16d_004b01c7",
+        "filename": "go/src/infra/appengine/trove/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-26T22:24:54Z",
+      "side": 1,
+      "message": "I\u0027ll change this to be \"--instance\u003dtest-$$USER\" so we don\u0027t clobber each others dev instances.\nThe test/staging instance(s) will be named following that usual convention.",
+      "parentUuid": "1204c8b1_70f1d945",
+      "range": {
+        "startLine": 27,
+        "startChar": 80,
+        "endLine": 27,
+        "endChar": 90
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52fc3ca9_4ba74ff0",
         "filename": "go/src/infra/appengine/trove/Makefile",
         "patchSetId": 2
@@ -180,6 +204,24 @@
       "writtenOn": "2018-03-26T21:26:09Z",
       "side": 1,
       "message": "This, in combination with the schema file above, makes it seem like there isn\u0027t a good mechanism for upgrading the database from one version of the schema to the next? How do changes to the schema get tracked, and how do app owners and local developers keep their prod/local databases up-to-date with the latest checked-in schema?",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d278dbc_e7177ecc",
+        "filename": "go/src/infra/appengine/trove/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-26T22:24:54Z",
+      "side": 1,
+      "message": "See comment in the ddl file.  We could use a \"rake migrate\" type of strategy but AFAIK there is no out of the box implementation for Spanner. Such a thing would probably be a lot of work to set up (not to mention all the time spent arguing over how it should look and be implemented :). Fair point, but that\u0027s out of scope for this CL.",
+      "parentUuid": "52fc3ca9_4ba74ff0",
       "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -500,6 +542,24 @@
     },
     {
       "key": {
+        "uuid": "ee677d25_fc50324f",
+        "filename": "go/src/infra/appengine/trove/api/schema.ddl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-26T22:24:54Z",
+      "side": 1,
+      "message": "Schema is not final. Using an enum may be tricky because we have no control over what strings end up there. I can imagine leaving these string columns as \"raw\", and adding enum columns later if we can nail it down.\n\nDon\u0027t quite get the \"rather than a declaration\" distinction. Should we use something else to generate the DDL, and that would be the \"declaration\"?  I can see the benefits of using something like proto to define fields (as we do for BigQuery tables), but the primitive types don\u0027t match as neatly for spanner and proto doesn\u0027t have a native way of saying \"this is the primary key\" or how to declare indexes etc.\n\nNot a fan of alter-table-log either. A more principled approach might be migrations as first class chunks of code (with roll forward and roll back, if possible). I think all DDL operations can be done imperatively in Go with the spanner API. RoR has done this with Active Record migrations for a long time.",
+      "parentUuid": "7a4021bb_0d5e8310",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb073c3e_702fe5c9",
         "filename": "go/src/infra/appengine/trove/api/schema.ddl",
         "patchSetId": 2
@@ -568,6 +628,24 @@
       "writtenOn": "2018-03-26T22:17:13Z",
       "side": 1,
       "message": "*shrug* I actually like it because it means that when you compile it, you get the same thing that everyone else does, and it means you don\u0027t need anything except for `go` to get compilation to work (i.e. you don\u0027t need protoc/parsergen/whatever-other-tool-the-author-felt-like-using)",
+      "parentUuid": "4fad170a_f4d1a7cf",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edfaf20c_9007df24",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-26T22:24:54Z",
+      "side": 1,
+      "message": "I am not a fan of this practice at all, myself! It\u0027s definitely an anti-pattern. We can\u0027t have nice things in chrome-infra land.",
       "parentUuid": "4fad170a_f4d1a7cf",
       "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -788,6 +866,24 @@
       "writtenOn": "2018-03-26T21:26:09Z",
       "side": 1,
       "message": "Would be super shiny for the skeleton of the app to also contain the skeleton of the SPA / a single custom element, but I guess it\u0027s fine to do that in followup too.",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "881173ee_9e236a5b",
+        "filename": "go/src/infra/appengine/trove/frontend/templates/pages/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-26T22:24:54Z",
+      "side": 1,
+      "message": "SPA skeleton def too big for initial CL.",
+      "parentUuid": "445f5dfd_40bbd717",
       "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
