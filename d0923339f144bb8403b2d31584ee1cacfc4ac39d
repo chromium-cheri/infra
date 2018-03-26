@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "632a17ad_7b03787c",
+        "filename": "appengine/findit/services/test_failure/test/test_failure_analysis_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-26T21:41:42Z",
+      "side": 1,
+      "message": "Are we testing when NeedANewSwarmingTask(..) returns false?",
+      "range": {
+        "startLine": 619,
+        "startChar": 6,
+        "endLine": 619,
+        "endChar": 55
+      },
+      "revId": "d0923339f144bb8403b2d31584ee1cacfc4ac39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e46abd85_c019b3d9",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-26T21:41:42Z",
+      "side": 1,
+      "message": "This docstring is a little hard to follow, consider rephrasing.",
+      "range": {
+        "startLine": 263,
+        "startChar": 5,
+        "endLine": 268,
+        "endChar": 57
+      },
+      "revId": "d0923339f144bb8403b2d31584ee1cacfc4ac39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c043b8c5_943fbe76",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-26T21:41:42Z",
+      "side": 1,
+      "message": "Which dict does this comment refer to?",
+      "range": {
+        "startLine": 278,
+        "startChar": 1,
+        "endLine": 279,
+        "endChar": 43
+      },
+      "revId": "d0923339f144bb8403b2d31584ee1cacfc4ac39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa435ff0_3e2f8035",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-26T21:41:42Z",
+      "side": 1,
+      "message": "the name of these vars is a little confusing. maybe failed_step_name, step_failure_details?",
+      "range": {
+        "startLine": 280,
+        "startChar": 6,
+        "endLine": 280,
+        "endChar": 31
+      },
+      "revId": "d0923339f144bb8403b2d31584ee1cacfc4ac39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d041201_4a66f759",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-26T21:41:42Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 292,
+        "startChar": 7,
+        "endLine": 292,
+        "endChar": 33
+      },
+      "revId": "d0923339f144bb8403b2d31584ee1cacfc4ac39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00a1b12b_ecc953f7",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-26T21:41:42Z",
+      "side": 1,
+      "message": "I can see that this returns a dict mapping step_name to test failures if they are the first failures and need a swarming task, but neither the function name nor the docstring make it clear. I\u0027d like the casual reader to get some better idea of the role of this code without having to follow to deep.\n\nNote: don\u0027t have to fix this if it\u0027s too much work, but I think code will be more maintainable if we invest in making this clear.",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 55
+      },
+      "revId": "d0923339f144bb8403b2d31584ee1cacfc4ac39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
