@@ -166,6 +166,30 @@
       "revId": "d27876b66d045a7ba9f296920cc9bcba44c6d1f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41605e7e_f5387c99",
+        "filename": "tricium-dev.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T21:41:49Z",
+      "side": 1,
+      "message": "yeah, that would make sense to me.\n\nDo I understand correctly that a combination of gerrit_details and \"no polling\" does not make sense? i.e. is there a case when we want to have gerrit_details, but no polling?\n\nFWIW, if polling needs to be temporarily disabled, one can just comment out gerrit_details field in the text proto config",
+      "parentUuid": "1fd2e9aa_30517847",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "d27876b66d045a7ba9f296920cc9bcba44c6d1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
