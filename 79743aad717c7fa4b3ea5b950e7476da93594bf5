@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47be27d0_28b2cc76",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-26T18:50:47Z",
+      "side": 1,
+      "message": "Correct me if I\u0027m wrong but seems like this is a handler-specific ACL check being done in the base class. Will every ACL check for any handler need to be added to this function?",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b84c2a6e_91aa8976",
+        "filename": "appengine/monorail/api/monorail_v2_api_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-26T18:50:47Z",
+      "side": 1,
+      "message": "Nit: is can\u003d referring to the params below?",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
