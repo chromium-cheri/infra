@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "746f6881_59f26f01",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-26T19:14:31Z",
+      "side": 1,
+      "message": "FYI GCP recently announced some DDoS protection features, but I\u0027m not sure how usable they are for Monorail: https://cloud.google.com/armor/",
+      "range": {
+        "startLine": 47,
+        "startChar": 36,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6af498c_986b567a",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-26T19:14:31Z",
+      "side": 1,
+      "message": "IIRC the rate limiter in servlet.py checks the request before it even connects to the database. https://cs.chromium.org/chromium/infra/appengine/monorail/framework/servlet.py?l\u003d157  Should that be the case here?",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47be27d0_28b2cc76",
         "filename": "appengine/monorail/api/monorail_servicer.py",
         "patchSetId": 2
@@ -13,6 +53,29 @@
       "writtenOn": "2018-03-26T18:50:47Z",
       "side": 1,
       "message": "Correct me if I\u0027m wrong but seems like this is a handler-specific ACL check being done in the base class. Will every ACL check for any handler need to be added to this function?",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d074d47d_7f9ef73e",
+        "filename": "appengine/monorail/api/monorail_v2_api_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-26T19:14:31Z",
+      "side": 1,
+      "message": "Is there a plan to ever remove V2 from these names? I suppose it\u0027s more accurate than \"NG\" :)",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 27
+      },
       "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
