@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "b888977f_9f3be652",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T20:28:21Z",
+      "side": 1,
+      "message": "This was meant for the /cq/ to /flake-detection/.",
+      "parentUuid": "7efc1fe4_9171fc64",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f785a7d1_0dec547e",
         "filename": "appengine/findit/dispatch.yaml",
         "patchSetId": 5
@@ -319,6 +343,54 @@
       "side": 1,
       "message": "The call to defer takes some arguments with it that allow \u0027_target\u0027 to be specified as well as _queue.",
       "parentUuid": "3e8ae6b1_5582378b",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "256bdd3e_aec1e501",
+        "filename": "appengine/findit/handlers/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T20:28:21Z",
+      "side": 1,
+      "message": "Time limit are the same for task queue.\n\nhttps://cloud.google.com/appengine/docs/standard/python/an-overview-of-app-engine#scaling_types_and_instance_classes\n\nFor backend services/modules with a specific scaling type -- Manual scaling, the execution time could be as long as 24 hours. Hopefully, 10 minutes is enough for running the big query and writing data into ndb. We could start with that.\n\nIf that is not true, is it possible to split the work into smaller tasks? What those sub-tasks are from BQ query to a bug being filed? Not sure if this is necessary yet.",
+      "parentUuid": "cb1ff5fb_5256cc8f",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27668f39_50214759",
+        "filename": "appengine/findit/handlers/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T20:28:21Z",
+      "side": 1,
+      "message": "It\u0027s better to create a new task queue and execute all flake detection, bug filing tasks in the specific queue so that when there is a fire, we could pause that specific queue to mitigate.\n\nSimilarly, all those tasks should be run in the new target (module/service name in module-cq-backend.yaml) for isolation of code execution and log, etc.",
+      "parentUuid": "2750cc33_ff45796d",
       "range": {
         "startLine": 19,
         "startChar": 4,
@@ -564,6 +636,52 @@
       "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63785ace_5ce4ccb2",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T20:28:21Z",
+      "side": 1,
+      "message": "mind a small test case for this?",
+      "range": {
+        "startLine": 89,
+        "startChar": 19,
+        "endLine": 89,
+        "endChar": 37
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae9a205_7a7bd52f",
+        "filename": "appengine/findit/services/flake_detection/test/detect_flakes_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T20:28:21Z",
+      "side": 1,
+      "message": "validate the parameters as well if possible? Same for below.",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 35
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
