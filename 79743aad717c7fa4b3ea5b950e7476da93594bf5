@@ -42,6 +42,57 @@
     },
     {
       "key": {
+        "uuid": "2d51be9b_9e46ce21",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-03-26T19:40:14Z",
+      "side": 1,
+      "message": "Any chance these could be \"automated\", something like\n\n  except Exception as e:\n    if typeof(e) in (list, of, known, exception, types):\n      context.set_code(e.StatusCode)\n      context.details(e.Message)\n\nor something like that?",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9600b5f0_25c94007",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-03-26T19:40:14Z",
+      "side": 1,
+      "message": "In case someone constructs a query-of-death, seems like it would be good to have the request-size metric (and I thought there was a metric just for raw qps?) logged immediately upon receipt of the request, rather than waiting until the latency and response-size metrics are ready as well.",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cc6b118_ad356bec",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-03-26T19:40:14Z",
+      "side": 1,
+      "message": "Seems like this should only be done on API endpoints that have an issue, rather than included in the base checks behind an if statement.",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47be27d0_28b2cc76",
         "filename": "appengine/monorail/api/monorail_servicer.py",
         "patchSetId": 2
@@ -82,6 +133,57 @@
     },
     {
       "key": {
+        "uuid": "cd77553c_2e933896",
+        "filename": "appengine/monorail/api/monorail_v2_api_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-03-26T19:40:14Z",
+      "side": 1,
+      "message": "Is there a reason to keep the \"magical top-level request object that knows everything\" model for APIv2? The Service objects which will be made available to the APIv2 Servicers don\u0027t take mr objects as arguments for the most part, they take project_id, issue_ids, etc. So why not move away from the monolithic-request-object model and continue to just pass around the initial input proto? I think that will make future changes much easier in the long run.",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdc4466c_d221413a",
+        "filename": "appengine/monorail/api/monorail_v2_api_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-03-26T19:40:14Z",
+      "side": 1,
+      "message": "Why are all of these parameters assumed to exist for all queries? The vast majority of them only make sense for searches; not for project admin or individual issue view pages. Doesn\u0027t seem to me that they should be assumed across the entire new API.",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57b812bf_3ba204bc",
+        "filename": "appengine/monorail/api/monorail_v2_api_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-03-26T19:40:14Z",
+      "side": 1,
+      "message": "Bits like this are a large part of why I dislike the monolithic-mr model, since this doesn\u0027t need to be here for whole huge classes of requests. Rather than being protected behind an if-statement, this should just be something that only happens to requests that go through the IssuesServicer.",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b84c2a6e_91aa8976",
         "filename": "appengine/monorail/api/monorail_v2_api_request.py",
         "patchSetId": 2
@@ -93,6 +195,23 @@
       "writtenOn": "2018-03-26T18:50:47Z",
       "side": 1,
       "message": "Nit: is can\u003d referring to the params below?",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92b7ba04_7c89cfd8",
+        "filename": "appengine/monorail/api/monorail_v2_api_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-03-26T19:40:14Z",
+      "side": 1,
+      "message": "Unused?",
       "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
