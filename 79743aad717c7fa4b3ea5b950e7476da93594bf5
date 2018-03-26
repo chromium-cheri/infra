@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "15620afc_573177c1",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-03-26T22:48:06Z",
+      "side": 1,
+      "message": "Would it be possible to clarify or define some guidelines of which layer of the call stack is responsible for doing sanity checks?\n\nEg. what level of validity should we check for at this Do* layer and what should we leave for the work_env layer?  Or do we always want to do a sanity check on everything passed into a function at every layer of the call stack and not make any assumptions?\n\nFor example, work_eng.GetIssueByLocalID (https://cs.chromium.org/chromium/infra/appengine/monorail/businesslogic/work_env.py?rcl\u003d10426f25c94fde0def3680574c1b42ba6adf7c71\u0026l\u003d379)\n\nis checking if project_id is None and local_id is None. if work_env.GetIssueByLocalID is going to be called somewhere in IssuesServicer, would we do an \n\nassert request.local_id \nassert request.project_name \n\nbefore calling GetIssueByLocalID?\n\nand if so, could we remove the sanity check in GetIssueByLocalID?  or do we still want to check it there?",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "746f6881_59f26f01",
         "filename": "appengine/monorail/api/monorail_servicer.py",
         "patchSetId": 2
