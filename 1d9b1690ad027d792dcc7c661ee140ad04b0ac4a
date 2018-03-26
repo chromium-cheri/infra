@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57b1a670_73dc7915",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-26T18:38:06Z",
+      "side": 1,
+      "message": "This would allow multiple rows for a given comment to relate to different approvals.  You could restrict it to each comment being in zero or one approvals by doing:\nPRIMARY KEY (comment_id),\nINDEX (approval_id),\nYou would not need the INDEX on comment_id since it would be primary key.  I don\u0027t know that we will query this table by approval ID, but it is OK to keep that.",
+      "revId": "1d9b1690ad027d792dcc7c661ee140ad04b0ac4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
