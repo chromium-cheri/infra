@@ -70,6 +70,30 @@
       "revId": "d27876b66d045a7ba9f296920cc9bcba44c6d1f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be390156_8ad7c391",
+        "filename": "tricium-dev.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T17:18:04Z",
+      "side": 1,
+      "message": "+1\n\nother services do not have such magical group values",
+      "parentUuid": "c80e1d84_7be6d37b",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "d27876b66d045a7ba9f296920cc9bcba44c6d1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
