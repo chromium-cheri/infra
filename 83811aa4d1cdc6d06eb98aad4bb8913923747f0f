@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f010aec9_6bb92f1e",
+        "filename": "appengine/findit/services/test/step_util_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T20:48:48Z",
+      "side": 1,
+      "message": "You mentioned assert_called_with today in meeting, you could do that here?",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "83811aa4d1cdc6d06eb98aad4bb8913923747f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57e12b29_8e85675a",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T20:48:48Z",
+      "side": 1,
+      "message": "nit: you could fit this in one line.",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "83811aa4d1cdc6d06eb98aad4bb8913923747f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8db241a3_759c1ab0",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T20:48:48Z",
+      "side": 1,
+      "message": "Mind explaining exponent here?",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "83811aa4d1cdc6d06eb98aad4bb8913923747f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c607830_6c3403af",
+        "filename": "appengine/findit/waterfall/test/build_util_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T20:48:48Z",
+      "side": 1,
+      "message": "Mind adding a testcase for the earliest build being upper_bound_build - 1 to check if you loop invariant is correct?",
+      "revId": "83811aa4d1cdc6d06eb98aad4bb8913923747f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
