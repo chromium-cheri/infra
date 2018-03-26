@@ -31,7 +31,7 @@ limitations under the License. */}}
           <tr>
             <td>Builder</td>
             <td>LUCI is Prod</td>
-            <td>Migration Status</td>
+            <td>Analysis Status</td>
     {{if $m.Tryjobs}}
             <td>Experiment percentage</td>
             <td>LUCI Correctness</td>
@@ -47,16 +47,16 @@ limitations under the License. */}}
             </td>
             <td>{{$b.LUCIIsProd}}</td>
             <td>
-              {{if ne $b.Migration.Status 0}}{{$b.Migration.Status}}{{end}}
+              {{if ne $b.Analysis.Status 0}}{{$b.Analysis.Status}}{{end}}
             </td>
             {{if $m.Tryjobs}}
             <td>{{$b.ExperimentPercentage}}%</td>
             <td>
         {{if $b.ShowScores}}
-              {{$b.Migration.Correctness | percent}}%
+              {{$b.Analysis.Correctness | percent}}%
         {{end}}
             </td>
-            <td>{{if $b.ShowScores}}{{$b.Migration.Speed | percent}}%{{end}}</td>
+            <td>{{if $b.ShowScores}}{{$b.Analysis.Speed | percent}}%{{end}}</td>
       {{end}}
           </tr>
     {{end}}

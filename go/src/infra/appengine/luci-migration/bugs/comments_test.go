@@ -55,7 +55,7 @@ func TestPostComment(t *testing.T) {
 				Project:  "chromium",
 				ID:       54,
 			},
-			Migration: storage.BuilderMigration{
+			Analysis: storage.BuilderMigration{
 				AnalysisTime: testclock.TestRecentTimeUTC,
 				Status:       storage.StatusLUCIWAI,
 				Correctness:  1.0,
@@ -84,14 +84,14 @@ For the latest status, see https://luci-migration.example.com/masters/tryserver.
 			})
 		})
 		Convey("Not WAI", func() {
-			builder.Migration.Status = storage.StatusLUCINotWAI
+			builder.Analysis.Status = storage.StatusLUCINotWAI
 			err := PostComment(c, ForwardingFactory(monorailServer), builder)
 			So(err, ShouldBeNil)
 			So(actualMonorailReq.Comment.Updates.Labels, ShouldResemble, []string{"-MigrationStatus-WAI"})
 		})
 
 		Convey("Migrated", func() {
-			builder.Migration.Status = storage.StatusMigrated
+			builder.Analysis.Status = storage.StatusMigrated
 			err := PostComment(c, ForwardingFactory(monorailServer), builder)
 			So(err, ShouldBeNil)
 			So(actualMonorailReq.Comment.Updates.Labels, ShouldResemble, []string{"MigrationStatus-WAI"})

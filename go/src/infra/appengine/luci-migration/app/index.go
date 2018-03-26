@@ -84,7 +84,7 @@ func indexPage(c context.Context) (*indexViewModel, error) {
 		}
 
 		m.TotalBuilderCount++
-		switch b.Migration.Status {
+		switch b.Analysis.Status {
 		case storage.StatusMigrated:
 			m.MigratedBuilderCount++
 			fallthrough

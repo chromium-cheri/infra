@@ -31,7 +31,7 @@ import (
 // For such lower level details, see BuilderMigrationDetails entity.
 type BuilderMigration struct {
 	AnalysisTime time.Time // when migrated was evaluated
-	Status       MigrationStatus
+	Status       AnalysisStatus
 	Correctness  float64 // 1 means correct. <1 means incorrect
 	Speed        float64 // 1 means as fast. <1 means slower. >1 means faster.
 	// 1 means no builds are infra failing only on LUCI; <1 means there are builds
@@ -39,36 +39,36 @@ type BuilderMigration struct {
 	InfraHealth float64
 }
 
-// MigrationStatus describes a status of a builder migration at the highest
+// AnalysisStatus describes a status of a builder analysis at the highest
 // level.
-type MigrationStatus int
+type AnalysisStatus int
 
 // Not using iota here because values are persisted in the datastore.
 const (
 	// StatusUnknown means the status is unknown.
 	// This is the initial state when a builder is registered and analysis
 	// pipeline did not run yet.
-	StatusUnknown MigrationStatus = 0
+	StatusUnknown AnalysisStatus = 0
 	// StatusLUCINotWAI means the LUCI builder is incorrect or slow.
-	StatusLUCINotWAI MigrationStatus = 1
+	StatusLUCINotWAI AnalysisStatus = 1
 	// StatusLUCIWAI means the LUCI builder is correct and fast enough.
-	StatusLUCIWAI MigrationStatus = 2
+	StatusLUCIWAI AnalysisStatus = 2
 	// StatusNoData means there was no data for basis of comparison on
 	// Buildbot and LUCI.
-	StatusNoData MigrationStatus = 3
+	StatusNoData AnalysisStatus = 3
 	// StatusLowConfidence means there was data to compare Buildbot and LUCI,
 	// but not enough to reach the minimum desired.
-	StatusLowConfidence MigrationStatus = 4
+	StatusLowConfidence AnalysisStatus = 4
 
 	// update String() when adding new values.
 
 	// StatusMigrated means the builder has transitioned to LUCI.
-	StatusMigrated MigrationStatus = 100
+	StatusMigrated AnalysisStatus = 100
 	// StatusMigrated must be the last one. Do not add new values after this.
 )
 
 // String returns a short human-consumable description of the status.
-func (s MigrationStatus) String() string {
+func (s AnalysisStatus) String() string {
 	switch s {
 	case StatusUnknown:
 		return "Unknown"

@@ -109,13 +109,13 @@ limitations under the License. */}}
       </form>
       {{if not $b.StatusKnown}}
       <div class="alert alert-info" role="alert" style="margin-top: 10px">
-        Migration status is unknown.
+        Analysis status is unknown.
         Perhaps this builder was not analyzed yet.
       </div>
       {{else}}
       <h2>Latest comparison</h2>
       <div class="status">
-        Status: <span class="label label-{{$b.StatusClassSuffix}}">{{$b.Builder.Migration.Status}}</span>
+        Status: <span class="label label-{{$b.StatusClassSuffix}}">{{$b.Builder.Analysis.Status}}</span>
         as of
         <span class="{{if $b.StatusOutdated}}outdated{{end}}">
           {{$b.StatusAge | durationString}} ago
@@ -123,13 +123,13 @@ limitations under the License. */}}
       </div>
       <div>
         LUCI Correctness:
-        {{$b.Builder.Migration.Correctness | percent}}%
+        {{$b.Builder.Analysis.Correctness | percent}}%
       </div>
       <div>
-        LUCI Speed: {{$b.Builder.Migration.Speed | percent}}%
+        LUCI Speed: {{$b.Builder.Analysis.Speed | percent}}%
       </div>
       <div>
-        LUCI Health: {{$b.Builder.Migration.InfraHealth | percent}}%
+        LUCI Health: {{$b.Builder.Analysis.InfraHealth | percent}}%
       </div>
 
       <h3>Why?</h3>
@@ -137,7 +137,7 @@ limitations under the License. */}}
       {{end}}
     {{else}}
       <div class="status">
-        Status: <span class="label label-{{$b.StatusClassSuffix}}">{{$b.Builder.Migration.Status}}</span>
+        Status: <span class="label label-{{$b.StatusClassSuffix}}">{{$b.Builder.Analysis.Status}}</span>
       </div>
     {{end}}
     </div>

@@ -40,8 +40,8 @@ var statusChangedTmpl = template.Must(template.New("").
 		},
 	}).
 	Parse(`
-Status changed to "{{.Builder.Migration.Status}}"
-{{- if not .Migrated}} (correctness {{.Builder.Migration.Correctness | percent}}, speed {{.Builder.Migration.Speed | percent}})
+Status changed to "{{.Builder.Analysis.Status}}"
+{{- if not .Migrated}} (correctness {{.Builder.Analysis.Correctness | percent}}, speed {{.Builder.Analysis.Speed | percent}})
 For the latest status, see https://{{.Hostname}}/masters/{{.Builder.ID.Master|pathEscape}}/builders/{{.Builder.ID.Builder|pathEscape}}
 {{end}}
 `))
@@ -50,7 +50,7 @@ For the latest status, see https://{{.Hostname}}/masters/{{.Builder.ID.Master|pa
 func PostComment(c context.Context, client ClientFactory, builder *storage.Builder) error {
 	// did we already post about this?
 	var lockKey string
-	if t := builder.Migration.AnalysisTime; !t.IsZero() {
+	if t := builder.Analysis.AnalysisTime; !t.IsZero() {
 		lockKey = fmt.Sprintf("comments-%q-%d", &builder.ID, t.Unix())
 		switch err := memcache.Add(c, memcache.NewItem(c, lockKey)); {
 		case err == memcache.ErrNotStored:
@@ -68,7 +68,7 @@ func PostComment(c context.Context, client ClientFactory, builder *storage.Build
 	tmplArgs := map[string]interface{}{
 		"Builder":  builder,
 		"Hostname": info.DefaultVersionHostname(c),
-		"Migrated": builder.Migration.Status == storage.StatusMigrated,
+		"Migrated": builder.Analysis.Status == storage.StatusMigrated,
 	}
 	contentBuf := &bytes.Buffer{}
 	if err := statusChangedTmpl.Execute(contentBuf, tmplArgs); err != nil {
@@ -76,7 +76,7 @@ func PostComment(c context.Context, client ClientFactory, builder *storage.Build
 	}
 
 	var label string
-	switch builder.Migration.Status {
+	switch builder.Analysis.Status {
 	case storage.StatusLUCIWAI, storage.StatusMigrated:
 		label = "MigrationStatus-WAI"
 	default:
@@ -84,7 +84,7 @@ func PostComment(c context.Context, client ClientFactory, builder *storage.Build
 	}
 
 	var status string
-	if builder.Migration.Status == storage.StatusMigrated {
+	if builder.Analysis.Status == storage.StatusMigrated {
 		status = monorail.StatusFixed
 	}
 

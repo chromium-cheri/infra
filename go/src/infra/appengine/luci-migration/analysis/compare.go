@@ -67,7 +67,7 @@ func (d *diff) RejectedCorrectnessGroups() int {
 }
 
 // compare compares Buildbot and LUCI builds within groups.
-func compare(groups []*group, minCorrectnessGroups int, currentStatus storage.MigrationStatus) *diff {
+func compare(groups []*group, minCorrectnessGroups int, currentStatus storage.AnalysisStatus) *diff {
 	comp := &diff{
 		BuilderMigration: storage.BuilderMigration{AnalysisTime: time.Now().UTC()},
 		TotalGroups:      len(groups),

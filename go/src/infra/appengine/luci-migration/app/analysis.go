@@ -46,7 +46,7 @@ func cronAnalyzeBuilders(c *router.Context) error {
 	var builders []*storage.Builder
 	q := datastore.NewQuery(storage.BuilderKind).
 		Eq("SchedulingType", config.SchedulingType_TRYJOBS).
-		Lt("Migration.Status", storage.StatusMigrated)
+		Lt("Analysis.Status", storage.StatusMigrated)
 	if err := datastore.GetAll(c.Context, q, &builders); err != nil {
 		return err
 	}
@@ -145,7 +145,7 @@ func handleAnalyzeBuilder(c *router.Context) error {
 		builder.ID.Builder,
 		"master."+builder.ID.Master,
 		master.LuciBucket,
-		builder.Migration.Status,
+		builder.Analysis.Status,
 	)
 	if err != nil {
 		return errors.Annotate(err, "analysis failed").Err()
@@ -165,10 +165,10 @@ func handleAnalyzeBuilder(c *router.Context) error {
 		switch err := datastore.Get(c, builder); {
 		case err != nil:
 			return err
-		case builder.Migration.Status >= storage.StatusMigrated:
+		case builder.Analysis.Status >= storage.StatusMigrated:
 			return nil
 		}
-		builder.Migration = *migration
+		builder.Analysis = *migration
 		migrationDetails := &storage.BuilderMigrationDetails{
 			Parent:      datastore.KeyForObj(c, builder),
 			TrustedHTML: detailsHTML,
@@ -188,7 +188,7 @@ func handleAnalyzeBuilder(c *router.Context) error {
 			}
 			builder.MostRecentNotification = storage.Notification{
 				Time:     now,
-				Status:   builder.Migration.Status,
+				Status:   builder.Analysis.Status,
 				TaskName: task.Name,
 			}
 		}
@@ -207,7 +207,7 @@ func shouldNotify(builder *storage.Builder, now time.Time) bool {
 	notif := builder.MostRecentNotification
 	if notif.Time.IsZero() {
 		// a notification was never sent
-		switch builder.Migration.Status {
+		switch builder.Analysis.Status {
 		case storage.StatusNoData, storage.StatusLowConfidence, storage.StatusLUCINotWAI:
 			return false // nothing to notify about
 		default:
@@ -220,7 +220,7 @@ func shouldNotify(builder *storage.Builder, now time.Time) bool {
 		return false // too soon
 	}
 
-	return notif.Status != builder.Migration.Status // status changed
+	return notif.Status != builder.Analysis.Status // status changed
 }
 
 // handleNotifyOnBuilderChange posts a comment on a Monorail bug

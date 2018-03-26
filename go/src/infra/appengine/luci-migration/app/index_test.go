@@ -73,14 +73,14 @@ func TestIndex(t *testing.T) {
 						Master:  "tryserver.chromium.linux",
 						Builder: "linux_chromium_asan_rel_ng",
 					},
-					Migration: storage.BuilderMigration{Status: storage.StatusLUCINotWAI},
+					Analysis: storage.BuilderMigration{Status: storage.StatusLUCINotWAI},
 				},
 				&storage.Builder{
 					ID: storage.BuilderID{
 						Master:  "tryserver.chromium.linux",
 						Builder: "linux_chromium_rel_ng",
 					},
-					Migration: storage.BuilderMigration{Status: storage.StatusMigrated},
+					Analysis: storage.BuilderMigration{Status: storage.StatusMigrated},
 				},
 
 				&storage.Builder{
@@ -88,14 +88,14 @@ func TestIndex(t *testing.T) {
 						Master:  "tryserver.chromium.mac",
 						Builder: "mac_chromium_asan_rel_ng",
 					},
-					Migration: storage.BuilderMigration{Status: storage.StatusLUCIWAI},
+					Analysis: storage.BuilderMigration{Status: storage.StatusLUCIWAI},
 				},
 				&storage.Builder{
 					ID: storage.BuilderID{
 						Master:  "tryserver.chromium.mac",
 						Builder: "mac_chromium_rel_ng",
 					},
-					Migration: storage.BuilderMigration{Status: storage.StatusMigrated},
+					Analysis: storage.BuilderMigration{Status: storage.StatusMigrated},
 				},
 			)
 			So(err, ShouldBeNil)
@@ -131,14 +131,14 @@ func TestIndex(t *testing.T) {
 						Master:  "tryserver.chromium.linux",
 						Builder: "linux_chromium_asan_rel_ng",
 					},
-					Migration: storage.BuilderMigration{Status: storage.StatusLUCINotWAI},
+					Analysis: storage.BuilderMigration{Status: storage.StatusLUCINotWAI},
 				},
 				&storage.Builder{
 					ID: storage.BuilderID{
 						Master:  "internal.tryserver.chromium.linux",
 						Builder: "linux_chromium_asan_rel_ng",
 					},
-					Migration: storage.BuilderMigration{Status: storage.StatusLUCINotWAI},
+					Analysis: storage.BuilderMigration{Status: storage.StatusLUCINotWAI},
 				},
 			)
 			So(err, ShouldBeNil)
@@ -167,14 +167,14 @@ func TestIndex(t *testing.T) {
 						Master:  "tryserver.chromium.linux",
 						Builder: "linux_chromium_asan_rel_ng",
 					},
-					Migration: storage.BuilderMigration{Status: storage.StatusLUCINotWAI},
+					Analysis: storage.BuilderMigration{Status: storage.StatusLUCINotWAI},
 				},
 				&storage.Builder{
 					ID: storage.BuilderID{
 						Master:  "internal.tryserver.chromium.linux",
 						Builder: "linux_chromium_asan_rel_ng",
 					},
-					Migration: storage.BuilderMigration{Status: storage.StatusLUCINotWAI},
+					Analysis: storage.BuilderMigration{Status: storage.StatusLUCINotWAI},
 				},
 			)
 			So(err, ShouldBeNil)

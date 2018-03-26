@@ -72,7 +72,7 @@ func (d *Builders) Discover(c context.Context, master *config.Master) error {
 
 		q := storage.BuilderMasterFilter(c, nil, master.Name)
 		err := datastore.RunBatch(c, 32, q, func(b *storage.Builder) error {
-			if !toRegister.Del(b.ID.Builder) && b.Migration.Status < storage.StatusMigrated {
+			if !toRegister.Del(b.ID.Builder) && b.Analysis.Status < storage.StatusMigrated {
 				// The Buildbot builder no longer exists. Perhaps it was migrated!
 				dsWork("mark as migrated", b.ID.Builder, func() error {
 					return d.markMigrated(c, b)
@@ -94,7 +94,7 @@ func (d *Builders) Discover(c context.Context, master *config.Master) error {
 }
 
 func (d *Builders) markMigrated(c context.Context, builder *storage.Builder) error {
-	builder.Migration = storage.BuilderMigration{
+	builder.Analysis = storage.BuilderMigration{
 		Status: storage.StatusMigrated,
 	}
 	if err := bugs.PostComment(c, d.Monorail, builder); err != nil {
@@ -108,7 +108,7 @@ func (d *Builders) markMigrated(c context.Context, builder *storage.Builder) err
 			return err
 		}
 
-		builder.Migration = storage.BuilderMigration{
+		builder.Analysis = storage.BuilderMigration{
 			Status:       storage.StatusMigrated,
 			AnalysisTime: clock.Now(c),
 		}

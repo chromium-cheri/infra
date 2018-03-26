@@ -88,7 +88,7 @@ func masterPage(c context.Context, master *config.Master) (*masterViewModel, err
 	err := datastore.Run(c, q, func(b *storage.Builder) {
 		model.Builders = append(model.Builders, masterBuilderViewModel{
 			Builder:    b,
-			ShowScores: b.Migration.Status != storage.StatusUnknown && b.Migration.Status != storage.StatusNoData,
+			ShowScores: b.Analysis.Status != storage.StatusUnknown && b.Analysis.Status != storage.StatusNoData,
 		})
 	})
 
@@ -96,9 +96,9 @@ func masterPage(c context.Context, master *config.Master) (*masterViewModel, err
 		a := model.Builders[i]
 		b := model.Builders[j]
 		switch {
-		case a.Migration.Status < b.Migration.Status:
+		case a.Analysis.Status < b.Analysis.Status:
 			return true
-		case a.Migration.Status > b.Migration.Status:
+		case a.Analysis.Status > b.Analysis.Status:
 			return false
 		default:
 			return a.ID.Builder < b.ID.Builder

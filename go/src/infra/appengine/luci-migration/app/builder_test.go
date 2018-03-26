@@ -84,8 +84,8 @@ func TestBuilder(t *testing.T) {
 		})
 		Convey("status known, but no BuilderMigrationDetails", func() {
 			err := datastore.Put(c, &storage.Builder{
-				ID:        id,
-				Migration: storage.BuilderMigration{Status: storage.StatusLUCINotWAI},
+				ID:       id,
+				Analysis: storage.BuilderMigration{Status: storage.StatusLUCINotWAI},
 			})
 			So(err, ShouldBeNil)
 
@@ -102,7 +102,7 @@ func TestBuilder(t *testing.T) {
 					Project:  "chromium",
 					ID:       54,
 				},
-				Migration: storage.BuilderMigration{
+				Analysis: storage.BuilderMigration{
 					AnalysisTime: clock.Now(c).UTC().Add(-time.Hour),
 					Status:       storage.StatusLUCINotWAI,
 					Correctness:  0.9,

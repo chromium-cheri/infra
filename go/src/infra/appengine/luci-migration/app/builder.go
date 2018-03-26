@@ -143,10 +143,10 @@ func builderPage(c context.Context, id storage.BuilderID) (*builderViewModel, er
 		return nil, err
 	}
 
-	mig := model.Builder.Migration
+	mig := model.Builder.Analysis
 	model.StatusKnown = mig.Status != storage.StatusUnknown && model.Details != ""
-	model.StatusClassSuffix = migrationStatusLabelClassSuffix(mig.Status)
-	model.StatusAge = clock.Now(c).Sub(model.Builder.Migration.AnalysisTime)
+	model.StatusClassSuffix = analysisStatusLabelClassSuffix(mig.Status)
+	model.StatusAge = clock.Now(c).Sub(model.Builder.Analysis.AnalysisTime)
 	model.TryBuilder = model.Builder.SchedulingType == config.SchedulingType_TRYJOBS
 	model.StatusOutdated = model.TryBuilder && mig.Status != storage.StatusMigrated && model.StatusAge > 24*time.Hour
 	model.ExperimentLevel = model.Builder.ExperimentPercentage / 10
@@ -278,9 +278,9 @@ func updateBuilder(c *router.Context, builder *storage.Builder) error {
 	return nil
 }
 
-// migrationStatusLabelClassSuffix returns a Bootstrap label class suffix for a
-// migration status.
-func migrationStatusLabelClassSuffix(s storage.MigrationStatus) string {
+// analysisStatusLabelClassSuffix returns a Bootstrap label class suffix for an
+// analysis status.
+func analysisStatusLabelClassSuffix(s storage.AnalysisStatus) string {
 	switch s {
 	case storage.StatusLUCINotWAI:
 		return "danger"

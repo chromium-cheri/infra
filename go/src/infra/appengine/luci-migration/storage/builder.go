@@ -54,7 +54,7 @@ type Builder struct {
 	IssueID                 IssueID
 	IssueDescriptionVersion int
 
-	Migration BuilderMigration
+	Analysis BuilderMigration
 
 	ExperimentPercentage int
 
@@ -82,7 +82,7 @@ type BuilderChange struct {
 // Notification contains info about a notification sent about a status change.
 type Notification struct {
 	Time     time.Time // zero, if never sent
-	Status   MigrationStatus
+	Status   AnalysisStatus
 	TaskName string
 }
 

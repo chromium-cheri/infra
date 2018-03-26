@@ -66,7 +66,7 @@ func TestMaster(t *testing.T) {
 					Builder: "linux_chromium_asan_rel_ng",
 				},
 				Kind: storage.BuilderKind,
-				Migration: storage.BuilderMigration{
+				Analysis: storage.BuilderMigration{
 					Status:      storage.StatusLUCINotWAI,
 					Correctness: 0.9,
 					Speed:       1.1,
@@ -78,7 +78,7 @@ func TestMaster(t *testing.T) {
 					Builder: "linux_chromium_rel_ng",
 				},
 				Kind: storage.BuilderKind,
-				Migration: storage.BuilderMigration{
+				Analysis: storage.BuilderMigration{
 					Status:      storage.StatusMigrated,
 					Correctness: 1,
 					Speed:       1,

@@ -58,7 +58,7 @@ type Tryjobs struct {
 
 // Analyze compares buildbot and LUCI tryjobs.
 // Logs details of inconsistencies.
-func (t *Tryjobs) Analyze(c context.Context, builder, buildbotBucket, luciBucket string, currentStatus storage.MigrationStatus) (
+func (t *Tryjobs) Analyze(c context.Context, builder, buildbotBucket, luciBucket string, currentStatus storage.AnalysisStatus) (
 	result *storage.BuilderMigration, detailsHTML string, err error) {
 
 	comp, err := t.analyze(c, builder, buildbotBucket, luciBucket, currentStatus)
@@ -98,7 +98,7 @@ func (t *Tryjobs) logDiff(c context.Context, d *diff) {
 	logGroups("false success", d.FalseSuccesses)
 }
 
-func (t *Tryjobs) analyze(c context.Context, builder, buildbotBucket, luciBucket string, currentStatus storage.MigrationStatus) (*diff, error) {
+func (t *Tryjobs) analyze(c context.Context, builder, buildbotBucket, luciBucket string, currentStatus storage.AnalysisStatus) (*diff, error) {
 	logging.Infof(c, "analyzing builder %q on %q and %q", builder, buildbotBucket, luciBucket)
 
 	f := fetcher{
