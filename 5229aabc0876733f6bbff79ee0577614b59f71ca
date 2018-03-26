@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "a05bb608_17a37cec",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T21:06:47Z",
+      "side": 1,
+      "message": "The code will still raise the KeyError if attempt_ts not exists though.",
+      "parentUuid": "5f677f04_5e79f686",
+      "range": {
+        "startLine": 45,
+        "startChar": 25,
+        "endLine": 45,
+        "endChar": 55
+      },
+      "revId": "5229aabc0876733f6bbff79ee0577614b59f71ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "842b4599_d8352720",
         "filename": "appengine/findit/services/flake_detection/test/detect_flakes_test.py",
         "patchSetId": 8
