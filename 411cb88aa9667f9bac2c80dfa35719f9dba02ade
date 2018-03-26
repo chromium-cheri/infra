@@ -653,6 +653,24 @@
     },
     {
       "key": {
+        "uuid": "f7e48ff5_16ce4657",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-26T22:27:10Z",
+      "side": 1,
+      "message": "FWIW, this is actual the go official and community-wide recommendation. Welcome to go :)",
+      "parentUuid": "edfaf20c_9007df24",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba4125d2_bc018ae3",
         "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
         "patchSetId": 2
