@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "b2502aff_97570b21",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T19:04:36Z",
+      "side": 1,
+      "message": "flake?",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d535645_600429cb",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T19:04:36Z",
+      "side": 1,
+      "message": "cq-flakes",
+      "range": {
+        "startLine": 33,
+        "startChar": 23,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f785a7d1_0dec547e",
+        "filename": "appengine/findit/dispatch.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T19:04:36Z",
+      "side": 1,
+      "message": "flake",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46bff4c0_aa24d8b8",
         "filename": "appengine/findit/handlers/detect_flakes.py",
         "patchSetId": 5
@@ -49,6 +118,98 @@
     },
     {
       "key": {
+        "uuid": "32b378e7_7b5964f4",
+        "filename": "appengine/findit/handlers/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T19:04:36Z",
+      "side": 1,
+      "message": "Will deferred tasks include the task queue http header? Please double check.\n\nhttps://cs.chromium.org/chromium/infra/appengine/findit/gae_libs/handlers/base_handler.py?q\u003dX-AppEngine-QueueName",
+      "range": {
+        "startLine": 16,
+        "startChar": 21,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e8ae6b1_5582378b",
+        "filename": "appengine/findit/handlers/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T19:04:36Z",
+      "side": 1,
+      "message": "Is it possible to specify the target (module/service name in module-cq-backend.yaml) to run the deferred task on?\n\nThat will help to make it easier to check the log during debugging. And if so, should the api endpoint be added to that module/service?",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08b78972_6de5b28a",
+        "filename": "appengine/findit/handlers/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T19:04:36Z",
+      "side": 1,
+      "message": "Why not run detect_flakes.QueryAndStoreFlakes directly? How do we separate the work (query, analysis to detect flakes, bug filing, etc) between this cron job and the deferred task?",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71fba388_0d06c436",
+        "filename": "appengine/findit/module-cq-backend.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T19:04:36Z",
+      "side": 1,
+      "message": "flake-detection-backend\n\nWe\u0027d better not limit this module to just CQ flakes. In the long run, it\u0027s better to make it the only service to detect all types of flakes and everywhere (CQ or Waterfall CI, etc).",
+      "range": {
+        "startLine": 2,
+        "startChar": 8,
+        "endLine": 2,
+        "endChar": 18
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ac4ea34_e07ba989",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 5
@@ -89,6 +250,76 @@
         "startChar": 0,
         "endLine": 20,
         "endChar": 4
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be604457_fc6ee54f",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T19:04:36Z",
+      "side": 1,
+      "message": "The query itself needs reviewing as well. A separate CL sgtm.\n\nEven as placeholder, to make the code works without error if deployed before the actual query is landed, it\u0027s better to make the query return an empty list.",
+      "parentUuid": "9330a8a2_c6e5f586",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc31a91e_7846dcfc",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T19:04:36Z",
+      "side": 1,
+      "message": "Fine for hardcoded now, but it could be retrieved from appengine api as well.\n\nhttps://cs.chromium.org/chromium/infra/appengine/findit/gae_libs/appengine_util.py?q\u003dget_application_id",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d36dc84_10ff182d",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T19:04:36Z",
+      "side": 1,
+      "message": "time_util.py has similar function DatetimeFromString? Add the new format there?",
+      "range": {
+        "startLine": 48,
+        "startChar": 14,
+        "endLine": 50,
+        "endChar": 32
       },
       "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
