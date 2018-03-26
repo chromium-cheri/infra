@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c8221c20_fc06a631",
+        "filename": "appengine/findit/handlers/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T17:55:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46bff4c0_aa24d8b8",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 18
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ac4ea34_e07ba989",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-22T20:21:18Z",
       "side": 1,
       "message": "is this final? or is it supposed to be some template or something?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9330a8a2_c6e5f586",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T17:55:34Z",
+      "side": 1,
+      "message": "I might put the actual query content in this cl, although it\u0027s incredibly long \u0026 doesn\u0027t add much to the review.",
+      "parentUuid": "1ac4ea34_e07ba989",
       "range": {
         "startLine": 18,
         "startChar": 0,
