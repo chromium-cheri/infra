@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3e9ff48d_9d1347e8",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-03-26T21:46:06Z",
+      "side": 1,
+      "message": "After discussion, changed topwords.txt to be written with the trainer.",
+      "parentUuid": "4ff729ea_ec4c1d55",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "076d07cb_a6ad3ebe",
         "filename": "appengine/monorail/features/componentpredict.py",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f29bf2d8_f28dae04",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-03-26T21:46:06Z",
+      "side": 1,
+      "message": "It is only called the first time the request is made.",
+      "parentUuid": "076d07cb_a6ad3ebe",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7717f6fc_90c77f45",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-03-26T21:46:06Z",
+      "side": 1,
+      "message": "It does sort of get condensed, but I\u0027ll change it to length!",
+      "parentUuid": "9d6c6540_9995b587",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b37ba602_ff87df8e",
         "filename": "appengine/monorail/features/componentpredict.py",
         "patchSetId": 10
@@ -64,6 +118,24 @@
       "writtenOn": "2018-03-22T22:57:04Z",
       "side": 1,
       "message": "As an addition to Sean\u0027s comment above, if possible it looks like it\u0027d be preferable to fetch this when the server starts up, not during the first request to this endpoint.",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "665e25b2_b8f4295c",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-03-26T21:46:06Z",
+      "side": 1,
+      "message": "Yeah, I was thinking the same thing, but I was having trouble figuring out a good way to do that. Do you have any recommendations on the right way to go about that?",
+      "parentUuid": "b37ba602_ff87df8e",
       "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "7269689f_cd58d245",
+        "filename": "appengine/monorail/services/ml_helpers.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-03-26T21:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d867c70_64da83e4",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41cacf6c_e2b90d40",
         "filename": "appengine/monorail/services/test/ml_helpers_test.py",
         "patchSetId": 10
@@ -107,6 +203,24 @@
       "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb29f232_3eb0ef9c",
+        "filename": "appengine/monorail/services/test/ml_helpers_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-03-26T21:46:06Z",
+      "side": 1,
+      "message": "There are now!",
+      "parentUuid": "41cacf6c_e2b90d40",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "3bdfc88d_7f509f6d",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-03-26T21:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43b25039_d7f4d630",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fb61062_28f9f744",
         "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
         "patchSetId": 10
@@ -141,6 +273,24 @@
       "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acf520ea_bbfb87dd",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-03-26T21:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fb61062_28f9f744",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +311,24 @@
     },
     {
       "key": {
+        "uuid": "e635b1f9_1f6b1447",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-03-26T21:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "028ef6a3_aa54904c",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bab318f4_cb552f29",
         "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
         "patchSetId": 10
@@ -175,6 +343,24 @@
       "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba5ffc19_e105bc21",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-03-26T21:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bab318f4_cb552f29",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -195,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "2255f185_62079770",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-03-26T21:46:06Z",
+      "side": 1,
+      "message": "After discussion, now storing the file with the model",
+      "parentUuid": "bdebceb7_4e3fdf33",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "254a2049_348d7465",
         "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
         "patchSetId": 10
@@ -209,6 +413,24 @@
       "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8acd2ee8_8397e5b0",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-03-26T21:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "254a2049_348d7465",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +451,24 @@
     },
     {
       "key": {
+        "uuid": "a43a415e_9f92f69d",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-03-26T21:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9578f709_10bedac2",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8bf25fd_8db07ff8",
         "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
         "patchSetId": 10
@@ -243,6 +483,24 @@
       "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0587434_e41f0cb0",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-03-26T21:46:06Z",
+      "side": 1,
+      "message": "Topwords.txt generation doesn\u0027t take a very long time so it\u0027s probably fine to do it this way",
+      "parentUuid": "b8bf25fd_8db07ff8",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -263,6 +521,24 @@
     },
     {
       "key": {
+        "uuid": "4c960a43_fa4fe440",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-03-26T21:46:06Z",
+      "side": 1,
+      "message": "Split turns the content (a string) into a list of words",
+      "parentUuid": "8b362f5d_25230ff8",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "091acffc_32f336c5",
         "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
         "patchSetId": 10
@@ -280,6 +556,24 @@
     },
     {
       "key": {
+        "uuid": "7f03f1db_187167d4",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-03-26T21:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "091acffc_32f336c5",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bc26a60_f4a1041e",
         "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
         "patchSetId": 10
@@ -294,6 +588,24 @@
       "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a77f86d_b88f7d45",
+        "filename": "appengine/monorail/tools/ml/trainer/top_words.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1252250
+      },
+      "writtenOn": "2018-03-26T21:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bc26a60_f4a1041e",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
