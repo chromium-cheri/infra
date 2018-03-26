@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb33de0e_f4bda590",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T18:45:42Z",
+      "side": 1,
+      "message": "once this happens, this builder no longer returned in L50, so if someone accidentally closes the bug, they essentially stop analysis forever.\n\nwe might want to distinguish different ways of marking a builder is migrated, i.e. \"bug is closed\" and \"builder is deleted\". \n\nWDYT about\n- add a boolean field meaning \"skip analysis\"\n- use it instead of Status in L49\n- set it to true if builder was deleted.\n- set it true if builder remained \"Status\u003dMigrated\" for X time",
+      "revId": "11017c83302579d2c9c8faba180d6de8319b4cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
