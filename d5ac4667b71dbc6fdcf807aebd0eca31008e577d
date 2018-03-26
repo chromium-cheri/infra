@@ -22,6 +22,30 @@
       "revId": "d5ac4667b71dbc6fdcf807aebd0eca31008e577d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e8ce6b5_696e492f",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-03-26T23:56:11Z",
+      "side": 1,
+      "message": "Humm this is really weird. lgtm to not crash but we need to get someone who\u0027s familiar with this code to take a look to understand what the source of this problem could be.",
+      "parentUuid": "ce55c652_57f36611",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 13
+      },
+      "revId": "d5ac4667b71dbc6fdcf807aebd0eca31008e577d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
