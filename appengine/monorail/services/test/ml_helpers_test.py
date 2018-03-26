@@ -12,15 +12,39 @@ NUM_WORD_HASHES = 5
 
 class MLHelpersTest(unittest.TestCase):
 
-  def testHashFeatures(self):
-    hashes = ml_helpers._HashFeatures(tuple(), NUM_WORD_HASHES)
+  def testSpamHashFeatures(self):
+    hashes = ml_helpers._SpamHashFeatures(tuple(), NUM_WORD_HASHES)
     self.assertEquals([0, 0, 0, 0, 0], hashes)
 
-    hashes = ml_helpers._HashFeatures(('', ''), NUM_WORD_HASHES)
+    hashes = ml_helpers._SpamHashFeatures(('', ''), NUM_WORD_HASHES)
     self.assertEquals([1.0, 0, 0, 0, 0], hashes)
 
-    hashes = ml_helpers._HashFeatures(('abc', 'abc def'), NUM_WORD_HASHES)
+    hashes = ml_helpers._SpamHashFeatures(('abc', 'abc def'), NUM_WORD_HASHES)
     self.assertEquals([0, 0, 2/3, 0, 1/3], hashes)
+
+  def testComponentFeatures(self):
+    top_words = {'cat': 0, 'dog': 1, 'bunny': 2, 'chinchilla': 3, 'hamster': 4}
+    num_features = len(top_words)
+
+    features = ml_helpers._ComponentFeatures(['cat dog is not bunny'
+                                              ' chinchilla hamster'],
+                                             num_features,
+                                             top_words)
+    self.assertEquals([1, 1, 1, 1, 1], features)
+
+    features = ml_helpers._ComponentFeatures(['none of these are features'],
+                                             num_features,
+                                             top_words)
+    self.assertEquals([0, 0, 0, 0, 0], features)
+
+    features = ml_helpers._ComponentFeatures(['do hamsters look like a'
+                                             ' chinchilla'],
+                                             num_features,
+                                             top_words)
+    self.assertEquals([0, 0, 0, 1, 0], features)
+
+    features = ml_helpers._ComponentFeatures([''], num_features, top_words)
+    self.assertEquals([0, 0, 0, 0, 0], features)
 
   def testGenerateFeaturesRaw(self):
     features = ml_helpers.GenerateFeaturesRaw(
