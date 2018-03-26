@@ -39,7 +39,8 @@ func TestBuilderMasterFilter(t *testing.T) {
 					Master:  "tryserver.chromium.linux",
 					Builder: "linux_chromium_rel_ng",
 				},
-				Analysis: BuilderMigration{Status: StatusMigrated},
+				LUCIIsProd: true,
+				Analysis:   BuilderMigration{Status: StatusLUCIWAI},
 			},
 			&Builder{
 				ID: BuilderID{
@@ -54,7 +55,8 @@ func TestBuilderMasterFilter(t *testing.T) {
 					Master:  "tryserver.chromium.mac",
 					Builder: "mac_chromium_rel_ng",
 				},
-				Analysis: BuilderMigration{Status: StatusMigrated},
+				LUCIIsProd: true,
+				Analysis:   BuilderMigration{Status: StatusLUCIWAI},
 			},
 		)
 		So(err, ShouldBeNil)

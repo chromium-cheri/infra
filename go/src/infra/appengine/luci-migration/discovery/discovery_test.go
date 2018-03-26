@@ -62,9 +62,10 @@ func TestDiscovery(t *testing.T) {
 			IssueID: storage.IssueID{Hostname: "monorail-prod.appspot.com", Project: "chromium", ID: 55},
 		}
 		migratedBuilder := &storage.Builder{
-			ID:       bid("tryserver.chromium.linux", "migrated"),
-			IssueID:  storage.IssueID{Hostname: "monorail-prod.appspot.com", Project: "chromium", ID: 60},
-			Analysis: storage.BuilderMigration{Status: storage.StatusMigrated},
+			ID:         bid("tryserver.chromium.linux", "migrated"),
+			IssueID:    storage.IssueID{Hostname: "monorail-prod.appspot.com", Project: "chromium", ID: 60},
+			LUCIIsProd: true,
+			Analysis:   storage.BuilderMigration{Status: storage.StatusLUCIWAI},
 		}
 		err := datastore.Put(c, chromiumRelNg, deletedBuilder, migratedBuilder)
 		So(err, ShouldBeNil)
@@ -118,7 +119,6 @@ func TestDiscovery(t *testing.T) {
 		So(bugReqs[0].Issue.Summary, ShouldEqual, "Migrate \"linux_chromium_asan_rel_ng\" to LUCI")
 		So(commentReqs, ShouldHaveLength, 1)
 		So(commentReqs[0].Issue, ShouldResemble, &monorail.IssueRef{ProjectId: "chromium", IssueId: 55})
-		So(commentReqs[0].Comment.Updates.Status, ShouldEqual, monorail.StatusFixed)
 
 		// Verify linux_chromium_asan_rel_ng was discovered.
 		chromiumAsanRelNg := &storage.Builder{

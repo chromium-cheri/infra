@@ -61,10 +61,6 @@ const (
 	StatusLowConfidence AnalysisStatus = 4
 
 	// update String() when adding new values.
-
-	// StatusMigrated means the builder has transitioned to LUCI.
-	StatusMigrated AnalysisStatus = 100
-	// StatusMigrated must be the last one. Do not add new values after this.
 )
 
 // String returns a short human-consumable description of the status.
@@ -84,9 +80,6 @@ func (s AnalysisStatus) String() string {
 
 	case StatusLowConfidence:
 		return "Low confidence"
-
-	case StatusMigrated:
-		return "Migrated"
 
 	default:
 		panic(fmt.Errorf("invalid migration status %d", s))

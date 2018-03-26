@@ -40,9 +40,10 @@ var statusChangedTmpl = template.Must(template.New("").
 		},
 	}).
 	Parse(`
-Status changed to "{{.Builder.Analysis.Status}}"
-{{- if not .Migrated}} (correctness {{.Builder.Analysis.Correctness | percent}}, speed {{.Builder.Analysis.Speed | percent}})
+Status changed to
+{{- if not .Migrated}} "{{.Builder.Analysis.Status}}" (correctness {{.Builder.Analysis.Correctness | percent}}, speed {{.Builder.Analysis.Speed | percent}})
 For the latest status, see https://{{.Hostname}}/masters/{{.Builder.ID.Master|pathEscape}}/builders/{{.Builder.ID.Builder|pathEscape}}
+{{- else}} "Migrated"
 {{end}}
 `))
 
@@ -68,7 +69,7 @@ func PostComment(c context.Context, client ClientFactory, builder *storage.Build
 	tmplArgs := map[string]interface{}{
 		"Builder":  builder,
 		"Hostname": info.DefaultVersionHostname(c),
-		"Migrated": builder.Analysis.Status == storage.StatusMigrated,
+		"Migrated": builder.LUCIIsProd,
 	}
 	contentBuf := &bytes.Buffer{}
 	if err := statusChangedTmpl.Execute(contentBuf, tmplArgs); err != nil {
@@ -77,16 +78,13 @@ func PostComment(c context.Context, client ClientFactory, builder *storage.Build
 
 	var label string
 	switch builder.Analysis.Status {
-	case storage.StatusLUCIWAI, storage.StatusMigrated:
+	case storage.StatusLUCIWAI:
 		label = "MigrationStatus-WAI"
 	default:
 		label = "-MigrationStatus-WAI"
 	}
 
 	var status string
-	if builder.Analysis.Status == storage.StatusMigrated {
-		status = monorail.StatusFixed
-	}
 
 	req := &monorail.InsertCommentRequest{
 		Issue: &monorail.IssueRef{

@@ -91,11 +91,10 @@ For the latest status, see https://luci-migration.example.com/masters/tryserver.
 		})
 
 		Convey("Migrated", func() {
-			builder.Analysis.Status = storage.StatusMigrated
+			builder.LUCIIsProd = true
 			err := PostComment(c, ForwardingFactory(monorailServer), builder)
 			So(err, ShouldBeNil)
 			So(actualMonorailReq.Comment.Updates.Labels, ShouldResemble, []string{"MigrationStatus-WAI"})
-			So(actualMonorailReq.Comment.Updates.Status, ShouldEqual, monorail.StatusFixed)
 			So(actualMonorailReq.Comment.Content, ShouldEqual, `Status changed to "Migrated"`)
 		})
 

@@ -144,11 +144,11 @@ func builderPage(c context.Context, id storage.BuilderID) (*builderViewModel, er
 	}
 
 	mig := model.Builder.Analysis
-	model.StatusKnown = mig.Status != storage.StatusUnknown && model.Details != ""
+	model.StatusKnown = (mig.Status != storage.StatusUnknown && model.Details != "") || model.Builder.LUCIIsProd
 	model.StatusClassSuffix = analysisStatusLabelClassSuffix(mig.Status)
 	model.StatusAge = clock.Now(c).Sub(model.Builder.Analysis.AnalysisTime)
 	model.TryBuilder = model.Builder.SchedulingType == config.SchedulingType_TRYJOBS
-	model.StatusOutdated = model.TryBuilder && mig.Status != storage.StatusMigrated && model.StatusAge > 24*time.Hour
+	model.StatusOutdated = model.TryBuilder && model.StatusAge > 24*time.Hour
 	model.ExperimentLevel = model.Builder.ExperimentPercentage / 10
 	return model, nil
 }
@@ -284,7 +284,7 @@ func analysisStatusLabelClassSuffix(s storage.AnalysisStatus) string {
 	switch s {
 	case storage.StatusLUCINotWAI:
 		return "danger"
-	case storage.StatusMigrated, storage.StatusLUCIWAI:
+	case storage.StatusLUCIWAI:
 		return "success"
 	default:
 		return "default"

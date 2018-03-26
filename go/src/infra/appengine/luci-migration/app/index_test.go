@@ -80,7 +80,8 @@ func TestIndex(t *testing.T) {
 						Master:  "tryserver.chromium.linux",
 						Builder: "linux_chromium_rel_ng",
 					},
-					Analysis: storage.BuilderMigration{Status: storage.StatusMigrated},
+					LUCIIsProd: true,
+					Analysis:   storage.BuilderMigration{Status: storage.StatusLUCIWAI},
 				},
 
 				&storage.Builder{
@@ -95,7 +96,8 @@ func TestIndex(t *testing.T) {
 						Master:  "tryserver.chromium.mac",
 						Builder: "mac_chromium_rel_ng",
 					},
-					Analysis: storage.BuilderMigration{Status: storage.StatusMigrated},
+					LUCIIsProd: true,
+					Analysis:   storage.BuilderMigration{Status: storage.StatusLUCIWAI},
 				},
 			)
 			So(err, ShouldBeNil)

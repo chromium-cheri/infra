@@ -45,8 +45,7 @@ const analysisTaskQueue = "analyze-builders"
 func cronAnalyzeBuilders(c *router.Context) error {
 	var builders []*storage.Builder
 	q := datastore.NewQuery(storage.BuilderKind).
-		Eq("SchedulingType", config.SchedulingType_TRYJOBS).
-		Lt("Analysis.Status", storage.StatusMigrated)
+		Eq("SchedulingType", config.SchedulingType_TRYJOBS)
 	if err := datastore.GetAll(c.Context, q, &builders); err != nil {
 		return err
 	}
@@ -165,7 +164,7 @@ func handleAnalyzeBuilder(c *router.Context) error {
 		switch err := datastore.Get(c, builder); {
 		case err != nil:
 			return err
-		case builder.Analysis.Status >= storage.StatusMigrated:
+		case builder.LUCIIsProd:
 			return nil
 		}
 		builder.Analysis = *migration

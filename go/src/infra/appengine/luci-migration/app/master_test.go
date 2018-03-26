@@ -77,9 +77,10 @@ func TestMaster(t *testing.T) {
 					Master:  "tryserver.chromium.linux",
 					Builder: "linux_chromium_rel_ng",
 				},
-				Kind: storage.BuilderKind,
+				Kind:       storage.BuilderKind,
+				LUCIIsProd: true,
 				Analysis: storage.BuilderMigration{
-					Status:      storage.StatusMigrated,
+					Status:      storage.StatusLUCIWAI,
 					Correctness: 1,
 					Speed:       1,
 				},

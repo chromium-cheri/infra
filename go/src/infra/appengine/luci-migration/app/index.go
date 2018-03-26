@@ -84,11 +84,11 @@ func indexPage(c context.Context) (*indexViewModel, error) {
 		}
 
 		m.TotalBuilderCount++
-		switch b.Analysis.Status {
-		case storage.StatusMigrated:
+		switch {
+		case b.LUCIIsProd:
 			m.MigratedBuilderCount++
 			fallthrough
-		case storage.StatusLUCIWAI:
+		case b.Analysis.Status == storage.StatusLUCIWAI:
 			m.WAIBuilderCount++
 		}
 	})
