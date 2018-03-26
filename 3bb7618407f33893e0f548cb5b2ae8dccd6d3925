@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f10a0b6a_6e6e1bc5",
+        "filename": "appengine/findit/waterfall/flake/confidence.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-26T23:06:28Z",
+      "side": 1,
+      "message": "nit: \u003c 1?",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 15
+      },
+      "revId": "3bb7618407f33893e0f548cb5b2ae8dccd6d3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "005a6754_b86cfbfd",
+        "filename": "appengine/findit/waterfall/flake/confidence.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-26T23:06:28Z",
+      "side": 1,
+      "message": "how about make this _MINIMUM_REQUIRED_DATA_POINTS \u003d 5 at the top of the file?",
+      "range": {
+        "startLine": 48,
+        "startChar": 19,
+        "endLine": 48,
+        "endChar": 20
+      },
+      "revId": "3bb7618407f33893e0f548cb5b2ae8dccd6d3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76a93bce_db248311",
+        "filename": "appengine/findit/waterfall/flake/confidence.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-26T23:06:28Z",
+      "side": 1,
+      "message": "nit: unnecessary parens?",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "3bb7618407f33893e0f548cb5b2ae8dccd6d3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7904225_8673b350",
+        "filename": "appengine/findit/waterfall/flake/confidence.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-26T23:06:28Z",
+      "side": 1,
+      "message": "add a comment for what this new split index represents",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 32
+      },
+      "revId": "3bb7618407f33893e0f548cb5b2ae8dccd6d3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
