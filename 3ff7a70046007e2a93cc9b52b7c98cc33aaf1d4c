@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "7efc1fe4_9171fc64",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T19:51:55Z",
+      "side": 1,
+      "message": "multiple flakes are detected",
+      "parentUuid": "b2502aff_97570b21",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63438065_f124ad23",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T19:51:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d535645_600429cb",
+      "range": {
+        "startLine": 33,
+        "startChar": 23,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f785a7d1_0dec547e",
         "filename": "appengine/findit/dispatch.yaml",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2018-03-26T19:04:36Z",
       "side": 1,
       "message": "flake",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7b1d4be_06ee2f4a",
+        "filename": "appengine/findit/dispatch.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T19:51:55Z",
+      "side": 1,
+      "message": "see comments in cron.yaml",
+      "parentUuid": "f785a7d1_0dec547e",
       "range": {
         "startLine": 23,
         "startChar": 12,
@@ -141,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "da04f3e9_ff34a921",
+        "filename": "appengine/findit/handlers/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T19:51:55Z",
+      "side": 1,
+      "message": "Yes, deferred is just a wrapper around taskqueue.\n\nReference search \"def defer\" \nhttps://cloud.google.com/appengine/docs/standard/python/refdocs/modules/google/appengine/ext/deferred/deferred",
+      "parentUuid": "32b378e7_7b5964f4",
+      "range": {
+        "startLine": 16,
+        "startChar": 21,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e8ae6b1_5582378b",
         "filename": "appengine/findit/handlers/detect_flakes.py",
         "patchSetId": 5
@@ -187,6 +283,54 @@
     },
     {
       "key": {
+        "uuid": "cb1ff5fb_5256cc8f",
+        "filename": "appengine/findit/handlers/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T19:51:55Z",
+      "side": 1,
+      "message": "I think cronjobs have a time limit (10 minutes), but if I wrap up the call it\u0027s put on the taskqueue without a time limit. I don\u0027t think it should matter too much. I could take the deferred part out for this CL and just leave it to the cron job. I don\u0027t think we\u0027ll ever go over the time limit.",
+      "parentUuid": "08b78972_6de5b28a",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2750cc33_ff45796d",
+        "filename": "appengine/findit/handlers/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T19:51:55Z",
+      "side": 1,
+      "message": "The call to defer takes some arguments with it that allow \u0027_target\u0027 to be specified as well as _queue.",
+      "parentUuid": "3e8ae6b1_5582378b",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71fba388_0d06c436",
         "filename": "appengine/findit/module-cq-backend.yaml",
         "patchSetId": 5
@@ -207,6 +351,30 @@
       "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1603fed3_92a40e84",
+        "filename": "appengine/findit/module-cq-backend.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T19:51:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71fba388_0d06c436",
+      "range": {
+        "startLine": 2,
+        "startChar": 8,
+        "endLine": 2,
+        "endChar": 18
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -281,6 +449,30 @@
     },
     {
       "key": {
+        "uuid": "c161ad86_d01107ff",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T19:51:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be604457_fc6ee54f",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc31a91e_7846dcfc",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 5
@@ -304,6 +496,30 @@
     },
     {
       "key": {
+        "uuid": "4dadd65d_f4ef21f8",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T19:51:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc31a91e_7846dcfc",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d36dc84_10ff182d",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 5
@@ -324,6 +540,30 @@
       "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7fddc1c_d813a9fa",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-03-26T19:51:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d36dc84_10ff182d",
+      "range": {
+        "startLine": 48,
+        "startChar": 14,
+        "endLine": 50,
+        "endChar": 32
+      },
+      "revId": "3ff7a70046007e2a93cc9b52b7c98cc33aaf1d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
