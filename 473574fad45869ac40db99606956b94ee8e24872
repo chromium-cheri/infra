@@ -68,6 +68,29 @@
       "revId": "473574fad45869ac40db99606956b94ee8e24872",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "936c88c9_0a062fc9",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-26T16:59:23Z",
+      "side": 1,
+      "message": "seems only this branch has a return?",
+      "range": {
+        "startLine": 195,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 16
+      },
+      "revId": "473574fad45869ac40db99606956b94ee8e24872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
