@@ -22,6 +22,30 @@
       "revId": "d27876b66d045a7ba9f296920cc9bcba44c6d1f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2859fe73_2a605c37",
+        "filename": "tricium-dev.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-03-26T17:11:07Z",
+      "side": 1,
+      "message": "I think that would also work. For chrome-infra-auth, the difference between \"*\" and \"all\" is that \"*\" only includes non-anonymous users, and \"all\" includes service accounts and anonymous users?\n\nThis field is supposed to be used to filter CLs based on the CL author, and (I think) the CL author is generally not anonymous, and for bots and service accounts, it\u0027s not very useful to have robot comments, so I think \"*\" seems reasonable.\n\nAlso, in practice, currently, Tricium checks specifically for \"*\" as a special value, and just turns off filtering if whitelisted_group is \"*\".",
+      "parentUuid": "c80e1d84_7be6d37b",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "d27876b66d045a7ba9f296920cc9bcba44c6d1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
