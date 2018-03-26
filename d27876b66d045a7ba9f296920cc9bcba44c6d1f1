@@ -118,6 +118,30 @@
       "revId": "d27876b66d045a7ba9f296920cc9bcba44c6d1f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "104c1772_c976bae6",
+        "filename": "tricium-dev.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T17:25:01Z",
+      "side": 1,
+      "message": "i guess my question is, why does the code do if it is \"\"?",
+      "parentUuid": "728550df_a5557d05",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "d27876b66d045a7ba9f296920cc9bcba44c6d1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
