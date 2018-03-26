@@ -42,6 +42,46 @@
     },
     {
       "key": {
+        "uuid": "ee457956_8b21401d",
+        "filename": "go/src/infra/appengine/trove/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T21:58:01Z",
+      "side": 1,
+      "message": "go generate ./api/testresults\n\nwhy not \n\n  go generate ./...",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19b5fa58_30b06834",
+        "filename": "go/src/infra/appengine/trove/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T21:58:01Z",
+      "side": 1,
+      "message": "why is this needed? this looks like a very dangerous lever to me and I am not sure why it is needed",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1204c8b1_70f1d945",
         "filename": "go/src/infra/appengine/trove/Makefile",
         "patchSetId": 2
@@ -82,6 +122,29 @@
     },
     {
       "key": {
+        "uuid": "3f54617f_65a7d989",
+        "filename": "go/src/infra/appengine/trove/api/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T21:58:01Z",
+      "side": 1,
+      "message": "does the app do a lot of computation? i.e. why not F1",
+      "range": {
+        "startLine": 5,
+        "startChar": 16,
+        "endLine": 5,
+        "endChar": 18
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b1e425c_23043315",
         "filename": "go/src/infra/appengine/trove/api/app.yaml",
         "patchSetId": 2
@@ -116,6 +179,24 @@
     },
     {
       "key": {
+        "uuid": "91c14976_fb06393d",
+        "filename": "go/src/infra/appengine/trove/api/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T21:58:01Z",
+      "side": 1,
+      "message": "no, please use https://godoc.org/github.com/luci/luci-go/grpc/grpcmon\nprobably in a form of a TODO in this CL",
+      "parentUuid": "eba82829_574d4c6b",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6105018f_d59c46f1",
         "filename": "go/src/infra/appengine/trove/api/main.go",
         "patchSetId": 2
@@ -127,6 +208,24 @@
       "writtenOn": "2018-03-26T21:19:14Z",
       "side": 1,
       "message": "I\u0027d move these to a separate file, since there will be more api implementations? Although can do later.",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95b8818e_17792f89",
+        "filename": "go/src/infra/appengine/trove/api/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T21:58:01Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "6105018f_d59c46f1",
       "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -156,6 +255,30 @@
     },
     {
       "key": {
+        "uuid": "cf9ce622_1a563720",
+        "filename": "go/src/infra/appengine/trove/api/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T21:58:01Z",
+      "side": 1,
+      "message": "FWIW, if you like such logging and would like to have it in all methods, please use a service decorator with a prelude\n\nhttps://godoc.org/github.com/luci/luci-go/grpc/cmd/svcdec\n\nexample: https://chromium.googlesource.com/infra/luci/luci-go/+/1acf8c3ab44f3fb83a41ecd5db2cc8e9290efc31/cipd/appengine/impl/cas/acled.go#35\n\nyou will probably want it for auth anyway",
+      "parentUuid": "e81f304b_1493c49a",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b28ac8ee_36c63351",
         "filename": "go/src/infra/appengine/trove/api/main.go",
         "patchSetId": 2
@@ -167,6 +290,47 @@
       "writtenOn": "2018-03-26T21:26:09Z",
       "side": 1,
       "message": "Similar to above, does the luci/server/router automatically instrument itself with tsmon? If not, these will need to be instrumented too, alongside the pRPC endpoints.",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33b4ba0e_e08be8b4",
+        "filename": "go/src/infra/appengine/trove/api/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T21:58:01Z",
+      "side": 1,
+      "message": "since this is an initial CL, perhaps a TODO would be sufficient?",
+      "parentUuid": "b28ac8ee_36c63351",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5427271_f4acf2ff",
+        "filename": "go/src/infra/appengine/trove/api/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T21:58:01Z",
+      "side": 1,
+      "message": "nit: inline?",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 2
+      },
       "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -207,6 +371,46 @@
     },
     {
       "key": {
+        "uuid": "fb073c3e_702fe5c9",
+        "filename": "go/src/infra/appengine/trove/api/schema.ddl",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T21:58:01Z",
+      "side": 1,
+      "message": "mix of spaces and tabs",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e47c2133_2a21c500",
+        "filename": "go/src/infra/appengine/trove/api/schema.ddl",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T21:58:01Z",
+      "side": 1,
+      "message": "i am not sure this field should be here.\n\ndoes the schema have to be in the initial CL? in the project review, there was some feedback that trove probably shouldn\u0027t fetch swarming task info directly. This schema does not seem to reflect that feedback, and neither does the design doc.\n\ncould you maybe update the design doc and exclude schema for now? this CL is not longer a skeleton",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 16
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fad170a_f4d1a7cf",
         "filename": "go/src/infra/appengine/trove/api/testresults/api.pb.go",
         "patchSetId": 2
@@ -221,6 +425,29 @@
       "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9746b35d_ff3cf957",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T21:58:01Z",
+      "side": 1,
+      "message": "same here. I does not seems that project review feedback was ignored, specifically it was suggested that trode does not have a knowledge of swarming, but instead it accepts an isolate hash and any information that it needs about task. Then same API can be used for tests results on dev machines.\n\nat any rate, such discussion doesn\u0027t look like it should be an \"Initial CL\"",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -275,6 +502,29 @@
       "writtenOn": "2018-03-26T21:26:09Z",
       "side": 1,
       "message": "nit: empty lines in this file",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7f1335f_d7a956d6",
+        "filename": "go/src/infra/appengine/trove/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-26T21:58:01Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 3,
+        "startChar": 16,
+        "endLine": 3,
+        "endChar": 18
+      },
       "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
