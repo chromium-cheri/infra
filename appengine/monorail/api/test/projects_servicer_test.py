@@ -10,8 +10,11 @@ import unittest
 import mox
 
 from api import projects_servicer
-from api.proto import projects_pb2
-
+from api import monorail_v2_api_request
+from api.api_proto import projects_pb2
+from components.prpc import context
+from components.prpc import server
+from framework import authdata
 from testing import fake
 from services import service_manager
 
@@ -27,33 +30,69 @@ class ProjectsServicerTest(unittest.TestCase):
         user=fake.UserService(),
         project=fake.ProjectService(),
         features=fake.FeaturesService())
-    self.project = self.services.project.TestAddProject('proj', project_id=987)
-    self.user = self.services.user.TestAddUser('to_pass_tests', 0L)
-    self.services.features.TestAddHotlist(
-        name='dontcare', summary='', owner_ids=[0L])
-    self.projects_svcr = projects_servicer.ProjectsServicer()
+    self.project = self.services.project.TestAddProject('proj', project_id=789)
+    self.user = self.services.user.TestAddUser('owner@example.com', 111L)
+    self.projects_svcr = projects_servicer.ProjectsServicer(self.services, None)
+    self.context = context.ServicerContext()
+    self.context.set_code(server.StatusCode.OK)
 
   def tearDown(self):
     self.mox.UnsetStubs()
     self.mox.ResetAll()
 
-  def testListProjects_Normal(self):
+  def testListProjects(self):
+    """API call to ListProjects() can reach Do* method."""
+    request = projects_pb2.ListProjectsRequest()
+    # pylint: disable=unexpected-keyword-arg
+    response = self.projects_svcr.ListProjects(
+        request, self.context,
+        auth=authdata.AuthData(user_id=111L, email='owner@example.com'))
+    self.assertEqual(server.StatusCode.OK, self.context.code)
+    self.assertEqual(2, len(response.projects))
+
+  def testDoListProjects_Normal(self):
     """We can get a list of all projects on the site."""
-    req = projects_pb2.ListProjectsRequest()
-    context = None
-    ret = self.projects_svcr.ListProjects(req, context)
-    self.assertEqual(2, len(ret.projects))
+    request = projects_pb2.ListProjectsRequest()
+    mr = monorail_v2_api_request.MonorailV2APIRequest(
+        self.cnxn, request, self.services,
+        auth=authdata.AuthData(user_id=111L, email='owner@example.com'))
+    response = self.projects_svcr.DoListProjects(mr, request)
+    self.assertEqual(2, len(response.projects))
 
-  def testUpdateProjectConfiguredLabels_Normal(self):
+  def testUpdateProjectConfiguredLabels(self):
+    """API call to UpdateProjectConfiguredLabels can reach Do* method."""
+    request = projects_pb2.UpdateProjectConfiguredLabelsRequest(project='proj')
+    # pylint: disable=unexpected-keyword-arg
+    response = self.projects_svcr.UpdateProjectConfiguredLabels(
+        request, self.context,
+        auth=authdata.AuthData(user_id=111L, email='owner@example.com'))
+    self.assertEqual(server.StatusCode.OK, self.context.code)
+    self.assertEqual(4, len(response.labels))
+
+  def testDoUpdateProjectConfiguredLabels_Normal(self):
     """We can replace all label definitions in a project."""
-    req = projects_pb2.UpdateProjectConfiguredLabelsRequest(project='proj')
-    context = None
-    ret = self.projects_svcr.UpdateProjectConfiguredLabels(req, context)
-    self.assertEqual(4, len(ret.labels))
+    request = projects_pb2.UpdateProjectConfiguredLabelsRequest(project='proj')
+    mr = monorail_v2_api_request.MonorailV2APIRequest(
+        self.cnxn, request, self.services,
+        auth=authdata.AuthData(user_id=111L, email='owner@example.com'))
+    response = self.projects_svcr.DoUpdateProjectConfiguredLabels(mr, request)
+    self.assertEqual(4, len(response.labels))
 
-  def testPatchProjectConfiguredLabels_Normal(self):
+  def testPatchProjectConfiguredLabels(self):
+    """API call PatchProjectConfiguredLabels can reach Do* method."""
+    request = projects_pb2.PatchProjectConfiguredLabelsRequest(project='proj')
+    # pylint: disable=unexpected-keyword-arg
+    response = self.projects_svcr.PatchProjectConfiguredLabels(
+        request, self.context,
+        auth=authdata.AuthData(user_id=111L, email='owner@example.com'))
+    self.assertEqual(server.StatusCode.OK, self.context.code)
+    self.assertEqual(4, len(response.labels))
+
+  def testDoPatchProjectConfiguredLabels_Normal(self):
     """We can modify label definitions in a project."""
-    req = projects_pb2.PatchProjectConfiguredLabelsRequest(project='proj')
-    context = None
-    ret = self.projects_svcr.PatchProjectConfiguredLabels(req, context)
-    self.assertEqual(4, len(ret.labels))
+    request = projects_pb2.PatchProjectConfiguredLabelsRequest(project='proj')
+    mr = monorail_v2_api_request.MonorailV2APIRequest(
+        self.cnxn, request, self.services,
+        auth=authdata.AuthData(user_id=111L, email='owner@example.com'))
+    response = self.projects_svcr.DoPatchProjectConfiguredLabels(mr, request)
+    self.assertEqual(4, len(response.labels))

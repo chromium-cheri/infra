@@ -3,28 +3,37 @@
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
 
-from api.proto import issues_pb2
-from api.proto import issues_prpc_pb2
+from api import monorail_servicer
+from api.api_proto import issues_pb2
+from api.api_proto import issues_prpc_pb2
 
 
-class IssuesServicer(object):
+class IssuesServicer(monorail_servicer.MonorailServicer):
   """Handle API requests related to Issue objects.
   """
 
   DESCRIPTION = issues_prpc_pb2.IssuesServiceDescription
 
-  def CreateIssue(self, request, _context):
+  @monorail_servicer.monorail_v2_api_method()
+  def CreateIssue(self, mr, request):
+    return self.DoCreateIssue(mr, request)
+
+  def DoCreateIssue(self, _mr, request):
     assert isinstance(request, issues_pb2.CreateIssueRequest)
     assert request.project_name
     assert request.issue
-    ret = issues_pb2.Issue()
-    ret.CopyFrom(request.issue)
-    return ret
+    response = issues_pb2.Issue()
+    response.CopyFrom(request.issue)
+    return response
 
-  def DeleteIssueComment(self, request, _context):
+  @monorail_servicer.monorail_v2_api_method()
+  def DeleteIssueComment(self, mr, request):
+    return self.DoDeleteIssueComment(mr, request)
+
+  def DoDeleteIssueComment(self, _mr, request):
     assert isinstance(request, issues_pb2.DeleteIssueCommentRequest)
     assert request.project_name
     assert request.local_id
     assert request.comment_id
-    ret = issues_pb2.Comment(deleted=True)
-    return ret
+    response = issues_pb2.Comment(deleted=True)
+    return response

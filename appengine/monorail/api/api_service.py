@@ -24,11 +24,17 @@
 # You can use the API Explorer here: https://bugs.chromium.org/rpcexplorer
 
 
+from api import issues_servicer
+from api import projects_servicer
 from api import users_servicer
 from components import prpc
+from framework import ratelimiter
 
 
-def RegisterApiHandlers(registry):
+def RegisterApiHandlers(registry, services):
+  rate_limiter = ratelimiter.ApiRateLimiter()
   server = prpc.Server()
-  server.add_service(users_servicer.UsersServicer())
+  server.add_service(issues_servicer.IssuesServicer(services, rate_limiter))
+  server.add_service(projects_servicer.ProjectsServicer(services, rate_limiter))
+  server.add_service(users_servicer.UsersServicer(services, rate_limiter))
   registry.routes.extend(server.get_routes())
