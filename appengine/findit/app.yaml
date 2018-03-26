@@ -11,6 +11,7 @@ automatic_scaling:
 
 builtins:
   - remote_api: on
+  - deferred: on
 
 handlers:
 # Static resources.
@@ -69,6 +70,11 @@ handlers:
 - url: /.*
   script: main.default_web_application
   secure: always
+
+# Deferred tasks.
+- url: /_ah/queue/deferred
+    script: google.appengine.ext.deferred.deferred.application
+    login: admin
 
 includes:
 - first_party/gae_ts_mon  # handles /internal/cron/ts_mon/send

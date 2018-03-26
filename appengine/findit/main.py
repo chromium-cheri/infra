@@ -21,6 +21,7 @@ from handlers import check_trybot_mapping
 from handlers import collect_tree_closures
 from handlers import config
 from handlers import culprit
+from handlers import detect_flakes
 from handlers import failure_log
 from handlers import help_triage
 from handlers import home
@@ -131,3 +132,10 @@ waterfall_backend_web_pages_handler_mappings = [
 waterfall_backend_web_application = webapp2.WSGIApplication(
     waterfall_backend_web_pages_handler_mappings, debug=False)
 gae_ts_mon.initialize(waterfall_backend_web_application)
+
+# "cq-backend" module.
+cq_backend_web_pages_handler_mappings = [('/cq/cron/detect-flakes',
+                                          detect_flakes.DetectFlakes)]
+cq_backend_web_application = webapp2.WSGIApplication(
+    cq_backend_web_pages_handler_mappings, debug=False)
+gae_ts_mon.initialize(cq_backend_web_application)
