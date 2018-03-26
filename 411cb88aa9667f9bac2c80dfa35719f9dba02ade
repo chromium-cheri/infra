@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1204c8b1_70f1d945",
+        "filename": "go/src/infra/appengine/trove/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-03-26T21:19:14Z",
+      "side": 1,
+      "message": "Only problem I see with this name is I am unsure if this is the staging or development instance? Our convention is \u003cproject\u003e-test or -staging, so maybe this is fine? Just a thought.",
+      "range": {
+        "startLine": 27,
+        "startChar": 80,
+        "endLine": 27,
+        "endChar": 90
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6105018f_d59c46f1",
+        "filename": "go/src/infra/appengine/trove/api/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-03-26T21:19:14Z",
+      "side": 1,
+      "message": "I\u0027d move these to a separate file, since there will be more api implementations? Although can do later.",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "890f13a2_058a7345",
+        "filename": "go/src/infra/appengine/trove/api/schema.ddl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-03-26T21:19:14Z",
+      "side": 1,
+      "message": "Is this schema final? At a glance I feel like some things should be changed here, e.g. Actual should be an array of an enum or something.",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54bd1358_79ff4d11",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2018-03-26T21:19:14Z",
+      "side": 1,
+      "message": "This doesn\u0027t have step info, is that supposed to be here?",
+      "range": {
+        "startLine": 27,
+        "startChar": 51,
+        "endLine": 27,
+        "endChar": 55
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
