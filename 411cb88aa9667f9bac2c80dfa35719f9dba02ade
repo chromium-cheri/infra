@@ -65,6 +65,70 @@
     },
     {
       "key": {
+        "uuid": "d86d8e7c_d7700c74",
+        "filename": "go/src/infra/appengine/trove/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-26T22:17:13Z",
+      "side": 1,
+      "message": "+1 for `go generate ./...`",
+      "parentUuid": "ee457956_8b21401d",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70c84cbe_21043fa9",
+        "filename": "go/src/infra/appengine/trove/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-26T22:17:13Z",
+      "side": 1,
+      "message": "./...\n\n`...` means \u0027the entire GOPATH\u0027",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74f485b1_66b93409",
+        "filename": "go/src/infra/appengine/trove/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-26T22:17:13Z",
+      "side": 1,
+      "message": "`gofmt ./...`",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19b5fa58_30b06834",
         "filename": "go/src/infra/appengine/trove/Makefile",
         "patchSetId": 2
@@ -279,6 +343,30 @@
     },
     {
       "key": {
+        "uuid": "83403b79_c75cee5a",
+        "filename": "go/src/infra/appengine/trove/api/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-26T22:17:13Z",
+      "side": 1,
+      "message": "However, I would point out that which-thing-is-called is also very obvious from the appengine logs (since the service/method are both in the URL)",
+      "parentUuid": "cf9ce622_1a563720",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b28ac8ee_36c63351",
         "filename": "go/src/infra/appengine/trove/api/main.go",
         "patchSetId": 2
@@ -308,6 +396,47 @@
       "side": 1,
       "message": "since this is an initial CL, perhaps a TODO would be sufficient?",
       "parentUuid": "b28ac8ee_36c63351",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2e41dae_21b27e87",
+        "filename": "go/src/infra/appengine/trove/api/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-26T22:17:13Z",
+      "side": 1,
+      "message": "I think this is covered by _ah/health (see next comment)?",
+      "parentUuid": "33b4ba0e_e08be8b4",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2efbedf2_4b33d816",
+        "filename": "go/src/infra/appengine/trove/api/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-26T22:17:13Z",
+      "side": 1,
+      "message": "how is this different from https://cloud.google.com/appengine/docs/flexible/go/how-instances-are-managed ?",
+      "range": {
+        "startLine": 72,
+        "startChar": 9,
+        "endLine": 72,
+        "endChar": 23
+      },
       "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -428,6 +557,47 @@
     },
     {
       "key": {
+        "uuid": "84cbd3d9_d1fb6ae7",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-26T22:17:13Z",
+      "side": 1,
+      "message": "*shrug* I actually like it because it means that when you compile it, you get the same thing that everyone else does, and it means you don\u0027t need anything except for `go` to get compilation to work (i.e. you don\u0027t need protoc/parsergen/whatever-other-tool-the-author-felt-like-using)",
+      "parentUuid": "4fad170a_f4d1a7cf",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba4125d2_bc018ae3",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-26T22:17:13Z",
+      "side": 1,
+      "message": "*confuse* I thought that we were going to have a request which simply designated the isolate hashes, instead of having trove collect from individual builds?",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9746b35d_ff3cf957",
         "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
         "patchSetId": 2
@@ -474,6 +644,29 @@
     },
     {
       "key": {
+        "uuid": "630a181d_ee29a15c",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-26T22:17:13Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary if we\u0027re just requesting that results be picked up directly from isolate?\n\nIn any event, buildbucket, swarming and/or step info should just be informal metadata (e.g. key/value pairs), not in the proto structure, I don\u0027t think.",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "619dff4e_5f8cb748",
         "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
         "patchSetId": 2
@@ -485,6 +678,24 @@
       "writtenOn": "2018-03-26T21:26:09Z",
       "side": 1,
       "message": "Is the current best practice to include an \"errors\" field in response protos, or not? I can\u0027t keep track.",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78743396_85ad405a",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-26T22:17:13Z",
+      "side": 1,
+      "message": "I would expect so, especially if the input is idempotent",
+      "parentUuid": "619dff4e_5f8cb748",
       "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -542,6 +753,24 @@
       "writtenOn": "2018-03-26T21:26:09Z",
       "side": 1,
       "message": "Do we want /elements, /images/ and /bower_components to all be under a /static prefix?",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f70ad80_28484137",
+        "filename": "go/src/infra/appengine/trove/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-26T22:17:13Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "55510fcc_079c5ec8",
       "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
