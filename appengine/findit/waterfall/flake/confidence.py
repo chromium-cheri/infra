@@ -5,6 +5,19 @@
 from perf_dashboard import find_step
 
 
+def _ExtendListBothSides(values, diff):
+  """
+  Returns a new list that fits the length requirements. Extends values already
+  present in the list to lengthen on both sides (favors prepending).
+  """
+  if diff <= 0:
+    return values
+
+  prepend_values = [values[0] for _ in range(0, diff / 2 + diff % 2)]
+  append_values = [values[-1] for _ in range(0, diff / 2)]
+  return prepend_values + values + append_values
+
+
 def _Steppiness(data_points, index_picker, split_index_value):
   """Calculates and returns the steppiness of the data points.
 
@@ -30,8 +43,13 @@ def _Steppiness(data_points, index_picker, split_index_value):
     values = padding + map(abs, values)
     split_index += len(padding)
 
-  if len(values) < 5:  # Without enough data, the result is unreliable.
-    return 0
+  # If the data isn't long enough, pad the edges with continuation of existing
+  # data.
+  if len(values) < 5:
+    diff = (5 - len(values))
+    # Extend the list and adjust the split_index.
+    values = _ExtendListBothSides(values, diff)
+    split_index +=  diff / 2 + 1
 
   return find_step.Steppiness(values, split_index)
 
