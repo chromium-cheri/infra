@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b29a3b1_25ce852d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T23:02:31Z",
+      "side": 1,
+      "message": "this needs updating as it is removed for now.",
+      "range": {
+        "startLine": 14,
+        "startChar": 12,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "1b7e4a2b7a6709bf096e83792545dac03a47862d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d634d4f_96918cdf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T23:02:31Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 18,
+        "startChar": 52,
+        "endLine": 18,
+        "endChar": 60
+      },
+      "revId": "1b7e4a2b7a6709bf096e83792545dac03a47862d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "015097de_a7828886",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T23:02:31Z",
+      "side": 1,
+      "message": "This is fine if we move this into a taskqueue task. For now, it seems better to pass the flake directly.",
+      "range": {
+        "startLine": 99,
+        "startChar": 58,
+        "endLine": 99,
+        "endChar": 77
+      },
+      "revId": "1b7e4a2b7a6709bf096e83792545dac03a47862d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ee7d44b_cb3de157",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T23:02:31Z",
+      "side": 1,
+      "message": "How many flakes (any estimation) do we expect to deal with? Will we be able to handle all of them within 10 minutes?\n\nIf not, this could be addressed in a follow-up CL.",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 57
+      },
+      "revId": "1b7e4a2b7a6709bf096e83792545dac03a47862d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
