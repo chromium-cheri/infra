@@ -371,6 +371,7 @@ func TestPoll(t *testing.T) {
 			api := &mockPollRestAPI{}
 			lastChangeTs := tc.Now().UTC()
 			// Fill up with a change in project with no whitelist.
+			// No whitelist means no filtering; all CLs will be analyzed.
 			rev := "abcdefg"
 			changeID := "project~branch~Ideadc0de"
 			file := "README.md"
@@ -397,8 +398,8 @@ func TestPoll(t *testing.T) {
 				So(ds.Get(ctx, p), ShouldBeNil)
 				So(lastChangeTs.Equal(p.LastPoll), ShouldBeTrue)
 			})
-			Convey("Does not enqueue analyze requests", func() {
-				So(len(tq.GetTestable(ctx).GetScheduledTasks()[common.AnalyzeQueue]), ShouldEqual, 0)
+			Convey("Enqueues analyze requests", func() {
+				So(len(tq.GetTestable(ctx).GetScheduledTasks()[common.AnalyzeQueue]), ShouldEqual, 1)
 			})
 		})
 

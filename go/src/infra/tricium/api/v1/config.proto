@@ -151,7 +151,7 @@ message GerritDetails {
   // Whitelisted groups.
   //
   // The owner of a change will be checked for membership of a whitelisted
-  // group. An asterisk entry means all groups are whitelisted.
+  // group. Omitting this field means that all groups are whitelisted.
   //
   // Group names must be known to the Chrome infra auth service,
   // https://chrome-infra-auth.appspot.com. Contact a Chromium trooper
