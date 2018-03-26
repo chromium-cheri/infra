@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffccce20_2159d270",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-26T15:45:21Z",
+      "side": 1,
+      "message": "This seems incorrect -- it should be the test target name (~\u003d binary name without file extension like \".exe\"). Please fix this.\n\nhttps://findit-for-me.appspot.com/waterfall/flake?key\u003dag9zfmZpbmRpdC1mb3ItbWVysQILEhdNYXN0ZXJGbGFrZUFuYWx5c2lzUm9vdCL6AWNocm9taXVtLm1lbW9yeS9MaW51eCBDaHJvbWl1bSBPUyBBU2FuIExTYW4gVGVzdHMgKDEpLzI2Njk1L211c19icm93c2VyX3Rlc3RzL1FuSnZkM05sY2tOc2IzTmxUV0Z1WVdkbGNsZHBkR2hFYjNkdWJHOWhaSE5DY205M2MyVnlWR1Z6ZEM5Q2NtOTNjMlZ5UTJ4dmMyVk5ZVzVoWjJWeVYybDBhRVJ2ZDI1c2IyRmtjMEp5YjNkelpYSlVaWE4wTGxSbGMzUlhhWFJvUkc5M2JteHZZV1J6Um5KdmJVUnBabVpsY21WdWRGQnliMlpwYkdWekx6QT0MCxITTWFzdGVyRmxha2VBbmFseXNpcxgBDA",
+      "range": {
+        "startLine": 9,
+        "startChar": 89,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "822dc3be40b955ffab77ca81f119ba67c6115ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
