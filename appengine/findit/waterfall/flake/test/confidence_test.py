@@ -11,6 +11,18 @@ from waterfall.test import wf_testcase
 
 class ConfidenceTest(wf_testcase.WaterfallTestCase):
 
+  def testExtendListBothSides(self):
+    values = [1, 2, 3]
+    diff = 2
+    self.assertEqual([1, 1, 2, 3, 3],
+                     confidence._ExtendListBothSides(values, diff))
+
+  def testExtendListBothSidesWithNoDIff(self):
+    values = [1, 2, 3]
+    diff = 0
+    self.assertEqual(values,
+                     confidence._ExtendListBothSides(values, diff))
+
   @mock.patch.object(confidence.find_step, 'Steppiness')
   def testSplitIndexNotExists(self, mocked_steppiness):
     data_points = [
@@ -19,7 +31,7 @@ class ConfidenceTest(wf_testcase.WaterfallTestCase):
     ]
     self.assertRaises(AssertionError, confidence._Steppiness, data_points,
                       lambda x: x.build_number, 90)
-    self.assertFalse(mocked_steppiness.called)
+    mocked_steppiness.assert_called_once()
 
   @mock.patch.object(confidence.find_step, 'Steppiness')
   def testNotEnoughData(self, mocked_steppiness):
@@ -27,10 +39,11 @@ class ConfidenceTest(wf_testcase.WaterfallTestCase):
         DataPoint(build_number=99, pass_rate=0.95),
         DataPoint(build_number=100, pass_rate=0.9),
     ]
+    mocked_steppiness.side_effect = [1]
     steppiness = confidence._Steppiness(data_points, lambda x: x.build_number,
                                         100)
-    self.assertEqual(0, steppiness)
-    self.assertFalse(mocked_steppiness.called)
+    self.assertEqual(1, steppiness)
+    mocked_steppiness.assert_called_once_with([0.95, 0.95, 0.95, 0.9, 0.9], 3)
 
   @mock.patch.object(confidence.find_step, 'Steppiness')
   def testPaddingDataPoints(self, mocked_steppiness):
