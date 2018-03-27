@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "740b4320_ec03d213",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-27T20:54:34Z",
+      "side": 1,
+      "message": "should this be repeated? since we have multiple shards, but all the info below would be the same",
+      "revId": "26dd592c60f4605b9949aea516b3130542c6d294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3471d5e5_fcbee638",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-27T20:54:34Z",
+      "side": 1,
+      "message": "it should also specify isolate server host and namespace",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "26dd592c60f4605b9949aea516b3130542c6d294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1245da6_d3e6f497",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-27T20:54:34Z",
+      "side": 1,
+      "message": "nit: orderder fields to be closer to the semantic hierarchy: project, bucket, builder, build_id\n\nalternatively, remove project/bucket/builder because the server could fetch that or any other build info from buildbucket server. This API makes the user to specify info that trove could figure out itself",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "26dd592c60f4605b9949aea516b3130542c6d294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47e0b5e7_82fc85ab",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-27T20:54:34Z",
+      "side": 1,
+      "message": "nit: buildbucket",
+      "range": {
+        "startLine": 34,
+        "startChar": 16,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "26dd592c60f4605b9949aea516b3130542c6d294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e4d8e33_259b521b",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-27T20:54:34Z",
+      "side": 1,
+      "message": "buildbot\n\na field \"bot\" looks like it is information about the bot that executed the task",
+      "range": {
+        "startLine": 35,
+        "startChar": 13,
+        "endLine": 35,
+        "endChar": 16
+      },
+      "revId": "26dd592c60f4605b9949aea516b3130542c6d294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
