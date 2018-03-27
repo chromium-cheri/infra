@@ -1,0 +1,44 @@
+// Copyright 2018 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package testresults;
+
+service TestResults {
+  rpc Collect(CollectTestResultsRequest) returns (CollectTestResultsResponse) {}
+}
+
+message CollectTestResultsRequest {
+  // RequestId is useful for deduplicating retries.
+  string request_id = 1;
+
+  // IsolateHash identifies the isolate to collect results from.
+  string isolate_hash = 2;
+
+  // Buildbot specifies a buildbot build.
+  message Buildbot {
+    string master = 1;
+    string builder = 2;
+    int64 build_number = 3;
+  }
+
+  // Buildbucket specifies a buildbucket build.
+  message Buildbucket {
+    string project = 1;
+    int64 build_id = 2;
+  }
+
+   oneof build {
+    Buildbucket bucket = 3;
+    Buildbot bot = 4;
+  }
+
+  // Step is the step name to collect results for.
+  string step = 5;
+}
+
+message CollectTestResultsResponse {
+  int64 num_results_collected = 1;
+}
