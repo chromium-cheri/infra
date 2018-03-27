@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "df12f49f_e34ca601",
+        "filename": "appengine/findit/pipelines/test_failure/run_test_swarming_task_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-27T00:47:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2c5b98e_6b0cf3b9",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "473574fad45869ac40db99606956b94ee8e24872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb22f6d_1ad82188",
         "filename": "appengine/findit/services/constants.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "473574fad45869ac40db99606956b94ee8e24872",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38412df2_f4cfa6e4",
+        "filename": "appengine/findit/services/constants.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-27T00:47:06Z",
+      "side": 1,
+      "message": "Done. fixed in a separated CL.",
+      "parentUuid": "8eb22f6d_1ad82188",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 3
+      },
+      "revId": "473574fad45869ac40db99606956b94ee8e24872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "024e26b3_00139f29",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-27T00:47:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ff8bcdd_43927298",
+      "range": {
+        "startLine": 63,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 7
+      },
+      "revId": "473574fad45869ac40db99606956b94ee8e24872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "936c88c9_0a062fc9",
         "filename": "appengine/findit/services/test_failure/test_swarming.py",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "473574fad45869ac40db99606956b94ee8e24872",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a86a8aaa_6725eadb",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-27T00:47:06Z",
+      "side": 1,
+      "message": "Done. The other branch actually doesn\u0027t need to return anything.",
+      "parentUuid": "936c88c9_0a062fc9",
+      "range": {
+        "startLine": 195,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 16
+      },
+      "revId": "473574fad45869ac40db99606956b94ee8e24872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
