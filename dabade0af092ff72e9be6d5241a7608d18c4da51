@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a1e6a8a9_de1af062",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-27T19:25:41Z",
+      "side": 1,
+      "message": "not accurate anymore\n\nmig is used only for mig.Status, so maybe replace with status var",
+      "range": {
+        "startLine": 146,
+        "startChar": 1,
+        "endLine": 146,
+        "endChar": 4
+      },
+      "revId": "dabade0af092ff72e9be6d5241a7608d18c4da51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dca4dfd1_3eaf92fd",
         "filename": "go/src/infra/appengine/luci-migration/bugs/comments.go",
         "patchSetId": 1
@@ -18,6 +41,76 @@
         "startChar": 11,
         "endLine": 81,
         "endChar": 30
+      },
+      "revId": "dabade0af092ff72e9be6d5241a7608d18c4da51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64991a8f_6a146483",
+        "filename": "go/src/infra/appengine/luci-migration/bugs/comments.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-27T19:25:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dca4dfd1_3eaf92fd",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 30
+      },
+      "revId": "dabade0af092ff72e9be6d5241a7608d18c4da51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f680e420_5b107729",
+        "filename": "go/src/infra/appengine/luci-migration/storage/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-27T19:25:41Z",
+      "side": 1,
+      "message": "this is backward incompatible change from the datastore perspective, i.e. the new version won\u0027t see Analysis from the datastore.\n\nThis could be mitigated that by running the cron job soon after this change, or by implementing https://godoc.org/go.chromium.org/gae/service/datastore#PropertyLoadSaver",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 9
+      },
+      "revId": "dabade0af092ff72e9be6d5241a7608d18c4da51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8767b50_8ca4a02d",
+        "filename": "go/src/infra/appengine/luci-migration/storage/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-27T19:25:41Z",
+      "side": 1,
+      "message": "rename this too then?",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 26
       },
       "revId": "dabade0af092ff72e9be6d5241a7608d18c4da51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
