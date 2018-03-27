@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dca4dfd1_3eaf92fd",
+        "filename": "go/src/infra/appengine/luci-migration/bugs/comments.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-03-27T00:00:47Z",
+      "side": 1,
+      "message": "This keeps MigrationStatus rather than AnalysisStatus for backwards compatibility.",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 30
+      },
+      "revId": "dabade0af092ff72e9be6d5241a7608d18c4da51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
