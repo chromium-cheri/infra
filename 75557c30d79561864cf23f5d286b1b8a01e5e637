@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7578cd42_9847a585",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-27T16:54:52Z",
+      "side": 1,
+      "message": "no return value? IMO it\u0027s better to return something in all branches, even if it doesn\u0027t get used since this can look confusing. If nothing needs to get returned in this branch (and in 230) then include a docstring outlining when something is to be expected to be returned so the calling code knows how to interpret the result",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 21
+      },
+      "revId": "75557c30d79561864cf23f5d286b1b8a01e5e637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
