@@ -1,4 +1,4 @@
-﻿# Monorail Machine Learning Classifiers
+# Monorail Machine Learning Classifiers
 
 Monorail has two machine learning classifiers running in ML Engine: a spam classifier and a component predictor.
 
