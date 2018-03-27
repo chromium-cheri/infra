@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15e40931_c318e048",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-27T18:53:46Z",
+      "side": 1,
+      "message": "This comment is out of context, as this is a service module there is no concept of callback or timeout task. Based on my comment below this branch should return None explicitly.",
+      "range": {
+        "startLine": 218,
+        "startChar": 33,
+        "endLine": 218,
+        "endChar": 79
+      },
+      "revId": "bf4dca60754cb0f0d1b7f6fd0ddd76c4dde73564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0258a3c9_bbdc13eb",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-27T18:53:46Z",
+      "side": 1,
+      "message": "I believe functionally think it\u0027s better to return None explicitly here, unless you have a reason not to?\n\ndef a():\n  return\n\ndef b():\n  return None\n\na() is None will return True, but a() \u003d\u003d None will throw an exception, whereas b() will work in both cases.\n\nIn your case in the pipeline the calling code uses basically \"if not a()\" but that can easily be confused for a() \u003d\u003d None.\n\nIf there\u0027s a specific reason for not returning None this is fine, but the calling code will have to be much more careful",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 10
+      },
+      "revId": "bf4dca60754cb0f0d1b7f6fd0ddd76c4dde73564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3627a61_767d5a71",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-27T18:53:46Z",
+      "side": 1,
+      "message": "The task_state !\u003d constants.STATE_RUNNING branch doesn\u0027t have a return\n\nhow about move the return out 1 level but make it return None per my comment above?",
+      "range": {
+        "startLine": 225,
+        "startChar": 2,
+        "endLine": 233,
+        "endChar": 12
+      },
+      "revId": "bf4dca60754cb0f0d1b7f6fd0ddd76c4dde73564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
