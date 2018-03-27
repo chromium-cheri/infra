@@ -155,6 +155,48 @@ type RuleResult struct {
 	RuleName         string
 	RuleResultStatus RuleStatus
 	Message          string
+	// A \n separated list of "key:value" strings, used by rules to specify
+	// details of the notification not conveyed in the .Message field.
+	NotificationTokens string
+}
+
+// GetToken returns the value of a token, and a boolean indicating if the token
+// exists (as opposed to the token being the empty string).
+func (rr *RuleResult) GetToken(tokenName string) (string, bool) {
+	pairs := strings.Split(rr.NotificationTokens, "\n")
+	for _, v := range pairs {
+		parts := strings.SplitN(v, ":", 2)
+		if len(parts) != 2 || parts[0] != tokenName {
+			continue
+		}
+		return parts[1], true
+	}
+	return "", false
+}
+
+// SetToken modifies the value of the token if it exists, or adds it if not.
+func (rr *RuleResult) SetToken(tokenName string, tokenValue string) error {
+	if strings.Index(tokenValue, "\n") != -1 || strings.Index(tokenName, "\n") != -1 {
+		return fmt.Errorf("No newlines are allowed on token names or values")
+	}
+	if strings.Index(tokenName, ":") != -1 {
+		return fmt.Errorf("No colons are allowed on token names")
+	}
+	modified := false
+	newVal := fmt.Sprintf("%s:%s", tokenName, tokenValue)
+	pairs := strings.Split(rr.NotificationTokens, "\n")
+	for i, v := range pairs {
+		if strings.HasPrefix(v, tokenName+":") {
+			pairs[i] = newVal
+			modified = true
+			break
+		}
+	}
+	if !modified {
+		pairs = append(pairs, newVal)
+	}
+	rr.NotificationTokens = strings.Join(pairs, "\n")
+	return nil
 }
 
 // GetViolations returns the subset of RuleResults that are violations.
