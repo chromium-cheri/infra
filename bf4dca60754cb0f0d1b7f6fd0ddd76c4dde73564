@@ -140,6 +140,30 @@
       "revId": "bf4dca60754cb0f0d1b7f6fd0ddd76c4dde73564",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35e1b8d1_9ece1fef",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-27T19:30:27Z",
+      "side": 1,
+      "message": "the retun is only inside if task_state \u003d\u003d constants.STATE_RUNNING\n\nfunctionally this is the same, but as mentioned above it\u0027s dangerous have functions that return in some branches but not all, since the calling code may or may not know to expect an explicit or implicit (in this case, implicit) None. Explicitly returning None in the branches that just exit (like in like the unwritten else branch for 226) is safer",
+      "parentUuid": "4c92e660_fe28b62e",
+      "range": {
+        "startLine": 225,
+        "startChar": 2,
+        "endLine": 233,
+        "endChar": 12
+      },
+      "revId": "bf4dca60754cb0f0d1b7f6fd0ddd76c4dde73564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
