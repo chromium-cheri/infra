@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "daddcd16_3243e164",
+        "filename": "go/src/infra/appengine/trove/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "I need to make sure those are all correct (and really do need to be set). Then I\u0027ll add a proper devserver target.",
+      "parentUuid": "ceede3ce_c6ac6095",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee457956_8b21401d",
         "filename": "go/src/infra/appengine/trove/Makefile",
         "patchSetId": 2
@@ -89,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "6b9fc670_cdbb1bed",
+        "filename": "go/src/infra/appengine/trove/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d86d8e7c_d7700c74",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70c84cbe_21043fa9",
         "filename": "go/src/infra/appengine/trove/Makefile",
         "patchSetId": 2
@@ -112,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "342c20e3_51771fdb",
+        "filename": "go/src/infra/appengine/trove/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70c84cbe_21043fa9",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74f485b1_66b93409",
         "filename": "go/src/infra/appengine/trove/Makefile",
         "patchSetId": 2
@@ -129,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "c7e43dfd_2b62399b",
+        "filename": "go/src/infra/appengine/trove/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74f485b1_66b93409",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19b5fa58_30b06834",
         "filename": "go/src/infra/appengine/trove/Makefile",
         "patchSetId": 2
@@ -140,6 +224,24 @@
       "writtenOn": "2018-03-26T21:58:01Z",
       "side": 1,
       "message": "why is this needed? this looks like a very dangerous lever to me and I am not sure why it is needed",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d61884f7_f2b080d7",
+        "filename": "go/src/infra/appengine/trove/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "It was convenience for iterating on making sure create_panner_db works on a clean slate. removed.",
+      "parentUuid": "19b5fa58_30b06834",
       "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -251,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "2876cf07_015eebbc",
+        "filename": "go/src/infra/appengine/trove/api/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f54617f_65a7d989",
+      "range": {
+        "startLine": 5,
+        "startChar": 16,
+        "endLine": 5,
+        "endChar": 18
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b1e425c_23043315",
         "filename": "go/src/infra/appengine/trove/api/app.yaml",
         "patchSetId": 2
@@ -265,6 +391,24 @@
       "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c8335d_b21c71e7",
+        "filename": "go/src/infra/appengine/trove/api/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b1e425c_23043315",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -300,6 +444,24 @@
       "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5699a9da_2d291f39",
+        "filename": "go/src/infra/appengine/trove/api/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91c14976_fb06393d",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -409,6 +571,30 @@
     },
     {
       "key": {
+        "uuid": "4163d5a3_640c20dd",
+        "filename": "go/src/infra/appengine/trove/api/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "svcdec looks useful but I\u0027ll punt on adding new dependencies for now. Removed the log line.",
+      "parentUuid": "83403b79_c75cee5a",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b28ac8ee_36c63351",
         "filename": "go/src/infra/appengine/trove/api/main.go",
         "patchSetId": 2
@@ -462,6 +648,24 @@
     },
     {
       "key": {
+        "uuid": "b4135027_0ce830ad",
+        "filename": "go/src/infra/appengine/trove/api/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "a2e41dae_21b27e87",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2efbedf2_4b33d816",
         "filename": "go/src/infra/appengine/trove/api/main.go",
         "patchSetId": 2
@@ -485,6 +689,30 @@
     },
     {
       "key": {
+        "uuid": "31470ec8_95c7f2fe",
+        "filename": "go/src/infra/appengine/trove/api/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "2efbedf2_4b33d816",
+      "range": {
+        "startLine": 72,
+        "startChar": 9,
+        "endLine": 72,
+        "endChar": 23
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5427271_f4acf2ff",
         "filename": "go/src/infra/appengine/trove/api/main.go",
         "patchSetId": 2
@@ -496,6 +724,30 @@
       "writtenOn": "2018-03-26T21:58:01Z",
       "side": 1,
       "message": "nit: inline?",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 2
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a1cc33_b714b4e0",
+        "filename": "go/src/infra/appengine/trove/api/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "b5427271_f4acf2ff",
       "range": {
         "startLine": 81,
         "startChar": 1,
@@ -560,6 +812,24 @@
     },
     {
       "key": {
+        "uuid": "dd65d4c7_3d647ffe",
+        "filename": "go/src/infra/appengine/trove/api/schema.ddl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "890f13a2_058a7345",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb073c3e_702fe5c9",
         "filename": "go/src/infra/appengine/trove/api/schema.ddl",
         "patchSetId": 2
@@ -577,6 +847,24 @@
     },
     {
       "key": {
+        "uuid": "deb27e1b_badf6dea",
+        "filename": "go/src/infra/appengine/trove/api/schema.ddl",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb073c3e_702fe5c9",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e47c2133_2a21c500",
         "filename": "go/src/infra/appengine/trove/api/schema.ddl",
         "patchSetId": 2
@@ -588,6 +876,30 @@
       "writtenOn": "2018-03-26T21:58:01Z",
       "side": 1,
       "message": "i am not sure this field should be here.\n\ndoes the schema have to be in the initial CL? in the project review, there was some feedback that trove probably shouldn\u0027t fetch swarming task info directly. This schema does not seem to reflect that feedback, and neither does the design doc.\n\ncould you maybe update the design doc and exclude schema for now? this CL is not longer a skeleton",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 16
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09bd1ef6_729ec265",
+        "filename": "go/src/infra/appengine/trove/api/schema.ddl",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "e47c2133_2a21c500",
       "range": {
         "startLine": 8,
         "startChar": 2,
@@ -694,6 +1006,30 @@
     },
     {
       "key": {
+        "uuid": "a4f18c1a_284a9bb3",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "s/swarming_task_id/isolate_hash/g",
+      "parentUuid": "ba4125d2_bc018ae3",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9746b35d_ff3cf957",
         "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
         "patchSetId": 2
@@ -714,6 +1050,30 @@
       "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "034ee92a_967fc50a",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9746b35d_ff3cf957",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -763,6 +1123,30 @@
     },
     {
       "key": {
+        "uuid": "238ba237_fee3b567",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "step should be first-class since it\u0027s all we have to distinguish between identical test names in run in separate steps of the same build. Is there a better way to accomplish this? (not actually super happy about having to use this, FTR)",
+      "parentUuid": "630a181d_ee29a15c",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "619dff4e_5f8cb748",
         "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
         "patchSetId": 2
@@ -798,6 +1182,24 @@
     },
     {
       "key": {
+        "uuid": "88d63c49_291a0ba8",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "What\u0027s the current consensus around naming conventions, code meanings etc for rpc errors?\nhttp://go/apidosdonts##15-don\u0027t-create-your-own-mechanism-for-returning-error-codes",
+      "parentUuid": "78743396_85ad405a",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38175d04_a8d36e51",
         "filename": "go/src/infra/appengine/trove/dispatch.yaml",
         "patchSetId": 2
@@ -812,6 +1214,24 @@
       "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56671b8e_d6c4c159",
+        "filename": "go/src/infra/appengine/trove/dispatch.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38175d04_a8d36e51",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -835,6 +1255,30 @@
       "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af7492e7_888d4f0a",
+        "filename": "go/src/infra/appengine/trove/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7f1335f_d7a956d6",
+      "range": {
+        "startLine": 3,
+        "startChar": 16,
+        "endLine": 3,
+        "endChar": 18
+      },
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -867,6 +1311,24 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "55510fcc_079c5ec8",
+      "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a26a3c1e_02b3f3c0",
+        "filename": "go/src/infra/appengine/trove/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-03-27T00:01:04Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "3f70ad80_28484137",
       "revId": "411cb88aa9667f9bac2c80dfa35719f9dba02ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
