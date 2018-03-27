@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8aff0dc9_606862e4",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-03-27T00:01:03Z",
+      "side": 1,
+      "message": "Note right now this doesn\u0027t check LUCIIsProd for the Bootstrap label class suffix at all. Since this is a label used for the analysis status, that is consistent, but can be changed to account for LUCIIsProd if that would be less confusing.",
+      "range": {
+        "startLine": 283,
+        "startChar": 5,
+        "endLine": 283,
+        "endChar": 35
+      },
+      "revId": "da92e945a418e3f569a04ce0d14d9581535fe5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
