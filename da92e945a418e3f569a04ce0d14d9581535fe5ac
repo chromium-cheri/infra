@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "acee442b_b641a749",
+        "filename": "go/src/infra/appengine/luci-migration/app/analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-27T19:41:04Z",
+      "side": 1,
+      "message": "why don\u0027t we filter prod builders out?",
+      "revId": "da92e945a418e3f569a04ce0d14d9581535fe5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df40693f_f8f4be79",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-27T19:41:04Z",
+      "side": 1,
+      "message": "i think we should check isProd here too, i.e. if it is in prod, it is not outdated,\n\notherwise we will show that a prod builder wasn\u0027t analyzed for a long time with big red letters like it is not WAI",
+      "revId": "da92e945a418e3f569a04ce0d14d9581535fe5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8aff0dc9_606862e4",
         "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
         "patchSetId": 1
@@ -19,6 +53,116 @@
         "endLine": 283,
         "endChar": 35
       },
+      "revId": "da92e945a418e3f569a04ce0d14d9581535fe5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f78c610a_2778f729",
+        "filename": "go/src/infra/appengine/luci-migration/app/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-27T19:41:04Z",
+      "side": 1,
+      "message": "i think what we have here is fine. We should not display notWAI as success. The color (class name) should be a function of status. If someone checked IsProd while the status was notWAI, we shouldn\u0027t pretend it is green.",
+      "parentUuid": "8aff0dc9_606862e4",
+      "range": {
+        "startLine": 283,
+        "startChar": 5,
+        "endLine": 283,
+        "endChar": 35
+      },
+      "revId": "da92e945a418e3f569a04ce0d14d9581535fe5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce465348_2707892f",
+        "filename": "go/src/infra/appengine/luci-migration/app/index.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-27T19:41:04Z",
+      "side": 1,
+      "message": "ProdBuilderCount",
+      "range": {
+        "startLine": 89,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 13
+      },
+      "revId": "da92e945a418e3f569a04ce0d14d9581535fe5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ed28d8c_25ea0156",
+        "filename": "go/src/infra/appengine/luci-migration/app/index.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-27T19:41:04Z",
+      "side": 1,
+      "message": "this is not correct. a prod builder does not imply it is WAI. \nI think this switch should be turned into two independent if statements\n\nanalysis status of a prod builder is not very reliable, because it may be outdated. Let\u0027s remove this column",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 14
+      },
+      "revId": "da92e945a418e3f569a04ce0d14d9581535fe5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a934cb95_5ed72604",
+        "filename": "go/src/infra/appengine/luci-migration/bugs/comments.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-27T19:41:04Z",
+      "side": 1,
+      "message": "We are removing status \"Migrated\", so \"Status changed to Migrated\" is not confusing.\n\nthe point of this if statement is to avoid posting correctness and speed if builder was migrated.\nwith the removal of migrated status, I think the if statement is not needed anymore.\nwe can say the status as it is in the app\n\nif the builder is prod, we won\u0027t be running analysis and won\u0027t be posting comments anyway",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 21
+      },
+      "revId": "da92e945a418e3f569a04ce0d14d9581535fe5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d423eb6_e329647b",
+        "filename": "go/src/infra/appengine/luci-migration/discovery/discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-27T19:41:04Z",
+      "side": 1,
+      "message": "we shouldn\u0027t change LUCIIsProd for users. Only users change it.\n\ndidn\u0027t we agree to delete the entity if a non-prod builder disappeared?",
       "revId": "da92e945a418e3f569a04ce0d14d9581535fe5ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
