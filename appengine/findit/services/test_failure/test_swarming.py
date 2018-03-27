@@ -7,6 +7,7 @@ import logging
 from google.appengine.ext import ndb
 
 from common.findit_http_client import FinditHttpClient
+from common.waterfall import failure_type
 from infra_api_clients.swarming import swarming_util
 from libs import analysis_status
 from model.wf_swarming_task import WfSwarmingTask
@@ -15,6 +16,7 @@ from services import monitoring
 from services import swarmed_test_util
 from services import swarming
 from services import test_results
+from services.test_failure import test_failure_analysis
 from waterfall import waterfall_config
 
 
@@ -221,9 +223,8 @@ def OnSwarmingTaskStateChanged(run_swarming_task_parameters, task_id):
       task_id)
   if not task_state:
     # Error when get task state. Should wait for next callback or timeout task.
-    OnSwarmingTaskError(
-        master_name, builder_name, build_number, step_name,
-        error, False)
+    OnSwarmingTaskError(master_name, builder_name, build_number, step_name,
+                        error, False)
   elif task_state == constants.STATE_COMPLETED and output_json:
     return OnSwarmingTaskCompleted(master_name, builder_name, build_number,
                                    step_name, output_json)
@@ -239,3 +240,28 @@ def OnSwarmingTaskStateChanged(run_swarming_task_parameters, task_id):
     # Swarming task finished with error.
     return OnSwarmingTaskError(master_name, builder_name, build_number,
                                step_name, error)
+
+
+def GetFirstTimeTestFailuresToRunSwarmingTasks(run_swarming_tasks_input):
+  """Gets all first time failed steps and tests in build to run swarming tasks.
+  """
+  master_name, builder_name, build_number = (
+      run_swarming_tasks_input.build_key.GetParts())
+  failure_info = run_swarming_tasks_input.heuristic_result.failure_info
+  force = run_swarming_tasks_input.force
+
+  if (not failure_info or not failure_info.failed_steps or
+      not failure_info.failure_type == failure_type.TEST):
+    return {}
+
+  # Gets all the first time failures in the build.
+  test_first_failures = test_failure_analysis.GetsFirstFailureAtTestLevel(
+      master_name, builder_name, build_number, failure_info, force)
+
+  # Gets the first time failures that have not run swarming tasks.
+  new_test_first_failures = {}
+  for step_name, tests in test_first_failures.iteritems():
+    if NeedANewSwarmingTask(master_name, builder_name, build_number, step_name,
+                            force):
+      new_test_first_failures[step_name] = tests
+  return new_test_first_failures
