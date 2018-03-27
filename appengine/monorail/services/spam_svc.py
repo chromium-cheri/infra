@@ -147,7 +147,7 @@ class SpamService(object):
     return verdicts
 
   def FlagIssues(self, cnxn, issue_service, issues, reporting_user_id,
-                 flagged_spam):
+                 flagged_spam, features_svc):
     """Creates or deletes a spam report on an issue."""
     verdict_updates = []
     if flagged_spam:
