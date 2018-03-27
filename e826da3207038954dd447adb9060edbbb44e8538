@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60e59958_77123d01",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-27T18:13:55Z",
+      "side": 1,
+      "message": "Nit: period at end of sentence",
+      "revId": "e826da3207038954dd447adb9060edbbb44e8538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7f8d011_6d60fd7a",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-27T18:13:55Z",
+      "side": 1,
+      "message": "Nit:\ns/ml engine/ML Engine/\ns/object/instance/",
+      "revId": "e826da3207038954dd447adb9060edbbb44e8538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "f5e63fe4_e31d55a8",
+        "filename": "appengine/monorail/features/componentpredict.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-27T18:13:55Z",
+      "side": 1,
+      "message": "I think using Memcached would be the best solution here (similar to the TODO in patchset #13 for fetching the component ID mapping), i.e., on the first request you can fetch it from GCS and store it in Memcached using a hard-coded key that includes the model name. If the request as-is isn\u0027t super slow I think it\u0027d be ok to add as a TODO and do as a follow-up. I think it would look something like:\n\nkey \u003d \"top-words-%s\" % model_name\ntop_words \u003d memcache.get(key\u003dkey)\nif not top_words:\n  top_words \u003d self.InitializeTopWords()\n  memcache.add(key\u003dkey, value\u003dtop_words)\n\nFrom:\nhttps://cloud.google.com/appengine/docs/standard/python/memcache/using\n\n(you might need to JSON-serialize the object before storing/retrieving)",
+      "parentUuid": "665e25b2_b8f4295c",
+      "revId": "2835be83de8e19d09af74c4496c3e4ddd33cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d867c70_64da83e4",
         "filename": "appengine/monorail/services/ml_helpers.py",
         "patchSetId": 10
