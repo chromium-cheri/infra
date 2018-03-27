@@ -1096,6 +1096,11 @@ class IssuePermissionsTest(unittest.TestCase):
         {111L}, permissions.PermissionSet([]),
         None, None))
 
+  def testCanUpdateApprovalStatus_Approver(self):
+    pass
+
+
+
   def testCanViewComponentDef_ComponentAdmin(self):
     cd = tracker_pb2.ComponentDef(admin_ids=[111L])
     perms = permissions.PermissionSet([])
