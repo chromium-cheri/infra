@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "2c6efe3f_39561ca1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-28T22:58:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33eab6a0_05151db6",
+      "range": {
+        "startLine": 10,
+        "startChar": 62,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3a06f45_16f1e835",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-28T22:58:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d10112a1_e1ada9d0",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa56acad_b20b23cb",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 2
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "b22d484b_70aedc64",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-28T22:58:14Z",
+      "side": 1,
+      "message": "Used colon for the innermost separator because it\u0027s already used in notification status, and is commonplace for separating key and value in many contexts.\n\nFor the second level I selected new line mostly for debug-ability, so that the string is more human-readable, but also because it is expected that these values are small tokens to be inserted in templates rather than large blocks of text so forbidding new-lines in the token values also helps keep this field for its intended purpose.",
+      "parentUuid": "fa56acad_b20b23cb",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 46
+      },
+      "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "175a6fc1_0b67643a",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 2
@@ -106,6 +178,30 @@
       "writtenOn": "2018-03-28T21:55:28Z",
       "side": 1,
       "message": "Should we have assertion or warning/error for this case?",
+      "range": {
+        "startLine": 169,
+        "startChar": 1,
+        "endLine": 169,
+        "endChar": 21
+      },
+      "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f4e0e0d_f8e984d4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-28T22:58:14Z",
+      "side": 1,
+      "message": "Added warning.",
+      "parentUuid": "175a6fc1_0b67643a",
       "range": {
         "startLine": 169,
         "startChar": 1,
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "a69ac79a_7e281930",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-28T22:58:14Z",
+      "side": 1,
+      "message": "The CL I am working on for ref patterns already checks this in rules_config_test.go:\n17                 for k :\u003d range RuleMap {\n 18                         // This is a special value.\n 19                         So(k, ShouldNotEqual, \"AuditFailure\")\n 20                         // \":\" is used to separate config name from concrete ref\n 21                         // when accepting ref patterns.\n 22                         So(k, ShouldNotContainSubstring, \":\")",
+      "parentUuid": "a3f64642_adb203c5",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 33
+      },
+      "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5af7fb1f_ca5c31a6",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 2
@@ -161,6 +281,30 @@
       "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56268190_ade0bdef",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-28T22:58:14Z",
+      "side": 1,
+      "message": "Curiously `go fmt` doesn\u0027t like space around certain operators.",
+      "parentUuid": "5af7fb1f_ca5c31a6",
+      "range": {
+        "startLine": 189,
+        "startChar": 35,
+        "endLine": 189,
+        "endChar": 36
+      },
+      "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
