@@ -35,5 +35,5 @@ class IdentifyTestTryJobCulpritPipeline(GeneratorPipeline):
                 master_name=master_name,
                 builder_name=builder_name,
                 build_number=build_number),
-            culprits=git.GetCLKeysFromCLInfo(culprits),
+            culprits=git.GetWfSuspectedClKeysFromCLInfo(culprits),
             heuristic_cls=heuristic_cls))

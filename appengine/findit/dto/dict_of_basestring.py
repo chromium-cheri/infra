@@ -9,3 +9,4 @@ class DictOfBasestring(TypedDict):
 
   # TODO(crbug.com/806361): Support generic typed lists and dicts.
   _element_type = basestring
+  _value_type = basestring
