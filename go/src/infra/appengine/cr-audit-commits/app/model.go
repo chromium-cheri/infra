@@ -9,7 +9,10 @@ import (
 	"strings"
 	"time"
 
+	"golang.org/x/net/context"
+
 	ds "go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/common/logging"
 )
 
 // AuditStatus is the enum for RelevantCommit.Status.
@@ -155,6 +158,57 @@ type RuleResult struct {
 	RuleName         string
 	RuleResultStatus RuleStatus
 	Message          string
+	// A \n separated list of "key:value" strings, used by rules to specify
+	// details of the notification not conveyed in the .Message field.
+	NotificationTokens string
+}
+
+// GetToken returns the value of a token, and a boolean indicating if the token
+// exists (as opposed to the token being the empty string).
+func (rr *RuleResult) GetToken(ctx context.Context, tokenName string) (string, bool) {
+	pairs := strings.Split(rr.NotificationTokens, "\n")
+	for _, v := range pairs {
+		parts := strings.SplitN(v, ":", 2)
+		if len(parts) != 2 {
+			logging.Warningf(ctx, "Missing ':' separator in key:value token %s in RuleResult.NotificationTokens", v)
+			continue
+		}
+		if parts[0] != tokenName {
+			continue
+		}
+		return parts[1], true
+	}
+	return "", false
+}
+
+// SetToken modifies the value of the token if it exists, or adds it if not.
+func (rr *RuleResult) SetToken(ctx context.Context, tokenName string, tokenValue string) error {
+	var err error
+	if strings.Index(tokenValue, "\n") != -1 || strings.Index(tokenName, "\n") != -1 {
+		err = fmt.Errorf("No newlines are allowed on token names or values")
+	}
+	if err == nil && strings.Index(tokenName, ":") != -1 {
+		err = fmt.Errorf("No colons are allowed on token names")
+	}
+	if err != nil {
+		logging.WithError(err).Warningf(ctx, "Attempted to set '%s' to '%s', and one of those is invalid")
+		return err
+	}
+	modified := false
+	newVal := fmt.Sprintf("%s:%s", tokenName, tokenValue)
+	pairs := strings.Split(rr.NotificationTokens, "\n")
+	for i, v := range pairs {
+		if strings.HasPrefix(v, tokenName+":") {
+			pairs[i] = newVal
+			modified = true
+			break
+		}
+	}
+	if !modified {
+		pairs = append(pairs, newVal)
+	}
+	rr.NotificationTokens = strings.Join(pairs, "\n")
+	return nil
 }
 
 // GetViolations returns the subset of RuleResults that are violations.
