@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "388b87d4_6c587fcd",
+        "filename": "appengine/findit/dto/dict_of_basestring.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-28T22:42:56Z",
+      "side": 1,
+      "message": "Isn\u0027t _element_type for TypedList? Should this line be removed?",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "d9e54cb210ba2a0de1c721044d508a820a3ce147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03247600_e67fcd63",
+        "filename": "appengine/findit/model/model_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-28T22:42:56Z",
+      "side": 1,
+      "message": "Do you mean entity here?",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 12
+      },
+      "revId": "d9e54cb210ba2a0de1c721044d508a820a3ce147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "171c11ae_eff733fb",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-28T22:42:56Z",
+      "side": 1,
+      "message": "Since this function now returns urlsafe_keys instead of (\u0027repo_name\u0027, \u0027revision), it should no longer belong to this module. \n\nI would suggest creating a new module for example consistent_failure_culprits.py (And another flake_failure_culprits.py when you work on auto-revert for flakes).",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 34
+      },
+      "revId": "d9e54cb210ba2a0de1c721044d508a820a3ce147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1754f1af_6149aa6c",
+        "filename": "appengine/findit/services/parameters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-28T22:42:56Z",
+      "side": 1,
+      "message": "Nit: remove empty line",
+      "revId": "d9e54cb210ba2a0de1c721044d508a820a3ce147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
