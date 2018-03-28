@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "00a782b6_72186e3f",
+        "filename": "appengine/findit/services/test_failure/test_failure_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-28T23:34:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ef79f17_ccbc60f3",
+      "range": {
+        "startLine": 262,
+        "startChar": 46,
+        "endLine": 262,
+        "endChar": 51
+      },
+      "revId": "2e440789043bcb5d5122b0d59c149bc6b314198f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71372d23_6246e5da",
         "filename": "appengine/findit/services/test_failure/test_swarming.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "2e440789043bcb5d5122b0d59c149bc6b314198f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6c3be5e_d20ce322",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-28T23:34:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71372d23_6246e5da",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "2e440789043bcb5d5122b0d59c149bc6b314198f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
