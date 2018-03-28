@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e6344407_8c53dfba",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-28T23:37:21Z",
+      "side": 1,
+      "message": "\u003e It can. A branch can have a starting revision that happened before the branching point, in that case all revisions after the starting revision and until the branching point will be in the branch and in the trunk.\n\nWill they (commits in the branch and in the trunk) have the same git hashes? Mind an example?\n\n\u003e \n\u003e Also, we want to be able to have separate repo configs scanning the same ref. e.g \u0027refs/heads/master\u0027 and \u0027refs/heads/m.*\u0027 There is no foreseeable use case for this, but the overlap is technically possible so we must account for it.\n\nLet\u0027s discuss more on this in a quick meeting.\n\n\u003e \n\u003e Also, more immediately this change enables a change like that of the skia autoroller team: https://chromium-review.googlesource.com/c/infra/infra/+/960586 that adds a separate repo config that also monitors src master, but has different repo-level configs (in their case monorail project)\n\nRegarding the Skia case, could those be put into the audit rule set instead of repo-level configs?",
+      "parentUuid": "cd0facc8_2826e67c",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 5
+      },
+      "revId": "386c3956b680fda963210c7e98901112c76975e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b00e9aa_2fa510c7",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 3
