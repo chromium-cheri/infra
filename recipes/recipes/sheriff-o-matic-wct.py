@@ -19,11 +19,11 @@ def RunSteps(api):
   api.bot_update.ensure_checkout()
   api.gclient.runhooks()
 
-  # Install bower_components bundle.
-  bower_package_name = ('infra/testing/sheriff-o-matic/bower_components/%s' %
+  # Install Chrome binary.
+  chrome_package_name = ('dart/browsers/chrome/%s' %
       api.cipd.platform_suffix())
   packages = {
-    bower_package_name: '0816e3e92d47f643d6cabca716d241d0ce6cc6fd',
+    chrome_package_name: 'b6b434ed592da55513d813b2cfb3422008fb280d',
   }
   # This overlays the bower_components dir directly over the checkout.
   api.cipd.ensure(api.path['checkout'].join(''), packages)
