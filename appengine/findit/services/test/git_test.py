@@ -9,6 +9,7 @@ from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from libs.gitiles.blame import Blame
 from libs.gitiles.blame import Region
 from libs import time_util
+from model.wf_suspected_cl import WfSuspectedCL
 from services import git
 from services.parameters import CompileFailureInfo
 from waterfall.test import wf_testcase
@@ -229,33 +230,31 @@ class GitTest(wf_testcase.WaterfallTestCase):
     }
     self.assertEqual(expected_culprits, git.GetCLInfo(failed_revisions))
 
-  def testGetCLKeysFromCLInfo(self):
+  def testGetWfSuspectedClKeysFromCLInfo(self):
     cl_info = {
         'rev1': {
-            'revision': u'rev1',
-            'repo_name': u'chromium'
+            'revision': 'rev1',
+            'repo_name': 'chromium',
+            'commit_position': 100
         },
         'rev2': {
-            'revision': u'rev2',
-            'repo_name': u'chromium',
+            'revision': 'rev2',
+            'repo_name': 'chromium',
             'commit_position': 123,
             'url': 'url'
         }
     }
 
-    expected_cl_keys = {
-        'rev1': {
-            'repo_name': u'chromium',
-            'revision': u'rev1'
-        },
-        'rev2': {
-            'repo_name': u'chromium',
-            'revision': u'rev2'
-        }
-    }
+    expected_cl_keys = {}
+    for _, v in cl_info.iteritems():
+      cl = WfSuspectedCL.Create(v['repo_name'], v['revision'],
+                                v['commit_position'])
+      cl.put()
+      expected_cl_keys[v['revision']] = cl.key.urlsafe()
 
-    self.assertEqual(expected_cl_keys,
-                     git.GetCLKeysFromCLInfo(cl_info).ToSerializable())
+    self.assertEqual(
+        expected_cl_keys,
+        git.GetWfSuspectedClKeysFromCLInfo(cl_info).ToSerializable())
 
   def testCountRecentCommitsFew(self):
     self.mock(
