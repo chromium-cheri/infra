@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50dfb15c_eff667f4",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-03-28T23:18:21Z",
+      "side": 1,
+      "message": "files :\u003d map[string]*gr.FileInfo{\n  \"README.md\": \u0026gr.FileInfo{Status: fileStatusAdded},\n}\n\nand remove lines 427, 430. It\u0027s the same number of lines in total but there\u0027s less unnecessary local variables so I feel it\u0027s more readable.",
+      "revId": "613819aa9cbd4b062f19a27344d4ffb1afe85133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c331b7a7_fb3b193b",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-03-28T23:18:21Z",
+      "side": 1,
+      "message": "Same, I mean it\u0027s not a big deal to duplicate the string at line 437. I\u0027d remove the \"g\" from the rev or use something like \"12345\".",
+      "revId": "613819aa9cbd4b062f19a27344d4ffb1afe85133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
