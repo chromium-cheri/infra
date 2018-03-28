@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "49d5a833_8be4d4c3",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-28T23:10:21Z",
+      "side": 1,
+      "message": "Will all customized audit rules need such key/value pair to save info? Will the name be arbitrary values or a fixed list of values?",
+      "parentUuid": "b22d484b_70aedc64",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 46
+      },
+      "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "175a6fc1_0b67643a",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 2
@@ -261,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "188fadf1_05ebe010",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-28T23:10:21Z",
+      "side": 1,
+      "message": "nice!",
+      "parentUuid": "a69ac79a_7e281930",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 33
+      },
+      "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5af7fb1f_ca5c31a6",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 2
@@ -296,6 +344,30 @@
       "side": 1,
       "message": "Curiously `go fmt` doesn\u0027t like space around certain operators.",
       "parentUuid": "5af7fb1f_ca5c31a6",
+      "range": {
+        "startLine": 189,
+        "startChar": 35,
+        "endLine": 189,
+        "endChar": 36
+      },
+      "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4f6c1ad_e8bf9076",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-28T23:10:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56268190_ade0bdef",
       "range": {
         "startLine": 189,
         "startChar": 35,
