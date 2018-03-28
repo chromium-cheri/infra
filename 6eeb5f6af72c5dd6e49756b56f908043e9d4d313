@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eb7256f_244ec85e",
+        "filename": "go/src/infra/appengine/trove/api/testresults/api.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-03-28T01:16:01Z",
+      "side": 1,
+      "message": "i think this sort of design decisions are better to be made early in the project development, otherwise we may end up with an afterthought.\n\nplease write an API design doc and seek feedback from future cients of this API, e.g. FindIt, Dirk because he had opinions on local tests, Milo, owners of chromium_tests recipe module, etc.",
+      "revId": "6eeb5f6af72c5dd6e49756b56f908043e9d4d313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
