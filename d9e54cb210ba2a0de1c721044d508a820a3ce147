@@ -48,6 +48,75 @@
     },
     {
       "key": {
+        "uuid": "cf1f87b0_ca43343a",
+        "filename": "appengine/findit/model/model_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-28T23:04:55Z",
+      "side": 1,
+      "message": "This seems irrelevant?",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 74
+      },
+      "revId": "d9e54cb210ba2a0de1c721044d508a820a3ce147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5ce11f4_c482ac2f",
+        "filename": "appengine/findit/model/model_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-28T23:04:55Z",
+      "side": 1,
+      "message": "exception?",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 17
+      },
+      "revId": "d9e54cb210ba2a0de1c721044d508a820a3ce147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51b7c975_9e6d45fc",
+        "filename": "appengine/findit/model/model_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-28T23:04:55Z",
+      "side": 1,
+      "message": "nit: since we do an assertion on the retrieved culprit entity, this won\u0027t buy us much though for the added code here.",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "d9e54cb210ba2a0de1c721044d508a820a3ce147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "171c11ae_eff733fb",
         "filename": "appengine/findit/services/git.py",
         "patchSetId": 2
@@ -59,6 +128,30 @@
       "writtenOn": "2018-03-28T22:42:56Z",
       "side": 1,
       "message": "Since this function now returns urlsafe_keys instead of (\u0027repo_name\u0027, \u0027revision), it should no longer belong to this module. \n\nI would suggest creating a new module for example consistent_failure_culprits.py (And another flake_failure_culprits.py when you work on auto-revert for flakes).",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 34
+      },
+      "revId": "d9e54cb210ba2a0de1c721044d508a820a3ce147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80aeab0d_a37ceedd",
+        "filename": "appengine/findit/services/git.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-28T23:04:55Z",
+      "side": 1,
+      "message": "chanli@, do you have a suggestion on which module this function should be moved to?",
+      "parentUuid": "171c11ae_eff733fb",
       "range": {
         "startLine": 82,
         "startChar": 4,
