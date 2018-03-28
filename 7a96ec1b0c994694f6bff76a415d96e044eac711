@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aad65577_3049601c",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-28T23:36:00Z",
+      "side": 1,
+      "message": "What about project owners and site admins?   With just this condition, if the current_approver_ids is empty then it would be impossible to add anyone.   This could be OK assuming you call this method and OR it with some other conditions.",
+      "revId": "7a96ec1b0c994694f6bff76a415d96e044eac711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
