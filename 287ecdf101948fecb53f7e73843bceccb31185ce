@@ -22,6 +22,121 @@
       "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33eab6a0_05151db6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-28T21:55:28Z",
+      "side": 1,
+      "message": "This is the detail known to the audit rule, right? Seems no need to mention this.",
+      "range": {
+        "startLine": 10,
+        "startChar": 62,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa56acad_b20b23cb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-28T21:55:28Z",
+      "side": 1,
+      "message": "What\u0027s the requirement for us to choose this format?",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 46
+      },
+      "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "175a6fc1_0b67643a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-28T21:55:28Z",
+      "side": 1,
+      "message": "Should we have assertion or warning/error for this case?",
+      "range": {
+        "startLine": 169,
+        "startChar": 1,
+        "endLine": 169,
+        "endChar": 21
+      },
+      "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3f64642_adb203c5",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-28T21:55:28Z",
+      "side": 1,
+      "message": "Unrelated to this CL: We also have a name/value pair for notification status. Should we have unittests to enforce no \":\" in name of configs?",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 33
+      },
+      "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5af7fb1f_ca5c31a6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-28T21:55:28Z",
+      "side": 1,
+      "message": "space?",
+      "range": {
+        "startLine": 189,
+        "startChar": 35,
+        "endLine": 189,
+        "endChar": 36
+      },
+      "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
