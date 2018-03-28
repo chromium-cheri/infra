@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "cd0facc8_2826e67c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-28T23:22:14Z",
+      "side": 1,
+      "message": "It can. A branch can have a starting revision that happened before the branching point, in that case all revisions after the starting revision and until the branching point will be in the branch and in the trunk.\n\nAlso, we want to be able to have separate repo configs scanning the same ref. e.g \u0027refs/heads/master\u0027 and \u0027refs/heads/m.*\u0027 There is no foreseeable use case for this, but the overlap is technically possible so we must account for it.\n\nAlso, more immediately this change enables a change like that of the skia autoroller team: https://chromium-review.googlesource.com/c/infra/infra/+/960586 that adds a separate repo config that also monitors src master, but has different repo-level configs (in their case monorail project)",
+      "parentUuid": "9bf1214c_cc7e4f45",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 5
+      },
+      "revId": "386c3956b680fda963210c7e98901112c76975e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b00e9aa_2fa510c7",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 3
@@ -59,6 +83,30 @@
       "writtenOn": "2018-03-22T20:30:23Z",
       "side": 1,
       "message": "is the contents of this name arbitrary, or will it actually be URL to git project? if latter, perhaps name it URL and update examples.",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "386c3956b680fda963210c7e98901112c76975e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "714a1711_2566de8a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-28T23:22:14Z",
+      "side": 1,
+      "message": "Nope, arbitrary non-url name.",
+      "parentUuid": "2b00e9aa_2fa510c7",
       "range": {
         "startLine": 111,
         "startChar": 1,
