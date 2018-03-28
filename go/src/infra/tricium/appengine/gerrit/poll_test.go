@@ -14,8 +14,11 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 	ds "go.chromium.org/gae/service/datastore"
 	tq "go.chromium.org/gae/service/taskqueue"
+	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/authtest"
 
 	gr "golang.org/x/build/gerrit"
 	"golang.org/x/net/context"
@@ -29,6 +32,9 @@ import (
 const (
 	queryChangeLimit   = 2
 	noWhitelistProject = "no-whitelist-project"
+	whitelistProject   = "whitelist-group-project"
+	whitelistGroup     = "whitelist-group-name"
+	whitelistedUser    = "whitelisteduser@example.com"
 	host               = "https://chromium-review.googlesource.com"
 )
 
@@ -108,6 +114,14 @@ func (*mockConfigProvider) GetServiceConfig(c context.Context) (*tricium.Service
 					Project: noWhitelistProject,
 				},
 			},
+			{
+				Name: whitelistProject,
+				GerritDetails: &tricium.GerritDetails{
+					Host:             host,
+					Project:          whitelistProject,
+					WhitelistedGroup: []string{whitelistGroup},
+				},
+			},
 		},
 	}, nil
 }
@@ -117,12 +131,19 @@ func (*mockConfigProvider) GetProjectConfig(c context.Context, p string) (*trici
 }
 
 func TestPoll(t *testing.T) {
+
 	Convey("Test Environment", t, func() {
 		tt := &trit.Testing{}
 		ctx := tt.Context()
 
 		now := time.Date(2017, 1, 1, 0, 0, 0, 0, time.UTC)
 		ctx, tc := testclock.UseTime(ctx, now)
+		ctx = auth.WithState(ctx, &authtest.FakeState{
+			Identity: identity.AnonymousIdentity,
+			FakeDB: authtest.FakeDB{
+				"user:" + whitelistedUser: []string{whitelistGroup},
+			},
+		})
 
 		cp := &mockConfigProvider{}
 		sc, err := cp.GetServiceConfig(ctx)
@@ -177,7 +198,7 @@ func TestPoll(t *testing.T) {
 		Convey("First poll (with changes)", func() {
 			api := &mockPollRestAPI{}
 			lastChangeTs := clock.Now(ctx)
-			owner := &gr.AccountInfo{Email: "emso@chromium.org"}
+			owner := &gr.AccountInfo{Email: whitelistedUser}
 			// Fill up with one change per project.
 			for _, gd := range gerritProjects {
 				api.addChanges(gd.Host, gd.Project, []gr.ChangeInfo{
@@ -201,7 +222,7 @@ func TestPoll(t *testing.T) {
 			rev := "abcdefg"
 			changeID := "project~branch~Ideadc0de"
 			file := "README.md"
-			owner := &gr.AccountInfo{Email: "emso@chromium.org"}
+			owner := &gr.AccountInfo{Email: whitelistedUser}
 			for _, gd := range gerritProjects {
 				files := make(map[string]*gr.FileInfo)
 				files[file] = &gr.FileInfo{Status: fileStatusAdded}
@@ -249,9 +270,7 @@ func TestPoll(t *testing.T) {
 			changeID := "project~branch~Ideadc0de"
 			changedFile := "changed-file.bar"
 			deletedFile := "deprecated.foo"
-			owner := &gr.AccountInfo{
-				Email: "emso@chromium.org",
-			}
+			owner := &gr.AccountInfo{Email: whitelistedUser}
 			for _, gd := range gerritProjects {
 				files := make(map[string]*gr.FileInfo)
 				files[changedFile] = &gr.FileInfo{Status: fileStatusModified}
@@ -290,9 +309,7 @@ func TestPoll(t *testing.T) {
 			// Fill up with a change per project
 			rev := "abcdefg"
 			changeID := "project~branch~Ideadc0de"
-			owner := &gr.AccountInfo{
-				Email: "emso@chromium.org",
-			}
+			owner := &gr.AccountInfo{Email: whitelistedUser}
 			for _, gd := range gerritProjects {
 				files := make(map[string]*gr.FileInfo)
 				revisions := make(map[string]gr.RevisionInfo)
@@ -328,7 +345,7 @@ func TestPoll(t *testing.T) {
 			branch := "master"
 			changeIDFooter := "Ideadc0de"
 			file := "README.md"
-			owner := &gr.AccountInfo{Email: "emso@chromium.org"}
+			owner := &gr.AccountInfo{Email: whitelistedUser}
 			for _, gd := range gerritProjects {
 				var changes []gr.ChangeInfo
 				for i := 0; i < numChanges; i++ {
@@ -374,7 +391,7 @@ func TestPoll(t *testing.T) {
 			rev := "abcdefg"
 			changeID := "project~branch~Ideadc0de"
 			file := "README.md"
-			owner := &gr.AccountInfo{Email: "emso@chromium.org"}
+			owner := &gr.AccountInfo{Email: whitelistedUser}
 			files := make(map[string]*gr.FileInfo)
 			files[file] = &gr.FileInfo{Status: fileStatusAdded}
 			revisions := make(map[string]gr.RevisionInfo)
@@ -402,5 +419,38 @@ func TestPoll(t *testing.T) {
 			})
 		})
 
+		Convey("Two polls (with changes, whitelisted group, not whitelisted user)", func() {
+			api := &mockPollRestAPI{}
+			lastChangeTs := tc.Now().UTC()
+			rev := "abcdefg"
+			changeID := "project~branch~Ideadc0de"
+			file := "README.md"
+			owner := &gr.AccountInfo{Email: "somebody-else@example.com"}
+			files := make(map[string]*gr.FileInfo)
+			files[file] = &gr.FileInfo{Status: fileStatusAdded}
+			revisions := make(map[string]gr.RevisionInfo)
+			revisions[rev] = gr.RevisionInfo{Files: files}
+			api.addChanges(host, whitelistProject, []gr.ChangeInfo{
+				{
+					ID:              changeID,
+					Project:         whitelistProject,
+					CurrentRevision: rev,
+					Updated:         gr.TimeStamp(lastChangeTs),
+					Revisions:       revisions,
+					Owner:           owner,
+				},
+			})
+			So(poll(ctx, api, cp), ShouldBeNil)
+			tc.Add(time.Second)
+			So(poll(ctx, api, cp), ShouldBeNil)
+			Convey("Updates last poll timestamp to last change timestamp", func() {
+				p := &Project{ID: gerritProjectID(host, whitelistProject)}
+				So(ds.Get(ctx, p), ShouldBeNil)
+				So(lastChangeTs.Equal(p.LastPoll), ShouldBeTrue)
+			})
+			Convey("Does not enqueue analyze requests", func() {
+				So(len(tq.GetTestable(ctx).GetScheduledTasks()[common.AnalyzeQueue]), ShouldEqual, 0)
+			})
+		})
 	})
 }
