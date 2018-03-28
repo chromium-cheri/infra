@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "18dc7a37_bae0f59d",
+        "filename": "appengine/findit/dto/swarming_task_error.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-28T23:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0678c5da_18480592",
+      "range": {
+        "startLine": 44,
+        "startChar": 21,
+        "endLine": 44,
+        "endChar": 59
+      },
+      "revId": "4ba8dd932dd8e78cbdb5c2b00694c5e030d15240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6aa133f2_c6ff6fe1",
+        "filename": "appengine/findit/dto/swarming_task_error.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-28T23:34:44Z",
+      "side": 1,
+      "message": "It refers to pipeline. This is the error when pipeline timed out.",
+      "parentUuid": "d6ac803c_66191295",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "4ba8dd932dd8e78cbdb5c2b00694c5e030d15240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c22ef4dd_e3b337b0",
         "filename": "appengine/findit/pipelines/test_failure/run_test_swarming_task_pipeline.py",
         "patchSetId": 9
@@ -59,6 +107,30 @@
       "writtenOn": "2018-03-28T22:21:08Z",
       "side": 1,
       "message": "How we end up with a timeout of 2 hours? How do we handle that the task is in queue for too long on Swarming side?",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 71
+      },
+      "revId": "4ba8dd932dd8e78cbdb5c2b00694c5e030d15240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58fdda07_ad6a0bb1",
+        "filename": "appengine/findit/pipelines/test_failure/run_test_swarming_task_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-28T23:34:44Z",
+      "side": 1,
+      "message": "I originally thought 2 hours are long enough since the tasks typically only run for several minutes. But it\u0027s true we should make the time span longer in case, as you said, tasks in queue for a long time.\n\nI found that actually we have a \u0027task_timeout_hours\u0027 in config for 24 hours. I can change both pipelines to use that config as timeouts. WDYT?",
+      "parentUuid": "c22ef4dd_e3b337b0",
       "range": {
         "startLine": 22,
         "startChar": 4,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "fc89e488_e9315809",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-28T23:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f0f13ea_2d2c6a2a",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "4ba8dd932dd8e78cbdb5c2b00694c5e030d15240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c881b7_fb0ae825",
         "filename": "appengine/findit/services/swarmed_test_util.py",
         "patchSetId": 9
@@ -105,6 +201,30 @@
       "writtenOn": "2018-03-28T22:16:04Z",
       "side": 1,
       "message": "Wondering whether this should be handled by the caller code.\nBut I\u0027d leave it to you.\n\nWhat I see here is that we might have mixed the a few functionality all together -- the state of the Swarming task and the results of tests in this Swarming task.",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "4ba8dd932dd8e78cbdb5c2b00694c5e030d15240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4802e7c_a629a3de",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-28T23:34:44Z",
+      "side": 1,
+      "message": "Moved to callers to handle this.",
+      "parentUuid": "c4c881b7_fb0ae825",
       "range": {
         "startLine": 62,
         "startChar": 8,
