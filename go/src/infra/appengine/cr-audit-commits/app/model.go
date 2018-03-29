@@ -9,7 +9,10 @@ import (
 	"strings"
 	"time"
 
+	"golang.org/x/net/context"
+
 	ds "go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/common/logging"
 )
 
 // AuditStatus is the enum for RelevantCommit.Status.
@@ -155,6 +158,56 @@ type RuleResult struct {
 	RuleName         string
 	RuleResultStatus RuleStatus
 	Message          string
+	// Freeform string that can be used by rules to pass data to notifiers.
+	// Notably used by the .GetToken and .SetToken methods.
+	MetaData string `gae:",noindex"`
+}
+
+// GetToken returns the value of a token, and a boolean indicating if the token
+// exists (as opposed to the token being the empty string).
+// Assumes rr.MetaData is a \n separated list of "key:value" strings, used by
+// rules to specify details of the notification not conveyed in the .Message
+// field.
+func (rr *RuleResult) GetToken(ctx context.Context, tokenName string) (string, bool) {
+	tokenName = escapeToken(tokenName)
+	pairs := strings.Split(rr.MetaData, "\n")
+	for _, v := range pairs {
+		parts := strings.SplitN(v, ":", 2)
+		if len(parts) != 2 {
+			logging.Warningf(ctx, "Missing ':' separator in key:value token %s in RuleResult.MetaData", v)
+			continue
+		}
+		if parts[0] != tokenName {
+			continue
+		}
+		return unescapeToken(parts[1]), true
+	}
+	return "", false
+}
+
+// SetToken modifies the value of the token if it exists, or adds it if not.
+// Assumes rr.MetaData is a \n separated list of "key:value" strings, used by
+// rules to specify details of the notification not conveyed in the .Message
+// field.
+func (rr *RuleResult) SetToken(ctx context.Context, tokenName string, tokenValue string) error {
+	var err error
+	tokenValue = escapeToken(tokenValue)
+	tokenName = escapeToken(tokenName)
+	modified := false
+	newVal := fmt.Sprintf("%s:%s", tokenName, tokenValue)
+	pairs := strings.Split(rr.MetaData, "\n")
+	for i, v := range pairs {
+		if strings.HasPrefix(v, tokenName+":") {
+			pairs[i] = newVal
+			modified = true
+			break
+		}
+	}
+	if !modified {
+		pairs = append(pairs, newVal)
+	}
+	rr.MetaData = strings.Join(pairs, "\n")
+	return nil
 }
 
 // GetViolations returns the subset of RuleResults that are violations.

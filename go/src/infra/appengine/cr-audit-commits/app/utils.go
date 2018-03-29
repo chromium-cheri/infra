@@ -304,3 +304,21 @@ func initializeClients(ctx context.Context, cfg *RepoConfig) (*Clients, error) {
 	}
 	return cs, nil
 }
+
+func escapeToken(t string) string {
+	return strings.Replace(
+		strings.Replace(
+			strings.Replace(
+				t, "\\", "\\\\", -1),
+			"\n", "\\n", -1),
+		":", "\\c", -1)
+
+}
+func unescapeToken(t string) string {
+	return strings.Replace(
+		strings.Replace(
+			strings.Replace(
+				t, "\\c", ":", -1),
+			"\\n", "\n", -1),
+		"\\\\", "\\", -1)
+}
