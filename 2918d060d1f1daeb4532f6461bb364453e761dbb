@@ -22,6 +22,30 @@
       "revId": "2918d060d1f1daeb4532f6461bb364453e761dbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "669fe9f4_d24cc615",
+        "filename": "appengine/findit/pipelines/flake_failure/update_flake_analysis_data_points_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-29T23:48:45Z",
+      "side": 1,
+      "message": "For direct inputs for pipelines, I think it\u0027s better they live in the same file as the pipeline for now. I don\u0027t have plans to move inputs for now, the reason for this particular change is the output will need some code to create and modify it in a services module. better for pipelines to import from services rather than the other way around, so moving stuff that\u0027ll go in services to dto\u0027s as the lowest level",
+      "parentUuid": "8d0e7903_71361815",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 40
+      },
+      "revId": "2918d060d1f1daeb4532f6461bb364453e761dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
