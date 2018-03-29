@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7fb05823_ad7cbfd8",
+        "filename": "appengine/findit/services/test_failure/test/test_swarming_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-29T22:13:29Z",
+      "side": 1,
+      "message": "This is just to cover that piece of code. I can add other 2 ts.",
+      "parentUuid": "89290aba_76848396",
+      "range": {
+        "startLine": 313,
+        "startChar": 6,
+        "endLine": 314,
+        "endChar": 48
+      },
+      "revId": "a8eb6527a2a3ebe41959486d1fabd1724bd675e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a662164_912f8b8d",
         "filename": "appengine/findit/services/test_failure/test_swarming.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e14281b1_91f81a76",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-29T22:13:29Z",
+      "side": 1,
+      "message": "I actually found a good function in time_util, use that function instead.",
+      "parentUuid": "6a662164_912f8b8d",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 74
+      },
+      "revId": "a8eb6527a2a3ebe41959486d1fabd1724bd675e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0841efb_79e3cd21",
         "filename": "appengine/findit/services/test_failure/test_swarming.py",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2018-03-29T22:06:02Z",
       "side": 1,
       "message": "is it an error if some of these are missing? e.g. assert if status is completed, then at least completed and started ts should be present?",
+      "range": {
+        "startLine": 235,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 43
+      },
+      "revId": "a8eb6527a2a3ebe41959486d1fabd1724bd675e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a4b1a87_92b7dbc9",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-29T22:13:29Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s a big deal at waterfall side.",
+      "parentUuid": "c0841efb_79e3cd21",
       "range": {
         "startLine": 235,
         "startChar": 6,
