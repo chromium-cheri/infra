@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "bb656746_b7c24eaa",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-29T19:15:32Z",
+      "side": 1,
+      "message": "It seems that the key/value format is specific to the current use case, and not general enough for all rules.\n\nCould we just make this field a raw string without enforcing the format and leave the format of the string up to the audit/notifier function? What if another audit rule want to pass over a list of string to the notifier?\n\nBesides, how about naming it AuditMetaData or just metadata?",
+      "parentUuid": "0b347887_4c300f37",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 46
+      },
+      "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "175a6fc1_0b67643a",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 2
