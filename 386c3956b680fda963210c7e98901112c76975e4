@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "7e383e7e_55de4250",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-29T00:00:18Z",
+      "side": 1,
+      "message": "\u003e \u003e It can. A branch can have a starting revision that happened before the branching point, in that case all revisions after the starting revision and until the branching point will be in the branch and in the trunk.\n\u003e \n\u003e Will they (commits in the branch and in the trunk) have the same git hashes? Mind an example?\nThey are the same commit, just to be clear. For example the commit 148f8c6 is visible in https://chromium.googlesource.com/chromium/src.git/+log/refs/branch-heads/3382\nand also in trunk: https://chromium.googlesource.com/chromium/src.git/+log?s\u003d7abcb7f3036bec42a06a04a9045a56facea038fa\n\nEnsuring that there is no overlap (that each commit is only scanned once) would require us to validate that a starting commit is set for each ref, but given that we are working on supporting ref patterns, this is not feasible.\n\u003e \n\u003e \u003e \n\u003e \u003e Also, we want to be able to have separate repo configs scanning the same ref. e.g \u0027refs/heads/master\u0027 and \u0027refs/heads/m.*\u0027 There is no foreseeable use case for this, but the overlap is technically possible so we must account for it.\n\u003e \n\u003e Let\u0027s discuss more on this in a quick meeting.\n\u003e \n\u003e \u003e \n\u003e \u003e Also, more immediately this change enables a change like that of the skia autoroller team: https://chromium-review.googlesource.com/c/infra/infra/+/960586 that adds a separate repo config that also monitors src master, but has different repo-level configs (in their case monorail project)\n\u003e \n\u003e Regarding the Skia case, could those be put into the audit rule set instead of repo-level configs?\nYes, but this would require a refactor that is a bit of a hassle: notification functions were designed to take a repoconfig and a relevant commit. Determining which ruleset(s) corresponds to the relevant commit is not a 1:1 mapping.\n\nAlso, in adding a separate repo config that monitors the same repo has other advantages:\n - We could eventually split these into separate files to enforce OWNERS permissions.\n - We could enforce different rules from different start times. e.g. If skia lands their change, the app won\u0027t re-audit old commits unless we hack the datastore, but if we allow them to set their preferred starting commit on their separate repo config, the app will back-audit the applicable commits.",
+      "parentUuid": "e6344407_8c53dfba",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 5
+      },
+      "revId": "386c3956b680fda963210c7e98901112c76975e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b00e9aa_2fa510c7",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 3
