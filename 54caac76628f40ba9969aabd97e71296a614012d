@@ -107,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "10e3abe1_f363f160",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-29T18:44:28Z",
+      "side": 1,
+      "message": "Universal will fetch a prebuilt wheel and that\u0027s it. UniversalSource will compile a universal wheel from a tarball.",
+      "parentUuid": "a2f8d3e3_87d20839",
+      "range": {
+        "startLine": 312,
+        "startChar": 2,
+        "endLine": 312,
+        "endChar": 11
+      },
+      "revId": "54caac76628f40ba9969aabd97e71296a614012d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be671e29_6dad629c",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 2
