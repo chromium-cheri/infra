@@ -263,6 +263,30 @@
     },
     {
       "key": {
+        "uuid": "3e0e6038_8088f76e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-29T21:14:27Z",
+      "side": 1,
+      "message": "The comment in the old patch enforcing the format made it not a \"raw\" string -- no format is established like the key/value.\nThe comment in the latest patch looks good to me.\n\nHowever, it might make sense to extract the GetToken/SetToken functions into a separate module/file. Two reasons:\n1. They enforce a format in the metadata that is against the new comment.\n2. They could be reused to process the notification state.\n\nBut either way, I\u0027m also fine with the latest patchset.",
+      "parentUuid": "ec1eac26_f64f0696",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 46
+      },
+      "revId": "287ecdf101948fecb53f7e73843bceccb31185ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "175a6fc1_0b67643a",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 2
