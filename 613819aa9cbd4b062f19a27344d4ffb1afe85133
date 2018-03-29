@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "96d91844_2ceb2fba",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-03-29T16:45:08Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "50dfb15c_eff667f4",
+      "revId": "613819aa9cbd4b062f19a27344d4ffb1afe85133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c331b7a7_fb3b193b",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "613819aa9cbd4b062f19a27344d4ffb1afe85133",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6114b179_18d5f52d",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-03-29T16:45:08Z",
+      "side": 1,
+      "message": "Also seems a bit nicer. Done.",
+      "parentUuid": "c331b7a7_fb3b193b",
+      "revId": "613819aa9cbd4b062f19a27344d4ffb1afe85133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
