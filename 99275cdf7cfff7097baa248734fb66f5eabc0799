@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "94c42bb0_9925cbe9",
+        "filename": "appengine/monorail/static/css/ph_core.css",
+        "patchSetId": 8
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-03-29T20:53:43Z",
+      "side": 1,
+      "message": "https://screenshot.googleplex.com/fQ8Sm4jROM2\n\nI think the colors are too close together. Also I chose #6ec5ff; because it matches the color of the approval cards in the polymer page (go/latest-flt-mock). Although the colors on that could change. I wanted this to match that.",
+      "parentUuid": "72ac6f25_61bb0bbe",
+      "revId": "99275cdf7cfff7097baa248734fb66f5eabc0799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad05fd0b_3b9f872a",
         "filename": "appengine/monorail/templates/tracker/launch-gates-widget.ezt",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "99275cdf7cfff7097baa248734fb66f5eabc0799",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e8a2f5c_62b3ad55",
+        "filename": "appengine/monorail/templates/tracker/launch-gates-widget.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-03-29T20:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad05fd0b_3b9f872a",
+      "revId": "99275cdf7cfff7097baa248734fb66f5eabc0799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "f913d1de_54a13e1b",
+        "filename": "appengine/monorail/templates/tracker/launch-gates-widget.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-03-29T20:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f897e73_24cb352f",
+      "revId": "99275cdf7cfff7097baa248734fb66f5eabc0799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1279b59d_5418d081",
         "filename": "appengine/monorail/templates/tracker/template-detail-page.ezt",
         "patchSetId": 8
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "6863ccfa_4a75696d",
+        "filename": "appengine/monorail/templates/tracker/template-detail-page.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-03-29T20:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1279b59d_5418d081",
+      "revId": "99275cdf7cfff7097baa248734fb66f5eabc0799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0011554e_13630e26",
         "filename": "appengine/monorail/templates/tracker/template-detail-page.ezt",
         "patchSetId": 8
@@ -102,6 +174,24 @@
       "revId": "99275cdf7cfff7097baa248734fb66f5eabc0799",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6810b06b_4afc1a6e",
+        "filename": "appengine/monorail/templates/tracker/template-detail-page.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-03-29T20:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0011554e_13630e26",
+      "revId": "99275cdf7cfff7097baa248734fb66f5eabc0799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
