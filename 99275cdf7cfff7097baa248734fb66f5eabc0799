@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88703b4d_e433244b",
+        "filename": "appengine/monorail/templates/tracker/launch-gates-widget.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-03-29T19:34:12Z",
+      "side": 1,
+      "message": "FYI: my plan here would be to pass some list of input ids (eg. [approval_id_ms_3, approval_id_ms_4]) that will be used to get the element and check them. An approval\u0027s id would show up at most once in this list. If it doesn\u0027t show up at all, the approval\u0027s row stays checked at the \u0027omit\u0027 column.",
+      "revId": "99275cdf7cfff7097baa248734fb66f5eabc0799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
