@@ -121,7 +121,7 @@
   [for fields]
     [# TODO(jrobbins): determine applicability dynamically and update fields in JS]
     [# TODO(jojwang): monorail:3241, un-suppress showing approval types in templates]
-    [is fields.field_def.type_name "APPROVAL_TYPE"][else][if-any fields.field_def.approval_id][else]
+    [if-any fields.field_def.approval_id][else]
       <tr>
         <th>[fields.field_name]:</th>
         <td colspan="2">
@@ -134,7 +134,7 @@
           [end]
         </td>
       <tr>
-    [end][end]
+    [end]
   [end]
 
   <tr>
@@ -153,6 +153,13 @@
        [else]
          [initial_admins]
        [end]
+     </td>
+   </tr>
+
+   <tr>
+     <th>Launch gates and Approval tasks</th>
+     <td colspan="7">
+       [include "launch-gates-widget.ezt"]
      </td>
    </tr>
 
