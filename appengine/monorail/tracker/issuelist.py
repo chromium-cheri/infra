@@ -144,6 +144,9 @@ class IssueList(servlet.Servlet):
     # grid view.
     user_hotlists = self.services.features.GetHotlistsByUserID(
         mr.cnxn, mr.auth.user_id)
+
+    # TODO(CL) is stringifying here the best way to pass data?
+    import json
     page_data.update({
         'issue_tab_mode': 'issueList',
         'pagination': pipeline.pagination,
@@ -170,7 +173,11 @@ class IssueList(servlet.Servlet):
         'edit_hotlist_token': '',
         'add_local_ids': '',
         'placeholder': '',
-        'col_spec': ''
+        'col_spec': '',
+
+        # TODO(CL): Is there a better way to get this?
+        # TODO(CL): Is this safe to pass to the client?
+        'label_prefixes': json.dumps(config.exclusive_label_prefixes),
     })
 
     return page_data

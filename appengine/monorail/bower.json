@@ -1,6 +1,6 @@
 {
   "name": "monorail",
-   "version": "1.0.0",
+  "version": "1.0.0",
   "moduleType": [
     "es6"
   ],
@@ -11,12 +11,14 @@
   ],
   "dependencies": {
     "polymer": "Polymer/polymer#^2.0.0",
-    "webcomponentsjs": "webcomponents/webcomponentsjs#^1.0.1"
+    "webcomponentsjs": "webcomponents/webcomponentsjs#^1.0.1",
+    "google-chart": "GoogleWebComponents/google-chart#^2.0.0",
+    "paper-spinner": "^2.1.0"
   },
   "devDependencies": {
     "web-component-tester": "Polymer/web-component-tester#6.0.0"
   },
-   "resolutions": {
+  "resolutions": {
     "webcomponentsjs": "^v1.0.0"
   }
 }

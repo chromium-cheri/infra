@@ -1,0 +1,236 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/polymer/lib/elements/dom-if.html">
+<link rel="import" href="../bower_components/polymer/lib/elements/dom-repeat.html">
+<link rel="import" href="../bower_components/google-chart/google-chart.html">
+<link rel="import" href="../bower_components/paper-spinner/paper-spinner-lite.html">
+
+
+<dom-module id="burndown-chart">
+  <template>
+    <style>
+      #container {
+        display: flex;
+      }
+      #controls {
+        flex: 2;
+        background-color: #eee;
+      }
+      #chart-container {
+        flex: 8;
+      }
+      #chart {
+      }
+    </style>
+    <div id="container">
+
+      <div id="controls">
+        <div>
+          {{ unsupportedFields }}
+        </div>
+
+
+        <div>
+          <button
+            on-click="handleChangeBucket"
+            data-bucketby="component"
+            >By component</button>
+        </div>
+
+        <template is="dom-repeat" items="{{labelPrefixes}}" as="prefix">
+          <div>
+            <button
+              on-click="handleChangeBucket"
+              data-bucketby="label"
+              data-label-prefix$="{{ prefix }}"
+              >By label: {{prefix}}</button>
+          </div>
+        </template>
+      </div>
+
+      <div id="chart-container">
+        <template is="dom-if" if="{{ dataReady }}">
+          <google-chart
+            id="chart"
+            type="line"
+            options='{{ chartOptions }}'
+            cols='{{ chartColumns }}'
+            rows='{{ chartRows }}'>
+          </google-chart>
+        </template>
+        <template is="dom-if" if="{{ !dataReady }}">
+          <paper-spinner-lite active class="thick"></paper-spinner-lite>
+        </template>
+      </div>
+
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    class BurndownChart extends Polymer.Element {
+      static get is() { return 'burndown-chart'; }
+
+      ready() {
+        super.ready();
+        this.validateAttributes();
+      }
+
+      updateChart() {
+        this.dataReady = false;
+        this._debouncer = Polymer.Debouncer.debounce(
+          this._debouncer, Polymer.Async.timeOut.after(100),
+          () => {
+            this.loadChartRange().then(chartData => {
+              const columns = chartData[0]
+              const rows = chartData[1]
+              const formattedColumns = [{
+                label: 'Date',
+                type: 'datetime',
+              }].concat(columns.map(c => ({
+                label: c,
+                type: 'number',
+              })))
+
+              console.log('chartColumns', formattedColumns)
+              console.log('chartRows', rows)
+
+              this.set('chartColumns', formattedColumns);
+              this.set('chartRows', rows);
+              this.dataReady = true;
+            })
+          }
+        );
+      }
+
+      validateAttributes() {
+        if (!this.projectName) {
+          throw new Error('No project specified for chart, exiting.');
+        }
+      }
+
+      async loadChartRange() {
+        const daysBack = 15; // parameterize
+        const dayInSeconds = 60 * 60 * 24;
+        const currentTimestamp = Math.round((new Date()).getTime() / 1000);
+        let chartRows = [];
+        let dateRange = [];
+        let uniqueColumns = [];
+
+        let loadingPromises = [];
+        let unsupportedFields = [];
+
+        for (let i = 0; i <= daysBack; i++) {
+          let ts = currentTimestamp - (i * dayInSeconds);
+          dateRange.push(currentTimestamp - (i * dayInSeconds));
+        }
+
+        const allData = await Promise.all(dateRange.map((timestamp) => (
+          this.loadChartData(timestamp)
+        )));
+
+        // Build unique column names.
+        allData.forEach((res) => {
+          console.log('res', res)
+          unsupportedFields = unsupportedFields.concat(res.response.unsupported_fields)
+          uniqueColumns = uniqueColumns.concat(Object.keys(res.response.results))
+        });
+        const columnNamesArr = Array.from(new Set(uniqueColumns))
+
+        allData.forEach((res) => {
+          const tsDateTime = new Date(res.timestamp * 1000);
+          const data = res.response.results
+          // Initialize array of zeros.
+          const row = Array.from({length: columnNamesArr.length}, () => 0)
+          for (let key of Object.keys(data)) {
+            const index = columnNamesArr.indexOf(key)
+            row[index] += data[key]
+          }
+
+          chartRows.push([tsDateTime].concat(row))
+        });
+
+        if (unsupportedFields.length) {
+          this.unsupportedFields = 'Unsupported fields: ' + unsupportedFields.join(', ')
+        } else {
+          this.unsupportedFields = '';
+        }
+
+        return [columnNamesArr, chartRows]
+      }
+
+      loadChartData(timestamp) {
+        const params = new URLSearchParams(document.location.search.substring(1));
+        const q = params.get('q');
+
+        const url = `/p/${this.projectName}/feeds/snapshotCounts?bucketby=${this.bucketBy}&timestamp=${timestamp}&label_prefix=${this.labelPrefix}&q=${q}`
+        return fetch(url, { credentials: 'include' }).then((response) => {
+          return response.text();
+        }).then((text) => {
+          // Strip CSSI prefix.
+          return {
+            timestamp: timestamp,
+            response: JSON.parse(text.substr(5))
+          };
+        });
+      }
+
+      handleChangeBucket(e) {
+        this.bucketBy = e.target.dataset.bucketby
+        this.labelPrefix = e.target.dataset.labelPrefix
+      }
+
+      static get properties() {
+        return {
+          chartOptions: {
+            type: Object,
+            legend: {
+              position: 'none'
+            },
+            value: {
+              title: 'Issue Burndown Chart',
+              width: 800,
+              height: 400,
+              hAxis: {
+                format: 'M/d/yy',
+              },
+            },
+          },
+          dataReady: {
+            type: Boolean,
+            value: false,
+          },
+          chartRows: {
+            type: Array,
+            value: []
+          },
+          chartColumns: {
+            type: Array,
+            value: []
+          },
+          projectName: {
+            type: String
+          },
+          bucketBy: {
+            type: String,
+            observer: 'updateChart',
+            value: 'label',
+          },
+          labelPrefix: {
+            type: String,
+            observer: 'updateChart',
+            value: 'Type',
+          },
+          labelPrefixes: {
+            type: Array,
+          },
+          unsupportedFields: {
+            type: String,
+            value: '',
+          }
+        }
+      }
+
+    }
+    customElements.define(BurndownChart.is, BurndownChart);
+  </script>
+</dom-module>

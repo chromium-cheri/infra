@@ -68,11 +68,13 @@ deps:
 	bower install
 	npm install
 
-vulcanize: deps
+# TODO(CL): Add burndown chart to this
+vulcanize:
 	$(VULCANIZE_PATH) elements/approval-page.html --inline-script | $(CRISPER_PATH) --html elements/approval-page.vulcanized.html --js elements/approval-page.vulcanized.js --only-split
+	$(VULCANIZE_PATH) elements/bar-chart.html --inline-script | $(CRISPER_PATH) --html elements/bar-chart.vulcanized.html --js elements/bar-chart.vulcanized.js --only-split
 
 clean_vulcanized:
-	rm -f elements/approval-page.vulcanized.js elements/approval-page.vulcanized.html
+	rm -f elements/*.vulcanized.js elements/*.vulcanized.html
 
 
 # AppEngine apps can be tested locally and in non-default versions upload to
