@@ -304,3 +304,37 @@ func initializeClients(ctx context.Context, cfg *RepoConfig) (*Clients, error) {
 	}
 	return cs, nil
 }
+
+func escapeToken(t string) string {
+	return strings.Replace(
+		strings.Replace(
+			strings.Replace(
+				t, "\\", "\\\\", -1),
+			"\n", "\\n", -1),
+		":", "\\c", -1)
+
+}
+func unescapeToken(t string) string {
+	// Hack needed due to golang's lack of positive lookbehind in regexp.
+
+	// Only replace \n for newline if preceded by an even number of
+	// backslashes.
+	re := regexp.MustCompile("\\\\+n") // One or more slashes followed by n.
+	t = re.ReplaceAllStringFunc(t, func(s string) string {
+		if len(s)%2 != 0 { // Odd number of preceding slashes.
+			return s
+		}
+		return strings.Replace(s, "\\n", "\n", 1)
+	})
+
+	// Same for colons.
+	re = regexp.MustCompile("\\\\+c") // One or more slashes followed by n.
+	t = re.ReplaceAllStringFunc(t, func(s string) string {
+		if len(s)%2 != 0 { // Odd number of preceding slashes.
+			return s
+		}
+		return strings.Replace(s, "\\c", ":", 1)
+	})
+
+	return strings.Replace(t, "\\\\", "\\", -1)
+}
