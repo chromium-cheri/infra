@@ -156,6 +156,13 @@
      </td>
    </tr>
 
+   <tr>
+     <th>Add Launch gates and Approval tasks</th>
+     <td colspan="7">
+       [include "launch-gates-widget.ezt"]
+     </td>
+   </tr>
+
   [if-any allow_edit]
     <tr>
       <td></td>

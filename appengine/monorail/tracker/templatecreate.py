@@ -23,6 +23,7 @@ from tracker import tracker_bizobj
 from tracker import tracker_helpers
 from tracker import tracker_views
 from services import user_svc
+from proto import tracker_pb2
 
 
 class TemplateCreate(servlet.Servlet):
@@ -73,6 +74,9 @@ class TemplateCreate(servlet.Servlet):
         'initial_component_required': ezt.boolean(False),
         'initial_admins': '',
         'fields': field_views,
+        'milestones': [tracker_pb2.Milestone(name="Milestone1"),
+                       tracker_pb2.Milestone()],
+        'approval_defs': ['a', 'b', 'c', 'd'],
         }
 
   def ProcessFormData(self, mr, post_data):

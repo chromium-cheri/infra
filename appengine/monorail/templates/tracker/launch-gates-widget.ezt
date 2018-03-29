@@ -1,0 +1,27 @@
+<table id="launch-gates-table">
+  <tr>
+    <th>Don't include</th>
+    [for milestones]
+      <th><input value="[milestones.name]"></th>
+    [end]
+  </tr>
+  [for approval_defs]
+    <tr>
+      <td><input type="checkbox"</td>
+      <td></td>
+    </tr>
+  [end]
+</table>
+
+
+<script type="text/javascript" nonce=[nonce]>
+runOnLoad(function() {
+  _onload();
+
+
+  
+
+
+});
+
+</script>
