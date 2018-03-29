@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9ef0137_5d68ca2d",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-03-29T23:02:52Z",
+      "side": 1,
+      "message": "I think this could be const, so it could be put below `category \u003d \"Spacey\"`.",
+      "revId": "7e558f6de57adad5f986d8d1cd7f801be794a01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e588b98_2218bbda",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-03-29T23:02:52Z",
+      "side": 1,
+      "message": "If you declare it as a slice rather than array, then the length number never needs to be updated: []string{\".mk\", \"makefile\", \"Makefile\"}\n\nThe name of this indicates that it contains extensions, but it contains both basenames and extensions. Maybe in this case, a more vague variable name would be OK, e.g. `spaceMixBlacklist`.",
+      "range": {
+        "startLine": 24,
+        "startChar": 36,
+        "endLine": 24,
+        "endChar": 45
+      },
+      "revId": "7e558f6de57adad5f986d8d1cd7f801be794a01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3454c32e_a5a7ba68",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-03-29T23:02:52Z",
+      "side": 1,
+      "message": "The function name could indicate whether it will return true or false for ignored or non-ignored paths, e.g. `isIgnoredBySpaceMix`.",
+      "revId": "7e558f6de57adad5f986d8d1cd7f801be794a01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24723043_e7eb57cb",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-03-29T23:02:52Z",
+      "side": 1,
+      "message": "Unrelated to this CL, I wonder if lineno or line_num or something would be a better argument name than pos here. No need to change this in this CL though.",
+      "range": {
+        "startLine": 89,
+        "startChar": 38,
+        "endLine": 89,
+        "endChar": 41
+      },
+      "revId": "7e558f6de57adad5f986d8d1cd7f801be794a01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d76459a_f2c4cedb",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-03-29T23:02:52Z",
+      "side": 1,
+      "message": "Potentially we could add more extensions and filenames to the blacklist besides Makefiles; in that case it would make sense for the message to be more generic, e.g. \"Not emitting comments for file: %s\", path",
+      "revId": "7e558f6de57adad5f986d8d1cd7f801be794a01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c7e76ba_53e8554c",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-03-29T23:02:52Z",
+      "side": 1,
+      "message": "This is good since it\u0027s consistent with the above, although optionally it seems like it could also be written as:\n\n    So(checkSpaceMix(\"Makefile\", \"\\t  some code\", 1), ShouldBeNil)",
+      "revId": "7e558f6de57adad5f986d8d1cd7f801be794a01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
