@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee2609b0_906e9ebc",
+        "filename": "appengine/findit/dto/dict_of_basestring.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-29T21:59:40Z",
+      "side": 1,
+      "message": "Double check: should we remove this or not?\n\nI must miss the context of the discussion between you and chan. So your call.",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "79bfd46e0039284d92c61fca42f079b16d14b72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9460790_f8eeaefd",
+        "filename": "appengine/findit/model/model_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-29T21:59:40Z",
+      "side": 1,
+      "message": "Returns None if exception happens",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "79bfd46e0039284d92c61fca42f079b16d14b72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
