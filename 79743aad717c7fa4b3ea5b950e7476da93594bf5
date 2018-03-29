@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0c08222d_dbf86f75",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T23:24:51Z",
+      "side": 1,
+      "message": "I added class docstrings and comments in GetUser() to clarify what belongs in the API methods.  The real code will have most validation done in work_env, and it would raise appropriate exceptions from work_env or the services layer, not AssertionError here.",
+      "parentUuid": "15620afc_573177c1",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "746f6881_59f26f01",
         "filename": "appengine/monorail/api/monorail_servicer.py",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2018-03-26T19:14:31Z",
       "side": 1,
       "message": "FYI GCP recently announced some DDoS protection features, but I\u0027m not sure how usable they are for Monorail: https://cloud.google.com/armor/",
+      "range": {
+        "startLine": 47,
+        "startChar": 36,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bb28362_a7ef95a9",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T23:24:51Z",
+      "side": 1,
+      "message": "Thanks for the link.  I only see stuff there about whitelisting or blacklisting IP addresses.  I don\u0027t see anything about rate limits, it seems more like a firewall.   It\u0027s still alpha, so I\u0027ll check back to see if they make it do what we need.",
+      "parentUuid": "746f6881_59f26f01",
       "range": {
         "startLine": 47,
         "startChar": 36,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "5a46d254_f12f0557",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T23:24:51Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "c6af498c_986b567a",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d51be9b_9e46ce21",
         "filename": "appengine/monorail/api/monorail_servicer.py",
         "patchSetId": 2
@@ -70,6 +130,24 @@
       "writtenOn": "2018-03-26T19:40:14Z",
       "side": 1,
       "message": "Any chance these could be \"automated\", something like\n\n  except Exception as e:\n    if typeof(e) in (list, of, known, exception, types):\n      context.set_code(e.StatusCode)\n      context.details(e.Message)\n\nor something like that?",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a5598c_897dcc0a",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T23:24:51Z",
+      "side": 1,
+      "message": "Although this list looks long, I don\u0027t expect it to grow, except for the oauth exception TODO\u0027s.  And, I like it all spelled out on separate lines so that that we can use source line test coverage to know that we are testing every possibility.",
+      "parentUuid": "2d51be9b_9e46ce21",
       "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "50c91e8d_6d21d3b2",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T23:24:51Z",
+      "side": 1,
+      "message": "Good point.   I\u0027ll try to add that in an upcoming patchset.",
+      "parentUuid": "9600b5f0_25c94007",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2cc6b118_ad356bec",
         "filename": "appengine/monorail/api/monorail_servicer.py",
         "patchSetId": 2
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "8f2f7713_fc118cd3",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T23:24:51Z",
+      "side": 1,
+      "message": "This is gone now.  My plan was to build permission checking into every method of work_env and make that be used by UI, v1, and v2.   Without these checks here, I just need to be sure that is done before implementing v2 handler bodies.",
+      "parentUuid": "2cc6b118_ad356bec",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47be27d0_28b2cc76",
         "filename": "appengine/monorail/api/monorail_servicer.py",
         "patchSetId": 2
@@ -121,6 +235,24 @@
       "writtenOn": "2018-03-26T18:50:47Z",
       "side": 1,
       "message": "Correct me if I\u0027m wrong but seems like this is a handler-specific ACL check being done in the base class. Will every ACL check for any handler need to be added to this function?",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec328474_973c9301",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T23:24:51Z",
+      "side": 1,
+      "message": "This is gone.  See my comment to Aaron above.",
+      "parentUuid": "47be27d0_28b2cc76",
       "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -167,6 +299,48 @@
     },
     {
       "key": {
+        "uuid": "68f088cd_e1794fb8",
+        "filename": "appengine/monorail/api/monorail_v2_api_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T23:24:51Z",
+      "side": 1,
+      "message": "For this particular case, I renamed it to MonorailContext which has no \"V2\" because I think I could change the existing v1 API and UI to use a MonorailContext (maybe alongside a MonorailRequest).",
+      "parentUuid": "d074d47d_7f9ef73e",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1615717f_ced4c997",
+        "filename": "appengine/monorail/api/monorail_v2_api_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T23:24:51Z",
+      "side": 1,
+      "message": "You are right to point out that the API does not have the requirements that motivated mr for the UI code.  I trimmed it down to a new MonorailContext class that just holds objects that deal with the mechanics of handling the request, with no parsing of the request itself.",
+      "parentUuid": "cd77553c_2e933896",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fdc4466c_d221413a",
         "filename": "appengine/monorail/api/monorail_v2_api_request.py",
         "patchSetId": 2
@@ -178,6 +352,24 @@
       "writtenOn": "2018-03-26T19:40:14Z",
       "side": 1,
       "message": "Why are all of these parameters assumed to exist for all queries? The vast majority of them only make sense for searches; not for project admin or individual issue view pages. Doesn\u0027t seem to me that they should be assumed across the entire new API.",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8224e18a_221c4cd6",
+        "filename": "appengine/monorail/api/monorail_v2_api_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T23:24:51Z",
+      "side": 1,
+      "message": "This is all gone from this class now.  In the UI, contextual query string parameters are passed back and forth to maintain state across page loads.  But, API clients will maintain client-side state themselves.",
+      "parentUuid": "fdc4466c_d221413a",
       "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -201,6 +393,24 @@
     },
     {
       "key": {
+        "uuid": "3b3917cd_28e89ba3",
+        "filename": "appengine/monorail/api/monorail_v2_api_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T23:24:51Z",
+      "side": 1,
+      "message": "This one is gone.  I still have a hasattr(\u0027project_name\u0027) in another place because we need that to calculate the user\u0027s permissions and I want that to be done consistently across all requests.",
+      "parentUuid": "57b812bf_3ba204bc",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b84c2a6e_91aa8976",
         "filename": "appengine/monorail/api/monorail_v2_api_request.py",
         "patchSetId": 2
@@ -218,6 +428,24 @@
     },
     {
       "key": {
+        "uuid": "af766622_57dee11b",
+        "filename": "appengine/monorail/api/monorail_v2_api_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T23:24:51Z",
+      "side": 1,
+      "message": "This is gone.",
+      "parentUuid": "b84c2a6e_91aa8976",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92b7ba04_7c89cfd8",
         "filename": "appengine/monorail/api/monorail_v2_api_request.py",
         "patchSetId": 2
@@ -229,6 +457,24 @@
       "writtenOn": "2018-03-26T19:40:14Z",
       "side": 1,
       "message": "Unused?",
+      "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5101b4b3_be4d058c",
+        "filename": "appengine/monorail/api/monorail_v2_api_request.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T23:24:51Z",
+      "side": 1,
+      "message": "All the request parsing stuff is gone.",
+      "parentUuid": "92b7ba04_7c89cfd8",
       "revId": "79743aad717c7fa4b3ea5b950e7476da93594bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
