@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83685e07_d41edaee",
+        "filename": "appengine/findit/infra_api_clients/swarming/swarming_task_request.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-29T20:33:18Z",
+      "side": 1,
+      "message": "Is this necessary? I think some fields are not needed from the original version. Should we consider removing them?\n\nMaybe refer to the non-dto version.",
+      "range": {
+        "startLine": 134,
+        "startChar": 12,
+        "endLine": 134,
+        "endChar": 22
+      },
+      "revId": "e2a9171b81c596f558e56ee037c8020f8727df19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
