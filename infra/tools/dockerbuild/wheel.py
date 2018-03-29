@@ -281,12 +281,22 @@ SPECS = {s.spec.tag: s for s in (
     only_plat=['mac-x64'],
   ),
 
+
+  SourceOrPrebuilt('MySQL-python', '1.2.5',
+      packaged=[],
+      only_plat=['manylinux-x86', 'manylinux-x64'],
+  ),
   SourceOrPrebuilt('PyYAML', '3.12',
       packaged=[
         'windows-x86',
         'windows-x64',
       ],
   ),
+  SourceOrPrebuilt('MySQLAlchemy', '1.2.5',
+      packaged=[],
+      only_plat=['manylinux-x86', 'manylinux-x64'],
+  ),
+
 
   Universal('appdirs', '1.4.3'),
   UniversalSource('apache-beam', '2.0.0'),
@@ -299,6 +309,7 @@ SPECS = {s.spec.tag: s for s in (
   Universal('Django', '1.9'),
   Universal('enum34', '1.1.6', pyversions=['py2', 'py3']),
   Universal('funcsigs', '1.0.2'),
+  Universal('future', '0.15.2'),
   Universal('futures', '3.1.1'),
 
   Universal('google-api-core', '0.1.1'),
@@ -329,6 +340,7 @@ SPECS = {s.spec.tag: s for s in (
 
   UniversalSource('httplib2', '0.10.3'),
   Universal('idna', '2.5'),
+  Universal('inotify_simple', '1.1.7'),
   Universal('ipaddress', '1.0.18', pyversions=['py2']),
   Universal('json5', '0.6.0'),
   Universal('mock', '2.0.0'),
