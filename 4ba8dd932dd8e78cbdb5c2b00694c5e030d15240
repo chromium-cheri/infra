@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "bda9beb7_5d5ba56f",
+        "filename": "appengine/findit/dto/swarming_task_error.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-29T21:18:21Z",
+      "side": 1,
+      "message": "How about making more explicit like TIMEOUT_WAITING?",
+      "parentUuid": "6aa133f2_c6ff6fe1",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "4ba8dd932dd8e78cbdb5c2b00694c5e030d15240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c22ef4dd_e3b337b0",
         "filename": "appengine/findit/pipelines/test_failure/run_test_swarming_task_pipeline.py",
         "patchSetId": 9
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "I originally thought 2 hours are long enough since the tasks typically only run for several minutes. But it\u0027s true we should make the time span longer in case, as you said, tasks in queue for a long time.\n\nI found that actually we have a \u0027task_timeout_hours\u0027 in config for 24 hours. I can change both pipelines to use that config as timeouts. WDYT?",
       "parentUuid": "c22ef4dd_e3b337b0",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 71
+      },
+      "revId": "4ba8dd932dd8e78cbdb5c2b00694c5e030d15240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db5eb554_249ae8c7",
+        "filename": "appengine/findit/pipelines/test_failure/run_test_swarming_task_pipeline.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-29T21:18:21Z",
+      "side": 1,
+      "message": "sgtm. hardcoded 24H is fine too as we almost never change it.",
+      "parentUuid": "58fdda07_ad6a0bb1",
       "range": {
         "startLine": 22,
         "startChar": 4,
@@ -225,6 +273,30 @@
       "side": 1,
       "message": "Moved to callers to handle this.",
       "parentUuid": "c4c881b7_fb0ae825",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "4ba8dd932dd8e78cbdb5c2b00694c5e030d15240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6240359b_0260a603",
+        "filename": "appengine/findit/services/swarmed_test_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-29T21:18:21Z",
+      "side": 1,
+      "message": "sg. We\u0027d better follow the principle of separation of concerns.",
+      "parentUuid": "f4802e7c_a629a3de",
       "range": {
         "startLine": 62,
         "startChar": 8,
