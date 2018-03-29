@@ -22,6 +22,30 @@
       "revId": "7cbeb569a4c13880e5ec0ec853639559e7b9007f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51342a96_e274f08d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-29T20:24:24Z",
+      "side": 1,
+      "message": "Done. Also added in pipeline\u0027s doctring.",
+      "parentUuid": "da694228_654d5460",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 85
+      },
+      "revId": "7cbeb569a4c13880e5ec0ec853639559e7b9007f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
