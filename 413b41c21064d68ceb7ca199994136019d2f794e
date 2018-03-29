@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "805bcd7f_f2cbc497",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-03-29T18:10:18Z",
+      "side": 1,
+      "message": "This phrase seems to suggest that we\u0027re mainly concerned about conflicts between a submodule defined in the base DEPS, and another defined in a recursively included DEPS.  However, that\u0027s not how the (original) code worked; it worked on DEPS one level at at time.\n\nWhich is correct?  In any case the comment should be clarified.",
+      "range": {
+        "startLine": 47,
+        "startChar": 27,
+        "endLine": 47,
+        "endChar": 55
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bf1dee6_acca2add",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-03-29T18:10:18Z",
+      "side": 1,
+      "message": "In the original version, this code appeared *after* the printing of the .gitmodules file text.  But that\u0027s surely a bug (isn\u0027t it?), because the resolution can result in \"None\": we would skip adding to the eventual results, after having already committed to including the text in the file.\n\nThat\u0027s why I\u0027ve moved it.  But it\u0027s worth calling to your attention.",
+      "range": {
+        "startLine": 192,
+        "startChar": 1,
+        "endLine": 198,
+        "endChar": 0
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
