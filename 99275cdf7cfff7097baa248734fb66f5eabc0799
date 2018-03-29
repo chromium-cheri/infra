@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "72ac6f25_61bb0bbe",
+        "filename": "appengine/monorail/static/css/ph_core.css",
+        "patchSetId": 8
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T20:06:58Z",
+      "side": 1,
+      "message": "Could this be one of the same colors that we already use in the monorail EZT UI?  e.g., #e5ecf9.",
+      "revId": "99275cdf7cfff7097baa248734fb66f5eabc0799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad05fd0b_3b9f872a",
+        "filename": "appengine/monorail/templates/tracker/launch-gates-widget.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T20:06:58Z",
+      "side": 1,
+      "message": "Need quotes: nonce\u003d\"[nonce]\".",
+      "revId": "99275cdf7cfff7097baa248734fb66f5eabc0799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88703b4d_e433244b",
         "filename": "appengine/monorail/templates/tracker/launch-gates-widget.ezt",
         "patchSetId": 8
@@ -13,6 +47,58 @@
       "writtenOn": "2018-03-29T19:34:12Z",
       "side": 1,
       "message": "FYI: my plan here would be to pass some list of input ids (eg. [approval_id_ms_3, approval_id_ms_4]) that will be used to get the element and check them. An approval\u0027s id would show up at most once in this list. If it doesn\u0027t show up at all, the approval\u0027s row stays checked at the \u0027omit\u0027 column.",
+      "revId": "99275cdf7cfff7097baa248734fb66f5eabc0799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f897e73_24cb352f",
+        "filename": "appengine/monorail/templates/tracker/launch-gates-widget.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T20:06:58Z",
+      "side": 1,
+      "message": "Sounds fine.",
+      "parentUuid": "88703b4d_e433244b",
+      "revId": "99275cdf7cfff7097baa248734fb66f5eabc0799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1279b59d_5418d081",
+        "filename": "appengine/monorail/templates/tracker/template-detail-page.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T20:06:58Z",
+      "side": 1,
+      "message": "I don\u0027t think that you need checkRangeSelect here.  IIRC, that is for shift-clicking to select multiple issues in a search result list.",
+      "revId": "99275cdf7cfff7097baa248734fb66f5eabc0799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0011554e_13630e26",
+        "filename": "appengine/monorail/templates/tracker/template-detail-page.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-29T20:06:58Z",
+      "side": 1,
+      "message": "Need space: if (...)",
       "revId": "99275cdf7cfff7097baa248734fb66f5eabc0799",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
