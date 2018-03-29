@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "f5993033_99dba2f9",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-03-29T19:30:04Z",
+      "side": 1,
+      "message": "\u003e Let\u0027s discuss all of these in a meeting. But before that, I\u0027d like to know answers to these questions:\n\u003e 1. Do we want to audit every commit visible to a ref (e.g. a specific release branch), or only those commits LANDED/COMMITTED into that ref? If the later, how to automatically determine which commit to start the auditing for a release branch?\nWe want the user to determine how far to audit. The way to automatically determine where to start auditing for a release branch is to provide refs/heads/master as a parent ref. (This is being added in the new CL) doing so will find the revision where the branch started and consider that the starting revision.\nIf no parent ref is given first commit seen upon first scan will be considered the starting point.\nIn other words, the only way for our scanner to scan past the branching point and into the trunk would be for the user to give a revision in the trunk as the parent ref, which is not likely, but possible.\n\u003e 2. What are the pros and cons of each possible design choice? How strong the user cases are? Do they worth the complexity introduced?\nWe could enforce having a single repo config for each repo url, The advantage would be that we will have a 1:1 relationship between an commit in git and the datastore entity for it, and we\u0027ll also avoid this re-keying.\nbut this will discourage users from adding their custom rules due to the increased friction, it will make it hard to have different starting dates for different rules.\n\u003e 3. Are there other alternatives to avoid the hassle you mentioned?\nWe could leverage the notification tokens we introduced to pass the monorail project, but this would have to make the rule aware of this string.\nIn a way I think this direction is making each repo config into a project config, and I think that is a good thing.\n\u003e \n\u003e Once you got the answers, please schedule a 30-min meeting asap.",
+      "parentUuid": "c146d320_7f9602d5",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 5
+      },
+      "revId": "386c3956b680fda963210c7e98901112c76975e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b00e9aa_2fa510c7",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 3
