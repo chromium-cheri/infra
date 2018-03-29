@@ -140,6 +140,30 @@
       "revId": "a8eb6527a2a3ebe41959486d1fabd1724bd675e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88b4c5a8_554eb2ec",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-29T22:15:07Z",
+      "side": 1,
+      "message": "Ok this is fine then, just making sure Findit doesn\u0027t need to be responsible for detecting malformed responses from Swarming",
+      "parentUuid": "2a4b1a87_92b7dbc9",
+      "range": {
+        "startLine": 235,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 43
+      },
+      "revId": "a8eb6527a2a3ebe41959486d1fabd1724bd675e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
