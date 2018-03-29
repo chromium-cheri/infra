@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "c146d320_7f9602d5",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-03-29T19:01:19Z",
+      "side": 1,
+      "message": "Let\u0027s discuss all of these in a meeting. But before that, I\u0027d like to know answers to these questions:\n1. Do we want to audit every commit visible to a ref (e.g. a specific release branch), or only those commits LANDED/COMMITTED into that ref? If the later, how to automatically determine which commit to start the auditing for a release branch?\n2. What are the pros and cons of each possible design choice? How strong the user cases are? Do they worth the complexity introduced?\n3. Are there other alternatives to avoid the hassle you mentioned?\n\nOnce you got the answers, please schedule a 30-min meeting asap.",
+      "parentUuid": "7e383e7e_55de4250",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 5
+      },
+      "revId": "386c3956b680fda963210c7e98901112c76975e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b00e9aa_2fa510c7",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 3
