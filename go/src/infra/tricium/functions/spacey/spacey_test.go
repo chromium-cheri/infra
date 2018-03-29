@@ -34,6 +34,20 @@ func TestCheckSpaceMix(t *testing.T) {
 			So(c.StartChar, ShouldEqual, 0)
 			So(c.EndChar, ShouldEqual, 2)
 		})
+    Convey("Tab and multiple space in ignored files (with extension)", func() {
+      path := "test.mk"
+      line := "\t  some code"
+      pos := 1
+      c := checkSpaceMix(path, line, pos)
+      So(c, ShouldBeNil)
+    })
+    Convey("Tab and multiple space in ignored files (no extension)", func() {
+      path := "Makefile"
+      line := "\t  some code"
+      pos := 1
+      c := checkSpaceMix(path, line, pos)
+      So(c, ShouldBeNil)
+    })
 	})
 }
 
