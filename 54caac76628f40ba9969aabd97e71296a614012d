@@ -83,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "a2f8d3e3_87d20839",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-03-29T00:48:47Z",
+      "side": 1,
+      "message": "To clarify, it sounds like Universal will try to fetch a prebuilt wheel and fall back to compiling to source if it is missing.  Is that correct?  If so, is there a reason to prefer using UniversalSource?",
+      "parentUuid": "2f7719a4_694f0796",
+      "range": {
+        "startLine": 312,
+        "startChar": 2,
+        "endLine": 312,
+        "endChar": 11
+      },
+      "revId": "54caac76628f40ba9969aabd97e71296a614012d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be671e29_6dad629c",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 2
