@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d842aae8_e5aa454c",
+        "filename": "appengine/findit/dto/dict_of_basestring.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-29T22:22:34Z",
+      "side": 1,
+      "message": "This should be removed",
+      "parentUuid": "ee2609b0_906e9ebc",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "79bfd46e0039284d92c61fca42f079b16d14b72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9460790_f8eeaefd",
         "filename": "appengine/findit/model/model_util.py",
         "patchSetId": 3
@@ -93,6 +117,46 @@
       "revId": "79bfd46e0039284d92c61fca42f079b16d14b72d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e90a82db_927b1523",
+        "filename": "appengine/findit/model/model_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-29T22:22:34Z",
+      "side": 1,
+      "message": "Could you also update other \u0027model\u0027s to \u0027entity\u0027? And also the file name.",
+      "range": {
+        "startLine": 11,
+        "startChar": 25,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "79bfd46e0039284d92c61fca42f079b16d14b72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a700deb_8f216a58",
+        "filename": "appengine/findit/services/consistent_failure_culprits.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-03-29T22:22:34Z",
+      "side": 1,
+      "message": "Could you add a docstring describe what\u0027s this module for?",
+      "revId": "79bfd46e0039284d92c61fca42f079b16d14b72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
