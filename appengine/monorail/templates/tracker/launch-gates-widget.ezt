@@ -1,0 +1,39 @@
+<table id="launch-gates-table" class="hidden">
+  <tr>
+    <th>Approval</th>
+    <th style="color:grey">omit</th>
+    <th><input name="ms_0" placeholder="Gate Name" size="7"></th>
+    <th><input name="ms_1" size="7"></th>
+    <th><input name="ms_2" size="7"></th>
+    <th><input name="ms_3" size="7"></th>
+    <th><input name="ms_4" size="7"></th>
+    <th><input name="ms_5" size="7"></th>
+  </tr>
+  [for approvals]
+    <tr>
+      <td>[approvals.field_name]</td>
+      <td><input name="approval_[approvals.field_id]" value="omit" type="radio" checked="checked"></td>
+      <td><input id="[approvals.field_id]_ms_0" name="approval_[approvals.field_id]" value="ms_0" type="radio"></td>
+      <td><input id="[approvals.field_id]_ms_1" name="approval_[approvals.field_id]" value="ms_1" type="radio"></td>
+      <td><input id="[approvals.field_id]_ms_2" name="approval_[approvals.field_id]" value="ms_2" type="radio"></td>
+      <td><input id="[approvals.field_id]_ms_3" name="approval_[approvals.field_id]" value="ms_3" type="radio"></td>
+      <td><input id="[approvals.field_id]_ms_4" name="approval_[approvals.field_id]" value="ms_4" type="radio"></td>
+      <td><input id="[approvals.field_id]_ms_5" name="approval_[approvals.field_id]" value="ms_5" type="radio"></td>
+    </tr>
+  [end]
+</table>
+
+
+<script type="text/javascript" nonce=[nonce]>
+runOnLoad(function() {
+  _onload();
+  let msNum = 0;
+  [for initial_milestones]
+    document.getElementsByName(`ms_${msNum++}`)[0].value = "[initial_milestones.name]";
+  [end]
+
+  [# TODO(jojwang): monorail:3576, for editing a milestone, pre-select appropriate approvals]
+
+});
+
+</script>
