@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4a46ae4_06a2b749",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-03-29T00:28:13Z",
+      "side": 1,
+      "message": "I\u0027m not sure how the build system is set up, so I made these conservative.  These can probably build for win/mac, but we only need manylinux wheels.",
+      "revId": "54caac76628f40ba9969aabd97e71296a614012d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be671e29_6dad629c",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-03-29T00:28:13Z",
+      "side": 1,
+      "message": "This is a Python ctypes wrapper, so it\u0027s universal (although of course it\u0027s throw a runtime error on e.g. win).",
+      "revId": "54caac76628f40ba9969aabd97e71296a614012d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
