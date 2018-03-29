@@ -1,0 +1,59 @@
+<style>
+  #launch-gates-table {
+    border-collapse: collapse;
+  }
+  #launch-gates-table td, #launch-gates-table th {
+    border: 1px solid #ddd;
+    padding: 8px;
+  }
+  #launch-gates-table tr:nth-child(even){background-color: #f2f2f2;}
+  #launch-gates-table tr:hover {background-color: #ddd;}
+
+  #launch-gates-table th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: #6ec5ff;
+  }
+</style>
+
+<table id="launch-gates-table">
+  <tr>
+    <th>Approval</th>
+    <th>omit</th>
+    <th><input name="ms_0" size="6"></th>
+    <th><input name="ms_1" size="6"></th>
+    <th><input name="ms_2" size="6"></th>
+    <th><input name="ms_3" size="6"></th>
+    <th><input name="ms_4" size="6"></th>
+    <th><input name="ms_5" size="6"></th>
+  </tr>
+  [for approvals]
+    <tr>
+      <td>[approvals.field_name]</td>
+      <td><input name="[approvals.field_id]" value="omit" type="radio"></td>
+      <td><input name="[approvals.field_id]" value="0" type="radio"></td>
+      <td><input name="[approvals.field_id]" value="1" type="radio"></td>
+      <td><input name="[approvals.field_id]" value="2" type="radio"></td>
+      <td><input name="[approvals.field_id]" value="3" type="radio"></td>
+      <td><input name="[approvals.field_id]" value="4" type="radio"></td>
+      <td><input name="[approvals.field_id]" value="5" type="radio"></td>
+    </tr>
+  [end]
+</table>
+
+
+<script type="text/javascript" nonce=[nonce]>
+runOnLoad(function() {
+  _onload();
+  let msNum = 0;
+  [for initial_milestones]
+    document.getElementsByName(`ms_${msNum++}`)[0].value = "[initial_milestones.name]";
+  [end]
+
+
+
+
+});
+
+</script>
