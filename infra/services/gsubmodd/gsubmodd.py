@@ -1,0 +1,153 @@
+import collections
+import itertools
+import logging
+import re
+
+from infra.libs.deps2submodules import deps2submodules
+from infra.libs.git2 import CalledProcessError
+from infra.libs.git2 import INVALID
+from infra.libs.git2 import repo
+
+SHA1_RE = re.compile(r'[0-9a-fA-F]{40}') # TODO: move this to git2.data
+
+FOOTER_PREFIX = 'Cr-'
+PUSH_TIMEOUT = 18 * 60
+MIRRORED_COMMIT = FOOTER_PREFIX + 'Mirrored-Commit'
+
+LOGGER = logging.getLogger(__name__)
+
+
+# The last commit in chromium/src that was copied from Subversion.
+# Only commits after this can be relied upon to have a suitable DEPS
+# file, so we start here.  (In other repos we can simply start at the
+# beginning of history.)
+_EPOCH='3c70abf6069f043037e9f932f62e0cb45e6592fe'
+
+
+# TODO: this was cloned from sync_submodules/api.py.  Refactor for sharing?
+def _Humanish(url):
+  if url.endswith('.git'):
+    url = url[:-4]
+  slash = url.rfind('/')
+  if slash != -1:
+    url = url[slash + 1:]
+  return url
+
+
+def reify_submodules(origin_repo, config,
+                     dry_run=False, limit=None, extra_submodules=None):
+  origin_repo.fetch()
+  # TODO: re-evaluate the config
+
+  # By default, simply append "/grimoire" to the source repo URL; but allow
+  # the config to override.
+  target = config.get('target', origin_repo.url + '/grimoire')
+  shadow = repo.Repo(target)
+  shadow.dry_run = dry_run
+  shadow.repos_dir = origin_repo.repos_dir
+  shadow.reify(share_from=origin_repo)
+
+  last_push = shadow["refs/heads/master"].commit
+  synth_parent = last_push
+  if synth_parent is INVALID:
+    # If the shadow repo doesn't have any commits yet (we're just
+    # starting up for the first time), start at the beginning of history
+    # at the origin repo, except for one special case in chromium/src.
+    #
+    # Note that looking up _EPOCH on repos other than chromium/src
+    # produces INVALID, and that's fine (it means we'll start at the
+    # beginning of history).
+    processed = origin_repo.get_commit(_EPOCH)
+  else:
+    footers = synth_parent.data.footers
+    if MIRRORED_COMMIT not in footers:
+      footers = synth_parent.extra_footers()
+      if MIRRORED_COMMIT in footers:
+        LOGGER.warn('Getting data from extra_footers')
+      else:
+        LOGGER.error('No footers for synthesized commit %r', synth_parent.hsh)
+        return False
+    processed_commit_hash = footers[MIRRORED_COMMIT][0]
+    processed = origin_repo.get_commit(processed_commit_hash)
+    if processed is INVALID:
+      LOGGER.error('Mirrored commit %f (from synth. commit %r) does not exist',
+                   processed_commit_hash, synth_parent.hsh)
+      return False
+    LOGGER.info('starting with tree %r', synth_parent.data.tree)
+
+  ref_name = 'refs/heads/master'
+  ref = origin_repo[ref_name]
+
+
+  pushes = {}
+  known_hash = ''
+  path_prefix = '%s/' % _Humanish(origin_repo.url)
+  commits = origin_repo[processed.hsh].to(ref, '', first_parent=True)
+  for commit in itertools.islice(commits, limit):
+    LOGGER.debug("at commit %s" % commit.hsh)
+    original_tree = commit.data.to_dict()['tree']
+
+    deps_info = origin_repo.run('ls-tree', commit.hsh, '--', 'DEPS').split()
+    if len(deps_info):
+      # ls-tree output looks something like this:
+      #     100644 blob 726d435df65288b740ea55d38a5070c9870b8172        DEPS
+      deps_hash = deps_info[2]
+      assert SHA1_RE.match(deps_hash)
+      if deps_hash == known_hash:
+        # DEPS file has not changed in this commit: no need to repeat
+        # the parsing/processing of it.
+        #
+        # TODO: When we add support for recurse-deps, either remove or refine
+        # this optimization.  (Even if top-level DEPS hasn't changed, the DEPS
+        # of a submodule might have.)
+        pass
+      else:
+        # new version of DEPS file
+        if known_hash:
+          LOGGER.debug('commit %s has modified DEPS file' % commit.hsh)
+        deps_object_path = '%s:DEPS' % commit.hsh
+        deps_content = origin_repo.run('cat-file', 'blob', deps_object_path)
+        submods = deps2submodules.Deps2Submodules(deps_content, shadow,
+                                                  path_prefix, extra_submodules)
+        submods.Evaluate()
+        known_hash = deps_hash
+
+      # Whether or not DEPS has changed, we always need to write a new
+      # tree, so as to include its effect.  Start with the origin commit's
+      # tree, then add the current gitlines and the .gitmodules file.
+      shadow.run('read-tree', original_tree)
+      try:
+        submods.UpdateSubmodules()
+      except Exception as e:
+        # TODO: build a wrapping exception the proper way
+        LOGGER.error("exception happened on %s: %s" % (commit.hsh, str(e)))
+        raise
+      new_tree = shadow.run('write-tree').rstrip('\n')
+
+    else:
+      # DEPS file does not even exist.  This should only happen in the
+      # very earliest commits of repos (and never in chromium/src,
+      # because we went to the trouble of finding epoch).
+      LOGGER.warn('commit %s has no DEPS file' % commit.hsh)
+      new_tree = original_tree
+
+
+    footers = [(MIRRORED_COMMIT, [commit.hsh])]
+    data = commit.data.alter(
+        parents=[synth_parent.hsh] if synth_parent is not INVALID else [],
+        tree=new_tree,
+        footers=collections.OrderedDict(footers)
+    )
+    synth_parent = shadow.get_commit(shadow.intern(data, 'commit'))
+
+  if synth_parent is not INVALID and synth_parent != last_push:
+    pushes[shadow[ref_name]] = synth_parent
+
+  try:
+    output = shadow.fast_forward_push(
+        pushes, include_err=True, timeout=PUSH_TIMEOUT)
+  except CalledProcessError as cpe:
+    output = str(cpe)
+  LOGGER.info(output)
+
+  return True

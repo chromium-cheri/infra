@@ -1,0 +1,13 @@
+syntax = "proto2";
+
+package gsubmodd;
+
+message GsubmoddConfig {
+  // URL of mirror repository.
+  // Default is (something like) the source repository URL + "/grimoire"
+  optional string target = 1;
+
+  // How long (in seconds) to sleep between iterations of the gsubmodd
+  // processing step, during a single invocation of the service.
+  optional float interval = 2 [default = 5.0];
+}
