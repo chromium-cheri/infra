@@ -19,6 +19,70 @@
     },
     {
       "key": {
+        "uuid": "f654502a_17c7c025",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-29T00:45:43Z",
+      "side": 1,
+      "message": "sgtm, I think this should work.",
+      "parentUuid": "f4a46ae4_06a2b749",
+      "revId": "54caac76628f40ba9969aabd97e71296a614012d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2457cba8_c6f95a4d",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-29T00:45:43Z",
+      "side": 1,
+      "message": "Should this be SQLAlchemy ? https://pypi.python.org/pypi/SQLAlchemy/1.2.5",
+      "range": {
+        "startLine": 295,
+        "startChar": 20,
+        "endLine": 295,
+        "endChar": 32
+      },
+      "revId": "54caac76628f40ba9969aabd97e71296a614012d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f7719a4_694f0796",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-29T00:45:43Z",
+      "side": 1,
+      "message": "UniversalSource (since it\u0027s a tarball)",
+      "range": {
+        "startLine": 312,
+        "startChar": 2,
+        "endLine": 312,
+        "endChar": 11
+      },
+      "revId": "54caac76628f40ba9969aabd97e71296a614012d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be671e29_6dad629c",
         "filename": "infra/tools/dockerbuild/wheel.py",
         "patchSetId": 2
@@ -30,6 +94,24 @@
       "writtenOn": "2018-03-29T00:28:13Z",
       "side": 1,
       "message": "This is a Python ctypes wrapper, so it\u0027s universal (although of course it\u0027s throw a runtime error on e.g. win).",
+      "revId": "54caac76628f40ba9969aabd97e71296a614012d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a07399bc_d162cf50",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-29T00:45:43Z",
+      "side": 1,
+      "message": "UniversalSource",
+      "parentUuid": "be671e29_6dad629c",
       "revId": "54caac76628f40ba9969aabd97e71296a614012d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
