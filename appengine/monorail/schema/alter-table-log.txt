@@ -1424,3 +1424,16 @@ CREATE TABLE IssueApproval2Comment (
   FOREIGN KEY (approval_id) REFERENCES FieldDef(id),
   FOREIGN KEY (comment_id) REFERENCES Comment(id)
 ) ENGINE=INNODB;
+
+===============================================================
+2018-03-29: Rename Milestones to Phases.
+
+RENAME TABLE Issue2Milestone TO Issue2Phase;
+ALTER TABLE Issue2ApprovalValue CHANGE COLUMN milestone_id phase_id int NOT NULL;
+CREATE INDEX IF NOT EXISTS phase_id ON Issue2ApprovalValue (phase_id);
+DROP INDEX IF EXISTS milestone_id ON Issue2ApprovalValue;
+
+RENAME TABLE Template2Milestone TO Template2Phase;
+ALTER TABLE Template2ApprovalValue CHANGE milestone_id phase_id int NOT NULL;
+CREATE INDEX IF NOT EXISTS phase_id ON Template2ApprovalValue (phase_id);
+DROP INDEX IF EXISTS milestone_id ON Template2ApprovalVal;

@@ -48,9 +48,9 @@ class ApprovalValue(messages.Message):
   subfield_values = messages.MessageField(FieldValue, 6, repeated=True)
 
 
-class Milestone(messages.Message):
-  """Holds a single launch review milestone. (Not a project milestone)"""
-  milestone_id = messages.IntegerField(1)
+class Phase(messages.Message):
+  """Holds a single launch review phase."""
+  phase_id = messages.IntegerField(1)
   name = messages.StringField(2)
   approval_values = messages.MessageField(ApprovalValue, 3, repeated=True)
   rank = messages.IntegerField(4)
@@ -167,7 +167,7 @@ class Issue(messages.Message):
   # loaded from the DB in the same request handler (not via the cache).
   assume_stale = messages.BooleanField(57, default=True)
 
-  milestones = messages.MessageField(Milestone, 58, repeated=True)
+  phases = messages.MessageField(Phase, 58, repeated=True)
 
 
 class FieldID(messages.Enum):
@@ -441,7 +441,7 @@ class TemplateDef(messages.Message):
   # Components.
   component_ids = messages.IntegerField(43, repeated=True)
   component_required = messages.BooleanField(44, default=False)
-  milestones = messages.MessageField(Milestone, 45, repeated=True)
+  phases = messages.MessageField(Phase, 45, repeated=True)
 
 
 class ProjectIssueConfig(messages.Message):
