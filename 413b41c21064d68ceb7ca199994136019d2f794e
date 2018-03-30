@@ -136,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "62d9ea07_a77a29ad",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-03-30T21:39:05Z",
+      "side": 1,
+      "message": "Yeah makes sense to just update the comment to clarify that it only handles one DEPS file at a time, and is only looking for conflicts within that one.",
+      "parentUuid": "50b7de9d_d87f5f38",
+      "range": {
+        "startLine": 47,
+        "startChar": 27,
+        "endLine": 47,
+        "endChar": 55
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0390eb4_971ca6e4",
         "filename": "infra/libs/deps2submodules/deps2submodules.py",
         "patchSetId": 1
@@ -165,6 +189,24 @@
       "side": 1,
       "message": "(some of the confusion is probably due to my failure to optimally juggle the tension between cleaning up this code, versus remaining somewhat true to the original; trying to make it so that we have a fighting chance at making the resulting code still usable by the original callers too)\n\n1. I agree this could be confusing; happy to have help in clarifying\n2. however, not sure what you mean by your suggestion: by \"take the prefix as the first argument\" do you mean simply to swap the order of the args?\n3. the reason for the normpath() call is to clean up after the case where prefix (prefix_path in the outer scope) is \u0027.\u0027\n3a. (having said that, this whole part of the code could probably be pushed around a bit more invasively to get rid of the need for that default -- like maybe there\u0027s a way to make the default None -- which might make it less confusing at a slightly more global level.  Maybe I\u0027ll take a look into that.)",
       "parentUuid": "f0390eb4_971ca6e4",
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b79cd1b3_3893fc67",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-03-30T21:39:05Z",
+      "side": 1,
+      "message": "Yeah, I was just suggesting to replace this line with something like:\n\n  join \u003d lambda prefix, fname: os.path.normpath(os.path.join(prefix, fname))\n\nnothing more complicated than that.",
+      "parentUuid": "f43b9705_5306f573",
       "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -223,6 +265,30 @@
       "side": 1,
       "message": "Is the point here to avoid KeyError in the case where there is no \u0027deps_os\u0027 section in the DEPS file at all?",
       "parentUuid": "f3ffe3b1_5b1f68fd",
+      "range": {
+        "startLine": 116,
+        "startChar": 16,
+        "endLine": 116,
+        "endChar": 31
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d14ec8b7_ae60a467",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-03-30T21:39:05Z",
+      "side": 1,
+      "message": "Yup, exactly. I view pretty much every raw index operation as a potential IndexError, so it\u0027s worth it to avoid them when there\u0027s even the slightest chance of it failing.",
+      "parentUuid": "504466b8_4ef04708",
       "range": {
         "startLine": 116,
         "startChar": 16,
