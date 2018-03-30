@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ceb1543b_c0d5a6c3",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-03-30T01:55:07Z",
+      "side": 1,
+      "message": "Since it looks like all the APIv2 handler methods would be the same except for the first argument passed to self.Run, is there a strong reason to stick with two methods per handler? I think it could be cleaner to only use one method per request handler and move the boilerplate over to the test side.",
+      "revId": "a3d6e8cf35878170d38daede5084847dc7ea5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
