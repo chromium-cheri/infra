@@ -13,6 +13,7 @@ from analysis.stacktrace import ProfilerStackFrame
 from analysis.stacktrace import StackFrame
 from analysis.stacktrace import Stacktrace
 from analysis.suspect import Suspect
+from analysis.type_enums import RenameType
 from libs.deps.dependency import Dependency
 from libs.gitiles.change_log import ChangeLog
 
@@ -156,3 +157,25 @@ class CrashUtilTest(AnalysisTestCase):
 
     c = 'no_parenthese'
     self.assertEqual(crash_util.FilterStackFrameFunction(c), c)
+
+  def testRenameFileName(self):
+    """Tests ``RenameFileName`` function."""
+    self.assertEqual (
+        crash_util.RenameFileName('UpperFileName.cpp',
+                                  RenameType.CAPITAL_TO_UNDERSCORE),
+        'upper_file_name.cpp')
+
+    self.assertEqual (
+        crash_util.RenameFileName('underscore_file_name.cpp',
+                                  RenameType.UNDERSCORE_TO_CAPITAL),
+        'UnderscoreFileName.cpp')
+
+    self.assertEqual (
+        crash_util.RenameFileName('UpperFileName.cpp', None),
+        'UpperFileName.cpp')
+
+  def testMappingOldPathToNewPath(self):
+    """Tests ``MappingOldPathToNewPath`` function."""
+    self.assertEqual(crash_util.MappingOldPathToNewPath(
+        'old/dir/a/file.cc', {'old/dir': 'new/dir'}),
+                     'new/dir/a/file.cc')

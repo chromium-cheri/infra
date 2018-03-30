@@ -7,6 +7,7 @@ import re
 
 from analysis.crash_match import CrashMatch
 from analysis.crash_match import FrameInfo
+from analysis.type_enums import RenameType
 
 
 def IsSameFilePath(path_1, path_2):
@@ -58,6 +59,36 @@ def IsSameFilePath(path_1, path_2):
                           part in parts_count_1 if part in path_parts_2])
 
   return total_same_parts >= min(3, min(len(path_parts_1), len(path_parts_2)))
+
+
+def RenameFileName(file_name, rename_type):
+  """Rename file_name according to file rename type."""
+  if rename_type == RenameType.CAPITAL_TO_UNDERSCORE:
+    new_name_chars = []
+    for c in file_name:
+      if c.isupper():
+        if c != file_name[0]:
+          new_name_chars.append('_')
+
+        new_name_chars.append(c.lower())
+      else:
+        new_name_chars.append(c)
+    return ''.join(new_name_chars)
+
+  elif rename_type == RenameType.UNDERSCORE_TO_CAPITAL:
+    words = file_name.split('_')
+    words = [word[0].upper() + word[1:] for word in words]
+    return ''.join(words)
+
+  return file_name
+
+
+def MappingOldPathToNewPath(path, mappings):
+  """Mapping a file path from old path to new path due to a file move."""
+  for old_path, new_path in mappings.iteritems():
+    path = path.replace(old_path, new_path)
+
+  return path
 
 
 def IndexFramesWithCrashedGroup(stacktrace, crashed_group_factory,
