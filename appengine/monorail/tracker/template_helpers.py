@@ -53,6 +53,8 @@ def ParseTemplateRequest(post_data, config):
 
   admin_str = post_data.get('admin_names', '')
 
+  _milestone_names = []
+
   return ParsedTemplate(name, members_only, summary, summary_must_be_edited,
                         content, status, owner_str, labels, field_val_strs,
                         component_paths, component_required,
