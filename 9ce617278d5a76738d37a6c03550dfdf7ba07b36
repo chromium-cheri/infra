@@ -16,6 +16,24 @@
       "revId": "9ce617278d5a76738d37a6c03550dfdf7ba07b36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a90dc9dd_f95a209c",
+        "filename": "appengine/monorail/tracker/template_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-03-30T20:11:35Z",
+      "side": 1,
+      "message": "Changing to phase_names and approvals_by_phase_index.\n\nI had considered \u0027approvals_by_phase_name\u0027 method but it\u0027s not guaranteed all phases will be filled in. more than one phase could end up having an empty string as a name \u0027\u0027 and we wouldn\u0027t be able to keep track of which approvals were checked for those. ParseTemplateRequest will check if any empty name phase had approvals checked for it and if so it will register that as an error.",
+      "parentUuid": "9a753ccb_829aff50",
+      "revId": "9ce617278d5a76738d37a6c03550dfdf7ba07b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
