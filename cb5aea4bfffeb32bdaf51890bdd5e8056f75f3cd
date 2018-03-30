@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5020df41_06fe6e2f",
+        "filename": "appengine/monorail/proto/tracker_pb2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-03-30T18:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba860866_edc37b4a",
+      "revId": "cb5aea4bfffeb32bdaf51890bdd5e8056f75f3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15f195eb_639fd2fa",
         "filename": "appengine/monorail/schema/alter-table-log.txt",
         "patchSetId": 8
@@ -47,6 +65,24 @@
       "writtenOn": "2018-03-30T18:33:45Z",
       "side": 1,
       "message": "Dropping and recreating a table that is in-use would very briefly cause errors when loading issues on the site, right?  It would be better to use ALTER TABLE statements instead of CREATE TABLE.",
+      "revId": "cb5aea4bfffeb32bdaf51890bdd5e8056f75f3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e36510d5_0612a012",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-03-30T18:55:55Z",
+      "side": 1,
+      "message": "I think I did what you\u0027re describing in Patchset 3 and then decided not to because I thought dropping and recreating would leave less room for errors. \n\nI think I understand how ALTER is better than DROP+CREATE. So just because I that, I can bring back what I had in Patchset 3.\n\nBut wouldn\u0027t using ALTER TABLE would still break the existing deployed versions like you said in the previous comment? I don\u0027t understand a way around that.",
+      "parentUuid": "0c768f60_0ffbd877",
       "revId": "cb5aea4bfffeb32bdaf51890bdd5e8056f75f3cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
