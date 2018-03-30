@@ -30,7 +30,7 @@ class TouchCrashedFileMetaFeature(MetaFeature):
   ``TouchCrashedFileFeature``.
   """
 
-  def __init__(self, features, include_renamed_paths=False):
+  def __init__(self, features, include_renamed_paths=False, options=None):
     """
     Args:
       features (list of ``Feature``): List of features relating to a touched
@@ -42,6 +42,8 @@ class TouchCrashedFileMetaFeature(MetaFeature):
     super(TouchCrashedFileMetaFeature, self).__init__({
         feature.name: feature for feature in features})
     self._include_renamed_paths = include_renamed_paths
+    self._file_move = options.get('file_move', {}) if options else {}
+    self._rename_type = options.get('rename_type') if options else None
 
   def CrashedGroupFactory(self, frame):
     """Factory function to create ``CrashedFile``."""
@@ -60,6 +62,20 @@ class TouchCrashedFileMetaFeature(MetaFeature):
     if (self._include_renamed_paths and
         touched_file.change_type == ChangeType.RENAME):
       paths.append(touched_file.old_path)
+
+    # Mapping the touched file path from old directory to new directory if set.
+    if self._file_move:
+      paths = [crash_util.MappingOldPathToNewPath(path, self._file_move)
+               for path in paths]
+
+    # Rename the touched file name to old naming convention to new convention
+    # if set.
+    if self._rename_type:
+      for index, path in enumerate(paths):
+        parts = path.split('/')
+        parts[-1] = crash_util.RenameFileName(parts[-1], self._rename_type)
+        paths[index] = '/'.join(parts)
+
     return any(crash_util.IsSameFilePath(crashed_file.value, path)
                for path in paths)
 

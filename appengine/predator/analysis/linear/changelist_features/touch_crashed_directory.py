@@ -36,6 +36,7 @@ class TouchCrashedDirectoryBaseFeature(Feature):  # pylint: disable=W0223
     blacklist = options.get('blacklist', []) if options else []
     self._blacklist = [directory.lower() for directory in blacklist]
     self._level = level
+    self._file_move = options.get('file_move', {}) if options else {}
 
   def GetCrashedDirectory(self, file_path):
     file_parts = file_path.split('/')
@@ -71,7 +72,12 @@ class TouchCrashedDirectoryBaseFeature(Feature):  # pylint: disable=W0223
     if not self._include_test_files and _IsTestFile(touched_file.new_path):
       return False
 
-    return touched_file.new_path.startswith(crashed_directory.value + '/')
+    path = touched_file.new_path
+    # Mapping the file path from old directory to new directory if set.
+    if self._file_move:
+      path = crash_util.MappingOldPathToNewPath(path, self._file_move)
+
+    return path.startswith(crashed_directory.value + '/')
 
   def __call__(self, report):
     """
