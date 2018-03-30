@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba860866_edc37b4a",
+        "filename": "appengine/monorail/proto/tracker_pb2.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-30T18:33:45Z",
+      "side": 1,
+      "message": "This might Issue PBs stored in memcache unusable.  I could flush memcache before, during and after the deployment, but there would still be a period during the change-over to the new live version when both old and new app versions are still running.  And, I\u0027d like to be able to roll back without complications.  A safer way to do it would be to add a new field for phases with a new tag number, and a TODO to delete milestones in a future CL after the next deployment.  And, rather than rename the Milestone class, copy and paste to make a new Phase class and put a TODO on the Milestone class.",
+      "revId": "cb5aea4bfffeb32bdaf51890bdd5e8056f75f3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15f195eb_639fd2fa",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 1432,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-30T18:33:45Z",
+      "side": 1,
+      "message": "Won\u0027t dropping the old table break existing deployed versions of the app?\nWhat if we just make this a TODO until after this version is deployed and we are unlikely to roll back to an earlier live version?",
+      "revId": "cb5aea4bfffeb32bdaf51890bdd5e8056f75f3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c768f60_0ffbd877",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-30T18:33:45Z",
+      "side": 1,
+      "message": "Dropping and recreating a table that is in-use would very briefly cause errors when loading issues on the site, right?  It would be better to use ALTER TABLE statements instead of CREATE TABLE.",
+      "revId": "cb5aea4bfffeb32bdaf51890bdd5e8056f75f3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3662480_394f7517",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-30T18:33:45Z",
+      "side": 1,
+      "message": "Same TODO comment.",
+      "revId": "cb5aea4bfffeb32bdaf51890bdd5e8056f75f3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
