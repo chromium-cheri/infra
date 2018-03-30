@@ -17,10 +17,14 @@ from tracker import tracker_helpers
 from services import user_svc
 
 
+PHASE_INPUTS = ['ms_0', 'ms_1', 'ms_2', 'ms_3', 'ms_4', 'ms_5']
+
+
 ParsedTemplate = collections.namedtuple(
     'ParsedTemplate', 'name, members_only, summary, summary_must_be_edited, '
     'content, status, owner_str, labels, field_val_strs, component_paths, '
-    'component_required, owner_defaults_to_member, admin_str')
+    'component_required, owner_defaults_to_member, admin_str, phase_strs, '
+    'approvals_dict')
 
 
 def ParseTemplateRequest(post_data, config):
@@ -53,10 +57,21 @@ def ParseTemplateRequest(post_data, config):
 
   admin_str = post_data.get('admin_names', '')
 
-  return ParsedTemplate(name, members_only, summary, summary_must_be_edited,
-                        content, status, owner_str, labels, field_val_strs,
-                        component_paths, component_required,
-                        owner_defaults_to_member, admin_str)
+  phase_strs = [post_data.get(phase_input, '') for phase_input in PHASE_INPUTS]
+
+  approvals_dict = collections.defaultdict(list)
+  for approval_def in config.approval_defs:
+    phase_num = post_data.get('approval_%d' % approval_def.approval_id, '')
+    try:
+      idx = PHASE_INPUTS.index(phase_num)
+      approvals_dict[idx].append(approval_def.approval_id)
+    except ValueError:
+      logging.info('approval %d was omitted' % approval_def.approval_id)
+
+  return ParsedTemplate(
+      name, members_only, summary, summary_must_be_edited, content, status,
+      owner_str, labels, field_val_strs, component_paths, component_required,
+      owner_defaults_to_member, admin_str, phase_strs, approvals_dict)
 
 
 def GetTemplateInfoFromParsed(mr, services, parsed, config):
