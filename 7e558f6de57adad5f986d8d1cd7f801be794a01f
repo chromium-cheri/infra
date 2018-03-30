@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1f05dcd8_bf6be12d",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-03-30T01:25:29Z",
+      "side": 1,
+      "message": "Ah, you\u0027re right! \n\nhttps://golang.org/ref/spec#Constants\n\nIn go, slices, arrays, maps etc. can\u0027t be constant. Learned something.",
+      "parentUuid": "2c91df54_4270b452",
+      "revId": "7e558f6de57adad5f986d8d1cd7f801be794a01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e588b98_2218bbda",
         "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
         "patchSetId": 2
