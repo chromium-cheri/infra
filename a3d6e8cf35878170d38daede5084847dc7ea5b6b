@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4ffd23fd_86066b14",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-03-30T20:54:09Z",
+      "side": 1,
+      "message": "It doesn\u0027t need to happen right now in this CL, but before this API goes much further, the rest of this API needs to be fully designed: what are the methods, what are the request objects, what are the response objects. There\u0027s no reason for it to have the same \"methods\" as the v1 API; in particular, there\u0027s no reason for the request objects to be full Issue objects.",
+      "revId": "a3d6e8cf35878170d38daede5084847dc7ea5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ceb1543b_c0d5a6c3",
         "filename": "appengine/monorail/api/issues_servicer.py",
         "patchSetId": 4
@@ -31,6 +48,63 @@
       "side": 1,
       "message": "I started off looking at just using wrapped methods, but I changed to the Run() approach because:\n+ The API method and the Do* method take different arguments, and my understanding is that goes against the conventions for using function decorators.\n+ I find decorators tricky to reason about because you have to think twice about what \"self\" is.\n+ I\u0027d like us to write a lot of tests for the method handler body, so I want those tests to be focused on just that method, without having to go through a wrapper that, e.g., catches exceptions that we want to test for.\n\nIf people feel strongly about using decorators instead of the Run() approach, I guess we could try testing by using .func to access the undecorated method body.  I\u0027ve only see blog posts about that, I didn\u0027t find it in the python.org docs.",
       "parentUuid": "ceb1543b_c0d5a6c3",
+      "revId": "a3d6e8cf35878170d38daede5084847dc7ea5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f92426f4_91d8d017",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-03-30T20:54:09Z",
+      "side": 1,
+      "message": "nit: one too many empty lines",
+      "revId": "a3d6e8cf35878170d38daede5084847dc7ea5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85f04545_7bf15ee4",
+        "filename": "appengine/monorail/api/monorailcontext.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-03-30T20:54:09Z",
+      "side": 1,
+      "message": "identifies",
+      "range": {
+        "startLine": 25,
+        "startChar": 31,
+        "endLine": 25,
+        "endChar": 39
+      },
+      "revId": "a3d6e8cf35878170d38daede5084847dc7ea5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52d75f29_3283eb59",
+        "filename": "appengine/monorail/api/monorailcontext.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-03-30T20:54:09Z",
+      "side": 1,
+      "message": "nit: empty line at bottom of file",
       "revId": "a3d6e8cf35878170d38daede5084847dc7ea5b6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
