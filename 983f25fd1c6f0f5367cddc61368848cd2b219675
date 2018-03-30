@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5914727_89dff1c4",
+        "filename": "appengine/predator/analysis/crash_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2018-03-30T23:43:11Z",
+      "side": 1,
+      "message": "Are path separators always expected to be forward slashes? I assume so but just want to confirm.\n\nAlso this is fine as-is since it\u0027s flexible this way, but just a note that we should be careful to include full paths when defining the mappings to avoid any partial matches we might not think of (a/b-\u003ec/d will replace aa/b with ac/d).",
+      "revId": "983f25fd1c6f0f5367cddc61368848cd2b219675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "532fce4a_e4c292f0",
+        "filename": "appengine/predator/analysis/linear/changelist_features/touch_crashed_file_meta.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2018-03-30T23:43:11Z",
+      "side": 1,
+      "message": "from the",
+      "range": {
+        "startLine": 71,
+        "startChar": 30,
+        "endLine": 71,
+        "endChar": 37
+      },
+      "revId": "983f25fd1c6f0f5367cddc61368848cd2b219675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0bed0ab_7b343409",
+        "filename": "appengine/predator/analysis/linear/changelist_features/touch_crashed_file_meta.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2018-03-30T23:43:11Z",
+      "side": 1,
+      "message": "Will this be applied to everything? We probably only want to do it in the blink directory.",
+      "revId": "983f25fd1c6f0f5367cddc61368848cd2b219675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
