@@ -58,6 +58,23 @@ RUN \
   ./install-01-perl.sh \
 && rm -rf $${SETUP_ROOT}/perl
 
+# Build+install cross-compiled MySQL, needed by "MySQL-python" package.
+WORKDIR $${SETUP_ROOT}/mysql
+COPY \
+  ${resources_relpath}/install-05-mysql.sh \
+  ${mysql_relpath} \
+  ${boost_relpath} \
+  ./
+RUN \
+  chmod +x ./install-05-mysql.sh \
+&& sync \
+&& ARCHIVE_PATH=$$(basename ${mysql_relpath}) \
+   BOOST_PATH=$$(basename ${boost_relpath}) \
+  ./install-05-mysql.sh
+&& rm -rf $${SETUP_ROOT}/mysql
+
+ENV PATH=/usr/local/mysql/bin:$${PATH}
+
 # Build libraries for the cross-compiled environment.
 #
 # - libffi: Our cross-compiled Python needs to link against this.
