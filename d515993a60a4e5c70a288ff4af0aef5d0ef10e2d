@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e4d8b0da_77a5b8d7",
+        "filename": "appengine/findit/libs/test/time_util_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-30T00:40:53Z",
+      "side": 1,
+      "message": "It sems there\u0027s some weird whitespace ahead of the timestam? shows up as \" \u003e\u003e    2018-03...\" or something, not sure what it actually is",
+      "parentUuid": "d8db0012_4dace230",
+      "range": {
+        "startLine": 75,
+        "startChar": 16,
+        "endLine": 75,
+        "endChar": 20
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d3d74e0_36eccc39",
         "filename": "appengine/findit/libs/time_util.py",
         "patchSetId": 5
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Yes",
       "parentUuid": "1d3d74e0_36eccc39",
+      "range": {
+        "startLine": 66,
+        "startChar": 25,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3876e294_376b14d9",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-03-30T00:40:53Z",
+      "side": 1,
+      "message": "ah ok. Looks like a typo, how about call this out in the comment \"Strip bad characters such as tabs, newlines, and spaces\". There may be a built in python function to remove whitespace but i haven\u0027t looked it up, this is probably fine though.",
+      "parentUuid": "f2178cbd_cb1d4b6f",
       "range": {
         "startLine": 66,
         "startChar": 25,
