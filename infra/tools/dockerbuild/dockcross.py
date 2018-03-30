@@ -39,7 +39,7 @@ def _docker_image_exists(system, identifier):
 class Builder(object):
 
   # Tag used for pushed Docker images.
-  DOCKER_IMAGE_TAG = 'v1.1.0'
+  DOCKER_IMAGE_TAG = 'v1.2.0'
 
   # The Docker repository to use.
   DOCKER_REPOSITORY = 'https://gcr.io'
@@ -56,7 +56,7 @@ class Builder(object):
       'perl5_relpath',
       'get_pip_relpath',
       'libffi_relpath', 'libffi_lib_dir',
-      'cffi_relpath', 
+      'cffi_relpath',
       'zlib_relpath',
   ))
 
