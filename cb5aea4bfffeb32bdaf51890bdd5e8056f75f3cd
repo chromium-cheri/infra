@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1dec560c_bc309892",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-03-30T18:57:33Z",
+      "side": 1,
+      "message": "Scratch this. I just reprocessed what you wrote and I understand now.",
+      "parentUuid": "e36510d5_0612a012",
+      "revId": "cb5aea4bfffeb32bdaf51890bdd5e8056f75f3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3662480_394f7517",
         "filename": "appengine/monorail/schema/alter-table-log.txt",
         "patchSetId": 8
