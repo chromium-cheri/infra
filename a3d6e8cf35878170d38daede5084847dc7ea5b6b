@@ -16,6 +16,24 @@
       "revId": "a3d6e8cf35878170d38daede5084847dc7ea5b6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fc49c44_f9b1cb04",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-03-30T20:30:27Z",
+      "side": 1,
+      "message": "I started off looking at just using wrapped methods, but I changed to the Run() approach because:\n+ The API method and the Do* method take different arguments, and my understanding is that goes against the conventions for using function decorators.\n+ I find decorators tricky to reason about because you have to think twice about what \"self\" is.\n+ I\u0027d like us to write a lot of tests for the method handler body, so I want those tests to be focused on just that method, without having to go through a wrapper that, e.g., catches exceptions that we want to test for.\n\nIf people feel strongly about using decorators instead of the Run() approach, I guess we could try testing by using .func to access the undecorated method body.  I\u0027ve only see blog posts about that, I didn\u0027t find it in the python.org docs.",
+      "parentUuid": "ceb1543b_c0d5a6c3",
+      "revId": "a3d6e8cf35878170d38daede5084847dc7ea5b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
