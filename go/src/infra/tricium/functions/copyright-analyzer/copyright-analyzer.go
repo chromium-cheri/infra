@@ -1,0 +1,143 @@
+// Copyright 2018 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package main
+
+import (
+	"bufio"
+	"bytes"
+	"flag"
+	"fmt"
+	"log"
+	"os"
+	"path/filepath"
+	"regexp"
+	"strings"
+
+	"infra/tricium/api/v1"
+)
+
+const (
+	category = "FuchsiaCopyright"
+)
+
+var (
+	// A comment is any amount of whitespace followed by any of the following
+	// character sets: #, //, /*, *, ;
+	commentRegexp    = regexp.MustCompile(`^[ \t\n\r\v\f]*[#|\/\/|\/\*|\*|;].*`)
+	whitespaceRegexp = regexp.MustCompile(`^[ \t\n\r\v\f]*$`)
+	// Expected copyright statement (any year or author accepted.)
+	copyrightRegexp = regexp.MustCompile(`Copyright [0-9][0-9][0-9][0-9] The [A-Za-z]* Authors. All rights reserved. Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.`)
+)
+
+func main() {
+	inputDir := flag.String("input", "", "Path to root of Tricium input")
+	outputDir := flag.String("output", "", "Path to root of Tricium output")
+	flag.Parse()
+	if flag.NArg() != 0 {
+		log.Fatalf("Unexpected argument")
+	}
+
+	// Read Tricium input FILES data.
+	input := &tricium.Data_Files{}
+	if err := tricium.ReadDataType(*inputDir, input); err != nil {
+		log.Fatalf("Failed to read FILES data: %v", err)
+	}
+	log.Printf("Read FILES data: %+v", input)
+
+	// Create RESULTS data.
+	output := &tricium.Data_Results{}
+	for _, p := range input.Paths {
+		if c := checkCopyright(filepath.Join(*inputDir, p)); c != nil {
+			output.Comments = append(output.Comments, c)
+		}
+	}
+
+	// Write Tricium RESULTS data.
+	path, err := tricium.WriteDataType(*outputDir, output)
+	if err != nil {
+		log.Fatalf("Failed to write RESULTS data: %v", err)
+	}
+	log.Printf("Wrote RESULTS data, path: %q, value: %v\n", path, output)
+}
+
+func checkCopyright(path string) *tricium.Data_Comment {
+	file, err := os.Open(path)
+	if err != nil {
+		log.Fatalf("Failed to open file: %v, path: %s", err, path)
+	}
+	defer func() {
+		if err := file.Close(); err != nil {
+			log.Fatalf("Failed to close file: %v, path: %s", err, path)
+		}
+	}()
+	header := getFileHeader(path, file)
+	if isWhitespace(header) {
+		return missingCopyrightComment(path)
+	} else if !isCopyright(header) {
+		return incorrectCopyrightComment(path)
+	}
+	return nil
+}
+
+func getFileHeader(path string, file *os.File) string {
+	scanner := bufio.NewScanner(file)
+	var header bytes.Buffer
+	// While line is comment/whitespace
+	for scanner.Scan() {
+		text := scanner.Text()
+		// If it's not a comment or whitespace, we've gone past the file header and don't care.
+		if !isWhitespace(text) && !isComment(text) {
+			return header.String()
+		}
+		// Remove any pre and post whitespace, and comment symbol.
+		text = strings.TrimRight(text, " \t\n\r\v\f")
+		text = strings.TrimLeft(text, " \t\n\r\v\f#/*;")
+
+		// Add line to header string
+		header.WriteString(text)
+		header.WriteString(" ")
+
+		if err := scanner.Err(); err != nil {
+			log.Fatalf("Failed to read file: %v, path: %s", err, path)
+		}
+	}
+	return header.String()
+}
+
+func isComment(text string) bool {
+	return commentRegexp.MatchString(text)
+}
+
+func isWhitespace(text string) bool {
+	return whitespaceRegexp.MatchString(text)
+}
+
+func isCopyright(text string) bool {
+	return copyrightRegexp.MatchString(text)
+}
+
+func missingCopyrightComment(path string) *tricium.Data_Comment {
+	return &tricium.Data_Comment{
+		Category:  fmt.Sprintf("%s/%s", category, "MissingCopyright"),
+		Message:   "Missing copyright statement",
+		Path:      path,
+		StartLine: int32(0),
+		EndLine:   int32(0),
+		StartChar: int32(0),
+		EndChar:   int32(0),
+	}
+}
+
+func incorrectCopyrightComment(path string) *tricium.Data_Comment {
+	return &tricium.Data_Comment{
+		Category:  fmt.Sprintf("%s/%s", category, "IncorrectCopyright"),
+		Message:   "Incorrect copyright statement",
+		Path:      path,
+		StartLine: int32(0),
+		EndLine:   int32(0),
+		StartChar: int32(0),
+		EndChar:   int32(0),
+	}
+}
