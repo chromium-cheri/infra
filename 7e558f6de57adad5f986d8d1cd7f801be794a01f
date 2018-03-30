@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2c91df54_4270b452",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-03-30T00:02:27Z",
+      "side": 1,
+      "message": "Can slices/arrays be constant in Go? I didn\u0027t think so, and it\u0027s giving me a compiler error when I try.",
+      "parentUuid": "a9ef0137_5d68ca2d",
+      "revId": "7e558f6de57adad5f986d8d1cd7f801be794a01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e588b98_2218bbda",
         "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "aefa2ecc_b6618f59",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-03-30T00:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e588b98_2218bbda",
+      "range": {
+        "startLine": 24,
+        "startChar": 36,
+        "endLine": 24,
+        "endChar": 45
+      },
+      "revId": "7e558f6de57adad5f986d8d1cd7f801be794a01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3454c32e_a5a7ba68",
         "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "7e558f6de57adad5f986d8d1cd7f801be794a01f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "215515bd_09e08cfc",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-03-30T00:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3454c32e_a5a7ba68",
+      "revId": "7e558f6de57adad5f986d8d1cd7f801be794a01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "fbe09452_2abcb8fa",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-03-30T00:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d76459a_f2c4cedb",
+      "revId": "7e558f6de57adad5f986d8d1cd7f801be794a01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c7e76ba_53e8554c",
         "filename": "go/src/infra/tricium/functions/spacey/spacey_test.go",
         "patchSetId": 2
@@ -110,6 +188,24 @@
       "writtenOn": "2018-03-29T23:02:52Z",
       "side": 1,
       "message": "This is good since it\u0027s consistent with the above, although optionally it seems like it could also be written as:\n\n    So(checkSpaceMix(\"Makefile\", \"\\t  some code\", 1), ShouldBeNil)",
+      "revId": "7e558f6de57adad5f986d8d1cd7f801be794a01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29f3adb0_5bac039f",
+        "filename": "go/src/infra/tricium/functions/spacey/spacey_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-03-30T00:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c7e76ba_53e8554c",
       "revId": "7e558f6de57adad5f986d8d1cd7f801be794a01f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
