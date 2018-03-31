@@ -12,6 +12,7 @@
 # have to update its repositories to point to the CentOS vault in order for
 # "yum" to work.
 if [ -x /usr/bin/apt-get ]; then
+  apt-get update
   apt-get install -y zlib1g-dev libbz2-dev
   apt-get clean --yes
 elif [ -x /usr/bin/yum ]; then

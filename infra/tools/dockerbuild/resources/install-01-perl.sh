@@ -31,5 +31,5 @@ toggle_host
 ./Configure \
   -des \
   "-Dprefix=${LOCAL_PREFIX}"
-make -j$(nproc)
+make -j8
 make install
