@@ -22,6 +22,30 @@
       "revId": "4323024be18a01b337828c1f39d0abbc8f88df86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c11b6a2_3dd7a2c7",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1180206
+      },
+      "writtenOn": "2018-03-31T09:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "617a73d1_fc60a9d4",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 41
+      },
+      "revId": "4323024be18a01b337828c1f39d0abbc8f88df86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
