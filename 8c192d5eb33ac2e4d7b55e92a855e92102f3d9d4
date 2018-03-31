@@ -2,6 +2,207 @@
   "comments": [
     {
       "key": {
+        "uuid": "9e0c21be_c79a78b8",
+        "filename": "infra/tools/dockerbuild/resources/install-01-perl.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2018-03-31T01:11:57Z",
+      "side": 1,
+      "message": "y?",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 8
+      },
+      "revId": "8c192d5eb33ac2e4d7b55e92a855e92102f3d9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "454004c8_82b51c39",
+        "filename": "infra/tools/dockerbuild/resources/install-05-mysql.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2018-03-31T01:11:57Z",
+      "side": 1,
+      "message": "nit: could quote this and other path envs. Leave it up to you.",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "8c192d5eb33ac2e4d7b55e92a855e92102f3d9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3cc228c_3ad6ac34",
+        "filename": "infra/tools/dockerbuild/resources/install-05-mysql.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2018-03-31T01:11:57Z",
+      "side": 1,
+      "message": "Should add this to \"This script consumes\" section.",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "8c192d5eb33ac2e4d7b55e92a855e92102f3d9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d89558bd_9c4dcf42",
+        "filename": "infra/tools/dockerbuild/resources/install-05-mysql.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2018-03-31T01:11:57Z",
+      "side": 1,
+      "message": "Why \"..\"? Can we use a full path?",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "8c192d5eb33ac2e4d7b55e92a855e92102f3d9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44525bb8_0ecebff6",
+        "filename": "infra/tools/dockerbuild/resources/install-05-mysql.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2018-03-31T01:11:57Z",
+      "side": 1,
+      "message": "(same)",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "8c192d5eb33ac2e4d7b55e92a855e92102f3d9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "295ab86e_97d41089",
+        "filename": "infra/tools/dockerbuild/resources/install-05-mysql.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2018-03-31T01:11:57Z",
+      "side": 1,
+      "message": "FFS gross",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 80
+      },
+      "revId": "8c192d5eb33ac2e4d7b55e92a855e92102f3d9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65c78784_9ec6574d",
+        "filename": "infra/tools/dockerbuild/resources/install-util.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2018-03-31T01:11:57Z",
+      "side": 1,
+      "message": "oops",
+      "revId": "8c192d5eb33ac2e4d7b55e92a855e92102f3d9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "caad83f7_e6cf1c2b",
+        "filename": "infra/tools/dockerbuild/wheel_mysql.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2018-03-31T01:11:57Z",
+      "side": 1,
+      "message": "nit: delete or at least de-caps :)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 72
+      },
+      "revId": "8c192d5eb33ac2e4d7b55e92a855e92102f3d9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3ff33ea_315c4620",
+        "filename": "infra/tools/dockerbuild/wheel_mysql.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2018-03-31T01:11:57Z",
+      "side": 1,
+      "message": "cute",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "8c192d5eb33ac2e4d7b55e92a855e92102f3d9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed6e994b_4c0559b1",
         "filename": "infra/tools/dockerbuild/wheel_mysql.py",
         "patchSetId": 4
@@ -18,6 +219,29 @@
         "startChar": 0,
         "endLine": 52,
         "endChar": 23
+      },
+      "revId": "8c192d5eb33ac2e4d7b55e92a855e92102f3d9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36a10555_491a9421",
+        "filename": "infra/tools/dockerbuild/wheel_mysql.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2018-03-31T01:11:57Z",
+      "side": 1,
+      "message": "Why not put this in the list when you\u0027re building it immediately above?",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 19
       },
       "revId": "8c192d5eb33ac2e4d7b55e92a855e92102f3d9d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
