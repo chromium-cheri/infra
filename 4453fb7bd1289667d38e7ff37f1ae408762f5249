@@ -22,6 +22,23 @@
       "revId": "4453fb7bd1289667d38e7ff37f1ae408762f5249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77939902_f959fa51",
+        "filename": "infra/tools/dockerbuild/resources/install-01-perl.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-31T01:07:29Z",
+      "side": 0,
+      "message": "this doesn\u0027t exist (at least on the centos images)",
+      "revId": "4453fb7bd1289667d38e7ff37f1ae408762f5249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

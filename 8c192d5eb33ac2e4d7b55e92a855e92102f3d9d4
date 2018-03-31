@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed6e994b_4c0559b1",
+        "filename": "infra/tools/dockerbuild/wheel_mysql.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-03-31T01:07:29Z",
+      "side": 1,
+      "message": "aka \u0027patch\u0027",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "8c192d5eb33ac2e4d7b55e92a855e92102f3d9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
