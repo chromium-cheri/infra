@@ -71,6 +71,8 @@ from .wheel_opencv import OpenCVBuilder as OpenCV
 
 from .wheel_infra import InfraBuilder as Infra
 
+from .wheel_mysql import MySQLPythonBuilder as MySQLPython
+
 
 SPECS = {s.spec.tag: s for s in (
   SourceOrPrebuilt('coverage', '4.3.4'),
@@ -282,8 +284,7 @@ SPECS = {s.spec.tag: s for s in (
   ),
 
 
-  SourceOrPrebuilt('MySQL-python', '1.2.5',
-      packaged=[],
+  MySQLPython('1.2.5',
       only_plat=['manylinux-x86', 'manylinux-x64'],
   ),
   SourceOrPrebuilt('PyYAML', '3.12',
