@@ -3,10 +3,20 @@
 <meta name=viewport content="width=device-width, user-scalable=no">
 
 [if-any dev_mode]
-<link rel="import" href="/elements/approval-page.html?version=[app_version]" nonce="[nonce]">
+<link rel="import" href="/elements/mr-approval-page/mr-approval-page.html?version=[app_version]" nonce="[nonce]">
 [else]
-<link rel="import" href="/elements/approval-page.vulcanized.html?version=[app_version]" nonce="[nonce]">
-<script src="/elements/approval-page.vulcanized.js?version=[app_version]" nonce="[nonce]"></script>
+<link rel="import" href="/elements/mr-approval-page/mr-approval-page.vulcanized.html?version=[app_version]" nonce="[nonce]">
+<script src="/elements/mr-approval-page/mr-approval-page.vulcanized.js?version=[app_version]" nonce="[nonce]"></script>
 [end]
 
-<approval-page></approval-page>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    background-color: #EEE;
+    font-family: 'Roboto', 'Noto', sans-serif;
+  }
+</style>
+
+<mr-approval-page></mr-approval-page>
