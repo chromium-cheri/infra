@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1429062_672d3ee1",
+        "filename": "appengine/monorail/api/test/monorail_servicer_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-01T16:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4197d04_1d445db9",
+      "range": {
+        "startLine": 123,
+        "startChar": 24,
+        "endLine": 123,
+        "endChar": 27
+      },
+      "revId": "6f22789d1ef6bd99f9797f4a1d4111ae4062d203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
