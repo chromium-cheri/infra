@@ -1,0 +1,262 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "646751c1_dafd85fc",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-02T21:59:35Z",
+      "side": 1,
+      "message": "We should include the bug id in revert so that when the reverts is landed, the bug can be updated.",
+      "range": {
+        "startLine": 148,
+        "startChar": 46,
+        "endLine": 148,
+        "endChar": 71
+      },
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de288c44_2b657038",
+        "filename": "appengine/findit/pipelines/flake_failure/create_and_submit_revert_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-02T21:59:35Z",
+      "side": 1,
+      "message": "Nit: Move this to dto?",
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e378c342_fd1f84b4",
+        "filename": "appengine/findit/pipelines/flake_failure/create_and_submit_revert_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-02T21:59:35Z",
+      "side": 1,
+      "message": "I would suggest to move the logic to service module, maybe move to flake_failure/culprit_util.py. Also apply for OnAbort",
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e965d679_faa8968c",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-02T21:59:35Z",
+      "side": 1,
+      "message": "Move this to flake_failure/culprit_util.py?",
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80ac1ba0_6df81d05",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-02T21:59:35Z",
+      "side": 1,
+      "message": "MasterFlakeAnalysis\u0027s request time seems not related to revert time?\n\nHow about change this to be similar to https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/findit/services/compile_failure/compile_culprit_action.py#24?",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 29
+      },
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fde5847_f0ab089f",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-02T21:59:35Z",
+      "side": 1,
+      "message": "Move to flake_failure/culprit_util.py?",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eaeb57f_ef33a7c2",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-02T21:59:35Z",
+      "side": 1,
+      "message": "Remove this? We will have to update this docstring when we modify the conditions.",
+      "range": {
+        "startLine": 62,
+        "startChar": 34,
+        "endLine": 62,
+        "endChar": 43
+      },
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79bc261e_1f0f5948",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-02T21:59:35Z",
+      "side": 1,
+      "message": "Nit: within or no earlier than?",
+      "range": {
+        "startLine": 63,
+        "startChar": 45,
+        "endLine": 63,
+        "endChar": 47
+      },
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90004650_61e81d03",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-02T21:59:35Z",
+      "side": 1,
+      "message": "This should be handled in UnderLimitForAutorevert, not this function?",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 67
+      },
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19de094f_ce070c1a",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-02T21:59:35Z",
+      "side": 1,
+      "message": "This condition is not checked in the functions?",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 34
+      },
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c29f21df_fcd9ef4b",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-02T21:59:35Z",
+      "side": 1,
+      "message": "I don\u0027t understand this check... Do you mean test is not found in the suspected build? \n\nIIUC, the flaky test should be added by a CL in the suspected build, am I right?",
+      "range": {
+        "startLine": 70,
+        "startChar": 9,
+        "endLine": 72,
+        "endChar": 51
+      },
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c05a330_5c93cb4c",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-02T21:59:35Z",
+      "side": 1,
+      "message": "I think you need to modify this function a little bit to pass in the ID of the bug FA creates.",
+      "range": {
+        "startLine": 265,
+        "startChar": 34,
+        "endLine": 265,
+        "endChar": 46
+      },
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
