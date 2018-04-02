@@ -144,6 +144,29 @@
     },
     {
       "key": {
+        "uuid": "b8be12d4_9cf5d6a5",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-02T17:04:22Z",
+      "side": 1,
+      "message": "this change number is unique only per gerrit instance. This query will conflate different CLs that have same number on different gerrit hosts (i.e. chrome-internal-review.googlesource.com, fuchsia-review.googlesource.com, etc)",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 14
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7242a6f4_49f402de",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 5
@@ -167,6 +190,29 @@
     },
     {
       "key": {
+        "uuid": "9b2d14dc_42b10449",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-02T17:04:22Z",
+      "side": 1,
+      "message": "project should be here too\n\nor, filter by project \u003d \u0027chromium\u0027. Currently this query analyzes all builds on Buildbucket, including like v8, fuchsia, webrtc, etc. Is this intended?",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ef498b0_ba635623",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 5
@@ -178,6 +224,30 @@
       "writtenOn": "2018-03-30T17:23:03Z",
       "side": 1,
       "message": "It seems not guaranteed that the first one is a successful build and the second one is a failed build.\n\nHow about this case: for the same master/builder and CL/patchset, there are two failed builds and one passing build?",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 43
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd518be1_dda0255d",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-02T17:04:22Z",
+      "side": 1,
+      "message": "+1. This looks incorrect",
+      "parentUuid": "6ef498b0_ba635623",
       "range": {
         "startLine": 66,
         "startChar": 4,
@@ -230,6 +300,40 @@
         "endLine": 80,
         "endChar": 101
       },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e36f5aa_00e3a042",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-02T17:04:22Z",
+      "side": 1,
+      "message": "REGEX_REPLACE(\u0027\\((with(out)? patch|retry summary)\\)\u0027, step.name)",
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b15a5e7_6edb1280",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-02T17:04:22Z",
+      "side": 1,
+      "message": "we shouldn\u0027t join with builds again. We had luci project and steps first time we joined",
       "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
