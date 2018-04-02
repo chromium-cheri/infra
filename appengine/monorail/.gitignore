@@ -13,4 +13,5 @@ htmlcov
 workspace.xml
 elements/*\.vulcanized.*
 bower_components
+!bower_components/chopsui
 node_modules
