@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98180956_1014631e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-02T22:56:55Z",
+      "side": 1,
+      "message": "This could be removed I believe.",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 56
+      },
+      "revId": "b23fdb2d0619818ca01a8bf0200fd9a4c6ce246a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f2d793f_61fa357f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-02T22:56:55Z",
+      "side": 1,
+      "message": "I\u0027d leave this to user to avoid complexity. But it\u0027s fine as long as this is definitely to be used soon. If there is no immediate use case, I\u0027d prefer to leave it out for simplicity.\n\nBut I\u0027d leave this up to you as owner of Audit-App.",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 0
+      },
+      "revId": "b23fdb2d0619818ca01a8bf0200fd9a4c6ce246a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7063261e_67a9acdf",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-02T22:56:55Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to make this part of RuleResult. We\u0027d better leave all of these to the user on how to operate at the MetaData field as it is a freedom-style string.\n\nkey-value token is only one format out of many. Do you plan to add util functions for other format like this?",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 400,
+        "endChar": 1
+      },
+      "revId": "b23fdb2d0619818ca01a8bf0200fd9a4c6ce246a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
