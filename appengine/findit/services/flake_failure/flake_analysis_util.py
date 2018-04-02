@@ -11,6 +11,7 @@ from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from libs import analysis_status
 from libs import time_util
 from model.flake.flake_culprit import FlakeCulprit
+from model.flake.master_flake_analysis import MasterFlakeAnalysis
 from waterfall import waterfall_config
 # TODO(crbug.com/809885): Merge into this module.
 from waterfall.flake import flake_analysis_util
@@ -18,6 +19,7 @@ from waterfall.flake import flake_constants
 
 _GIT_REPO = CachedGitilesRepository(FinditHttpClient(),
                                     flake_constants.CHROMIUM_GIT_REPOSITORY_URL)
+_AUTO_REVERT_LIMIT = 4
 
 
 def CanStartAnalysis(step_metadata, retries, force):
@@ -43,6 +45,31 @@ def CanStartAnalysis(step_metadata, retries, force):
   if force or retries > flake_constants.MAX_RETRY_TIMES:
     return True
   return flake_analysis_util.BotsAvailableForTask(step_metadata)
+
+
+def UnderLimitForAutorevert():
+  """Returns True if currently under the limit for autoreverts."""
+  query = MasterFlakeAnalysis.query(
+      MasterFlakeAnalysis.request_time >= time_util.GetMostRecentUTCMidnight(),
+      MasterFlakeAnalysis.has_submitted_autorevert == True)
+  return query.count(_AUTO_REVERT_LIMIT) < _AUTO_REVERT_LIMIT
+
+
+def CanRevertForAnalysis(analysis):
+  """Returns True if the analysis can be reverted, false otherwise.
+
+  Several conditions must be satisfied for this to happen:
+  1. The test must be newly-added (for now).
+  2. The culprit change must have been added in the last 24H.
+  3. There must have no already been too many auto-reverts (4/day).
+  4. The test must still be flaky.
+  """
+  return (analysis.status == analysis_status.COMPLETED and
+          analysis.try_job_status == analysis_status.COMPLETED and
+          analysis.confidence_in_suspected_build == 1.0 and
+          analysis.FindMatchingDataPointWithBuildNumber(
+              analysis.suspected_build_number).pass_rate ==
+          flake_constants.PASS_RATE_TEST_NOT_FOUND and analysis.has_filed_bug)
 
 
 def CanStartAnalysisImmediately(step_metadata, retries, manually_triggered):
