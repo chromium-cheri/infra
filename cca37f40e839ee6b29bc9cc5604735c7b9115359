@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f3ad4186_6a9992ba",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-02T21:11:20Z",
+      "side": 1,
+      "message": "Handling the login-then-continue case properly would require all this to be wrapped in yet another Promise, I think.\n\nRe: unifying the logins, that\u0027s certainly worth looking into.",
+      "parentUuid": "84533667_2b56a6f6",
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12d73e7d_cd8eef9d",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "699cd682_c4a4837c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-02T21:11:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12d73e7d_cd8eef9d",
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "29d0cf4d_e64ab2ef",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-02T21:11:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ed690cd_3fd7475c",
+      "range": {
+        "startLine": 236,
+        "startChar": 14,
+        "endLine": 236,
+        "endChar": 25
+      },
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cbca83e_867b115a",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
         "patchSetId": 4
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "c81eb8a1_2bb34b26",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-02T21:11:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cbca83e_867b115a",
+      "range": {
+        "startLine": 241,
+        "startChar": 14,
+        "endLine": 241,
+        "endChar": 48
+      },
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12ec09b0_d0d937d2",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
         "patchSetId": 4
@@ -93,6 +177,30 @@
       "writtenOn": "2018-04-02T18:55:30Z",
       "side": 1,
       "message": "This is quite the pyramid of then\u0027s and catches. I don\u0027t have any great suggestions off the top of my head, unfortunately, but it\u0027d be nice to simplify this somehow if possible.",
+      "range": {
+        "startLine": 250,
+        "startChar": 12,
+        "endLine": 250,
+        "endChar": 29
+      },
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d4239cc_f26c2901",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-02T21:11:20Z",
+      "side": 1,
+      "message": "I agree. I think it\u0027s easier to read now. FWIW I tried to simplify this with async/await (which works in chrome, and is much easier to read) but that broke Vulcanize.",
+      "parentUuid": "12ec09b0_d0d937d2",
       "range": {
         "startLine": 250,
         "startChar": 12,
@@ -122,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "bc2f6727_f80e2076",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-02T21:11:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de9354f3_36448300",
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e7d615d_1066f551",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
         "patchSetId": 4
@@ -139,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "7d9a1ad5_453c9eb9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-02T21:11:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e7d615d_1066f551",
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed1424eb_359b5d3d",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
         "patchSetId": 4
@@ -153,6 +297,24 @@
       "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f0999d0_129b61e0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-02T21:11:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed1424eb_359b5d3d",
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
