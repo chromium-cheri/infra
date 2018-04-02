@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df9b88df_fabbc415",
+        "filename": "appengine/monorail/tracker/template_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-02T18:02:16Z",
+      "side": 1,
+      "message": "Typo \"a a\".",
+      "revId": "cd02c4c4fe5d7f23fa6af777b2944f99917dab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "730b5fe6_0f59d287",
+        "filename": "appengine/monorail/tracker/template_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-02T18:02:16Z",
+      "side": 1,
+      "message": "Here you are creating a fieldValue that does hold a value.   Do you need to populate this list at this time or could you just wait for the issue to have a value for a custom field before you create a FieldValue?  For the UI display of editing widgets you will need to be looping over field defs, right?",
+      "revId": "cd02c4c4fe5d7f23fa6af777b2944f99917dab85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
