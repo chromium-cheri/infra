@@ -870,6 +870,52 @@
       "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13f382c6_c240614c",
+        "filename": "infra/services/gsubmodd/gsubmodd.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T18:17:03Z",
+      "side": 1,
+      "message": "I\u0027m scratching my head, wondering how in the world this ever worked!  :-(",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1df81b49_6f32c895",
+        "filename": "infra/services/gsubmodd/proto/gsubmodd_config_pb2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T18:17:03Z",
+      "side": 1,
+      "message": "Oops.  This was an older version of the name under which I was developing this.\n\nI didn\u0027t realize I had to recompile when I moved it.",
+      "range": {
+        "startLine": 22,
+        "startChar": 38,
+        "endLine": 22,
+        "endChar": 44
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
