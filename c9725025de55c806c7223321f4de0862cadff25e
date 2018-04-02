@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6106d978_17df1f0b",
+        "filename": "go/src/infra/tricium/appengine/devcfg/services/tricium-dev/service.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-04-02T23:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e6f76ff_7b802686",
+      "revId": "c9725025de55c806c7223321f4de0862cadff25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3286f86_1c5b3634",
         "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "c9725025de55c806c7223321f4de0862cadff25e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "652ba2cb_7abfc3bd",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-04-02T23:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3286f86_1c5b3634",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "c9725025de55c806c7223321f4de0862cadff25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "3cffd461_325d6edc",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-04-02T23:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f3d0acd_3a4b1765",
+      "revId": "c9725025de55c806c7223321f4de0862cadff25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a85cb5ec_9da19009",
         "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
         "patchSetId": 2
@@ -93,6 +153,24 @@
     },
     {
       "key": {
+        "uuid": "278d2956_4510759b",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-04-02T23:43:37Z",
+      "side": 1,
+      "message": "Totally reasonable.\n\nA thought -- since it seems like it\u0027s going to be common for analyzers to be file-type specific (like this, and like the updates to Spacey last week), would it make sense to have some sort of field to whitelist (or blacklist) file types so that that can be taken care of by git-file-isolator or something similar? Ideally the list would go in a ConfigDef anyways, so it wouldn\u0027t be too hard to check for it there and filter if necessary.",
+      "parentUuid": "a85cb5ec_9da19009",
+      "revId": "c9725025de55c806c7223321f4de0862cadff25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2aa1e01_dff3e8b6",
         "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
         "patchSetId": 2
@@ -107,6 +185,24 @@
       "revId": "c9725025de55c806c7223321f4de0862cadff25e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bde2ea16_f1dd9fc0",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-04-02T23:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2aa1e01_dff3e8b6",
+      "revId": "c9725025de55c806c7223321f4de0862cadff25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -133,6 +229,30 @@
     },
     {
       "key": {
+        "uuid": "26d50535_730cb4eb",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-04-02T23:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7870b91e_637c29c4",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "c9725025de55c806c7223321f4de0862cadff25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b513ab00_bce41228",
         "filename": "go/src/infra/tricium/functions/copyright-analyzer/test/src/.gitignore",
         "patchSetId": 2
@@ -153,6 +273,54 @@
       "revId": "c9725025de55c806c7223321f4de0862cadff25e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19449b06_14e0a549",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/test/src/.gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-04-02T23:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b513ab00_bce41228",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 4
+      },
+      "revId": "c9725025de55c806c7223321f4de0862cadff25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c89c4df9_ac6c202e",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/test/src/bad.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-04-02T23:43:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eff6d970_4ed64e50",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "c9725025de55c806c7223321f4de0862cadff25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
