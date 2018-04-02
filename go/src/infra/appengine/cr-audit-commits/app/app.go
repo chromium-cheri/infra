@@ -28,9 +28,11 @@ func init() {
 
 	r.GET("/", templatesmw, index)
 
-	r.GET("/_cron/commitscanner", basemw.Extend(gaemiddleware.RequireCron), CommitScanner)
+	r.GET("/_task/commitscanner", basemw.Extend(gaemiddleware.RequireTaskQueue("")), CommitScanner)
 
-	r.GET("/_cron/commitauditor", basemw.Extend(gaemiddleware.RequireCron), CommitAuditor)
+	r.GET("/_task/commitauditor", basemw.Extend(gaemiddleware.RequireTaskQueue("")), CommitAuditor)
+
+	r.GET("/_cron/scanrefs", basemw.Extend(gaemiddleware.RequireCron), ScanRefs)
 
 	r.GET("/admin/smoketest", basemw, SmokeTest)
 

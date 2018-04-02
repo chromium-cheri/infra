@@ -53,6 +53,9 @@ type miloClientInterface interface {
 // accept a list of scopes to make this function usable for communicating for
 // different systems.
 func getAuthenticatedHTTPClient(ctx context.Context, scopes ...string) (*http.Client, error) {
+	if testClients != nil {
+		return testClients.httpClient, nil
+	}
 	var t http.RoundTripper
 	var err error
 	if len(scopes) > 0 {
@@ -283,12 +286,20 @@ func (c *Clients) ConnectAll(ctx context.Context, cfg *RepoConfig) error {
 func loadConfig(rc *router.Context) (*RepoConfig, string, error) {
 	ctx, req := rc.Context, rc.Request
 	repo := req.FormValue("repo")
-	cfg, hasConfig := RuleMap[repo]
+	parts := strings.Split(repo, ":")
+	repoName := repo
+	if len(parts) > 1 {
+		repoName = parts[0]
+	}
+	cfg, hasConfig := RuleMap[repoName]
 	if !hasConfig {
 		logging.Errorf(ctx, "No audit rules defined for %s", repo)
 		return nil, "", fmt.Errorf("No audit rules defined for %s", repo)
 	}
-
+	if len(parts) > 1 {
+		cfg.BranchName = parts[1]
+		cfg.MultipleBranches = false
+	}
 	return cfg, repo, nil
 }
 

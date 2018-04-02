@@ -66,114 +66,6 @@ func TestCommitScanner(t *testing.T) {
 			So(resp.StatusCode, ShouldEqual, 400)
 
 		})
-		Convey("New Repo", func() {
-			RuleMap["new-repo"] = &RepoConfig{
-				BaseRepoURL:    "https://new.googlesource.com/new.git",
-				GerritURL:      "https://new-review.googlesource.com",
-				BranchName:     "master",
-				StartingCommit: "000000",
-				Rules: map[string]RuleSet{"rules": AccountRules{
-					Account: "new@test.com",
-					Funcs: []RuleFunc{func(c context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
-						return &RuleResult{"Dummy rule", rulePassed, ""}
-					}},
-					notificationFunction: fileBugForFinditViolation,
-				}},
-			}
-			Convey("No revisions", func() {
-				gitilesMockClient := gitilespb.NewMockGitilesClient(gomock.NewController(t))
-				testClients.gitilesFactory = func(host string, httpClient *http.Client) (gitilespb.GitilesClient, error) {
-					return gitilesMockClient, nil
-				}
-				gitilesMockClient.EXPECT().Log(gomock.Any(), &gitilespb.LogRequest{
-					Project:  "new",
-					Treeish:  "master",
-					Ancestor: "000000",
-					PageSize: 6000,
-				}).Return(&gitilespb.LogResponse{}, nil)
-				resp, err := client.Get(srv.URL + scannerPath + "?repo=new-repo")
-				So(err, ShouldBeNil)
-				So(resp.StatusCode, ShouldEqual, 200)
-				rs := &RepoState{RepoURL: "https://new.googlesource.com/new.git/+/master"}
-				err = datastore.Get(ctx, rs)
-				So(err, ShouldBeNil)
-				So(rs.LastKnownCommit, ShouldEqual, "000000")
-			})
-			Convey("No interesting revisions", func() {
-				gitilesMockClient := gitilespb.NewMockGitilesClient(gomock.NewController(t))
-				testClients.gitilesFactory = func(host string, httpClient *http.Client) (gitilespb.GitilesClient, error) {
-					return gitilesMockClient, nil
-				}
-				gitilesMockClient.EXPECT().Log(gomock.Any(), &gitilespb.LogRequest{
-					Project:  "new",
-					Treeish:  "master",
-					Ancestor: "000000",
-					PageSize: 6000,
-				}).Return(&gitilespb.LogResponse{
-					Log: []*git.Commit{{Id: "abcdef000123123"}},
-				}, nil)
-				resp, err := client.Get(srv.URL + scannerPath + "?repo=new-repo")
-				So(err, ShouldBeNil)
-				So(resp.StatusCode, ShouldEqual, 200)
-				rs := &RepoState{RepoURL: "https://new.googlesource.com/new.git/+/master"}
-				err = datastore.Get(ctx, rs)
-				So(err, ShouldBeNil)
-				So(rs.LastKnownCommit, ShouldEqual, "abcdef000123123")
-			})
-			Convey("Interesting revisions", func() {
-				gitilesMockClient := gitilespb.NewMockGitilesClient(gomock.NewController(t))
-				testClients.gitilesFactory = func(host string, httpClient *http.Client) (gitilespb.GitilesClient, error) {
-					return gitilesMockClient, nil
-				}
-				gitilesMockClient.EXPECT().Log(gomock.Any(), &gitilespb.LogRequest{
-					Project:  "new",
-					Treeish:  "master",
-					Ancestor: "000000",
-					PageSize: 6000,
-				}).Return(&gitilespb.LogResponse{
-					Log: []*git.Commit{
-						{Id: "deadbeef"},
-						{
-							Id: "c001c0de",
-							Author: &git.Commit_User{
-								Email: "new@test.com",
-								Time:  mustGitilesTime("Sun Sep 03 00:56:34 2017"),
-							},
-							Committer: &git.Commit_User{
-								Email: "new@test.com",
-								Time:  mustGitilesTime("Sun Sep 03 00:56:34 2017"),
-							},
-						},
-						{
-							Id: "006a006a",
-							Author: &git.Commit_User{
-								Email: "new@test.com",
-								Time:  mustGitilesTime("Sun Sep 03 00:56:34 2017"),
-							},
-							Committer: &git.Commit_User{
-								Email: "new@test.com",
-								Time:  mustGitilesTime("Sun Sep 03 00:56:34 2017"),
-							},
-						},
-					},
-				}, nil)
-				resp, err := client.Get(srv.URL + scannerPath + "?repo=new-repo")
-				So(err, ShouldBeNil)
-				So(resp.StatusCode, ShouldEqual, 200)
-				rs := &RepoState{RepoURL: "https://new.googlesource.com/new.git/+/master"}
-				err = datastore.Get(ctx, rs)
-				So(err, ShouldBeNil)
-				So(rs.LastKnownCommit, ShouldEqual, "deadbeef")
-				So(rs.LastRelevantCommit, ShouldEqual, "c001c0de")
-				rc := &RelevantCommit{
-					RepoStateKey: datastore.KeyForObj(ctx, rs),
-					CommitHash:   "c001c0de",
-				}
-				err = datastore.Get(ctx, rc)
-				So(err, ShouldBeNil)
-				So(rc.PreviousRelevantCommit, ShouldEqual, "006a006a")
-			})
-		})
 		Convey("Old Repo", func() {
 			RuleMap["old-repo"] = &RepoConfig{
 				BaseRepoURL:    "https://old.googlesource.com/old.git",
@@ -189,11 +81,34 @@ func TestCommitScanner(t *testing.T) {
 				}},
 			}
 			datastore.Put(ctx, &RepoState{
+				Name:               "old-repo",
 				RepoURL:            "https://old.googlesource.com/old.git/+/master",
 				LastKnownCommit:    "123456",
 				LastRelevantCommit: "999999",
 			})
 
+			Convey("No revisions", func() {
+				gitilesMockClient := gitilespb.NewMockGitilesClient(gomock.NewController(t))
+				testClients.gitilesFactory = func(host string, httpClient *http.Client) (gitilespb.GitilesClient, error) {
+					return gitilesMockClient, nil
+				}
+				gitilesMockClient.EXPECT().Log(gomock.Any(), &gitilespb.LogRequest{
+					Project:  "old",
+					Treeish:  "master",
+					Ancestor: "123456",
+					PageSize: 6000,
+				}).Return(&gitilespb.LogResponse{
+					Log: []*git.Commit{},
+				}, nil)
+				resp, err := client.Get(srv.URL + scannerPath + "?repo=old-repo")
+				So(err, ShouldBeNil)
+				So(resp.StatusCode, ShouldEqual, 200)
+				rs := &RepoState{Name: "old-repo"}
+				err = datastore.Get(ctx, rs)
+				So(err, ShouldBeNil)
+				So(rs.LastKnownCommit, ShouldEqual, "123456")
+				So(rs.LastRelevantCommit, ShouldEqual, "999999")
+			})
 			Convey("No interesting revisions", func() {
 				gitilesMockClient := gitilespb.NewMockGitilesClient(gomock.NewController(t))
 				testClients.gitilesFactory = func(host string, httpClient *http.Client) (gitilespb.GitilesClient, error) {
@@ -210,7 +125,7 @@ func TestCommitScanner(t *testing.T) {
 				resp, err := client.Get(srv.URL + scannerPath + "?repo=old-repo")
 				So(err, ShouldBeNil)
 				So(resp.StatusCode, ShouldEqual, 200)
-				rs := &RepoState{RepoURL: "https://old.googlesource.com/old.git/+/master"}
+				rs := &RepoState{Name: "old-repo"}
 				err = datastore.Get(ctx, rs)
 				So(err, ShouldBeNil)
 				So(rs.LastKnownCommit, ShouldEqual, "abcdef000123123")
@@ -245,7 +160,7 @@ func TestCommitScanner(t *testing.T) {
 				resp, err := client.Get(srv.URL + scannerPath + "?repo=old-repo")
 				So(err, ShouldBeNil)
 				So(resp.StatusCode, ShouldEqual, 200)
-				rs := &RepoState{RepoURL: "https://old.googlesource.com/old.git/+/master"}
+				rs := &RepoState{Name: "old-repo"}
 				err = datastore.Get(ctx, rs)
 				So(err, ShouldBeNil)
 				So(rs.LastKnownCommit, ShouldEqual, "deadbeef")

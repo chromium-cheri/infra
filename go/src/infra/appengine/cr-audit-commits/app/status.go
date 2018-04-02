@@ -35,7 +35,7 @@ func Status(rctx *router.Context) {
 		templates.MustRender(ctx, resp, "pages/status.html", args)
 		return
 	}
-	repoState := &RepoState{RepoURL: cfg.RepoURL()}
+	repoState := &RepoState{Name: repoName}
 	err := ds.Get(ctx, repoState)
 	if err != nil {
 		handleError(ctx, err, repoName, cfg, repoState, resp)

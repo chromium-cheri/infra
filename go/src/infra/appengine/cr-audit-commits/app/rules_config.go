@@ -24,6 +24,19 @@ type RepoConfig struct { // These are expected to be hard-coded.
 	// with the notification state for failed audits.
 	Rules         map[string]RuleSet
 	NotifierEmail string
+	// Set this to true to use the fields RefsPath and RefsPattern instead
+	// the static BranchName.
+	MultipleBranches bool
+	// The following fields are ignored if MultipleBranches is set to false.
+	RefsPath    string //e.g. "refs/branch-heads"
+	RefsPattern string //e.g. "[0-9]{4}"
+	// This is the ref from which the matching refs are expected to branch.
+	// Auditing will start at the revision where the matching ref branched
+	// off of this parent, if it's not further than 1000 commits away at
+	// the time of the first scan. If empty, the tip of the ref at the
+	// time of the first scan will be considered the starting point for
+	// audits.
+	ParentRef string // ref. e.g. "refs/heads/master"
 }
 
 // RepoURL composes the url of the repository by appending the branch.

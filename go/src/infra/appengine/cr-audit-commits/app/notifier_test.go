@@ -96,6 +96,7 @@ func TestNotifier(t *testing.T) {
 				}},
 			}
 			repoState := &RepoState{
+				Name:               "old-repo",
 				RepoURL:            "https://old.googlesource.com/old.git/+/master",
 				LastKnownCommit:    "123456",
 				LastRelevantCommit: "999999",
@@ -229,6 +230,7 @@ func TestNotifier(t *testing.T) {
 				}},
 			}
 			repoState := &RepoState{
+				Name:               "old-repo-email",
 				RepoURL:            "https://old.googlesource.com/old-email.git/+/master",
 				LastKnownCommit:    "123456",
 				LastRelevantCommit: "999999",

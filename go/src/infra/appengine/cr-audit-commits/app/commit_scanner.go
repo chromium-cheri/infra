@@ -49,37 +49,24 @@ func CommitScanner(rc *router.Context) {
 	// TODO(crbug.com/806108): Refactor these handlers to return errors if
 	// appropriate and handle them in a wrapper that logs errors and gives
 	// the corresponding http status code.
-	ctx, resp, req := rc.Context, rc.Writer, rc.Request
-	repo := req.FormValue("repo")
-	rev := ""
-	// Supported repositories are those present as keys in RuleMap.
-	// see rules_config.go.
-	cfg, hasConfig := RuleMap[repo]
-	if !hasConfig {
-		http.Error(resp, fmt.Sprintf("No audit rules defined for %s", repo), 400)
+	ctx, resp := rc.Context, rc.Writer
+
+	cfg, repo, err := loadConfig(rc)
+	if err != nil {
+		http.Error(resp, err.Error(), 400)
 		return
 	}
-	repoState := &RepoState{RepoURL: cfg.RepoURL()}
-	switch err := ds.Get(ctx, repoState); err {
-	case ds.ErrNoSuchEntity:
-		// This is the first time the scanner runs, use the hard-coded
-		// starting commit.
-		rev = cfg.StartingCommit
-		repoState = &RepoState{
-			RepoURL:         cfg.RepoURL(),
-			LastKnownCommit: rev,
-		}
-	case nil:
-		rev = repoState.LastKnownCommit
-		if rev == "" {
-			rev = cfg.StartingCommit
-		}
-		if rev == "" {
-			http.Error(resp, fmt.Sprintf("The specified repository %s is missing a starting revision", repo), 400)
-			return
-		}
-	default:
-		http.Error(resp, err.Error(), 500)
+
+	rev := ""
+	repoState := &RepoState{Name: repo}
+	err = ds.Get(ctx, repoState)
+	if err != nil {
+		http.Error(resp, err.Error(), 400)
+		return
+	}
+	rev = repoState.LastKnownCommit
+	if rev == "" {
+		http.Error(resp, fmt.Sprintf("The specified repository %s is missing a starting revision", repo), 400)
 		return
 	}
 
