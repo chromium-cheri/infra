@@ -19,6 +19,7 @@ DEPS = [
   'recipe_engine/properties',
   'recipe_engine/python',
   'recipe_engine/raw_io',
+  'recipe_engine/runtime',
   'recipe_engine/step',
 ]
 
@@ -117,14 +118,17 @@ def RunSteps(api, buildername):
         and hasattr(step_result.raw_io.output_texts, 'get')):
       html_status = step_result.raw_io.output_texts.get('html')
     if botconfig.get('lkgr_status_gs_path') and html_status:
-      api.gsutil.upload(
-        api.raw_io.input_text(html_status),
-        botconfig['lkgr_status_gs_path'],
-        '%s-lkgr-status.html' % botconfig['project'],
-        args=['-a', 'public-read'],
-        metadata={'Content-Type': 'text/html'},
-        link_name='%s-lkgr-status.html' % botconfig['project'],
-      )
+      if api.runtime.is_experimental:
+        api.step('fake HTML status upload', cmd=None)
+      else:
+        api.gsutil.upload(
+          api.raw_io.input_text(html_status),
+          botconfig['lkgr_status_gs_path'],
+          '%s-lkgr-status.html' % botconfig['project'],
+          args=['-a', 'public-read'],
+          metadata={'Content-Type': 'text/html'},
+          link_name='%s-lkgr-status.html' % botconfig['project'],
+        )
 
   # We check out regularly, not only on lkgr update, to catch infra failures
   # on check-out early.
@@ -139,7 +143,11 @@ def RunSteps(api, buildername):
   new_lkgr = step_result.raw_io.output_texts['lkgr_hash']
   if new_lkgr and new_lkgr != current_lkgr:
     with api.context(cwd=checkout_dir.join('workdir')):
-      api.git('push', repo, '%s:%s' % (new_lkgr, ref), name='push lkgr to ref')
+      if api.runtime.is_experimental:
+        api.step('fake lkgr push', cmd=None)
+      else:
+        api.git(
+            'push', repo, '%s:%s' % (new_lkgr, ref), name='push lkgr to ref')
 
 
 def GenTests(api):
