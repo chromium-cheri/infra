@@ -59,6 +59,23 @@
     },
     {
       "key": {
+        "uuid": "7f3d0acd_3a4b1765",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-02T23:03:59Z",
+      "side": 1,
+      "message": "Another possible refinement that could be made:\n\nFor a long time, Chromium copyright headers had a \"(c)\", but then it was officially recommended to use a new copyright template with no \"(c)\". The presence of the \"(c)\" would now be called out as \"Incorrect copyright\", which might be confusing.\n\nIdeally we would make a separate warning message if the copyright is all correct except but includes a \"(c)\".",
+      "revId": "c9725025de55c806c7223321f4de0862cadff25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a85cb5ec_9da19009",
         "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
         "patchSetId": 2
