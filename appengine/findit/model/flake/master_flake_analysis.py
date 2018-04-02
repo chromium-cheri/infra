@@ -602,4 +602,4 @@ class MasterFlakeAnalysis(BaseAnalysis, BaseBuildModel, VersionedModel,
   has_created_autorevert = ndb.BooleanProperty(default=False, indexed=False)
 
   # Track if this analysis has submitted a revert cl for a test.
-  has_submitted_autorevert = ndb.BooleanProperty(default=False, indexed=False)
+  has_submitted_autorevert = ndb.BooleanProperty(default=False, indexed=True)

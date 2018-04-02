@@ -15,7 +15,7 @@ from libs import analysis_status
 from libs import time_util
 from libs.gitiles.change_log import ChangeLog
 from model.flake.flake_culprit import FlakeCulprit
-from model.flake.master_flake_analysis import MasterFlakeAnalysis
+from model.flake.master_flake_analysis import DataPoint, MasterFlakeAnalysis
 # TODO(crbug.com/809885): Merge flake_analysis_util.py.
 from services.flake_failure import flake_analysis_util
 from waterfall.flake import flake_analysis_util as flake_util
@@ -44,6 +44,42 @@ class FlakeAnalysisUtilTest(WaterfallTestCase):
   def testCanStartAnalysisImmediately(self, *_):
     self.assertTrue(
         flake_analysis_util.CanStartAnalysisImmediately(None, 0, False))
+
+  @mock.patch.object(
+      time_util, 'GetMostRecentUTCMidnight', return_value=datetime(2018, 1, 1))
+  def testUnderLimitForAutoRevert(self, _):
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 100, 's', 't')
+    analysis.Update(
+        request_time=datetime(2018, 1, 1, 1), has_submitted_autorevert=True)
+
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 100, 's', 't')
+    analysis.Update(
+        request_time=datetime(2018, 1, 1, 1), has_submitted_autorevert=True)
+
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 100, 's', 't')
+    analysis.Update(
+        request_time=datetime(2018, 1, 1, 1), has_submitted_autorevert=True)
+
+    self.assertTrue(flake_analysis_util.UnderLimitForAutorevert())
+
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 100, 's', 't')
+    analysis.Update(
+        request_time=datetime(2018, 1, 1, 1), has_submitted_autorevert=True)
+
+    self.assertFalse(flake_analysis_util.UnderLimitForAutorevert())
+
+  def testCanRevertForAnalysis(self):
+    analysis = MasterFlakeAnalysis.Create('m', 'b', 100, 's', 't')
+    self.assertFalse(flake_analysis_util.CanRevertForAnalysis(analysis))
+
+    analysis.data_points = [DataPoint.Create(build_number=100, pass_rate=-1.0)]
+    analysis.Update(
+        suspected_build_number=100,
+        status=analysis_status.COMPLETED,
+        try_job_status=analysis_status.COMPLETED,
+        confidence_in_suspected_build=1.0,
+        has_filed_bug=True)
+    self.assertTrue(flake_analysis_util.CanRevertForAnalysis(analysis))
 
   def testCanFailedSwarmingTaskBeSalvaged(self):
     completed_time = datetime(2018, 1, 1)
