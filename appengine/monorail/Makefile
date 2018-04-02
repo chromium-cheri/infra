@@ -67,6 +67,7 @@ run: serve
 deps:
 	bower install
 	npm install
+	ln -sf ../../../crdx/chopsui bower_components/chopsui
 
 vulcanize: deps
 	$(VULCANIZE_PATH) elements/approval-page.html --inline-script | $(CRISPER_PATH) --html elements/approval-page.vulcanized.html --js elements/approval-page.vulcanized.js --only-split
