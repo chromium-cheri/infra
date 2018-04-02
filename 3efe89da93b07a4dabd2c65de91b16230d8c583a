@@ -22,6 +22,30 @@
       "revId": "3efe89da93b07a4dabd2c65de91b16230d8c583a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2667244e_2b77d32b",
+        "filename": "appengine/monorail/elements/chopsui/chops-login.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-02T20:38:11Z",
+      "side": 1,
+      "message": "Fixed, thanks.",
+      "parentUuid": "7faebd7e_1e3b196a",
+      "range": {
+        "startLine": 53,
+        "startChar": 19,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "3efe89da93b07a4dabd2c65de91b16230d8c583a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
