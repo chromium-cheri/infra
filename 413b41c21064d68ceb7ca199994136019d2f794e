@@ -650,6 +650,24 @@
     },
     {
       "key": {
+        "uuid": "c0da19b2_7e9f69ea",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T18:49:03Z",
+      "side": 1,
+      "message": "Though I do agree an explanatory message could be added.  Sorry, forgot to make that part of the change yet.",
+      "parentUuid": "cfacba3f_20dca006",
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9bf1dee6_acca2add",
         "filename": "infra/libs/deps2submodules/deps2submodules.py",
         "patchSetId": 1
