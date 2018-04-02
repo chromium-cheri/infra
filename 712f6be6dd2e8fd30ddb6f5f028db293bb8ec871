@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a9bbd64_84a651b9",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-02T23:27:01Z",
+      "side": 1,
+      "message": "This causes \u0027make deploy_staging\u0027 to deploy a tainted version.  Can you create the symlink as part of a CL and check it into git?",
+      "revId": "712f6be6dd2e8fd30ddb6f5f028db293bb8ec871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
