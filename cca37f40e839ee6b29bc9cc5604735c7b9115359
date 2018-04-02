@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84533667_2b56a6f6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-02T18:55:30Z",
+      "side": 1,
+      "message": "Not super important for now, I think, but it\u0027d be a nice if it was possible to make the user not have to click to create a CL again after signing in. \n\nI also wonder if long-term it might be possible or desirable to change the main Sheriff-o-Matic login to use the google-signin component and to roll these permissions into the initial signin to avoid a double signin.",
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d73e7d_cd8eef9d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-02T18:55:30Z",
+      "side": 1,
+      "message": "Nit: Remove?",
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ed690cd_3fd7475c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-02T18:55:30Z",
+      "side": 1,
+      "message": "Nit: Should this be console.error?",
+      "range": {
+        "startLine": 236,
+        "startChar": 14,
+        "endLine": 236,
+        "endChar": 25
+      },
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cbca83e_867b115a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-02T18:55:30Z",
+      "side": 1,
+      "message": "Nit: remove",
+      "range": {
+        "startLine": 241,
+        "startChar": 14,
+        "endLine": 241,
+        "endChar": 48
+      },
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12ec09b0_d0d937d2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-02T18:55:30Z",
+      "side": 1,
+      "message": "This is quite the pyramid of then\u0027s and catches. I don\u0027t have any great suggestions off the top of my head, unfortunately, but it\u0027d be nice to simplify this somehow if possible.",
+      "range": {
+        "startLine": 250,
+        "startChar": 12,
+        "endLine": 250,
+        "endChar": 29
+      },
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de9354f3_36448300",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-02T18:55:30Z",
+      "side": 1,
+      "message": "Nit: remove",
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e7d615d_1066f551",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-02T18:55:30Z",
+      "side": 1,
+      "message": "(and here)",
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed1424eb_359b5d3d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-02T18:55:30Z",
+      "side": 1,
+      "message": "(and here)",
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
