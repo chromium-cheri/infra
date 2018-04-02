@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a18287ad_e857f163",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-02T21:18:14Z",
+      "side": 1,
+      "message": "Makes sense! I think smoothening the login flow shouldn\u0027t block this CL, but we should look into it later.",
+      "parentUuid": "f3ad4186_6a9992ba",
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12d73e7d_cd8eef9d",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
         "patchSetId": 4
@@ -210,6 +228,30 @@
       "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60823385_7b25ff44",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-test-expectations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-02T21:18:14Z",
+      "side": 1,
+      "message": "Agreed that it\u0027s easier to read. Thanks!",
+      "parentUuid": "7d4239cc_f26c2901",
+      "range": {
+        "startLine": 250,
+        "startChar": 12,
+        "endLine": 250,
+        "endChar": 29
+      },
+      "revId": "cca37f40e839ee6b29bc9cc5604735c7b9115359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
