@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f4345a01_833a2fd8",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-04-02T20:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa027c8d_208a106e",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 20
+      },
+      "revId": "9dd08e626f791bc4560cefc6532fbf9d49da6663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27f1790c_e3fa1695",
         "filename": "recipes/recipes/infra_continuous.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "9dd08e626f791bc4560cefc6532fbf9d49da6663",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79f7f7ed_111b192e",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-04-02T20:26:16Z",
+      "side": 1,
+      "message": "This recipe is used by infra_internal builders. I don\u0027t want to expose their names here. And they don\u0027t do any cross-compilation: thus falling back to a default should be fine for them.",
+      "parentUuid": "27f1790c_e3fa1695",
+      "range": {
+        "startLine": 78,
+        "startChar": 49,
+        "endLine": 78,
+        "endChar": 59
+      },
+      "revId": "9dd08e626f791bc4560cefc6532fbf9d49da6663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
