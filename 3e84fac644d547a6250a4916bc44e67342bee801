@@ -16,6 +16,24 @@
       "revId": "3e84fac644d547a6250a4916bc44e67342bee801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13cdc09e_2720af2b",
+        "filename": "appengine/monorail/search/ast2ast.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-02T19:55:02Z",
+      "side": 1,
+      "message": "Good catch.   It was not needed before this CL either.  I removed it.",
+      "parentUuid": "e6187796_acde069c",
+      "revId": "3e84fac644d547a6250a4916bc44e67342bee801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
