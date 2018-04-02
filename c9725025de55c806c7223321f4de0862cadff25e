@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e6f76ff_7b802686",
+        "filename": "go/src/infra/tricium/appengine/devcfg/services/tricium-dev/service.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-02T22:58:16Z",
+      "side": 1,
+      "message": "Although this owner field doesn\u0027t do anything at the moment, would you be happy to put this as your email address (or anybody else\u0027s, including mine)?\n\n(Note, I should update the existing analyzers now that emso@ has left...)",
+      "revId": "c9725025de55c806c7223321f4de0862cadff25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3286f86_1c5b3634",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-02T22:58:16Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem Fuchsia-specific -- this will also work for Chromium and other related projects, I think.",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "c9725025de55c806c7223321f4de0862cadff25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "349866dd_ac01138f",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-02T22:58:16Z",
+      "side": 1,
+      "message": "Possible area for future improvement (not in this CL): for new files, it\u0027d be nice to check that the year is the current year.",
+      "revId": "c9725025de55c806c7223321f4de0862cadff25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a85cb5ec_9da19009",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-02T22:58:16Z",
+      "side": 1,
+      "message": "I think we won\u0027t want to run this on all file types, because there are some files that legitimately don\u0027t have copyright headers, e.g. many non-source-code files.\n\nIf we want to run it on all files except maybe a couple of exceptions (a short blacklist), we might do something like the change you made to Spacey.\n\nTo be more conservative, we might want to have a whitelist of file types, e.g. maybe it should be run on {.sh, .py, .cc, .h, .c, .cpp, .js, .java}. This would be specified in the analyzer config.\n\nWhat do you think?",
+      "revId": "c9725025de55c806c7223321f4de0862cadff25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2aa1e01_dff3e8b6",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-02T22:58:16Z",
+      "side": 1,
+      "message": "I think that these fields can be omitted if they\u0027re all zero (i.e. it\u0027s a file comment).",
+      "revId": "c9725025de55c806c7223321f4de0862cadff25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7870b91e_637c29c4",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-02T22:58:16Z",
+      "side": 1,
+      "message": "If you\u0027re okay with checking all fields together, this can also be written as something like:\n\nSo(c, ShouldResemble, \u0026tricium.Data_Comment{\n\tCategory:  \"Copyright/Incorrect\"\n\tMessage:   \"Incorrect copyright statement\",\n\tPath:      path,\n})",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "c9725025de55c806c7223321f4de0862cadff25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b513ab00_bce41228",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/test/src/.gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-02T22:58:16Z",
+      "side": 1,
+      "message": "What is this .gitignore for?",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 4
+      },
+      "revId": "c9725025de55c806c7223321f4de0862cadff25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
