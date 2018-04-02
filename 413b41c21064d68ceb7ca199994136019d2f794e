@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7ae55e84_c1d59292",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T17:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa25a717_17b16afc",
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f66c510d_9beb9646",
         "filename": "infra/libs/deps2submodules/deps2submodules.py",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "64a56789_c7af6ccb",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T17:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f66c510d_9beb9646",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "add05fff_86370a74",
         "filename": "infra/libs/deps2submodules/deps2submodules.py",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2018-03-30T18:38:11Z",
       "side": 1,
       "message": "super nit: infra style is that in-line comments are always separated from their preceding line by two spaces",
+      "range": {
+        "startLine": 38,
+        "startChar": 39,
+        "endLine": 38,
+        "endChar": 40
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b18aa432_3ca39283",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T17:00:22Z",
+      "side": 1,
+      "message": "Do we have a tool that can tweak formatting automatically in order to achieve that?",
+      "parentUuid": "add05fff_86370a74",
       "range": {
         "startLine": 38,
         "startChar": 39,
@@ -160,6 +226,30 @@
     },
     {
       "key": {
+        "uuid": "f2b38006_40278b26",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T17:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62d9ea07_a77a29ad",
+      "range": {
+        "startLine": 47,
+        "startChar": 27,
+        "endLine": 47,
+        "endChar": 55
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0390eb4_971ca6e4",
         "filename": "infra/libs/deps2submodules/deps2submodules.py",
         "patchSetId": 1
@@ -210,6 +300,24 @@
       "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5267440e_37a7f573",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T17:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b79cd1b3_3893fc67",
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +409,48 @@
     },
     {
       "key": {
+        "uuid": "3f435770_54dc925d",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T17:00:22Z",
+      "side": 1,
+      "message": "Got it!  Thanks for catching that bug!",
+      "parentUuid": "d14ec8b7_ae60a467",
+      "range": {
+        "startLine": 116,
+        "startChar": 16,
+        "endLine": 116,
+        "endChar": 31
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f662c98_9d635265",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T17:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e0c66e7_a2b7fac7",
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18323e60_b45edc5c",
         "filename": "infra/libs/deps2submodules/deps2submodules.py",
         "patchSetId": 1
@@ -324,6 +474,30 @@
     },
     {
       "key": {
+        "uuid": "86b9ea2c_0e614588",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T17:00:22Z",
+      "side": 1,
+      "message": "Actually I think this can be even simpler.  I think there isn\u0027t actually a reason we need to accumulate a list of dicts here: instead just pass the dicts (empty or not) one by one to a local function.",
+      "parentUuid": "18323e60_b45edc5c",
+      "range": {
+        "startLine": 119,
+        "startChar": 24,
+        "endLine": 119,
+        "endChar": 36
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c4eeb98_0b10f6f7",
         "filename": "infra/libs/deps2submodules/deps2submodules.py",
         "patchSetId": 1
@@ -341,6 +515,24 @@
     },
     {
       "key": {
+        "uuid": "d3d260c2_6286c05e",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T17:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c4eeb98_0b10f6f7",
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ccc6a3b_0db1e467",
         "filename": "infra/libs/deps2submodules/deps2submodules.py",
         "patchSetId": 1
@@ -355,6 +547,24 @@
       "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92c15651_49c6f048",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T17:00:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ccc6a3b_0db1e467",
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -381,6 +591,30 @@
     },
     {
       "key": {
+        "uuid": "692c2566_d6952484",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T17:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7119fe1c_d58c6cf0",
+      "range": {
+        "startLine": 164,
+        "startChar": 16,
+        "endLine": 164,
+        "endChar": 17
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c18fac22_c48278f6",
         "filename": "infra/libs/deps2submodules/deps2submodules.py",
         "patchSetId": 1
@@ -392,6 +626,24 @@
       "writtenOn": "2018-03-30T18:38:11Z",
       "side": 1,
       "message": "all assertions should have associated explanatory error messages. Better, they shouldn\u0027t be assertions, but should instead be explicitly raised typed exceptions.",
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfacba3f_20dca006",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T17:00:22Z",
+      "side": 1,
+      "message": "My thinking here is that was trying to follow the general principle that assertions are the right way to \"ensure internal correctness\" against conditions that \"cannot happen\" (and useful as a way of documenting the internal mental logic too), as opposed to checking inputs that might possibly be unexpected, or failures of external systems, for which I agree regular exceptions are more correct.\n\nAdmittedly what I have done here is to consider the working of the underlying `git` command to be encompassed within what we define as \"internal\", so it\u0027s perhaps a bit of a stretch.  Maybe I\u0027ve gone too far.\n\nFWIW here\u0027s what the original code does for these impossible conditions:\n- log a warning\n- omits from the result the dep that needed the ref, even though its path and URL were already written to the .gitmodules file(!)\n- returns a success indication to the caller",
+      "parentUuid": "c18fac22_c48278f6",
       "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -445,6 +697,30 @@
     },
     {
       "key": {
+        "uuid": "ec2044b3_88821da6",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T17:00:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fafbb372_a1364e26",
+      "range": {
+        "startLine": 192,
+        "startChar": 1,
+        "endLine": 198,
+        "endChar": 0
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61290b83_abb0e583",
         "filename": "infra/libs/deps2submodules/deps_utils.py",
         "patchSetId": 1
@@ -462,6 +738,24 @@
     },
     {
       "key": {
+        "uuid": "1e823c3b_b375b66a",
+        "filename": "infra/libs/deps2submodules/deps_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T17:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61290b83_abb0e583",
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c9f7ec4_262ce490",
         "filename": "infra/libs/deps2submodules/deps_utils.py",
         "patchSetId": 1
@@ -476,6 +770,24 @@
       "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94181179_befafa3e",
+        "filename": "infra/libs/deps2submodules/deps_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T17:00:22Z",
+      "side": 1,
+      "message": "Done\n\n(inherited from the original)",
+      "parentUuid": "7c9f7ec4_262ce490",
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -502,6 +814,30 @@
     },
     {
       "key": {
+        "uuid": "d3068db0_1cf8207a",
+        "filename": "infra/services/gsubmodd/__main__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T17:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15ea1716_280e329d",
+      "range": {
+        "startLine": 31,
+        "startChar": 31,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "172023a4_143b09f1",
         "filename": "infra/services/gsubmodd/gsubmodd.py",
         "patchSetId": 1
@@ -516,6 +852,24 @@
       "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "228f2be6_7ad15939",
+        "filename": "infra/services/gsubmodd/gsubmodd.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-02T17:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "172023a4_143b09f1",
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
