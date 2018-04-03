@@ -16,6 +16,24 @@
       "revId": "5205b56ad778db9bb57c6e421199659c2ced60dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec876e63_538a62cb",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-03T19:18:48Z",
+      "side": 1,
+      "message": "Yup, we could. I had figured removing all of bower_components is not a bad idea because at times I\u0027ve had different dependencies from other people working on a project because bower_install only adds rather than removes dependencies. So it can be easy to end up collecting local dependencies that you forgot weren\u0027t in bower.json. \n\nHappy to change it though. Let me know what you think!",
+      "parentUuid": "cc09af38_5be722f8",
+      "revId": "5205b56ad778db9bb57c6e421199659c2ced60dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
