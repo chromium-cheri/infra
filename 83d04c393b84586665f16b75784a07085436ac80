@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a73e881_932321bf",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_swarming_task_pipeline.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-03T23:22:07Z",
+      "side": 1,
+      "message": "Change it to 24? See discussion in https://chromium-review.googlesource.com/c/infra/infra/+/978544/9/appengine/findit/pipelines/test_failure/run_test_swarming_task_pipeline.py.",
+      "range": {
+        "startLine": 39,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "83d04c393b84586665f16b75784a07085436ac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d715fdc_6c2b7167",
+        "filename": "appengine/findit/pipelines/flake_failure/test/run_flake_swarming_task_pipeline_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-03T23:22:07Z",
+      "side": 1,
+      "message": "Add mock_trigger.assert_called_once_with?\n\nSame for other functions with a long argument list.",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 33
+      },
+      "revId": "83d04c393b84586665f16b75784a07085436ac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21b24777_c31b8aee",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-03T23:22:07Z",
+      "side": 1,
+      "message": "This field seems not relate to reruns?",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "83d04c393b84586665f16b75784a07085436ac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8bb9cbf_deeacf3f",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-03T23:22:07Z",
+      "side": 1,
+      "message": "To be more accurate, it\u0027s pipeline times out, right? Although we should avoid mentioning pipeline in services module...",
+      "range": {
+        "startLine": 70,
+        "startChar": 23,
+        "endLine": 70,
+        "endChar": 38
+      },
+      "revId": "83d04c393b84586665f16b75784a07085436ac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2015841c_d1a00ab9",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-03T23:22:07Z",
+      "side": 1,
+      "message": "So you\u0027ll complete the pipeline immediately in this case?",
+      "revId": "83d04c393b84586665f16b75784a07085436ac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15eedef6_aaae7f48",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-03T23:22:07Z",
+      "side": 1,
+      "message": "You don\u0027t record errors for unsuccessful completes, do you?",
+      "range": {
+        "startLine": 113,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 38
+      },
+      "revId": "83d04c393b84586665f16b75784a07085436ac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a44a498_3b2b1e86",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-03T23:22:07Z",
+      "side": 1,
+      "message": "do you still need override_task_id like in https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/findit/waterfall/trigger_base_swarming_task_pipeline.py#132?",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 13
+      },
+      "revId": "83d04c393b84586665f16b75784a07085436ac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3be18e4d_b97fe5f6",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-03T23:22:07Z",
+      "side": 1,
+      "message": "identify-regression-range? https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/findit/waterfall/trigger_flake_swarming_task_pipeline.py#81",
+      "range": {
+        "startLine": 172,
+        "startChar": 52,
+        "endLine": 172,
+        "endChar": 67
+      },
+      "revId": "83d04c393b84586665f16b75784a07085436ac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
