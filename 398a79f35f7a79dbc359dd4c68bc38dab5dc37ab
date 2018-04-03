@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "03a6569c_036715a9",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T21:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6879936_b28a5b52",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7100d98c_7e6d709d",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f5554d5_2ed20885",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T21:05:25Z",
+      "side": 1,
+      "message": "There\u0027s a need to treat them as separate. For a bit of context: https://docs.google.com/document/d/17n9Wd8meTcszVAyuZ5D3aBkQqd6FMOtTPMo6CreWX2Q/edit# (heading \"What exactly constitutes a flake).\n\ntl;dr committed patchset data is better bang-for-your-buck data.",
+      "parentUuid": "7100d98c_7e6d709d",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 12
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -187,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "d24c8f33_fd1e131f",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T21:05:25Z",
+      "side": 1,
+      "message": "Can you elaborate here?\n\nThis is intentional, since I\u0027m grouping by id and normalized step name to find a step that failed without patch and passed with patch.",
+      "parentUuid": "393579d6_d6e9f53f",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00118a73_7eb649e9",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 6
@@ -198,6 +270,30 @@
       "writtenOn": "2018-04-03T17:14:48Z",
       "side": 1,
       "message": "bucket repeat in different projects, e.g. \"try\".\nplease also group by builds.builder.project. Then you don\u0027t have to do ANY_VALUE on project\n\ninconsistent with L85\n\nstepping back, do you need to distinguish projects? or consider multiple builds of the same project?\ndid you consider concatenating project, bucket and builder to one string and then specify it only once in each groupby/select?\n\nSELECT\n  FORMAT(\"%s/%s/%s\", builder.project, builder.bucket, builder.builder) as builder_id,\n  ...\n...\nGROUP BY\n  builder_id",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 26
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fba4231_cbee35fd",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T21:05:25Z",
+      "side": 1,
+      "message": "Did the new grouping. Not sure about the formatting thing, since they are separate entities which will be split on Findit side anyways. Is the benefit here less lines of sql? It\u0027s a bit opaque if someone else were to try to dig through it.",
+      "parentUuid": "00118a73_7eb649e9",
       "range": {
         "startLine": 61,
         "startChar": 4,

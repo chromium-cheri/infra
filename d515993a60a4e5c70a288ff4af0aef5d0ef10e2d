@@ -357,6 +357,30 @@
     },
     {
       "key": {
+        "uuid": "5770b4d7_2f571226",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T21:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46e1190c_6e514876",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ef498b0_ba635623",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 5
@@ -475,6 +499,30 @@
     },
     {
       "key": {
+        "uuid": "a08939e0_a07fc3d6",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T21:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "032cb848_734957d1",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 70
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c1a15dc_9585e710",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 5
@@ -557,6 +605,30 @@
     },
     {
       "key": {
+        "uuid": "a581a4b7_a3479eb0",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T21:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93c5edd5_7cdcf991",
+      "range": {
+        "startLine": 80,
+        "startChar": 84,
+        "endLine": 80,
+        "endChar": 101
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b15a5e7_6edb1280",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 5
@@ -627,6 +699,30 @@
       "side": 1,
       "message": "too much data once this is in production, I agree. but for this it\u0027s helpful to look at the builds/test results over 7 days since there are many results to look at.\n\nsee the full query here: https://bigquery.cloud.google.com/savedquery/306162750983:d7b5f71547b8484482f69dd11ee36a3d",
       "parentUuid": "7b8ef1f9_13b43439",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 78
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a1c5599_81f93253",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T21:05:25Z",
+      "side": 1,
+      "message": "The reason I did this was that there are a large amount of test results that have a \u0027\u0027 fields for build_id.",
+      "parentUuid": "b8794b4d_22e7f6f6",
       "range": {
         "startLine": 100,
         "startChar": 2,
