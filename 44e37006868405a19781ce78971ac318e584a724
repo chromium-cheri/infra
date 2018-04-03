@@ -45,6 +45,30 @@
       "revId": "44e37006868405a19781ce78971ac318e584a724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de0422e9_0b8aa753",
+        "filename": "build/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-04-03T00:14:55Z",
+      "side": 1,
+      "message": "I think it still can be useful for platform-independent packages... You want me to start deprecating it? It would take several commits to remove it cleanly (recipes still pass --builder flag and with recipe_bundler we can\u0027t make atomic changes to recipes and non-recipes anymore).",
+      "parentUuid": "014761b2_98adcc14",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 51
+      },
+      "revId": "44e37006868405a19781ce78971ac318e584a724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
