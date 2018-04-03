@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06f2a12c_60d6f05c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-03T00:11:02Z",
+      "side": 1,
+      "message": "i think that\u0027s a plus, because typically one would start with a tool and try to answer a question \"what platform do we build it for?\". Now it\u0027s easier than figuring out platform based from buildername.",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "44e37006868405a19781ce78971ac318e584a724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "014761b2_98adcc14",
+        "filename": "build/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-03T00:11:02Z",
+      "side": 1,
+      "message": "why not deprecate this?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 51
+      },
+      "revId": "44e37006868405a19781ce78971ac318e584a724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
