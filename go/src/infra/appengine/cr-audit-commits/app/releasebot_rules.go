@@ -30,6 +30,7 @@ func OnlyModifiesVersionFile(ctx context.Context, ap *AuditParams, rc *RelevantC
 	}
 	if ok {
 		result.RuleResultStatus = rulePassed
+		result.Message = ""
 	}
 	return result
 }
