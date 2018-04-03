@@ -48,6 +48,98 @@
     },
     {
       "key": {
+        "uuid": "030b6f20_2875f75c",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T19:54:22Z",
+      "side": 1,
+      "message": "Here, this query include both failed builds and the corresponding passing builds. It might be just me, but the name flaky_builds is a bit confusing.\n\nMaybe briefly describe what\u0027s a flaky build?",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96ec1c16_c1f85bfb",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T19:54:22Z",
+      "side": 1,
+      "message": "This seems incorrect. A project could have multiple buckets which might have name conflict.",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 54
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8afb629e_ff7c7480",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T19:54:22Z",
+      "side": 1,
+      "message": "still steps as it is still an array?",
+      "range": {
+        "startLine": 46,
+        "startChar": 65,
+        "endLine": 46,
+        "endChar": 69
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92d42540_eae2a1e7",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T19:54:22Z",
+      "side": 1,
+      "message": "builds? The struct is still build info which includes steps.",
+      "range": {
+        "startLine": 46,
+        "startChar": 75,
+        "endLine": 46,
+        "endChar": 80
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "393579d6_d6e9f53f",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 6
@@ -59,6 +151,30 @@
       "writtenOn": "2018-04-03T17:14:48Z",
       "side": 1,
       "message": "i *think* this affects successes and failures fields, e.g. this query counts a single build many times\n\ndoes the following work?\n\n  ARRAY_AGG(STRUCT(id, builds.status as build_status, builds.steps)) AS steps,",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae525a2f_9338dc98",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T19:54:22Z",
+      "side": 1,
+      "message": "+1 As this query is to figure the flaky builds, it seems too early to expand the steps.",
+      "parentUuid": "393579d6_d6e9f53f",
       "range": {
         "startLine": 53,
         "startChar": 6,
@@ -87,6 +203,75 @@
         "startChar": 4,
         "endLine": 61,
         "endChar": 26
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf4a9ba3_51420503",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T19:54:22Z",
+      "side": 1,
+      "message": "Still not fixed yet.",
+      "range": {
+        "startLine": 68,
+        "startChar": 22,
+        "endLine": 68,
+        "endChar": 70
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bc5b6e2_9d0ce4c7",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T19:54:22Z",
+      "side": 1,
+      "message": "As you mentioned that the summary step is not used yet, is there a plan to use it later and for what purpose?",
+      "range": {
+        "startLine": 75,
+        "startChar": 57,
+        "endLine": 75,
+        "endChar": 70
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97a248b7_472ede98",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T19:54:22Z",
+      "side": 1,
+      "message": "It seems to also include the passing builds, since no filtering of build status here.\n\nI don\u0027t expect a passing builds will have a test step that is failing with patch but passing without patch. But to be safe, it might not be a bad idea to filter out passing builds first before processing step-level info.",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 19
       },
       "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -140,6 +325,29 @@
     },
     {
       "key": {
+        "uuid": "85e84f4c_ed37fd2d",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T19:54:22Z",
+      "side": 1,
+      "message": "This one might be incorrect.\n\nassuming the following data, we would have the wrong results.\n\n----- steps_in_flaky_builds (1 row only) -----\nbuild_id1, normalized_step_name1, ***\n\n------ tr (many rows for multiple steps) -------\nbuild_id1, step1 with patch, test1, FFFF\nbuild_id1, step1 without patch, test1, P  # test1 is flaky\nbuild_id1, step2 with patch, test2, FFFF\nbuild_id1, step2 without patch, test2, FFFF  # test2 is consistent failure\n\n------- flaky_tests ------\nbuild_id1, step1 with patch, test1, FFFF\nbuild_id1, step2 with patch, test2, FFFF # This is unexpected.",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4358db82_19228f8f",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 6
@@ -163,6 +371,75 @@
     },
     {
       "key": {
+        "uuid": "0a643bb8_dc9b6209",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T19:54:22Z",
+      "side": 1,
+      "message": "The filter here works well for gtest, but not for webkit layout tests. Should we exclude webkit layout tests for now?",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 60
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11a4fde4_dd124aac",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T19:54:22Z",
+      "side": 1,
+      "message": "My two cents: it seems that all these info should be available already in the above query, even though they were not added in the SELECT clause explicitly. Using ANY_VALUE here might be more error-prone.",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 36
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79558d94_1f232322",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T19:54:22Z",
+      "side": 1,
+      "message": "Will a normalized step name work for FlakeAnalyzer to start analysis?",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 38
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "563e79b6_7faef4e1",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 6
@@ -179,6 +456,29 @@
         "startChar": 0,
         "endLine": 141,
         "endChar": 29
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a2ecf21_065f6e63",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T19:54:22Z",
+      "side": 1,
+      "message": "I assume this is for testing. In production, this is not needed.",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 22
       },
       "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
