@@ -1,11 +1,22 @@
 <link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/polymer/lib/elements/dom-repeat.html">
+<link rel="import" href="../bower_components/google-chart/google-chart.html">
+
 
 <dom-module id="bar-chart">
   <template>
     <style>
     </style>
-    <div id="bar-chart-container">
-      <h2>Bar chart</h2>
+    <div id="container">
+      <div id="chart-container">
+        <google-chart
+          id="chart"
+          type="column"
+          options='{{ chartOptions }}'
+          cols='[{"label": "Name", "type": "string"},{"label": "Count", "type": "number"}]'
+          rows='{{ chartRows }}'>
+        </google-chart>
+      </div>
     </div>
   </template>
   <script>
@@ -13,6 +24,63 @@
 
     class BarChart extends Polymer.Element {
       static get is() { return 'bar-chart'; }
+
+      ready() {
+        super.ready();
+        this.validateAttributes();
+        this.updateChart()
+      }
+
+      updateChart() {
+        this.loadChartData().then((rows) => this.set('chartRows', rows));
+      }
+
+      validateAttributes() {
+        if (!this.projectName) {
+          throw new Error('No project specified for chart, exiting.');
+        }
+      }
+
+      loadChartData() {
+        const timestamp = Math.round((new Date()).getTime() / 1000);
+        const url = `/p/${this.projectName}/feeds/snapshotCounts?timestamp=${timestamp}`
+        return fetch(url, { credentials: 'include' }).then((response) => {
+          return response.text();
+        }).then((text) => {
+          // Strip CSSI prefix.
+          const chartData = JSON.parse(text.substr(5));
+          return Object.keys(chartData).map((key) => [key, chartData[key]]);
+        });
+      }
+
+      handleChangeBucket(e) {
+        console.log(e.target.dataset.bucketby, e.target.dataset.labelPrefix)
+        this.bucketBy = e.target.dataset.bucketby
+        this.labelPrefix = e.target.dataset.labelPrefix
+      }
+
+      static get properties() {
+        return {
+          chartOptions: {
+            type: Object,
+            legend: {
+              position: 'none'
+            },
+            value: {
+              title: 'Current Issue Counts',
+              width: 600,
+            }
+          },
+          chartRows: {
+            type: Array,
+            value: []
+          },
+          projectName: {
+            type: String
+          }
+        }
+      }
+
     }
 
     customElements.define(BarChart.is, BarChart);

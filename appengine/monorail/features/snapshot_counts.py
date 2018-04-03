@@ -40,6 +40,8 @@ class SnapshotCounts(jsonfeed.InternalTask):
     if group_by == 'label' and not label_prefix:
       return { 'error': 'Param `label_prefix` required.' }
 
+    daily_results = []
+
     with work_env.WorkEnv(mr, self.services) as we:
       results = we.SnapshotCountsQuery(timestamp, group_by, label_prefix)
 

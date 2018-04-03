@@ -112,6 +112,20 @@ class IssueList(servlet.Servlet):
             mr, pipeline.allowed_results or [], pipeline.harmonized_config,
             pipeline.users_by_id, starred_iid_set, pipeline.grid_limited,
             related_issues)
+      elif pipeline.chart_mode:
+        # TODO(CL) is stringifying here the best way to pass data?
+        # import json
+        page_data = {
+          # TODO(CL): Is there a better way to get this?
+          # TODO(CL): Is this safe to pass to the client?
+          # 'label_prefixes': json.dumps(config.exclusive_label_prefixes),
+
+          # Empty values to satistfy template variables.
+          'column_values': [],
+          'default_colspec': tracker_constants.DEFAULT_COL_SPEC,
+          'default_results_per_page': tracker_constants.DEFAULT_RESULTS_PER_PAGE,
+          'table_data': [],
+        }
       else:
         page_data = self.GetTableViewData(
             mr, pipeline.visible_results or [], pipeline.harmonized_config,
@@ -144,6 +158,7 @@ class IssueList(servlet.Servlet):
     # grid view.
     user_hotlists = self.services.features.GetHotlistsByUserID(
         mr.cnxn, mr.auth.user_id)
+
     page_data.update({
         'issue_tab_mode': 'issueList',
         'pagination': pipeline.pagination,
@@ -170,7 +185,7 @@ class IssueList(servlet.Servlet):
         'edit_hotlist_token': '',
         'add_local_ids': '',
         'placeholder': '',
-        'col_spec': ''
+        'col_spec': '',
     })
 
     return page_data
