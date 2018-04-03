@@ -34,6 +34,24 @@
       "revId": "5205b56ad778db9bb57c6e421199659c2ced60dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da2999cc_5caf0f32",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-03T19:21:03Z",
+      "side": 1,
+      "message": "We don\u0027t have a ton of bower_components so blowing up it up every time \u0026 starting from scratch sgtm. If it becomes too much each time we can optimize.",
+      "parentUuid": "ec876e63_538a62cb",
+      "revId": "5205b56ad778db9bb57c6e421199659c2ced60dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
