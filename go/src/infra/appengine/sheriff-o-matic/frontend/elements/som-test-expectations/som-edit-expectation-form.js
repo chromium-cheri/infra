@@ -65,6 +65,7 @@ class SomEditExpectationForm extends Polymer.LegacyElementMixin(Polymer.Element)
   }
 
   _addBug(evt) {
+    ga('send', 'event', this.nodeName.toLocaleLowerCase(), 'add-bug');
     this._newBugError = '';
     let bug = this.$.newBug.value;
     let parser = document.createElement('a');
@@ -91,6 +92,7 @@ class SomEditExpectationForm extends Polymer.LegacyElementMixin(Polymer.Element)
   }
 
   _removeBug(evt) {
+    ga('send', 'event', this.nodeName.toLocaleLowerCase(), 'add-bug');
     this.arrayDelete('_editValue.Bugs', evt.target.value);
   }
 
@@ -119,6 +121,7 @@ class SomEditExpectationForm extends Polymer.LegacyElementMixin(Polymer.Element)
   }
 
   _toggleModifier(evt) {
+    ga('send', 'event', this.nodeName.toLocaleLowerCase(), 'toggle-modifier');
     if (!this._editValue.Modifiers) {
       this._editValue.Modifiers = [evt.target.value];
       return;
