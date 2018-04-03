@@ -95,8 +95,9 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     }
     culprit.put()
 
-    revert_status = gerrit.RevertCulprit(
-        repo_name, revision, 'm/b/1', failure_type.COMPILE, sample_failed_step)
+    revert_status = gerrit.RevertCulprit(culprit.key.urlsafe(), 'm/b/1',
+                                         failure_type.COMPILE,
+                                         sample_failed_step)
 
     self.assertEquals(revert_status, gerrit.CREATED_BY_FINDIT)
 
@@ -173,7 +174,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     suspect_cl = WfSuspectedCL.Create(repo_name, revision, 123)
     suspect_cl.put()
 
-    revert_status = gerrit.RevertCulprit(repo_name, revision, 'm/b/1',
+    revert_status = gerrit.RevertCulprit(suspect_cl.key.urlsafe(), 'm/b/1',
                                          failure_type.COMPILE, 'compile')
 
     self.assertEquals(revert_status, gerrit.CREATED_BY_SHERIFF)
@@ -215,7 +216,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     culprit.cr_notification_status = status.COMPLETED
     culprit.put()
 
-    revert_status = gerrit.RevertCulprit(repo_name, revision, 'm/b/1',
+    revert_status = gerrit.RevertCulprit(culprit.key.urlsafe(), 'm/b/1',
                                          failure_type.COMPILE, 'compile')
 
     self.assertEquals(revert_status, gerrit.CREATED_BY_FINDIT)
@@ -241,7 +242,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     culprit = WfSuspectedCL.Create(repo_name, revision, 123)
     culprit.put()
 
-    revert_status = gerrit.RevertCulprit(repo_name, revision, 'm/b/1',
+    revert_status = gerrit.RevertCulprit(culprit.key.urlsafe(), 'm/b/1',
                                          failure_type.COMPILE, 'compile')
 
     self.assertEquals(revert_status, gerrit.SKIPPED)
@@ -267,7 +268,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     culprit = WfSuspectedCL.Create(repo_name, revision, 123)
     culprit.put()
 
-    revert_status = gerrit.RevertCulprit(repo_name, revision, 'm/b/1',
+    revert_status = gerrit.RevertCulprit(culprit.key.urlsafe(), 'm/b/1',
                                          failure_type.COMPILE, 'compile')
 
     self.assertEquals(revert_status, gerrit.SKIPPED)
@@ -490,7 +491,7 @@ class GerritTest(wf_testcase.WaterfallTestCase):
     culprit.submit_revert_pipeline_id = 'some_id'
     culprit.put()
 
-    culprit = gerrit._UpdateCulprit(repo_name, revision)
+    culprit = gerrit._UpdateCulprit(culprit.key.urlsafe())
     self.assertEqual(culprit.submit_revert_pipeline_id, 'some_id')
 
   @mock.patch.object(suspected_cl_util, 'GetCulpritInfo')
