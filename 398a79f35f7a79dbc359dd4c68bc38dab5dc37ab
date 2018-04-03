@@ -259,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "cbce5dab_170ffead",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T21:37:15Z",
+      "side": 1,
+      "message": "As in the description and name of this sub-query, the goal is to figure out the flaky builds, if we expand the steps of a single build here, a build will have many rows which is against the goal of build-level operations.\n\n----------------- cr-buildbucket.builds.completed_BETA ------------\nbuild_id1, [step1, step2, step3]\n\n------- `cr-buildbucket.builds.completed_BETA` builds CROSS JOIN builds.steps ------------\nbuild_id1, [step1, step2, step3], step1\nbuild_id1, [step1, step2, step3], step2\nbuild_id1, [step1, step2, step3], step3\n\nThus a single build is counted many times in the SELECT clause as Nodir commented",
+      "parentUuid": "d24c8f33_fd1e131f",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00118a73_7eb649e9",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 6
