@@ -756,6 +756,30 @@
     },
     {
       "key": {
+        "uuid": "f581eeee_9f545cde",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-03T21:28:06Z",
+      "side": 1,
+      "message": "If so mention it in the docstring?",
+      "parentUuid": "557d1b09_1e9a65b2",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 34
+      },
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c29f21df_fcd9ef4b",
         "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
         "patchSetId": 3
