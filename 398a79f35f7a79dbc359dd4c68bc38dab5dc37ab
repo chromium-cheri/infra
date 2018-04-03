@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6879936_b28a5b52",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-03T17:14:48Z",
+      "side": 1,
+      "message": "i am not sure about the value of this subquery. It is used in two places:\n\n1) flake_builds. It seems we would have less code if flake_builds didn\u0027t use it\n\n    flaky_builds AS (\n      SELECT ...\n      FROM\n        `chrome-infra-events.aggregated.cq_attempts` attempts,\n        UNNEST(contributing_bbucket_ids) build_id\n        INNER JOIN `cr-buildbucket.builds.completed_BETA` builds\n          ON build_id \u003d builds.id         \n\n2) final query. See below for why it probably shouldn\u0027t be in the final query.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7100d98c_7e6d709d",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-03T17:14:48Z",
+      "side": 1,
+      "message": "do you need to treat patchsets of the same issue in a special way? if not, the query might be simpler/shorter if we concatenated these two, e.g. FORMAT(\"%d/%d\", issue, patchset). \n\nI wish there was gerrit host present. We could concatenate an actual URL to the patchset",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 12
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "393579d6_d6e9f53f",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-03T17:14:48Z",
+      "side": 1,
+      "message": "i *think* this affects successes and failures fields, e.g. this query counts a single build many times\n\ndoes the following work?\n\n  ARRAY_AGG(STRUCT(id, builds.status as build_status, builds.steps)) AS steps,",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00118a73_7eb649e9",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-03T17:14:48Z",
+      "side": 1,
+      "message": "bucket repeat in different projects, e.g. \"try\".\nplease also group by builds.builder.project. Then you don\u0027t have to do ANY_VALUE on project\n\ninconsistent with L85\n\nstepping back, do you need to distinguish projects? or consider multiple builds of the same project?\ndid you consider concatenating project, bucket and builder to one string and then specify it only once in each groupby/select?\n\nSELECT\n  FORMAT(\"%s/%s/%s\", builder.project, builder.bucket, builder.builder) as builder_id,\n  ...\n...\nGROUP BY\n  builder_id",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 26
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a88f62b_e8436e7e",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-03T17:14:48Z",
+      "side": 1,
+      "message": "nit:\n\n  flake_builds fb, UNNEST(fb.steps) step\n\nwith my suggestions above, it would probably become\n\n  flake_builds fb, UNNEST(fb.builds) build, UNEST(build.steps) step",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 28
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f39278a7_c55fef63",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-03T17:14:48Z",
+      "side": 1,
+      "message": "nit: inconsistent capitalization. below too",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 8
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4358db82_19228f8f",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-03T17:14:48Z",
+      "side": 1,
+      "message": "would the following cover more cases that you care about?\n\n    ARRAY_LENGTH(tr.run.actual) \u003e\u003d 4\n    and tr.run.actual[ORDINAL(4)] !\u003d \u0027PASS\u0027",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 69
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "563e79b6_7faef4e1",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-03T17:14:48Z",
+      "side": 1,
+      "message": "joins is expensive and I am not sure why this one is needed. cq_name, committed, and start_ts are available during fake_tests computation, no?",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 29
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

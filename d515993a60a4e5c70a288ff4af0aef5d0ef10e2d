@@ -333,6 +333,30 @@
     },
     {
       "key": {
+        "uuid": "46e1190c_6e514876",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-03T17:14:48Z",
+      "side": 1,
+      "message": "if we don\u0027t want to limit, then we should group by. Otherwise builders with matching names from different projects will be treated same. See my comment in the latest patchset too",
+      "parentUuid": "6ad41b1a_9ffdba12",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ef498b0_ba635623",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 5
