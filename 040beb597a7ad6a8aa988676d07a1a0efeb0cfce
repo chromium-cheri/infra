@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e9ca097_8f865b7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T17:15:05Z",
+      "side": 1,
+      "message": "Would you mind briefly explaining the impact of this to Predator?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 57
+      },
+      "revId": "040beb597a7ad6a8aa988676d07a1a0efeb0cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "583c7ca8_1e154c1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T17:15:05Z",
+      "side": 1,
+      "message": "I might miss some context here, but I thought file move and rename are the same in Git. Do we need both?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 5
+      },
+      "revId": "040beb597a7ad6a8aa988676d07a1a0efeb0cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a973db6a_1a5bed7b",
+        "filename": "appengine/predator/analysis/crash_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T17:15:05Z",
+      "side": 1,
+      "message": "OK. So this is DirMove instead of SingleFileMove? How about making it more explicit?",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "040beb597a7ad6a8aa988676d07a1a0efeb0cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab5e2716_cf06daae",
+        "filename": "appengine/predator/analysis/crash_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T17:15:05Z",
+      "side": 1,
+      "message": "Just a made-up case: what if there are two directories like a/b/prefix and a/b/prefix_sub? Should we match by prefix with a tailing \"/\" instead?",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "040beb597a7ad6a8aa988676d07a1a0efeb0cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "956f75bf_f4b7ee57",
+        "filename": "appengine/predator/analysis/crash_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T17:15:05Z",
+      "side": 1,
+      "message": "docstring? Especially on ordering of operations.",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "revId": "040beb597a7ad6a8aa988676d07a1a0efeb0cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "affea5ed_8ae4b71a",
+        "filename": "appengine/predator/analysis/crash_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T17:15:05Z",
+      "side": 1,
+      "message": "This seems incorrect: file_name \u003d \u0027AbcAbcAbc\u0027.",
+      "range": {
+        "startLine": 136,
+        "startChar": 11,
+        "endLine": 136,
+        "endChar": 29
+      },
+      "revId": "040beb597a7ad6a8aa988676d07a1a0efeb0cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "932a9a7e_0c631100",
+        "filename": "appengine/predator/analysis/crash_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T17:15:05Z",
+      "side": 1,
+      "message": "What if file_name \u003d \u0027abc\u0027?",
+      "range": {
+        "startLine": 146,
+        "startChar": 12,
+        "endLine": 146,
+        "endChar": 58
+      },
+      "revId": "040beb597a7ad6a8aa988676d07a1a0efeb0cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
