@@ -75,8 +75,16 @@ class TemplateDetail(servlet.Servlet):
       tracker_views.MakeFieldValueView(fd, config, [], [],
                                        fd_id_to_fvs[fd.field_id], {})
       for fd in config.field_defs if not fd.is_deleted]
-    # TODO(jojwang): monorail:3576, temporary value
-    initial_phases = [tracker_pb2.Phase()] * 6
+
+    initial_phases = template.phases[:]
+    # TODO(jojwang): monorail:3576, replace this sort by adding order_by
+    # when fetching phases at config_svc:488
+    initial_phases.sort(key=lambda phase: phase.rank)
+    prechecked_approvals = []
+    for idx, phase in enumerate(initial_phases):
+      for av in phase.approval_values:
+        prechecked_approvals.append('%d_phase_%d' % (av.approval_id, idx))
+    initial_phases.extend([tracker_pb2.Phase()] * (6 - len(template.phases)))
 
     allow_edit = permissions.CanEditTemplate(
         mr.auth.effective_ids, mr.perms, mr.project, template)
@@ -98,11 +106,11 @@ class TemplateDetail(servlet.Servlet):
         'initial_component_required': template_view.component_required,
         'fields': [view for view in field_views
                    if view.field_def.type_name is not 'APPROVAL_TYPE'],
-        # TODO(jojwang): monorail:3576, temp value
-        'initial_add_phases': ezt.boolean(False),
+        'initial_add_phases': ezt.boolean(template.phases),
         'initial_phases': initial_phases,
-        'approvals': [],
-        'prechecked_approvals': [],  # TODO(jojwang): monorail:3576, temp value
+        'approvals': [view for view in field_views
+                      if view.field_def.type_name is 'APPROVAL_TYPE'],
+        'prechecked_approvals': prechecked_approvals,
         'labels': template.labels,
         'initial_admins': template_view.admin_names,
         }

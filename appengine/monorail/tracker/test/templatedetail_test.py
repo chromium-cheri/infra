@@ -64,14 +64,38 @@ class TemplateDetailTest(unittest.TestCase):
         '', False, False, False, None, None, '', False, '', '',
         tracker_pb2.NotifyTriggers.NEVER, 'no_action',
         'Approval for UX review', False)
+    self.fd_3 = tracker_bizobj.MakeFieldDef(
+        3, 789, 'TestApproval', tracker_pb2.FieldTypes.APPROVAL_TYPE, None,
+        '', False, False, False, None, None, '', False, '', '',
+        tracker_pb2.NotifyTriggers.NEVER, 'no_action', 'Approval for Test',
+        False)
+    self.fd_4 = tracker_bizobj.MakeFieldDef(
+        4, 789, 'SecurityApproval', tracker_pb2.FieldTypes.APPROVAL_TYPE, None,
+        '', False, False, False, None, None, '', False, '', '',
+        tracker_pb2.NotifyTriggers.NEVER, 'no_action', 'Approval for Security',
+        False)
+
+    self.ad_3 = tracker_pb2.ApprovalDef(approval_id=3)
+    self.ad_4 = tracker_pb2.ApprovalDef(approval_id=4)
+
     self.cd_1 = tracker_bizobj.MakeComponentDef(
         1, 789, 'BackEnd', 'doc', False, [111L], [], 100000, 222L)
     self.template.component_ids.append(1)
+
+    self.canary_phase = tracker_pb2.Phase(
+        name='Canary', phase_id=1, rank=1,
+        approval_values=[tracker_pb2.ApprovalValue(approval_id=3)])
+    self.stable_phase = tracker_pb2.Phase(
+        name='Stable', phase_id=2, rank=3,
+        approval_values=[tracker_pb2.ApprovalValue(approval_id=4)])
+    self.template.phases.extend([self.stable_phase, self.canary_phase])
 
     self.config = self.services.config.GetProjectConfig(
         'fake cnxn', self.project.project_id)
     self.config.templates.append(self.template)
     self.config.component_defs.append(self.cd_1)
+    self.config.field_defs.extend([self.fd_1, self.fd_2, self.fd_3, self.fd_4])
+    self.config.approval_defs.extend([self.ad_3, self.ad_4])
     self.services.config.StoreConfig(None, self.config)
 
   def tearDown(self):
@@ -127,6 +151,13 @@ class TemplateDetailTest(unittest.TestCase):
     self.assertFalse(page_data['initial_component_required'])
     self.assertItemsEqual(page_data['labels'], ['label1', 'label2'])
     self.assertEqual(page_data['initial_admins'], 'sport@example.com')
+    self.assertTrue(page_data['initial_add_phases'])
+    self.assertEqual(len(page_data['initial_phases']), 6)
+    phases = [phase for phase in page_data['initial_phases'] if phase.name]
+    self.assertEqual(len(phases), 2)
+    self.assertEqual(len(page_data['approvals']), 2)
+    self.assertItemsEqual(page_data['prechecked_approvals'],
+                          ['3_phase_0', '4_phase_1'])
 
   def testProcessFormData_Reject(self):
     post_data = fake.PostData(
