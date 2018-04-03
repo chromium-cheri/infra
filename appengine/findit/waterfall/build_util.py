@@ -230,3 +230,20 @@ def IteratePreviousBuildsFrom(master_name, builder_name, build_number,
       # 404 means we hit a gap. Otherwise there is something wrong.
       raise Exception('Failed to download build data for build %s/%s/%d' %
                       (master_name, builder_name, n))
+
+
+class IsolatedShaInfo(object):
+  def __init__(self, commit_position, isolated_sha):
+    self.commit_position = commit_position
+    self.isolated_sha = isolated_sha
+
+
+def GetIsolatedShasOfTestBinaryForBoundCommits(
+    master_name, builder_name, step_name,
+    target_commit_position, starting_build_number=None):
+  """Returns the isolated sha of the two commits closest to the given one."""
+  if not starting_build_number:
+    starting_build_number = GetLatestBuildNumber(master_name, builder_name)
+
+  # Find upper bound
+  # Find lower bound
