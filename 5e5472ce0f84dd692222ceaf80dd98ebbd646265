@@ -590,6 +590,30 @@
     },
     {
       "key": {
+        "uuid": "4140270e_1172f2aa",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T21:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e85ad0d_0bc7925e",
+      "range": {
+        "startLine": 63,
+        "startChar": 45,
+        "endLine": 63,
+        "endChar": 47
+      },
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90004650_61e81d03",
         "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
         "patchSetId": 3
@@ -705,6 +729,30 @@
       "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "557d1b09_1e9a65b2",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T21:19:03Z",
+      "side": 1,
+      "message": "If a bug was added, then the test is still flaky.",
+      "parentUuid": "6acad1a2_b0f843dc",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 34
+      },
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

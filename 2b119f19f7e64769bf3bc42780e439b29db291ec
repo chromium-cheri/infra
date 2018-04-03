@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d52a40bf_9595308d",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T21:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "953b0330_4f2d9ca7",
+      "range": {
+        "startLine": 42,
+        "startChar": 43,
+        "endLine": 42,
+        "endChar": 54
+      },
+      "revId": "2b119f19f7e64769bf3bc42780e439b29db291ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "661dd4cf_7c205fd1",
         "filename": "appengine/findit/services/flake_failure/culprit_util.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "2b119f19f7e64769bf3bc42780e439b29db291ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15d4b16b_45cb5be5",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T21:19:03Z",
+      "side": 1,
+      "message": "I will do this in a follow up.",
+      "parentUuid": "661dd4cf_7c205fd1",
+      "range": {
+        "startLine": 69,
+        "startChar": 28,
+        "endLine": 69,
+        "endChar": 46
+      },
+      "revId": "2b119f19f7e64769bf3bc42780e439b29db291ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c53b9967_c7f5170f",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T21:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecf14bb0_e54ca9e8",
+      "range": {
+        "startLine": 73,
+        "startChar": 38,
+        "endLine": 73,
+        "endChar": 49
+      },
+      "revId": "2b119f19f7e64769bf3bc42780e439b29db291ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "214d2c1b_3cfb5444",
         "filename": "appengine/findit/services/flake_failure/culprit_util.py",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "2b119f19f7e64769bf3bc42780e439b29db291ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efb700f7_649be8c2",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T21:19:03Z",
+      "side": 1,
+      "message": "Since we track autorevert submission on the analysis, it makes sense to track the timing there too.",
+      "parentUuid": "214d2c1b_3cfb5444",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 27
+      },
+      "revId": "2b119f19f7e64769bf3bc42780e439b29db291ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
