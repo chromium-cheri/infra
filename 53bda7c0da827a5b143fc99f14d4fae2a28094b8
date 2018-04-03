@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8729f758_184fb7e3",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/cipd.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-03T14:41:06Z",
+      "side": 1,
+      "message": "FYI, no need to indent the - here. Doesn\u0027t matter in practice but it quickly becomes confusing in deeper arrays, hence why I note this.",
+      "revId": "53bda7c0da827a5b143fc99f14d4fae2a28094b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffdfa41d_7734a733",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-03T14:41:06Z",
+      "side": 1,
+      "message": "(Optional) Personally I\u0027d just inline the one-liners.",
+      "revId": "53bda7c0da827a5b143fc99f14d4fae2a28094b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91715c27_7b3f0d1d",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-03T14:41:06Z",
+      "side": 1,
+      "message": "Don\u0027t forget to remove :)",
+      "revId": "53bda7c0da827a5b143fc99f14d4fae2a28094b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d003e39_3f478c59",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/test/src/bad.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-03T14:41:06Z",
+      "side": 1,
+      "message": "USEFUL! :D",
+      "parentUuid": "ac5ea14f_3b89bf83",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "53bda7c0da827a5b143fc99f14d4fae2a28094b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ec17bff_8f8b5d93",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/test/src/missing.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-03T14:41:06Z",
+      "side": 1,
+      "message": "I\u0027m ambivalent about these files, since it\u0027s all covered by unit test already, so they do not add much value, and they are meant to be used manually.",
+      "revId": "53bda7c0da827a5b143fc99f14d4fae2a28094b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
