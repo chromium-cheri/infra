@@ -140,6 +140,30 @@
       "revId": "e2e0d176db6202d5ed668fc5796f945588ce640f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "444fc146_6c9637c7",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T23:59:46Z",
+      "side": 1,
+      "message": "1-2 was done there, but the 3nd one seems not? Mind a double check?\n\nBesides, the revert reason needs updating: https://cs.chromium.org/chromium/infra/appengine/findit/services/gerrit.py?q\u003drevert_reason\u0026l\u003d260",
+      "parentUuid": "7ff071dd_a0d22d83",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 21
+      },
+      "revId": "e2e0d176db6202d5ed668fc5796f945588ce640f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
