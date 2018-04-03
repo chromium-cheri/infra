@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d973e536_7355d6e7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notification.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-03T17:48:02Z",
+      "side": 1,
+      "message": "Please change this to your newly created component.",
+      "range": {
+        "startLine": 20,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "dc5041be7f3042d94474c484a471937e1b589b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "102583d6_3b274670",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-03T17:48:02Z",
+      "side": 1,
+      "message": "When the component in chromium monorail has been created, would you mind moving this block to the \"chromium-src-master\" config above?\n\nAlso, we may need to rebase this change, let me know if you have any issues with that.",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 5
+      },
+      "revId": "dc5041be7f3042d94474c484a471937e1b589b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
