@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "07c54ea4_05412192",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T21:18:15Z",
+      "side": 1,
+      "message": "An easier and simpler alternative is to use jsonish string, as the json lib seems to take care of encode/decode for us.\n\nI just feel that this is a bit complex. But either way, your call.",
+      "parentUuid": "e477c9be_71a673c6",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 0
+      },
+      "revId": "b23fdb2d0619818ca01a8bf0200fd9a4c6ce246a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7063261e_67a9acdf",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
         "patchSetId": 11
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "The expectation is that users add any utility functions they need to read and write the metadata field here (whether json, lists etc.), to avoid code duplication and for organization.",
       "parentUuid": "7063261e_67a9acdf",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 400,
+        "endChar": 1
+      },
+      "revId": "b23fdb2d0619818ca01a8bf0200fd9a4c6ce246a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f113260b_c287319a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T21:18:15Z",
+      "side": 1,
+      "message": "it\u0027s a good idea to share code, but if there are 4 functions of 2 different pairs (one as is to deal with key:value, another is to deal with json or lists), there might be a risk for user to misuse them.\n\nClear names and docs could help if we go that route.",
+      "parentUuid": "a832a811_d107985d",
       "range": {
         "startLine": 383,
         "startChar": 0,
