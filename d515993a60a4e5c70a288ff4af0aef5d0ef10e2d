@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "b477d7c9_b0016913",
+        "filename": "appengine/findit/libs/test/time_util_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T00:00:13Z",
+      "side": 1,
+      "message": "That\u0027s a tab! BQ sends down a tab for whatever reason. This is to test for that.",
+      "parentUuid": "e4d8b0da_77a5b8d7",
+      "range": {
+        "startLine": 75,
+        "startChar": 16,
+        "endLine": 75,
+        "endChar": 20
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d3d74e0_36eccc39",
         "filename": "appengine/findit/libs/time_util.py",
         "patchSetId": 5
@@ -144,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "82d82ee6_362ab61e",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T00:00:13Z",
+      "side": 1,
+      "message": "The function is strip. This is just stripping other \u0027whitespace\u0027 characters",
+      "parentUuid": "3876e294_376b14d9",
+      "range": {
+        "startLine": 66,
+        "startChar": 25,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8be12d4_9cf5d6a5",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 5
@@ -155,6 +203,30 @@
       "writtenOn": "2018-04-02T17:04:22Z",
       "side": 1,
       "message": "this change number is unique only per gerrit instance. This query will conflate different CLs that have same number on different gerrit hosts (i.e. chrome-internal-review.googlesource.com, fuchsia-review.googlesource.com, etc)",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 14
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "066fc83e_c734c866",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T00:00:13Z",
+      "side": 1,
+      "message": "I think this is ok since issue is used in conjunction with patchset/step/test.",
+      "parentUuid": "b8be12d4_9cf5d6a5",
       "range": {
         "startLine": 41,
         "startChar": 3,
@@ -190,6 +262,30 @@
     },
     {
       "key": {
+        "uuid": "05d8312f_5161f27d",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T00:00:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7242a6f4_49f402de",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b2d14dc_42b10449",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 5
@@ -201,6 +297,30 @@
       "writtenOn": "2018-04-02T17:04:22Z",
       "side": 1,
       "message": "project should be here too\n\nor, filter by project \u003d \u0027chromium\u0027. Currently this query analyzes all builds on Buildbucket, including like v8, fuchsia, webrtc, etc. Is this intended?",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ad41b1a_9ffdba12",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T00:00:13Z",
+      "side": 1,
+      "message": "This is intentional, unless we want to limit it for some reason?",
+      "parentUuid": "9b2d14dc_42b10449",
       "range": {
         "startLine": 57,
         "startChar": 3,
@@ -260,6 +380,30 @@
     },
     {
       "key": {
+        "uuid": "ad64b047_092dd3ef",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T00:00:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd518be1_dda0255d",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 43
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a97beebb_f32e70cf",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 5
@@ -271,6 +415,30 @@
       "writtenOn": "2018-03-30T17:23:03Z",
       "side": 1,
       "message": "IMO, it is the reverse for the same test: (with patch) failing and (without patch) passing.\n\nBut I\u0027d like to know more if you have different thoughts on this.",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 70
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "032cb848_734957d1",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T00:00:13Z",
+      "side": 1,
+      "message": "This is just a comment typo, fixed.",
+      "parentUuid": "a97beebb_f32e70cf",
       "range": {
         "startLine": 75,
         "startChar": 22,
@@ -323,6 +491,48 @@
     },
     {
       "key": {
+        "uuid": "93c5edd5_7cdcf991",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T00:00:13Z",
+      "side": 1,
+      "message": "Not using it currently.",
+      "parentUuid": "0c1a15dc_9585e710",
+      "range": {
+        "startLine": 80,
+        "startChar": 84,
+        "endLine": 80,
+        "endChar": 101
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07701516_bac9db68",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T00:00:13Z",
+      "side": 1,
+      "message": "Looks like parens aren\u0027t supported for an escape character? Ended up using [(] \u0026 [)].",
+      "parentUuid": "8e36f5aa_00e3a042",
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b15a5e7_6edb1280",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 5
@@ -340,6 +550,24 @@
     },
     {
       "key": {
+        "uuid": "930f7cf3_a7d00fd6",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T00:00:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b15a5e7_6edb1280",
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b8ef1f9_13b43439",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 5
@@ -351,6 +579,30 @@
       "writtenOn": "2018-03-30T17:23:03Z",
       "side": 1,
       "message": "Will a direct join be better? I\u0027m not sure whether this query will read all the test results data in the past 7 days. If so, that is way too much than needed.",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 78
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8794b4d_22e7f6f6",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T00:00:13Z",
+      "side": 1,
+      "message": "too much data once this is in production, I agree. but for this it\u0027s helpful to look at the builds/test results over 7 days since there are many results to look at.\n\nsee the full query here: https://bigquery.cloud.google.com/savedquery/306162750983:d7b5f71547b8484482f69dd11ee36a3d",
+      "parentUuid": "7b8ef1f9_13b43439",
       "range": {
         "startLine": 100,
         "startChar": 2,
@@ -386,6 +638,30 @@
     },
     {
       "key": {
+        "uuid": "62d737a1_73088bcf",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T00:00:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb4165be_8036781b",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 12
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77a52068_03ebb709",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 5
@@ -409,6 +685,30 @@
     },
     {
       "key": {
+        "uuid": "b17add48_f2c4c724",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T00:00:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77a52068_03ebb709",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 34
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8871cf3_e6bcf9b7",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 5
@@ -429,6 +729,30 @@
       "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58ba3048_c702a586",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-03T00:00:13Z",
+      "side": 1,
+      "message": "I don\u0027t think we need the \u0027original\u0027 step name since it\u0027s just the normalized step with added (with patch)/(without patch).",
+      "parentUuid": "d8871cf3_e6bcf9b7",
+      "range": {
+        "startLine": 146,
+        "startChar": 1,
+        "endLine": 146,
+        "endChar": 38
+      },
+      "revId": "d515993a60a4e5c70a288ff4af0aef5d0ef10e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
