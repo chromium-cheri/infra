@@ -66,7 +66,7 @@ run: serve
 
 deps:
 	bower install
-	npm install
+	npm install --no-save
 	ln -sf ../../../crdx/chopsui bower_components/chopsui
 
 vulcanize: clean_vulcanized
@@ -86,13 +86,13 @@ clean_vulcanized:
 # the main app-id, but it is still sometimes useful to have a completely
 # separate app-id.  E.g., for testing inbound email, load testing, or using
 # throwaway databases.
-deploy_staging: vulcanize
+deploy_staging: deps vulcanize
 	@echo "---[Staging $(STAGEID)]---"
 	$(GAE_PY) upload -A $(STAGEID) $(FRONTEND_MODULES) $(BACKEND_MODULES)
 	make clean_vulcanized
 
 # This is our production server that users actually use.
-deploy_prod: vulcanize
+deploy_prod: deps vulcanize
 	@echo "---[Deploying prod instance $(PRODID)]---"
 	$(GAE_PY) upload -A $(PRODID) $(FRONTEND_MODULES) $(BACKEND_MODULES)
 	make clean_vulcanized
