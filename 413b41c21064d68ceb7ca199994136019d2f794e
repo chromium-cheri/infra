@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "d268f263_0f0a3b5a",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-03T19:43:14Z",
+      "side": 1,
+      "message": "I don\u0027t think so. We have pylint which can (and theoretically should, here?) tell us about these violations, but there\u0027s not a corresponding pyautoformat :(",
+      "parentUuid": "b18aa432_3ca39283",
+      "range": {
+        "startLine": 38,
+        "startChar": 39,
+        "endLine": 38,
+        "endChar": 40
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "805bcd7f_f2cbc497",
         "filename": "infra/libs/deps2submodules/deps2submodules.py",
         "patchSetId": 1
@@ -911,6 +935,30 @@
       "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a753cf98_2b32c3bb",
+        "filename": "infra/services/gsubmodd/gsubmodd.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-03T19:43:14Z",
+      "side": 1,
+      "message": "Pretty sure it\u0027s proto magic. I think the generated code automatically includes a __getattr__ method which gives access to all the variables on the message instance, so that \n\n  config.target\n\nand \n\n  config.get(\u0027target\u0027)\n\ndo exactly the same thing, but the latter can sub a default value.",
+      "parentUuid": "13f382c6_c240614c",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
