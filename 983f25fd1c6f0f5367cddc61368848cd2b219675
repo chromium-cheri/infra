@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "be05ca5f_bb2b97ad",
+        "filename": "appengine/predator/analysis/crash_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-04-03T01:47:45Z",
+      "side": 1,
+      "message": "I assume that the path we pass is already normalized. So this won\u0027t be a problem.",
+      "parentUuid": "c5914727_89dff1c4",
+      "revId": "983f25fd1c6f0f5367cddc61368848cd2b219675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "532fce4a_e4c292f0",
         "filename": "appengine/predator/analysis/linear/changelist_features/touch_crashed_file_meta.py",
         "patchSetId": 1
@@ -56,6 +74,48 @@
       "revId": "983f25fd1c6f0f5367cddc61368848cd2b219675",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1dce0cc_ca499207",
+        "filename": "appengine/predator/analysis/linear/changelist_features/touch_crashed_file_meta.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-04-03T01:47:45Z",
+      "side": 1,
+      "message": "Noop, upload new patch so we only rename file_names under certain path patterns.",
+      "parentUuid": "a0bed0ab_7b343409",
+      "revId": "983f25fd1c6f0f5367cddc61368848cd2b219675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f375e27_6a740be2",
+        "filename": "appengine/predator/analysis/linear/changelist_features/touch_crashed_file_meta.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-04-03T01:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "532fce4a_e4c292f0",
+      "range": {
+        "startLine": 71,
+        "startChar": 30,
+        "endLine": 71,
+        "endChar": 37
+      },
+      "revId": "983f25fd1c6f0f5367cddc61368848cd2b219675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
