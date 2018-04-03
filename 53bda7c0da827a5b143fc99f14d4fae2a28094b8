@@ -187,6 +187,24 @@
       "revId": "53bda7c0da827a5b143fc99f14d4fae2a28094b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd16ef57_c29eb98b",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/test/src/missing.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-03T18:07:10Z",
+      "side": 1,
+      "message": "My personal preference is to inline these files in the test code, unless it becomes unwieldy, but I don\u0027t have a strong opinion there.",
+      "parentUuid": "01bee535_f3911c86",
+      "revId": "53bda7c0da827a5b143fc99f14d4fae2a28094b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98447dd2_5828ebdb",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-03T18:07:10Z",
+      "side": 1,
+      "message": "small nit: sort the entries",
+      "revId": "86ee1f182ad53586b8eaf02e1ec4e21ed22096ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c5beaa8_b8c5c174",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-03T18:07:10Z",
+      "side": 1,
+      "message": "I realize we may want to eventually make this configurable, e.g. Apache or slightly different regex like \"20xx-20xx\" that is still found in chromium code base.\n\nIt\u0027s not necessary right now, just fyi.",
+      "revId": "86ee1f182ad53586b8eaf02e1ec4e21ed22096ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d43d6c9_afb049b4",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-03T18:07:10Z",
+      "side": 1,
+      "message": "I\u0027d go for \"20[0-9][0-9]\" and totally not support 2100. :)",
+      "range": {
+        "startLine": 32,
+        "startChar": 50,
+        "endLine": 32,
+        "endChar": 59
+      },
+      "revId": "86ee1f182ad53586b8eaf02e1ec4e21ed22096ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b42a0f10_d657f9b6",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-03T18:07:10Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 35,
+        "startChar": 58,
+        "endLine": 35,
+        "endChar": 68
+      },
+      "revId": "86ee1f182ad53586b8eaf02e1ec4e21ed22096ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
