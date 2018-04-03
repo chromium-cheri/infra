@@ -13,6 +13,7 @@ from analysis.stacktrace import ProfilerStackFrame
 from analysis.stacktrace import StackFrame
 from analysis.stacktrace import Stacktrace
 from analysis.suspect import Suspect
+from analysis.type_enums import RenameType
 from libs.deps.dependency import Dependency
 from libs.gitiles.change_log import ChangeLog
 
@@ -156,3 +157,49 @@ class CrashUtilTest(AnalysisTestCase):
 
     c = 'no_parenthese'
     self.assertEqual(crash_util.FilterStackFrameFunction(c), c)
+
+  def testRenameFileName(self):
+    """Tests ``RenameFileName`` function."""
+    self.assertEqual (
+        crash_util.RenameFileName('UpperFileName.cpp',
+                                  RenameType.CAPITAL_TO_UNDERSCORE),
+        'upper_file_name.cpp')
+
+    self.assertEqual (
+        crash_util.RenameFileName('underscore_file_name.cpp',
+                                  RenameType.UNDERSCORE_TO_CAPITAL),
+        'UnderscoreFileName.cpp')
+
+    self.assertEqual (
+        crash_util.RenameFileName('UpperFileName.cpp', None),
+        'UpperFileName.cpp')
+
+  def testMapPath(self):
+    self.assertEqual(crash_util.MapPath('', []), '')
+    self.assertEqual(crash_util.MapPath(None, []), None)
+
+    file_rename = crash_util.FileRename({'a/old_dir': 'capital_to_underscore'})
+    file_move = crash_util.FileMove({'a/old_dir': 'b/new_dir'})
+    self.assertEqual(
+        crash_util.MapPath('a/old_dir/ClassName.cpp',
+                           [file_rename, file_move]),
+        'b/new_dir/class_name.cpp'
+    )
+
+
+class FileRenameTest(AnalysisTestCase):
+
+  def testCall(self):
+    file_rename = crash_util.FileRename({'a/b': 'capital_to_underscore'})
+    self.assertEqual(file_rename('a/b/ClassBlaBla.cpp'),
+                     'a/b/class_bla_bla.cpp')
+    self.assertEqual(file_rename('a/ClassBlaBla.cpp'), 'a/ClassBlaBla.cpp')
+
+
+class FileMoveTest(AnalysisTestCase):
+
+  def testCall(self):
+    file_move = crash_util.FileMove({'a/old_dir': 'b/new_dir'})
+    self.assertEqual(file_move('a/old_dir/ClassBlaBla.cpp'),
+                               'b/new_dir/ClassBlaBla.cpp')
+    self.assertEqual(file_move('a/ClassBlaBla.cpp'), 'a/ClassBlaBla.cpp')
