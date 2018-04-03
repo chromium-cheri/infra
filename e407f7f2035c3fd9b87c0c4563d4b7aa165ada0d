@@ -46,6 +46,30 @@
       "revId": "e407f7f2035c3fd9b87c0c4563d4b7aa165ada0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa998c4f_f92f340e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T20:00:38Z",
+      "side": 1,
+      "message": "My comment as highlighted by Gerrit is about the Message only. The message only makes sense when it is a violation. That\u0027s the root cause of the bug.\n\nFor defaulting to ruleFailed, that should be kept per previous feedback.\n\nSorry for the confusion.",
+      "parentUuid": "2549177c_22807930",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 105
+      },
+      "revId": "e407f7f2035c3fd9b87c0c4563d4b7aa165ada0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
