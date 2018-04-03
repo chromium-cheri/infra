@@ -22,6 +22,30 @@
       "revId": "e407f7f2035c3fd9b87c0c4563d4b7aa165ada0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2549177c_22807930",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-03T17:42:57Z",
+      "side": 1,
+      "message": "Sorry about that, Done.\n\nI think at some point we got the feedback that we should set the result to failed upon creation and only set it to passed when it has been determined that the rule passes so that if we accidentally return before the check is made we have a fail-safe.\n\nBut since this rule is so simple, the only return comes after an if/else block (of which one is guaranteed to run), AND the empty value for RuleResultStatus is ruleFailed, I think this is overkill. So I followed your suggestion and set the Message and the failing status explicitly in the else clause of the `if ok{` check.",
+      "parentUuid": "fd8fb9b9_84cb04c9",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 105
+      },
+      "revId": "e407f7f2035c3fd9b87c0c4563d4b7aa165ada0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
