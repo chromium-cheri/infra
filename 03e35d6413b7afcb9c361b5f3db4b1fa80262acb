@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e265f864_58bb0ca9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-03T23:57:12Z",
+      "side": 1,
+      "message": "Should this TODO assigned to davidriley be here?",
+      "range": {
+        "startLine": 577,
+        "startChar": 6,
+        "endLine": 577,
+        "endChar": 64
+      },
+      "revId": "03e35d6413b7afcb9c361b5f3db4b1fa80262acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
