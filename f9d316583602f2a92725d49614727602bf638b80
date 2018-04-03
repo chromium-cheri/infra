@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d6e012c_b636bce3",
+        "filename": "go/src/infra/tricium/functions/copyright/copyright.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-03T19:18:27Z",
+      "side": 1,
+      "message": "Nit: Add period at end of comment for consistency.",
+      "revId": "f9d316583602f2a92725d49614727602bf638b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b15861a_b5fdb3e6",
+        "filename": "go/src/infra/tricium/functions/copyright/copyright.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-03T19:18:27Z",
+      "side": 1,
+      "message": "Inside of tricum.Data_Comment, there\u0027s also a field called Url that could be used to add a link to more info.\n\nMaybe we could add that here, maybe to some place like:\nhttps://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#file-headers.",
+      "revId": "f9d316583602f2a92725d49614727602bf638b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
