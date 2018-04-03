@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "301d0070_bb019c45",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/cipd.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-04-03T17:03:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8729f758_184fb7e3",
+      "revId": "53bda7c0da827a5b143fc99f14d4fae2a28094b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffdfa41d_7734a733",
         "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "167ad41e_37d70415",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-04-03T17:03:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffdfa41d_7734a733",
+      "revId": "53bda7c0da827a5b143fc99f14d4fae2a28094b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91715c27_7b3f0d1d",
         "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
         "patchSetId": 4
@@ -50,6 +86,24 @@
       "revId": "53bda7c0da827a5b143fc99f14d4fae2a28094b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d13e3d8_6505eb9e",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/copyright-analyzer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-04-03T17:03:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91715c27_7b3f0d1d",
+      "revId": "53bda7c0da827a5b143fc99f14d4fae2a28094b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -77,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "e18efca3_f1d539d5",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/test/src/bad.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-04-03T17:03:15Z",
+      "side": 1,
+      "message": "Spacey saves the day again :)",
+      "parentUuid": "2d003e39_3f478c59",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "53bda7c0da827a5b143fc99f14d4fae2a28094b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ec17bff_8f8b5d93",
         "filename": "go/src/infra/tricium/functions/copyright-analyzer/test/src/missing.cpp",
         "patchSetId": 4
@@ -88,6 +166,24 @@
       "writtenOn": "2018-04-03T14:41:06Z",
       "side": 1,
       "message": "I\u0027m ambivalent about these files, since it\u0027s all covered by unit test already, so they do not add much value, and they are meant to be used manually.",
+      "revId": "53bda7c0da827a5b143fc99f14d4fae2a28094b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01bee535_f3911c86",
+        "filename": "go/src/infra/tricium/functions/copyright-analyzer/test/src/missing.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-04-03T17:03:15Z",
+      "side": 1,
+      "message": "These files are the unit tests -- the tests read from the files and check the results (if that\u0027s not how it should be done, let me know and I\u0027ll see what else I could do to test it).",
+      "parentUuid": "6ec17bff_8f8b5d93",
       "revId": "53bda7c0da827a5b143fc99f14d4fae2a28094b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
