@@ -42,6 +42,70 @@
     },
     {
       "key": {
+        "uuid": "ace4a4c0_d32e88c1",
+        "filename": "appengine/findit/pipelines/flake_failure/create_and_submit_revert_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-03T16:14:50Z",
+      "side": 1,
+      "message": "For pipeline inputs this is fine IMO, only when multiple services/pipelines need to manipulate the DTOs should they go into dto.\u003cmodule\u003e",
+      "parentUuid": "de288c44_2b657038",
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5712ab7c_03366937",
+        "filename": "appengine/findit/pipelines/flake_failure/create_and_submit_revert_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-03T16:14:50Z",
+      "side": 1,
+      "message": "Maybe I missed it but where are the child pipelines created by this one? If there are none how about make it a synchronous pipeline? Return can just be a bool whether or not the revert was successful/submitted",
+      "range": {
+        "startLine": 28,
+        "startChar": 36,
+        "endLine": 28,
+        "endChar": 63
+      },
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86e30d29_48cf6f6e",
+        "filename": "appengine/findit/pipelines/flake_failure/create_and_submit_revert_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-03T16:14:50Z",
+      "side": 1,
+      "message": "is there really no way to test this? Can\u0027t the unit test call onabort directly and at verify the culprit\u0027s revert status?",
+      "range": {
+        "startLine": 33,
+        "startChar": 34,
+        "endLine": 33,
+        "endChar": 52
+      },
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e378c342_fd1f84b4",
         "filename": "appengine/findit/pipelines/flake_failure/create_and_submit_revert_pipeline.py",
         "patchSetId": 3
@@ -53,6 +117,70 @@
       "writtenOn": "2018-04-02T21:59:35Z",
       "side": 1,
       "message": "I would suggest to move the logic to service module, maybe move to flake_failure/culprit_util.py. Also apply for OnAbort",
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9d536f0_c55cd732",
+        "filename": "appengine/findit/pipelines/flake_failure/create_and_submit_revert_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-03T16:14:50Z",
+      "side": 1,
+      "message": "I think most of this is fine actually, as it already uses services to dictate when to bail out which may be tricky to move to services. +1 to the OnAbort logic though",
+      "parentUuid": "e378c342_fd1f84b4",
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ace77d_2b4ff616",
+        "filename": "appengine/findit/pipelines/flake_failure/create_and_submit_revert_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-03T16:14:50Z",
+      "side": 1,
+      "message": "nit: how about move this down to after getting analysis so you can use analysis.LogInfo instead?",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 12
+      },
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f58d4bf_978692e5",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-03T16:14:50Z",
+      "side": 1,
+      "message": "is this what you were mentioning in the meeting about making configurable? If so add a todo?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 22
+      },
       "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -230,6 +358,29 @@
         "startChar": 9,
         "endLine": 72,
         "endChar": 51
+      },
+      "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f2d947d_e1c2ba30",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-03T16:14:50Z",
+      "side": 1,
+      "message": "nit: how about culprit_urlsafe_key as just urlsafe_key can be vague? same below\n\nnice refactor btw",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 30
       },
       "revId": "5e5472ce0f84dd692222ceaf80dd98ebbd646265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
