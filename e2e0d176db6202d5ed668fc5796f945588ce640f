@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e64519b_072d2e88",
+        "filename": "appengine/findit/pipelines/flake_failure/create_and_submit_revert_pipeline.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T22:06:28Z",
+      "side": 1,
+      "message": "this seems more than needed.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 56
+      },
+      "revId": "e2e0d176db6202d5ed668fc5796f945588ce640f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef3e7677_6371d32c",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T22:06:28Z",
+      "side": 1,
+      "message": "this is unexpected dependency. File a bug for later refactoring as existing code in services/ seems to already have such a dependency.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 72
+      },
+      "revId": "e2e0d176db6202d5ed668fc5796f945588ce640f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "362c0173_d4201f28",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T22:06:28Z",
+      "side": 1,
+      "message": "A few other criteria mentioned in the design doc are not checked yet:\n\n* The cl to revert isn\u0027t itself a revert (free).\n* Don\u0027t revert a robot account\u0027s commit (free).\n* Commit landed \u003c 24H ago (might be free).",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 21
+      },
+      "revId": "e2e0d176db6202d5ed668fc5796f945588ce640f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
