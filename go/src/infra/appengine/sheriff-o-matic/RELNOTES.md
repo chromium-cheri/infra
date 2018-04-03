@@ -1,3 +1,20 @@
+# Release Notes sheriff-o-matic 2018-04-03
+
+- 2 commits, 1 bugs affected since b7fc09a (2018-03-29T22:54:33Z)
+- 1 Authors:
+  - seanmccullough@chromium.org
+
+## Changes in this release
+
+- [[som] TA/DA: add client-side event logging for the editor form.](https://chromium-review.googlesource.com/992774) (seanmccullough@chromium.org)
+- [[som] TA/DA: Move gerrit calls to js in the browser.](https://chromium-review.googlesource.com/987210) (seanmccullough@chromium.org)
+
+
+## Bugs updated, by author
+- seanmccullough@chromium.org:
+  -  [https://crbug.com/819407](https://crbug.com/819407)
+
+
 # Release Notes sheriff-o-matic 2018-03-15
 
 - 8 commits, 7 bugs affected since 13c7c43 (2018-02-14T00:47:52Z)
