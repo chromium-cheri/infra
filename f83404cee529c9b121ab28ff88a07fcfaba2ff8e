@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d85c055d_5fbf4b24",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T22:51:34Z",
+      "side": 1,
+      "message": "Not needed either?",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "f83404cee529c9b121ab28ff88a07fcfaba2ff8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b9af86f_8dbfb72d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-03T22:51:34Z",
+      "side": 1,
+      "message": "This is not needed as already set above.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 38
+      },
+      "revId": "f83404cee529c9b121ab28ff88a07fcfaba2ff8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
