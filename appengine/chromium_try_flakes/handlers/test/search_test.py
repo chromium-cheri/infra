@@ -29,3 +29,4 @@ class TestSearch(testing.AppengineTestCase):
     self.assertIn('location', response.headers)
     self.assertTrue(response.headers['location'].endswith(
       '/all_flake_occurrences?key=%s' % key.urlsafe()))
+    self.assertTrue(False)
