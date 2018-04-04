@@ -25,6 +25,8 @@ import (
 	"infra/tricium/appengine/common/track"
 )
 
+const maxComments int = 50
+
 // WorkerDone tracks the completion of a worker.
 func (*trackerServer) WorkerDone(c context.Context, req *admin.WorkerDoneRequest) (*admin.WorkerDoneResponse, error) {
 	if req.RunId == 0 {
@@ -307,6 +309,9 @@ func collectComments(c context.Context, state tricium.State, t tricium.Data_Type
 		results := tricium.Data_Results{}
 		if err := json.Unmarshal([]byte(resultsStr), &results); err != nil {
 			return comments, fmt.Errorf("failed to unmarshal results data: %v", err)
+		}
+		if len(results.Comments) > maxComments {
+			return comments, fmt.Errorf("too many comments (%d) for analyzer %s", len(results.Comments), analyzerName)
 		}
 		for _, comment := range results.Comments {
 			uuid, err := uuid.NewRandom()
