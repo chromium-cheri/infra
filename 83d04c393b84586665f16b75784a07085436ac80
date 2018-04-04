@@ -225,6 +225,24 @@
     },
     {
       "key": {
+        "uuid": "78f1015a_5040238d",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-04T20:27:01Z",
+      "side": 1,
+      "message": "I personally think this is a non-deterministic case and maybe we should wait a little bit, worst case is we still can\u0027t get task_data in the timeout task.\n\nBut we can wait for others for more thoughts.",
+      "parentUuid": "62361926_90ab8c31",
+      "revId": "83d04c393b84586665f16b75784a07085436ac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15eedef6_aaae7f48",
         "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
         "patchSetId": 4
@@ -260,6 +278,30 @@
       "side": 1,
       "message": "FA doesn\u0027t \"record\" errors anymore as FlakeSwarmingTask is deprecated entirely, it will still report an error or determine an undetected one (e.g. tries \u003d\u003d 0 but the test exists)",
       "parentUuid": "15eedef6_aaae7f48",
+      "range": {
+        "startLine": 113,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 38
+      },
+      "revId": "83d04c393b84586665f16b75784a07085436ac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c81b962_700674e8",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-04T20:27:01Z",
+      "side": 1,
+      "message": "I mean for unsuccessful completes, you don\u0027t consider them as errors?",
+      "parentUuid": "159ae945_6ece83dc",
       "range": {
         "startLine": 113,
         "startChar": 9,
@@ -363,6 +405,30 @@
       "revId": "83d04c393b84586665f16b75784a07085436ac80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6afedc85_4c1875bd",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-04T20:27:01Z",
+      "side": 1,
+      "message": "this is not updated? Only the purpose tag?",
+      "parentUuid": "30f0153e_e7d3f449",
+      "range": {
+        "startLine": 172,
+        "startChar": 52,
+        "endLine": 172,
+        "endChar": 67
+      },
+      "revId": "83d04c393b84586665f16b75784a07085436ac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
