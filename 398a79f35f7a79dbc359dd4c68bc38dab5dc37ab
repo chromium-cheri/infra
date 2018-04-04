@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "45e7ad5c_07d9d007",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-04T19:13:37Z",
+      "side": 1,
+      "message": "i think i expressed myself unclearly\n\ndo we need to understand that two patches belong to the same issue? I am not sure we do because they may have completely different content. Then, the above simplification would still be useful.\n\nunless FindIt code needs to parse issue and patchset separately.",
+      "parentUuid": "6f5554d5_2ed20885",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 12
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "030b6f20_2875f75c",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 6
@@ -331,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "0d74d126_cfdca180",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-04T19:13:37Z",
+      "side": 1,
+      "message": "my concern was about correctness too, not performance",
+      "parentUuid": "d4e9fd0a_ebca7fb0",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00118a73_7eb649e9",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 6
@@ -375,6 +423,30 @@
       "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c54187fd_ddd35890",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-04T19:13:37Z",
+      "side": 1,
+      "message": "i didn\u0027t know findit needs individual fields. \nyes, the goal was less SQL lines.\n\nFWIW the project/bucket/builder format is not ad-hoc but the canonical string representation of builder id, see\nhttps://chromium.googlesource.com/infra/infra/+/256e5df71432144917240193251a7fa8c212b067/appengine/cr-buildbucket/proto/build.proto#205",
+      "parentUuid": "8fba4231_cbee35fd",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 26
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
