@@ -283,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "b205207b_3a3846ad",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-04T00:31:56Z",
+      "side": 1,
+      "message": "There\u0027s no meaningful performance difference from these two options, and seems more a matter of preference.\n\nFor me it\u0027s harder to reason able deeply nested structures, especially when it comes to complex queries.\n\nIs there any concrete reason why this needs to change. Displaying this with discrete rows for the data vs having nested structures and arrays seems like more of an implementation detail more than anything else.",
+      "parentUuid": "cbce5dab_170ffead",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00118a73_7eb649e9",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 6
