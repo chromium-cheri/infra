@@ -22,6 +22,30 @@
       "revId": "bfb5cbba1da40f8d16f99d48ae36679230d129a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7af1c701_d667842d",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-04T16:01:34Z",
+      "side": 1,
+      "message": "the diff between failure and infra failure is that we cannot conclude anything about the build input (source code, tests) if the status is infra failure. I don\u0027t think we can conclude much about input if the task timed out. For example, we don\u0027t know that the code is incorrect.\n\nnote that in bbv2 there is infra failure reason, so if someone cares to differentiate between timeout and whatnot, they can.\n\nthis behavior was before this CL, too",
+      "parentUuid": "b45bd271_919c6f2b",
+      "range": {
+        "startLine": 895,
+        "startChar": 5,
+        "endLine": 895,
+        "endChar": 14
+      },
+      "revId": "bfb5cbba1da40f8d16f99d48ae36679230d129a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
