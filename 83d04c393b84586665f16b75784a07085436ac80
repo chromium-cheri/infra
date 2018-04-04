@@ -243,6 +243,24 @@
     },
     {
       "key": {
+        "uuid": "c594d849_64474190",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-04T20:57:42Z",
+      "side": 1,
+      "message": "If this is not expected to happen I\u0027d like to land this cl asap, if there are issues we can always fix them here",
+      "parentUuid": "78f1015a_5040238d",
+      "revId": "83d04c393b84586665f16b75784a07085436ac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15eedef6_aaae7f48",
         "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
         "patchSetId": 4
@@ -302,6 +320,30 @@
       "side": 1,
       "message": "I mean for unsuccessful completes, you don\u0027t consider them as errors?",
       "parentUuid": "159ae945_6ece83dc",
+      "range": {
+        "startLine": 113,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 38
+      },
+      "revId": "83d04c393b84586665f16b75784a07085436ac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dac15db_6390b0d0",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-04T20:57:42Z",
+      "side": 1,
+      "message": "We do consider them errors, but we return all information that\u0027s available. The calling code in determine_approximate_pass_rate_pipeline checks if .error is set and will discard results for now, but that\u0027s not this service\u0027s responsibility",
+      "parentUuid": "0c81b962_700674e8",
       "range": {
         "startLine": 113,
         "startChar": 9,
@@ -429,6 +471,30 @@
       "revId": "83d04c393b84586665f16b75784a07085436ac80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbbf7437_63c1c6ce",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-04T20:57:42Z",
+      "side": 1,
+      "message": "Oops I thought I fixed this",
+      "parentUuid": "6afedc85_4c1875bd",
+      "range": {
+        "startLine": 172,
+        "startChar": 52,
+        "endLine": 172,
+        "endChar": 67
+      },
+      "revId": "83d04c393b84586665f16b75784a07085436ac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
