@@ -22,6 +22,30 @@
       "revId": "1b47a723a0028edbde10e37fdf8d067b20c91d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b29b4bc7_29ca5ad1",
+        "filename": "recipes/recipes/lkgr_finder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-04T16:24:46Z",
+      "side": 1,
+      "message": "Follow-up: https://crrev.com/c/995798.",
+      "parentUuid": "a1ac86f3_2ef350f9",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 19
+      },
+      "revId": "1b47a723a0028edbde10e37fdf8d067b20c91d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
