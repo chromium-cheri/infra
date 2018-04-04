@@ -92,7 +92,18 @@ func TestReportResultsRequest(t *testing.T) {
 				Analyzer: functionName,
 			}, mock)
 			So(err, ShouldBeNil)
-			So(len(mock.LastComments), ShouldEqual, 0) // only include the two selected comments
+			So(len(mock.LastComments), ShouldEqual, 0)
+		})
+
+		Convey("Does not report results when number of comments is too high", func() {
+			// So(ds.Put(ctx, request), ShouldBeNil)
+			// mock := &mockRestAPI{}
+			// err := reportResults(ctx, &admin.ReportResultsRequest{
+			// 	RunId:    run.ID,
+			// 	Analyzer: functionName,
+			// }, mock)
+			// So(err, ShouldBeNil)
+			// So(len(mock.LastComments), ShouldEqual, 0)
 		})
 	})
 }
