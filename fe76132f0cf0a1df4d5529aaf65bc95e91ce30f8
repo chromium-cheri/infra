@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e97d514_767a00dd",
+        "filename": "appengine/monorail/tracker/template_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-04T04:51:59Z",
+      "side": 1,
+      "message": "this just checks for duplicates that differ only by letter case?",
+      "revId": "fe76132f0cf0a1df4d5529aaf65bc95e91ce30f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
