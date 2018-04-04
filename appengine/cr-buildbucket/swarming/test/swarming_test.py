@@ -1224,6 +1224,18 @@ class SwarmingTest(BaseTest):
       },
       {
         'task_result': {
+          'state': 'KILLED',
+          'started_ts': '2018-01-29T21:15:02.649750',
+          'abandoned_ts': '2018-01-30T00:15:18.162860',
+        },
+        'status': model.BuildStatus.COMPLETED,
+        'result': model.BuildResult.FAILURE,
+        'failure_reason': model.FailureReason.INFRA_FAILURE,
+        'start_time': datetime.datetime(2018, 1, 29, 21, 15, 2, 649750),
+        'complete_time': datetime.datetime(2018, 1, 30, 0, 15, 18, 162860),
+      },
+      {
+        'task_result': {
           'state': 'TIMED_OUT',
           'started_ts': '2018-01-29T21:15:02.649750',
           'completed_ts': '2018-01-30T00:15:18.162860',

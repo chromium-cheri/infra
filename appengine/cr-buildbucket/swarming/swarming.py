@@ -883,13 +883,20 @@ def _sync_build_in_memory(
   # error message to include in result_details. Used only if build is complete.
   errmsg = ''
 
-  terminal_states = (
+  terminal_states = {
     'EXPIRED',
     'TIMED_OUT',
     'BOT_DIED',
     'CANCELED',
     'COMPLETED',
-  )
+    'KILLED',
+  }
+  infra_failed_states = {
+    'TIMED_OUT',
+    'BOT_DIED',
+    'KILLED',
+  }
+
   state = (task_result or {}).get('state')
   if build_run_result_corrupted:
     build.status = model.BuildStatus.COMPLETED
@@ -916,11 +923,7 @@ def _sync_build_in_memory(
       # Task did not start.
       build.result = model.BuildResult.CANCELED
       build.cancelation_reason = model.CancelationReason.TIMEOUT
-    elif state == 'TIMED_OUT':
-      # Task started, but timed out.
-      build.result = model.BuildResult.FAILURE
-      build.failure_reason = model.FailureReason.INFRA_FAILURE
-    elif state == 'BOT_DIED' or task_result.get('internal_failure'):
+    elif state in infra_failed_states or task_result.get('internal_failure'):
       build.result = model.BuildResult.FAILURE
       build.failure_reason = model.FailureReason.INFRA_FAILURE
     elif build_run_result is None:
