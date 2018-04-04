@@ -307,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "d4e9fd0a_ebca7fb0",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-04T15:55:02Z",
+      "side": 1,
+      "message": "Performance is not a problem here. I think the question here is whether the expanding will yield the correct results as we want.\nMaybe it is just me, but I found it a bit hard to understand the correctness of this subquery by comparing the subquery description/name and the sql itself.\n\n1. The description made me think that the subquery is for build-level info -- each row of the result is about a build. However, with the expanding by the \"CROSS JOIN\", each row seems to be a group of steps (which I\u0027m still not quite sure, see 2).\n2. In the struct, we have `steps as step`. The `steps` here is the `builds.steps` as in Nodir\u0027s comment, or it is a single step after expanding with `CROSS JOIN builds.steps` ?\n3. `successes` and `failures` are counted with build-level info, and with the expansion of steps, their values will be much larger than the actual number of builds we are operating here. Hopefully it would work equivalently, but some more comments to explain this will help a lot for reviewers or readers of the code.\n\nIt would help if the description could be updated to explain how the query work -- what is a flaky build, and how the expansion of the steps of each build could identify a flaky build. And if possible, we\u0027d better try to make the query match the description for others to understand how it works.\n\nHope the above explanation could help. We could have a quick meeting to discuss further for my other comments.",
+      "parentUuid": "b205207b_3a3846ad",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "398a79f35f7a79dbc359dd4c68bc38dab5dc37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00118a73_7eb649e9",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 6
