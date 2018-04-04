@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1ac86f3_2ef350f9",
+        "filename": "recipes/recipes/lkgr_finder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-04T14:00:32Z",
+      "side": 1,
+      "message": "Note that this option has side-effects. It might send emails e.g. when allowed lag is reached. Folks might get the emails twice then. Maybe only add this option in the prod version?",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 19
+      },
+      "revId": "1b47a723a0028edbde10e37fdf8d067b20c91d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
