@@ -1,0 +1,32 @@
+[
+  [
+    "Traceback (most recent call last):",
+    "  File \"/usr/local/google/home/flyboy/inf/infra/infra/services/gsubmodd/test/gsubmodd_test.py\", line 123, in run",
+    "    gsubmodd.reify_submodules(local, config)",
+    "  File \"/usr/local/google/home/flyboy/inf/infra/infra/services/gsubmodd/gsubmodd.py\", line 49, in reify_submodules",
+    "    target = config.target if config.target else origin_repo.url + '/grimoire'",
+    "AttributeError: 'dict' object has no attribute 'target'"
+  ],
+  {
+    "stdio": [
+      "From /tmp/tmpq2XyTH.expect_tests_temp/tmp_SENMr.TestRepo.remote_repos_dir/fount",
+      " * [new branch]      master     -> master"
+    ]
+  },
+  {
+    "log output": [
+      "INFO: Running ('git', 'fetch')"
+    ]
+  },
+  [
+    "after",
+    {
+      "refs/heads/master": {
+        "d066fd40997b7ea54d0bcb88b9fe448b1f60f70c": [
+          "first commit"
+        ]
+      }
+    },
+    {}
+  ]
+]
