@@ -20,9 +20,9 @@ import (
 )
 
 const (
-	clangIsolatorUbuntu  = "ClangIsolator_Ubuntu"
-	clangIsolatorWindows = "ClangIsolator_Windows"
-	fileIsolator         = "GitFileIsolator_Ubuntu"
+	myAnalyzerUbuntu  = "MyAnalyzer_UBUNTU"
+	myAnalyzerWindows = "MyAnalyzer_WINDOWS"
+	fileIsolator      = "GitFileIsolator_UBUNTU"
 )
 
 // mockWorkflowProvider mocks common.WorkflowProvider.
@@ -33,19 +33,21 @@ func (mockWorkflowProvider) GetWorkflow(c context.Context, runID int64) (*admin.
 	return &admin.Workflow{
 		Workers: []*admin.Worker{
 			{
-				Name:  clangIsolatorUbuntu,
-				Needs: tricium.Data_FILES,
+				Name:     myAnalyzerUbuntu,
+				Needs:    tricium.Data_FILES,
+				Provides: tricium.Data_RESULTS,
 			},
 			{
-				Name:  clangIsolatorWindows,
-				Needs: tricium.Data_FILES,
+				Name:     myAnalyzerWindows,
+				Needs:    tricium.Data_FILES,
+				Provides: tricium.Data_RESULTS,
 			},
 			{
 				Name:  fileIsolator,
 				Needs: tricium.Data_GIT_FILE_DETAILS,
 				Next: []string{
-					clangIsolatorUbuntu,
-					clangIsolatorWindows,
+					myAnalyzerUbuntu,
+					myAnalyzerWindows,
 				},
 			},
 		},
