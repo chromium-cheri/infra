@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be078aba_96bfa666",
+        "filename": "appengine/findit/services/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-04T22:46:13Z",
+      "side": 1,
+      "message": "Do we have good docstring on the return values for this function? If not, it would be helpful to add that.",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "7cae5f4618a7e7d6030ce37fa3f76699363be746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
