@@ -164,6 +164,30 @@
       "revId": "e2e0d176db6202d5ed668fc5796f945588ce640f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af0860f9_a87bad77",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-05T16:49:24Z",
+      "side": 1,
+      "message": "RE #3, it\u0027s here https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/findit/services/gerrit.py#350\n\nRE messaging: added",
+      "parentUuid": "444fc146_6c9637c7",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 21
+      },
+      "revId": "e2e0d176db6202d5ed668fc5796f945588ce640f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
