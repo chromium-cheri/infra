@@ -1,8 +1,8 @@
-hash: 2d5b0bf6fa92bd27dfdfa73eb1f8f82aa98442afb9604eb0e74c6e458e5593e9
-updated: 2018-03-30T22:20:19.454038778-07:00
+hash: 131a1db580a2ecf7389c5b51aa329ef588352df5c5d2882c040930d65688d5aa
+updated: 2018-04-05T11:25:11.319408038-07:00
 imports:
 - name: cloud.google.com/go
-  version: 6cd8fd08c73b5a9065920f4b2128562506e062cf
+  version: 01301d1df8060594708d76bda9062b0205b77e8b
   repo: https://code.googlesource.com/gocloud.git
   subpackages:
   - bigtable
@@ -21,6 +21,12 @@ imports:
   repo: https://chromium.googlesource.com/external/github.com/bradfitz/gomemcache.git
   subpackages:
   - memcache
+- name: github.com/chromedp/cdproto
+  version: dfcd948f5402632d92038cc1138b6f041a6cbc32
+  subpackages:
+  - '...'
+- name: github.com/chromedp/chromedp
+  version: f683cfc4c190d6a24ca66ee436184b533fd126b8
 - name: github.com/danjacques/gofslock
   version: 041460b11d7ed31ae90345a6c9e26a3532a2e7f9
   repo: https://chromium.googlesource.com/external/github.com/danjacques/gofslock.git
@@ -29,6 +35,8 @@ imports:
 - name: github.com/DATA-DOG/go-sqlmock
   version: b9ca56ce96879f5362120ae10866bbf66f2c5db6
   repo: https://chromium.googlesource.com/external/github.com/DATA-DOG/go-sqlmock.git
+- name: github.com/disintegration/imaging
+  version: fd34ef7671b12cdf1b024d98c6b327b2770d32c4
 - name: github.com/docker/docker
   version: 49bf474f9ed7ce7143a59d1964ff7b7fd9b52178
   repo: https://chromium.googlesource.com/external/github.com/docker/docker.git
@@ -53,7 +61,7 @@ imports:
   subpackages:
   - golint
 - name: github.com/golang/mock
-  version: 58cd061d09382b6011f84c1291ebe50ef2e25bab
+  version: 44f7022155f1ea17ce69ecee014d5d703a47ffc3
   repo: https://chromium.googlesource.com/external/github.com/golang/mock.git
   subpackages:
   - gomock
@@ -84,6 +92,8 @@ imports:
 - name: github.com/gorhill/cronexpr
   version: f0984319b44273e83de132089ae42b1810f4933b
   repo: https://chromium.googlesource.com/external/github.com/gorhill/cronexpr.git
+- name: github.com/gorilla/websocket
+  version: ea4d1f681babbce9545c9c5f3d5194a789c89f5b
 - name: github.com/jmoiron/sqlx
   version: cf35089a197953c69420c8d0cecda90809764b1d
   repo: https://chromium.googlesource.com/external/github.com/jmoiron/sqlx.git
@@ -103,13 +113,15 @@ imports:
   version: 80517062f582ea3340cd4baf70e86d539ae7d84d
   repo: https://chromium.googlesource.com/external/github.com/kisielk/gotool.git
 - name: github.com/klauspost/compress
-  version: 2c62357afe99df84d86deb8044ab5b16ac2d1712
+  version: 5fb1f31b0a61e9858f12f39266e059848a5f1cea
   repo: https://chromium.googlesource.com/external/github.com/klauspost/compress.git
   subpackages:
   - zlib
 - name: github.com/klauspost/cpuid
-  version: 30e450625213468c7ec31fec6102dab6504adcc9
+  version: e7e905edc00ea8827e58662220139109efea09db
   repo: https://chromium.googlesource.com/external/github.com/klauspost/cpuid.git
+- name: github.com/knq/sysutil
+  version: 0218e141a794643e8c0fa283b9cd076fc0df662d
 - name: github.com/kr/pretty
   version: cfb55aafdaf3ec08f0db22699ab822c50091b1c4
   repo: https://chromium.googlesource.com/external/github.com/kr/pretty.git
@@ -138,6 +150,8 @@ imports:
 - name: github.com/luci/gtreap
   version: 35df89791e8f5560a1fa0c0e8b58709beda51722
   repo: https://chromium.googlesource.com/external/github.com/luci/gtreap.git
+- name: github.com/mailru/easyjson
+  version: 8b799c424f57fa123fc63a99d6383bc6e4c02578
 - name: github.com/maruel/panicparse
   version: 4417700b5a8d33fbb4416bb04359d20329f60008
   repo: https://chromium.googlesource.com/external/github.com/maruel/panicparse.git
@@ -220,7 +234,7 @@ imports:
   subpackages:
   - encoding/json5
 - name: go.opencensus.io
-  version: 3531d674e1b3bf70cc7a0373af3687b6d3070582
+  version: 076344b67ac19bcb8096c4b12440c3cf92ac3927
   repo: https://chromium.googlesource.com/external/github.com/census-instrumentation/opencensus-go.git
   subpackages:
   - plugin/grpc
@@ -230,10 +244,15 @@ imports:
   subpackages:
   - gerrit
 - name: golang.org/x/crypto
-  version: 12892e8c234f4fe6f6803f052061de9057903bb2
+  version: b2aa35443fbc700ab74c586ae79b81c171851023
   repo: https://go.googlesource.com/crypto.git
   subpackages:
   - ssh/terminal
+- name: golang.org/x/image
+  version: f315e440302883054d0c2bd85486878cb4f8572c
+  subpackages:
+  - bmp
+  - tiff
 - name: golang.org/x/lint
   version: 85993ffd0a6cd043291f3f63d45d656d97b165bd
   repo: https://go.googlesource.com/lint.git
@@ -243,13 +262,13 @@ imports:
   subpackages:
   - cmd/gomobile
 - name: golang.org/x/net
-  version: b68f30494add4df6bd8ef5e82803f308e7f7c59c
+  version: b3c676e531a6dc479fa1b35ac961c13f5e2b4d2e
   repo: https://go.googlesource.com/net.git
   subpackages:
   - context
   - context/ctxhttp
 - name: golang.org/x/oauth2
-  version: fdc9e635145ae97e6c2cb777c48305600cf515cb
+  version: 921ae394b9430ed4fb549668d7b087601bd60a81
   repo: https://go.googlesource.com/oauth2.git
   subpackages:
   - google
@@ -265,10 +284,10 @@ imports:
   subpackages:
   - windows
 - name: golang.org/x/text
-  version: ece95c760240037f89ebcbdd7155ac8cb52e38fa
+  version: 2cb43934f0eece38629746959acc633cba083fe4
   repo: https://go.googlesource.com/text.git
 - name: golang.org/x/tools
-  version: 370143dbcae1edc3c1c0f447e98e00a837bddd2d
+  version: ac136b6c2db7c4d43955e4bc7174db36dc0539c0
   repo: https://go.googlesource.com/tools.git
   subpackages:
   - cmd/callgraph
@@ -281,7 +300,7 @@ imports:
   - cmd/oracle
   - cmd/stringer
 - name: google.golang.org/api
-  version: 193f1ada47b2a540688024857294f1a265f91052
+  version: 3097bf831ede4a24e08a3316254e29ca726383e3
   repo: https://code.googlesource.com/google-api-go-client.git
   subpackages:
   - bigquery/v2
@@ -309,13 +328,13 @@ imports:
   - urlfetch
   - user
 - name: google.golang.org/genproto
-  version: ab0870e398d5dd054b868c0db1481ab029b9a9f2
+  version: aae13d27a44d62f039eeeb93e74e893886673932
   repo: https://chromium.googlesource.com/external/github.com/google/go-genproto.git
   subpackages:
   - googleapis/...
   - protobuf/...
 - name: google.golang.org/grpc
-  version: 2dfcc11f7a6d4791ba627222d783eedf268b4b95
+  version: d0a21a334714105261074d48f3c598b0fa86affd
   repo: https://chromium.googlesource.com/external/github.com/grpc/grpc-go.git
   subpackages:
   - codes
