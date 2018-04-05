@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebacf1f0_1437f707",
+        "filename": "appengine/findit/waterfall/flake/finish_build_analysis_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-05T22:41:58Z",
+      "side": 1,
+      "message": "are you sure about this one? Try jobs are about to start, yet you\u0027re setting an end_time?",
+      "range": {
+        "startLine": 234,
+        "startChar": 8,
+        "endLine": 234,
+        "endChar": 55
+      },
+      "revId": "0b14992b3240d60fb9290c56608cbf8bb1a40e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
