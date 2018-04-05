@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd5c8c49_9b3fc251",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-05T16:51:32Z",
+      "side": 1,
+      "message": "There are a few commented out lines like this in this query string. Is that intentional?\n\nIf you need to switch out table names it might be cleaner to use a formatted string.",
+      "revId": "d5fcfbe2d34b30c65013015b778b72b06dbab991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
