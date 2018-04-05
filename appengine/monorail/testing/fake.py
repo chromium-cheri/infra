@@ -1407,14 +1407,14 @@ class IssueService(object):
     raise exceptions.NoSuchIssueApprovalException()
 
   def UpdateIssueApprovalStatus(
-      self, cnxn, issue_id, approval_id, status, setter_id, set_on,
+      self, cnxn, issue_id, approval_id, status, set_on,
       commit=True):
     issue = self.GetIssue(cnxn, issue_id)
     for phase in issue.phases:
       for av in phase.approval_values:
         if av.approval_id == approval_id:
           av.status = status
-          av.setter_id = setter_id
+          av.setter_id = self.mr.auth.user_id
           av.set_on = set_on
           return
     return
