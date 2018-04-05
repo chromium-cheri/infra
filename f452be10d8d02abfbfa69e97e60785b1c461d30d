@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95e69d6e_47b80a18",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-05T12:54:40Z",
+      "side": 1,
+      "message": "I like to test a limit, e.g. test with  maxComments, then with  maxComments+1, show the difference.",
+      "revId": "f452be10d8d02abfbfa69e97e60785b1c461d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb433b0_d8c13c3f",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-05T12:54:40Z",
+      "side": 1,
+      "message": "No need to copy paste all the checks, only check the delta (works at 50, denied at 51), the rest is already tested above.",
+      "revId": "f452be10d8d02abfbfa69e97e60785b1c461d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
