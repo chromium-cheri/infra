@@ -325,6 +325,9 @@ import:
 - package: golang.org/x/lint
   version: master
   repo: https://go.googlesource.com/lint.git
-- package: golang.org/x/crypto/ssh/terminal
+- package: golang.org/x/crypto
   version: master
   repo: https://go.googlesource.com/crypto.git
+  subpackages:
+  - ssh/terminal
+- package: github.com/wirepair/gcd
