@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "feed0607_0593bacf",
+        "filename": "go/src/infra/tricium/appengine/driver/rpc_trigger.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-05T16:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aae89aa5_92c4de25",
+      "revId": "0f286b1733529fb0d691ff69bb3d4e5048777044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d261cc7_faea0b0f",
         "filename": "go/src/infra/tricium/appengine/driver/rpc_trigger_test.go",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "0f286b1733529fb0d691ff69bb3d4e5048777044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "274b331c_e67cba95",
+        "filename": "go/src/infra/tricium/appengine/driver/rpc_trigger_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-05T16:06:15Z",
+      "side": 1,
+      "message": "That sounds reasonable. There\u0027s a little bit of related refactoring that would make this easier, so I\u0027d like to do this in a separate follow-up CL.",
+      "parentUuid": "1d261cc7_faea0b0f",
+      "revId": "0f286b1733529fb0d691ff69bb3d4e5048777044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
