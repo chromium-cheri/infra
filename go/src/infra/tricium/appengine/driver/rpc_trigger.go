@@ -118,7 +118,8 @@ func swarmingTags(c context.Context, worker string, runID int64) []string {
 		tags = append(tags,
 			"gerrit_project:"+request.GerritProject,
 			"gerrit_change:"+request.GerritChange,
-			"gerrit_revision:"+request.GerritRevision,
+			"gerrit_cl_number:"+common.CLNumber(request.GerritRevision),
+			"gerrit_patch_set:"+common.PatchSetNumber(request.GerritRevision),
 		)
 	}
 	return tags
