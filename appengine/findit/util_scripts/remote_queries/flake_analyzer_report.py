@@ -119,6 +119,11 @@ class FlakeAnalyzerReport(object):
         datetime.datetime.now() - datetime.timedelta(days=start_days_back) -
         datetime.timedelta(days=7))
 
+    print 'running'
+    print FlakeAnalyzerReport._METRICS_QUERY.format(
+                start_days_back=start_days_back,
+                end_days_back=start_days_back + 7)
+
     # Ordered aggregate data from newest --> oldest.
     self._query_results = [
         bigquery_helper.ExecuteQuery(
@@ -132,6 +137,7 @@ class FlakeAnalyzerReport(object):
                 start_days_back=start_days_back + 7,
                 end_days_back=start_days_back + 14))[1][0],
     ]
+    print len(self._query_results)
 
     # Ordered error rates data from newest --> oldest.
     self._error_rates = [
