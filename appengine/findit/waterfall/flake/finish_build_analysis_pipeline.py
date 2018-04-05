@@ -197,6 +197,7 @@ class FinishBuildAnalysisPipeline(BasePipeline):
 
     suspected_data_point = analysis.GetDataPointOfSuspectedBuild()
     if not suspected_data_point:
+      analysis.Update(end_time=time_util.GetUTCNow())
       analysis.LogInfo(
           'No suspected data point found, skipping culprit analysis')
       # Report event to BQ.
@@ -230,6 +231,7 @@ class FinishBuildAnalysisPipeline(BasePipeline):
 
       if not force:
         # Report event to BQ.
+        analysis.Update(end_time=time_util.GetUTCNow())
         yield report_event_pipeline.ReportAnalysisEventPipeline(
             pipelines.CreateInputObjectInstance(
                 report_event_pipeline.ReportEventInput,
