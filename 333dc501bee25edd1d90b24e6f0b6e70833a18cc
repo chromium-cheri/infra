@@ -69,6 +69,30 @@
       "revId": "333dc501bee25edd1d90b24e6f0b6e70833a18cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc4f560c_22a14451",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-05T22:37:04Z",
+      "side": 1,
+      "message": "Gitiles is the source of truth for committed code.\n\nFunctionally, no difference.\nLogically, big difference.",
+      "parentUuid": "902acb75_66cc5a63",
+      "range": {
+        "startLine": 338,
+        "startChar": 2,
+        "endLine": 343,
+        "endChar": 68
+      },
+      "revId": "333dc501bee25edd1d90b24e6f0b6e70833a18cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
