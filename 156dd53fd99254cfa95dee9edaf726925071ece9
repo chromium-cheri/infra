@@ -22,6 +22,30 @@
       "revId": "156dd53fd99254cfa95dee9edaf726925071ece9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b1b878_53d2136c",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-05T20:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50ea3025_290f370f",
+      "range": {
+        "startLine": 199,
+        "startChar": 40,
+        "endLine": 199,
+        "endChar": 64
+      },
+      "revId": "156dd53fd99254cfa95dee9edaf726925071ece9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
