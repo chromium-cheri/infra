@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aae89aa5_92c4de25",
+        "filename": "go/src/infra/tricium/appengine/driver/rpc_trigger.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-05T00:00:42Z",
+      "side": 1,
+      "message": "return tags ?",
+      "revId": "0f286b1733529fb0d691ff69bb3d4e5048777044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d261cc7_faea0b0f",
+        "filename": "go/src/infra/tricium/appengine/driver/rpc_trigger_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-05T00:00:42Z",
+      "side": 1,
+      "message": "I really don\u0027t link the 12/12/1 though, I\u0027d prefer if tricium used internally \u003ccl\u003e/\u003cpatchset\u003e instead of the weird gerrit format. That\u0027s what users would search for.",
+      "revId": "0f286b1733529fb0d691ff69bb3d4e5048777044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
