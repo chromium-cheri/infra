@@ -325,6 +325,22 @@ import:
 - package: golang.org/x/lint
   version: master
   repo: https://go.googlesource.com/lint.git
-- package: golang.org/x/crypto/ssh/terminal
+- package: golang.org/x/crypto
   version: master
   repo: https://go.googlesource.com/crypto.git
+  subpackages:
+  - ssh/terminal
+- package: github.com/chromedp/chromedp
+- package: github.com/chromedp/cdproto
+  subpackages:
+  - '...'
+- package: github.com/disintegration/imaging
+  version: ^1.4.1
+- package: github.com/gorilla/websocket
+  version: ^1.2.0
+- package: github.com/knq/sysutil
+- package: github.com/mailru/easyjson
+- package: golang.org/x/image
+  subpackages:
+  - bmp
+  - tiff
