@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5ef6dc1_3223ff2e",
+        "filename": "appengine/findit/services/test_failure/test_swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-05T22:19:33Z",
+      "side": 1,
+      "message": "Will this do a .put to the analysis even if flaky_tests doesn\u0027t change between calls? Maybe this doesn\u0027t get called many times, but it is not clear from this CL alone that this approach doesn\u0027t do unnecessary put calls.",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 62
+      },
+      "revId": "0ec4080a372f7a89364f81e094944055f63f5a47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
