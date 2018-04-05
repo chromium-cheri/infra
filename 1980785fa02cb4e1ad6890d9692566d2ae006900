@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eaf7f69e_a1d370a4",
+        "filename": "bootstrap/bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-05T00:08:11Z",
+      "side": 1,
+      "message": "alternatively, i can add \u0027deps\u0027 to https://cs.chromium.org/chromium/infra/bootstrap/build_deps.py?q\u003dbuild_deps.py\u0026sq\u003dpackage:chromium\u0026dr\u003dC\u0026l\u003d175",
+      "revId": "1980785fa02cb4e1ad6890d9692566d2ae006900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
