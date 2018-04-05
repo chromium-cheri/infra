@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15ccc290_40a1ab5e",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-05T21:53:43Z",
+      "side": 1,
+      "message": "This will need a HTTP request, so we\u0027d better do other checkings first if they are cheaper.",
+      "range": {
+        "startLine": 145,
+        "startChar": 18,
+        "endLine": 145,
+        "endChar": 54
+      },
+      "revId": "333dc501bee25edd1d90b24e6f0b6e70833a18cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe8406a6_e9f75e89",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-05T21:53:43Z",
+      "side": 1,
+      "message": "hm, I didn\u0027t know that the old code do it this way...\n\nMind a bug for this refactoring to chanli@?\nchanli@: We should use Gitiles directly instead of Gerrit.",
+      "range": {
+        "startLine": 338,
+        "startChar": 2,
+        "endLine": 343,
+        "endChar": 68
+      },
+      "revId": "333dc501bee25edd1d90b24e6f0b6e70833a18cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
