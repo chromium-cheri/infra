@@ -18,15 +18,19 @@ import (
 
 	"golang.org/x/net/context"
 
-	"github.com/fedesog/webdriver"
+	"github.com/wirepair/gcd"
+	"github.com/wirepair/gcd/gcdapi"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
 )
 
 var (
-	chromedriverBin = flag.String("chromedriver", "", "location of chromedriver binary. Install from https://sites.google.com/a/chromium.org/chromedriver/downloads")
-	baseDir         = flag.String("base", "", "location of elements to test")
-	persist         = flag.Bool("persist", false, "keep server running")
+	chromeBin  = flag.String("chrome", "", "location of chrome binary")
+	userDir    = flag.String("dir", "/tmp/", "user directory")
+	debugPort  = flag.String("debug-port", "9222", "chrome debugger port")
+	baseDir    = flag.String("base", "", "location of elements to test")
+	persist    = flag.Bool("persist", false, "keep server running")
+	timeoutSec = flag.Int("timeout", 60, "timeout seconds")
 )
 
 const (
@@ -61,8 +65,8 @@ func main() {
 	ctx = gologger.StdConfig.Use(ctx)
 	logging.SetLevel(ctx, logging.Debug)
 
-	if *chromedriverBin == "" {
-		logging.Errorf(ctx, "chromedriver flag must be set")
+	if *chromeBin == "" {
+		logging.Errorf(ctx, "chrome flag must be set")
 		os.Exit(-1)
 	}
 
@@ -72,26 +76,6 @@ func main() {
 	// inherently flaky, so we should upstream a fix PR to this chromedriver lib.
 	rand.Seed(time.Now().UTC().UnixNano())
 	var err error
-	chromeDriver := webdriver.NewChromeDriver(*chromedriverBin)
-	for i := 0; i < maxPortAttempts; i++ {
-		chromeDriver.Port = rand.Intn(portRange) + portMin
-		err = chromeDriver.Start()
-		if err == nil {
-			break
-		}
-		logging.Errorf(ctx, "attempting to start chromedriver located at %q on port %d: %v", *chromedriverBin, chromeDriver.Port, err)
-	}
-	if err != nil {
-		logging.Errorf(ctx, "starting chromedriver located at %q: on port %d (last attempt): %v", *chromedriverBin, chromeDriver.Port, err)
-		os.Exit(-1)
-	}
-
-	desired := webdriver.Capabilities{"Platform": "Linux"}
-	session, err := chromeDriver.NewSession(desired, desired)
-	if err != nil {
-		logging.Errorf(ctx, "starting chromedriver session: %v", err)
-		os.Exit(-1)
-	}
 
 	http.HandleFunc("/wct-monkeypatch.js", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "./monkeypatch.js")
@@ -127,12 +111,7 @@ func main() {
 		}
 
 		if !*persist {
-			session.Delete()
-			chromeDriver.Stop()
-			doneCh <- true
-			if req.Failures > 0 {
-				os.Exit(-1)
-			}
+			doneCh <- req.Failures > 0
 		}
 	})
 
@@ -153,9 +132,37 @@ func main() {
 	addr := <-addrCh
 	testURL := fmt.Sprintf("http://%s/test/?wct=go", addr)
 
-	err = session.Url(testURL)
+	debugger := gcd.NewChromeDebugger()
+
+	// start process, specify a tmp profile path so we get a fresh profiled browser
+	// set port 9222 as the debug port
+	debugger.StartProcess(*chromeBin, *userDir, *debugPort)
+	defer debugger.ExitProcess() // exit when done
+
+	target, err := debugger.NewTab()
 	if err != nil {
-		logging.Errorf(ctx, "opening url for session: %v", err)
+		logging.Errorf(ctx, "error opening new tab: %s\n", err)
+		os.Exit(1)
 	}
-	<-doneCh
+
+	navigateParams := &gcdapi.PageNavigateParams{Url: testURL}
+	ret, _, _, err := target.Page.NavigateWithParams(navigateParams) // navigate
+	if err != nil {
+		logging.Errorf(ctx, "Error navigating: %s\n", err)
+		os.Exit(1)
+	}
+
+	logging.Infof(ctx, "ret: %#v\n", ret)
+	select {
+	case errors := <-doneCh:
+		if errors {
+			logging.Errorf(ctx, "FAILED\n")
+			os.Exit(1)
+		} else {
+			logging.Infof(ctx, "PASSED\n")
+		}
+	case <-time.After(time.Duration(*timeoutSec) * time.Second):
+		logging.Errorf(ctx, "TIMED OUT\n")
+		os.Exit(1)
+	}
 }
