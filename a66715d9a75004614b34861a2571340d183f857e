@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91429edd_f85ca1f7",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-05T22:57:50Z",
+      "side": 1,
+      "message": "The same patchset could have multiple CQ attempts: 1st one is dry-run, 2nd one is CQ run and lands the CL.\n\nWe could get rid of it from the \"group by\" and do an `COUNTIF(ca.committed) \u003e 0 as committed` here.",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 17
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba07d6df_7a6bc4bc",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-05T22:57:50Z",
+      "side": 1,
+      "message": "nit: try to order this by relevance",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 43
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9831f767_eb5180b0",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-05T22:57:50Z",
+      "side": 1,
+      "message": "nit: name this to builds?",
+      "range": {
+        "startLine": 73,
+        "startChar": 48,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "272c106c_69e4e1d7",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-05T22:57:50Z",
+      "side": 1,
+      "message": "nodir@: do we need to worry about same build ids in different buildbucket buckets? If so, how to join from cq_attempts to completed_builds safely?",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 24
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6099b791_9594977c",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-05T22:57:50Z",
+      "side": 1,
+      "message": "get rid of this, see my comment above.",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 14
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92c34008_2a5f0f0c",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-05T22:57:50Z",
+      "side": 1,
+      "message": "If the same step with different flaky tests is flaky in two builds here, how this will work if we try to join with test-results?\n\nbuild1: step1 (with patch)/test1 fail, step1 (without patch)/test1 pass # test1 is a flaky failure, thus the build is a failing build.\nbuild2: step1 (with patch)/test2 fail, step1 (without patch)/test2 pass # test1 is a flaky failure, thus the build is a failing build.\n\nFor a failing build, CQ itself will retry it in the same CQ attempt.",
+      "range": {
+        "startLine": 131,
+        "startChar": 9,
+        "endLine": 131,
+        "endChar": 41
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a8ccafe_8c67a017",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-05T22:57:50Z",
+      "side": 1,
+      "message": "Mind explaining how this works for the case below?\n\nbuild1: step1 (with patch)/test1 fail, step1 (without patch)/test1 pass # test1 is a flaky failure, thus the build is a failing build.\nbuild2: step1 (with patch)/test2 fail, step1 (without patch)/test2 fail # test1 is a consistent failure, thus the build is a passing build.",
+      "range": {
+        "startLine": 140,
+        "startChar": 9,
+        "endLine": 145,
+        "endChar": 65
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f250341_632ec906",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-05T22:57:50Z",
+      "side": 1,
+      "message": "nit: order",
+      "range": {
+        "startLine": 173,
+        "startChar": 3,
+        "endLine": 182,
+        "endChar": 34
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48fdb5bc_bac3edbe",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-05T22:57:50Z",
+      "side": 1,
+      "message": "Could we expand and group by test_name from this sub-query?",
+      "range": {
+        "startLine": 184,
+        "startChar": 24,
+        "endLine": 184,
+        "endChar": 33
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06ccaa78_e7bbd6c4",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-05T22:57:50Z",
+      "side": 1,
+      "message": "nit: start_time?\n\nwith attempt_ts, I thought it was the timestamp of CQ attempt.",
+      "range": {
+        "startLine": 185,
+        "startChar": 67,
+        "endLine": 185,
+        "endChar": 77
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd02d38a_18d17e55",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-05T22:57:50Z",
+      "side": 1,
+      "message": "Mind helping me understand how the new query address my last comment on patchset 6 (copied below)? I can\u0027t figure out by myself.\n\n\nassuming the following data, we would have the wrong results.\n\n----- steps_in_flaky_builds (1 row only) -----\nbuild_id1, normalized_step_name1, ......\n\n------ tr (many rows for multiple steps) -------\nbuild_id1, step1 with patch, test1, FFFF\nbuild_id1, step1 without patch, test1, P  # test1 is flaky\nbuild_id1, step2 with patch, test2, FFFF\nbuild_id1, step2 without patch, test2, FFFF  # test2 is consistent failure\n\n------- flaky_tests ------\nbuild_id1, step1 with patch, test1, FFFF\nbuild_id1, step2 with patch, test2, FFFF # This is unexpected.",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 44
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7541692_ff209301",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-05T22:57:50Z",
+      "side": 1,
+      "message": "Mind helping me understand how this would support Webkit layout tests?\n\nThe test results of Webkit layout tests are very complex.\nMore background here: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d822078",
+      "range": {
+        "startLine": 197,
+        "startChar": 34,
+        "endLine": 197,
+        "endChar": 51
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
