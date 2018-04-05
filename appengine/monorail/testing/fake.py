@@ -1403,7 +1403,7 @@ class IssueService(object):
       approval = tracker_bizobj.FindApprovalValueByID(
           approval_id, phase.approval_values)
       if approval:
-        return approval
+        return issue, approval
     raise exceptions.NoSuchIssueApprovalException()
 
   def UpdateIssueApprovalStatus(
