@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9da18637_d4ccb99f",
+        "filename": "go/deps.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-05T21:29:23Z",
+      "side": 1,
+      "message": "I don\u0027t think it is. I don\u0027t remember touching this but it looks like it may have been an automatic edit (see how it moved \"ssh/terminal\" from the package: line to the subpackages: section).  Regardless, I switched it back.",
+      "parentUuid": "d016cac2_9154d918",
+      "revId": "1a2dbc23c3c78ae02ba2b5a83abe0e0a91e64cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2bef915b_b6b799ce",
         "filename": "go/src/infra/tools/wct/wct.go",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-04-05T21:12:21Z",
       "side": 1,
       "message": "(Just so I understand) is this setting up a single-use channel that sends a value after a certain time period? Or does it test the time.After condition after receiving every message on the doneCh?",
+      "revId": "1a2dbc23c3c78ae02ba2b5a83abe0e0a91e64cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e20e9098_8aa7ad06",
+        "filename": "go/src/infra/tools/wct/wct.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-05T21:29:23Z",
+      "side": 1,
+      "message": "The former. See the example in https://golang.org/pkg/time/#After",
+      "parentUuid": "2bef915b_b6b799ce",
       "revId": "1a2dbc23c3c78ae02ba2b5a83abe0e0a91e64cad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
