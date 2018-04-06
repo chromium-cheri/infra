@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5f3b5ffa_7337d1f9",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-06T16:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78bb5276_8810194a",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93b73f13_9d2030f9",
         "filename": "appengine/monorail/static/js/framework/ga.js",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-04-06T16:21:33Z",
       "side": 1,
       "message": "\u003e including time spent by the user editing stuff\n\nIf this amount of time isn\u0027t something we can control, what value do we get out of measuring it?",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f57b98c6_f8948d79",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-06T16:38:01Z",
+      "side": 1,
+      "message": "If we do things to improve the server request time, but they end up increasing user time, that\u0027s not a net-win.",
+      "parentUuid": "93b73f13_9d2030f9",
       "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "36190ef3_dd30eed9",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-06T16:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9a19ab6_d35a7ad2",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd5b0edf_b0174bc3",
         "filename": "appengine/monorail/static/js/framework/ga.js",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aa7bc9e_cf538c93",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-06T16:38:01Z",
+      "side": 1,
+      "message": "They go to \"Uncaught JS errors\", tracked by https://cs.chromium.org/chromium/infra/appengine/monorail/framework/clientmon.py and reported at https://viceroy.corp.google.com/chrome_infra/Appengine/monorail_prod#_VG_C2TdutZ9",
+      "parentUuid": "dd5b0edf_b0174bc3",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "0ba1a14f_120ab148",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-06T16:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e78fa9a_b058bde1",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adfc59a0_e8a58c7f",
         "filename": "appengine/monorail/static/js/framework/ga.js",
         "patchSetId": 2
@@ -101,6 +191,24 @@
       "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8d88222_663f5043",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-06T16:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adfc59a0_e8a58c7f",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "004c0855_289b7e49",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-06T16:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "905850c2_842894b3",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3c466d7_8aef45ca",
         "filename": "appengine/monorail/templates/framework/master-footer.ezt",
         "patchSetId": 2
@@ -132,6 +258,24 @@
       "writtenOn": "2018-04-06T16:21:33Z",
       "side": 1,
       "message": "Remove indentation here to be consistent",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffe26ca8_d8510c4b",
+        "filename": "appengine/monorail/templates/framework/master-footer.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-06T16:38:01Z",
+      "side": 1,
+      "message": "Well, it\u0027s going to be inconsistent with either the \u003c/script\u003e above it or the \u003c/body\u003e below it :)\n\n[Done, though]",
+      "parentUuid": "d3c466d7_8aef45ca",
       "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "06196138_b407ef81",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-06T16:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "673d2bc0_bb2402aa",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e85d4eb_94a8ed1d",
         "filename": "appengine/monorail/templates/tracker/issue-entry-page.ezt",
         "patchSetId": 2
@@ -169,6 +331,24 @@
       "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a1d1071_d23604bf",
+        "filename": "appengine/monorail/templates/tracker/issue-entry-page.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-06T16:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e85d4eb_94a8ed1d",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
