@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "9e4a41c7_8e06f6e0",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-06T20:05:09Z",
+      "side": 1,
+      "message": "nit: in \"a.b.c as c\", the \"as c\" is unnecessary? Inconsistent with ca fields above.\nsame with builds.steps below",
+      "range": {
+        "startLine": 66,
+        "startChar": 25,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba07d6df_7a6bc4bc",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 9
@@ -41,6 +64,53 @@
         "startChar": 4,
         "endLine": 68,
         "endChar": 43
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b592de59_d9741462",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-06T20:05:09Z",
+      "side": 1,
+      "message": "the hierarchical order is: project, bucket, builder",
+      "parentUuid": "ba07d6df_7a6bc4bc",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 43
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6606d894_f5e532cf",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-06T20:05:09Z",
+      "side": 1,
+      "message": "maybe `builds.id` so that it is clear what this identifies, and to prevent accidentally using id of something else",
+      "range": {
+        "startLine": 71,
+        "startChar": 21,
+        "endLine": 71,
+        "endChar": 23
       },
       "revId": "a66715d9a75004614b34861a2571340d183f857e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -94,6 +164,30 @@
     },
     {
       "key": {
+        "uuid": "efac662e_38dfae8a",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-06T20:05:09Z",
+      "side": 1,
+      "message": "build ids are unique across buckets",
+      "parentUuid": "272c106c_69e4e1d7",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 24
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6099b791_9594977c",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 9
@@ -110,6 +204,29 @@
         "startChar": 4,
         "endLine": 88,
         "endChar": 14
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3c086dc_8204cd5a",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-06T20:05:09Z",
+      "side": 1,
+      "message": "nit: consider reordering to match hierarchical orders: cq_name, issue, patchset, project, bucket, builder",
+      "range": {
+        "startLine": 123,
+        "startChar": 5,
+        "endLine": 129,
+        "endChar": 22
       },
       "revId": "a66715d9a75004614b34861a2571340d183f857e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -180,6 +297,29 @@
         "startChar": 9,
         "endLine": 145,
         "endChar": 65
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e43cd18b_4962550a",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-06T20:05:09Z",
+      "side": 1,
+      "message": "there are two reads from pf.results, in L147 and L133 and both filter by status\u003dfailure.\n\u003d\u003e we\u0027ve computed everything else (which the majority) for nothing, I think.\nplease move the filter to the possible_flakes and rename results to failures or something",
+      "range": {
+        "startLine": 149,
+        "startChar": 7,
+        "endLine": 149,
+        "endChar": 44
       },
       "revId": "a66715d9a75004614b34861a2571340d183f857e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
