@@ -22,6 +22,30 @@
       "revId": "0b14992b3240d60fb9290c56608cbf8bb1a40e74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e97754c7_96076028",
+        "filename": "appengine/findit/waterfall/flake/finish_build_analysis_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-06T22:16:44Z",
+      "side": 1,
+      "message": "This updating needs to be in ReportAnalysisEventPipeline or the pipeline where we check whether the analysis is done.\n\nIf we add it here, the execution order is:\n1. instance of InitializeFlakeTryJobPipeline is created, not run yet.\n2. instance of UpdateFlakeBugPipeline is created, not run yet.\n3. this line of code is executed.\n4. instance of ReportAnalysisEventPipeline is created, not run yet.\n5. The three pipeline instances are returned to the pipeline framework.\n6. Pipeline framework runs the three pipeline instances in order as declared here.",
+      "parentUuid": "ebacf1f0_1437f707",
+      "range": {
+        "startLine": 234,
+        "startChar": 8,
+        "endLine": 234,
+        "endChar": 55
+      },
+      "revId": "0b14992b3240d60fb9290c56608cbf8bb1a40e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
