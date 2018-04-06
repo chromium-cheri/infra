@@ -105,10 +105,6 @@ Python: use
 How you instrument your code to add event logging depends on your needs, and
 there are a couple of options.
 
-_We strongly advise against using the raw Google Cloud APIs for BigQuery because
-they have some rough edges and failure modes that our chrome infra libs address
-for you._
-
 If you don’t need transactional integrity, and prefer a simpler configuration,
 use [bq.Uploader](https://godoc.org/go.chromium.org/luci/common/bq#Uploader)
 This should be your default choice if you’re just starting out.
