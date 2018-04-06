@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "4289a6d8_66df6fa9",
+        "filename": "appengine/predator/analysis/crash_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-06T16:37:44Z",
+      "side": 1,
+      "message": "nit: ReplacePath to DirectoryMove?",
+      "parentUuid": "e24aa88d_85ce538e",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "040beb597a7ad6a8aa988676d07a1a0efeb0cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab5e2716_cf06daae",
         "filename": "appengine/predator/analysis/crash_util.py",
         "patchSetId": 6
@@ -202,6 +226,30 @@
       "side": 1,
       "message": "I think this can be controlled under config? it is possible that we want to replace both \u0027a/b/prefix\u0027 and \u0027a/b/prefix_sub\u0027.",
       "parentUuid": "ab5e2716_cf06daae",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "040beb597a7ad6a8aa988676d07a1a0efeb0cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78d8de30_f2d7e0e9",
+        "filename": "appengine/predator/analysis/crash_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-06T16:37:44Z",
+      "side": 1,
+      "message": "If we want to move both a/b/prefix and a/b/prefix_sub, we do need two entries in the config. My question is: given a file a/b/prefix_sub/d.cpp, how we could ensure it won\u0027t match with a/b/prefix first?\n\nThis seems like a bug in the current implementation.",
+      "parentUuid": "16641ffd_2536dd29",
       "range": {
         "startLine": 35,
         "startChar": 6,
@@ -366,6 +414,30 @@
       "side": 1,
       "message": "then we return \u0027Abc\u0027, I think that is expected?",
       "parentUuid": "932a9a7e_0c631100",
+      "range": {
+        "startLine": 146,
+        "startChar": 12,
+        "endLine": 146,
+        "endChar": 58
+      },
+      "revId": "040beb597a7ad6a8aa988676d07a1a0efeb0cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f068c139_9e412b10",
+        "filename": "appengine/predator/analysis/crash_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-06T16:37:44Z",
+      "side": 1,
+      "message": "You may double check. But a comment here to explain this would be helpful.",
+      "parentUuid": "80091136_fb0fb485",
       "range": {
         "startLine": 146,
         "startChar": 12,
