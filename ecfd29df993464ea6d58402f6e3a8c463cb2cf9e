@@ -22,6 +22,30 @@
       "revId": "ecfd29df993464ea6d58402f6e3a8c463cb2cf9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e503f592_c5eaf467",
+        "filename": "appengine/chromium_build_stats/default/ninja_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2018-04-06T06:20:15Z",
+      "side": 0,
+      "message": "I think it is better to treat generator step and compile step separately.\nThose have different characteristic.",
+      "parentUuid": "6f0feba1_0ce5d525",
+      "range": {
+        "startLine": 336,
+        "startChar": 9,
+        "endLine": 336,
+        "endChar": 15
+      },
+      "revId": "ecfd29df993464ea6d58402f6e3a8c463cb2cf9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
