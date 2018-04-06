@@ -82,7 +82,7 @@ class Gerrit(codereview.CodeReview):
       )
     return 'No-Presubmit: true\nNo-Tree-Checks: true\nNo-Try: true\n'
 
-  def _GenerateRevertCLDescription(self, change_id, revert_reason):
+  def _GenerateRevertCLDescription(self, change_id, revert_reason, bug_id=None):
     original_cl_info = self.GetClDetails(change_id)
     original_cl_subject = original_cl_info.subject
     original_cl_change_id = original_cl_info.change_id
@@ -99,8 +99,12 @@ class Gerrit(codereview.CodeReview):
         self._GetRevisedCLDescription(original_cl_description))
     revert_cl_description += self._GetCQFlagsOrExplanation(
         original_cl_commit_timestamp)
-    # TODO(crbug.com/828476): Support custom bug id.
+
+    # Add the bug id from the culprit change, and append a custom bug id if
+    # it is provided.
     revert_cl_description += self._GetBugLine(original_cl_description)
+    if bug_id is not None:
+      revert_cl_description += ', {}'.format(bug_id)
     revert_cl_description += self._GetCQTryBotLine(original_cl_description)
     # Strips the break lines at the end of description to make sure no empty
     # lines between footers in this generated description and added footers by
