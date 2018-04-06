@@ -1,0 +1,92 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+<link rel="import" href="../bower_components/polymer/dom-if.html">
+
+<dom-module id="mono-flipper">
+  <template>
+    <style>
+      .pagination {
+        text-align: center;
+        display: flex;
+      }
+      .pagination div {
+        /* padding: 0.2em; */
+        /* background-color: #c9d8f3; */
+        flex: 1;
+      }
+    </style>
+
+    <div class="pagination">
+      <div>
+        <template is="dom-if" if="{{ prevUrl }}">
+          <a href="{{ prevUrl }}" title="Prev">&lsaquo; Prev</a>
+        </template>
+      </div>
+      <div>
+        <template is="dom-if" if="{{ showCounts }}">
+          {{ current }} of {{ totalCount }}
+        </template>
+      </div>
+      <div>
+        <template is="dom-if" if="{{ nextUrl }}">
+          <a href="{{ nextUrl }}" title="Next">Next &rsaquo;</a>
+        </template>
+      </div>
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    class MonoFlipper extends Polymer.Element {
+      static get is() { return 'mono-flipper'; }
+
+      static get properties() {
+        return {
+          current: {
+            type: Number,
+          },
+          totalCount: {
+            type: Number,
+          },
+          showCounts: {
+            type: Boolean,
+            value: false,
+          },
+          prevUrl: {
+            type: String,
+          },
+          nextUrl: {
+            type: String,
+          }
+        }
+      }
+
+      connectedCallback() {
+        super.connectedCallback()
+        this.fetchFlipperData()
+      }
+
+      async fetchFlipperData() {
+        const url = `detail/flipper${location.search}`;
+        const res = await fetch(url, {credentials: 'include'});
+        const rawDataStr = await res.text();
+        const data = JSON.parse(rawDataStr.substr(5)); // Strip XSSI prefix.
+        console.log(data)
+        // Add one since we display cardinal number in UI.
+        this.current = data.cur_index + 1;
+        this.totalCount = data.total_count;
+        if (data.prev_iid) {
+          // TODO(CL): Construct prev/next URL? Or send it down the wire?
+          this.prevUrl = `detail/previous${location.search}`;
+        }
+        if (data.next_iid) {
+          this.nextUrl = `detail/next${location.search}`;
+        }
+        if (this.current  && this.totalCount) {
+          this.showCounts = true;
+        }
+      }
+    }
+
+    customElements.define(MonoFlipper.is, MonoFlipper);
+  </script>
+</dom-module>

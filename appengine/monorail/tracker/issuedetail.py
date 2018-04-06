@@ -115,11 +115,14 @@ class IssueDetail(issuepeek.IssuePeek):
             mr.cnxn, hotlist_id)
       except features_svc.NoSuchHotlistException:
         pass
-      else:
-        if (features_bizobj.IssueIsInHotlist(hotlist, issue.issue_id) and
-            permissions.CanViewHotlist(mr.auth.effective_ids, hotlist)):
-          self.hotlist_id = hotlist_id
-          return _HotlistFlipper(mr, self.services, issue, hotlist)
+    # I think this never actually worked due to indentation...
+    '''
+    else:
+      if (features_bizobj.IssueIsInHotlist(hotlist, issue.issue_id) and
+          permissions.CanViewHotlist(mr.auth.effective_ids, hotlist)):
+        self.hotlist_id = hotlist_id
+        return _HotlistFlipper(mr, self.services, issue, hotlist)
+    '''
 
     # if not hotlist/hotlist_id return a _TrackerFlipper
     return _TrackerFlipper(mr, self.services, issue)
@@ -257,13 +260,32 @@ class IssueDetail(issuepeek.IssuePeek):
 
     # Check whether to allow attachments from the details page
     allow_attachments = tracker_helpers.IsUnderSoftAttachmentQuota(mr.project)
-    flipper = self._GetFlipper(mr, issue)
-    if flipper.is_hotlist_flipper:
-      mr.ComputeColSpec(flipper.hotlist)
+
+    # Validate hotlist_id for flipper
+    hotlist_id = mr.GetIntParam('hotlist_id', None)
+    hotlist = None
+    if hotlist_id:
+      try:
+        hotlist = self.services.features.GetHotlist(mr.cnxn, hotlist_id)
+      except features_svc.NoSuchHotlistException:
+        hotlist_id = None
+        hotlist = None
+    else:
+      hotlist_id = None
+      hotlist = None
+
+    if hotlist:
+      mr.ComputeColSpec(hotlist)
     else:
       mr.ComputeColSpec(config)
+
+    # TODO(CL): Do _ComputeBackToListURL work in redirect handler
+    # Or not... it doesn't look super expensive
+    # TODO(CL): pass in hotlist since we already have it, not hotlist_id
     back_to_list_url = _ComputeBackToListURL(
-        mr, issue, config, self.hotlist_id, self.services)
+        mr, issue, config, hotlist, self.services)
+
+
     restrict_to_known = config.restrict_to_known
     field_name_set = {fd.field_name.lower() for fd in config.field_defs
                       if not fd.is_deleted}  # TODO(jrobbins): restrictions
@@ -352,8 +374,8 @@ class IssueDetail(issuepeek.IssuePeek):
             len(comment_views), issue.star_count)),
         'link_rel_canonical': framework_helpers.FormatCanonicalURL(mr, ['id']),
 
-        'flipper': flipper,
-        'flipper_hotlist_id': self.hotlist_id,
+        'hotlist_id': hotlist_id,
+        'hotlist': hotlist,
         'cmnt_pagination': cmnt_pagination,
         'searchtip': 'You can jump to any issue by number',
         'starred': ezt.boolean(starred),
@@ -924,10 +946,16 @@ def _Redirect(
   mr.num = int(post_data['num'])
   mr.local_id = local_id
 
+
   # format a redirect url
-  next_id = post_data.get('next_id', '')
-  next_project = post_data.get('next_project', '')
-  hotlist_id = post_data.get('hotlist_id', None)
+  # next_id = post_data.get('next_id', '')
+  # next_project = post_data.get('next_project', '')
+  # hotlist_id = post_data.get('hotlist_id', None)
+
+  # TODO(CL): Do lazy-loading of values here
+  next_id = ''
+  next_project = ''
+  hotlist_id = None
   url = _ChooseNextPage(
       mr, local_id, config, moved_to_project_name_and_local_id,
       copied_to_project_name_and_local_id, after_issue_update, next_id,
@@ -936,10 +964,9 @@ def _Redirect(
   return url
 
 
-def _ComputeBackToListURL(mr, issue, config, hotlist_id, services):
+def _ComputeBackToListURL(mr, issue, config, hotlist, services):
   """Construct a URL to return the user to the place that they came from."""
-  if hotlist_id:
-    hotlist = services.features.GetHotlistByID(mr.cnxn, hotlist_id)
+  if hotlist:
     return hotlist_helpers.GetURLOfHotlist(mr.cnxn, hotlist, services.user)
   back_to_list_url = None
   if not tracker_constants.JUMP_RE.match(mr.query):
@@ -1110,147 +1137,6 @@ class SetStarForm(jsonfeed.JsonFeed):
     return {
         'starred': bool(mr.starred),
         }
-
-
-def _ShouldShowFlipper(mr, services):
-  """Return True if we should show the flipper."""
-
-  # Check if the user entered a specific issue ID of an existing issue.
-  if tracker_constants.JUMP_RE.match(mr.query):
-    return False
-
-  # Check if the user came directly to an issue without specifying any
-  # query or sort.  E.g., through crbug.com.  Generating the issue ref
-  # list can be too expensive in projects that have a large number of
-  # issues.  The all and open issues cans are broad queries, other
-  # canned queries should be narrow enough to not need this special
-  # treatment.
-  if (not mr.query and not mr.sort_spec and
-      mr.can in [tracker_constants.ALL_ISSUES_CAN,
-                 tracker_constants.OPEN_ISSUES_CAN]):
-    num_issues_in_project = services.issue.GetHighestLocalID(
-        mr.cnxn, mr.project_id)
-    if num_issues_in_project > settings.threshold_to_suppress_prev_next:
-      return False
-
-  return True
-
-
-class _Flipper(object):
-  """Helper class for user to flip among issues within a context."""
-
-  def __init__(self, services):
-    """Store info for issue flipper widget (prev & next navigation).
-
-    Args:
-      services: connections to backend services.
-    """
-    self.services = services
-    self.is_hotlist_flipper = False
-
-  def AssignFlipperValues(self, mr, prev_iid, cur_index, next_iid, total_count):
-    # pylint: disable=attribute-defined-outside-init
-    if cur_index is None or total_count == 1:
-      # The user probably edited the URL, or bookmarked an issue
-      # in a search context that no longer matches the issue.
-      self.show = ezt.boolean(False)
-    else:
-      self.show = True
-      self.current = cur_index + 1
-      self.total_count = total_count
-      self.next_id = None
-      self.next_project_name = None
-      self.prev_url = ''
-      self.next_url = ''
-      self.next_project = ''
-
-      if prev_iid:
-        prev_issue = self.services.issue.GetIssue(mr.cnxn, prev_iid)
-        prev_path = '/p/%s%s' % (prev_issue.project_name, urls.ISSUE_DETAIL)
-        self.prev_url = framework_helpers.FormatURL(
-            mr, prev_path, id=prev_issue.local_id)
-
-      if next_iid:
-        next_issue = self.services.issue.GetIssue(mr.cnxn, next_iid)
-        self.next_id = next_issue.local_id
-        self.next_project_name = next_issue.project_name
-        next_path = '/p/%s%s' % (next_issue.project_name, urls.ISSUE_DETAIL)
-        self.next_url = framework_helpers.FormatURL(
-            mr, next_path, id=next_issue.local_id)
-        self.next_project = next_issue.project_name
-
-  def DebugString(self):
-    """Return a string representation useful in debugging."""
-    if self.show:
-      return 'on %s of %s; prev_url:%s; next_url:%s' % (
-          self.current, self.total_count, self.prev_url, self.next_url)
-    else:
-      return 'invisible flipper(show=%s)' % self.show
-
-
-class _HotlistFlipper(_Flipper):
-  """Helper class for user to flip among issues within a hotlist."""
-
-  def __init__(self, mr, services, current_issue, hotlist):
-    """Store info for a hotlist's issue flipper widget (prev & next nav.)
-
-    Args:
-      mr: commonly used info parsed from the request.
-      services: connections to backend services.
-      current_issue: the currently viewed issue.
-      hotlist: the hotlist this flipper is flipping through.
-    """
-    super(_HotlistFlipper, self).__init__(services)
-    self.hotlist = hotlist
-    self.is_hotlist_flipper = True
-
-    issues_list = self.services.issue.GetIssues(
-        mr.cnxn,
-        [item.issue_id for item in self.hotlist.items])
-    project_ids = hotlist_helpers.GetAllProjectsOfIssues(
-        [issue for issue in issues_list])
-    config_list = hotlist_helpers.GetAllConfigsOfProjects(
-        mr.cnxn, project_ids, services)
-    harmonized_config = tracker_bizobj.HarmonizeConfigs(config_list)
-
-    (sorted_issues, _hotlist_issues_context,
-     _users) = hotlist_helpers.GetSortedHotlistIssues(
-         mr, self.hotlist.items, issues_list, harmonized_config,
-         services)
-
-    (prev_iid, cur_index,
-     next_iid) = features_bizobj.DetermineHotlistIssuePosition(
-         current_issue, [issue.issue_id for issue in sorted_issues])
-
-    logging.info('prev_iid, cur_index, next_iid is %r %r %r',
-                 prev_iid, cur_index, next_iid)
-
-    self.AssignFlipperValues(
-        mr, prev_iid, cur_index, next_iid, len(sorted_issues))
-
-
-class _TrackerFlipper(_Flipper):
-  """Helper class for user to flip among issues within a search result."""
-
-  def __init__(self, mr, services, issue):
-    """Store info for issue flipper widget (prev & next navigation).
-
-    Args:
-      mr: commonly used info parsed from the request.
-      services: connections to backend services.
-    """
-    super(_TrackerFlipper, self).__init__(services)
-    if not _ShouldShowFlipper(mr, services):
-      self.show = ezt.boolean(False)
-      return
-
-    with work_env.WorkEnv(mr, services) as we:
-      (prev_iid, cur_index, next_iid, total_count,
-       ) = we.FindIssuePositionInSearch(issue)
-      logging.info('prev_iid, cur_index, next_iid is %r %r %r',
-                   prev_iid, cur_index, next_iid)
-      self.AssignFlipperValues(
-          mr, prev_iid, cur_index, next_iid, total_count)
 
 
 class IssueCommentDeletion(servlet.Servlet):
