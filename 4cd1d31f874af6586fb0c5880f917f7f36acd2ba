@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40c9ec93_f1dcf834",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-04-06T22:51:48Z",
+      "side": 1,
+      "message": "Endpoints library dislikes unicode, apparently.",
+      "revId": "4cd1d31f874af6586fb0c5880f917f7f36acd2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
