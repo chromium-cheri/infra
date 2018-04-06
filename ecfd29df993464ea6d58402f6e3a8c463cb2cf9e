@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f0feba1_0ce5d525",
+        "filename": "appengine/chromium_build_stats/default/ninja_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2018-04-06T06:15:51Z",
+      "side": 0,
+      "message": "For \".mojom\", we returned \"mojo\" instead of \"mojom\". The new code does not.\nQ: Should we keep the behavior? or OK to change this behavior?",
+      "range": {
+        "startLine": 336,
+        "startChar": 9,
+        "endLine": 336,
+        "endChar": 15
+      },
+      "revId": "ecfd29df993464ea6d58402f6e3a8c463cb2cf9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
