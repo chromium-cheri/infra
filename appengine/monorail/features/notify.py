@@ -87,6 +87,18 @@ def PrepareAndSendIssueBlockingNotification(
   taskqueue.add(url=urls.NOTIFY_BLOCKING_CHANGE_TASK + '.do', params=params)
 
 
+def PrepareAndSendApprovalChangeNotifictaion(
+    issue_id, approval_id, hotsport, comment_id, send_email=True):
+  """"Create a task to follow up on an approval change."""
+
+  params = dict(
+      issue_id=issue_id, approval_id=approval_id, hostport=hostport,
+      comment_id=comment_id, send_email=int(send_email))
+
+  logging.info('adding approval notify task with params %r', params)
+  taskqueue.add(url=urls.NOTIFY_ISSUE_CHANGE_TASK + '.do', params=params)
+
+
 def SendIssueBulkChangeNotification(
     issue_ids, hostport, old_owner_ids, comment_text, commenter_id,
     amendments, send_email, users_by_id):
@@ -751,17 +763,38 @@ class NotifyApprovalChangeTask(notify_helpers.NotifyTaskBase):
     """
 
     issue_id = mr.GetPositiveIntParam('issue_id')
+    approval_id = mr.GetPositiveIntParam('approval_id')
+    comment_id = mr.GetPositiveIntParam('comment_id')
     hostport = mr.GetParam('hostport')
+
 
     params = dict(
         temporary='',
         hostport=hostport,
         issue_id=issue_id
         )
+    logging.info('approval change params are %r', params)
+
+    issue, approval_value = self.services.issue.GetIssueApproval(
+        mr.cnxn, issue_id, approval_id, use_cache=False)
+    comment = self.services.issue.GetCommentsByID(
+        self, cnxn, [comment_id], collections.defaultdict(int))
+
+
+
+
+    tasks = []
+    if send_email:
+      tasks = self._ApprovalMakeEmailTasks()
+
+    notified = notify_helpers.AddAllEmailTasks(tasks)
+
     return {
         'params': params,
         'notified': [],
         }
+
+  def _MakeApprovalEmailTasks(self, cnxn
 
 
 class OutboundEmailTask(jsonfeed.InternalTask):
