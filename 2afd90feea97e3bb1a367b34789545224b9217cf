@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "efb81122_c7f33a55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-06T18:26:07Z",
+      "side": 1,
+      "message": "d\u0027oh. it\u0027s go/monorail-workflow-metrics (missing k)",
+      "parentUuid": "194facd4_a1942323",
+      "range": {
+        "startLine": 9,
+        "startChar": 43,
+        "endLine": 9,
+        "endChar": 70
+      },
+      "revId": "2afd90feea97e3bb1a367b34789545224b9217cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c0dc150_2adc3089",
         "filename": "appengine/monorail/static/js/framework/ga.js",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7f7a9c84_f1a489ef",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-06T18:26:07Z",
+      "side": 1,
+      "message": "put them in quotes to make it more obvious",
+      "parentUuid": "0c0dc150_2adc3089",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "2afd90feea97e3bb1a367b34789545224b9217cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b548827_a1187baa",
         "filename": "appengine/monorail/static/js/framework/ga.js",
         "patchSetId": 3
@@ -59,6 +107,24 @@
       "writtenOn": "2018-04-06T17:41:42Z",
       "side": 1,
       "message": "This logs event starts, and logEnd logs event timings, but logEnd doesn\u0027t log event ends. That\u0027s on purpose?",
+      "revId": "2afd90feea97e3bb1a367b34789545224b9217cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aadcfc4_8fc452da",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-06T18:26:07Z",
+      "side": 1,
+      "message": "nope. Thanks for catching.",
+      "parentUuid": "0b548827_a1187baa",
       "revId": "2afd90feea97e3bb1a367b34789545224b9217cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
