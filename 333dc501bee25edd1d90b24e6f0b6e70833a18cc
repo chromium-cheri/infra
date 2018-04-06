@@ -93,6 +93,30 @@
       "revId": "333dc501bee25edd1d90b24e6f0b6e70833a18cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b32168c7_69780213",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-06T17:17:00Z",
+      "side": 1,
+      "message": "Added bug.",
+      "parentUuid": "bc4f560c_22a14451",
+      "range": {
+        "startLine": 338,
+        "startChar": 2,
+        "endLine": 343,
+        "endChar": 68
+      },
+      "revId": "333dc501bee25edd1d90b24e6f0b6e70833a18cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
