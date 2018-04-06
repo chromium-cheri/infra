@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eba2a33a_25c01d13",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-06T22:12:17Z",
+      "side": 1,
+      "message": "I though this was acceptable format for multiple bugs:\n\nBug: 1234, 4321",
+      "parentUuid": "bbed4ca5_831d0da4",
+      "range": {
+        "startLine": 107,
+        "startChar": 32,
+        "endLine": 107,
+        "endChar": 36
+      },
+      "revId": "00202f8ae161b207556c72fbd0ebdd8316d21c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e0e9de9_bd8d8cf9",
         "filename": "appengine/findit/services/gerrit.py",
         "patchSetId": 7
