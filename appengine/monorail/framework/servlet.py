@@ -150,7 +150,7 @@ class Servlet(webapp2.RequestHandler):
 
     logging.info('\n\n\nRequest handler: %r', self)
 
-    self.mr = monorailrequest.MonorailRequest()
+    self.mr = monorailrequest.MonorailRequest(self.services)
 
     self.ratelimiter.CheckStart(self.request)
     self.response.headers.add('Strict-Transport-Security',
