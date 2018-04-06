@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "194facd4_a1942323",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-06T17:41:42Z",
+      "side": 1,
+      "message": "go links in public messages are :(, and also this go link doesn\u0027t appear to actually exist.",
+      "range": {
+        "startLine": 9,
+        "startChar": 43,
+        "endLine": 9,
+        "endChar": 70
+      },
+      "revId": "2afd90feea97e3bb1a367b34789545224b9217cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c0dc150_2adc3089",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-06T17:41:42Z",
+      "side": 1,
+      "message": "This syntax is kinda confusing, since server-time as a bare word seems like it should be a float, but it\u0027s actually being used as a string/label, right?\n\nLike yeah, it\u0027s just documentation/pseudocode, but I was really confused about how indexing into something at 13985794.002 was going to be helpful :P",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "2afd90feea97e3bb1a367b34789545224b9217cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b548827_a1187baa",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-06T17:41:42Z",
+      "side": 1,
+      "message": "This logs event starts, and logEnd logs event timings, but logEnd doesn\u0027t log event ends. That\u0027s on purpose?",
+      "revId": "2afd90feea97e3bb1a367b34789545224b9217cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
