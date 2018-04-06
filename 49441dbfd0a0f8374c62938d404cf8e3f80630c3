@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8218f081_688739be",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-06T18:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba843eaa_f0b6a005",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 22
+      },
+      "revId": "49441dbfd0a0f8374c62938d404cf8e3f80630c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b936e204_d448c05e",
         "filename": "infra/services/lkgr_finder/__main__.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "469eebbd_34430bc5",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-06T18:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b936e204_d448c05e",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 9
+      },
+      "revId": "49441dbfd0a0f8374c62938d404cf8e3f80630c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76044e00_995b1082",
         "filename": "infra/services/lkgr_finder/__main__.py",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "49441dbfd0a0f8374c62938d404cf8e3f80630c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a119cf8d_a2007c57",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-04-06T18:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76044e00_995b1082",
+      "range": {
+        "startLine": 232,
+        "startChar": 14,
+        "endLine": 232,
+        "endChar": 54
+      },
+      "revId": "49441dbfd0a0f8374c62938d404cf8e3f80630c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
