@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78bb5276_8810194a",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-06T16:21:33Z",
+      "side": 1,
+      "message": "Looks like there\u0027s an extra space here",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93b73f13_9d2030f9",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-06T16:21:33Z",
+      "side": 1,
+      "message": "\u003e including time spent by the user editing stuff\n\nIf this amount of time isn\u0027t something we can control, what value do we get out of measuring it?",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9a19ab6_d35a7ad2",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-06T16:21:33Z",
+      "side": 1,
+      "message": "Since this doesn\u0027t change it could be `const startEvent`\n\n(Same for `let startedEvent` and `let startedEvtsStr` above)",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd5b0edf_b0174bc3",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-06T16:21:33Z",
+      "side": 1,
+      "message": "Do there errors go somewhere? Like Stackdriver?",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e78fa9a_b058bde1",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-06T16:21:33Z",
+      "side": 1,
+      "message": "This could be:\n\nthrow `logEnd called for event + label with no logStart: ${eventName}/${eventLabel}`;\n\n(Same comment for any of the lines in this file that concatenate strings)\n\n(In terms of browser compat, if we\u0027re ok shipping raw ES6 classes, then template strings have the same compat level (both of which are OK under ChOps browser support rules))",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adfc59a0_e8a58c7f",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-06T16:21:33Z",
+      "side": 1,
+      "message": "Might be slightly cleaner as:\n\nsessionStorage[`ClientLogger.${this.category}.started`]",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "905850c2_842894b3",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-06T16:21:33Z",
+      "side": 1,
+      "message": "It looks like this class is indented once?",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3c466d7_8aef45ca",
+        "filename": "appengine/monorail/templates/framework/master-footer.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-06T16:21:33Z",
+      "side": 1,
+      "message": "Remove indentation here to be consistent",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "673d2bc0_bb2402aa",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-06T16:21:33Z",
+      "side": 1,
+      "message": "In practice it wouldn\u0027t matter but for consistency I think this should use \u003d\u003d\u003d",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e85d4eb_94a8ed1d",
+        "filename": "appengine/monorail/templates/tracker/issue-entry-page.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-06T16:21:33Z",
+      "side": 1,
+      "message": "Same comment re: \u003d\u003d\u003d",
+      "revId": "b80ddc9c047ec4a4cde00c10a93e8629228de033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
