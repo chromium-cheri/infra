@@ -25,7 +25,7 @@ class SavedQueriesTest(unittest.TestCase):
 
   def testAssertBasePermission(self):
     """Only permit site admins and users viewing themselves."""
-    mr = monorailrequest.MonorailRequest()
+    mr = monorailrequest.MonorailRequest(self.services)
     mr.viewed_user_auth.user_id = 111L
     mr.auth.user_id = 222L
 
