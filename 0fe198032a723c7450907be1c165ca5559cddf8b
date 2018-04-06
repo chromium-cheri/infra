@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "869034e7_bec8e00c",
+        "filename": "appengine/findit/ui/elements/detection/flake-occurrence.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-06T16:20:59Z",
+      "side": 1,
+      "message": "nit picking: use a better name about what the content is? occurrence?",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "0fe198032a723c7450907be1c165ca5559cddf8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aab4602d_8fec8224",
+        "filename": "appengine/findit/ui/elements/detection/flake-occurrence.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-06T16:20:59Z",
+      "side": 1,
+      "message": "Add a TODO to make it use local time instead of UTC time like other UI page?",
+      "range": {
+        "startLine": 30,
+        "startChar": 16,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "0fe198032a723c7450907be1c165ca5559cddf8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b1f4f8_1a50bea3",
+        "filename": "appengine/findit/ui/elements/detection/flake-occurrence.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-06T16:20:59Z",
+      "side": 1,
+      "message": "nit: align",
+      "range": {
+        "startLine": 36,
+        "startChar": 12,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "0fe198032a723c7450907be1c165ca5559cddf8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5347eefa_e5e024d5",
+        "filename": "appengine/findit/ui/elements/detection/flake-occurrence.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-06T16:20:59Z",
+      "side": 1,
+      "message": "Make it a link to the build instead?\n\n+nodir what\u0027s the best way to construct a build url with the info above?",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "0fe198032a723c7450907be1c165ca5559cddf8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07c01b18_845c83c9",
+        "filename": "appengine/findit/ui/elements/detection/flake-occurrence.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-06T16:20:59Z",
+      "side": 1,
+      "message": "occurrence?",
+      "range": {
+        "startLine": 63,
+        "startChar": 10,
+        "endLine": 63,
+        "endChar": 14
+      },
+      "revId": "0fe198032a723c7450907be1c165ca5559cddf8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41596889_07742883",
+        "filename": "appengine/findit/ui/elements/detection/parent-flake.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-06T16:20:59Z",
+      "side": 1,
+      "message": "nit: flake or flaky-test?",
+      "range": {
+        "startLine": 5,
+        "startChar": 16,
+        "endLine": 5,
+        "endChar": 28
+      },
+      "revId": "0fe198032a723c7450907be1c165ca5559cddf8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8948ab77_1e9dee2c",
+        "filename": "appengine/findit/ui/elements/detection/parent-flake.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-06T16:20:59Z",
+      "side": 1,
+      "message": "nit: use a better name?",
+      "range": {
+        "startLine": 49,
+        "startChar": 10,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "0fe198032a723c7450907be1c165ca5559cddf8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
