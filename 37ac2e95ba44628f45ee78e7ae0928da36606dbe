@@ -22,6 +22,30 @@
       "revId": "37ac2e95ba44628f45ee78e7ae0928da36606dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d30fd06_8d5b6b80",
+        "filename": "doc/users/services/about_luci.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1180206
+      },
+      "writtenOn": "2018-04-06T00:58:26Z",
+      "side": 1,
+      "message": "Yup. Good catch. Fixed.",
+      "parentUuid": "d10c56da_f7776e72",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "37ac2e95ba44628f45ee78e7ae0928da36606dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
