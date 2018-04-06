@@ -1,0 +1,346 @@
+# Copyright 2018 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+"""This module is for wlt-related operations."""
+
+from collections import defaultdict
+from enum import Enum
+import re
+
+from libs.test_results.base_test_results import BaseTestResults
+
+
+class TEST_RESULT_TYPES(Enum):
+  PASS = 'PASS',
+  FAIL = 'FAIL',
+  SKIP = 'SKIP',
+  CRASH = 'CRASH',
+  TIMEOUT = 'TIMEOUT',
+  MISSING = 'MISSING',
+  LEAK = 'LEAK',
+  SLOW = 'SLOW',
+  TEXT = 'TEXT',
+  AUDIO = 'AUDIO',
+  IMAGE = 'IMAGE',
+  IMAGE_TEXT = 'IMAGE+TEXT',
+  REBASELINE = 'REBASELINE',
+  NEEDSREBASELINE = 'NEEDSREBASELINE',
+  NEEDSMANUALREBASELINE = 'NEEDSMANUALREBASELINE',
+  WONTFIX = 'WONTFIX'
+
+
+# PASSING_STATUSES, FAILING_STATUSES and skipping_statuses are copied from
+# https://cs.chromium.org/chromium/build/scripts/slave/recipe_modules
+# /test_utils/util.py
+PASSING_STATUSES = (
+    # PASS - The test ran as expected.
+    'PASS',
+    # SLOW - Layout test specific. The test is expected to take longer than
+    # normal to run.
+    'SLOW',
+    # REBASELINE, NEEDSREBASELINE, NEEDSMANUALREBASELINE - Layout test
+    # specific. The expected test result is out of date and will be ignored
+    # (any result other than a crash or timeout will be considered as
+    # passing).
+    'REBASELINE',
+    'NEEDSREBASELINE',
+    'NEEDSMANUALREBASELINE',
+    # WONTFIX - **Undocumented** - Test is failing and won't be fixed?
+    'WONTFIX',
+)
+
+FAILING_STATUSES = (
+    # FAIL - The test did not run as expected.
+    'FAIL',
+    # CRASH - The test runner crashed during the test.
+    'CRASH',
+    # TIMEOUT - The test hung (did not complete) and was aborted.
+    'TIMEOUT',
+    # MISSING - Layout test specific. The test completed but we could not
+    # find an expected baseline to compare against.
+    'MISSING',
+    # LEAK - Layout test specific. Memory leaks were detected during the
+    # test execution.
+    'LEAK',
+    # TEXT, AUDIO, IMAGE, IMAGE+TEXT - Layout test specific, deprecated.
+    # The test is expected to produce a failure for only some parts.
+    # Normally you will see "FAIL" instead.
+    'TEXT',
+    'AUDIO',
+    'IMAGE',
+    'IMAGE+TEXT',
+)
+
+SKIPPING_STATUSES = (
+    # SKIP - The test was not run.
+    'SKIP',)
+
+_BASE_FILE_PATH = 'third_party/WebKit/LayoutTests'
+
+_VIRTUAL_TEST_NAME_PATTERN = re.compile(r'^virtual\/.*$')
+
+
+class WebkitLayoutTestResults(BaseTestResults):
+
+  def __init__(self, raw_test_results_json):
+    super(WebkitLayoutTestResults, self).__init__(raw_test_results_json)
+    self.test_results_json = WebkitLayoutTestResults.FlattenTestResults(
+        raw_test_results_json)
+
+  def GetConsistentTestFailureLog(self):
+    """Returns an empty string.
+
+    There is no log for test failures in output.json.
+    TODO (crbug/806002): Get test failure log from other logs.
+    """
+    return ''
+
+  def DoesTestExist(self, test_name):
+    """Checks if can find the test name along the hierarchy.
+
+    Returns:
+      True if the test exists in test_results_json, False otherwise.
+    """
+    return self.test_results_json.get(test_name) is not None
+
+  def IsTestEnabled(self, test_name):
+    """Returns True if the test is enabled, False otherwise.
+
+    To determine if a test is enabled, check if the test is expected to SKIP.
+    """
+    test_result = self.test_results_json.get(test_name)
+    return test_result and test_result['expected'] == TEST_RESULT_TYPES.SKIP
+
+  def GetFailedTestsInformation(self):
+    """Parses the json data to get all reliable failures' information."""
+    if not self.test_results_json or not self.test_results_json.get('tests'):
+      return {}, {}
+
+    reliable_failed_tests = {}
+    for test_name, test_result in self.test_results_json['tests'].iteritems():
+      if (test_result.get('is_unexpected') and test_result.get('actual')):
+        actuals = test_result['actual'].split(' ')
+        if len(set(actuals)) == 1 and actuals[0] in FAILING_STATUSES:
+          # A relibale failure is found when all test results are the same
+          # and is a failing status.
+          reliable_failed_tests[test_name] = test_name
+    return {}, reliable_failed_tests
+
+  def IsTestResultUseful(self):
+    """Checks if the log contains useful information."""
+    return bool(
+        self.test_results_json and self.test_results_json.get('tests') and
+        self.test_results_json.get('num_failures_by_type'))
+
+  def GetTestsRunStatuses(self):
+    """Parses test results and gets accumulated test run statuses.
+
+      Args:
+      test_results_json (dict): A dict of all test results in the task.
+
+    Returns:
+      tests_statuses (dict): A dict of different statuses for each test.
+    """
+    tests_statuses = defaultdict(lambda: defaultdict(int))
+    if not self.test_results_json or not self.test_results_json.get('tests'):
+      return {}
+
+    for test_name, test_result in self.test_results_json['tests'].iteritems():
+      actuals = test_result['actual'].split(' ')
+      tests_statuses[test_name]['total_run'] += len(actuals)
+      for actual in actuals:
+        tests_statuses[test_name][actual] += 1
+    return tests_statuses
+
+  def GetTestLocation(self, test_name):
+    """Gets test location for a specific test.
+
+    Test file path is constructed from test_name based on some heuristic rule:
+     1. For test_name in the format like 'virtual/a/bb/ccc.html', file path
+       should be: 'third_party/WebKit/LayoutTests/bb/ccc.html'
+     2. For other test names, file path should like
+      'third_party/WebKit/LayoutTests/%s' % test_name
+
+    # TODO(crbug/806002): Handle below cases.
+    There are other cases which has NOT been covered:
+    1. Baseline files: for example, for a test a/bb/ccc.html, it's
+      possible to find a file like
+      'third_party/WebKit/LayoutTests/a/bb/ccc_expected.txt'. Such files should
+      also be considered as signals, but not covered right now.
+    2. Derived tests: for example, for a file named external/wpt/foo.any.js,
+      there will be two tests generated from it, external/wpt/foo.window.html
+      and external/wpt/foo.worker.html.
+
+    There will be no line number info for webkit_layout_tests because typically
+    a file is a test.
+
+    Note: Since the test location is gotten from heuristic, it will not be as
+    reliable as gtest (which is from test results log): file might not exist.
+
+    Returns:
+      (dict): A dict containing test location info.
+    """
+    base_test = test_name
+    if _VIRTUAL_TEST_NAME_PATTERN.match(test_name) and test_name.count('/') > 1:
+      base_test = test_name.split('/', 2)[-1]
+    return {
+        'line': None,
+        'file': '%s/%s' % (_BASE_FILE_PATH, base_test),
+    }, None
+
+  @staticmethod
+  def IsTestResultsInExpectedFormat(test_results_json):
+    """Checks if the log can be parsed by gtest.
+
+    Args:
+      test_results_json (dict): It should be in below format:
+     {
+      "tests": {
+        "mojom_tests": {
+          "parse": {
+            "ast_unittest": {
+              "ASTTest": {
+                "testNodeBase": {
+                  "expected": "PASS",
+                  "actual": "PASS",
+                  "artifacts": {
+                    "screenshot": ["screenshots/page.png"],
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "interrupted": false,
+      "path_delimiter": ".",
+      "version": 3,
+      "seconds_since_epoch": 1406662283.764424,
+      "num_failures_by_type": {
+        "FAIL": 0,
+        "PASS": 1
+      },
+      "artifact_types": {
+        "screenshot": "image/png"
+      }
+    }
+
+    """
+    return (isinstance(test_results_json, dict) and
+            isinstance(test_results_json.get('tests'), dict) and all(
+                isinstance(i, dict)
+                for i in test_results_json.get('tests').itervalues()))
+
+  @staticmethod
+  def GetPathDelimiter(test_results_json):
+    """Gets path delimiter, default to '/'."""
+    return test_results_json.get('path_delimiter') or '/'
+
+  @staticmethod
+  def FlattenTestResults(test_results_json):
+    """Flatten test_results_json['tests'] from a tree to a one level dict
+      and generate new format test_results_json."""
+    if not test_results_json or not test_results_json.get('tests'):
+      return test_results_json
+
+    sample_key = test_results_json['tests'].keys()[0]
+    path_delimiter = WebkitLayoutTestResults.GetPathDelimiter(test_results_json)
+    if path_delimiter in sample_key:
+      # This should not happen in raw data, assuming the test results log is
+      # already flattened.
+      return test_results_json
+
+    new_results = {}
+
+    # Checks if the sub_test_results_json is a leaf node.
+    # Checks if can find actual and expected keys in dict since they are
+    # required fields in per-test results.
+    def is_a_leaf(sub_test_results_json):
+      return (sub_test_results_json.get('actual') and
+              sub_test_results_json.get('expected'))
+
+    def flatten(tests, parent_key=''):
+      items = []
+      for k, v in tests.items():
+        new_key = parent_key + path_delimiter + k if parent_key else k
+        if isinstance(v, dict) and not is_a_leaf(v):
+          items.extend(flatten(v, new_key).items())
+        else:
+          items.append((new_key, v))
+      return dict(items)
+
+    for k, v in test_results_json.iteritems():
+      if k == 'tests':
+        new_results[k] = flatten(v)
+      else:
+        new_results[k] = v
+    return new_results
+
+  @staticmethod
+  def GetMergedTestResults(shard_results):
+    """Merges the shards into one and returns the flatten version.
+
+    Args:
+      shard_results (list): A list of dicts with individual shard results.
+
+    Returns:
+      A dict with
+       - all tests in shards
+       - constants across all shards
+       - accumulated values for some keys
+    """
+
+    if len(shard_results) == 1:
+      return WebkitLayoutTestResults.FlattenTestResults(shard_results[0])
+
+    merged_results = {}
+
+    def MergeAddable(key, merged_value, shard_value):
+      if (merged_value and type(merged_value) != type(shard_value)):
+        raise Exception('Different value types for key %s when merging '
+                        'json test results.' % key)
+      merged_value = shard_value + (merged_value or 0)
+      return merged_value
+
+    def MergeShards(shard_result):
+      matching = [
+          'builder_name', 'build_number', 'chromium_revision', 'path_delimiter'
+      ]
+
+      addable = [
+          'fixable', 'num_flaky', 'num_passes', 'num_regressions', 'skipped',
+          'skips', 'num_failures_by_type'
+      ]
+
+      for key, value in shard_result.iteritems():
+        if key == 'interrupted':
+          # If any shard is interrupted, mark the whole thing as interrupted.
+          merged_results[key] = bool(value + merged_results.get(key, False))
+        elif key in matching:
+          # These keys are constants which should be the same across all shards.
+          if merged_results.get(key) and merged_results[key] != value:
+            raise Exception('Different values for key %s when merging '
+                            'json test results.' % key)
+          merged_results[key] = value
+        elif key in addable:
+          # These keys are accumulated sums we want to add together.
+          if isinstance(value, dict):
+            merged_results[key] = merged_results.get(key) or {}
+            for sub_key, sub_value in value.iteritems():
+              merged_results[key][sub_key] = MergeAddable(
+                  key,
+                  merged_results.get(key, {}).get(sub_key), sub_value)
+          else:
+            merged_results[key] = MergeAddable(key, merged_results.get(key),
+                                               value)
+        elif key == 'tests':
+          merged_results[key] = merged_results.get(key) or {}
+          merged_results[key].update(value)
+        else:
+          # We should ignore other information.
+          continue
+
+    for shard_result in shard_results:
+      MergeShards(WebkitLayoutTestResults.FlattenTestResults(shard_result))
+
+    return merged_results
