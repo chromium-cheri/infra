@@ -99,6 +99,7 @@ USER_HOTLISTS_JSON = '/hosting/hotlists'
 ISSUE_APPROVAL = '/issues/approval'
 ISSUE_LIST = '/issues/list'
 ISSUE_DETAIL = '/issues/detail'
+ISSUE_DETAIL_FLIPPER = '/issues/detail/flipper'
 ISSUE_PEEK = '/issues/peek'  # not served, only used in issuepeek.py
 ISSUE_COMMENT_DELETION_JSON = '/issues/delComment'
 ISSUE_ATTACHMENT_DELETION_JSON = '/issues/delAttachment'

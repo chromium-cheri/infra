@@ -14,6 +14,7 @@ import settings
 from features import autolink
 from features import dateaction
 from features import banspammer
+from features import flipper
 from features import hotlistcreate
 from features import hotlistdetails
 from features import hotlistissues
@@ -232,6 +233,7 @@ class ServletRegistry(object):
         urls.ISSUE_LIST_CSV: issuelistcsv.IssueListCsv,
         urls.ISSUE_REINDEX: issuereindex.IssueReindex,
         urls.ISSUE_DETAIL: issuedetail.IssueDetail,
+        urls.ISSUE_DETAIL_FLIPPER: flipper.GetFlipperValues,
         urls.ISSUE_COMMENT_DELETION_JSON: issuedetail.IssueCommentDeletion,
         urls.ISSUE_ATTACHMENT_DELETION_JSON:
             issueattachment.IssueAttachmentDeletion,

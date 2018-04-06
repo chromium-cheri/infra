@@ -115,11 +115,14 @@ class IssueDetail(issuepeek.IssuePeek):
             mr.cnxn, hotlist_id)
       except features_svc.NoSuchHotlistException:
         pass
-      else:
-        if (features_bizobj.IssueIsInHotlist(hotlist, issue.issue_id) and
-            permissions.CanViewHotlist(mr.auth.effective_ids, hotlist)):
-          self.hotlist_id = hotlist_id
-          return _HotlistFlipper(mr, self.services, issue, hotlist)
+    # I think this never actually worked due to indentation...
+    '''
+    else:
+      if (features_bizobj.IssueIsInHotlist(hotlist, issue.issue_id) and
+          permissions.CanViewHotlist(mr.auth.effective_ids, hotlist)):
+        self.hotlist_id = hotlist_id
+        return _HotlistFlipper(mr, self.services, issue, hotlist)
+    '''
 
     # if not hotlist/hotlist_id return a _TrackerFlipper
     return _TrackerFlipper(mr, self.services, issue)
@@ -257,13 +260,37 @@ class IssueDetail(issuepeek.IssuePeek):
 
     # Check whether to allow attachments from the details page
     allow_attachments = tracker_helpers.IsUnderSoftAttachmentQuota(mr.project)
+
+
+    '''
     flipper = self._GetFlipper(mr, issue)
     if flipper.is_hotlist_flipper:
       mr.ComputeColSpec(flipper.hotlist)
     else:
       mr.ComputeColSpec(config)
+    '''
+    flipper = None
+
+
+    # Validate hotlist_id for flipper
+    hotlist_id = mr.GetIntParam('hotlist_id')
+    hotlist = None
+    if hotlist_id:
+      try:
+        hotlist = self.services.features.GetHotlist(
+            mr.cnxn, hotlist_id)
+      except features_svc.NoSuchHotlistException:
+        self.hotlist_id = None
+    else:
+      self.hotlist_id = None
+
+    # TODO(CL): Do _ComputeBackToListURL work in redirect handler
+    # Or not... it doesn't look super expensive
+    # TODO(CL): pass in hotlist since we already have it, not hotlist_id
     back_to_list_url = _ComputeBackToListURL(
-        mr, issue, config, self.hotlist_id, self.services)
+        mr, issue, config, hotlist, self.services)
+
+
     restrict_to_known = config.restrict_to_known
     field_name_set = {fd.field_name.lower() for fd in config.field_defs
                       if not fd.is_deleted}  # TODO(jrobbins): restrictions
@@ -924,10 +951,16 @@ def _Redirect(
   mr.num = int(post_data['num'])
   mr.local_id = local_id
 
+
   # format a redirect url
-  next_id = post_data.get('next_id', '')
-  next_project = post_data.get('next_project', '')
-  hotlist_id = post_data.get('hotlist_id', None)
+  # next_id = post_data.get('next_id', '')
+  # next_project = post_data.get('next_project', '')
+  # hotlist_id = post_data.get('hotlist_id', None)
+
+  # TODO(CL): Do lazy-loading of values here
+  next_id = ''
+  next_project = ''
+  hotlist_id = None
   url = _ChooseNextPage(
       mr, local_id, config, moved_to_project_name_and_local_id,
       copied_to_project_name_and_local_id, after_issue_update, next_id,
@@ -936,10 +969,9 @@ def _Redirect(
   return url
 
 
-def _ComputeBackToListURL(mr, issue, config, hotlist_id, services):
+def _ComputeBackToListURL(mr, issue, config, hotlist, services):
   """Construct a URL to return the user to the place that they came from."""
-  if hotlist_id:
-    hotlist = services.features.GetHotlistByID(mr.cnxn, hotlist_id)
+  if hotlist:
     return hotlist_helpers.GetURLOfHotlist(mr.cnxn, hotlist, services.user)
   back_to_list_url = None
   if not tracker_constants.JUMP_RE.match(mr.query):

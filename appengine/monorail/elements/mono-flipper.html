@@ -1,0 +1,33 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+
+<dom-module id="mono-flipper">
+  <template>
+    <div class="pagination">
+      <a href="TODO(CL) prev_url" title="Prev">&lsaquo; Prev</a>
+      {{ current }} of {{ totalCount }}
+      <a href="TODO(CL) next_url" title="Next">Next &rsaquo;</a>
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    class MonoFlipper extends Polymer.Element {
+      static get is() { return 'mono-flipper'; }
+
+      static get properties() {
+        return {
+          current: {
+            type: Number,
+            value: 0,
+          },
+          totalCount: {
+            type: Number,
+            value: 0,
+          },
+        }
+      }
+    }
+
+    customElements.define(MonoFlipper.is, MonoFlipper);
+  </script>
+</dom-module>
