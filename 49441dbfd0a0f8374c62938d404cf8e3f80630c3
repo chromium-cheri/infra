@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba843eaa_f0b6a005",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-06T17:17:40Z",
+      "side": 1,
+      "message": "collapse into single-line \"if args.read_from_file\"",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 22
+      },
+      "revId": "49441dbfd0a0f8374c62938d404cf8e3f80630c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b936e204_d448c05e",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-06T17:17:40Z",
+      "side": 1,
+      "message": "Instead of doing an if/else, just set this as the default value above the \"if read_from_file\".",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 9
+      },
+      "revId": "49441dbfd0a0f8374c62938d404cf8e3f80630c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76044e00_995b1082",
+        "filename": "infra/services/lkgr_finder/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-06T17:17:40Z",
+      "side": 1,
+      "message": "This could be \n\n  \u00270\u0027 * 40",
+      "range": {
+        "startLine": 232,
+        "startChar": 14,
+        "endLine": 232,
+        "endChar": 54
+      },
+      "revId": "49441dbfd0a0f8374c62938d404cf8e3f80630c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
