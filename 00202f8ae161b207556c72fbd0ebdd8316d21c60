@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbed4ca5_831d0da4",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-06T22:09:28Z",
+      "side": 1,
+      "message": "If we want to let Gerrit/CQ (don\u0027t know which one for sure) post a comment to the bug when the CL is landed, the format should be:\n\n-----------------------\nsome description\nBug: 1234\nsome description\n-----------------------\n\nYou may double check with agable@ offline",
+      "range": {
+        "startLine": 107,
+        "startChar": 32,
+        "endLine": 107,
+        "endChar": 36
+      },
+      "revId": "00202f8ae161b207556c72fbd0ebdd8316d21c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e0e9de9_bd8d8cf9",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-06T22:09:28Z",
+      "side": 1,
+      "message": "To keep consistent with current setup, it seems better to separate the step_name and test_name.\n\n\"browser_tests.suiteX.testA\" seems confusing too.",
+      "range": {
+        "startLine": 214,
+        "startChar": 22,
+        "endLine": 214,
+        "endChar": 45
+      },
+      "revId": "00202f8ae161b207556c72fbd0ebdd8316d21c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
