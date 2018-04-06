@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "89241733_b9810a66",
+        "filename": "appengine/predator/analysis/crash_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-04-06T18:30:28Z",
+      "side": 1,
+      "message": "it\u0027s not necessary to be a directory move, it just replace anything specified in the config.\n\nWe can even specify file rename for one file. Like \u0027a/b/AbcAbc.cpp\u0027 -\u003e \u0027a/b/abc_abc.cc\u0027",
+      "parentUuid": "4289a6d8_66df6fa9",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "040beb597a7ad6a8aa988676d07a1a0efeb0cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab5e2716_cf06daae",
         "filename": "appengine/predator/analysis/crash_util.py",
         "patchSetId": 6
@@ -262,6 +286,30 @@
     },
     {
       "key": {
+        "uuid": "0afd5636_0f5f2c94",
+        "filename": "appengine/predator/analysis/crash_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-04-06T18:30:28Z",
+      "side": 1,
+      "message": "In this case, we can specify\na/b/prefix/ or a/b/prefix_sub/ in the config. The instance will just do whatever mappings specified in the config.\nIf we want to replace both, then we set a/b/prefix in the config.",
+      "parentUuid": "78d8de30_f2d7e0e9",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "040beb597a7ad6a8aa988676d07a1a0efeb0cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "956f75bf_f4b7ee57",
         "filename": "appengine/predator/analysis/crash_util.py",
         "patchSetId": 6
@@ -282,6 +330,30 @@
       "revId": "040beb597a7ad6a8aa988676d07a1a0efeb0cfce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbb0ca5a_a460ff3f",
+        "filename": "appengine/predator/analysis/crash_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-04-06T18:30:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "956f75bf_f4b7ee57",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "revId": "040beb597a7ad6a8aa988676d07a1a0efeb0cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -438,6 +510,30 @@
       "side": 1,
       "message": "You may double check. But a comment here to explain this would be helpful.",
       "parentUuid": "80091136_fb0fb485",
+      "range": {
+        "startLine": 146,
+        "startChar": 12,
+        "endLine": 146,
+        "endChar": 58
+      },
+      "revId": "040beb597a7ad6a8aa988676d07a1a0efeb0cfce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5a6c7ca_ad07aa15",
+        "filename": "appengine/predator/analysis/crash_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-04-06T18:30:28Z",
+      "side": 1,
+      "message": "That is the expected behavior to me for UNDERSCORE_TO_CAPITAL, since we do need a capital to meet the definition :)\n\nAdded a comment.",
+      "parentUuid": "f068c139_9e412b10",
       "range": {
         "startLine": 146,
         "startChar": 12,
