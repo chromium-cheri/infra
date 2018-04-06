@@ -163,6 +163,30 @@
     },
     {
       "key": {
+        "uuid": "5cacf1db_4f5788e3",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-06T18:05:06Z",
+      "side": 1,
+      "message": "Correction: test2 is consistent failure.\n\n-----------The case you described for further discussion-----------\nbuild3: step1 (with patch)/test3 passing, step1 (without patch)/test3 failing  # this is a failing build",
+      "parentUuid": "7a8ccafe_8c67a017",
+      "range": {
+        "startLine": 140,
+        "startChar": 9,
+        "endLine": 145,
+        "endChar": 65
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f250341_632ec906",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 9
