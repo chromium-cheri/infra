@@ -34,6 +34,68 @@ var (
 	)
 )
 
+// Scheduler is the periodic task that
+//   - Determines the concrete ref for every audit configuration in RuleMap
+//   - Creates a new RepoState entry for any new refs
+//   - Schedules an audit task for each active ref in the appropriate queue
+func Scheduler(rc *router.Context) {
+	ctx, resp := rc.Context, rc.Writer
+	for configName, config := range RuleMap {
+		config, err := config.SetConcreteRef()
+		if err != nil {
+			logging.WithError(err).Errorf("Could not determine the concrete ref for %s due to %s", configName, err.Error())
+			//TODO increase a metric, and raise an alert if this happens thrice in an hour.
+			continue
+		}
+		state := RepoState{RepoURL: config.RepoURL()}
+		switch err := ds.Get(ctx, state); err {
+		case ds.ErrNoSuchEntity:
+			state.LastKnownCommit, err = config.GetStartingCommit(ctx)
+			if err != nil {
+				logging.WithError(err).Errorf("Could not determine first commit for ref %s due to %s", config.BranchName, err.Error())
+				//TODO increase a metric, and raise an alert if this happens thrice in an hour.
+				continue
+			}
+			state.ConfigName = configName
+			err := ds.Put(state)
+			if err != nil {
+				logging.WithError(err).Errorf("Could not save ref state for %s due to %s", configName, err.Error())
+				//TODO increase a metric, and raise an alert if this happens thrice in an hour.
+				continue
+			}
+		case nil:
+			break
+		default:
+			http.Error(resp, err.Error(), 500)
+			return
+		}
+		err = taskqueue.Add(ctx, "default",
+			&taskqueue.Task{
+				Method: "GET",
+				Path:   fmt.Sprintf("/_task/audit?ref=%s", url.QueryEscape(config.RepoURL())),
+			})
+		if err != nil {
+			logging.WithError(err).Errorf("Could not schedule audit for %s due to %s", config.RepoURL, err.Error())
+			//TODO increase a metric, and raise an alert if this happens thrice in an hour.
+			continue
+		}
+
+	}
+}
+
+// Audit is the main entry point for scanning the commits on a given ref and
+// auditing those that are relevant to the configuration.
+//
+// It takes as a parameter the url to the ref to audit, finds the state of the
+// ref in the datastore and locates the appropriate audit configuration in the
+// hardcoded RuleMap global.
+//
+// It then calls the CommitScanner, CommitAuditor and Notifier sub-handlers
+// in that order
+func Audit(rc *router.Context) {
+
+}
+
 // CommitScanner is a handler function that gets the list of new commits and
 // if they are eithered authored or committed by an account defined in RuleMap
 // (see rules.go), records details about them and schedules detailed audits.
@@ -49,14 +111,11 @@ func CommitScanner(rc *router.Context) {
 	// TODO(crbug.com/806108): Refactor these handlers to return errors if
 	// appropriate and handle them in a wrapper that logs errors and gives
 	// the corresponding http status code.
-	ctx, resp, req := rc.Context, rc.Writer, rc.Request
-	repo := req.FormValue("repo")
-	rev := ""
-	// Supported repositories are those present as keys in RuleMap.
-	// see rules_config.go.
-	cfg, hasConfig := RuleMap[repo]
-	if !hasConfig {
-		http.Error(resp, fmt.Sprintf("No audit rules defined for %s", repo), 400)
+	ctx, resp := rc.Context, rc.Writer
+
+	cfg, repo, err := loadConfig(rc)
+	if err != nil {
+		http.Error(resp, err.Error(), 400)
 		return
 	}
 	repoState := &RepoState{RepoURL: cfg.RepoURL()}

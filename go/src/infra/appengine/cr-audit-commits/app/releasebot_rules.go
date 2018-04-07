@@ -61,3 +61,19 @@ func onlyModifies(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *
 	td := resp.Log[0].TreeDiff
 	return len(td) == 1 && td[0].Type == git.Commit_TreeDiff_MODIFY && td[0].OldPath == fn && td[0].NewPath == fn, nil
 }
+
+// StableConfig is the skeleton of a function to get the ref, milestone and
+// starting commit dynamically.
+func StableConfig(cfg RepoConfig, ctx context.Context) (*RepoConfig, error) {
+	concreteConfig := cfg
+	// Here you would call chromiumdash and populate these with values parsed from
+	// its response.
+	//
+	// ------------------
+	// OMAHAPROXY||CHROMIUMDASH MAGIC
+	// ------------------
+	concreteConfig.BranchName = "refs/branch-heads/3325"
+	concreteConfig.Metadata = SetToken(ctx, "MilestoneNumber", "65", concreteConfig.Metadata)
+	concreteConfig.StartingCommit = "1593920eed56dee727e7f78ae5d206052e4ad7e0"
+	return &concreteConfig
+}

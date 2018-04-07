@@ -116,6 +116,8 @@ type RepoState struct {
 	LastKnownCommitTime    time.Time
 	LastRelevantCommit     string
 	LastRelevantCommitTime time.Time
+	Disabled               bool
+	ConfigName             string
 }
 
 // RelevantCommit points to a node in a linked list of commits that have
