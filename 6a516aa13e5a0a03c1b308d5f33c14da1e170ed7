@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16ec7c6f_bf5a4afd",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-07T00:25:53Z",
+      "side": 1,
+      "message": "Is this correct? Seems counterintuitive.",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 109,
+        "endChar": 77
+      },
+      "revId": "6a516aa13e5a0a03c1b308d5f33c14da1e170ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21421306_3b33cc4f",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-07T00:25:53Z",
+      "side": 1,
+      "message": "Could this be merged with GetFailedTestsInformation, or some common code factored out?",
+      "range": {
+        "startLine": 135,
+        "startChar": 6,
+        "endLine": 135,
+        "endChar": 25
+      },
+      "revId": "6a516aa13e5a0a03c1b308d5f33c14da1e170ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8066a9be_b47be8a5",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-07T00:25:53Z",
+      "side": 1,
+      "message": "Only this part is being validated, and even then the contents of each test are not validated. Do we really need this function?",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 24
+      },
+      "revId": "6a516aa13e5a0a03c1b308d5f33c14da1e170ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbeb2f7f_4d016ede",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-07T00:25:53Z",
+      "side": 1,
+      "message": "Is this check really necessary?",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 0
+      },
+      "revId": "6a516aa13e5a0a03c1b308d5f33c14da1e170ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abff1ac9_cea0dd32",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-07T00:25:53Z",
+      "side": 1,
+      "message": "nit: Why not make items a dict, and then instead of .extend use .update and instead of .append, just do items[new_key] \u003d v?",
+      "range": {
+        "startLine": 263,
+        "startChar": 6,
+        "endLine": 270,
+        "endChar": 24
+      },
+      "revId": "6a516aa13e5a0a03c1b308d5f33c14da1e170ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b669e8a_9e5f3703",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-07T00:25:53Z",
+      "side": 1,
+      "message": "why not this way?\n\nresult \u003d copy.deepcopy(test_results_json)\nif \u0027tests\u0027 in result:\n  result[\u0027tests\u0027] \u003d flatten(result[\u0027tests\u0027])\nreturn result",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 26
+      },
+      "revId": "6a516aa13e5a0a03c1b308d5f33c14da1e170ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb1b37ba_097ca56a",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-07T00:25:53Z",
+      "side": 1,
+      "message": "Could you comment on the expected types? Is the data expected to be json parsed? is there a problem if an int and a float try to be merged? Just comparing python types might not be exactly correct.\n\nHave you considered just returning (merged_value or 0) + shard_value and let python raise the exception? \n\nAlso note that (merged_value or 0) only works for numbers (not strings, dicts, tuples, etc)",
+      "range": {
+        "startLine": 299,
+        "startChar": 10,
+        "endLine": 299,
+        "endChar": 67
+      },
+      "revId": "6a516aa13e5a0a03c1b308d5f33c14da1e170ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dddaec2_4fdd6ba5",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-07T00:25:53Z",
+      "side": 1,
+      "message": "Maybe illustrate what is expected to happen here with a comment.",
+      "range": {
+        "startLine": 328,
+        "startChar": 11,
+        "endLine": 332,
+        "endChar": 70
+      },
+      "revId": "6a516aa13e5a0a03c1b308d5f33c14da1e170ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
