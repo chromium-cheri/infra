@@ -1,0 +1,31 @@
+// Copyright 2018 The Chromium Authors. All rights reserved.
+// Use of this source code is govered by a BSD-style
+// license that can be found in the LICENSE file or at
+// https://developers.google.com/open-source/licenses/bsd
+
+syntax = "proto3";
+
+package monorail;
+
+
+message UserRef {
+  // Fields that identify this issue.
+  uint64 user_id = 1;
+  string email = 2;  // may be obscured like "usern...@example.com".
+}
+
+
+message User {
+  // Fields that identify this issue.
+  uint64 user_id = 1;
+  string email = 2;  // may be obscured like "usern...@example.com".
+
+  // Mutable fields.
+  bool is_site_admin = 10;
+
+  // Fields that are computed or immutable after creation.
+  // Not set for users who never visited, and 0 for zero or one days ago.
+  uint32 visited_days_ago = 100;
+
+  // TODO(jrobbins): A bunch more fields...  
+}

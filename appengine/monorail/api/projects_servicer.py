@@ -5,6 +5,7 @@
 
 from api import monorail_servicer
 from api.api_proto import projects_pb2
+from api.api_proto import project_objects_pb2
 from api.api_proto import projects_prpc_pb2
 
 
@@ -26,8 +27,8 @@ class ProjectsServicer(monorail_servicer.MonorailServicer):
   def DoListProjects(self, _mc, _request):
     return projects_pb2.ListProjectsResponse(
         projects=[
-            projects_pb2.Project(name='One'),
-            projects_pb2.Project(name='Two')],
+            project_objects_pb2.Project(project_name='One'),
+            project_objects_pb2.Project(project_name='Two')],
         next_page_token='next...')
 
   def UpdateProjectConfiguredLabels(
