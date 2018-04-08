@@ -1,0 +1,31 @@
+// Copyright 2018 The Chromium Authors. All rights reserved.
+// Use of this source code is govered by a BSD-style
+// license that can be found in the LICENSE file or at
+// https://developers.google.com/open-source/licenses/bsd
+
+syntax = "proto3";
+
+// TODO(jrobbins): I would like to use monorail.prpc.v2, however
+// pRPC has a symbol lookup error.
+package monorail;
+
+import "api/api_proto/user_objects.proto";
+
+
+message Project {
+  string project_name = 1;
+  string summary = 2;
+  string description = 3;
+
+  // TODO(jrobbins): Add lots of fields.
+}
+
+// TODO(jrobbins): project memberships with UserRef messages.
+
+
+message Config {
+  string project_name = 1;
+
+  // TODO(jrobbins): Add lots of fields.
+}
+

@@ -1,0 +1,127 @@
+// Copyright 2018 The Chromium Authors. All rights reserved.
+// Use of this source code is govered by a BSD-style
+// license that can be found in the LICENSE file or at
+// https://developers.google.com/open-source/licenses/bsd
+
+syntax = "proto3";
+
+package monorail;
+
+import "api/api_proto/project_objects.proto";
+import "api/api_proto/user_objects.proto";
+
+
+message StatusRef {
+  string status = 1;
+  bool means_open = 2;
+  bool is_derived = 3;
+}
+
+
+message LabelRef {
+  string label = 1;
+  bool is_derived = 2;
+}
+
+
+message ComponentRef {
+  string path = 1;
+}
+
+
+message FieldValue {
+  string field = 1;
+  string value = 2;
+  bool is_derived = 3;
+}
+
+message FieldRef {
+  string field = 1;
+}
+
+
+message Issue {
+  // Fields that identify this issue.
+  string project_name = 1;
+  uint32 local_id = 2;
+
+  // Mutable fields.
+  string summary = 10;
+  StatusRef status = 11;
+  UserRef owner = 12;
+  repeated UserRef ccs = 13;
+  repeated LabelRef labels = 14;
+  repeated ComponentRef components = 15;
+  repeated IssueRef blocked_on_issues = 16;
+  repeated IssueRef blocking_issues = 17;
+  IssueRef merged_into_issue = 18;
+  repeated FieldValue field_values = 19;
+  // TODO(jrobbins): Phases and approvals.
+  
+  // Fields that are computed or immutable after creation.
+  UserRef reporter = 100;
+  fixed32 opened_timestamp = 101;
+  fixed32 closed_timestamp = 102;
+  fixed32 modified_timestamp = 103;
+  uint32 star_count = 104;
+  bool is_spam = 105;
+  bool is_deleted = 106;
+  uint32 attachment_count = 107;
+  // TODO(jrobbins): Process warnings and process errors.
+}
+
+
+message IssueRef {
+  string project_name = 1;
+  uint32 local_id = 2;
+  bool is_dangling = 3;
+}
+
+
+message Comment {
+  // Fields that identify this comment.
+  string project_name = 1;
+  uint32 local_id = 2;
+  uint32 sequence_num = 3;
+
+  // Fields that are computed or immutable after creation.
+  UserRef commenter = 100;
+  fixed32 timestamp = 101;
+  string content = 102;
+  string inbound_message = 103;
+  repeated Amendment amendments = 104;
+  repeated Attachment attachments = 105;
+  FieldRef approval = 106;
+  // If set, this comment is an issue description.
+  uint32 description_num = 107;
+  bool is_spam = 108;
+  bool is_deleted = 109;
+  // TODO(jrobbins): How do we tell the client which comments the user
+  // is allowed to undelete without exposing who deleted it?
+}
+
+
+message Amendment {
+  // This may be the name of a built-in or custom field.
+  string field_name = 100;
+  // This may be a new value that overwrote the old value, e.g., "Assigned",
+  // or it may be a space-separated list of changes, e.g., "Size-L -Size-S".
+  string new_or_delta_value = 101;
+  // old_value is only used when the user changes the summary.
+  string old_value = 102;
+}
+
+
+message Attachment {
+  // Fields that identify this attachment.
+  uint64 attachment_id = 1;
+
+  // Fields that are computed or immutable after creation.
+  string filename = 100;
+  uint64 size = 101;  // Size in bytes.
+  string content_type = 102;
+  bool is_deleted = 103;
+  string thumbnail_url = 104;
+  string view_url = 105;
+  string download_url = 106;
+}
