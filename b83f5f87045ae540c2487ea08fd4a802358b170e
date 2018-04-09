@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7e76397_21f73a1d",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-04-09T18:48:35Z",
+      "side": 1,
+      "message": "Nit: this enum doesn\u0027t seem to be very useful?",
+      "revId": "b83f5f87045ae540c2487ea08fd4a802358b170e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c5476db_a5c59ae5",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-04-09T18:48:35Z",
+      "side": 1,
+      "message": "This shouldn\u0027t exist in the results: WontFix is only used in TestExpectations and will appear as SKIP in the results.\n\nThe recipe module could be cleaned up a bit.",
+      "revId": "b83f5f87045ae540c2487ea08fd4a802358b170e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4fa375b_0a2e129a",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-04-09T18:48:35Z",
+      "side": 1,
+      "message": "This logic looks good to me. Unexpected passes are not considered as failures, which is consistent with the interpretation in other places.\n\nOne edge case (which I think wouldn\u0027t matter, but just in case):\n\n  expected: fail\n  actual: fail pass fail\n  is_unexpected: true\n\nThis result is actually unexpected because it passed once, so technically the you could say the semantics (and hence the counts) of failures and passes should be inverted. Would this affect the consumer of the signal? (I imagine not, because this edge case is always \"outright flaky\".)",
+      "revId": "b83f5f87045ae540c2487ea08fd4a802358b170e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
