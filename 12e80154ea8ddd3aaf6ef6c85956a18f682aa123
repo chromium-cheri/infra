@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94f00f11_7bcd5f5d",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-09T23:07:14Z",
+      "side": 1,
+      "message": "You may double check with robertocn@ on this.\n\nIt would be great if we could have the same for this one between consistent test failure and flaky test failure.",
+      "range": {
+        "startLine": 214,
+        "startChar": 10,
+        "endLine": 214,
+        "endChar": 25
+      },
+      "revId": "12e80154ea8ddd3aaf6ef6c85956a18f682aa123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
