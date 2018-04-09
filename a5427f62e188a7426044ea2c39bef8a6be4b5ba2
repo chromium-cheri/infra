@@ -1,0 +1,272 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d40383e_d40f649d",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-09T18:59:52Z",
+      "side": 1,
+      "message": "What\u0027s the ordering of messages in this file? Alphabetical? Top-level followed by referenced child messages? Smaller children working up to higher-level messages? Let\u0027s pick a standard (I\u0027d say alphabetical, since this is just a helper file for issues.proto) and stick to it everywhere.",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3987643d_3ac2a154",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-09T18:59:52Z",
+      "side": 1,
+      "message": "Should Issues have an optional Comments field, so that a single request can load everything for an issue detail page? Or are we expecting to always fire two RPCs, one for metadata and one for comments?",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80c70d33_4bcfd9a9",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-09T18:59:52Z",
+      "side": 1,
+      "message": "Although I appreciate the thought of separating the numbering into chunks based on what kind of field it is, this goes against proto best practices.\n\nAll the numbering in these protos should be consecutive, and there should be a comment above each message with \"// Next field ID: \u003chighest +1\u003e\", to help future contributors keep track of what numbers are free to use.",
+      "range": {
+        "startLine": 40,
+        "startChar": 21,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28acf3dc_5a0ae0c1",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-09T18:59:52Z",
+      "side": 1,
+      "message": "Since we want Refs to be something displayable, I\u0027d strongly consider including the Summary in an IssueRef.",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75c50815_1be4b60a",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-09T18:59:52Z",
+      "side": 1,
+      "message": "This is out of place here, but I\u0027m not sure how to do it better.\n\nIdeally, IssueRefs would just be the things that are subbed in for Issues when we don\u0027t want to send too much duplicate data, like UserRefs and ComponentRefs below. By having this here, we\u0027re saying that IssueRefs are *also* explicitly the things that represent blocking/blocked-on issues all the time.",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a101256_08084ff1",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-09T18:59:52Z",
+      "side": 1,
+      "message": "These fields are not immutable.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 24
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9018e038_293630f4",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-09T18:59:52Z",
+      "side": 1,
+      "message": "I think that APIv2 is the time to modernize how we do this. Let\u0027s ditch the idea of exposing these old untyped string-concatenation Amendments, and instead start exposing true IssueDeltas (esp since those should be computable from the Snapshot table now, right?).\n\nThis also raises the question of how we want to handle querying for and serving historical versions of changes (what were the metadata fields at the time it was filed?) but I think that should be handled in a separate design doc.",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98844a3c_ec72add0",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-09T18:59:52Z",
+      "side": 1,
+      "message": "I think we definitely should switch to a `start` or `offset` style paging, as long as we don\u0027t still have the possibility of getting killed by someone requesting the 10,000th page of results.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09799014_75646e84",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-09T18:59:52Z",
+      "side": 1,
+      "message": "What is the purpose of this RPC? Is it a historical holdover in APIv1 that we can ditch in v2?",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b523b599_08845235",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-09T18:59:52Z",
+      "side": 1,
+      "message": "Eventually, maybe, a DeduplicatedReferences proto containing full versions of all of the UserRef, ComponentRef, IssueRef, etc that were referenced mutliple times in the main response.\n\nOr, if Comments aren\u0027t optionally included in an Issue object, perhaps an optional Comments field for single-request fetching?",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aed503a_548eebf2",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-09T18:59:52Z",
+      "side": 1,
+      "message": "Right now, we\u0027re exposing the internal names of these fields. It\u0027s time to reconsider whether we want to do that. We could provide a cleaner API to our customers by saying that these are \n\n  string project \u003d 1;\n  uint32 number \u003d 2;\n\nfor example. Do we want to do so?",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c3b0707_637c0796",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-09T18:59:52Z",
+      "side": 1,
+      "message": "These aren\u0027t a delta, they\u0027re a new state. For this to be fully a delta, this should have status_old, status_new, owner_id_old, owner_id_new, and similar below for merged_into and summary.",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 23
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e588dc4_e99842f7",
+        "filename": "appengine/monorail/api/api_proto/user_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-09T18:59:52Z",
+      "side": 1,
+      "message": "This isn\u0027t an identifier field, it\u0027s an immutable field.",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85e65051_5b897816",
+        "filename": "appengine/monorail/api/api_proto/users.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-09T18:59:52Z",
+      "side": 1,
+      "message": "Also note in a comment that lookup by email is best-effort. If an email is provided, but the querying user doesn\u0027t have permission to see their unobscured email address, the lookup will fail.",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
