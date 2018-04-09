@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2d4899b7_1891beb7",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit_helpers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-09T18:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18fe0c23_a0b243f1",
+      "revId": "c9df3ebb9536a9b81d603a8ef8f79cc5f059943c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32044c37_33da931e",
         "filename": "go/src/infra/tricium/appengine/driver/rpc_trigger.go",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "c9df3ebb9536a9b81d603a8ef8f79cc5f059943c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f79fa99d_363d7f35",
+        "filename": "go/src/infra/tricium/appengine/driver/rpc_trigger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-09T18:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32044c37_33da931e",
+      "revId": "c9df3ebb9536a9b81d603a8ef8f79cc5f059943c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
