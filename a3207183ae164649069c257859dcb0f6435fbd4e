@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5aae36ae_b45620d8",
+        "filename": "appengine/monorail/templates/tracker/issue-description-update-form.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-09T16:53:08Z",
+      "side": 0,
+      "message": "Currently working on lazy-computing next_id and next_project in IssueDetail._Redirect",
+      "revId": "a3207183ae164649069c257859dcb0f6435fbd4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
