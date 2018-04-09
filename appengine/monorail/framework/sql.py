@@ -105,6 +105,8 @@ def RandomShardID():
   return random.randint(0, settings.num_logical_shards - 1)
 
 
+sql_cnxns = {}   # {MASTER_CNXN: cnxn, shard_id: cnxn, ...}
+
 class MonorailConnection(object):
   """Create and manage connections to the SQL servers.
 
@@ -114,7 +116,7 @@ class MonorailConnection(object):
   """
 
   def __init__(self):
-    self.sql_cnxns = {}   # {MASTER_CNXN: cnxn, shard_id: cnxn, ...}
+    self.sql_cnxns = sql_cnxns
 
   def GetMasterConnection(self):
     """Return a connection to the master SQL DB."""
@@ -123,6 +125,8 @@ class MonorailConnection(object):
           settings.db_instance, settings.db_database_name)
       logging.info(
           'created a master connection %r', self.sql_cnxns[MASTER_CNXN])
+    else:
+      logging.info('re-used existing sql_cnxn')
 
     return self.sql_cnxns[MASTER_CNXN]
 
@@ -214,6 +218,10 @@ class MonorailConnection(object):
 
   def Close(self):
     """Safely close any connections that are still open."""
+    if True:
+      logging.info('would have closed connections but nah.')
+      return
+
     for sql_cnxn in self.sql_cnxns.itervalues():
       try:
         sql_cnxn.close()
