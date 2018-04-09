@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6cc419cf_210a1d40",
+        "filename": "appengine/monorail/elements/mono-flipper.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-09T20:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "030bee54_48d2829e",
+      "revId": "d322bd41d20d90e9f66c78b7412dff49072d6613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4d69678_25bbb898",
         "filename": "appengine/monorail/elements/mono-flipper.html",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "d322bd41d20d90e9f66c78b7412dff49072d6613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89744fbb_8f4fe342",
+        "filename": "appengine/monorail/elements/mono-flipper.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-09T20:38:03Z",
+      "side": 1,
+      "message": "Thanks, done. That also reduces jank when the elements are inserted.",
+      "parentUuid": "c4d69678_25bbb898",
+      "revId": "d322bd41d20d90e9f66c78b7412dff49072d6613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
