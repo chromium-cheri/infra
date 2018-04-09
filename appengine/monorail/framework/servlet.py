@@ -64,7 +64,7 @@ NONCE_LENGTH = 32
 if not settings.unit_test_mode:
   import MySQLdb
 
-GC_COUNT = ts_mon.CumulativeDistributionMetric(
+GC_COUNT = ts_mon.NonCumulativeDistributionMetric(
     'monorail/servlet/gc_count',
     'Count of objects in each generation tracked by the GC',
     [ts_mon.IntegerField('generation')])
