@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c70ec218_ddbd8d31",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-09T17:10:25Z",
+      "side": 1,
+      "message": "double-check that .add() is the right method for a NonCumulative metric. I think it might be .set()?",
+      "range": {
+        "startLine": 166,
+        "startChar": 13,
+        "endLine": 166,
+        "endChar": 16
+      },
+      "revId": "68cf7b4825fc78f5f1ef563edcebf1e561abda85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41fec2f3_cda3cda2",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-09T17:10:25Z",
+      "side": 1,
+      "message": "If a single request triggers a gc which cleans some objects from all three generations, it will be triple-counted in a graph which is not doing a GroupBy operation. I think it\u0027s probably more useful to make this something like:\n\n  if (end_count0 \u003c count0) or (end_count1 \u003c count1) or (end_count2 \u003c count2):\n    GC_EVENT_REQUEST.increment()\n\nand leave the generation tracking to the other metric.",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 51
+      },
+      "revId": "68cf7b4825fc78f5f1ef563edcebf1e561abda85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
