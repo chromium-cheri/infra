@@ -87,6 +87,18 @@ def PrepareAndSendIssueBlockingNotification(
   taskqueue.add(url=urls.NOTIFY_BLOCKING_CHANGE_TASK + '.do', params=params)
 
 
+def PrepareAndSendApprovalChangeNotifictaion(
+    issue_id, approval_id, hotsport, comment_id, send_email=True):
+  """"Create a task to follow up on an approval change."""
+
+  params = dict(
+      issue_id=issue_id, approval_id=approval_id, hostport=hostport,
+      comment_id=comment_id, send_email=int(send_email))
+
+  logging.info('adding approval notify task with params %r', params)
+  taskqueue.add(url=urls.NOTIFY_ISSUE_CHANGE_TASK + '.do', params=params)
+
+
 def SendIssueBulkChangeNotification(
     issue_ids, hostport, old_owner_ids, comment_text, commenter_id,
     amendments, send_email, users_by_id):
@@ -733,7 +745,9 @@ class NotifyBulkChangeTask(notify_helpers.NotifyTaskBase):
 
     return subject, body
 
-
+# For now, this class will not be used to send approval comment notifications
+# TODO(jojwang): monorail:3588, it might make sense for this class to handle
+# sending comment notifications for approval custom_subfield changes.
 class NotifyApprovalChangeTask(notify_helpers.NotifyTaskBase):
   """JSON servlet that notifies appropriate users after an approval change."""
 
@@ -750,18 +764,83 @@ class NotifyApprovalChangeTask(notify_helpers.NotifyTaskBase):
       The main goal is the side-effect of sending emails.
     """
 
+    send_email = bool(mr.GetIntParam('send_email'))
     issue_id = mr.GetPositiveIntParam('issue_id')
+    approval_id = mr.GetPositiveIntParam('approval_id')
+    comment_id = mr.GetPositiveIntParam('comment_id')
     hostport = mr.GetParam('hostport')
+
 
     params = dict(
         temporary='',
         hostport=hostport,
         issue_id=issue_id
         )
+    logging.info('approval change params are %r', params)
+
+    issue, approval_value = self.services.issue.GetIssueApproval(
+        mr.cnxn, issue_id, approval_id, use_cache=False)
+    project = self.services.project.GetProject(mr.cnxn, issue.project_id)
+
+    # TODO(jojwang): monorail:3588, currently one approver/status change
+    # creates one comment with one amendment and no content. If this changes,
+    # this will have to be redone.
+    try:
+      comment = self.services.issue.GetCommentsByID(
+          mr.cnxn, [comment_id], collections.defaultdict(int))[0]
+    except IndexError:
+      raise exceptions.NoSuchCommentException()
+
+    # TODO(jojwang): monorail:3263, Extract an issue's custom user fields,
+    # 'TL' and 'PM' and add them to to the users_by_id list.
+    users_by_id = framework_views.MakeAllUserViews(
+        mr.cnxn, self.services.user, [issue.owner_id], approval_value.approver_ids,
+        tracker_bizobj.UsersInvolvedInComment(comment))
+
+
+    tasks = []
+    if send_email:
+      tasks = self._MakeApprovalEmailTasks(
+          mr.cnxn, hostport, issue, project, approval_value, comment, users_by_id)
+
+    notified = notify_helpers.AddAllEmailTasks(tasks)
+
     return {
         'params': params,
         'notified': [],
         }
+
+  def _MakeApprovalEmailTasks(
+      self, cnxn, hostport, issue, project, approval_value, comment, users_by_id):
+    """Formulate emails to be sent."""
+
+    # TODO(jojwang): monorail:3588, get approval_url
+    approval_url = ''
+
+    # TODO(jojwang): monorail:3588, currently one approver/status change
+    # creates one comment with one amendment and no content. If this changes,
+    # this will have to be redone.
+    try:
+      amendment = comment.amendments[0]
+    except IndexError:
+      raise exceptions.NoSuchAmendmentException()
+
+    autolinker = autolink.Autolink()
+    email_data = {
+        'amendment': tracker_views.AmendmentView(
+            amendment, users_by_id, project.project_name),
+        'approval_url': approval_url,
+        }
+
+    email_body = self.email_template.GetResponse(email_data)
+    commenter_view = users_by_id[comment.user_id]
+
+    email_tasks = notify_helpers.MakeBulletedEmailWorkItems(
+        [], issue, email_body, email_body, project, hostport, commenter_view,
+        approval_url)
+
+    return email_tasks
+
 
 
 class OutboundEmailTask(jsonfeed.InternalTask):
