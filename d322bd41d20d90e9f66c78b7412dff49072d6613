@@ -69,6 +69,63 @@
       "revId": "d322bd41d20d90e9f66c78b7412dff49072d6613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72939af9_00aee565",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-09T20:43:57Z",
+      "side": 1,
+      "message": "Still TODO?",
+      "revId": "d322bd41d20d90e9f66c78b7412dff49072d6613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52f1e759_c1942a60",
+        "filename": "appengine/monorail/tracker/issueflipper.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-09T20:43:57Z",
+      "side": 1,
+      "message": "2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "d322bd41d20d90e9f66c78b7412dff49072d6613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "178f1dee_cf565145",
+        "filename": "appengine/monorail/tracker/issueflipper.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-09T20:43:57Z",
+      "side": 1,
+      "message": "For user handling user requests use jsonfeed.JsonFeed instead. Internal tasks are for things like cron jobs.",
+      "revId": "d322bd41d20d90e9f66c78b7412dff49072d6613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
