@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "030bee54_48d2829e",
+        "filename": "appengine/monorail/elements/mono-flipper.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-04-09T17:23:11Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think there\u0027s any two-way binding here, so here and below I think we might want to use [[]] rather than {{}}.\nIn this case the behavior isn\u0027t changed, but I think it\u0027s worth it to use [[]] just to help with readability.",
+      "revId": "d322bd41d20d90e9f66c78b7412dff49072d6613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4d69678_25bbb898",
+        "filename": "appengine/monorail/elements/mono-flipper.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-04-09T17:23:11Z",
+      "side": 1,
+      "message": "Optional: you could consider using CSS for hiding/showing elements instead of dom-if, as dom-if is more expensive.\n\neg. at the three if statements you have at line 67-63, you could do classList.add(\u0027hidden\u0027)/.remove(\u0027hidden\u0027) on the elements containing the links.",
+      "revId": "d322bd41d20d90e9f66c78b7412dff49072d6613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
