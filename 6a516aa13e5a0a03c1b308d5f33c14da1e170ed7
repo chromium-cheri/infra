@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dba41c51_5317816c",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-09T18:21:24Z",
+      "side": 1,
+      "message": "Ah, it\u0027s incorrect... Thank you for catching this.",
+      "parentUuid": "16ec7c6f_bf5a4afd",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 109,
+        "endChar": 77
+      },
+      "revId": "6a516aa13e5a0a03c1b308d5f33c14da1e170ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21421306_3b33cc4f",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-07T00:25:53Z",
       "side": 1,
       "message": "Could this be merged with GetFailedTestsInformation, or some common code factored out?",
+      "range": {
+        "startLine": 135,
+        "startChar": 6,
+        "endLine": 135,
+        "endChar": 25
+      },
+      "revId": "6a516aa13e5a0a03c1b308d5f33c14da1e170ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5892f66d_2a70598b",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-09T18:21:24Z",
+      "side": 1,
+      "message": "This function and GetFailedTestsInformation are different, since this function is to summarize test results and prepare for the result to store in WfSwarmingTask.",
+      "parentUuid": "21421306_3b33cc4f",
       "range": {
         "startLine": 135,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3dd486d7_dd250d77",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-09T18:21:24Z",
+      "side": 1,
+      "message": "We need this function to check if this parser can be used.\n\nI flattened the dict to check more thoroughly. WDYT?",
+      "parentUuid": "8066a9be_b47be8a5",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 24
+      },
+      "revId": "6a516aa13e5a0a03c1b308d5f33c14da1e170ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fbeb2f7f_4d016ede",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2018-04-07T00:25:53Z",
       "side": 1,
       "message": "Is this check really necessary?",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 0
+      },
+      "revId": "6a516aa13e5a0a03c1b308d5f33c14da1e170ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35a66bb5_97d61e11",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-09T18:21:24Z",
+      "side": 1,
+      "message": "I\u0027m thinking with this check we can handle the case where the result is already flattened. WDYT?",
+      "parentUuid": "fbeb2f7f_4d016ede",
       "range": {
         "startLine": 245,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "955ccbe8_f6548319",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-09T18:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abff1ac9_cea0dd32",
+      "range": {
+        "startLine": 263,
+        "startChar": 6,
+        "endLine": 270,
+        "endChar": 24
+      },
+      "revId": "6a516aa13e5a0a03c1b308d5f33c14da1e170ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b669e8a_9e5f3703",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 1
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "e216ba5b_64e74ce4",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-09T18:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b669e8a_9e5f3703",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 26
+      },
+      "revId": "6a516aa13e5a0a03c1b308d5f33c14da1e170ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb1b37ba_097ca56a",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 1
@@ -151,6 +295,30 @@
       "writtenOn": "2018-04-07T00:25:53Z",
       "side": 1,
       "message": "Could you comment on the expected types? Is the data expected to be json parsed? is there a problem if an int and a float try to be merged? Just comparing python types might not be exactly correct.\n\nHave you considered just returning (merged_value or 0) + shard_value and let python raise the exception? \n\nAlso note that (merged_value or 0) only works for numbers (not strings, dicts, tuples, etc)",
+      "range": {
+        "startLine": 299,
+        "startChar": 10,
+        "endLine": 299,
+        "endChar": 67
+      },
+      "revId": "6a516aa13e5a0a03c1b308d5f33c14da1e170ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b82895ba_a9b609fa",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-09T18:21:24Z",
+      "side": 1,
+      "message": "When we call this function, it\u0027s expected to add 2 numbers (same type). I modified my code a bit. PTAL",
+      "parentUuid": "fb1b37ba_097ca56a",
       "range": {
         "startLine": 299,
         "startChar": 10,
@@ -183,6 +351,30 @@
       "revId": "6a516aa13e5a0a03c1b308d5f33c14da1e170ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ecec5b9_264da4d7",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-09T18:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dddaec2_4fdd6ba5",
+      "range": {
+        "startLine": 328,
+        "startChar": 11,
+        "endLine": 332,
+        "endChar": 70
+      },
+      "revId": "6a516aa13e5a0a03c1b308d5f33c14da1e170ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
