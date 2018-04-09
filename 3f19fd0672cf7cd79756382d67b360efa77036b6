@@ -16,6 +16,24 @@
       "revId": "3f19fd0672cf7cd79756382d67b360efa77036b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cac795e4_48725ed1",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-09T17:36:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae3ef223_7d59ea7d",
+      "revId": "3f19fd0672cf7cd79756382d67b360efa77036b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
