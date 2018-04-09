@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "af109851_67854b94",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-09T22:03:30Z",
+      "side": 1,
+      "message": "Still TODO (we don\u0027t have next_id or next_project at this point, so I\u0027m going to pass current_issue_id through the form and compute next_id and next_project here)",
+      "parentUuid": "72939af9_00aee565",
+      "revId": "d322bd41d20d90e9f66c78b7412dff49072d6613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52f1e759_c1942a60",
         "filename": "appengine/monorail/tracker/issueflipper.py",
         "patchSetId": 6
@@ -112,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "dcad52ef_cc8d22f8",
+        "filename": "appengine/monorail/tracker/issueflipper.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-09T22:03:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52f1e759_c1942a60",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "d322bd41d20d90e9f66c78b7412dff49072d6613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "178f1dee_cf565145",
         "filename": "appengine/monorail/tracker/issueflipper.py",
         "patchSetId": 6
@@ -126,6 +168,24 @@
       "revId": "d322bd41d20d90e9f66c78b7412dff49072d6613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d5cd1df_672bcc07",
+        "filename": "appengine/monorail/tracker/issueflipper.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-09T22:03:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "178f1dee_cf565145",
+      "revId": "d322bd41d20d90e9f66c78b7412dff49072d6613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
