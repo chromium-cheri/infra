@@ -16,6 +16,23 @@
       "revId": "1659394a81f7f2ca8e5ea035caf2316c0f8ace36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33ef2a6a_5ff85e00",
+        "filename": "appengine/monorail/elements/mono-flipper.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T21:40:57Z",
+      "side": 1,
+      "message": "I think the file naming convention that Tiff is suggesting is to use mr- for everything.  Having a prefix makes sense to me because it is nice to see immediately which elements are our code and what is from some library.  And, \"mr\" is shorter.  Also, it seems like a common practice to have a directory for each element, So, this file should be elements/mr-flipper/mr-flipper.html with dom-module id\u003d\"mr-flipper\".",
+      "revId": "1659394a81f7f2ca8e5ea035caf2316c0f8ace36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

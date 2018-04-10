@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dee1c394_5eede9b3",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T21:40:57Z",
+      "side": 1,
+      "message": "If you do this every time, then all the work avoided by lazy loading gets done synchronously every time the user submits a comment.   Regardless of this CL, we should only compute next_issue if the user actually wants to advance to the next issue.  You could just leave these next_id and next_project as None if after_issue_update is not NEXT_IN_LIST.",
+      "revId": "0a5a19b82147baa900d8df1e18ac8fc4c5852b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66b35e80_1ec3e8d6",
+        "filename": "appengine/monorail/tracker/issueflipper.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T21:40:57Z",
+      "side": 1,
+      "message": "This would be more easily testable if it returned the URL string.  The caller could call redirect().",
+      "revId": "0a5a19b82147baa900d8df1e18ac8fc4c5852b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f37ae2c_2ceb34a1",
+        "filename": "appengine/monorail/tracker/issueflipper.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T21:40:57Z",
+      "side": 1,
+      "message": "If we have next_iid and prev_iid, why not make them into URLs and pass them to the client to use for the \"Next\" and \"Prev\" links without a redirect?   Oh, is it because they can be more accurate if they are computed at a later time after any other changes that other users make?",
+      "revId": "0a5a19b82147baa900d8df1e18ac8fc4c5852b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
