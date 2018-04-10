@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "96901f94_973ef7bf",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T20:37:07Z",
+      "side": 1,
+      "message": "The solution works under the assumption that \"(with patch)\" is always a suffix. However, it is not always true, example: \"angle_end2end_tests on Intel GPU on Windows (with patch) on Windows-10\".\n\nYou may try an equivalent version of below on BQ side.\nI will also share the PLX query offline.\n--------------------\nselect\n  *\nfrom\n  chrome_infra.completed_steps\nwhere\n  step_name like \u0027% (with patch) %\u0027  and\n  step_name not like \u0027test_pre_run%\u0027 and\n  step_name not like \u0027test_post_run%\u0027 and\n  step_name not like \u0027Upload %\u0027 and\n  step_name not like \u0027[trigger]%\u0027\nlimit 10;",
+      "parentUuid": "b1c29616_b73296d0",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 63
+      },
+      "revId": "f41db0ad9e8d6770883e835ec68860756ad76ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed7325f1_8c324dc8",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 16

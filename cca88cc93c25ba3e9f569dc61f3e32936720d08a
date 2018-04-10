@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15118d1c_ec04bd94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T20:37:07Z",
+      "side": 1,
+      "message": "nit picking: it is still not quite clear about whether \"test step (without patch)\" is included or excluded. (at least it feels that way to me :))",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "cca88cc93c25ba3e9f569dc61f3e32936720d08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b875337_dd66ed29",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T20:37:07Z",
+      "side": 1,
+      "message": "nit picking: same order as above.",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 33
+      },
+      "revId": "cca88cc93c25ba3e9f569dc61f3e32936720d08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c24c883b_37930066",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T20:37:07Z",
+      "side": 1,
+      "message": "nit picking: same order as above to be consistent in the whole query.",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 39
+      },
+      "revId": "cca88cc93c25ba3e9f569dc61f3e32936720d08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42703bf9_4e86fe69",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T20:37:07Z",
+      "side": 1,
+      "message": "need updating. To my best knowledge, I don\u0027t think such case exists (passing with patch but failing without patch).",
+      "range": {
+        "startLine": 113,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 41
+      },
+      "revId": "cca88cc93c25ba3e9f569dc61f3e32936720d08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6315a66_4c4b6f5b",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T20:37:07Z",
+      "side": 1,
+      "message": "here, we assume that \"without patch\" and \"with patch\" could appear in anywhere of the step name, especially it could be in the middle of the step name like \"... (with patch) ...\". I did see such cases before.\nHowever, during joining with test-results, we do concat instead which can\u0027t restore the original full step name.\n\nSee comment below.",
+      "range": {
+        "startLine": 129,
+        "startChar": 9,
+        "endLine": 131,
+        "endChar": 106
+      },
+      "revId": "cca88cc93c25ba3e9f569dc61f3e32936720d08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0bdf2e6_dfbf1432",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T20:37:07Z",
+      "side": 1,
+      "message": "With the normalized step name (striping out with/without patch), how Findit could kick off the analysis for a detected flaky test here?\n\nCurrently, Findit needs the original step name as of on the build UI. How we could adapt that for the normalized step name?",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 21
+      },
+      "revId": "cca88cc93c25ba3e9f569dc61f3e32936720d08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15441941_612792a0",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T20:37:07Z",
+      "side": 1,
+      "message": "Moving the to INNER JOIN condition might make the query run faster, because filtering here is after the join is done I guess.",
+      "range": {
+        "startLine": 183,
+        "startChar": 6,
+        "endLine": 183,
+        "endChar": 39
+      },
+      "revId": "cca88cc93c25ba3e9f569dc61f3e32936720d08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "121e583c_60d4ce89",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T20:37:07Z",
+      "side": 1,
+      "message": "see my comment above regarding step name string manipulation.",
+      "range": {
+        "startLine": 185,
+        "startChar": 10,
+        "endLine": 185,
+        "endChar": 48
+      },
+      "revId": "cca88cc93c25ba3e9f569dc61f3e32936720d08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "055da373_fedc1c72",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T20:37:07Z",
+      "side": 1,
+      "message": "As of for non-webkit layout tests, I think we could do \"!\u003d \u0027PASS\u0027\" directly.",
+      "range": {
+        "startLine": 188,
+        "startChar": 36,
+        "endLine": 188,
+        "endChar": 53
+      },
+      "revId": "cca88cc93c25ba3e9f569dc61f3e32936720d08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
