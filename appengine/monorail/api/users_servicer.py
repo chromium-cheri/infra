@@ -5,7 +5,9 @@
 
 from api import monorail_servicer
 from api.api_proto import users_pb2
+from api.api_proto import user_objects_pb2
 from api.api_proto import users_prpc_pb2
+from framework import framework_helpers
 
 
 class UsersServicer(monorail_servicer.MonorailServicer):
@@ -29,9 +31,9 @@ class UsersServicer(monorail_servicer.MonorailServicer):
 
     # Use work_env to safely operate on business objects.
     email = request.email
-    hashed_email = hash(request.email)
+    hashed_email = framework_helpers.MurmurHash3_x86_32(request.email)
 
     # Return a response proto.
-    return users_pb2.User(
+    return user_objects_pb2.User(
         email=email,
-        id=hashed_email)
+        user_id=hashed_email)
