@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "84738438_8963bd75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T22:27:46Z",
+      "side": 1,
+      "message": "This one is not addressed.",
+      "parentUuid": "15118d1c_ec04bd94",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "cca88cc93c25ba3e9f569dc61f3e32936720d08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b875337_dd66ed29",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 17

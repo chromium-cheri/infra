@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae99d85b_390feae4",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T22:27:46Z",
+      "side": 1,
+      "message": "double check: this function will filter out those NULL and return a single valid step name?",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 18
+      },
+      "revId": "436ffc5fe3b2542a3e2e18efa703b55ba06b7557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "684c77b1_8512eaaa",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T22:27:46Z",
+      "side": 1,
+      "message": "These steps won\u0027t have a matching step as of \"without patch\", so we could ignore them as they will be filtered out by line#142 below.",
+      "range": {
+        "startLine": 134,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 44
+      },
+      "revId": "436ffc5fe3b2542a3e2e18efa703b55ba06b7557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92c5937c_542a3671",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T22:27:46Z",
+      "side": 1,
+      "message": "As we have the original step name, this one seems not useful now.",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 21
+      },
+      "revId": "436ffc5fe3b2542a3e2e18efa703b55ba06b7557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2954301_0170b3ed",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T22:27:46Z",
+      "side": 1,
+      "message": "Not sure about the execution order, but putting it first seems more reasonable as the checking here only involves one table while the one above involves two tables.",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 41
+      },
+      "revId": "436ffc5fe3b2542a3e2e18efa703b55ba06b7557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f03fe8ad_ea0a3b95",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T22:27:46Z",
+      "side": 1,
+      "message": "Could move to the ON condition above too I believe.\nThe best for performance is to move to the query of flaky_steps, but here is fine too.",
+      "range": {
+        "startLine": 183,
+        "startChar": 6,
+        "endLine": 185,
+        "endChar": 40
+      },
+      "revId": "436ffc5fe3b2542a3e2e18efa703b55ba06b7557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdd00568_9723013e",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T22:27:46Z",
+      "side": 1,
+      "message": "Could be moved to the INNER JOIN condition above. Same reason as the move of ARRAY_LENGTH(fs.step_map).",
+      "range": {
+        "startLine": 186,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 50
+      },
+      "revId": "436ffc5fe3b2542a3e2e18efa703b55ba06b7557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
