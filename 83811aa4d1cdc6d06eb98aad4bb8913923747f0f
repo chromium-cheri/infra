@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7b151a69_0b27a123",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-10T03:18:00Z",
+      "side": 1,
+      "message": "As it turns out, starting form upper bound - 500 only works when the upper bound is known. This works well during flake analysis in the lookback, as we know the triggering build number and that can be used as the upper bound. However when the upper bound is unknown as well, 500 may be too small, and using a hard-coded value may not be correct. \n\nFor example, commit_position_util.py also has a function to map commit positions to revisions that relies on step_util.GetValidBoundingBuilds, which do not have upper bound build number available, and this function is designed to work outside the context of flake analysis. Thus the 500 figure will quickly return a build that is much too recent as the lower bound. Furthermore this number is always growing so this function will only work for a short time even if 500, 5000, etc are used.",
+      "parentUuid": "52a5992b_4af0b20c",
+      "range": {
+        "startLine": 9,
+        "startChar": 53,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "83811aa4d1cdc6d06eb98aad4bb8913923747f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f010aec9_6bb92f1e",
         "filename": "appengine/findit/services/test/step_util_test.py",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-26T20:48:48Z",
       "side": 1,
       "message": "You mentioned assert_called_with today in meeting, you could do that here?",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "83811aa4d1cdc6d06eb98aad4bb8913923747f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23c27619_061efb14",
+        "filename": "appengine/findit/services/test/step_util_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-10T03:18:00Z",
+      "side": 1,
+      "message": "Hm this may be tricky to do actually, as the function will get called a bunch of times. Not sure it\u0027s possible to validate each call and the order in which it receives the calls (which seems kinda overkill at this point)",
+      "parentUuid": "f010aec9_6bb92f1e",
       "range": {
         "startLine": 48,
         "startChar": 12,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "dc752583_34fa34d8",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-10T03:18:00Z",
+      "side": 1,
+      "message": "Doesn\u0027t fit",
+      "parentUuid": "57e12b29_8e85675a",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "83811aa4d1cdc6d06eb98aad4bb8913923747f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8db241a3_759c1ab0",
         "filename": "appengine/findit/waterfall/build_util.py",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "66931efa_858704a4",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-10T03:18:00Z",
+      "side": 1,
+      "message": "Swapped it out for a concrete upper bound",
+      "parentUuid": "8db241a3_759c1ab0",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "83811aa4d1cdc6d06eb98aad4bb8913923747f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c607830_6c3403af",
         "filename": "appengine/findit/waterfall/test/build_util_test.py",
         "patchSetId": 4
@@ -108,6 +204,24 @@
       "revId": "83811aa4d1cdc6d06eb98aad4bb8913923747f0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f3060da_6bd53737",
+        "filename": "appengine/findit/waterfall/test/build_util_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-10T03:18:00Z",
+      "side": 1,
+      "message": "Good idea",
+      "parentUuid": "0c607830_6c3403af",
+      "revId": "83811aa4d1cdc6d06eb98aad4bb8913923747f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
