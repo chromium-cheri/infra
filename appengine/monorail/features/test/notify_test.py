@@ -350,12 +350,34 @@ class NotifyTaskHandleRequestTest(unittest.TestCase):
     self.assertEquals(1, len(result['notified']))
 
   def testNotifyApprovalChangeTask_Normal(self):
-    # TODO(jojwang) monorail:3588, finish this integration test
-    # when HandleRequest is finished.
+    approval_fd = tracker_bizobj.MakeFieldDef(
+        3, 12345, 'SecurityApproval', tracker_pb2.FieldTypes.APPROVAL_TYPE, None,
+        '', False, False, False, None, None, '', False, '', '',
+        tracker_pb2.NotifyTriggers.NEVER, 'no_action', 'Approval for Security',
+        False)
+    ad_3 = tracker_pb2.ApprovalDef(approval_id=3)
+    canary_phase = tracker_pb2.Phase(
+        name='Canary', phase_id=1, rank=1,
+        approval_values=[tracker_pb2.ApprovalValue(approval_id=3)])
+    approval_issue = MakeTestIssue(
+        project_id=12345, local_id=2, owner_id=2, reporter_id=1,
+        is_spam=True)
+    approval_issue.phases = [canary_phase]
+    self.services.issue.TestAddIssue(approval_issue)
+
+    amend = tracker_bizobj.MakeApprovalStatusAmendment(tracker_pb2.ApprovalStatus.APPROVED)
+    comment = tracker_pb2.IssueComment(
+        project_id=12345, user_id=1, issue_id=approval_issue.issue_id, amendments=[amend])
+    self.services.issue.TestAddComment(comment, approval_issue.local_id)
+
     task = notify.NotifyApprovalChangeTask(
         request=None, response=None, services=self.services)
-    params ={
-        'issue_id': 12345001,
+    params = {
+        'send_email': 1,
+        'issue_id': approval_issue.issue_id,
+        'approval_id': ad_3.approval_id,
+        'comment_id': comment.id,
+
     }
     mr = testing_helpers.MakeMonorailRequest(
         user_info={'user_id': 1},
