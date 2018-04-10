@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "ec69cf81_97351885",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-10T21:52:12Z",
+      "side": 1,
+      "message": "The function I\u0027m referring to is \nhttps://chromium.googlesource.com/infra/infra/+/master/appengine/findit/services/flake_failure/commit_position_util.py#16\n\nThis is designed to be independent of build numbers of any sort, and should not need to know. It is actually designed to be a general commit position -\u003e revision converter and can function outside of flake analysis as well. Passing in a build number here would destroy that abstraction of builds and should be kept confined to the build_util/step_util level.",
+      "parentUuid": "233c6245_4d184188",
+      "range": {
+        "startLine": 9,
+        "startChar": 53,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "83811aa4d1cdc6d06eb98aad4bb8913923747f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f010aec9_6bb92f1e",
         "filename": "appengine/findit/services/test/step_util_test.py",
         "patchSetId": 4
