@@ -49,6 +49,7 @@ class HotlistsJsonFeed(jsonfeed.JsonFeed):
       recently_visited_hotlists, _ = self.services.features.GetHotlistsByID(
           mr.cnxn, [hid for hid in recently_visited_hids])
 
+    # TODO(CL): Figure out why this is breaking now
     hotlists_dict = {
         'ownerof': [(h.name, hotlist_helpers.GetURLOfHotlist(
             mr.cnxn, h, self.services.user)) for

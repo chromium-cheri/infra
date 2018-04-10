@@ -93,6 +93,7 @@ from tracker import issuedetail
 from tracker import issueentry
 from tracker import issueentryafterlogin
 from tracker import issueexport
+from tracker import issueflipper
 from tracker import issueimport
 from tracker import issuelist
 from tracker import issuelistcsv
@@ -233,6 +234,9 @@ class ServletRegistry(object):
         urls.ISSUE_LIST_CSV: issuelistcsv.IssueListCsv,
         urls.ISSUE_REINDEX: issuereindex.IssueReindex,
         urls.ISSUE_DETAIL: issuedetail.IssueDetail,
+        urls.ISSUE_DETAIL_FLIPPER_NEXT: issueflipper.FlipperNext,
+        urls.ISSUE_DETAIL_FLIPPER_PREV: issueflipper.FlipperPrev,
+        urls.ISSUE_DETAIL_FLIPPER_INDEX: issueflipper.FlipperIndex,
         urls.ISSUE_COMMENT_DELETION_JSON: issuedetail.IssueCommentDeletion,
         urls.ISSUE_ATTACHMENT_DELETION_JSON:
             issueattachment.IssueAttachmentDeletion,
