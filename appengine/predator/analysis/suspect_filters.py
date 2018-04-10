@@ -38,14 +38,18 @@ class FilterLessLikelySuspects(SuspectFilter):
 
   Note, the pass-in ``suspects`` must have their confidence computed.
   """
-  def __init__(self, probability_ratio):
+  def __init__(self, probability_ratio, lower_threshold=0.01):
     if probability_ratio < 0:
       raise ValueError('Probability ratio should be non-negative.')
 
     self.ratio = math.log(
         float(probability_ratio)) if probability_ratio > 0 else -float('inf')
+    self.lower_threshold = lower_threshold
 
   def __call__(self, suspects):
+    if len(suspects) == 1:
+      return suspects if suspects[0].confidence > self.lower_threshold else []
+
     confidences = [suspect.confidence for suspect in suspects]
     max_score = max(confidences)
     min_score = max(min(confidences), 0.0)
