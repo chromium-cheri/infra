@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02f0f8f4_dd9b295d",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T20:56:24Z",
+      "side": 1,
+      "message": "When you get to this TODO: Rather than look these up by field name, it would be better to iterate over all user-type custom fields and add all users that are named in fields that have a FieldDef with notify_on set to ANY_COMMENT.  You can add an enum value to NotifyTriggers if you want to make the trigger more specific.",
+      "revId": "bba3d309fe98dd4e63d4e1fd4be3b637374064ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e239e00_d99e9c3a",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T20:56:24Z",
+      "side": 1,
+      "message": "I just realized that you are not passing through an omit_id for the person who made the change.  Normally, we avoid sending an email to the person who made the change because they already know about it.  If we ever offer a user preference to control that, you\u0027ll still need omit_id for those users who leave the preference at the default of not sending email to themselves when they make a change.",
+      "revId": "bba3d309fe98dd4e63d4e1fd4be3b637374064ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eec2aeb_08225d4a",
+        "filename": "appengine/monorail/templates/tracker/approval-change-notification-email.ezt",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T20:56:24Z",
+      "side": 1,
+      "message": "That wording is very passive.  You could go with something more like: \"Please check the issue and take appropriate action.\"  Even better would be to have two versions of this paragraph: one for when it is your turn to take action, and another for when you are still waiting.  Having some kind of variation would also prevent gmail from collapsing this text down to \"...\" after the first email message in a thread.",
+      "revId": "bba3d309fe98dd4e63d4e1fd4be3b637374064ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "480f88ec_6126144a",
+        "filename": "appengine/monorail/templates/tracker/approval-change-notification-email.ezt",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T20:56:24Z",
+      "side": 1,
+      "message": "Normally we put this at the top of the email so that it is always in the same place and away from text that gmail will collapse down to \"...\" in later emails in the same thread.",
+      "revId": "bba3d309fe98dd4e63d4e1fd4be3b637374064ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
