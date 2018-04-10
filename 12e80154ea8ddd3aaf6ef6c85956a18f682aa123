@@ -22,6 +22,30 @@
       "revId": "12e80154ea8ddd3aaf6ef6c85956a18f682aa123",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5824898b_487beb8a",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-10T00:38:59Z",
+      "side": 1,
+      "message": "Here are the prefixes we expect: https://cs.chromium.org/chromium/infra/go/src/infra/appengine/cr-audit-commits/app/utils.go?rcl\u003d75ede494b3d5ed4fa9077e8418c189f942ec195d\u0026l\u003d34",
+      "parentUuid": "94f00f11_7bcd5f5d",
+      "range": {
+        "startLine": 214,
+        "startChar": 10,
+        "endLine": 214,
+        "endChar": 25
+      },
+      "revId": "12e80154ea8ddd3aaf6ef6c85956a18f682aa123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -141,6 +141,30 @@
       "revId": "00202f8ae161b207556c72fbd0ebdd8316d21c60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a86d6fe_8c203ad4",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-10T00:38:59Z",
+      "side": 1,
+      "message": "Do note that audit app only cares about the step name",
+      "parentUuid": "8e0e9de9_bd8d8cf9",
+      "range": {
+        "startLine": 214,
+        "startChar": 22,
+        "endLine": 214,
+        "endChar": 45
+      },
+      "revId": "00202f8ae161b207556c72fbd0ebdd8316d21c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
