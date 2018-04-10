@@ -1,0 +1,108 @@
+// Copyright 2018 The Chromium Authors. All rights reserved.
+// Use of this source code is govered by a BSD-style
+// license that can be found in the LICENSE file or at
+// https://developers.google.com/open-source/licenses/bsd
+
+syntax = "proto3";
+
+package monorail;
+
+import "api/api_proto/project_objects.proto";
+import "api/api_proto/user_objects.proto";
+
+
+message FieldValue {
+  FieldRef field = 1;
+  string value = 2;
+  bool is_derived = 3;
+}
+
+
+message Issue {
+  // Fields that identify this issue.
+  string project_name = 1;
+  uint32 local_id = 2;
+
+  // Mutable fields.
+  string summary = 3;
+  StatusRef status = 4;
+  UserRef owner = 5;
+  repeated UserRef ccs = 6;
+  repeated LabelRef labels = 7;
+  repeated ComponentRef components = 8;
+  repeated IssueRef blocked_on_issues = 9;
+  repeated IssueRef blocking_issues = 10;
+  IssueRef merged_into_issue = 11;
+  repeated FieldValue field_values = 12;
+  bool is_deleted = 13;
+  // TODO(jrobbins): Phases and approvals.
+
+  // Fields that are computed or immutable after creation.
+  UserRef reporter = 14;
+  fixed32 opened_timestamp = 15;
+  fixed32 closed_timestamp = 16;
+  fixed32 modified_timestamp = 17;
+  uint32 star_count = 18;
+  bool is_spam = 19;
+  uint32 attachment_count = 20;
+  // TODO(jrobbins): Process warnings and process errors.
+}
+
+
+message IssueRef {
+  string project_name = 1;
+  uint32 local_id = 2;
+  bool is_dangling = 3;
+}
+
+
+message Comment {
+  // Fields that identify this comment.
+  string project_name = 1;
+  uint32 local_id = 2;
+  uint32 sequence_num = 3;
+
+  // Mutable fields.
+  bool is_deleted = 4;
+
+  // Fields that are computed or immutable after creation.
+  UserRef commenter = 5;
+  fixed32 timestamp = 6;
+  string content = 7;
+  string inbound_message = 8;
+  repeated Amendment amendments = 9;
+  repeated Attachment attachments = 10;
+  FieldRef approval = 11;
+  // If set, this comment is an issue description.
+  uint32 description_num = 12;
+  bool is_spam = 13;
+  // TODO(jrobbins): How do we tell the client which comments the user
+  // is allowed to undelete without exposing who deleted it?
+}
+
+
+message Amendment {
+  // This may be the name of a built-in or custom field, or relative to
+  // an approval field name.
+  string field_name = 1;
+  // This may be a new value that overwrote the old value, e.g., "Assigned",
+  // or it may be a space-separated list of changes, e.g., "Size-L -Size-S".
+  string new_or_delta_value = 2;
+  // old_value is only used when the user changes the summary.
+  string old_value = 3;
+}
+
+
+message Attachment {
+  // Fields that identify this attachment.
+  uint64 attachment_id = 1;
+
+  // Fields that are computed or immutable after creation.
+  string filename = 2;
+  uint64 size = 3;  // Size in bytes.
+  string content_type = 4;
+  bool is_deleted = 5;
+  string thumbnail_url = 6;
+  string view_url = 7;
+  string download_url = 8;
+}

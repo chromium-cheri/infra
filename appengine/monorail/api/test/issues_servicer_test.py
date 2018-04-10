@@ -14,6 +14,7 @@ from components.prpc import server
 
 from api import issues_servicer
 from api.api_proto import issues_pb2
+from api.api_proto import issue_objects_pb2
 from framework import authdata
 from framework import monorailcontext
 from testing import fake
@@ -50,40 +51,49 @@ class IssuesServicerTest(unittest.TestCase):
     """API call to CreateIssue can reach Do* method."""
     request = issues_pb2.CreateIssueRequest(
         project_name='proj',
-        issue=issues_pb2.Issue(
+        issue=issue_objects_pb2.Issue(
             project_name='proj', local_id=1, summary='sum'))
     response = self.issues_svcr.CreateIssue(
         request, self.prpc_context, cnxn=self.cnxn,
         auth=authdata.AuthData(user_id=111L, email='owner@example.com'))
     self.assertEqual(codes.StatusCode.OK, self.prpc_context._code)
-    self.assertEqual('proj', response.project_name)
+    self.assertEqual('proj', response.issue.project_name)
 
   def testDoCreateIssue_Normal(self):
     """We can create an issue."""
     request = issues_pb2.CreateIssueRequest(
         project_name='proj',
-        issue=issues_pb2.Issue(
+        issue=issue_objects_pb2.Issue(
             project_name='proj', local_id=1, summary='sum'))
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
     response = self.issues_svcr.DoCreateIssue(mc, request)
-    self.assertEqual('proj', response.project_name)
+    self.assertEqual('proj', response.issue.project_name)
 
-  def testDeleteIssueComment(self):
-    """API call to DeleteIssueComment can reach Do* method."""
-    request = issues_pb2.DeleteIssueCommentRequest(
-        project_name='proj', local_id=1, comment_id=11, delete=True)
-    response = self.issues_svcr.DeleteIssueComment(
+  def testDeleteComment(self):
+    """API call to DeleteComment can reach Do* method."""
+    request = issues_pb2.DeleteCommentRequest(
+        project_name='proj', local_id=1, sequence_num=11)
+    response = self.issues_svcr.DeleteComment(
         request, self.prpc_context, cnxn=self.cnxn,
         auth=authdata.AuthData(user_id=111L, email='owner@example.com'))
     self.assertEqual(codes.StatusCode.OK, self.prpc_context._code)
-    self.assertTrue(response.deleted)
+    self.assertIsNotNone(response)
 
-  def testDoDeleteIssueComment_Normal(self):
+  def testDoDeleteComment_Normal(self):
     """We can delete a comment."""
-    request = issues_pb2.DeleteIssueCommentRequest(
-        project_name='proj', local_id=1, comment_id=11, delete=True)
+    request = issues_pb2.DeleteCommentRequest(
+        project_name='proj', local_id=1, sequence_num=11)
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    response = self.issues_svcr.DoDeleteIssueComment(mc, request)
-    self.assertTrue(response.deleted)
+    response = self.issues_svcr.DoDeleteComment(mc, request)
+    self.assertIsNotNone(response)
+
+  def testDoDeleteComment_Undelete(self):
+    """We can undelete a comment."""
+    request = issues_pb2.DeleteCommentRequest(
+        project_name='proj', local_id=1, sequence_num=11, undelete=True)
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester='owner@example.com')
+    response = self.issues_svcr.DoDeleteComment(mc, request)
+    self.assertIsNotNone(response)

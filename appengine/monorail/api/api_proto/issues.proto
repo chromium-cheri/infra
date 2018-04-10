@@ -5,39 +5,247 @@
 
 syntax = "proto3";
 
-
 package monorail;
+
+import "google/protobuf/empty.proto";
+import "api/api_proto/issue_objects.proto";
+import "api/api_proto/project_objects.proto";
+import "api/api_proto/user_objects.proto";
+
+// Open questions:
+// + Any need for XSRF tokens? even prelanch?
+// + How do we bounce validation errors back to the user?
+// + What support do we need for client-side caches?
 
 
 service Issues {
-  rpc CreateIssue (CreateIssueRequest) returns (Issue) {}
-  rpc DeleteIssueComment (DeleteIssueCommentRequest) returns (Comment) {}
+  rpc CreateIssue (CreateIssueRequest) returns (IssueResponse) {}
+  rpc GetIssue (CreateIssueRequest) returns (IssueResponse) {}
+  rpc ListIssues (ListIssuesRequest) returns (ListIssuesResponse) {}
+  // TODO(jrobbins): BatchGet implemented separately from ListIssues?
+  rpc LocateIssueInList (LocateIssueInListRequest)
+      returns (LocateIssueInListResponse) {}
+  rpc UpdateIssue (UpdateIssueRequest) returns (IssueResponse) {}
+  // TODO(jrobbins): bulk edit.
+  rpc DeleteIssue (DeleteIssueRequest) returns (google.protobuf.Empty) {}
+  rpc MoveIssue (MoveIssueRequest) returns (IssueResponse) {}
+  rpc StarIssue (StarIssueRequest) returns (google.protobuf.Empty) {}
+  rpc FlagIssue (FlagIssueRequest) returns (google.protobuf.Empty) {}
+  rpc IssuePresubmit (IssuePresubmitRequest) returns (IssuePresubmitResponse) {}
+
+  // There is no CreateComment method because comments are created by updates,
+  // which may have just comment content and no delta.
+  // There is no GetComment method, clients should use ListComments.
+  rpc ListComments (ListCommentsRequest) returns (ListCommentsResponse) {}
+  // There is no UpdateComment method because comment content is immutable.
+  rpc DeleteComment (DeleteCommentRequest) returns (google.protobuf.Empty) {}
+  rpc FlagComment (FlagCommentRequest) returns (google.protobuf.Empty) {}
+
+  // TODO(jrobbins): get permissionset of a user on an issue.
+
+  // Note: There are no methods for amendments.
+
+  // Note: Attachment content is served via the URLs in the Attachment PB.
+  rpc DeleteAttachment (DeleteAttachmentRequest)
+      returns (google.protobuf.Empty) {}
 }
 
 
 message CreateIssueRequest {
-  string project_name = 1;
-  Issue issue = 2;
+  string request_id = 1;  // Client-supplied ID for idempotency.
+  string project_name = 2;
+  Issue issue = 3;
+  bool send_email = 4;
 }
 
 
-message Issue {
-  string project_name = 1;
-  int64 local_id = 2;
-  string summary = 3;
-  string description = 4;
+message IssueResponse {
+  Issue issue = 1;
+
+  // TODO(jrobbins): Consider adding an option to return the most recent
+  // comments in the same request because they are often used together.
 }
 
 
-message DeleteIssueCommentRequest {
+message GetIssueRequest {
   string project_name = 1;
-  int64 local_id = 2;
-  int64 comment_id = 3;
-  bool delete = 4;
+  uint32 local_id = 2;
 }
 
 
-message Comment {
-  string content = 1;
-  bool deleted = 2;
+message ListIssuesRequest {
+  // TODO(jrobbins):  Support cross-project search: project_names.
+  string project_name = 1;
+  // Predefined values 1=all, 2=open, etc. or user/project saved query ID.
+  uint32 can = 2;  // Default = 2, meaning open issues.
+  string query = 3;
+  int32 offset = 4;  // used to request subsequent pagination pages.
+  int32 page_size = 5;  // default = 100 issues per request.
+  string order_by = 6;
+  // Note: Issue list grouping is a client-side feature based on sorting.
+
+  // TODO(jrobbins):  Implement a mode where only issue refs are returned
+  // in a smaller response and the client manages a cache of issues.
+  // bool return_refs_only = 7;
+}
+
+
+message ListIssuesResponse {
+  repeated Issue issues = 1;
+  string next_page_token = 2;
+  int32 total_size = 3;
+  repeated string warnings = 4;
+  // TODO(jrobbins): Normalize redundant data?  Standard compression will
+  // probably do very well without us complicating our response protos.
+}
+
+
+message LocateIssueInListRequest {
+  // TODO(jrobbins):  Support cross-project search: project_names.
+  string project_name = 1;
+  // Predefined values 1=all, 2=open, etc. or user/project saved query ID.
+  uint32 can = 2;  // Default = 2, meaning open issues.
+  string query = 3;
+  string order_by = 4;
+  IssueRef current_issue = 5;
+}
+
+
+message LocateIssueInListResponse {
+  // If position is not set, current issue was not in the list.
+  int32 position = 1;
+  int32 total_size = 2;
+  IssueRef prev_issue = 3;
+  IssueRef next_issue = 4;
+}
+
+
+message UpdateIssueRequest {
+  string request_id = 1;  // Client-supplied ID for idempotency.
+  string project_name = 2;
+  uint32 local_id = 3;
+  bool send_email = 4;
+  IssueDelta delta = 5;
+  string comment_content = 6;
+}
+
+
+message DeleteIssueRequest {
+  string request_id = 1;  // Client-supplied ID for idempotency.
+  string project_name = 2;
+  uint32 local_id = 3;
+  bool undelete = 4;
+}
+
+
+// Note: API Style Guide says to use a separate method that mutations
+// that change the way that the resource is identified.
+message MoveIssueRequest {
+  string request_id = 1;  // Client-supplied ID for idempotency.
+  string project_name = 2;
+  uint32 local_id = 3;
+  bool send_email = 4;
+  string new_project_name = 5;
+}
+
+
+message StarIssueRequest {
+  string request_id = 1;  // Client-supplied ID for idempotency.
+  string project_name = 2;
+  uint32 local_id = 3;
+  bool unstar = 4;
+}
+
+
+message FlagIssueRequest {
+  string request_id = 1;  // Client-supplied ID for idempotency.
+  string project_name = 2;
+  uint32 local_id = 3;
+  bool unflag = 4;
+}
+
+
+message IssuePresubmitRequest {
+  string project_name = 1;
+  uint32 local_id = 2;
+  IssueDelta delta = 3;  // Change that the user has typed so far.
+}
+
+
+message IssuePresubmitResponse {
+  string project_name = 1;
+  uint32 local_id = 2;
+  IssueDelta delta = 3;  // Result of filter rules.
+  // TODO(jrobbins): process warnings and process errors.
+}
+
+
+message ListCommentsRequest {
+  string project_name = 1;
+  uint32 local_id = 2;
+  // If page_token is not specified, the issue description will be
+  // included in the response.
+  string page_token = 3;
+  int32 page_size = 4;  // default = 100 comments per request.
+  bool chronological_order = 5;  // default is reverse chronological.
+}
+
+
+message ListCommentsResponse {
+  // Description is only included when no page_token was provided.
+  Comment description = 1;
+  // Comments are normally in reverse chronological order.  The list of comments
+  // may include deleted, spam, and description comments.  Spam and deleted
+  // comments will only have content supplied if the user is allowed to see it.
+  repeated Comment comments = 2;
+  string next_page_token = 3;
+  int32 total_size = 4;
+}
+
+
+message DeleteCommentRequest {
+  string request_id = 1;  // Client-supplied ID for idempotency.
+  string project_name = 2;
+  uint32 local_id = 3;
+  uint32 sequence_num = 4;
+  bool undelete = 5;
+}
+
+
+message FlagCommentRequest {
+  string request_id = 1;  // Client-supplied ID for idempotency.
+  string project_name = 2;
+  uint32 local_id = 3;
+  uint32 sequence_num = 4;
+  bool unflag = 5;
+}
+
+
+message DeleteAttachmentRequest {
+  string request_id = 1;  // Client-supplied ID for idempotency.
+  string project_name = 2;
+  uint32 local_id = 3;
+  uint64 attachment_id = 4;
+  bool undelete = 5;
+}
+
+
+message IssueDelta {
+  string status = 1;
+  UserRef owner_id = 2;
+  repeated UserRef cc_ids_add = 3;
+  repeated UserRef cc_ids_remove = 4;
+  repeated ComponentRef comp_ids_add = 5;
+  repeated ComponentRef comp_ids_remove = 6;
+  repeated LabelRef labels_add = 7;
+  repeated LabelRef labels_remove = 8;
+  repeated FieldValue field_vals_add = 9;
+  repeated FieldValue field_vals_remove = 10;
+  repeated FieldRef fields_clear = 11;
+  repeated IssueRef blocked_on_add = 12;
+  repeated IssueRef blocked_on_remove = 13;
+  repeated IssueRef blocking_add = 14;
+  repeated IssueRef blocking_remove = 15;
+  IssueRef merged_into = 16;
+  string summary = 17;
 }
