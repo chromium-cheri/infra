@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d44ef7a8_6ef71320",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T19:00:46Z",
+      "side": 1,
+      "message": "This is not updated yet to match the new query below.",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 54
+      },
+      "revId": "f41db0ad9e8d6770883e835ec68860756ad76ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "809c1dae_6378e75c",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T19:00:46Z",
+      "side": 1,
+      "message": "Would you mind explaining how the new query address my comment here https://chromium-review.googlesource.com/c/infra/infra/+/986940/9/appengine/findit/services/flake_detection/detect_flakes.py#194 ?",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 63
+      },
+      "revId": "f41db0ad9e8d6770883e835ec68860756ad76ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed7325f1_8c324dc8",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T19:00:46Z",
+      "side": 1,
+      "message": "We could filter out at the query dealing with step above instead, because that will reduce the data to process in the other queries and improve performance.\n\nIt would be great to add a comment to explain why we filter out.",
+      "range": {
+        "startLine": 186,
+        "startChar": 32,
+        "endLine": 186,
+        "endChar": 61
+      },
+      "revId": "f41db0ad9e8d6770883e835ec68860756ad76ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

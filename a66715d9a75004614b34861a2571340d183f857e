@@ -732,6 +732,30 @@
     },
     {
       "key": {
+        "uuid": "4263bc10_d32dc097",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T19:00:46Z",
+      "side": 1,
+      "message": "sg, but mind adding a TODO here?",
+      "parentUuid": "75034c44_73bf64e6",
+      "range": {
+        "startLine": 185,
+        "startChar": 67,
+        "endLine": 185,
+        "endChar": 77
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd02d38a_18d17e55",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 9
@@ -776,6 +800,30 @@
       "revId": "a66715d9a75004614b34861a2571340d183f857e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "132d4d7f_b0af3f93",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T19:00:46Z",
+      "side": 1,
+      "message": "I believed the new sub-query named \"flaky_steps\" in patchset 16 has __filtered out failed steps (with patch)__ due to consistent test failures (note that we are not filtering tests here).\n\nHowever, the sub-query named \"tr\" doesn\u0027t __filter out consistent test failures__ (note that we are not filtering steps here). Thus, the above case is still not handled properly yet.\n\nThe joining here is on build-id only, thus any row in \"flaky_steps\" will match any row in \"test-results\" that has the same build-id. And the result will include many more rows than expected. The above example is a simplified case to demo the problem here.\n\nA more complex case is: flaky_steps has M rows of flaky steps for build1, and test-results has N rows of failed tests for build1, and then we will have M*N rows in the result of the query. To make it worse, a test of step2 could match step1 because they have the same build id, even though step2 is not a flaky step.\n\nHope the above explanation could help :)",
+      "parentUuid": "db5172f9_9bf31d8a",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 44
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
