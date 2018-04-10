@@ -45,6 +45,30 @@
       "revId": "76ec9cc74040148c426cbca9d536e5aa55ee1128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "393fcd76_3c76b23f",
+        "filename": "appengine/predator/analysis/suspect_filters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-04-10T22:57:03Z",
+      "side": 1,
+      "message": "I just randomly chose a small number slightly bigger than 0.0 to filter those 0.0 suspects.\n\nThis number is chosen by experience, it depends on how confidence we want to be, in this case, I think as long as the only suspect is greater than 0.0, we can return the result, so 0.01 and 0.0001 doesn\u0027t really matter (if we later have features that returns value less than 0.01, it might matter, but that\u0027s not the case for now.)",
+      "parentUuid": "1533f012_aad0d2de",
+      "range": {
+        "startLine": 41,
+        "startChar": 56,
+        "endLine": 41,
+        "endChar": 60
+      },
+      "revId": "76ec9cc74040148c426cbca9d536e5aa55ee1128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
