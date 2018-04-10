@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1b177bd7_ead29afb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T18:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c5af7c5_cef70f1a",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "6b5670136e76fee457b34826c46dceed8c08698d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52134289_189af45e",
         "filename": "appengine/findit/index.yaml",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "6b5670136e76fee457b34826c46dceed8c08698d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "245e8acc_b7a7c725",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T18:35:53Z",
+      "side": 1,
+      "message": "Yes this is needed. When testing manually, this was given via the console.",
+      "parentUuid": "52134289_189af45e",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 15
+      },
+      "revId": "6b5670136e76fee457b34826c46dceed8c08698d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
