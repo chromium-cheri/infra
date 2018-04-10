@@ -16,6 +16,29 @@
       "revId": "6312937201c1262c8422bdef272dfe3878d89938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b1dd876_8f73ac75",
+        "filename": "appengine/monorail/sitewide/userhotlistsmenu.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-04-10T22:37:50Z",
+      "side": 1,
+      "message": "GetHotlistsByID also returns a list of missed_ids.\n\nI think it would be more clear if, below we checked\n if hid in missed_ids\nrather than\n if hid in recently_visted_hotlists",
+      "range": {
+        "startLine": 49,
+        "startChar": 33,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "6312937201c1262c8422bdef272dfe3878d89938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
