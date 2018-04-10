@@ -81,6 +81,48 @@
       "revId": "6312937201c1262c8422bdef272dfe3878d89938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0520abe_93f56721",
+        "filename": "appengine/monorail/sitewide/userhotlistsmenu.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-04-10T23:05:05Z",
+      "side": 1,
+      "message": "yup\n\nand \n\nyup, I made a type:\n\nif hid not in missed_ids",
+      "parentUuid": "f7a91dbb_8c28ad47",
+      "range": {
+        "startLine": 49,
+        "startChar": 33,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "6312937201c1262c8422bdef272dfe3878d89938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0882c188_2bdf8fdd",
+        "filename": "appengine/monorail/sitewide/userhotlistsmenu.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-04-10T23:05:05Z",
+      "side": 1,
+      "message": "yup I think it should be fine.",
+      "parentUuid": "58a12211_392e363c",
+      "revId": "6312937201c1262c8422bdef272dfe3878d89938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
