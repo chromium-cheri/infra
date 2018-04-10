@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c5af7c5_cef70f1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T17:52:22Z",
+      "side": 1,
+      "message": "need updating.",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "6b5670136e76fee457b34826c46dceed8c08698d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52134289_189af45e",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T17:52:22Z",
+      "side": 1,
+      "message": "Just double check: this is needed due to ancestor query?\n\nThe documentation is not quite clear on this: it just mentions that ancestor in the index is optional...\nhttps://cloud.google.com/appengine/docs/standard/python/datastore/queries#ancestor_queries",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 15
+      },
+      "revId": "6b5670136e76fee457b34826c46dceed8c08698d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
