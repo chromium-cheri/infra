@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c190e4b_d5613d00",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-10T21:38:21Z",
+      "side": 1,
+      "message": "s/Qeue/Queue/\n\nI tried searching for the license status of this code and it appears to be:\n\"All this stuff is free of charge and DOUBLE-SECRET NO-WARRANTY. If it breaks something, you get to keep the pieces.\"\nhttps://web.archive.org/web/20070613125412/http://dustman.net/andy/python\n\nSince it\u0027s not a standard license it makes things a bit more ambiguous but I think it\u0027s fine to use.",
+      "revId": "634d229d336079d9ccbaebf3d9b6922daa4f4c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adcbc1df_17c63ef7",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-10T21:38:21Z",
+      "side": 1,
+      "message": "For consistency with the rest of monorail we should remove the newline between the class definition and its docstring for the classes in this file",
+      "revId": "634d229d336079d9ccbaebf3d9b6922daa4f4c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c442cc2_82c64528",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-10T21:38:21Z",
+      "side": 1,
+      "message": "Nit: before landing, this code should be converted to 2-space indentation",
+      "revId": "634d229d336079d9ccbaebf3d9b6922daa4f4c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "899d420e_7e1961af",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-10T21:38:21Z",
+      "side": 1,
+      "message": "I think the pool/queue size should be a constant in settings",
+      "revId": "634d229d336079d9ccbaebf3d9b6922daa4f4c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3daf434_b7e1beeb",
+        "filename": "appengine/monorail/framework/test/sql_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-10T21:38:21Z",
+      "side": 1,
+      "message": "since `i` is unused, should this be for _ in range(n)?",
+      "revId": "634d229d336079d9ccbaebf3d9b6922daa4f4c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19be8be7_9e0edc2e",
+        "filename": "appengine/monorail/framework/test/sql_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-10T21:38:21Z",
+      "side": 1,
+      "message": "For consistency I think this part should also assert on things like p.full() \u003d\u003d False",
+      "revId": "634d229d336079d9ccbaebf3d9b6922daa4f4c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
