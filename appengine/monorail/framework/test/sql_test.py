@@ -10,7 +10,6 @@ import unittest
 import settings
 from framework import sql
 
-
 class MockSQLCnxn(object):
   """This class mocks the connection and cursor classes."""
 
@@ -22,6 +21,8 @@ class MockSQLCnxn(object):
     self.result_rows = None
     self.rowcount = 0
     self.lastrowid = None
+    self.pool_key = instance + '/' + database
+    self.is_bad = False
 
   def execute(self, stmt_str, args=None):
     self.last_executed = stmt_str % tuple(args or [])
@@ -47,8 +48,67 @@ class MockSQLCnxn(object):
   def close(self):
     pass
 
+  def ping(self, attempts):
+    pass
 
-sql.MakeConnection = MockSQLCnxn
+
+sql.cnxn_ctor = MockSQLCnxn
+
+
+class ConnectionPoolingTest(unittest.TestCase):
+  def setUp(self):
+    self.creates = 0
+
+  def mock_ctor(self, instance, database):
+    self.creates += 1
+    return MockSQLCnxn(instance, database)
+
+  def testGet(self):
+    n = 2
+    p = sql.Pool((lambda: self.mock_ctor('test', 'db')), n)
+    for i in range(n):
+      p.put(self.mock_ctor('test', 'db'))
+
+    self.assertIs(p.full(), True)
+    self.assertIs(p.empty(), False)
+    self.assertIs(p.qsize(), n)
+
+    cnxn1 = p.get()
+    self.assertIs(p.qsize(), n - 1)
+    self.assertIs(self.creates, n)
+
+    p.put(cnxn1)
+    self.assertIs(p.qsize(), n)
+    self.assertIs(p.full(), True)
+    self.assertIs(p.empty(), False)
+
+    cnxn1 = p.get()
+    self.assertIs(self.creates, n)
+
+    cnxn2 = p.get()
+    self.assertIs(self.creates, n)
+    self.assertIs(p.empty(), True)
+
+  def testGetAndReturnPooledCnxn(self):
+    cnxn1 = sql.GetPooledCnxn('test', 'db1')
+    self.assertIs(len(sql.cnxn_pool), 1)
+
+    cnxn2 = sql.GetPooledCnxn('test', 'db2')
+    self.assertIs(len(sql.cnxn_pool), 2)
+
+    # Should use the existing pool.
+    cnxn3 = sql.GetPooledCnxn('test', 'db1')
+    self.assertIs(len(sql.cnxn_pool), 2)
+
+    sql.ReturnPooledCnxn(cnxn3)
+    sql.ReturnPooledCnxn(cnxn2)
+
+    cnxn1.is_bad = True
+    sql.ReturnPooledCnxn(cnxn1)
+
+    cnxn4 = sql.GetPooledCnxn('test', 'db1')
+    self.assertIs(len(sql.cnxn_pool), 2)
+    self.assertIsNot(cnxn4.is_bad, True)
 
 
 class MonorailConnectionTest(unittest.TestCase):
