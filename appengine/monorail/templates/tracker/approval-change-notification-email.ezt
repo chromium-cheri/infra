@@ -1,1 +1,17 @@
-Issue Approval updates
+Updates:
+[is amendment.field_name "Status"]
+Status: [amendment.newvalue]
+
+This message indicates that your input may be required in order for
+this task to progress.
+
+[end]
+
+[is amendment.field_name "Approvers"]
+Approvers: [amendment.newvalue]
+
+
+You are receiving this message because you are listed as the TL/PM
+on this issue or you are/were listed as an approver for this
+issue's approval.
+[end]
