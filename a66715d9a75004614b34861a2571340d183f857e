@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "89a9fac8_2bfea8eb",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T00:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91429edd_f85ca1f7",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 17
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e4a41c7_8e06f6e0",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "a66715d9a75004614b34861a2571340d183f857e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b4f97c7_4e92d608",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T00:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e4a41c7_8e06f6e0",
+      "range": {
+        "startLine": 66,
+        "startChar": 25,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "fa353006_3919602b",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T00:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b592de59_d9741462",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 43
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6606d894_f5e532cf",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 9
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "e7c82cf3_6882d230",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T00:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6606d894_f5e532cf",
+      "range": {
+        "startLine": 71,
+        "startChar": 21,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9831f767_eb5180b0",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 9
@@ -138,6 +234,30 @@
       "revId": "a66715d9a75004614b34861a2571340d183f857e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e7b5c52_bc26290e",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T00:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9831f767_eb5180b0",
+      "range": {
+        "startLine": 73,
+        "startChar": 48,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -188,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "8ee156d6_aa1dbb58",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T00:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efac662e_38dfae8a",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 24
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6099b791_9594977c",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 9
@@ -208,6 +352,30 @@
       "revId": "a66715d9a75004614b34861a2571340d183f857e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c4ae6e5_e316d100",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T00:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6099b791_9594977c",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 14
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -234,6 +402,30 @@
     },
     {
       "key": {
+        "uuid": "b715995b_2b845352",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T00:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3c086dc_8204cd5a",
+      "range": {
+        "startLine": 123,
+        "startChar": 5,
+        "endLine": 129,
+        "endChar": 22
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92c34008_2a5f0f0c",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 9
@@ -254,6 +446,30 @@
       "revId": "a66715d9a75004614b34861a2571340d183f857e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c0cde90_de95ba21",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T00:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92c34008_2a5f0f0c",
+      "range": {
+        "startLine": 131,
+        "startChar": 9,
+        "endLine": 131,
+        "endChar": 41
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -304,6 +520,30 @@
     },
     {
       "key": {
+        "uuid": "8e1c8259_a3a76379",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T00:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cacf1db_4f5788e3",
+      "range": {
+        "startLine": 140,
+        "startChar": 9,
+        "endLine": 145,
+        "endChar": 65
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e43cd18b_4962550a",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 9
@@ -315,6 +555,30 @@
       "writtenOn": "2018-04-06T20:05:09Z",
       "side": 1,
       "message": "there are two reads from pf.results, in L147 and L133 and both filter by status\u003dfailure.\n\u003d\u003e we\u0027ve computed everything else (which the majority) for nothing, I think.\nplease move the filter to the possible_flakes and rename results to failures or something",
+      "range": {
+        "startLine": 149,
+        "startChar": 7,
+        "endLine": 149,
+        "endChar": 44
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97373774_1ce352ba",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T00:48:27Z",
+      "side": 1,
+      "message": "Any ideas on how to properly filter in the previous query? When I tried it got very complex very quickly.\n\nSince there can be multiple failing builds, and I need to do some filtering anyways, I don\u0027t see the harm in this one.",
+      "parentUuid": "e43cd18b_4962550a",
       "range": {
         "startLine": 149,
         "startChar": 7,
@@ -350,6 +614,30 @@
     },
     {
       "key": {
+        "uuid": "6a2babbc_c01b5d70",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T00:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f250341_632ec906",
+      "range": {
+        "startLine": 173,
+        "startChar": 3,
+        "endLine": 182,
+        "endChar": 34
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48fdb5bc_bac3edbe",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 9
@@ -370,6 +658,30 @@
       "revId": "a66715d9a75004614b34861a2571340d183f857e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b81073e_3e20a8bd",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T00:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48fdb5bc_bac3edbe",
+      "range": {
+        "startLine": 184,
+        "startChar": 24,
+        "endLine": 184,
+        "endChar": 33
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -396,6 +708,30 @@
     },
     {
       "key": {
+        "uuid": "75034c44_73bf64e6",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T00:48:27Z",
+      "side": 1,
+      "message": "I will address this in a followup review since it will require changing logic in Findit as well.",
+      "parentUuid": "06ccaa78_e7bbd6c4",
+      "range": {
+        "startLine": 185,
+        "startChar": 67,
+        "endLine": 185,
+        "endChar": 77
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd02d38a_18d17e55",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 9
@@ -419,6 +755,30 @@
     },
     {
       "key": {
+        "uuid": "db5172f9_9bf31d8a",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T00:48:27Z",
+      "side": 1,
+      "message": "I altered the query to support consistent test failures.",
+      "parentUuid": "bd02d38a_18d17e55",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 44
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7541692_ff209301",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 9
@@ -430,6 +790,30 @@
       "writtenOn": "2018-04-05T22:57:50Z",
       "side": 1,
       "message": "Mind helping me understand how this would support Webkit layout tests?\n\nThe test results of Webkit layout tests are very complex.\nMore background here: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d822078",
+      "range": {
+        "startLine": 197,
+        "startChar": 34,
+        "endLine": 197,
+        "endChar": 51
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f54a231e_ef1c1a14",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T00:48:27Z",
+      "side": 1,
+      "message": "I believe this expression would fit the needs of layout tests\n    WHERE\n      ARRAY_LENGTH(fs.step_map) \u003e 0\n      AND ARRAY_LENGTH(tr.run.actual) \u003d 4\n      AND tr.run.actual[ORDINAL(4)] NOT LIKE\n        CONCAT(\u0027%\u0027, tr.run.expected[ORDINAL(ARRAY_LENGTH(tr.run.expected))], \u0027%\u0027))\n\n@robertma, can you confirm/deny this? From that bug and our discussions comparing the actual to expected seems like the best option here.",
+      "parentUuid": "a7541692_ff209301",
       "range": {
         "startLine": 197,
         "startChar": 34,
