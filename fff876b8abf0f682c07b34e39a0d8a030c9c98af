@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de2266b6_58c99043",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-10T21:17:52Z",
+      "side": 1,
+      "message": "Why not use the same input object as UpdateIssue, so that clients don\u0027t have to construct two different request objects?",
+      "range": {
+        "startLine": 34,
+        "startChar": 22,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "fff876b8abf0f682c07b34e39a0d8a030c9c98af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc00bb22_511a6f89",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-10T21:17:52Z",
+      "side": 1,
+      "message": "Update this to an offset instead of a token as well.",
+      "revId": "fff876b8abf0f682c07b34e39a0d8a030c9c98af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

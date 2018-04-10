@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8c1b1e0a_54ac72fc",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-10T21:17:52Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "a3bc7c86_3fc3f5c9",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3987643d_3ac2a154",
         "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
         "patchSetId": 3
@@ -69,6 +87,24 @@
       "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "286b8a9d_7cba6fba",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-10T21:17:52Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "1f0b02e4_e0b230e4",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +155,30 @@
     },
     {
       "key": {
+        "uuid": "c8920314_e4c72f4d",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-10T21:17:52Z",
+      "side": 1,
+      "message": "The \"reserved\" type is meant for numbers that you\u0027ll *never* use, not ones that you just don\u0027t want to use yet. It\u0027s to prevent people from re-using numbers that used to identify fields that are no longer included in your message.",
+      "parentUuid": "930577b0_5d4a5612",
+      "range": {
+        "startLine": 40,
+        "startChar": 21,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28acf3dc_5a0ae0c1",
         "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
         "patchSetId": 3
@@ -154,6 +214,24 @@
     },
     {
       "key": {
+        "uuid": "f31f36d6_a694723c",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-10T21:17:52Z",
+      "side": 1,
+      "message": "We *currently* only show the number; I\u0027m not sure we want to ensure we continue that trend. In addition, if a bug is blocked on a dozen bugs, opening up the \"blocking bug details\" pane will result in a dozen separate GetIssue requests just to get their summaries, when we could instead have those already on-hand.\n\nThat said, the permission issue make a lot of sense, so leaving this as-is seems fine.",
+      "parentUuid": "403305b8_30eb8327",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75c50815_1be4b60a",
         "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
         "patchSetId": 3
@@ -183,6 +261,24 @@
       "side": 1,
       "message": "I wasn\u0027t thinking of using any of the Refs to huffmanize the responses:  not yet, and probably not ever.  I was thinking of Refs as actual references between objects that the client would need to request separately if they want full details.  So, IssueRef is for representing blocking, blocked-on, and merged-into as its main purpose.",
       "parentUuid": "75c50815_1be4b60a",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "472c1b45_06bd5c32",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-10T21:17:52Z",
+      "side": 1,
+      "message": "Ok, if *Refs are for representing actual references, rather than just for data saving, then let\u0027s get rid of them entirely.\n\nIn proto3, all fields are optional. There\u0027s no reason that an Issue message can\u0027t have just its project_name and local_id fields populated, with everything else left empty. Since empty fields (and, equivalently, default value fields) don\u0027t take up any space on the wire, this take up the same number of network bytes as the IssueRef message, and results in a smaller API object interface for clients.\n\nWDYT?",
+      "parentUuid": "6c8f95a4_69cf70e4",
       "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -236,6 +332,30 @@
     },
     {
       "key": {
+        "uuid": "2f8ad39b_0c0ac6e9",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-10T21:17:52Z",
+      "side": 1,
+      "message": "That feels like an arbitrary distinction for is_spam. From an API user\u0027s perspective, there\u0027s no difference between \"adding a manual verdict record\" and \"setting issue.is_spam to True\". The underlying storage in the database doesn\u0027t matter to the API user.\n\nObviously, it doesn\u0027t matter a whole lot here, since this is just talking about field order and commenting. But at the end of the day, two different requests for the same comment can have different is_spam value, but can\u0027t have different commenters, timestamps, attachments, etc.",
+      "parentUuid": "a53e9136_9a41aa85",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 24
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9018e038_293630f4",
         "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
         "patchSetId": 3
@@ -265,6 +385,24 @@
       "side": 1,
       "message": "The IssueSnapshot table was created about 8 years too late.  Even though we are backfilling some data, it will never have all the data needed to replace amendments on the existing 800,000 issues.\n\nAlso, I don\u0027t think that any client can do anything with amendments other than display them.  I would just go with a single opaque string, except clients should probably display the field name in bold and the old value inside \"(was: ...)\".\n\nI\u0027m also really excited about using the snapshots to allow for temporal queries.  But, there\u0027s a lot to think through for that.",
       "parentUuid": "9018e038_293630f4",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b835203_4e9b14d1",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-10T21:17:52Z",
+      "side": 1,
+      "message": "We\u0027re certainly in agreement about the fact that the IssueSnapshot table should have existed back when codesite was still running.\n\nMy point is that we\u0027re now in a situation to define an API which works equally well on top of both Amendments and Deltas calculated from diffs between snapshots. At the very least, I would change it to have `key`, `old`, `new`, and `delta` fields, where either `delta` or (`old` \u0026\u0026 `new`) are filled. Then the API handler can process both database Amendments and database deltas, in any combination, to expose a list of meaningful metadata updates.\n\nTying ourselves to \"new_or_delta_value_depending_on_context_have_fun_guessing_which\" and \"old_value_but_only_for_summary\" seems shortsighted.",
+      "parentUuid": "e1f28761_9f867183",
       "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -318,6 +456,30 @@
     },
     {
       "key": {
+        "uuid": "86b61917_1b0e5fbf",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-10T21:17:52Z",
+      "side": 1,
+      "message": "Sounds good. Under what circumstances would we ever want to go back to page tokens? They\u0027re unintuitive, inflexible, and user-unfriendly.",
+      "parentUuid": "b51c559f_fb983ec6",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09799014_75646e84",
         "filename": "appengine/monorail/api/api_proto/issues.proto",
         "patchSetId": 3
@@ -347,6 +509,24 @@
       "side": 1,
       "message": "It is needed for the flipper.   We might not include a flipper in the FLT issue detail page, but we will need it eventually to replace the regular issue detail page.  This call can give you \"Issue N of M\" by loading at most (M/1000 + 1000) issues and a small response proto size, whereas having to use ListIssues would be loading all M issues with a huge response proto.",
       "parentUuid": "09799014_75646e84",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc611f4f_06d93739",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-10T21:17:52Z",
+      "side": 1,
+      "message": "*sigh*, that makes sense.\n\nDo we have any usage metrics on the flipper? Our ratio of issue pageloads to issuelist pageloads is so high that my working assumption is that most pageloads come from non-issuelist referrers (e.g. gerrit, or blocking relations), and therefore don\u0027t have flippers anyway.\n\nWhat percentage of issue pageloads also render a flipper? What percentage of issue pageloads come from a flipper? What percentage of issue pageloads that render a flipper end up having the user use that flipper?",
+      "parentUuid": "1463b4f8_b1f79c15",
       "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -385,6 +565,24 @@
       "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa9e79d_41afa5f7",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-10T21:17:52Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "b9430e10_98244bba",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -435,6 +633,30 @@
     },
     {
       "key": {
+        "uuid": "65274698_d4cef4c7",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-10T21:17:52Z",
+      "side": 1,
+      "message": "I think there are some places where we explicitly want to change the name of fields: \u0027can\u0027 is ambiguous and unclear, \u0027new_project_name\u0027 is confusing (moving an issue doesn\u0027t create a new project; I\u0027d argue \u0027destination_project\u0027 is better), and more. At that point the question becomes \"where do we draw the line?\".\n\nI think the assumption that developers will be working on both the client and server side is a bad one. That will be true for a very small group of people working on the Polymer UI. Designing our API just for them, and not designing for the dozens of other API users we have, will make our API less usable and less user-friendly.",
+      "parentUuid": "b1361810_77296e79",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c3b0707_637c0796",
         "filename": "appengine/monorail/api/api_proto/issues.proto",
         "patchSetId": 3
@@ -470,6 +692,30 @@
       "side": 1,
       "message": "Well, IssueDelta a forward delta for use in UpdateIssue calls and eventually for bulk edits.  It is in the issues.proto file rather than issue_objects.proto file because it is just part of a call, not something that is stored.  I don\u0027t think that we can replace Amendments with this.",
       "parentUuid": "0c3b0707_637c0796",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 23
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64afeebc_ba26c7dd",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-10T21:17:52Z",
+      "side": 1,
+      "message": "Right, I guess what I\u0027m really saying is that I think this IssueDelta structure is misguided, and will keep us painted into our current implementation corner instead of allowing us to innovate and make APIv2 truly better.\n\nEither, the IssueDelta should be a true, full delta, like a git diff. Or, and I think this is preferable, the input object for an UpdateIssue request should just be an Issue and a FieldMask, with the FieldMask specifying which fields of the Issue have been updated and should be processed to contain their new value.\n\nThe draft CL that I have so far uses this structure, so we can discuss it in more detail there when I upload it hopefully later today.",
+      "parentUuid": "81e73f81_9d0d5022",
       "range": {
         "startLine": 234,
         "startChar": 0,
