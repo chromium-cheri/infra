@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8e126340_2f6b8ae3",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-04-10T23:09:34Z",
+      "side": 1,
+      "message": "Ack. Modified TOO so i remember this.",
+      "parentUuid": "02f0f8f4_dd9b295d",
+      "revId": "bba3d309fe98dd4e63d4e1fd4be3b637374064ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e239e00_d99e9c3a",
         "filename": "appengine/monorail/features/notify.py",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "bba3d309fe98dd4e63d4e1fd4be3b637374064ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10841fdc_7a77fb54",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-04-10T23:09:34Z",
+      "side": 1,
+      "message": "added omit_ids to _GetApprovalEmailRecipients",
+      "parentUuid": "0e239e00_d99e9c3a",
+      "revId": "bba3d309fe98dd4e63d4e1fd4be3b637374064ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3c20eaf1_baec6165",
+        "filename": "appengine/monorail/templates/tracker/approval-change-notification-email.ezt",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-04-10T23:09:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eec2aeb_08225d4a",
+      "revId": "bba3d309fe98dd4e63d4e1fd4be3b637374064ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "480f88ec_6126144a",
         "filename": "appengine/monorail/templates/tracker/approval-change-notification-email.ezt",
         "patchSetId": 9
@@ -67,6 +121,24 @@
       "revId": "bba3d309fe98dd4e63d4e1fd4be3b637374064ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e84f8626_261416c3",
+        "filename": "appengine/monorail/templates/tracker/approval-change-notification-email.ezt",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-04-10T23:09:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "480f88ec_6126144a",
+      "revId": "bba3d309fe98dd4e63d4e1fd4be3b637374064ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
