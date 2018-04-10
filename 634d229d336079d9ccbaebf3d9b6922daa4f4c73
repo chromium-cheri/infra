@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "edab9a15_8821e082",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T22:33:29Z",
+      "side": 1,
+      "message": "I think you should start over on this part.  The implementation you found is a pretty trivial wrapper around the standard Queue class, and I don\u0027t like the style.  Specifically: I prefer if-else over using and/or for control flow, I prefer delegation over inheritance for library classes, we have no need for the block parameter or the Constructor class.",
+      "parentUuid": "3c190e4b_d5613d00",
+      "revId": "634d229d336079d9ccbaebf3d9b6922daa4f4c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "adcbc1df_17c63ef7",
         "filename": "appengine/monorail/framework/sql.py",
         "patchSetId": 2
