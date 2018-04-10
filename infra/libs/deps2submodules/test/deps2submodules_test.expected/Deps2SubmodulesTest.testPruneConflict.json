@@ -1,0 +1,13 @@
+[
+  "[submodule \"foo/bar\"]\n\tpath = foo/bar\n\turl = https://chromium.googlesource.com/xyz/pqr\n[submodule \"quux\"]\n\tpath = quux\n\turl = https://chromium.googlesource.com/xyz/abc\n",
+  {
+    "foo/bar": [
+      "https://chromium.googlesource.com/xyz/pqr",
+      "41d25f51c301c5eee3737998b0d86573e4e91b90"
+    ],
+    "quux": [
+      "https://chromium.googlesource.com/xyz/abc",
+      "db1a5a09f7ddd42f3ce395a761725516593fc4ff"
+    ]
+  }
+]
