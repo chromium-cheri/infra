@@ -69,6 +69,30 @@
       "revId": "76ec9cc74040148c426cbca9d536e5aa55ee1128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68a362ff_2d01b6fd",
+        "filename": "appengine/predator/analysis/suspect_filters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T22:58:53Z",
+      "side": 1,
+      "message": "How about adding a comment to explain this choice?",
+      "parentUuid": "393fcd76_3c76b23f",
+      "range": {
+        "startLine": 41,
+        "startChar": 56,
+        "endLine": 41,
+        "endChar": 60
+      },
+      "revId": "76ec9cc74040148c426cbca9d536e5aa55ee1128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
