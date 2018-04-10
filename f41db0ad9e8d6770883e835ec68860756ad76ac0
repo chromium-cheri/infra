@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f59bfd1c_2433ff66",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T19:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d44ef7a8_6ef71320",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 54
+      },
+      "revId": "f41db0ad9e8d6770883e835ec68860756ad76ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "809c1dae_6378e75c",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 16
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-10T19:00:46Z",
       "side": 1,
       "message": "Would you mind explaining how the new query address my comment here https://chromium-review.googlesource.com/c/infra/infra/+/986940/9/appengine/findit/services/flake_detection/detect_flakes.py#194 ?",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 63
+      },
+      "revId": "f41db0ad9e8d6770883e835ec68860756ad76ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1c29616_b73296d0",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T19:49:54Z",
+      "side": 1,
+      "message": "New query has the following condition\n\n    WHERE \n      ARRAY_LENGTH(fs.step_map) \u003e 0\n      AND CONCAT(step.step_name, \u0027(with patch)\u0027) \u003d tr.step_name\n      AND ARRAY_LENGTH(tr.run.actual) \u003d 4\n      AND tr.run.actual[ORDINAL(4)] NOT LIKE \u0027%PASS%\u0027)\n\nWhich takes the failures from the (with patch) failure of the failed build, instead of all the failures. In the example you gave, I believe this addresses the problem.",
+      "parentUuid": "809c1dae_6378e75c",
       "range": {
         "startLine": 179,
         "startChar": 4,
@@ -68,6 +116,30 @@
       "revId": "f41db0ad9e8d6770883e835ec68860756ad76ac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "314d5823_bdb5a694",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T19:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed7325f1_8c324dc8",
+      "range": {
+        "startLine": 186,
+        "startChar": 32,
+        "endLine": 186,
+        "endChar": 61
+      },
+      "revId": "f41db0ad9e8d6770883e835ec68860756ad76ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

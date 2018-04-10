@@ -827,6 +827,30 @@
     },
     {
       "key": {
+        "uuid": "c8274b57_cbb8e423",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-10T19:49:54Z",
+      "side": 1,
+      "message": "This helps alot. Thanks for pointing this one out since my query would have included those consistent test failures.",
+      "parentUuid": "132d4d7f_b0af3f93",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 44
+      },
+      "revId": "a66715d9a75004614b34861a2571340d183f857e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7541692_ff209301",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 9
