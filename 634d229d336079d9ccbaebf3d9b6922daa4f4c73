@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "73a11e39_92e188e3",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-10T22:42:28Z",
+      "side": 1,
+      "message": "yeah, I\u0027ll scrap this. Sorry for the review noise.",
+      "parentUuid": "edab9a15_8821e082",
+      "revId": "634d229d336079d9ccbaebf3d9b6922daa4f4c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "adcbc1df_17c63ef7",
         "filename": "appengine/monorail/framework/sql.py",
         "patchSetId": 2
