@@ -67,7 +67,8 @@ class HotlistsJsonFeed(jsonfeed.JsonFeed):
                                   mr.cnxn, recently_visited_hotlists[hid],
                                   self.services.user)) for
                              hid in recently_visited_hids if
-                             recently_visited_hotlists[hid] not in user_hotlists
+                             hid in recently_visited_hotlists
+                             and recently_visited_hotlists[hid] not in user_hotlists
                              and hid not in user_starred_hids],
         'user': mr.auth.email
         }
