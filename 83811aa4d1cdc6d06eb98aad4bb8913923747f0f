@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "bdd89510_7d4d5188",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T23:45:33Z",
+      "side": 1,
+      "message": "For that function (GetRevisionFromCommitPosition in commit_position_util.py), the approach we took is not the best one. I commented in the CL that function is added https://chromium-review.googlesource.com/c/infra/infra/+/901023/9/appengine/findit/services/flake_failure/commit_position_util.py#40\n\nThat should be fixed separately. Please file a bug for it.\n\nHowever, without change to step_util.GetValidBoundingBuilds, commit_position_util.GetRevisionFromCommitPosition should still work as it is.\n\nThe problem we try to solve in this CL is how to get the bounding builds for a given commit position, and it is unrelated to the functionality to map a commit position to its git hash. Let\u0027s try to not mix the two.\n\nThe problem here could still be solved with step_util.GetValidBoundingBuilds and without change to this function. As mentioned above, we just need to pass over (UPPER_BOUND_BUILD_NUMBER - 1000, UPPER_BOUND_BUILD_NUMBER) as parameters to this function from the caller code where we try to figure out the bounding builds for a commit position, excluding step_util.GetValidBoundingBuilds\n\nIs the explanation more clear now?",
+      "parentUuid": "ec69cf81_97351885",
+      "range": {
+        "startLine": 9,
+        "startChar": 53,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "83811aa4d1cdc6d06eb98aad4bb8913923747f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f010aec9_6bb92f1e",
         "filename": "appengine/findit/services/test/step_util_test.py",
         "patchSetId": 4
