@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77d10b3c_56eb06ec",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-10T00:02:39Z",
+      "side": 1,
+      "message": "I was able to run this, but not sure if it\u0027s because I installed it before or not. Make it inherit from a plain object instead.",
+      "parentUuid": "043e9a77_c3dc715d",
+      "range": {
+        "startLine": 14,
+        "startChar": 24,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "81b55b5c134a623617c50f2ee85c4544af253338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "919458b9_f6a208ca",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-09T19:33:16Z",
       "side": 1,
       "message": "double check: the test is expected to run slower than actual, and then it is marked as SLOW?",
+      "range": {
+        "startLine": 39,
+        "startChar": 44,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "81b55b5c134a623617c50f2ee85c4544af253338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d33491f_f1ccc10c",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-10T00:02:39Z",
+      "side": 1,
+      "message": "I think this status is actually for a test is expected to be slow. Need confirmation from robertma@.",
+      "parentUuid": "919458b9_f6a208ca",
       "range": {
         "startLine": 39,
         "startChar": 44,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "733fe477_0e2cc923",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-10T00:02:39Z",
+      "side": 1,
+      "message": "This is a copy from https://cs.chromium.org/chromium/build/scripts/slave/recipe_modules/test_utils/util.py\n\nrobertma@, could you provide us more info? Or we can discard it?",
+      "parentUuid": "5ac6f7ee_13643719",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "81b55b5c134a623617c50f2ee85c4544af253338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0fea05ac_3032fa0c",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2018-04-09T19:33:16Z",
       "side": 1,
       "message": "Will such a failure need an auto-revert?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 14
+      },
+      "revId": "81b55b5c134a623617c50f2ee85c4544af253338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "043820bc_caf73213",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-10T00:02:39Z",
+      "side": 1,
+      "message": "I think potentially the CL that depletes the baseline or the CL that added a test without baseline should be the culprit. But I\u0027m not sure if we should revert in this case.\n\nNeed robertma@ to confirm.",
+      "parentUuid": "0fea05ac_3032fa0c",
       "range": {
         "startLine": 60,
         "startChar": 4,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "691286aa_c9dc86a3",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-10T00:02:39Z",
+      "side": 1,
+      "message": "self.test_results_json should always be flattened version - I flatten all shard results before merging them as well.",
+      "parentUuid": "497876b1_db245ee7",
+      "range": {
+        "startLine": 105,
+        "startChar": 16,
+        "endLine": 105,
+        "endChar": 33
+      },
+      "revId": "81b55b5c134a623617c50f2ee85c4544af253338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c19cc8a_367cbe23",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 2
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "fd5027f8_558cfaa2",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-10T00:02:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c19cc8a_367cbe23",
+      "range": {
+        "startLine": 115,
+        "startChar": 20,
+        "endLine": 115,
+        "endChar": 31
+      },
+      "revId": "81b55b5c134a623617c50f2ee85c4544af253338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0552a41_91dc5ab1",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 2
@@ -151,6 +295,30 @@
       "writtenOn": "2018-04-09T19:33:16Z",
       "side": 1,
       "message": "Are the test results flatten out already? If not, they should still be a trie tree.",
+      "range": {
+        "startLine": 153,
+        "startChar": 39,
+        "endLine": 153,
+        "endChar": 65
+      },
+      "revId": "81b55b5c134a623617c50f2ee85c4544af253338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07e78730_04a0a564",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-10T00:02:39Z",
+      "side": 1,
+      "message": "self.test_results_json should always be flattened version.",
+      "parentUuid": "e0552a41_91dc5ab1",
       "range": {
         "startLine": 153,
         "startChar": 39,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "1c9a91fe_36b686df",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-10T00:02:39Z",
+      "side": 1,
+      "message": "Yes, as I mentioned in docstring, since this is a heuristic, it\u0027s possible the file doesn\u0027t exist.",
+      "parentUuid": "dcb59f6b_529ad34a",
+      "range": {
+        "startLine": 200,
+        "startChar": 8,
+        "endLine": 200,
+        "endChar": 55
+      },
+      "revId": "81b55b5c134a623617c50f2ee85c4544af253338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49aa9621_56fad82a",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 2
@@ -197,6 +389,30 @@
       "writtenOn": "2018-04-09T19:33:16Z",
       "side": 1,
       "message": "Should this be a standalone assertion instead?",
+      "range": {
+        "startLine": 281,
+        "startChar": 11,
+        "endLine": 281,
+        "endChar": 30
+      },
+      "revId": "81b55b5c134a623617c50f2ee85c4544af253338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba79ddda_6541a428",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-10T00:02:39Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment, could you explain?",
+      "parentUuid": "49aa9621_56fad82a",
       "range": {
         "startLine": 281,
         "startChar": 11,
@@ -229,6 +445,30 @@
       "revId": "81b55b5c134a623617c50f2ee85c4544af253338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ee04003_4052cc0e",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-10T00:02:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "950fe441_8d5dc7dc",
+      "range": {
+        "startLine": 287,
+        "startChar": 18,
+        "endLine": 287,
+        "endChar": 50
+      },
+      "revId": "81b55b5c134a623617c50f2ee85c4544af253338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
