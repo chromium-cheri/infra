@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58ecf739_2aa397f5",
+        "filename": "appengine/predator/analysis/suspect_filters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1123509
+      },
+      "writtenOn": "2018-04-10T22:50:59Z",
+      "side": 1,
+      "message": "Is there any special significance to this value? I assume we just want positive values, but are we expecting to have to avoid cases that are extremely close to 0 (e.g. 0.0000001, in which case this implementation makes sense)?",
+      "range": {
+        "startLine": 41,
+        "startChar": 56,
+        "endLine": 41,
+        "endChar": 60
+      },
+      "revId": "76ec9cc74040148c426cbca9d536e5aa55ee1128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
