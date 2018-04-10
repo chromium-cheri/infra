@@ -1,0 +1,9 @@
+[
+  "[submodule \"foo/bar\"]\n\tpath = foo/bar\n\turl = https://chromium.googlesource.com/xyz/abc\n",
+  {
+    "foo/bar": [
+      "https://chromium.googlesource.com/xyz/abc",
+      "41d25f51c301c5eee3737998b0d86573e4e91b90"
+    ]
+  }
+]
