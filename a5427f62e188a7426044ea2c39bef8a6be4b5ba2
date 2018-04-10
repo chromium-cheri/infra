@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a3bc7c86_3fc3f5c9",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T19:50:34Z",
+      "side": 1,
+      "message": "OK, I\u0027ll go with alphabetical.  Let me do that in a final patchset so that the outstanding review comments don\u0027t get scrambled.",
+      "parentUuid": "0d40383e_d40f649d",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3987643d_3ac2a154",
         "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-04-09T18:59:52Z",
       "side": 1,
       "message": "Should Issues have an optional Comments field, so that a single request can load everything for an issue detail page? Or are we expecting to always fire two RPCs, one for metadata and one for comments?",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f0b02e4_e0b230e4",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T19:50:34Z",
+      "side": 1,
+      "message": "Let\u0027s try separate at first.  I added a TODO to consider that as an optimization on IssueResponse in issues.proto.",
+      "parentUuid": "3987643d_3ac2a154",
       "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "930577b0_5d4a5612",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T19:50:34Z",
+      "side": 1,
+      "message": "I renumbered the tags to be consecutive.\n\nIsn\u0027t the need for the \"next available\" comment obsolete with proto3 because of the \"reserved\" statement?",
+      "parentUuid": "80c70d33_4bcfd9a9",
+      "range": {
+        "startLine": 40,
+        "startChar": 21,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28acf3dc_5a0ae0c1",
         "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
         "patchSetId": 3
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "403305b8_30eb8327",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T19:50:34Z",
+      "side": 1,
+      "message": "I thought about that, but we only display \"project:local_id\" and only show a summary later if the mouse hovers over one of references that becomes a link.  Retrieving and permission-checking referenced issues could actually be a bit expensive compared to the fastest that GetIssue could be.  So, I let\u0027s leave the summary out for now and try having clients request referenced issues asynchronously.",
+      "parentUuid": "28acf3dc_5a0ae0c1",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75c50815_1be4b60a",
         "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
         "patchSetId": 3
@@ -87,6 +165,24 @@
       "writtenOn": "2018-04-09T18:59:52Z",
       "side": 1,
       "message": "This is out of place here, but I\u0027m not sure how to do it better.\n\nIdeally, IssueRefs would just be the things that are subbed in for Issues when we don\u0027t want to send too much duplicate data, like UserRefs and ComponentRefs below. By having this here, we\u0027re saying that IssueRefs are *also* explicitly the things that represent blocking/blocked-on issues all the time.",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c8f95a4_69cf70e4",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T19:50:34Z",
+      "side": 1,
+      "message": "I wasn\u0027t thinking of using any of the Refs to huffmanize the responses:  not yet, and probably not ever.  I was thinking of Refs as actual references between objects that the client would need to request separately if they want full details.  So, IssueRef is for representing blocking, blocked-on, and merged-into as its main purpose.",
+      "parentUuid": "75c50815_1be4b60a",
       "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "a53e9136_9a41aa85",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T19:50:34Z",
+      "side": 1,
+      "message": "I moved is_deleted to a Mutable stanza.  The is_spam field is computed: admins just add a manual verdict record and that causes the newly computed is_spam to be true.",
+      "parentUuid": "4a101256_08084ff1",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 24
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9018e038_293630f4",
         "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
         "patchSetId": 3
@@ -127,6 +247,24 @@
       "writtenOn": "2018-04-09T18:59:52Z",
       "side": 1,
       "message": "I think that APIv2 is the time to modernize how we do this. Let\u0027s ditch the idea of exposing these old untyped string-concatenation Amendments, and instead start exposing true IssueDeltas (esp since those should be computable from the Snapshot table now, right?).\n\nThis also raises the question of how we want to handle querying for and serving historical versions of changes (what were the metadata fields at the time it was filed?) but I think that should be handled in a separate design doc.",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1f28761_9f867183",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T19:50:34Z",
+      "side": 1,
+      "message": "The IssueSnapshot table was created about 8 years too late.  Even though we are backfilling some data, it will never have all the data needed to replace amendments on the existing 800,000 issues.\n\nAlso, I don\u0027t think that any client can do anything with amendments other than display them.  I would just go with a single opaque string, except clients should probably display the field name in bold and the old value inside \"(was: ...)\".\n\nI\u0027m also really excited about using the snapshots to allow for temporal queries.  But, there\u0027s a lot to think through for that.",
+      "parentUuid": "9018e038_293630f4",
       "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -156,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "b51c559f_fb983ec6",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T19:50:34Z",
+      "side": 1,
+      "message": "OK, I changed the List methods to use offset and page_size.   Our services layer is meant to handle indexed pagination without getting too inefficient for high pagination pages.  So, the simplest thing to do now is to use them in the API.  We might go back to next_page tokens at some point in the future, but it would require major changes.",
+      "parentUuid": "98844a3c_ec72add0",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09799014_75646e84",
         "filename": "appengine/monorail/api/api_proto/issues.proto",
         "patchSetId": 3
@@ -167,6 +329,24 @@
       "writtenOn": "2018-04-09T18:59:52Z",
       "side": 1,
       "message": "What is the purpose of this RPC? Is it a historical holdover in APIv1 that we can ditch in v2?",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1463b4f8_b1f79c15",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T19:50:34Z",
+      "side": 1,
+      "message": "It is needed for the flipper.   We might not include a flipper in the FLT issue detail page, but we will need it eventually to replace the regular issue detail page.  This call can give you \"Issue N of M\" by loading at most (M/1000 + 1000) issues and a small response proto size, whereas having to use ListIssues would be loading all M issues with a huge response proto.",
+      "parentUuid": "09799014_75646e84",
       "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -190,6 +370,24 @@
     },
     {
       "key": {
+        "uuid": "b9430e10_98244bba",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T19:50:34Z",
+      "side": 1,
+      "message": "OK, let\u0027s keep that in mind as a future optimization.  I had also thought about a footer of referenced objects, but now I think we need to get the simplest things working before making it more complicated, and also that we might be trying to outdo standard compression algorithms that do pretty well for free.\n\nI changed this comment to say to consider including recent comments in the same response.",
+      "parentUuid": "b523b599_08845235",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8aed503a_548eebf2",
         "filename": "appengine/monorail/api/api_proto/issues.proto",
         "patchSetId": 3
@@ -201,6 +399,30 @@
       "writtenOn": "2018-04-09T18:59:52Z",
       "side": 1,
       "message": "Right now, we\u0027re exposing the internal names of these fields. It\u0027s time to reconsider whether we want to do that. We could provide a cleaner API to our customers by saying that these are \n\n  string project \u003d 1;\n  uint32 number \u003d 2;\n\nfor example. Do we want to do so?",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1361810_77296e79",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T19:50:34Z",
+      "side": 1,
+      "message": "I had also thought that, but I changed it back to these names because our developers will be working on both the client and server side so consistent names will be a lot less confusing.   We might imagine that there will someday be tons of external developers who only use this API without needing to know about monorail\u0027s own source code, but if we are ever so lucky, they can probably figure out project_name and local_id.",
+      "parentUuid": "8aed503a_548eebf2",
       "range": {
         "startLine": 71,
         "startChar": 9,
@@ -236,6 +458,30 @@
     },
     {
       "key": {
+        "uuid": "81e73f81_9d0d5022",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T19:50:34Z",
+      "side": 1,
+      "message": "Well, IssueDelta a forward delta for use in UpdateIssue calls and eventually for bulk edits.  It is in the issues.proto file rather than issue_objects.proto file because it is just part of a call, not something that is stored.  I don\u0027t think that we can replace Amendments with this.",
+      "parentUuid": "0c3b0707_637c0796",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 23
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e588dc4_e99842f7",
         "filename": "appengine/monorail/api/api_proto/user_objects.proto",
         "patchSetId": 3
@@ -253,6 +499,24 @@
     },
     {
       "key": {
+        "uuid": "15d852f7_35328b33",
+        "filename": "appengine/monorail/api/api_proto/user_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T19:50:34Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "9e588dc4_e99842f7",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85e65051_5b897816",
         "filename": "appengine/monorail/api/api_proto/users.proto",
         "patchSetId": 3
@@ -264,6 +528,24 @@
       "writtenOn": "2018-04-09T18:59:52Z",
       "side": 1,
       "message": "Also note in a comment that lookup by email is best-effort. If an email is provided, but the querying user doesn\u0027t have permission to see their unobscured email address, the lookup will fail.",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc3ded3b_b78745fb",
+        "filename": "appengine/monorail/api/api_proto/users.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-10T19:50:34Z",
+      "side": 1,
+      "message": "I split the method into two methods because I think that is simpler than using oneof in this case.\n\nI put in a note about being able to see unobscured.",
+      "parentUuid": "85e65051_5b897816",
       "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
