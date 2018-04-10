@@ -22,6 +22,29 @@
       "revId": "182e997d3253fe8625beb5a4a73248f32c24a005",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fbc897e_1b2d3983",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-10T16:58:56Z",
+      "side": 1,
+      "message": "Chromium-Try-Flakes only treats the failed tests from the failing \"test step (with patch)\" as flaky tests, and it ignores \"test step\" if both \"with patch\" and \"without patch\" are failing.",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "182e997d3253fe8625beb5a4a73248f32c24a005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
