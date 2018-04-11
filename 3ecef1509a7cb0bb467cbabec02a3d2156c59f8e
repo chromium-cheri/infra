@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b14447e_efebc6d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T20:57:31Z",
+      "side": 1,
+      "message": "It seems that we might miss one case https://cs.chromium.org/chromium/infra/appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py?q\u003dGetValidBoundingBuildsForStep\u0026l\u003d174\n\nIt could still be None here https://cs.chromium.org/chromium/infra/appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py?l\u003d133",
+      "range": {
+        "startLine": 9,
+        "startChar": 58,
+        "endLine": 10,
+        "endChar": 41
+      },
+      "revId": "3ecef1509a7cb0bb467cbabec02a3d2156c59f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5468a502_6fb5a797",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T20:57:31Z",
+      "side": 1,
+      "message": "As it is expected to pass in the upper bound build number, maybe make it an assertion here with error message?\n\nThis will make it easier for us to catch the case I mentioned above.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "3ecef1509a7cb0bb467cbabec02a3d2156c59f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "facb8a2d_09e5bb02",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T20:57:31Z",
+      "side": 1,
+      "message": "nit: mind adding error message here too?",
+      "range": {
+        "startLine": 108,
+        "startChar": 9,
+        "endLine": 108,
+        "endChar": 26
+      },
+      "revId": "3ecef1509a7cb0bb467cbabec02a3d2156c59f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22427f18_e32b4353",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T20:57:31Z",
+      "side": 1,
+      "message": "If it is a newly-added test step, it might not exists.\nThis is fine for most cases, but it might be good to add a TODO or something regarding this.",
+      "range": {
+        "startLine": 127,
+        "startChar": 6,
+        "endLine": 127,
+        "endChar": 66
+      },
+      "revId": "3ecef1509a7cb0bb467cbabec02a3d2156c59f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
