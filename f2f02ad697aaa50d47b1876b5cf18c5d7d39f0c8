@@ -52,6 +52,24 @@
       "revId": "f2f02ad697aaa50d47b1876b5cf18c5d7d39f0c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3d50efc_54a4ccaa",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-11T22:42:37Z",
+      "side": 1,
+      "message": "BTW, I\u0027ll explain another case just to clarify: Imagine the user working through issues in priority order high-to-low, editing the first high priority issue to be low priority, and advancing to the next issue.   They should advance to the second high priority issue, which is the one that was adjacent to the issue before the edit, not a low-priority issue that is adjacent after the edit.  As the user keeps advancing through all the high and medium issues, then the user would eventually re-encounter the original high priority issue that got bumped down to low priority at its new location in the list.  That is OK.",
+      "parentUuid": "77cff2c9_8659e3db",
+      "revId": "f2f02ad697aaa50d47b1876b5cf18c5d7d39f0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
