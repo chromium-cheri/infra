@@ -2,6 +2,292 @@
   "comments": [
     {
       "key": {
+        "uuid": "1ddee922_e7f0c207",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T19:32:42Z",
+      "side": 1,
+      "message": "build_results",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "441c2776_2fed456e",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T19:32:42Z",
+      "side": 1,
+      "message": "this looks like for a given set of groups keys there may be different values of ca.committed, but FWIU it cannot happen because the group keys include issue and patchset which, together, identify one patchset that is either committed or not. FWIU, from the SQL perspective, this should be equivalent to ANY_VALUE(ca.committed). If this is the intention, please consider updating this part to make it more clear; otherwise this query might be doing not exactly what is intended.",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 29
+      },
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2e4bb99_f8b6f8fa",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T19:32:42Z",
+      "side": 1,
+      "message": "this includes non-failures. I believe the following would contain only failures\n\n    ARRAY_AGG(\n      CASE \n        WHEN builds.status \u003d \u0027FAILURE\u0027 THEN\n          STRUCT(builds.id as id, builds.status as build_status, builds.steps)\n        ELSE NULL\n      END\n      IGNORE NULLS\n    ) AS build_results",
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e97c08a_b40be6b9",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T19:32:42Z",
+      "side": 1,
+      "message": "FWIU, we are querying all rows in the cq table, since aug 2017.\ni believe we should filter cq table in the same fashion too.",
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6791ca8_0c89e670",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T19:32:42Z",
+      "side": 1,
+      "message": "(after writing some comments below)\n\nthis can be simplified to\n\nHAVING\n   LOGICAL_OR(builds.status \u003d \u0027FAILURE\u0027),\n   AND LOGICAL_OR(builds.status \u003d \u0027SUCCESS\u0027)\n\nwhich means\n\nHAVING\n  (at least one build with status failure)\n  and (at least one build with status success)\n\nso no need for success and failures fields in SELECT",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 13
+      },
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "618d564b_5cf3b39f",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T19:32:42Z",
+      "side": 1,
+      "message": "nit: number",
+      "range": {
+        "startLine": 94,
+        "startChar": 17,
+        "endLine": 94,
+        "endChar": 22
+      },
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "210f853b_240094f3",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T19:32:42Z",
+      "side": 1,
+      "message": "nit: 1, not \"1\"\nsame below",
+      "range": {
+        "startLine": 102,
+        "startChar": 32,
+        "endLine": 102,
+        "endChar": 35
+      },
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d448a98e_401ced8c",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T19:32:42Z",
+      "side": 1,
+      "message": "nit: maybe put this field right after build_id because it is the group key, i.e. part of row key",
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fef7e113_88a7771c",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T19:32:42Z",
+      "side": 1,
+      "message": "do I understand correctly that this can only take values of 0 and 1?\nassuming we cannot have \u003e1 withPatch steps per build?\nsimilarly in without_patch_pass_num\nL138-139 support this.\n\nconsider making these fields boolean to more clearly express the intent, i.e. \n  \n  LOGICAL_OR(...)  as with_patch_failure,\n  LOGICAL_OR(...)  as without_patch_pass,\n\nLOGICAL_OR is somewhat more efficient because it stops \"counting\" as soon as it finds first TRUE\n\nstepping back... since these fields are used only in HAVING, it might be a bit simpler to inline them:\n\n       HAVING\n         LOGICAL_OR(step.name LIKE \u0027%(with patch)%\u0027 and step.status \u003d \u0027FAILURE\u0027)\n         AND LOGICAL_OR(step.name LIKE \u0027%(without patch)%\u0027 and step.status \u003d \u0027SUCCESS\u0027)",
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ea3e6ae_30346954",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T19:32:42Z",
+      "side": 1,
+      "message": "nit: +1 space here and in HAVING",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 8
+      },
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f5db4dd_e50d324b",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T19:32:42Z",
+      "side": 1,
+      "message": "How is this different from having this filter in flake_tests table? i.e.\n\nflake_tests AS (\n  SELECT ...\n  FROM flaky_steps fs\n  CROSS JOIN UNNEST(fs.step_map) step\n  INNER JOIN tr\n    ON ...\n  WHERE\n    tr.build_id !\u003d \u0027\u0027\n  )",
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "437c8e10_f94800e4",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T19:32:42Z",
+      "side": 1,
+      "message": "this has nothing to do with JOIN, does it? it does not touch tr table. Why isn\u0027t it in WHERE?",
+      "range": {
+        "startLine": 175,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 37
+      },
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e7aacc6_f0ed4564",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T19:32:42Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "044a4a7d_4d7b2531",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T19:32:42Z",
+      "side": 1,
+      "message": "i suspect adding a WHERE filter `tr.step_name like \"%(with patch)%\" might greatly improve performance\nbecause non-with-patch steps would be filtered out before JOINing (joining is the slow part)",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 70
+      },
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d940b88f_e988f8f0",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 21
@@ -18,6 +304,52 @@
         "startChar": 6,
         "endLine": 183,
         "endChar": 48
+      },
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "482a42f6_051e5338",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T19:32:42Z",
+      "side": 1,
+      "message": "i think this should be in the ON clause because this is how tables are joined",
+      "range": {
+        "startLine": 183,
+        "startChar": 6,
+        "endLine": 183,
+        "endChar": 48
+      },
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf23bc11_9a183578",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T19:32:42Z",
+      "side": 1,
+      "message": "consider: \n\n  \u0027PASS\u0027 NOT IN UNNEST(tr.run.actual)",
+      "range": {
+        "startLine": 186,
+        "startChar": 10,
+        "endLine": 186,
+        "endChar": 45
       },
       "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
