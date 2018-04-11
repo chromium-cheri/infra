@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ebe22b9_a3b7358f",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-11T04:07:24Z",
+      "side": 1,
+      "message": "Does this happen too late in some cases?  E.g., imagine that I am working through a list of issues with [owner:me] and I reassign the current issue to a different owner and want to advance to the next issue in the list.  The current issue is no longer in the list, so it has no position in the list and no adjacent issue.  The old code computed the next ID when the current issue page was generated, ahead of the time the current issue was modified.",
+      "revId": "f2f02ad697aaa50d47b1876b5cf18c5d7d39f0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

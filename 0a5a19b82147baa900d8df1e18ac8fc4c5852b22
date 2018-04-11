@@ -121,6 +121,24 @@
       "revId": "0a5a19b82147baa900d8df1e18ac8fc4c5852b22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f3de388_5f82687c",
+        "filename": "appengine/monorail/tracker/issueflipper.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-11T04:07:24Z",
+      "side": 1,
+      "message": "Oh, the redirects for the j/k keys is a good idea.  That addresses one of my main concerns about this approach.  Keep that for keystrokes before the XHR returns.  Then, when the XHR does return, use URLs for the specific next and prev issues so that the user would avoid the extra redirect.  You can disregard my comment about accuracy, I was just guessing because I didn\u0027t think about the keyboard shortcut race condition.",
+      "parentUuid": "1a05470d_0858254d",
+      "revId": "0a5a19b82147baa900d8df1e18ac8fc4c5852b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
