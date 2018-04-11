@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a7ac4894_81edfd48",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-11T18:45:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a23ec16f_5aebfec0",
+      "revId": "ae1ec457694d9bc93299306208eb68f9c64c046b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5da6f468_1206bb56",
         "filename": "appengine/monorail/framework/sql.py",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "d5c5b0bf_bc2007ce",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-11T18:45:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5da6f468_1206bb56",
+      "revId": "ae1ec457694d9bc93299306208eb68f9c64c046b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5254d749_0463041d",
         "filename": "appengine/monorail/framework/sql.py",
         "patchSetId": 6
@@ -50,6 +86,24 @@
       "revId": "ae1ec457694d9bc93299306208eb68f9c64c046b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad648be7_d5702154",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-11T18:45:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5254d749_0463041d",
+      "revId": "ae1ec457694d9bc93299306208eb68f9c64c046b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
