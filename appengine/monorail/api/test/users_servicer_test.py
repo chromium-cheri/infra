@@ -16,6 +16,7 @@ from api import users_servicer
 from api.api_proto import users_pb2
 from framework import authdata
 from framework import monorailcontext
+from framework import framework_helpers
 from testing import fake
 from services import service_manager
 
@@ -43,20 +44,22 @@ class UsersServicerTest(unittest.TestCase):
     self.mox.UnsetStubs()
     self.mox.ResetAll()
 
-  def testGetUsers(self):
-    """API call to GetUsers can reach the Do* method."""
+  def testGetUserByEmail(self):
+    """API call to GetUserRequest can reach the Do* method."""
     self.assertIsNone(self.users_svcr.rate_limiter)
-    request = users_pb2.GetUserRequest(email='test@example.com')
-    response = self.users_svcr.GetUser(
+    request = users_pb2.GetUserByEmailRequest(email='test@example.com')
+    response = self.users_svcr.GetUserByEmail(
         request, self.prpc_context, cnxn=self.cnxn,
         auth=authdata.AuthData(user_id=111L, email='owner@example.com'))
     self.assertEqual(codes.StatusCode.OK, self.prpc_context._code)
-    self.assertEqual(hash('test@example.com'), response.id)
+    hashed_email = framework_helpers.MurmurHash3_x86_32('test@example.com')
+    self.assertEqual(hashed_email, response.user_id)
 
-  def testDoGetUsers_Normal(self):
+  def testDoGetUserByEmail_Normal(self):
     """We can get a user by email address."""
-    request = users_pb2.GetUserRequest(email='test@example.com')
+    request = users_pb2.GetUserByEmailRequest(email='test@example.com')
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='owner@example.com')
-    response = self.users_svcr.DoGetUser(mc, request)
-    self.assertEqual(hash('test@example.com'), response.id)
+    response = self.users_svcr.DoGetUserByEmail(mc, request)
+    hashed_email = framework_helpers.MurmurHash3_x86_32('test@example.com')
+    self.assertEqual(hashed_email, response.user_id)

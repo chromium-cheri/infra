@@ -5,8 +5,9 @@
 
 syntax = "proto3";
 
-
 package monorail;
+
+import "api/api_proto/project_objects.proto";
 
 
 service Projects {
@@ -25,13 +26,6 @@ message ListProjectsRequest {
 message ListProjectsResponse {
   repeated Project projects = 1;
   string next_page_token = 2;
-}
-
-
-message Project {
-  string name = 1;
-  string summary = 2;
-  string description = 3;
 }
 
 

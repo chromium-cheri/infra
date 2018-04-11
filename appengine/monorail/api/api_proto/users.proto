@@ -7,18 +7,21 @@ syntax = "proto3";
 
 package monorail;
 
+import "api/api_proto/user_objects.proto";
 
 service Users {
   rpc GetUser (GetUserRequest) returns (User) {}
+  // Note: Getting a user by email address requires that the requesting
+  // user be allowed to view the unobscured email address.
+  rpc GetUserByEmail (GetUserByEmailRequest) returns (User) {}
 }
 
 
 message GetUserRequest {
-  string email = 1;
+  uint64 user_id = 1;
 }
 
 
-message User {
+message GetUserByEmailRequest {
   string email = 1;
-  int64 id = 2;
 }
