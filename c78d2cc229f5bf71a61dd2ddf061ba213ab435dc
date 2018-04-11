@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5c9f436f_178e04eb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-11T21:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9aed333_229c1b5d",
+      "range": {
+        "startLine": 39,
+        "startChar": 54,
+        "endLine": 39,
+        "endChar": 87
+      },
+      "revId": "c78d2cc229f5bf71a61dd2ddf061ba213ab435dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "178343ed_9a589379",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2018-04-11T21:12:42Z",
       "side": 1,
       "message": "note that context deadline might be reached here, say if gitiles server is substantially slower than expected. In this case, you\u0027d get error logged here, but you won\u0027t even get 500 error ever, since reaching context deadline is counted as HTTP 200 above. How will you know smth is wrong in such a case?",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 109
+      },
+      "revId": "c78d2cc229f5bf71a61dd2ddf061ba213ab435dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb099f44_12a2a656",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-11T21:27:02Z",
+      "side": 1,
+      "message": "We do return the error in line 123 and lines 55 through 57 make sure that we return a 500 error, right?",
+      "parentUuid": "178343ed_9a589379",
       "range": {
         "startLine": 121,
         "startChar": 1,
@@ -86,6 +134,24 @@
       "revId": "c78d2cc229f5bf71a61dd2ddf061ba213ab435dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6895671_fc78f535",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-11T21:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93bd40e7_9cfe7695",
+      "revId": "c78d2cc229f5bf71a61dd2ddf061ba213ab435dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
