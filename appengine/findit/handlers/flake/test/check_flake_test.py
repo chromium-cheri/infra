@@ -375,8 +375,6 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             False,
         'bug_id':
             '',
-        'culprit_analysis_status':
-            'Running',
         'culprit_confidence':
             '',
         'culprit_text':
@@ -579,8 +577,6 @@ class CheckFlakeTest(wf_testcase.WaterfallTestCase):
             False,
         'bug_id':
             '',
-        'culprit_analysis_status':
-            'pending',
         'culprit_confidence':
             '',
         'culprit_text':

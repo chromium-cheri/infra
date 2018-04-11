@@ -465,12 +465,11 @@
                      step-name="{{step_name}}"
                      test-name="{{test_name}}">
     </flake-test-info>
-    <flake-analysis-info regression-range-analysis-status="{{analysis_status}}"
+    <flake-analysis-info status="{{analysis_status}}"
                          regression-range-upper="{{regression_range_upper}}"
                          regression-range-lower="{{regression_range_lower}}"
                          regression-range-confidence="{{regression_range_confidence}}"
                          heuristic-analysis-results="{{suspected_culprits|tojson}}"
-                         culprit-analysis-status="{{culprit_analysis_status}}"
                          culprit-url="{{culprit_url}}"
                          culprit-text="{{culprit_text}}"
                          culprit-confidence="{{culprit_confidence}}"

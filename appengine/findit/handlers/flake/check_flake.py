@@ -1,4 +1,4 @@
-# Copyright 2016 The Chromium Authors. All rights reserved.
+  # Copyright 2016 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
@@ -506,18 +506,9 @@ class CheckFlake(BaseHandler):
     regression_range_confidence = AsPercentString(regression_range_confidence)
     culprit_confidence = AsPercentString(culprit_confidence)
 
-    # TODO(crbug.com/789289): Culprit status value should be correct.
-    culprit_status = (
-        analysis_status.STATUS_TO_DESCRIPTION.get(analysis.try_job_status) or
-        '')
-
-    if not culprit_status:
-      if analysis.status == analysis_status.RUNNING:
-        culprit_status = 'pending'
-      elif analysis.status == analysis_status.ERROR:
-        culprit_status = 'skipped'
-      else:
-        culprit_status = 'error'
+    status = analysis.status
+    if (analysis.try_job_status == analysis_status.ERROR or analysis.heuristic_analysis_status == analysis_status.ERROR):
+      status = analysis_status.ERROR
 
     # Just use utc now when request_time is missing, but don't save it.
     if not analysis.request_time:
@@ -594,8 +585,6 @@ class CheckFlake(BaseHandler):
             suspected_flake.get('lower_bound_git_hash', '') or ''),
         'regression_range_confidence':
             regression_range_confidence,
-        'culprit_analysis_status':
-            culprit_status,
         'culprit_url':
             culprit.get('url', ''),
         'culprit_text':
@@ -603,7 +592,8 @@ class CheckFlake(BaseHandler):
         'culprit_confidence':
             culprit_confidence,
         'bug_id':
-            str(analysis.bug_id) if analysis.bug_id else ''
+            str(analysis.bug_id) if analysis.bug_id else '',
+        'status': analysis_status.STATUS_TO_DESCRIPTION.get(status)
     }
 
     if (auth_util.IsCurrentUserAdmin() and analysis.completed and
