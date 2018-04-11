@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07931c36_0d1cdef8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T22:43:45Z",
+      "side": 1,
+      "message": "nit: to show flake occurrences?",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "3f93b2bd9cbdcc75192f6bca370fd794514a8355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f41acc68_112d4a6d",
+        "filename": "appengine/findit/handlers/flake/detection/flaky_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T22:43:45Z",
+      "side": 1,
+      "message": "return",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "3f93b2bd9cbdcc75192f6bca370fd794514a8355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3498071d_8cd1fe16",
+        "filename": "appengine/findit/handlers/flake/detection/flaky_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T22:43:45Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "3f93b2bd9cbdcc75192f6bca370fd794514a8355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e372cb5e_9656900d",
+        "filename": "appengine/findit/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T22:43:45Z",
+      "side": 1,
+      "message": "this doesn\u0027t match any rule in dispatch.yaml\n\nHow about using /flake/flaky-test and add a rule there for /flake/ ?\n\n/flake/detection/ is fine too.",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "3f93b2bd9cbdcc75192f6bca370fd794514a8355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
