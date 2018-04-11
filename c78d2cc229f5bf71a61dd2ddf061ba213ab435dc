@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "f93c1262_7256777f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-11T21:29:56Z",
+      "side": 1,
+      "message": "ah, nvm me - you are already returning 500 error, so all good.\n(i somehow thought this was called from inside scanCommits)",
+      "parentUuid": "eb099f44_12a2a656",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 109
+      },
+      "revId": "c78d2cc229f5bf71a61dd2ddf061ba213ab435dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93bd40e7_9cfe7695",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
         "patchSetId": 1
