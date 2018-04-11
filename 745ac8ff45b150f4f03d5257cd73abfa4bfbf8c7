@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5653e09f_30b2a6e8",
+        "filename": "appengine/findit/waterfall/flake/regression_range_analysis_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T22:32:09Z",
+      "side": 1,
+      "message": "how about?\n\nupper_bound \u003d upper_bound or master_flake_analysis.build_number",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 52
+      },
+      "revId": "745ac8ff45b150f4f03d5257cd73abfa4bfbf8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
