@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a23ec16f_5aebfec0",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-11T18:41:31Z",
+      "side": 1,
+      "message": "Style: need 2 blank lines.",
+      "revId": "ae1ec457694d9bc93299306208eb68f9c64c046b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5da6f468_1206bb56",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-11T18:41:31Z",
+      "side": 1,
+      "message": "Would it be better to set initial delay\u003d0.1?   Otherwise, we impose a big latency on the user who is unlucky enough to get an expired connection.",
+      "revId": "ae1ec457694d9bc93299306208eb68f9c64c046b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5254d749_0463041d",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-11T18:41:31Z",
+      "side": 1,
+      "message": "This could be queue.get().",
+      "revId": "ae1ec457694d9bc93299306208eb68f9c64c046b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
