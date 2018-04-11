@@ -16,6 +16,24 @@
       "revId": "f2f02ad697aaa50d47b1876b5cf18c5d7d39f0c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e0d4b31_3f36dbf9",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-11T04:21:45Z",
+      "side": 1,
+      "message": "That\u0027s a really good point, I\u0027m not sure how to fix that case :/\n\nThe only solution I can think of right now is blocking the form submit on the JSON flipper data response.",
+      "parentUuid": "2ebe22b9_a3b7358f",
+      "revId": "f2f02ad697aaa50d47b1876b5cf18c5d7d39f0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
