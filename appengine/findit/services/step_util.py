@@ -128,7 +128,7 @@ def GetValidBoundingBuildsForStep(
       return None, None
     return None, earliest_build_info
 
-  if requested_commit_position >= latest_build_info.commit_position:
+  if requested_commit_position > latest_build_info.commit_position:
     if not swarming.CanFindSwarmingTaskFromBuildForAStep(
         http_client, master_name, builder_name, upper_bound_build_number,
         step_name):
