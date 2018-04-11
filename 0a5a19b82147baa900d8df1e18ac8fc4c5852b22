@@ -103,6 +103,24 @@
       "revId": "0a5a19b82147baa900d8df1e18ac8fc4c5852b22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a05470d_0858254d",
+        "filename": "appengine/monorail/tracker/issueflipper.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-11T03:19:14Z",
+      "side": 1,
+      "message": "That is totally possible and I\u0027ll implement that. I implemented the redirects (FlipperNext/FlipperPrev) because we need a progressive fallback for the keyboard shortcut (j/k) case since users can type those keys before the JSON for the flipper returns.\n\nI didn\u0027t think about URLs being more accurate if computed later. Is that something we should take into consideration?",
+      "parentUuid": "6f37ae2c_2ceb34a1",
+      "revId": "0a5a19b82147baa900d8df1e18ac8fc4c5852b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
