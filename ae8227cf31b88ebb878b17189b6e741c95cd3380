@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9c537f95_d027d84b",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-11T18:41:02Z",
+      "side": 1,
+      "message": "1. ping is less expensive than establishing a new connection. Since we don\u0027t really need to ping a connection we just created, I moved the ping() call into the else: above.  So now it only pings connections when it gets them from the pool.\n\n2. See previous comments from jrobbins about wrapping it in a try/except.  If get cannot either make a new connection or get a ping\u0027able one from the pool (subject to framework_helpers.retry settings), it will raise an exception. Updated the docstring.",
+      "parentUuid": "8e17053b_a8b3da35",
+      "revId": "ae8227cf31b88ebb878b17189b6e741c95cd3380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13907815_93609d51",
         "filename": "appengine/monorail/framework/test/sql_test.py",
         "patchSetId": 5
