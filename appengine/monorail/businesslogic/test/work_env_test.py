@@ -13,6 +13,7 @@ from google.appengine.ext import testbed
 
 from businesslogic import work_env
 from framework import exceptions
+from features import send_notifications
 from proto import project_pb2
 from proto import tracker_pb2
 from services import service_manager
@@ -301,6 +302,9 @@ class WorkEnvTest(unittest.TestCase):
   def testUpdateIssueApprovalStatus(self):
     """We can update an issue's ApprovalValue status."""
     self.SignIn()
+    orig_prepsend = send_notifications.PrepareAndSendApprovalChangeNotification
+    send_notifications.PrepareAndSendApprovalChangeNotification = lambda *args, **kwargs: None
+
     av_21 = tracker_pb2.ApprovalValue(approval_id=21)
     av_24 = tracker_pb2.ApprovalValue(approval_id=24, approver_ids=[111L])
     phases = [tracker_pb2.Phase(
@@ -322,9 +326,14 @@ class WorkEnvTest(unittest.TestCase):
     self.assertEqual(amendment_comment.approval_id, 24)
     self.assertEqual(amendment_comment.amendments[-1].custom_field_name, 'Status')
 
+    send_notifications.PrepareAndSendApprovalChangeNotification = orig_prepsend
+
   def testUpdateIssueApprovalApprovers(self):
     """We can update an issue's approval approvers."""
     self.SignIn()
+    orig_prepsend = send_notifications.PrepareAndSendApprovalChangeNotification
+    send_notifications.PrepareAndSendApprovalChangeNotification = lambda *args, **kwargs: None
+
     av_23 = tracker_pb2.ApprovalValue(approval_id=23, approver_ids=[111L, 555L])
     phases = [tracker_pb2.Phase(
         phase_id=1, rank=1, approval_values=[av_23])]
@@ -341,6 +350,7 @@ class WorkEnvTest(unittest.TestCase):
     amendment_comment = self.services.issue.GetCommentsForIssue(self.cnxn, 78901)[-1]
     self.assertEqual(amendment_comment.approval_id, 23)
     self.assertEqual(amendment_comment.amendments[-1].custom_field_name, 'Approvers')
+    send_notifications.PrepareAndSendApprovalChangeNotification = orig_prepsend
 
   # FUTURE: testUpdateIssue()
 
