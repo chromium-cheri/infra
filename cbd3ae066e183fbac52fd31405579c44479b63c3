@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf1e0684_17029fa6",
+        "filename": "appengine/findit/ui/elements/detection/flake-occurrence.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T21:18:02Z",
+      "side": 1,
+      "message": "https",
+      "range": {
+        "startLine": 52,
+        "startChar": 23,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "cbd3ae066e183fbac52fd31405579c44479b63c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6207bfc_7ea409aa",
+        "filename": "appengine/findit/ui/elements/detection/flake-occurrence.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T21:18:02Z",
+      "side": 1,
+      "message": "Move master/builder/buildnumber here instead and remove all of them from above?\n\nMaybe master name/ builder name are enough. Your call.\nMy request here is for a concise UI.",
+      "range": {
+        "startLine": 53,
+        "startChar": 16,
+        "endLine": 53,
+        "endChar": 44
+      },
+      "revId": "cbd3ae066e183fbac52fd31405579c44479b63c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
