@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "210f3210_d245e72d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-11T21:12:42Z",
+      "side": 1,
+      "message": "another Go weirdness, looks as if units are time^2, but really it\u0027s because time.Second is not a duration, but an int :(",
+      "range": {
+        "startLine": 39,
+        "startChar": 54,
+        "endLine": 39,
+        "endChar": 87
+      },
+      "revId": "c78d2cc229f5bf71a61dd2ddf061ba213ab435dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "178343ed_9a589379",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-11T21:12:42Z",
+      "side": 1,
+      "message": "note that context deadline might be reached here, say if gitiles server is substantially slower than expected. In this case, you\u0027d get error logged here, but you won\u0027t even get 500 error ever, since reaching context deadline is counted as HTTP 200 above. How will you know smth is wrong in such a case?",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 109
+      },
+      "revId": "c78d2cc229f5bf71a61dd2ddf061ba213ab435dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93bd40e7_9cfe7695",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-11T21:12:42Z",
+      "side": 1,
+      "message": "nit: del empty line.",
+      "revId": "c78d2cc229f5bf71a61dd2ddf061ba213ab435dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
