@@ -123,6 +123,48 @@
       "revId": "6312937201c1262c8422bdef272dfe3878d89938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e91fbf78_fa24a041",
+        "filename": "appengine/monorail/sitewide/userhotlistsmenu.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-11T02:34:25Z",
+      "side": 1,
+      "message": "👍 done",
+      "parentUuid": "d0520abe_93f56721",
+      "range": {
+        "startLine": 49,
+        "startChar": 33,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "6312937201c1262c8422bdef272dfe3878d89938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77890c24_54f33505",
+        "filename": "appengine/monorail/sitewide/userhotlistsmenu.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-11T02:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0882c188_2bdf8fdd",
+      "revId": "6312937201c1262c8422bdef272dfe3878d89938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
