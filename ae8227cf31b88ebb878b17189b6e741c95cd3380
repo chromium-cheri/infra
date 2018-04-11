@@ -16,6 +16,24 @@
       "revId": "ae8227cf31b88ebb878b17189b6e741c95cd3380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "769d25fa_2c7b8676",
+        "filename": "appengine/monorail/framework/test/sql_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-11T18:28:42Z",
+      "side": 1,
+      "message": "thanks for catching",
+      "parentUuid": "13907815_93609d51",
+      "revId": "ae8227cf31b88ebb878b17189b6e741c95cd3380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
