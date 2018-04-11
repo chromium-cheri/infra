@@ -22,6 +22,30 @@
       "revId": "575899dae33aabcc1d3d6d58b4283b7ca5613cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ffdc1e9_746e1bf6",
+        "filename": "appengine/findit/services/flake_failure/commit_position_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T18:20:09Z",
+      "side": 1,
+      "message": "This is done in https://chromium-review.googlesource.com/c/infra/infra/+/1007886",
+      "parentUuid": "b0d51d8c_c9f3c4ea",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 65
+      },
+      "revId": "575899dae33aabcc1d3d6d58b4283b7ca5613cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
