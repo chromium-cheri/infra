@@ -155,6 +155,30 @@
     },
     {
       "key": {
+        "uuid": "06d54736_65e1f7b3",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-11T01:06:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d268f263_0f0a3b5a",
+      "range": {
+        "startLine": 38,
+        "startChar": 39,
+        "endLine": 38,
+        "endChar": 40
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "805bcd7f_f2cbc497",
         "filename": "infra/libs/deps2submodules/deps2submodules.py",
         "patchSetId": 1
@@ -950,6 +974,30 @@
       "side": 1,
       "message": "Pretty sure it\u0027s proto magic. I think the generated code automatically includes a __getattr__ method which gives access to all the variables on the message instance, so that \n\n  config.target\n\nand \n\n  config.get(\u0027target\u0027)\n\ndo exactly the same thing, but the latter can sub a default value.",
       "parentUuid": "13f382c6_c240614c",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "413b41c21064d68ceb7ca199994136019d2f794e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f165871_39b6cb50",
+        "filename": "infra/services/gsubmodd/gsubmodd.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-11T01:06:24Z",
+      "side": 1,
+      "message": "But the reason I even woke up to look at this is that it is now not working.  It says:\nAttributeError: \u0027GsubmoddConfig\u0027 object has no attribute \u0027get\u0027\n\nAlso, by playing with it interactively in a Python REPL I can see:\nAttributeError: \u0027GsubmoddConfig\u0027 object has no attribute \u0027__getattr__\u0027\n\nSo, \u003cshrug/\u003e",
+      "parentUuid": "a753cf98_2b32c3bb",
       "range": {
         "startLine": 44,
         "startChar": 18,

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee3ddcb5_ae59673b",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-11T01:06:24Z",
+      "side": 1,
+      "message": "(removed unused disable_path_prefix feature: dead code)",
+      "revId": "6b6a0aac4314c8943b3393d28c2bb398ca5a81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0a4ff1b_6a2fda3c",
+        "filename": "infra/services/gsubmodd/gsubmodd.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1246212
+      },
+      "writtenOn": "2018-04-11T01:06:24Z",
+      "side": 1,
+      "message": "(removed no-longer-used \"extra footers\" feature, as we discussed)",
+      "range": {
+        "startLine": 66,
+        "startChar": 30,
+        "endLine": 66,
+        "endChar": 37
+      },
+      "revId": "6b6a0aac4314c8943b3393d28c2bb398ca5a81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
