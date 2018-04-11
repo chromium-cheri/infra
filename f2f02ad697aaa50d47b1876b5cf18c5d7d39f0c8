@@ -34,6 +34,24 @@
       "revId": "f2f02ad697aaa50d47b1876b5cf18c5d7d39f0c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77cff2c9_8659e3db",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-11T22:35:49Z",
+      "side": 1,
+      "message": "I think that you could break up _Redirect() so that you can call a smaller part of it that computes a next_in_list_url used for NEXT_IN_LIST and call that before the call to ApplyIssueComment().   Then, pass next_in_list_url into here.\n\nOr, maybe a cleaner approach: compute three different next page URLs using three small functions, one for each possible after_issue_update enum value, called from an appropriate point, and then rewrite _ChooseNextPage() to be a very simple three-way condition about which one of them to use.",
+      "parentUuid": "6e0d4b31_3f36dbf9",
+      "revId": "f2f02ad697aaa50d47b1876b5cf18c5d7d39f0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
