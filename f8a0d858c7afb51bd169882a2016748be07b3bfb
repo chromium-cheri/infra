@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f22019a9_76195674",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-11T15:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59647168_4a3ee014",
+      "revId": "f8a0d858c7afb51bd169882a2016748be07b3bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "598a7d96_5da3b1fe",
         "filename": "appengine/monorail/framework/sql.py",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-04-11T03:09:29Z",
       "side": 1,
       "message": "I really like the approach of checking cnxn.ping() before giving it to the caller, but here you just set is_bad \u003d True and then give a non-working connection to the caller.  There needs to be some kind of retry loop, or use the @retry decorator and don\u0027t catch an exception here.",
+      "revId": "f8a0d858c7afb51bd169882a2016748be07b3bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89fc4cb4_37563249",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-11T15:23:42Z",
+      "side": 1,
+      "message": "Moved this to a method with @retry. I think we have to catch around the cnxn.ping call no matter what just to mark it as bad in case someone tries to release it back into the pool later though.  I have the code mark it as bad in a catch and re-raise the exception now.",
+      "parentUuid": "598a7d96_5da3b1fe",
       "revId": "f8a0d858c7afb51bd169882a2016748be07b3bfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2c7154ab_7bb78323",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-11T15:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc57e42a_16ad23cd",
+      "revId": "f8a0d858c7afb51bd169882a2016748be07b3bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23bf104a_33c01df9",
         "filename": "appengine/monorail/framework/sql.py",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2018-04-11T03:09:29Z",
       "side": 1,
       "message": "s/one connection/four connections/, we get issue comments, starring, spam verdicts, and spam verdict history in parallel.  This connection pooling is going to help more than I thought!   In fact, we should really look at whether each of those is a net win.  \n\nHaving 4 open connections per default module instance would limit us to 250 instances, which is like 3x what we normally have, but we could get up to that level in a DoS attack.  Cloud SQL 2nd generation will give us more, but it could still be worth it to use fewer.",
+      "revId": "f8a0d858c7afb51bd169882a2016748be07b3bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b06fc3c8_f12a2352",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-11T15:23:42Z",
+      "side": 1,
+      "message": "Updated the comment.",
+      "parentUuid": "23bf104a_33c01df9",
       "revId": "f8a0d858c7afb51bd169882a2016748be07b3bfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "19ef66f2_7d630ba9",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-11T15:23:42Z",
+      "side": 1,
+      "message": "Did the latter.",
+      "parentUuid": "e886c4e7_e94c4d09",
+      "revId": "f8a0d858c7afb51bd169882a2016748be07b3bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "477e1862_88d10063",
         "filename": "appengine/monorail/framework/test/sql_test.py",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "f8a0d858c7afb51bd169882a2016748be07b3bfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1624a1a6_c0663a3b",
+        "filename": "appengine/monorail/framework/test/sql_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-11T15:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "477e1862_88d10063",
+      "revId": "f8a0d858c7afb51bd169882a2016748be07b3bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
