@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59647168_4a3ee014",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-11T03:09:29Z",
+      "side": 1,
+      "message": "I think it would be more clear if this line was replaced by just an else:.",
+      "revId": "f8a0d858c7afb51bd169882a2016748be07b3bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "598a7d96_5da3b1fe",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-11T03:09:29Z",
+      "side": 1,
+      "message": "I really like the approach of checking cnxn.ping() before giving it to the caller, but here you just set is_bad \u003d True and then give a non-working connection to the caller.  There needs to be some kind of retry loop, or use the @retry decorator and don\u0027t catch an exception here.",
+      "revId": "f8a0d858c7afb51bd169882a2016748be07b3bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc57e42a_16ad23cd",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-11T03:09:29Z",
+      "side": 1,
+      "message": "What if we somehow create more than 5 connections on a certain DB instance?  This will hang when the 6th one gets returned.  It should check full() and then officially close that undesired connection.",
+      "revId": "f8a0d858c7afb51bd169882a2016748be07b3bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23bf104a_33c01df9",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-11T03:09:29Z",
+      "side": 1,
+      "message": "s/one connection/four connections/, we get issue comments, starring, spam verdicts, and spam verdict history in parallel.  This connection pooling is going to help more than I thought!   In fact, we should really look at whether each of those is a net win.  \n\nHaving 4 open connections per default module instance would limit us to 250 instances, which is like 3x what we normally have, but we could get up to that level in a DoS attack.  Cloud SQL 2nd generation will give us more, but it could still be worth it to use fewer.",
+      "revId": "f8a0d858c7afb51bd169882a2016748be07b3bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e886c4e7_e94c4d09",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-11T03:09:29Z",
+      "side": 1,
+      "message": "Style: need two blank lines before each of these.  Or, maybe eliminate these one-liners and just call get() and release() from MonorailConnection().",
+      "revId": "f8a0d858c7afb51bd169882a2016748be07b3bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "477e1862_88d10063",
+        "filename": "appengine/monorail/framework/test/sql_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-11T03:09:29Z",
+      "side": 1,
+      "message": "Style: There should be 2 blank lines above a top-level class or function.",
+      "revId": "f8a0d858c7afb51bd169882a2016748be07b3bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
