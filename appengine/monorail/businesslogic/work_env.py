@@ -423,8 +423,6 @@ class WorkEnv(object):
       self.services.issue.CreateIssueComment(
           self.mr.cnxn, issue, self.mr.auth.user_id, '', amendments=[status_amendment],
           approval_id=approval_id)
-    # TODO(jojwang): monorail:3588, send notification to devs or approvers
-    # on status change.
     logging.info('updated ApprovalValue %r for issue %r',
                  approval_id, issue_id)
 
