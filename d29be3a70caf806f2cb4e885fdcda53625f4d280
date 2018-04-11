@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6ae28ba_19799f4f",
+        "filename": "go/src/infra/tricium/functions/clang-format/clang-format.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-11T19:58:29Z",
+      "side": 1,
+      "message": "that deserves a 2018 :)",
+      "revId": "d29be3a70caf806f2cb4e885fdcda53625f4d280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48a2bd6a_2a60270c",
+        "filename": "go/src/infra/tricium/functions/clang-format/clang-format.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-11T19:58:29Z",
+      "side": 1,
+      "message": "wg\nand move it around line 49 since it\u0027s local to main()",
+      "revId": "d29be3a70caf806f2cb4e885fdcda53625f4d280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bea97e9c_2fa26800",
+        "filename": "go/src/infra/tricium/functions/clang-format/clang-format.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-11T19:58:29Z",
+      "side": 1,
+      "message": "this is unsafe",
+      "revId": "d29be3a70caf806f2cb4e885fdcda53625f4d280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9151c172_e87a1b1e",
+        "filename": "go/src/infra/tricium/functions/clang-format/clang-format.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-11T19:58:29Z",
+      "side": 1,
+      "message": "if err :\u003d cmd.Run(); err !\u003d nil {",
+      "revId": "d29be3a70caf806f2cb4e885fdcda53625f4d280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c2f8dec_cfa6648f",
+        "filename": "go/src/infra/tricium/functions/clang-format/clang-format.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-11T19:58:29Z",
+      "side": 1,
+      "message": "This optimization is counter productive.\nhttps://golang.org/pkg/bytes/#Equal\n-\u003e\nhttps://golang.org/src/bytes/bytes_decl.go?s\u003d522:550#L7\n-\u003e\nhttps://golang.org/src/runtime/asm_amd64.s#L2143\n\nthe length is the first thing compared.\n\nYou could advocate that it saves a Bytes() call but the call is fairly trivial:\nhttps://golang.org/src/bytes/buffer.go?s\u003d2218:2249#L45",
+      "revId": "d29be3a70caf806f2cb4e885fdcda53625f4d280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
