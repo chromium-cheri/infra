@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef2e6596_615071fc",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T04:38:03Z",
+      "side": 0,
+      "message": "Culprit is not shown anymore?",
+      "range": {
+        "startLine": 126,
+        "startChar": 16,
+        "endLine": 132,
+        "endChar": 27
+      },
+      "revId": "aada0dda36cda162dc811c03352306957b5b0689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

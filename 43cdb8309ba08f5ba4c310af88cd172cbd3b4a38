@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffa7bc96_fec6785d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T04:38:03Z",
+      "side": 1,
+      "message": "Add CL description to explain a little bit on how we simplify the status on the UI?",
+      "range": {
+        "startLine": 7,
+        "startChar": 34,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "43cdb8309ba08f5ba4c310af88cd172cbd3b4a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc9661a8_791fe1ff",
+        "filename": "appengine/findit/handlers/flake/check_flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T04:38:03Z",
+      "side": 1,
+      "message": "do we still need this?",
+      "range": {
+        "startLine": 579,
+        "startChar": 8,
+        "endLine": 580,
+        "endChar": 40
+      },
+      "revId": "43cdb8309ba08f5ba4c310af88cd172cbd3b4a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7531155_ab3b79c8",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T04:38:03Z",
+      "side": 1,
+      "message": "The new \"status\" field is not used?",
+      "range": {
+        "startLine": 468,
+        "startChar": 35,
+        "endLine": 468,
+        "endChar": 50
+      },
+      "revId": "43cdb8309ba08f5ba4c310af88cd172cbd3b4a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e3bad48_64967964",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T04:38:03Z",
+      "side": 1,
+      "message": "As we switch to commit position, I think substring is not reasonable anymore. A bug was filed by me for this.",
+      "range": {
+        "startLine": 214,
+        "startChar": 17,
+        "endLine": 214,
+        "endChar": 53
+      },
+      "revId": "43cdb8309ba08f5ba4c310af88cd172cbd3b4a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db0e6935_461354a5",
+        "filename": "appengine/findit/ui/elements/analysis/flake/flake-analysis-info.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T04:38:03Z",
+      "side": 1,
+      "message": "This is fine for now. But I think we could show the regression range along the way of analysis and it is expected to shrink and finally become a single commit.\n\nThat might be a little more complex. Please feel free to file a bug for this potential change for usability.",
+      "range": {
+        "startLine": 224,
+        "startChar": 17,
+        "endLine": 224,
+        "endChar": 53
+      },
+      "revId": "43cdb8309ba08f5ba4c310af88cd172cbd3b4a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
