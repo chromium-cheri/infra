@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "323cd55d_a83e5779",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-11T02:35:54Z",
+      "side": 1,
+      "message": "Correct, here\u0027s an example:\n  {\n    \"issue\": \"996634\",\n    \"patchset\": \"3\",\n    \"committed\": \"false\",\n    \"cq_name\": \"chromium/chromium/src\",\n    \"luci_project\": \"chromium\",\n    \"bucket\": \"try\",\n    \"builder\": \"cast_shell_linux\",\n    \"build_id\": \"8950063559184758896\",\n    \"master_name\": \"tryserver.chromium.linux\",\n    \"builder_name\": \"cast_shell_linux\",\n    \"build_number\": \"23587\",\n    \"original_step_name\": \"ipc_tests (with patch)\",\n    \"step_name\": \"ipc_tests \",\n    \"name\": \"IPCMojoBootstrapTest.Connect\",\n    \"attempt_ts\": \"2018-04-05 18:16:57 UTC\",\n    \"flake_type\": \"CQ_FALSE_REJECTION\"\n  },",
+      "parentUuid": "ae99d85b_390feae4",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 18
+      },
+      "revId": "436ffc5fe3b2542a3e2e18efa703b55ba06b7557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "684c77b1_8512eaaa",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 18
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "93046296_52f6a3b1",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-11T02:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "684c77b1_8512eaaa",
+      "range": {
+        "startLine": 134,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 44
+      },
+      "revId": "436ffc5fe3b2542a3e2e18efa703b55ba06b7557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92c5937c_542a3671",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 18
@@ -59,6 +107,30 @@
       "writtenOn": "2018-04-10T22:27:46Z",
       "side": 1,
       "message": "As we have the original step name, this one seems not useful now.",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 21
+      },
+      "revId": "436ffc5fe3b2542a3e2e18efa703b55ba06b7557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99fbd886_0bddd6c0",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-11T02:35:54Z",
+      "side": 1,
+      "message": "From my perspective, the normalized step name is what we want to store and use on Findit? You made the point about not being able to run an analysis from the normalized name, but could you elaborate more since most of what\u0027s there is actually the normalized version of the step name (which is probably because it\u0027s coming from waterfall).\n\nI think we want to run base_unittests rather than base_unittests (with patch).\n\n\nCan you clarify a bit?",
+      "parentUuid": "92c5937c_542a3671",
       "range": {
         "startLine": 171,
         "startChar": 6,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "55d9f76d_d3742691",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-11T02:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2954301_0170b3ed",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 41
+      },
+      "revId": "436ffc5fe3b2542a3e2e18efa703b55ba06b7557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f03fe8ad_ea0a3b95",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 18
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "dabfa3b8_3be28423",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-11T02:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f03fe8ad_ea0a3b95",
+      "range": {
+        "startLine": 183,
+        "startChar": 6,
+        "endLine": 185,
+        "endChar": 40
+      },
+      "revId": "436ffc5fe3b2542a3e2e18efa703b55ba06b7557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdd00568_9723013e",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 18
@@ -137,6 +257,30 @@
       "revId": "436ffc5fe3b2542a3e2e18efa703b55ba06b7557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5a5d3c8_f9e38cb0",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-11T02:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdd00568_9723013e",
+      "range": {
+        "startLine": 186,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 50
+      },
+      "revId": "436ffc5fe3b2542a3e2e18efa703b55ba06b7557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
