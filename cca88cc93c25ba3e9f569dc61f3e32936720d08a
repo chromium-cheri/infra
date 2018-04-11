@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "61334156_a2b1decc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-11T17:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84738438_8963bd75",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "cca88cc93c25ba3e9f569dc61f3e32936720d08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b875337_dd66ed29",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 17
