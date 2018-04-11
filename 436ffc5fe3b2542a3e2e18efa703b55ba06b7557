@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "d54bfb4c_9ed3f5e1",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T03:48:58Z",
+      "side": 1,
+      "message": "For flakes detected on CQ (like by Chromium-Try-Flakes as of now which is to be replaced by you effort here), we first map the step on the CQ trybot to the corresponding step on the Waterfall buildbot, and then use build artifacts from Waterfall to start the analysis.\n\nFor the mapping, it would be something like \"test step (with patch)\"/\"linux_chromium_rel_ng\" to \"test step\"/\"Linux Tests\". Regarding how the mapping works, the info is from the step_metadata in https://ci.chromium.org/p/chromium/builders/luci.chromium.try/linux_chromium_rel_ng/67119 for example.",
+      "parentUuid": "99fbd886_0bddd6c0",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 21
+      },
+      "revId": "436ffc5fe3b2542a3e2e18efa703b55ba06b7557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2954301_0170b3ed",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 18

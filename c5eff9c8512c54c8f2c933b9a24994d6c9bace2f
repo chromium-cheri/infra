@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85689221_b14a20f2",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T03:48:58Z",
+      "side": 1,
+      "message": "logically, this one is more relevant to the step name comparison below.",
+      "range": {
+        "startLine": 177,
+        "startChar": 8,
+        "endLine": 177,
+        "endChar": 54
+      },
+      "revId": "c5eff9c8512c54c8f2c933b9a24994d6c9bace2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fc4e06c_36c50ae5",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T03:48:58Z",
+      "side": 1,
+      "message": "optional tuning: move to the subquery named \"tr\" above. Less data to join, the better performance. However, the BQ engine itself might do such optimization itself, but I don\u0027t know for sure.",
+      "range": {
+        "startLine": 184,
+        "startChar": 6,
+        "endLine": 186,
+        "endChar": 46
+      },
+      "revId": "c5eff9c8512c54c8f2c933b9a24994d6c9bace2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
