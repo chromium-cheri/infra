@@ -1,0 +1,106 @@
+<link rel="import" href="../bower_components/polymer/polymer.html">
+
+<dom-module id="mono-flipper">
+  <template>
+    <style>
+      .pagination {
+        text-align: center;
+        display: flex;
+      }
+      .pagination div {
+        flex: 1;
+      }
+      .hidden {
+        visibility: hidden;
+      }
+      @media (max-width: 1024px) {
+        .pagination {
+          display: block;
+        }
+      }
+    </style>
+
+    <div class="pagination">
+      <div class$="[[ _urlClasses(prevUrl) ]]">
+        <a href$="{{ prevUrl }}" title="Prev">&lsaquo; Prev</a>
+      </div>
+      <div class$="[[ _urlClasses(showCounts) ]]">
+        {{ current }} of {{ totalCount }}
+      </div>
+      <div class$="[[ _urlClasses(nextUrl) ]]">
+        <a href$="[[ nextUrl ]]" title="Next">Next &rsaquo;</a>
+      </div>
+    </div>
+  </template>
+  <script>
+    'use strict';
+
+    class MonoFlipper extends Polymer.Element {
+      static get is() { return 'mono-flipper'; }
+
+      static get properties() {
+        return {
+          current: Number,
+          totalCount: Number,
+          xsrfToken: String,
+          prevUrl: {
+            type: String,
+            value: null,
+          },
+          nextUrl: {
+            type: String,
+            value: null,
+          },
+          showCounts: {
+            type: Boolean,
+            value: false,
+          },
+        };
+      }
+
+      connectedCallback() {
+        super.connectedCallback();
+        this.fetchFlipperData();
+      }
+
+      fetchFlipperData() {
+        if (!this.xsrfToken) {
+          console.error('Attribute xsrf-token required.');
+          return;
+        }
+
+        const formData = new FormData();
+        formData.append('token', this.xsrfToken);
+
+        fetch(`detail/flipper.do${location.search}`, {
+          credentials: 'include',
+          method: 'POST',
+          body: formData,
+        }).then((res) => res.text())
+          .then((rawDataStr) => {
+            // Strip XSSI prefix.
+            const data = JSON.parse(rawDataStr.substr(5));
+            // Add one since we display cardinal number in UI.
+            this.current = data.cur_index + 1;
+            this.totalCount = data.total_count;
+            if (data.prev_iid) {
+              this.prevUrl = `detail/previous${location.search}`;
+            }
+            if (data.next_iid) {
+              this.nextUrl = `detail/next${location.search}`;
+            }
+            if (this.current && this.totalCount) {
+              this.showCounts = true;
+            }
+          }
+        );
+      }
+
+      _urlClasses(url) {
+        return url ? '' : 'hidden';
+      }
+    }
+
+    customElements.define(MonoFlipper.is, MonoFlipper);
+  </script>
+</dom-module>
