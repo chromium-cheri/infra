@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01f23dd4_4d335889",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T04:13:21Z",
+      "side": 1,
+      "message": "Add a comment how we decide on the value of 500.",
+      "range": {
+        "startLine": 47,
+        "startChar": 63,
+        "endLine": 47,
+        "endChar": 66
+      },
+      "revId": "f5bad6a1529ea67c573858c677373a6a62a13dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74b0b6a9_c493d558",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T04:13:21Z",
+      "side": 1,
+      "message": "This would cause trouble if we rerun an old analysis, e.g. an old analysis is started at build 800, the latest build number is 1500 when rerun is triggered, and the lower bound will be limited to build 1000 which is way after the build 800.\n\nMay be fine for this patch as a quick workaround, but this patch won\u0027t work for all cases. The best upper bound for an analysis is the build number from which the analysis starts, and has to be passed from outside of this function.",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 34
+      },
+      "revId": "f5bad6a1529ea67c573858c677373a6a62a13dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b878759e_1f1376b0",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T04:13:21Z",
+      "side": 1,
+      "message": "Add assertion error message to make it clear what goes wrong.",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 28
+      },
+      "revId": "f5bad6a1529ea67c573858c677373a6a62a13dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
