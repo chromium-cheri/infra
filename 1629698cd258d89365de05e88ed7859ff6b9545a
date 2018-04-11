@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36e2d39b_5794ace0",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-11T17:07:28Z",
+      "side": 1,
+      "message": "Mocking out a method with a lambda like this is fine, but you should use a try-finally block otherwise a failure here can also produce mysterious failures in other test cases that waste debugging time.  \n\nWe\u0027ve been using mox, but going forward I\u0027d like to see us start using the \"mock\" library because it is the standard for python 3 and has been backported to python 2.  It is already included in our python libraries somehow, so I think that you could do\nimport mock\nand then wrap each test method with\n@mock.patch(\u0027send_notifications.PrepareAndSendApprovalChangeNotification\u0027)\n\nSheng used mock for the v1 test cases, and preditor, findit, and chromium_build all used it.  I haven\u0027t used it much myself yet.  Docs are at http://www.voidspace.org.uk/python/mock/.",
+      "revId": "1629698cd258d89365de05e88ed7859ff6b9545a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
