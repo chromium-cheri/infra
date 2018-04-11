@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d940b88f_e988f8f0",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T18:02:30Z",
+      "side": 1,
+      "message": "I still believe this line is better to be in the ON condition above together with the step name comparison.\n\nBut let\u0027s hear feedback from other folks too.",
+      "range": {
+        "startLine": 183,
+        "startChar": 6,
+        "endLine": 183,
+        "endChar": 48
+      },
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
