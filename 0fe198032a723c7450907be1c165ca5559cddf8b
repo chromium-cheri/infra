@@ -214,6 +214,54 @@
     },
     {
       "key": {
+        "uuid": "d9842592_45310bf6",
+        "filename": "appengine/findit/ui/elements/detection/flake-occurrence.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T21:09:59Z",
+      "side": 1,
+      "message": "this URL returns a JSON response. I think you want an HTML page.\nI guess, we could change that endpoint to redirect to the URL. WDYT?",
+      "parentUuid": "8b008555_cdc3dfb0",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "0fe198032a723c7450907be1c165ca5559cddf8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1baacc23_a60c02f7",
+        "filename": "appengine/findit/ui/elements/detection/flake-occurrence.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-11T21:09:59Z",
+      "side": 1,
+      "message": "this URL returns a JSON response. I think you want an HTML page.\nI guess, we could change that endpoint to redirect to the URL. WDYT?",
+      "parentUuid": "8b008555_cdc3dfb0",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "0fe198032a723c7450907be1c165ca5559cddf8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07c01b18_845c83c9",
         "filename": "appengine/findit/ui/elements/detection/flake-occurrence.html",
         "patchSetId": 4
