@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "6f11dc5c_e58e34d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T00:11:15Z",
+      "side": 1,
+      "message": "Looking into bug https://bugs.chromium.org/p/chromium/issues/detail?id\u003d830660, I think both problems mentioned above should be fixed.",
+      "parentUuid": "bdd89510_7d4d5188",
+      "range": {
+        "startLine": 9,
+        "startChar": 53,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "83811aa4d1cdc6d06eb98aad4bb8913923747f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f010aec9_6bb92f1e",
         "filename": "appengine/findit/services/test/step_util_test.py",
         "patchSetId": 4
