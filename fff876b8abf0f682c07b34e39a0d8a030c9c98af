@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5b1ae59a_f2b86eca",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-11T17:59:25Z",
+      "side": 1,
+      "message": "Allowing the request formats for Update and Presubmit to diverge opens the gate for the checking they perform to diverge as well. What if one develops a flag regarding how the request should behave in certain circumstances (such as an edit conflict)? I think the Presubmit functionality should be predicated on the idea of \"what would happen *if* I processed this request right now\", and therefore should take the exact same input.",
+      "parentUuid": "2569492f_f5b4cbbe",
+      "range": {
+        "startLine": 34,
+        "startChar": 22,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "fff876b8abf0f682c07b34e39a0d8a030c9c98af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc00bb22_511a6f89",
         "filename": "appengine/monorail/api/api_proto/issues.proto",
         "patchSetId": 5

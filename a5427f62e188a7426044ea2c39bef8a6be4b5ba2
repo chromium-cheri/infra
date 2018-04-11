@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "689e9807_bf109f56",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-11T17:59:25Z",
+      "side": 1,
+      "message": "[marking resolved]",
+      "parentUuid": "8c1b1e0a_54ac72fc",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3987643d_3ac2a154",
         "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
         "patchSetId": 3
@@ -203,6 +221,30 @@
     },
     {
       "key": {
+        "uuid": "e620f7ac_411676a3",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-11T17:59:25Z",
+      "side": 1,
+      "message": "\"reserved\" is about \"don\u0027t reuse this number\". \"next available\" is about \"don\u0027t bother looking through the numbers, just use this one\". It\u0027s a faster shortcut than reading through the whole, possibly out-of-order, proto message to determine the next number.",
+      "parentUuid": "1bd1b5c4_1e41d6bb",
+      "range": {
+        "startLine": 40,
+        "startChar": 21,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28acf3dc_5a0ae0c1",
         "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
         "patchSetId": 3
@@ -321,6 +363,24 @@
       "side": 1,
       "message": "Eeeee!  I\u0027m thinking of protos as types, and a ref is a completely different type of object than the full object.  As a client author, if I saw that some field holds an Issue, I would assume a full Issue, not just two field filled in.  We\u0027d need to complicate the docs for the API to show where we really mean Issue and where Issue really means an IssueRef.  I think it\u0027s better to express that with protos treated as types.",
       "parentUuid": "472c1b45_06bd5c32",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "534bd07d_56f3a995",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-11T17:59:25Z",
+      "side": 1,
+      "message": "Our API clients, including the frontend, are regularly going to have to deal with incompletely-filled-out objects all the time. That\u0027s how permissions work: I can see this Group object, but I can\u0027t see its members; I can see this Project object, but I can\u0027t see its owners; I can see this Issue, but I can\u0027t see its summary; I can see this User, but I can\u0027t see their personal notification settings.\n\nProtos are types. But they\u0027re structs, and structs have no requirement that every field have a value. Both Python and JS (and Go) embrace the concept of initialized objects which nonetheless have None/undefined for some of their fields.\n\nThat said, I\u0027m mostly fine with the idea of *Refs. I\u0027m here to make us think critically about our API design instead of regurgitating the decisions we\u0027ve made in the past.\n\nHow about we replace is_dangling with an enum to indicate what hosting system it\u0027s on? Then we could have the default value be \"MONORAIL \u003d 0\" for hosted here, \"CODESITE \u003d 1\" for dangling issues, and in the future possibly expand to things like \"GITHUB \u003d 2\" or \"JIRA \u003d 3\".",
+      "parentUuid": "ddbfdd44_fc61e3d3",
       "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -463,6 +523,24 @@
       "side": 1,
       "message": "If we ever find a client that needs structured deltas instead of just strings to display, we could add structured deltas as an option (with a big caveat that we don\u0027t have that data before 2018).  I added a comment to say that this is for display only and that we do not offer structured deltas.",
       "parentUuid": "7b835203_4e9b14d1",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e805e9d_d2e40518",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-11T17:59:25Z",
+      "side": 1,
+      "message": "I found a client: the new polymer UI built on top of APIv2. I am saying that I think we should proactively change this\na) to provide a cleaner interface for any future API clients\nb) to provide a cleaner interface for ourselves while building the new UI\nc) when we have the chance, i.e. now\nYou want to use APIv2 as an opportunity to restructure some of the application layers of code to make the app more maintainable. I similarly want to use APIv2 as an opportunity to restructure the logical objects (not necessarily the relational db layer) that the app and its clients handle. I think that the current representation of Amendments is capital-B Bad, and even without changing any underlying storage, could easily be made more general and more sane. As soon as this old structure gets enshrined in APIv2, it will be that much harder to change and truly take advantage of snapshots.",
+      "parentUuid": "fca424a9_f477cca8",
       "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -635,6 +713,24 @@
     },
     {
       "key": {
+        "uuid": "87fc183c_b3e1a50a",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-11T17:59:25Z",
+      "side": 1,
+      "message": "To be clear: I\u0027m not saying that we should remove the flipper and this API right now. I didn\u0027t realize that was the purpose for this API at first.\n\nCan you explain to me what is so vital about the flipper that it isn\u0027t subject to normal metrics collection and would never be removed from the product even if its usage were zero or near zero?",
+      "parentUuid": "69f395ed_f2ee54ee",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b523b599_08845235",
         "filename": "appengine/monorail/api/api_proto/issues.proto",
         "patchSetId": 3
@@ -783,6 +879,30 @@
     },
     {
       "key": {
+        "uuid": "78923c6b_b6eae443",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-11T17:59:25Z",
+      "side": 1,
+      "message": "Thanks, and I agree with your decisions on the specific fields discussed here.",
+      "parentUuid": "1bf26bb3_531a3387",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c3b0707_637c0796",
         "filename": "appengine/monorail/api/api_proto/issues.proto",
         "patchSetId": 3
@@ -878,6 +998,30 @@
     },
     {
       "key": {
+        "uuid": "87efaec3_4ca569d8",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-11T17:59:25Z",
+      "side": 1,
+      "message": "I\u0027m not proposing putting the fields directly into UpdateIssueRequest. I\u0027m proposing a message something like this:\n\n  message UpdateIssueRequest {\n    int32 request_id \u003d 1;\n    bool send_email \u003d 2;\n    Issue update \u003d 3;\n    string comment \u003d 4;\n    repeated bytes attachments \u003d 5;\n    FieldMask mask \u003d 6;\n  }\n\nIf the user only wants to post a text comment, they post\n\n  { \n    request_id: \u0027deadbeef\u0027\n    send_email: true\n    comment: \u0027my two cents\u0027\n    mask: [\u0027send_email\u0027, \u0027comment\u0027]\n  }\n\nIf the user only wants to add the \"Milestone-Foo\" label alongside the existing \"Priority-High\" label, they post\n\n  { \n    request_id: \u0027deadbeef\u0027\n    send_email: true\n    update: {\n      labels: {label: \u0027Priority-High\u0027}\n      labels: {label: \u0027Milestone-Foo\u0027}\n    }\n    mask: [\u0027send_email\u0027, \u0027issue.labels\u0027]\n  }\n\nThe BulkUpdateIssueRequest could be the same, except with a \u0027repeated Issue issue \u003d 3\u0027 field instead. Or if you don\u0027t like the possibility of an API client constructing a different update for each issue in the bulk request, it could have a single \u0027Issue update \u003d 3\u0027 field to contain the update, and a \u0027repeated IssueRef issues \u003d 4\u0027 to identify which issues to update.\n\nBottom line, sticking with the same IssueDelta structure that the current UI and APIv1 use is what leads to all of the rejected edits due to conflicts. I\u0027d like to design APIv2 such that we don\u0027t repeat that unfriendly experience.",
+      "parentUuid": "92fe0063_b03b9046",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 23
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e588dc4_e99842f7",
         "filename": "appengine/monorail/api/api_proto/user_objects.proto",
         "patchSetId": 3
@@ -910,6 +1054,24 @@
       "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87512059_90496bfb",
+        "filename": "appengine/monorail/api/api_proto/user_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-11T17:59:25Z",
+      "side": 1,
+      "message": "[marking resolved]",
+      "parentUuid": "15d852f7_35328b33",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
