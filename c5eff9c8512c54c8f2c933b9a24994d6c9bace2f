@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0d91f9e9_85057b26",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-11T17:48:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85689221_b14a20f2",
+      "range": {
+        "startLine": 177,
+        "startChar": 8,
+        "endLine": 177,
+        "endChar": 54
+      },
+      "revId": "c5eff9c8512c54c8f2c933b9a24994d6c9bace2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fc4e06c_36c50ae5",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 19
@@ -45,6 +69,30 @@
       "revId": "c5eff9c8512c54c8f2c933b9a24994d6c9bace2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d83fc31e_78dcfcb4",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-11T17:48:47Z",
+      "side": 1,
+      "message": "I\u0027m sure it will optimize everything.",
+      "parentUuid": "7fc4e06c_36c50ae5",
+      "range": {
+        "startLine": 184,
+        "startChar": 6,
+        "endLine": 186,
+        "endChar": 46
+      },
+      "revId": "c5eff9c8512c54c8f2c933b9a24994d6c9bace2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
