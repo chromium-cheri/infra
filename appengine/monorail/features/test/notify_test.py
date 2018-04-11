@@ -85,6 +85,14 @@ class SendNotificationTest(unittest.TestCase):
         url=urls.NOTIFY_BLOCKING_CHANGE_TASK + '.do')
     self.assertEqual(1, len(tasks))
 
+  def testPrepareAndSendApprovalChangeNotification(self):
+    notify.PrepareAndSendApprovalChangeNotification(
+        78901, 3, 'testbed-test.appspotmail.com', 55)
+
+    tasks = self.taskqueue_stub.get_filtered_tasks(
+        url=urls.NOTIFY_APPROVAL_CHANGE_TASK + '.do')
+    self.assertEqual(1, len(tasks))
+
   def testSendIssueBulkChangeNotification_CommentOnly(self):
     notify.SendIssueBulkChangeNotification(
         issue_ids=[78901],

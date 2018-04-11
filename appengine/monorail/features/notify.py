@@ -88,6 +88,18 @@ def PrepareAndSendIssueBlockingNotification(
   taskqueue.add(url=urls.NOTIFY_BLOCKING_CHANGE_TASK + '.do', params=params)
 
 
+def PrepareAndSendApprovalChangeNotification(
+    issue_id, approval_id, hostport, comment_id, send_email=True):
+  """Create a task to follow up on an approval change."""
+
+  params = dict(
+      issue_id=issue_id, approval_id=approval_id, hostport=hostport,
+      comment_id=comment_id, send_email=int(send_email))
+
+  logging.info('adding approval notify task with params %r', params)
+  taskqueue.add(url=urls.NOTIFY_APPROVAL_CHANGE_TASK + '.do', params=params)
+
+
 def SendIssueBulkChangeNotification(
     issue_ids, hostport, old_owner_ids, comment_text, commenter_id,
     amendments, send_email, users_by_id):
@@ -803,8 +815,8 @@ class NotifyApprovalChangeTask(notify_helpers.NotifyTaskBase):
       self, cnxn, hostport, issue, project, approval_value, comment, users_by_id):
     """Formulate emails to be sent."""
 
-    # TODO(jojwang): monorail:3588, get approval_url
-    approval_url = ''
+    approval_url = framework_helpers.IssueCommentURL(
+        hostport, project, issue.local_id, is_approval=True)
 
     # TODO(jojwang): monorail:3588, currently one approver/status change
     # creates one comment with one amendment and no content. If this changes,
