@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2569492f_f5b4cbbe",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-11T00:29:02Z",
+      "side": 1,
+      "message": "It\u0027s not the same as UpdateIssue: there is no request_id for idempotency because a presubmit is not an edit, and there is no send_email because there\u0027s no persistent change to notify about.  While we could use the same request and just leave out those fields, I want to actually take advantage of protobufs as types to help clarify what the client should be sending us.  Also, the two requests could diverge more in the future and adding fields to either one will not break clients but changing to a whole new request type at that time would break future clients.",
+      "parentUuid": "de2266b6_58c99043",
+      "range": {
+        "startLine": 34,
+        "startChar": 22,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "fff876b8abf0f682c07b34e39a0d8a030c9c98af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc00bb22_511a6f89",
         "filename": "appengine/monorail/api/api_proto/issues.proto",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "fff876b8abf0f682c07b34e39a0d8a030c9c98af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6289d437_dad09a88",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-11T00:29:02Z",
+      "side": 1,
+      "message": "Done.  I also changed page_size to uint32 because it should never be negative.  I don\u0027t know why they used int32 in the guidelines.",
+      "parentUuid": "dc00bb22_511a6f89",
+      "revId": "fff876b8abf0f682c07b34e39a0d8a030c9c98af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
