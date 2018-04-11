@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa933450_71b3b9fc",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-11T15:37:24Z",
+      "side": 1,
+      "message": "I think you need the call to queue.empty(), queue.get() and cxnn.ping() in the same loop or @retry method.  As it is, a connection that fails ping() would just have is_bad \u003d True and then it would be given back to the caller where it would cause a 500 as soon as it is used.  Also, with a catch-all except clause, there will never be a retry.\n\nWhy is the strategy to prevent a bad cnxn from being put back into the pool?  A cnxn could go bad while being in the pool by the passage of time.  I think the rule should be that regardless of any bad cnxn\u0027s in the pool, no bad one is given out.  So, if a ping fails, we could just let the python garbage collector have it while we iterate to create or queue.get() another cnxn.",
+      "revId": "36f4fb492f97b7b5db0dd20a061bd140a04b4016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
