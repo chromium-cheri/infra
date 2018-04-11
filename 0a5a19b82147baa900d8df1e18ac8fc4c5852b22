@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "dba55d0b_80217c6c",
+        "filename": "appengine/monorail/templates/tracker/issue-description-update-form.ezt",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-11T02:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "0a5a19b82147baa900d8df1e18ac8fc4c5852b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dee1c394_5eede9b3",
         "filename": "appengine/monorail/tracker/issuedetail.py",
         "patchSetId": 11
@@ -19,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "dddc2938_8713d004",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-11T02:53:13Z",
+      "side": 1,
+      "message": "Also re: your other comment, I\u0027ll look into using the async-loaded data to fill in URLs for this next URL redirect and the flipper prev/next buttons.",
+      "parentUuid": "dee1c394_5eede9b3",
+      "revId": "0a5a19b82147baa900d8df1e18ac8fc4c5852b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66b35e80_1ec3e8d6",
         "filename": "appengine/monorail/tracker/issueflipper.py",
         "patchSetId": 11
@@ -30,6 +65,24 @@
       "writtenOn": "2018-04-10T21:40:57Z",
       "side": 1,
       "message": "This would be more easily testable if it returned the URL string.  The caller could call redirect().",
+      "revId": "0a5a19b82147baa900d8df1e18ac8fc4c5852b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf7d10bb_38d987cd",
+        "filename": "appengine/monorail/tracker/issueflipper.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-11T02:53:13Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "66b35e80_1ec3e8d6",
       "revId": "0a5a19b82147baa900d8df1e18ac8fc4c5852b22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
