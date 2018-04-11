@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "10ea5a58_125b20f4",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T20:03:16Z",
+      "side": 1,
+      "message": "I think the same patchset could have multiple CQ run, e.g. 1. one dry-run followed by a real CQ attempt, 2. Developer clicked \"Submit to CQ\" twice due to false CQ rejection.\n\nIn such case, the same issue/patchset would have multiple rows in chrome-infra-events.aggregated.cq_attempts, and only one row has True as the value of committed.\n\nThe goal here is to know whether the patch is committed or not eventually. So this is correct, but could be optimized with the LOGICAL_OR as you suggested below.",
+      "parentUuid": "441c2776_2fed456e",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 29
+      },
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f2e4bb99_f8b6f8fa",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 21
@@ -248,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "7991bfb0_5f73b20a",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T20:03:16Z",
+      "side": 1,
+      "message": "I asked Brandon to move them up here, because I thought that would filter out data before join instead of after join and improve performance. But maybe I\u0027m wrong?\n\nAlternative (and maybe better) is to move all the filtering to the table/sub-query where the data is from/pulled.",
+      "parentUuid": "437c8e10_f94800e4",
+      "range": {
+        "startLine": 175,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 37
+      },
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1e7aacc6_f0ed4564",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 21
@@ -276,6 +324,30 @@
       "writtenOn": "2018-04-11T19:32:42Z",
       "side": 1,
       "message": "i suspect adding a WHERE filter `tr.step_name like \"%(with patch)%\" might greatly improve performance\nbecause non-with-patch steps would be filtered out before JOINing (joining is the slow part)",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 70
+      },
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba0d78c6_03f44fc7",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-11T20:03:16Z",
+      "side": 1,
+      "message": "It has to be here for exact matching for failed tests under a specific flaky test step.",
+      "parentUuid": "044a4a7d_4d7b2531",
       "range": {
         "startLine": 180,
         "startChar": 8,
