@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "059adc92_41641d86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-12T01:09:28Z",
+      "side": 1,
+      "message": "Why not use \"Flaky test name:\" instead?",
+      "range": {
+        "startLine": 13,
+        "startChar": 34,
+        "endLine": 13,
+        "endChar": 51
+      },
+      "revId": "2007d309bb27e10a1b8155e6c822ae91267cc6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1091f28c_17da744a",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
         "patchSetId": 1
@@ -112,6 +135,76 @@
         "startChar": 1,
         "endLine": 36,
         "endChar": 16
+      },
+      "revId": "2007d309bb27e10a1b8155e6c822ae91267cc6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c9e0099_3e40fe46",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-12T01:09:28Z",
+      "side": 1,
+      "message": "I think we should use the \"Flaky test name:\" instead.",
+      "parentUuid": "69749747_d0321c09",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "2007d309bb27e10a1b8155e6c822ae91267cc6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e5c088b_0e587f8c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-12T01:09:28Z",
+      "side": 1,
+      "message": "wylieb@: IIRC, you said the original one (failedStepPrefix) is still added in the commit message. Could you confirm?\n\nIf so, this is not needed.",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 2
+      },
+      "revId": "2007d309bb27e10a1b8155e6c822ae91267cc6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9ca055f_f4364051",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-12T01:09:28Z",
+      "side": 1,
+      "message": "see comment above.",
+      "range": {
+        "startLine": 97,
+        "startChar": 29,
+        "endLine": 97,
+        "endChar": 44
       },
       "revId": "2007d309bb27e10a1b8155e6c822ae91267cc6a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
