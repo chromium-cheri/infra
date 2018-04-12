@@ -35,6 +35,7 @@ func TestProjectIsKnown(t *testing.T) {
 	})
 }
 
+// XXX: Remove this test after removing all uses of LookupProjectDetails
 func TestLookupProjectDetails(t *testing.T) {
 	Convey("Test Environment", t, func() {
 

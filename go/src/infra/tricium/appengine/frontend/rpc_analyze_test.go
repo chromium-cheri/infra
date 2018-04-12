@@ -36,6 +36,7 @@ type mockConfigProvider struct {
 }
 
 func (*mockConfigProvider) GetServiceConfig(c context.Context) (*tricium.ServiceConfig, error) {
+	// XXX update this so that this is moved into GetAllProjectConfigs
 	return &tricium.ServiceConfig{
 		Projects: []*tricium.ProjectDetails{
 			{
@@ -62,6 +63,23 @@ func (*mockConfigProvider) GetProjectConfig(c context.Context, p string) (*trici
 			{
 				Role:     tricium.Acl_REQUESTER,
 				Identity: okACLUser,
+			},
+		},
+	}, nil
+}
+
+func (*mockConfigProvider) GetAllProjectConfigs(c context.Context) (map[string]*tricium.ProjectConfig, error) {
+	// TODO(qyearsley): Move project details over here.
+	return map[string]*tricium.ProjectConfig{
+		project: {
+			Repos: []*tricium.RepoDetails{
+				{
+					Kind: tricium.RepoDetails_GIT,
+					GitDetails: &tricium.GitRepoDetails{
+						Repository: "https://chromium.googlesource.com/playground/gerrit-tricium",
+						Ref:        "master",
+					},
+				},
 			},
 		},
 	}, nil

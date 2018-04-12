@@ -146,6 +146,11 @@ func (*mockConfigProvider) GetProjectConfig(c context.Context, project string) (
 	}, nil
 }
 
+func (*mockConfigProvider) GetAllProjectConfigs(c context.Context) (map[string]*tricium.ProjectConfig, error) {
+	// TODO(qyearsley): Move project details into this one
+	return map[string]*tricium.ProjectConfig{}, nil
+}
+
 func TestLaunchRequest(t *testing.T) {
 	Convey("Test Environment", t, func() {
 		tt := &trit.Testing{}
