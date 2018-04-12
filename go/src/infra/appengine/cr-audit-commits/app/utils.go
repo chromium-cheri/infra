@@ -303,6 +303,10 @@ func loadConfig(rc *router.Context) (*RepoConfig, *RepoState, error) {
 	if !ok {
 		return nil, nil, fmt.Errorf("Unknown or missing config %s", rs.ConfigName)
 	}
+	cfg, err = cfg.SetConcreteRef(ctx)
+	if err != nil {
+		return nil, nil, err
+	}
 	return cfg, rs, nil
 }
 

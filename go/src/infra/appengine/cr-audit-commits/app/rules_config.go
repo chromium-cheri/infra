@@ -10,6 +10,14 @@ import (
 	"go.chromium.org/luci/common/proto/git"
 )
 
+// DynamicRefFunc is a functype for functions that match a RepoConfig with a
+// dynamically determined ref.
+type DynamicRefFunc func(context.Context, RepoConfig) (*RepoConfig, error)
+
+// GetStartingCommitFunc is a functype for functions that get the commit in a
+// ref to start auditing from.
+type GetStartingCommitFunc func(context.Context, RepoConfig) (string, error)
+
 // RepoConfig represents the hard-coded config for a monitored repo and a
 // pointer to the entity representing its datastore-persisted state.
 type RepoConfig struct { // These are expected to be hard-coded.
@@ -24,6 +32,9 @@ type RepoConfig struct { // These are expected to be hard-coded.
 	// with the notification state for failed audits.
 	Rules         map[string]RuleSet
 	NotifierEmail string
+	// The following fields are ignored if MultipleBranches is set to false.
+	DynamicRefFunction        DynamicRefFunc
+	GetStartingCommitFunction GetStartingCommitFunc
 }
 
 // RepoURL composes the url of the repository by appending the branch.
@@ -34,6 +45,30 @@ func (rc *RepoConfig) RepoURL() string {
 // LinkToCommit composes a url to a specific commit
 func (rc *RepoConfig) LinkToCommit(commit string) string {
 	return rc.BaseRepoURL + "/+/" + commit
+}
+
+// SetConcreteRef returns a copy of the repoconfig modified to account for
+// dynamic refs, if the function has been set, otherwise returns the repo config
+// unmodified.
+func (rc *RepoConfig) SetConcreteRef(ctx context.Context) (*RepoConfig, error) {
+	if rc.DynamicRefFunction != nil {
+		modifiedRC, err := (*rc).DynamicRefFunction(ctx, *rc)
+		if err != nil {
+			return nil, err
+		}
+		return modifiedRC, nil
+	}
+	return rc, nil
+}
+
+// GetStartingCommit returns the first commit a ref should be audited on
+// whether dynamically or statically determined.
+func (rc *RepoConfig) GetStartingCommit(ctx context.Context) (string, error) {
+	if rc.GetStartingCommitFunction != nil {
+		return (*rc).GetStartingCommitFunction(ctx, *rc)
+	}
+	// Fallback to statically-set starting commit.
+	return rc.StartingCommit, nil
 }
 
 // RuleMap maps each monitored repository to a list of account/rules structs.
@@ -85,6 +120,8 @@ var RuleMap = map[string]*RepoConfig{
 				notificationFunction: fileBugForMergeApprovalViolation,
 			},
 		},
+		DynamicRefFunction:        StableConfig,
+		GetStartingCommitFunction: GetBranchPointForRef,
 	},
 }
 

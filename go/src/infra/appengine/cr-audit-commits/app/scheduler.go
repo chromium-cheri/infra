@@ -22,10 +22,21 @@ import (
 func Scheduler(rc *router.Context) {
 	ctx, resp := rc.Context, rc.Writer
 	for configName, config := range RuleMap {
+		config, err := config.SetConcreteRef(ctx)
+		if err != nil {
+			logging.WithError(err).Errorf(ctx, "Could not determine the concrete ref for %s due to %s", configName, err.Error())
+			RefAuditsDue.Add(ctx, 1, false)
+			continue
+		}
 		state := RepoState{RepoURL: config.RepoURL()}
 		switch err := ds.Get(ctx, state); err {
 		case ds.ErrNoSuchEntity:
-			state.LastKnownCommit = config.StartingCommit
+			state.LastKnownCommit, err = config.GetStartingCommit(ctx)
+			if err != nil {
+				logging.WithError(err).Errorf(ctx, "Could not determine first commit for ref %s due to %s", config.BranchName, err.Error())
+				RefAuditsDue.Add(ctx, 1, false)
+				continue
+			}
 			state.ConfigName = configName
 			err := ds.Put(ctx, state)
 			if err != nil {
@@ -39,7 +50,7 @@ func Scheduler(rc *router.Context) {
 			http.Error(resp, err.Error(), 500)
 			return
 		}
-		err := taskqueue.Add(ctx, "default",
+		err = taskqueue.Add(ctx, "default",
 			&taskqueue.Task{
 				Method: "GET",
 				Path:   fmt.Sprintf("/_task/auditor?ref=%s", url.QueryEscape(config.RepoURL())),
