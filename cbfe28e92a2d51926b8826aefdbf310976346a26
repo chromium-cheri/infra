@@ -93,6 +93,30 @@
       "revId": "cbfe28e92a2d51926b8826aefdbf310976346a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83b08720_b75649da",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-12T22:32:56Z",
+      "side": 1,
+      "message": "hm, ok, that\u0027s fine although just a little implicit.",
+      "parentUuid": "90f828bd_e734453e",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 13
+      },
+      "revId": "cbfe28e92a2d51926b8826aefdbf310976346a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
