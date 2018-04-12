@@ -309,6 +309,30 @@
     },
     {
       "key": {
+        "uuid": "98c762e9_dc7fc01c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-12T23:18:57Z",
+      "side": 1,
+      "message": "I left the original revert reason intact and added a flake-specific footer.",
+      "parentUuid": "d4e4c596_9bbf8894",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 2
+      },
+      "revId": "2007d309bb27e10a1b8155e6c822ae91267cc6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9ca055f_f4364051",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
         "patchSetId": 1
