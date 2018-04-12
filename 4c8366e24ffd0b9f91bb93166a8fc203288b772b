@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "2c56b393_368c27c0",
+        "filename": "go/src/infra/tricium/functions/clang-format/clang-format.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-12T19:26:39Z",
+      "side": 1,
+      "message": "It works:\n- Create a few goroutines\n- Wait for all goroutines to exit\n- Close the channel\n\nAt call site:\n- Start this function in a goroutine\n- empty the channel until it is closed\n\nSince emptying the channel means this function is done, this is synchronized.",
+      "parentUuid": "812c6325_71035e06",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 11
+      },
+      "revId": "4c8366e24ffd0b9f91bb93166a8fc203288b772b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c52d0f72_17e9b635",
         "filename": "go/src/infra/tricium/functions/clang-format/clang-format.go",
         "patchSetId": 2
