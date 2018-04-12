@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "782d729b_a670a0d6",
+        "filename": "build/OWNERS",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-04-12T17:48:59Z",
+      "side": 1,
+      "message": "sneaky :)",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "938b75ea548370bd426119463a4453489d80b7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7d841a8_48ec8726",
+        "filename": "build/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-04-12T17:48:59Z",
+      "side": 1,
+      "message": "it would have been smart to namespace these post-build actions into some top level key, so it could look like:\n\n  build: ...\n  post_build: \n    script:\n  pre_package:\n    copies: \n    posix_symlinks:\n  package: ...\n\nSo then \u0027post_build\u0027 obviously comes after build and before pre_package",
+      "range": {
+        "startLine": 78,
+        "startChar": 25,
+        "endLine": 78,
+        "endChar": 75
+      },
+      "revId": "938b75ea548370bd426119463a4453489d80b7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be784e6e_57dea3e0",
+        "filename": "build/build.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-04-12T17:48:59Z",
+      "side": 1,
+      "message": "should this be \u0027custom_build\u0027? or \u0027pre_package_hook\u0027?\n\n\u0027build\u0027 is very generic sounding and there\u0027s a lot of uses of it around this script",
+      "range": {
+        "startLine": 96,
+        "startChar": 26,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "938b75ea548370bd426119463a4453489d80b7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89d47891_ef71c3ae",
+        "filename": "build/build.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-04-12T17:48:59Z",
+      "side": 1,
+      "message": "ick; we should document that the custom script runs with the implicit environment of the build.py process if shebang has `python`. \n\nCould we also add an `elif \u0027vpython\u0027 in shebang` and then set argv0 to `vpython{,.bat}`? Then the script could control its own python environment at least.",
+      "range": {
+        "startLine": 918,
+        "startChar": 12,
+        "endLine": 918,
+        "endChar": 26
+      },
+      "revId": "938b75ea548370bd426119463a4453489d80b7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea195c78_f41ddafc",
+        "filename": "build/build.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2018-04-12T17:48:59Z",
+      "side": 1,
+      "message": "print args too, maybe?",
+      "range": {
+        "startLine": 924,
+        "startChar": 41,
+        "endLine": 924,
+        "endChar": 42
+      },
+      "revId": "938b75ea548370bd426119463a4453489d80b7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
