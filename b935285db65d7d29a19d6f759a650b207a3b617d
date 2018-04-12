@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5abde636_efae9211",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-12T23:10:51Z",
+      "side": 1,
+      "message": "Just a thought, but it\u0027s your call: separate logics on scanning/auditing/notifying ?",
+      "range": {
+        "startLine": 11,
+        "startChar": 41,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "b935285db65d7d29a19d6f759a650b207a3b617d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fbf16fc_292153c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-12T23:10:51Z",
+      "side": 1,
+      "message": "If this includes the tests for the audit_worker, it might worth separating out into another file.",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 62
+      },
+      "revId": "b935285db65d7d29a19d6f759a650b207a3b617d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdc04d19_a837edee",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_notification_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-12T23:10:51Z",
+      "side": 1,
+      "message": "Are the tests for auditor.go or notification.go or both?",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "b935285db65d7d29a19d6f759a650b207a3b617d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
