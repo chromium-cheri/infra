@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e90235cf_8a8d6f3b",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-12T22:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "156e9d2d_c9e10d1c",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 7
+      },
+      "revId": "cbfe28e92a2d51926b8826aefdbf310976346a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e72c865_63372131",
         "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-12T22:19:49Z",
       "side": 1,
       "message": "it could be None if a PRE_test failed all the runs. A safe one might be to pass the test name in.\n\nAlternative is https://cs.chromium.org/chromium/infra/appengine/findit/services/gtest.py?q\u003dRemoveAllPrefixes",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 13
+      },
+      "revId": "cbfe28e92a2d51926b8826aefdbf310976346a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90f828bd_e734453e",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-12T22:28:03Z",
+      "side": 1,
+      "message": "I think that\u0027s what the if statement on L73 is for",
+      "parentUuid": "1e72c865_63372131",
       "range": {
         "startLine": 65,
         "startChar": 4,
