@@ -29,10 +29,27 @@ def _ParseFlakeSwarmingTaskOutput(task_data, output_json, error):
     # Use whatever's available in output_json.
     test_statuses = test_results.GetTestsRunStatuses(output_json)
 
-    # There should be exactly 1 test that was run.
-    assert len(test_statuses.keys()) == 1
+    # Cases here could be:
+    # 1. testA has no prerun
+    # keys = [suite.testA]
+    # In this case, we'd use the actual test results.
+    # 2. testA has a prerun and it failed
+    # keys = [suite.PRE_testA]
+    # In this case, we'd use the prerun results in place of th actual results.
+    # 3. testA has a prerun and it passed
+    # keys = [suite.PRE_testA, suite.testA]
+    # In this case we'd use the actual test results.
+    tests = test_statuses.keys()
+    # There are no cases for 3 or more results.
+    assert len(tests) < 3
 
-    test_name = test_statuses.keys()[0]
+    # This covers cases 1 & 2 above.
+    if len(tests) == 1:
+      test_name = tests[0]
+    # Covers case 3 above.
+    else:
+      test_name = tests[0] if 'PRE_' not in tests[0] else tests[1]
+
     tries = test_statuses.get(test_name, {}).get('total_run', 0)
     successes = test_statuses.get(test_name, {}).get('SUCCESS', 0)
 
