@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c52d0f72_17e9b635",
+        "filename": "go/src/infra/tricium/functions/clang-format/clang-format.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-12T00:33:55Z",
+      "side": 1,
+      "message": "I generally prefer comments to be wrapped at 80 cols so it is easier to diff side-by-side later on but how easy it is depends on your text editor; vim makes it trivial but I don\u0027t know for other text editors.",
+      "revId": "4c8366e24ffd0b9f91bb93166a8fc203288b772b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "787c1d2c_6a79568d",
+        "filename": "go/src/infra/tricium/functions/clang-format/clang-format.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-12T00:33:55Z",
+      "side": 1,
+      "message": "Do you expect this source file to eventually have \u003e1 call to this function? Otherwise I\u0027d inline it.",
+      "revId": "4c8366e24ffd0b9f91bb93166a8fc203288b772b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
