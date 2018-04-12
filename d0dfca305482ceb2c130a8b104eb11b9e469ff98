@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "065fc526_58151383",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-12T19:18:51Z",
+      "side": 1,
+      "message": "more of a hook than step.",
+      "range": {
+        "startLine": 10,
+        "startChar": 59,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "d0dfca305482ceb2c130a8b104eb11b9e469ff98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6093558e_b69a5161",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-12T19:18:51Z",
+      "side": 1,
+      "message": "We\u0027d better get rid of this assertion as PRE_ could be nested.\n\nselect path from `test-results-hrd.events.test_results` result where path like \u0027%PRE_PRE_%\u0027 limit 100\n\nDeviceIDTest.PRE_PRE_PRE_NewUsers",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 25
+      },
+      "revId": "d0dfca305482ceb2c130a8b104eb11b9e469ff98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08628c86_5dfb5a77",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-12T19:18:51Z",
+      "side": 1,
+      "message": "Due to the nested \"PRE_\", this might not work well.",
+      "range": {
+        "startLine": 51,
+        "startChar": 30,
+        "endLine": 51,
+        "endChar": 66
+      },
+      "revId": "d0dfca305482ceb2c130a8b104eb11b9e469ff98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01c90539_cc1b4d2e",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-12T19:18:51Z",
+      "side": 1,
+      "message": "It\u0027s better to push this into the gtest result parser.\nYou may coordinate with chanli@ as she has a CL to refactoring the gtest result parser code.\n\nAt least, we\u0027d better make the code here usable.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 66
+      },
+      "revId": "d0dfca305482ceb2c130a8b104eb11b9e469ff98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
