@@ -2,9 +2,11 @@
 package: infra/luci-py
 description: contents of luci-py
 
-# Platform agnostic really, but need to pick one platform to build on.
+# Platform agnostic really, but need to pick one platform to build on, and this
+# platform has to be Windows :) Otherwise we get symlinks inside the package and
+# it becomes unusable on Windows, see crbug.com/831837.
 platforms:
-  - linux-amd64
+  - windows-amd64
 
 root: ../../luci
 
