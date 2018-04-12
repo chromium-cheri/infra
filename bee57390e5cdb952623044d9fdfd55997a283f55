@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a32a6405_8bb1f75b",
+        "filename": "build/packages/luci-py.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2018-04-12T00:55:00Z",
+      "side": 1,
+      "message": "Did I imagine that there was an option to build without symlinks in the first place? Or was that only for installation?",
+      "revId": "bee57390e5cdb952623044d9fdfd55997a283f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
