@@ -25,6 +25,8 @@ func TestCheckMissingCopyright(t *testing.T) {
 				Category: "Copyright/Incorrect",
 				Message:  "Incorrect copyright statement",
 				Path:     path,
+				EndLine:  6,
+				EndChar:  57,
 				Url:      "https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#file-headers",
 			})
 		})
@@ -36,6 +38,8 @@ func TestCheckMissingCopyright(t *testing.T) {
 				Category: "Copyright/Missing",
 				Message:  "Missing copyright statement",
 				Path:     path,
+				EndLine:  1,
+				EndChar:  13,
 				Url:      "https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#file-headers",
 			})
 		})
@@ -47,6 +51,8 @@ func TestCheckMissingCopyright(t *testing.T) {
 				Category: "Copyright/OutOfDate",
 				Message:  "Out of date copyright statement (omit the (c) to update)",
 				Path:     path,
+				EndLine:  6,
+				EndChar:  0,
 				Url:      "https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#file-headers",
 			})
 		})
