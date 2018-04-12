@@ -29,10 +29,15 @@ def _ParseFlakeSwarmingTaskOutput(task_data, output_json, error):
     # Use whatever's available in output_json.
     test_statuses = test_results.GetTestsRunStatuses(output_json)
 
-    # There should be exactly 1 test that was run.
-    assert len(test_statuses.keys()) == 1
+    # Support PRE_ prefixes, taking the most recent PRE_ run if there's no
+    # proper test run.
+    tests = test_statuses.keys()
 
-    test_name = test_statuses.keys()[0]
+    # Get the actual test name if one exists, and fallback to the smallest
+    # test name with the PRE_ prefix.
+    test_name = next((test for test in tests if 'PRE_' not in test),
+                     min(tests, key=len))
+
     tries = test_statuses.get(test_name, {}).get('total_run', 0)
     successes = test_statuses.get(test_name, {}).get('SUCCESS', 0)
 
