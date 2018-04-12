@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "294d56e1_82ec9f6e",
+        "filename": "go/src/infra/tricium/functions/copyright/copyright.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-12T17:37:45Z",
+      "side": 1,
+      "message": "I wonder whether it makes sense to add \"StartLine: 1, StartChar: 0\" since the first line is line 1 rather than 0.",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 27
+      },
+      "revId": "63436958685fb0e5e66806302f6e5900eeee54b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c096c8e_f14a967a",
+        "filename": "go/src/infra/tricium/functions/copyright/copyright_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-12T17:37:45Z",
+      "side": 1,
+      "message": "Bikeshedding comment, related to test style in general, not this CL in particular:\n\nI think that if there\u0027s no shared test setup, there\u0027s no need to have a \"Test Environment\" level in the tests. Note, there\u0027s a quirk of goconvey that the top level calls to Convey take three arguments (name, test, func) and the nested levels take two (name, func).\n\nFor readability, I might also add blank lines between separate tests (calls to Convey). I know that right now, this is consistent with the other analyzer unit tests, but I\u0027m thinking that some of the tests could be made more readable by reformatting (so that there\u0027s one less level, and some blank lines).",
+      "revId": "63436958685fb0e5e66806302f6e5900eeee54b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
