@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9883be04_d0390c86",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-12T21:55:01Z",
+      "side": 1,
+      "message": "Spoke about this offline, and the solution is addressed in a better way now.",
+      "parentUuid": "b9b63e7d_0546b8c3",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "6369a00676669f9cfbd4a7ff442dd24b0047ca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b28c48eb_51d98bee",
         "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "6369a00676669f9cfbd4a7ff442dd24b0047ca04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bebaa981_7dd06e2a",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-12T21:55:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b28c48eb_51d98bee",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 66
+      },
+      "revId": "6369a00676669f9cfbd4a7ff442dd24b0047ca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
