@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9b63e7d_0546b8c3",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-12T21:13:24Z",
+      "side": 1,
+      "message": "Assuming that there is only one test (testA, PRE_testA, etc), this might just work:\ntest_name \u003d min(test_statuses.keys(), key\u003dlen)\n\nMaybe add a TODO with a bug for this complex case: testA is run 20 times, but the test result is not always the same in each time.\n\n1. PRE_PRE_testA pass, PRE_testA fail, testA not run\n2. PRE_PRE_testA pass, PRE_testA pass, testA fail\n3. ...\n\nThat\u0027s why I think it\u0027s better to fix the problem in the gtest result parser.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "6369a00676669f9cfbd4a7ff442dd24b0047ca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b28c48eb_51d98bee",
+        "filename": "appengine/findit/services/flake_failure/flake_swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-12T21:13:24Z",
+      "side": 1,
+      "message": "Optional: Move to a separate function for easier testing?",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 66
+      },
+      "revId": "6369a00676669f9cfbd4a7ff442dd24b0047ca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
