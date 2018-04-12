@@ -25,7 +25,7 @@ $ PATH=../../../luci/appengine/components/tools:$PATH ../../../cipd/protoc \
 You can make anonymous requests to a server running locally like this:
 
 ```bash
-$ curl -i -X POST localhost:8080/prpc/monorail.Users/GetUser \
+$ curl -i -X POST localhost:8080/prpc/monorail.Users/GetUserByEmail \
   -H "Content-Type: application/json" -H "Accept: application/json" \
   --data '{"email": "test@example.com"}'
 ```
