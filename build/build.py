@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+# coding: utf-8
 # Copyright 2015 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
@@ -15,6 +16,7 @@ import argparse
 import collections
 import contextlib
 import copy
+import functools
 import glob
 import hashlib
 import json
@@ -86,10 +88,24 @@ class PackageDef(collections.namedtuple(
   @property
   def pkg_root(self):
     """Absolute path to a package root directory."""
-    root = self.pkg_def['root'].replace('/', os.sep)
-    if os.path.isabs(root):
-      return root
-    return os.path.abspath(os.path.join(os.path.dirname(self.path), root))
+    return self.abs_path_from_yaml_relative(self.pkg_def['root'])
+
+  @property
+  def custom_build_step(self):
+    """Returns CustomBuildStep tuple if the package has 'build' definition."""
+    b = self.pkg_def.get('build')
+    if not b:
+      return None
+    return CustomBuildStep(
+        cwd=b.get('cwd') or '',
+        script=b['script'])
+
+  def abs_path_from_yaml_relative(self, rel):
+    """Applies a relative path to YAML location to get absolute path."""
+    rel = rel.replace('/', os.sep)
+    if os.path.isabs(rel):
+      return rel
+    return os.path.abspath(os.path.join(os.path.dirname(self.path), rel))
 
   def validate(self):
     """Raises PackageDefException if the package definition looks invalid."""
@@ -98,6 +114,13 @@ class PackageDef(collections.namedtuple(
         raise PackageDefException(
             self.path,
             'Only "CGO_ENABLED" is supported in "go_build_environ" currently')
+
+    b = self.pkg_def.get('build')
+    if b and not b.get('script', '').startswith('#!/'):
+      raise PackageDefException(
+          self.path,
+          '"build" section should have "script" declaration that starts with '
+          'a shebang line')
 
   def should_build(self, builder):
     """Returns True if package should be built in the current environment.
@@ -181,6 +204,13 @@ class PackageDef(collections.namedtuple(
     with open(out_path, 'w') as f:
       json.dump(pkg_def, f)
     return out_path, gen_files
+
+
+# CustomBuildStep is structured representation of 'build' dict in the YAML.
+CustomBuildStep = collections.namedtuple('CustomBuildStep', [
+  'cwd',    # the directory relative to YAML path to set as cwd
+  'script', # the script source code, including shebang line
+])
 
 
 # Carries modifications for go-related env vars.
@@ -810,12 +840,33 @@ def build_pkg(cipd_exe, pkg_def, out_file, package_vars):
   if os.path.isfile(out_file):
     os.remove(out_file)
 
-  # Parse the definition and filter/extend it before passing to CIPD. This
-  # process may generate additional files that are put into the package. We
-  # delete them afterwards to avoid polluting GOBIN.
-  processed_yaml, tmp_files = pkg_def.preprocess(package_vars)
+  # List of parameterless functions to call in 'finally' section.
+  cleanups = []
 
   try:
+    # Do the custom build step, if specified in the YAML. Its output goes in
+    # a temporary directory that gets removed after the package is built. The
+    # name of this directory becomes known to CIPD, so it can grab files from
+    # it.
+    if pkg_def.custom_build_step:
+      build_tmp = tempfile.mkdtemp(prefix='build_%s' % pkg_def.name)
+      cleanups.append(functools.partial(shutil.rmtree, build_tmp))
+      try:
+        out_dir = perform_custom_build_step(pkg_def, build_tmp)
+      except subprocess.CalledProcessError as exc:
+        raise BuildException(
+            'Custom build step failed with exit code %d, see logs' %
+            exc.returncode)
+      package_vars = package_vars.copy()
+      package_vars['BUILD_OUTPUT_DIR'] = out_dir
+
+    # Parse the definition and filter/extend it before passing to CIPD. This
+    # process may generate additional files that are put into the package. We
+    # delete them afterwards to avoid polluting GOBIN.
+    processed_yaml, tmp_files = pkg_def.preprocess(package_vars)
+    for f in [processed_yaml] + tmp_files:
+      cleanups.append(functools.partial(os.remove, f))
+
     # Build the package.
     args = ['-pkg-def', processed_yaml]
     for k, v in sorted(package_vars.items()):
@@ -823,17 +874,59 @@ def build_pkg(cipd_exe, pkg_def, out_file, package_vars):
     args.extend(['-out', out_file])
     exit_code, json_output = run_cipd(cipd_exe, 'pkg-build', args)
     if exit_code:
-      print
-      print >> sys.stderr, 'FAILED! ' * 10
       raise BuildException('Failed to build the CIPD package, see logs')
 
     # Expected result is {'package': 'name', 'instance_id': 'sha1'}
     info = json_output['result']
     print '%s %s' % (info['package'], info['instance_id'])
     return info
+
   finally:
-    for f in [processed_yaml] + tmp_files:
-      os.remove(f)
+    for f in cleanups:
+      f()
+
+
+def perform_custom_build_step(pkg_def, tmp_dir):
+  """Executes the build script specified in 'build' section of the YAML.
+
+  Args:
+    pkg_def: instance of PackageDef being built.
+    tmp_dir: path to use as a root temp directory, no need to clean it up.
+
+  Returns:
+    Path to the directory with outputs to use as ${BUILD_OUTPUT_DIR}.
+  """
+  build_def = pkg_def.custom_build_step
+
+  # Drop the script to disk to be executed there.
+  script_path = os.path.join(tmp_dir, 'build_script')
+  with open(script_path, 'w') as f:
+    f.write(build_def.script)
+  os.chmod(script_path, 0755)
+
+  # Prepare the directory for outputs and pass it as env var to the script.
+  out_dir = os.path.join(tmp_dir, 'out')
+  os.mkdir(out_dir)
+  env = os.environ.copy()
+  env['BUILD_OUTPUT_DIR'] = out_dir
+
+  # This hack allows to use python scripts on Windows and our own good python
+  # on Linux/OSX.
+  shebang = build_def.script.split('\n', 1)[0]
+  if shebang.startswith('#!/') and 'python' in shebang:
+    args = [sys.executable, script_path]
+  else:
+    args = [script_path]
+
+  cwd = pkg_def.abs_path_from_yaml_relative(build_def.cwd)
+
+  print 'Running the custom build script:'
+  print '  cwd: %s' % cwd
+  print '  out: %s' % out_dir
+  subprocess.check_call(args, cwd=cwd, env=env)
+  print 'Finished running the custom build script'
+
+  return out_dir
 
 
 def upload_pkg(cipd_exe, pkg_file, service_url, tags, service_account):
@@ -863,8 +956,6 @@ def upload_pkg(cipd_exe, pkg_file, service_url, tags, service_account):
   args.append(pkg_file)
   exit_code, json_output = run_cipd(cipd_exe, 'pkg-register', args)
   if exit_code:
-    print
-    print >> sys.stderr, 'FAILED! ' * 10
     raise UploadException('Failed to upload the CIPD package, see logs')
   info = json_output['result']
   print '%s %s' % (info['package'], info['instance_id'])
@@ -1095,6 +1186,10 @@ def run(
       assert info is not None
       succeeded.append({'pkg_def_name': pkg_def.name, 'info': info})
     except (BuildException, UploadException) as e:
+      print >> sys.stderr
+      print >> sys.stderr, '════════' + ' FAILED!' * 6 + ' ═══════'
+      print >> sys.stderr, ' %s' % e
+      print >> sys.stderr, '═' * 64
       failed.append({'pkg_def_name': pkg_def.name, 'error': str(e)})
 
   print_title('Summary')
