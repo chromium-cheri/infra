@@ -83,17 +83,19 @@ func (c byUpdatedTime) Less(i, j int) bool { return c[i].Updated.Time().Before(c
 // will check for existing active runs for a change before moving tasks further
 // along the pipeline.
 func poll(c context.Context, gerrit API, cp config.ProviderAPI) error {
-	sc, err := cp.GetServiceConfig(c)
+	projects, err := cp.GetAllProjectConfigs(c)
 	if err != nil {
-		return fmt.Errorf("failed to get service config: %v", err)
+		return fmt.Errorf("failed to get project configs: %v", err)
 	}
 	var ops []func() error
-	for _, pd := range sc.Projects {
-		triciumProject := pd.GetName()
-		details := pd.GetGerritDetails()
-		if details != nil {
+	for name, pc := range projects {
+		for _, repo := range pc.Repos {
+			details := repo.GetGerritDetails()
+			if details == nil {
+				continue
+			}
 			ops = append(ops, func() error {
-				return pollProject(c, triciumProject, details, gerrit)
+				return pollProject(c, name, details, gerrit)
 			})
 		}
 	}

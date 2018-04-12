@@ -79,15 +79,19 @@ func (m *mockPollRestAPI) addChanges(host, project string, c []gr.ChangeInfo) {
 }
 
 type mockConfigProvider struct {
-	Projects []*tricium.ProjectDetails
+	Projects map[string]*tricium.ProjectConfig
 }
 
 func (m *mockConfigProvider) GetServiceConfig(c context.Context) (*tricium.ServiceConfig, error) {
-	return &tricium.ServiceConfig{Projects: m.Projects}, nil
+	return nil, nil // not used by the poller
 }
 
 func (*mockConfigProvider) GetProjectConfig(c context.Context, p string) (*tricium.ProjectConfig, error) {
 	return nil, nil // not used by the poller
+}
+
+func (*mockConfigProvider) GetAllProjectConfigs(c context.Context) (map[string]*tricium.ProjectConfig, error) {
+	return m.Projects
 }
 
 func numEnqueuedAnalyzeRequests(ctx context.Context) int {
@@ -107,24 +111,25 @@ func TestPollBasicBehavior(t *testing.T) {
 		})
 
 		cp := &mockConfigProvider{
-			Projects: []*tricium.ProjectDetails{
-				{
-					Name: "playground",
-					GerritDetails: &tricium.GerritDetails{
-						Host:    host,
-						Project: "project/tricium-gerrit",
-					},
-				},
-				{
-					Name: "infra",
-					GerritDetails: &tricium.GerritDetails{
-						Host:    host,
-						Project: "infra/infra",
-					},
-				},
-				{
-					Name: "non-gerrit",
-				},
+			Projects: map[string]*tricium.ProjectConfig{
+				// "playground": ...
+				// {
+				// 	Name: "playground",
+				// 	GerritDetails: &tricium.GerritDetails{
+				// 		Host:    host,
+				// 		Project: "project/tricium-gerrit",
+				// 	},
+				// },
+				// {
+				// 	Name: "infra",
+				// 	GerritDetails: &tricium.GerritDetails{
+				// 		Host:    host,
+				// 		Project: "infra/infra",
+				// 	},
+				// },
+				// {
+				// 	Name: "non-gerrit",
+				// },
 			},
 		}
 		sc, err := cp.GetServiceConfig(ctx)

@@ -123,9 +123,9 @@ func analyzeWithAuth(c context.Context, req *tricium.AnalyzeRequest, cp config.P
 
 func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderAPI) (string, error) {
 	// TODO(emso): Verify that there is no current run for this request (map hashed requests to run IDs).
-	sc, err := cp.GetServiceConfig(c)
+	pc, err := cp.GetProjectConfig(c, req.Project)
 	if err != nil {
-		return "", fmt.Errorf("failed to get service config: %v", err)
+		return "", fmt.Errorf("failed to get project config: %v", err)
 	}
 	request := &track.AnalyzeRequest{
 		Received: clock.Now(c).UTC(),
@@ -134,21 +134,25 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 		GitRef:   req.GitRef,
 		Consumer: req.Consumer,
 	}
-	pd := tricium.LookupProjectDetails(sc, req.Project)
-	if pd == nil {
-		return "", fmt.Errorf("failed to lookup project details, project: %s", req.Project)
+	// XXX: There are multiple repo details for one project.
+	// We need to get the particular repo from the repo details
+
+	repo, err := repoDetails(c, pc, req)
+	// XXX We need to get the particular RepoDetails for this
+	if err != nil {
+		return "", fmt.Errorf("could not find repo for analyze request in project config : %s", err)
 	}
-	if pd.RepoDetails.Kind == tricium.RepoDetails_GIT {
-		rd := pd.RepoDetails.GitDetails
+	if repo.Kind == tricium.RepoDetails_GIT {
+		rd := repo.GitDetails
 		request.GitRepo = rd.Repository
 		if request.GitRef == "" {
 			request.GitRef = rd.Ref
 		}
 	} else {
-		return "", fmt.Errorf("unsupported repository kind in project details: %s", pd.RepoDetails.Kind)
+		return "", fmt.Errorf("unsupported repository kind in project details: %s", repo.Kind)
 	}
 	if req.Consumer == tricium.Consumer_GERRIT {
-		gd := pd.GetGerritDetails()
+		gd := repo.GetGerritDetails()
 		if gd == nil {
 			return "", fmt.Errorf("missing Gerrit details for project, project: %s", req.Project)
 		}
@@ -222,4 +226,10 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 	// Monitor analyze requests per project,
 	analyzeRequestCount.Add(c, 1, request.Project)
 	return strconv.FormatInt(request.ID, 10), nil
+}
+
+func repoDetails(c context.Context, pc *tricium.ProjectConfig,
+	req *tricium.AnalyzeRequest) (*tricium.RepoDetails, error) {
+	// XXX Implement this function
+	return nil, nil
 }

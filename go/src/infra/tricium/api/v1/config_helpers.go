@@ -24,6 +24,7 @@ func ProjectIsKnown(sc *ServiceConfig, project string) bool {
 }
 
 // LookupProjectDetails lookups up the project details entry for the provided project.
+// XXX: Remove this method after removing all uses of it
 //
 // Unknown projects results in nil.
 func LookupProjectDetails(sc *ServiceConfig, project string) *ProjectDetails {

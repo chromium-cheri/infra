@@ -25,6 +25,7 @@ const (
 )
 
 // mockConfigProvider mocks the common.ConfigProvider interface.
+//
 // TODO(qyearsley): Consider adding maps of configs in MockProvider
 // in common/config/provider.go to reduce duplication in tests.
 type mockConfigProvider struct{}
@@ -50,6 +51,10 @@ func (*mockConfigProvider) GetProjectConfig(c context.Context, p string) (*trici
 		}, nil
 	}
 	return &tricium.ProjectConfig{}, nil
+}
+
+func (*mockConfigProvider) GetAllProjectConfigs(c context.Context) (map[string]*tricium.ProjectConfig, error) {
+	return map[string]*tricium.ProjectConfig{}, nil
 }
 
 func TestFetchRecentRequests(t *testing.T) {
