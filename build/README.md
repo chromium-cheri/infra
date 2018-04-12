@@ -74,6 +74,18 @@ go_build_environ:
   # using a dictionary as a value, e.g. {'darwin': 1, 'windows': 0, 'linux': 0}.
   CGO_ENABLED: 0
 
+# Custom build script to execute right before zipping the package.
+build:
+  # Working directory for the script, relative to the path of the *.yaml file.
+  cwd: ../..
+  # The body of the build script. When it executes BUILD_OUTPUT_DIR is set to
+  # an empty directory that can be used to transfer files to the package:
+  # BUILD_OUTPUT_DIR becomes available as a substitution var in later section
+  # of the YAML file.
+  script: |
+    #!/bin/bash
+    echo 'Can go crazy here' > ${BUILD_OUTPUT_DIR}/crazy.txt
+
 # Path to the root of the package source files on the system we're building
 # the package from. Can be absolute or relative to the path of the *.yaml
 # file itself.
@@ -113,6 +125,9 @@ data:
   # 'file' section adds a single file to the package.
   - file: run.py
 
+  # Can use variables here, in particular ${BUILD_OUTPUT_DIR} from above.
+  - file: ${BUILD_OUTPUT_DIR}/crazy.txt
+
   # Exe files can also be augmented with *.bat shims, residing in same dir.
   # Kicks in only when the package is targeting Windows.
   - file: cipd.exe
@@ -123,11 +138,12 @@ Following features of the package definition are implemented by `build.py`
 (basically anything related to the process of building the code and preparing
 all necessary files for packaging):
 
+* `build`
 * `builders`
-* `platforms`
+* `generate_bat_shim`
 * `go_build_environ`
 * `go_packages`
-* `generate_bat_shim`
+* `platforms`
 
 
 Strings interpolation
