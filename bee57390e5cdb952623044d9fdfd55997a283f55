@@ -16,6 +16,24 @@
       "revId": "bee57390e5cdb952623044d9fdfd55997a283f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "589fe6fa_76b64231",
+        "filename": "build/packages/luci-py.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-04-12T00:57:12Z",
+      "side": 1,
+      "message": "There was an option to forbid CIPD to use symlinks for its internal guts (and it is ON by default when installing on Windows). But if the original files have symlinks, it preserves them.\n\nWhen this package is being built on Linux, original files do have symlinks. And they end up packaged.",
+      "parentUuid": "a32a6405_8bb1f75b",
+      "revId": "bee57390e5cdb952623044d9fdfd55997a283f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
