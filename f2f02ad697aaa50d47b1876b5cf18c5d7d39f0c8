@@ -88,6 +88,24 @@
       "revId": "f2f02ad697aaa50d47b1876b5cf18c5d7d39f0c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "535681bd_df8b7b80",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-12T18:27:19Z",
+      "side": 1,
+      "message": "Done (ended up computing the next issue and passing it into _Redirect, where it already computes the URL)",
+      "parentUuid": "8002fe7e_609c8a1b",
+      "revId": "f2f02ad697aaa50d47b1876b5cf18c5d7d39f0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

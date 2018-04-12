@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e7a4b68b_52110a1c",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-12T18:27:19Z",
+      "side": 1,
+      "message": "Great, will do",
+      "parentUuid": "9ca8842a_57decd2c",
+      "revId": "e3c893cd6e5a86059d7df55907165c11f437cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f50cc25b_5994e4b7",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 17
@@ -30,6 +48,24 @@
       "writtenOn": "2018-04-12T04:41:26Z",
       "side": 1,
       "message": "I think GetAdjacentIssue() should be in a helpers file rather than work_env.  The criteria I have in mind is that work_env methods should correspond pretty much 1-to-1 with the v2 API methods, and I was thinking that FindIssuePositionInSearch() would be in the API but not this one.",
+      "revId": "e3c893cd6e5a86059d7df55907165c11f437cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd29ccc_e5272718",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-12T18:27:19Z",
+      "side": 1,
+      "message": "Got it. I put GetAdjacentIssue here because it needs to call 2 other WorkEnv methods (GetIssuePositionInHotlist and FindIssuePositionInSearch) and passing a WorkEnv instance into GetAdjacentIssue seemed like a less clean way of doing things. I can move it to a helper and do it that way.",
+      "parentUuid": "f50cc25b_5994e4b7",
       "revId": "e3c893cd6e5a86059d7df55907165c11f437cddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

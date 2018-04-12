@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "151fbdf0_4532db7a",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-12T18:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dddc2938_8713d004",
+      "revId": "0a5a19b82147baa900d8df1e18ac8fc4c5852b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66b35e80_1ec3e8d6",
         "filename": "appengine/monorail/tracker/issueflipper.py",
         "patchSetId": 11
@@ -86,6 +104,24 @@
       "revId": "0a5a19b82147baa900d8df1e18ac8fc4c5852b22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f42b473_3b03d87c",
+        "filename": "appengine/monorail/tracker/issueflipper.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-12T18:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf7d10bb_38d987cd",
+      "revId": "0a5a19b82147baa900d8df1e18ac8fc4c5852b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +175,24 @@
       "revId": "0a5a19b82147baa900d8df1e18ac8fc4c5852b22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f36d025_58769cfd",
+        "filename": "appengine/monorail/tracker/issueflipper.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-12T18:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f3de388_5f82687c",
+      "revId": "0a5a19b82147baa900d8df1e18ac8fc4c5852b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
