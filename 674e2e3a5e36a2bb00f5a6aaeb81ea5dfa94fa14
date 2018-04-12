@@ -16,6 +16,24 @@
       "revId": "674e2e3a5e36a2bb00f5a6aaeb81ea5dfa94fa14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "378e7776_24026e0b",
+        "filename": "recipes/recipe_modules/wct/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-12T15:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a32c061d_e839ee7e",
+      "revId": "674e2e3a5e36a2bb00f5a6aaeb81ea5dfa94fa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
