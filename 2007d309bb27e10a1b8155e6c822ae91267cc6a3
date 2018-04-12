@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1091f28c_17da744a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-12T00:56:11Z",
+      "side": 1,
+      "message": "Should we say this rule is skipped rather than passed?",
+      "range": {
+        "startLine": 196,
+        "startChar": 28,
+        "endLine": 196,
+        "endChar": 38
+      },
+      "revId": "2007d309bb27e10a1b8155e6c822ae91267cc6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f594067b_119db20f",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules_test.go",
         "patchSetId": 1
