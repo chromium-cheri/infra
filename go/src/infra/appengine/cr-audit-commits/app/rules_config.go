@@ -70,12 +70,9 @@ var RuleMap = map[string]*RepoConfig{
 			},
 		},
 	},
-	"chromium-src-3325": {
+	"chromium-src-stable": {
 		BaseRepoURL:     "https://chromium.googlesource.com/chromium/src.git",
 		GerritURL:       "https://chromium-review.googlesource.com",
-		BranchName:      "refs/branch-heads/3325",
-		Metadata:        "MilestoneNumber:65",
-		StartingCommit:  "1593920eed56dee727e7f78ae5d206052e4ad7e0",
 		MonorailAPIURL:  "https://monorail-prod.appspot.com/_ah/api/monorail/v1",
 		MonorailProject: "chromium",
 		NotifierEmail:   "notifier@cr-audit-commits.appspotmail.com",
