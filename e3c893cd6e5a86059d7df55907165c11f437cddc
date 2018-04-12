@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ca8842a_57decd2c",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-12T04:41:26Z",
+      "side": 1,
+      "message": "We\u0027ve been using mox, but going forward I\u0027d like to see us start using the \"mock\" library because it is the standard for python 3 and has been backported to python 2.  It is already included in our python libraries somehow, so I think that you could do\nimport mock\nand then do\nwe.FindIssuePositionInSearch \u003d mock.Mock(return_value\u003d[78901, 1, 78903, 3])\n\nThere\u0027s no ReplayAll() with the mock library.\nInstead of VerifyAll(), you would do\nwe.FindIssuePositionInSearch.assert_called_with(cur_issue)\n\nSheng used mock for the v1 test cases; and, preditor, findit, and chromium_build all used it.  I haven\u0027t used it much myself yet.  Docs are at http://www.voidspace.org.uk/python/mock/.",
+      "revId": "e3c893cd6e5a86059d7df55907165c11f437cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f50cc25b_5994e4b7",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-12T04:41:26Z",
+      "side": 1,
+      "message": "I think GetAdjacentIssue() should be in a helpers file rather than work_env.  The criteria I have in mind is that work_env methods should correspond pretty much 1-to-1 with the v2 API methods, and I was thinking that FindIssuePositionInSearch() would be in the API but not this one.",
+      "revId": "e3c893cd6e5a86059d7df55907165c11f437cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acdd6646_2dbbf3b9",
+        "filename": "appengine/monorail/tracker/issue_helpers.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-12T04:41:26Z",
+      "side": 1,
+      "message": "If this file will hold functions that are mainly used by issuedetails.py, then let\u0027s name the file issuedetail_helpers.py.  Or, you could add this into tracker_helpers.py if it is used by more servlets.",
+      "revId": "e3c893cd6e5a86059d7df55907165c11f437cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
