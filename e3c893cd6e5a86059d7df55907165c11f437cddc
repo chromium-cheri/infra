@@ -140,6 +140,24 @@
       "revId": "e3c893cd6e5a86059d7df55907165c11f437cddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe44de22_1af3a52f",
+        "filename": "appengine/monorail/tracker/issue_helpers.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-13T20:33:39Z",
+      "side": 1,
+      "message": "That would be fine.",
+      "parentUuid": "cf4f371c_02b25d26",
+      "revId": "e3c893cd6e5a86059d7df55907165c11f437cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
