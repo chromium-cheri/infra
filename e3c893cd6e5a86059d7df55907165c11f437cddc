@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "0fb4737d_63a2a04f",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-13T20:28:10Z",
+      "side": 1,
+      "message": "Moved GetAdjacentIssue into issue_helpers.py, but re: other thread it can be moved again to a more appropriate place.",
+      "parentUuid": "7dd29ccc_e5272718",
+      "revId": "e3c893cd6e5a86059d7df55907165c11f437cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acdd6646_2dbbf3b9",
         "filename": "appengine/monorail/tracker/issue_helpers.py",
         "patchSetId": 17
@@ -101,6 +119,24 @@
       "writtenOn": "2018-04-12T04:41:26Z",
       "side": 1,
       "message": "If this file will hold functions that are mainly used by issuedetails.py, then let\u0027s name the file issuedetail_helpers.py.  Or, you could add this into tracker_helpers.py if it is used by more servlets.",
+      "revId": "e3c893cd6e5a86059d7df55907165c11f437cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf4f371c_02b25d26",
+        "filename": "appengine/monorail/tracker/issue_helpers.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-13T20:28:10Z",
+      "side": 1,
+      "message": "It\u0027s used by both issuedetail and issueflipper. My current idea is that it might not be too bad if I folded everything in this file and in issueflipper.py back into issuedetail.py (where most of the functionality is originally from). What do you think?",
+      "parentUuid": "acdd6646_2dbbf3b9",
       "revId": "e3c893cd6e5a86059d7df55907165c11f437cddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
