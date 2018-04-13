@@ -674,6 +674,30 @@
     },
     {
       "key": {
+        "uuid": "3cbdf037_4a2f4ccd",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T21:42:09Z",
+      "side": 1,
+      "message": "To clarify, my comment is to:\n1. Move #176 to #141\n2. Move #179 to #133\n3. Move #185 and #186 to #152 or the equivalent sub-query in the latest patchset.\n\nAnd in this query, we don\u0027t have where filter and we have only #181 and #183 in the ON condition for joining here.",
+      "parentUuid": "1941000f_8ede4a0e",
+      "range": {
+        "startLine": 175,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 37
+      },
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1e7aacc6_f0ed4564",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 21
