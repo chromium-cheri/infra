@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "348bb55e_3850b1c8",
+        "filename": "appengine/findit/gae_libs/handlers/base_handler.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-13T22:23:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c58a6efe_a9a413e7",
+      "range": {
+        "startLine": 151,
+        "startChar": 18,
+        "endLine": 151,
+        "endChar": 23
+      },
+      "revId": "974a588155742fd8c6d802d6f4242334a70ee9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00397a5d_5ab616bb",
         "filename": "appengine/findit/handlers/flake/detection/test_flake.py",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f3786e39_7fba2b84",
+        "filename": "appengine/findit/handlers/flake/detection/test_flake.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-13T22:23:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00397a5d_5ab616bb",
+      "range": {
+        "startLine": 28,
+        "startChar": 66,
+        "endLine": 28,
+        "endChar": 71
+      },
+      "revId": "974a588155742fd8c6d802d6f4242334a70ee9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94a6b8a1_c176bd7d",
         "filename": "appengine/findit/ui/elements/detection/flake-occurrence.html",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "974a588155742fd8c6d802d6f4242334a70ee9bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6de0d119_4e473fe1",
+        "filename": "appengine/findit/ui/elements/detection/flake-occurrence.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178184
+      },
+      "writtenOn": "2018-04-13T22:23:57Z",
+      "side": 1,
+      "message": "I\u0027ve done this in the polymer component CL.",
+      "parentUuid": "94a6b8a1_c176bd7d",
+      "range": {
+        "startLine": 54,
+        "startChar": 16,
+        "endLine": 54,
+        "endChar": 44
+      },
+      "revId": "974a588155742fd8c6d802d6f4242334a70ee9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
