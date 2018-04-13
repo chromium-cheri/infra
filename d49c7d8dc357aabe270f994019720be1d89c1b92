@@ -733,6 +733,24 @@
     },
     {
       "key": {
+        "uuid": "65a17c1f_8a5026c8",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-13T22:37:43Z",
+      "side": 1,
+      "message": "the fact that it had nothing to do with JOINing. Not relevant anymore.",
+      "parentUuid": "c04fe34b_d3e6258d",
+      "revId": "d49c7d8dc357aabe270f994019720be1d89c1b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "044a4a7d_4d7b2531",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 21

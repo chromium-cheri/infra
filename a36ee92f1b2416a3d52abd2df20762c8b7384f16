@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4dedbb73_6fe707f5",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-13T22:37:43Z",
+      "side": 1,
+      "message": "nit: maybe choose a name that somehow indicates that these results contain only failures. Currently this name looks like it includes all build results.",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 22
+      },
+      "revId": "a36ee92f1b2416a3d52abd2df20762c8b7384f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "59059390_be6f733a",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 25
@@ -25,6 +48,69 @@
     },
     {
       "key": {
+        "uuid": "f38aba90_233075e0",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-13T22:37:43Z",
+      "side": 1,
+      "message": "i think this is a noop. If there are no rows in step_map, this fs row would be filtered out in the first place:\n\nWITH data AS (\n  SELECT 1 as a, [] as ar\n)\nSELECT * from data\n\nreturns one row, but\n\nWITH data AS (\n  SELECT 1 as a, [] as ar\n)\nSELECT * from data CROSS JOIN UNNEST(ar)\n\nreturns nothing",
+      "range": {
+        "startLine": 182,
+        "startChar": 7,
+        "endLine": 182,
+        "endChar": 34
+      },
+      "revId": "a36ee92f1b2416a3d52abd2df20762c8b7384f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad6764d0_32dc948e",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-13T22:37:43Z",
+      "side": 1,
+      "message": "nit: in the condition above tr goes before step, but here the order is the opposite. Maybe make it consistent, ideally same order as the tables in JOIN operator.",
+      "range": {
+        "startLine": 185,
+        "startChar": 12,
+        "endLine": 185,
+        "endChar": 52
+      },
+      "revId": "a36ee92f1b2416a3d52abd2df20762c8b7384f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04d77d00_88200555",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-13T22:37:43Z",
+      "side": 1,
+      "message": "not relevant anymore",
+      "revId": "a36ee92f1b2416a3d52abd2df20762c8b7384f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a139b4d9_2b3d0199",
         "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
         "patchSetId": 25
@@ -42,6 +128,23 @@
         "endLine": 188,
         "endChar": 46
       },
+      "revId": "a36ee92f1b2416a3d52abd2df20762c8b7384f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a251da8_158a95ea",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-13T22:37:43Z",
+      "side": 1,
+      "message": "this is redundant and the equivalent condition in ON above\n\nthere shouldn\u0027t be WHEREs in the joining query",
       "revId": "a36ee92f1b2416a3d52abd2df20762c8b7384f16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
