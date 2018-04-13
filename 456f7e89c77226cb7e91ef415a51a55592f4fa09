@@ -16,6 +16,24 @@
       "revId": "456f7e89c77226cb7e91ef415a51a55592f4fa09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbdf805c_5fd22a1c",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 21
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-13T20:18:24Z",
+      "side": 1,
+      "message": "No need for XSRF tokens on this request.  You can disable it by just adding\nCHECK_SECURITY_TOKEN \u003d False\nin the body of the class before the first method.",
+      "parentUuid": "bb97d0c4_b8e24993",
+      "revId": "456f7e89c77226cb7e91ef415a51a55592f4fa09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
