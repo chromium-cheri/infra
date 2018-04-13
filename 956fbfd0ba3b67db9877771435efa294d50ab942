@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "702a3f79_05771291",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T00:15:26Z",
+      "side": 1,
+      "message": "Is it finalized that this function just return a single ref instead of multiple refs?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 74
+      },
+      "revId": "956fbfd0ba3b67db9877771435efa294d50ab942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63b49572_d6052eb9",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T00:15:26Z",
+      "side": 1,
+      "message": "Is it finalized that ChromiumDash would or would not provide the starting commit?",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "956fbfd0ba3b67db9877771435efa294d50ab942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
