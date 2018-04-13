@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ff639cc_1e3cfcb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T22:10:18Z",
+      "side": 1,
+      "message": "nit: Flaky tests\nupdate other places below too.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "2564719783f45ac9c1f2021d08c6d55ecf5a9821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba14fcd7_7a26c827",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T22:10:18Z",
+      "side": 1,
+      "message": "you may leave this out of commit message.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 49
+      },
+      "revId": "2564719783f45ac9c1f2021d08c6d55ecf5a9821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d125125d_11727fed",
+        "filename": "appengine/findit/ui/elements/detection/flake-occurrence.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T22:10:18Z",
+      "side": 1,
+      "message": "Showing builder_name here might be more helpful.",
+      "range": {
+        "startLine": 19,
+        "startChar": 63,
+        "endLine": 19,
+        "endChar": 90
+      },
+      "revId": "2564719783f45ac9c1f2021d08c6d55ecf5a9821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cab7a7a_21177fc6",
+        "filename": "appengine/findit/ui/elements/detection/flake-occurrence.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T22:10:18Z",
+      "side": 1,
+      "message": "We could get rid of this because it is equivalent to the three fields here.",
+      "range": {
+        "startLine": 38,
+        "startChar": 117,
+        "endLine": 38,
+        "endChar": 145
+      },
+      "revId": "2564719783f45ac9c1f2021d08c6d55ecf5a9821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
