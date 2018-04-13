@@ -16,6 +16,24 @@
       "revId": "038d3a1b6b4249db9e9474cbf8655f5b6aa8746f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fad4fb2_a65f3138",
+        "filename": "go/src/infra/tricium/functions/copyright/test/src/bad.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-04-13T16:59:19Z",
+      "side": 0,
+      "message": "Since the analyzer uses the line length of the last comment/whitespace line before code, I wanted to test the case where the last line isn\u0027t blank.",
+      "parentUuid": "035027ae_d7116a62",
+      "revId": "038d3a1b6b4249db9e9474cbf8655f5b6aa8746f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

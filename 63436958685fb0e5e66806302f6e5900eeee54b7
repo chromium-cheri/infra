@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "11ce26e7_9fec003d",
+        "filename": "go/src/infra/tricium/functions/copyright/copyright.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-04-13T16:59:19Z",
+      "side": 1,
+      "message": "Definitely makes sense -- I was going to mention it, because I ran into some confusion trying to figure out what the expected result in the test cases would be. A standard 1-index for both line and column (with 0 being file level) would make it much simpler and clearer.\n\nIn that case, did you mean \"StartLine: 1, StartChar: 1\"? Or did you still want the chars to be zero-indexed?",
+      "parentUuid": "7baccffc_af49ad0a",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 27
+      },
+      "revId": "63436958685fb0e5e66806302f6e5900eeee54b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c096c8e_f14a967a",
         "filename": "go/src/infra/tricium/functions/copyright/copyright_test.go",
         "patchSetId": 1
@@ -60,6 +84,24 @@
       "writtenOn": "2018-04-12T17:37:45Z",
       "side": 1,
       "message": "Bikeshedding comment, related to test style in general, not this CL in particular:\n\nI think that if there\u0027s no shared test setup, there\u0027s no need to have a \"Test Environment\" level in the tests. Note, there\u0027s a quirk of goconvey that the top level calls to Convey take three arguments (name, test, func) and the nested levels take two (name, func).\n\nFor readability, I might also add blank lines between separate tests (calls to Convey). I know that right now, this is consistent with the other analyzer unit tests, but I\u0027m thinking that some of the tests could be made more readable by reformatting (so that there\u0027s one less level, and some blank lines).",
+      "revId": "63436958685fb0e5e66806302f6e5900eeee54b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec5ae2ad_7c898f37",
+        "filename": "go/src/infra/tricium/functions/copyright/copyright_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-04-13T16:59:19Z",
+      "side": 1,
+      "message": "SGTM. I\u0027m still getting the hang of go, so this sort of thing is pretty new to me.",
+      "parentUuid": "3c096c8e_f14a967a",
       "revId": "63436958685fb0e5e66806302f6e5900eeee54b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
