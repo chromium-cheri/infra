@@ -1148,6 +1148,30 @@
     },
     {
       "key": {
+        "uuid": "20e37f5d_17ea4777",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-13T02:49:21Z",
+      "side": 1,
+      "message": "Fixing typos in my code review comment:\nThe IssueDelta structure is new: it is not like the current issue update UI that overwrites the whole issue.  It is basically the field-by-field update that you are asking for, but it also handles removing items from a multi-valued field and adding values to a multi-value field without stating the kept values.  I don\u0027t think that a regular PATCH approach can work for multi-valued fields and bulk edit.  Also, to me at least, an explicit IssueDelta object to fill in is much more understandable than a heavily masked full object.",
+      "parentUuid": "421571d7_7559b4c7",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 23
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e588dc4_e99842f7",
         "filename": "appengine/monorail/api/api_proto/user_objects.proto",
         "patchSetId": 3
