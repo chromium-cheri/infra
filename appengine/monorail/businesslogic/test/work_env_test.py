@@ -5,6 +5,8 @@
 
 """Tests for the WorkEnv class."""
 
+import mock
+import mox
 import logging
 import unittest
 
@@ -36,10 +38,12 @@ class WorkEnvTest(unittest.TestCase):
         spam=fake.SpamService())
     self.work_env = work_env.WorkEnv(
       self.mr, self.services, 'Testing phase')
+    self.mox = mox.Mox()
 
   def SignIn(self, user_id=111L):
     self.mr.auth.user_id = user_id
     self.mr.auth.effective_ids = {user_id}
+    self.mr.me_user_id = user_id
 
   # FUTURE: GetSiteReadOnlyState()
   # FUTURE: SetSiteReadOnlyState()
