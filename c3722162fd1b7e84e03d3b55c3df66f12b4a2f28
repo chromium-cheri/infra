@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "408e3b4c_9c354368",
+        "filename": "appengine/findit/ui/elements/detection/flake-occurrence.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T23:13:57Z",
+      "side": 1,
+      "message": "This seems not fixed",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "c3722162fd1b7e84e03d3b55c3df66f12b4a2f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae52fcd2_22842b62",
+        "filename": "appengine/findit/ui/elements/detection/flaky-test-demo.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T23:13:57Z",
+      "side": 1,
+      "message": "This seems not fixed",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "c3722162fd1b7e84e03d3b55c3df66f12b4a2f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
