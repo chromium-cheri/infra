@@ -3,8 +3,10 @@
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
 
+from google.protobuf import empty_pb2
 from api import monorail_servicer
 from api.api_proto import issues_pb2
+from api.api_proto import issue_objects_pb2
 from api.api_proto import issues_prpc_pb2
 
 
@@ -24,13 +26,13 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
                     cnxn=cnxn, auth=auth)
 
   def DoCreateIssue(self, _mc, request):
-    response = issues_pb2.Issue()
-    response.CopyFrom(request.issue)
+    response = issues_pb2.IssueResponse()
+    response.issue.CopyFrom(request.issue)
     return response
 
-  def DeleteIssueComment(self, request, prpc_context, cnxn=None, auth=None):
-    return self.Run(self.DoDeleteIssueComment, request, prpc_context,
+  def DeleteComment(self, request, prpc_context, cnxn=None, auth=None):
+    return self.Run(self.DoDeleteComment, request, prpc_context,
                     cnxn=cnxn, auth=auth)
 
-  def DoDeleteIssueComment(self, _mc, _request):
-    return issues_pb2.Comment(deleted=True)
+  def DoDeleteComment(self, _mc, _request):
+    return empty_pb2.Empty()
