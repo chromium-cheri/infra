@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb97d0c4_b8e24993",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 21
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-13T20:05:48Z",
+      "side": 1,
+      "message": "Running into an issue: XSRF tokens aren\u0027t generated for logged out users.\n\nThe endpoint requires an XSRF token. Options:\n- Relax the endpoint and don\u0027t require a token. XSRF tokens are for handlers that have side effects, this one is equivalent to any other Monorail GET request since it\u0027s requesting public information.\n- Generate XSRF tokens for logged out users.",
+      "revId": "456f7e89c77226cb7e91ef415a51a55592f4fa09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
