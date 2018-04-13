@@ -6,6 +6,7 @@
 """Unittests for monorail.tracker.issuedetail."""
 
 import logging
+import mock
 import mox
 import time
 import unittest
@@ -29,6 +30,7 @@ from services import tracker_fulltext
 from testing import fake
 from testing import testing_helpers
 from tracker import issuedetail
+from tracker import issueflipper
 from tracker import tracker_constants
 from tracker import tracker_helpers
 
@@ -242,6 +244,7 @@ class IssueDetailFunctionsTest(unittest.TestCase):
     self.cnxn = 'fake cnxn'
     self.services = service_manager.Services(
         config=fake.ConfigService(),
+        features=fake.FeaturesService(),
         issue=fake.IssueService(),
         issue_star=fake.IssueStarService(),
         project=fake.ProjectService(),
@@ -255,68 +258,15 @@ class IssueDetailFunctionsTest(unittest.TestCase):
     self.issue = fake.MakeTestIssue(
         self.project.project_id, 1, 'sum', 'New', 111L, project_name='proj')
 
+    # TODO(CL): Is there a cleaner way to mock WorkEnv here?
+    self.original_WorkEnv = issuedetail.work_env.WorkEnv
+    issuedetail.work_env.WorkEnv = fake.MockWorkEnv
+    issuedetail.work_env.WorkEnv.GetAdjacentIssue = mock.Mock()
+
   def tearDown(self):
     self.mox.UnsetStubs()
     self.mox.ResetAll()
-
-  def VerifyShouldShowFlipper(
-      self, expected, query, sort_spec, can, create_issues=0):
-    """Instantiate a _Flipper and check if makes a pipeline or not."""
-    services = service_manager.Services(
-        config=fake.ConfigService(),
-        issue=fake.IssueService(),
-        project=fake.ProjectService(),
-        user=fake.UserService())
-    mr = testing_helpers.MakeMonorailRequest(project=self.project)
-    mr.query = query
-    mr.sort_spec = sort_spec
-    mr.can = can
-    mr.project_name = self.project.project_name
-    mr.project = self.project
-
-    for idx in range(create_issues):
-      _local_id = services.issue.CreateIssue(
-          self.cnxn, services, self.project.project_id,
-          'summary_%d' % idx, 'status', 111L, [], [], [], [], 111L,
-          'description_%d' % idx)
-
-    self.assertEqual(
-        expected,
-        issuedetail._ShouldShowFlipper(mr, services))
-
-  def testShouldShowFlipper_RegularSizedProject(self):
-    # If the user is looking for a specific issue, no flipper.
-    self.VerifyShouldShowFlipper(
-        False, '123', '', tracker_constants.OPEN_ISSUES_CAN)
-    self.VerifyShouldShowFlipper(False, '123', '', 5)
-    self.VerifyShouldShowFlipper(
-        False, '123', 'priority', tracker_constants.OPEN_ISSUES_CAN)
-
-    # If the user did a search or sort or all in a small can, show flipper.
-    self.VerifyShouldShowFlipper(
-        True, 'memory leak', '', tracker_constants.OPEN_ISSUES_CAN)
-    self.VerifyShouldShowFlipper(
-        True, 'id=1,2,3', '', tracker_constants.OPEN_ISSUES_CAN)
-    # Any can other than 1 or 2 is doing a query and so it should have a
-    # failry narrow result set size.  5 is issues starred by me.
-    self.VerifyShouldShowFlipper(True, '', '', 5)
-    self.VerifyShouldShowFlipper(
-        True, '', 'status', tracker_constants.OPEN_ISSUES_CAN)
-
-    # In a project without a huge number of issues, still show the flipper even
-    # if there was no specific query.
-    self.VerifyShouldShowFlipper(
-        True, '', '', tracker_constants.OPEN_ISSUES_CAN)
-
-  def testShouldShowFlipper_LargeSizedProject(self):
-    settings.threshold_to_suppress_prev_next = 1
-
-    # In a project that has tons of issues, save time by not showing the
-    # flipper unless there was a specific query, sort, or can.
-    self.VerifyShouldShowFlipper(
-        False, '', '', tracker_constants.ALL_ISSUES_CAN, create_issues=3)
-    self.VerifyShouldShowFlipper(
-        False, '', '', tracker_constants.OPEN_ISSUES_CAN, create_issues=3)
+    issuedetail.work_env.WorkEnv = self.original_WorkEnv
 
   def testFieldEditPermitted_NoEdit(self):
     page_perms = testing_helpers.Blank(
@@ -477,8 +427,10 @@ class IssueDetailFunctionsTest(unittest.TestCase):
         perms=permissions.USER_PERMISSIONSET)
     mr.project_name = self.project.project_name
     mr.project = self.project
+    mr.me_user_id = 111L
 
     self.mox.StubOutWithMock(self.servlet, 'CheckCaptcha')
+
     self.servlet.CheckCaptcha(mr, mox.IgnoreArg())
     self.mox.ReplayAll()
 
@@ -492,6 +444,9 @@ class IssueDetailFunctionsTest(unittest.TestCase):
     updated_issue_2 = self.services.issue.GetIssueByLocalID(
         self.cnxn, self.project.project_id, local_id_2)
     self.assertEqual(local_id_1, updated_issue_2.merged_into)
+
+    issuedetail.work_env.WorkEnv.GetAdjacentIssue.assert_called_once_with(
+        updated_issue_2, hotlist=None, next_issue=True)
 
     notify.PrepareAndSendIssueChangeNotification = orig_prepsend
 
@@ -530,8 +485,10 @@ class IssueDetailFunctionsTest(unittest.TestCase):
         perms=permissions.COMMITTER_ACTIVE_PERMISSIONSET)
     mr.project_name = self.project.project_name
     mr.project = self.project
+    mr.me_user_id = 111L
 
     self.mox.StubOutWithMock(self.servlet, 'CheckCaptcha')
+
     self.servlet.CheckCaptcha(mr, mox.IgnoreArg())
     self.mox.ReplayAll()
 
@@ -547,6 +504,9 @@ class IssueDetailFunctionsTest(unittest.TestCase):
     updated_issue_2 = self.services.issue.GetIssueByLocalID(
         self.cnxn, self.project.project_id, local_id_2)
     self.assertEqual('summary_2', updated_issue_2.summary)
+
+    issuedetail.work_env.WorkEnv.GetAdjacentIssue.assert_called_once_with(
+        updated_issue_2, hotlist=None, next_issue=True)
 
     notify.PrepareAndSendIssueChangeNotification = orig_prepsend
 
@@ -592,6 +552,9 @@ class IssueDetailFunctionsTest(unittest.TestCase):
         perms=permissions.COMMITTER_ACTIVE_PERMISSIONSET)
     mr.project_name = self.project.project_name
     mr.project = self.project
+    mr.me_user_id = 111L
+
+    self.mox.ReplayAll()
 
     # The form should be processed and redirect back to viewing the issue.
     self.servlet.ProcessFormData(mr, post_data)
@@ -604,12 +567,20 @@ class IssueDetailFunctionsTest(unittest.TestCase):
     self.assertEqual(
         'Issue 2 has been merged into this issue.',
         comments_1[1].content)
+    issuedetail.work_env.WorkEnv.GetAdjacentIssue.assert_called_once_with(
+        issue_2, hotlist=None, next_issue=True)
+    issuedetail.work_env.WorkEnv.GetAdjacentIssue.reset_mock()
 
     # Making another comment on issue 2 does not affect issue 1.
     self.servlet.ProcessFormData(mr, post_data)
     comments_1 = self.services.issue.GetCommentsForIssue(
         self.cnxn, issue_1.issue_id)
     self.assertEqual(2, len(comments_1))
+
+    self.mox.VerifyAll()
+
+    issuedetail.work_env.WorkEnv.GetAdjacentIssue.assert_called_once_with(
+        issue_2, hotlist=None, next_issue=True)
 
     notify.PrepareAndSendIssueChangeNotification = orig_prepsend
     tracker_helpers.GetNewIssueStarrers = orig_get_starrers
@@ -779,83 +750,6 @@ class IssueCommentDeletionTest(unittest.TestCase):
     mr.auth.user_id = 222L
     self.servlet.ProcessFormData(mr, post_data)
 
-
-class FlipperTest(unittest.TestCase):
-
-  def setUp(self):
-    self.services = service_manager.Services(
-        config=fake.ConfigService(),
-        issue=fake.IssueService(),
-        user=fake.UserService(),
-        project=fake.ProjectService(),
-        cache_manager=fake.CacheManager())
-    self.mr = testing_helpers.MakeMonorailRequest()
-    sorting.InitializeArtValues(self.services)
-
-    self.services.project.TestAddProject('proj1', project_id=1)
-    self.services.project.TestAddProject('proj2', project_id=2)
-    self.issue1 = fake.MakeTestIssue(
-        001, 1, 'issue_summary', 'New', 111L, project_name='project1',
-        issue_id=1L)
-    self.services.issue.TestAddIssue(self.issue1)
-    self.issue2 = fake.MakeTestIssue(
-         001, 2, 'issue_summary', 'New', 111L, project_name='project1',
-         issue_id=2L)
-    self.services.issue.TestAddIssue(self.issue2)
-    self.issue3 = fake.MakeTestIssue(
-         002, 3, 'issue_summary', 'New', 111L, project_name='project2',
-         issue_id=3L)
-    self.services.issue.TestAddIssue(self.issue3)
-    ts = 1508139356
-    self.hotlist_item_fields = [(1L, 10, 111L, ts, ''), (2L, 20, 111L, ts, ''),
-                                (3L, 30, 111L, ts, '')]
-    self.hotlist = fake.Hotlist('name', 123, self.hotlist_item_fields)
-
-  def testAssignFlipperValues_Normal(self):
-    hotlist_flipper = issuedetail._HotlistFlipper(
-        self.mr, self.services, self.issue2, self.hotlist)
-    hotlist_flipper.AssignFlipperValues(self.mr, 1L, 1, 3L, 3)
-    self.assertTrue(hotlist_flipper.show)
-    self.assertEqual(hotlist_flipper.current, 2)
-    self.assertEqual(hotlist_flipper.total_count, 3)
-    self.assertEqual(hotlist_flipper.next_id, 3L)
-    self.assertEqual(hotlist_flipper.next_project_name, 'project2')
-    self.assertTrue('/project2/' in hotlist_flipper.next_url)
-    self.assertTrue('/project1/' in hotlist_flipper.prev_url)
-
-  def testAssignFlipperValues_First(self):
-    hotlist_flipper = issuedetail._HotlistFlipper(
-        self.mr, self.services, self.issue1, self.hotlist)
-    hotlist_flipper.AssignFlipperValues(self.mr, None, 0, 2L, 3)
-    self.assertTrue(hotlist_flipper.show)
-    self.assertEqual(hotlist_flipper.current, 1)
-    self.assertEqual(hotlist_flipper.total_count, 3)
-    self.assertEqual(hotlist_flipper.next_id, 2L)
-    self.assertEqual(hotlist_flipper.next_project_name, 'project1')
-    self.assertTrue('/project1/' in hotlist_flipper.next_url)
-    self.assertEqual(hotlist_flipper.prev_url, '')
-
-  def testAssignFlipperValues_Last(self):
-    hotlist_flipper = issuedetail._HotlistFlipper(
-        self.mr, self.services, self.issue3, self.hotlist)
-    hotlist_flipper.AssignFlipperValues(self.mr, 2L, 2, None, 3)
-    self.assertTrue(hotlist_flipper.show)
-    self.assertEqual(hotlist_flipper.current, 3)
-    self.assertEqual(hotlist_flipper.total_count, 3)
-    self.assertEqual(hotlist_flipper.next_id, None)
-    self.assertEqual(hotlist_flipper.next_project_name, None)
-    self.assertTrue('/project1/' in hotlist_flipper.prev_url)
-    self.assertEqual(hotlist_flipper.next_url, '')
-
-  def testAssignFlipperValues_NoShow(self):
-    one_issue_hotlist = fake.Hotlist(
-        'name1', 122, [self.hotlist_item_fields[0]])
-    no_show_hotlist_flipper = issuedetail._HotlistFlipper(
-        self.mr, self.services, self.issue1, one_issue_hotlist)
-    no_show_hotlist_flipper.AssignFlipperValues(self.mr, None, 0, None, 1)
-    self.assertFalse(no_show_hotlist_flipper.show)
-
-  # TODO(jojwang): Test other flipper functions
 
 class ModuleFunctionsTest(unittest.TestCase):
 

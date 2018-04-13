@@ -41,8 +41,12 @@ Responsibilities of the Services layer:
 
 import logging
 
+from features import features_bizobj
+from features import hotlist_helpers
 from framework import exceptions
+from framework import framework_helpers
 from framework import permissions
+from framework import urls
 from search import frontendsearchpipeline
 from services import project_svc
 from sitewide import sitewide_helpers
@@ -462,6 +466,53 @@ class WorkEnv(object):
       self.services.issue.SoftDeleteIssue(
           self.mr.cnxn, issue.project_id, issue.local_id, delete,
           self.services.user)
+
+
+  # TODO(CL): Unit test this
+  def GetAdjacentIssue(self, issue, hotlist=None, next_issue=False):
+    """Compute next or previous issue given params of current issue.
+
+    Args:
+      mr: A MonorailRequest.
+      we: A WorkEnv.
+      issue: The current issue (from which to compute prev/next).
+      hotlist (optional): The current hotlist.
+      next_issue (bool): If True, return next, issue, else return previous issue.
+
+    Returns:
+      The adjacent issue.
+    """
+    if hotlist:
+      prev_iid, cur_index, next_iid, total_count = self.GetIssuePositionInHotlist(issue, hotlist)
+    else:
+      (prev_iid, cur_index, next_iid, total_count
+          ) = self.FindIssuePositionInSearch(issue)
+    iid = next_iid if next_issue else prev_iid
+    return self.services.issue.GetIssue(self.mr.cnxn, iid)
+
+  def GetIssuePositionInHotlist(self, current_issue, hotlist):
+    """Get index info of an issue within a hotlist.
+
+    Args:
+      current_issue: the currently viewed issue.
+      hotlist: the hotlist this flipper is flipping through.
+    """
+    issues_list = self.services.issue.GetIssues(self.mr.cnxn,
+        [item.issue_id for item in hotlist.items])
+    project_ids = hotlist_helpers.GetAllProjectsOfIssues(
+        [issue for issue in issues_list])
+    config_list = hotlist_helpers.GetAllConfigsOfProjects(
+        self.mr.cnxn, project_ids, self.services)
+    harmonized_config = tracker_bizobj.HarmonizeConfigs(config_list)
+    (sorted_issues, _hotlist_issues_context,
+     _users) = hotlist_helpers.GetSortedHotlistIssues(
+         self.mr, hotlist.items, issues_list, harmonized_config,
+         self.services)
+    (prev_iid, cur_index,
+     next_iid) = features_bizobj.DetermineHotlistIssuePosition(
+         current_issue, [issue.issue_id for issue in sorted_issues])
+    total_count = len(sorted_issues)
+    return prev_iid, cur_index, next_iid, total_count
 
   # FUTURE: GetIssuePermissionsForUser()
 

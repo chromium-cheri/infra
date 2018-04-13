@@ -5,6 +5,8 @@
 
 """Tests for the WorkEnv class."""
 
+import mock
+import mox
 import logging
 import unittest
 
@@ -36,10 +38,12 @@ class WorkEnvTest(unittest.TestCase):
         spam=fake.SpamService())
     self.work_env = work_env.WorkEnv(
       self.mr, self.services, 'Testing phase')
+    self.mox = mox.Mox()
 
   def SignIn(self, user_id=111L):
     self.mr.auth.user_id = user_id
     self.mr.auth.effective_ids = {user_id}
+    self.mr.me_user_id = user_id
 
   # FUTURE: GetSiteReadOnlyState()
   # FUTURE: SetSiteReadOnlyState()
@@ -354,6 +358,52 @@ class WorkEnvTest(unittest.TestCase):
     with self.work_env as we:
       _actual = we.DeleteIssue(issue, False)
     self.assertFalse(issue.deleted)
+
+  def testGetAdjacentIssue_PrevIssue(self):
+    self.SignIn()
+    cur_issue = fake.MakeTestIssue(789, 2, 'sum', 'New', 111L, issue_id=78902)
+    next_issue = fake.MakeTestIssue(789, 3, 'sum', 'New', 111L, issue_id=78903)
+    prev_issue = fake.MakeTestIssue(789, 1, 'sum', 'New', 111L, issue_id=78901)
+    self.services.issue.TestAddIssue(cur_issue)
+    self.services.issue.TestAddIssue(next_issue)
+    self.services.issue.TestAddIssue(prev_issue)
+
+    with self.work_env as we:
+      we.FindIssuePositionInSearch = mock.Mock(return_value=[78901, 1, 78903, 3])
+
+      actual_issue = we.GetAdjacentIssue(cur_issue)
+      self.assertEqual(prev_issue, actual_issue)
+      we.FindIssuePositionInSearch.assert_called_once_with(cur_issue)
+
+  def testGetAdjacentIssue_NextIssue(self):
+    self.SignIn()
+    cur_issue = fake.MakeTestIssue(789, 2, 'sum', 'New', 111L, issue_id=78902)
+    next_issue = fake.MakeTestIssue(789, 3, 'sum', 'New', 111L, issue_id=78903)
+    prev_issue = fake.MakeTestIssue(789, 1, 'sum', 'New', 111L, issue_id=78901)
+    self.services.issue.TestAddIssue(cur_issue)
+    self.services.issue.TestAddIssue(next_issue)
+    self.services.issue.TestAddIssue(prev_issue)
+
+    with self.work_env as we:
+      we.FindIssuePositionInSearch = mock.Mock(return_value=[78901, 1, 78903, 3])
+
+      actual_issue = we.GetAdjacentIssue(cur_issue, next_issue=True)
+      self.assertEqual(next_issue, actual_issue)
+      we.FindIssuePositionInSearch.assert_called_once_with(cur_issue)
+
+  def testGetAdjacentIssue_NotFound(self):
+    self.SignIn()
+    cur_issue = fake.MakeTestIssue(789, 2, 'sum', 'New', 111L, issue_id=78902)
+    prev_issue = fake.MakeTestIssue(789, 1, 'sum', 'New', 111L, issue_id=78901)
+    self.services.issue.TestAddIssue(cur_issue)
+    self.services.issue.TestAddIssue(prev_issue)
+
+    with self.work_env as we:
+      we.FindIssuePositionInSearch = mock.Mock(return_value=[78901, 1, 78903, 3])
+
+      with self.assertRaises(exceptions.NoSuchIssueException):
+        we.GetAdjacentIssue(cur_issue, next_issue=True)
+      we.FindIssuePositionInSearch.assert_called_once_with(cur_issue)
 
   # FUTURE: GetIssuePermissionsForUser()
 
