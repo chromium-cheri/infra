@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c52f4108_e44d8fb4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-04-13T17:50:02Z",
+      "side": 1,
+      "message": "So are we going to have multiple similar method for Beta and Post Stable?",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "956fbfd0ba3b67db9877771435efa294d50ab942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "702a3f79_05771291",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 1
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "I decided on the simplest approach. If a change is required by the user we can consider that if and when that happens.",
       "parentUuid": "702a3f79_05771291",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 74
+      },
+      "revId": "956fbfd0ba3b67db9877771435efa294d50ab942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "390d91c0_810b5bac",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-04-13T17:50:02Z",
+      "side": 1,
+      "message": "I think it must return multiple ref functions for StableConfig and BetaConfig, etc ...",
+      "parentUuid": "080dfce5_070ad4d5",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -89,6 +136,53 @@
         "startChar": 1,
         "endLine": 37,
         "endChar": 48
+      },
+      "revId": "956fbfd0ba3b67db9877771435efa294d50ab942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73beffb8_fc3e12ee",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-04-13T17:50:02Z",
+      "side": 1,
+      "message": "Sounds good!",
+      "parentUuid": "9c4eb95d_73ace84a",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "956fbfd0ba3b67db9877771435efa294d50ab942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf61617_56ce75d8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1133889
+      },
+      "writtenOn": "2018-04-13T17:50:02Z",
+      "side": 1,
+      "message": "So we can have as multiple functions here as possible huh?",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 20
       },
       "revId": "956fbfd0ba3b67db9877771435efa294d50ab942",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
