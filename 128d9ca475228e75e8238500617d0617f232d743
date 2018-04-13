@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53610e2e_11fc9883",
+        "filename": "appengine/findit/handlers/flake/detection/test_flake.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T22:26:06Z",
+      "side": 1,
+      "message": "For desc, it might be order(-FlakeOccurrence.time_reported).\n\nMind a double check?",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "128d9ca475228e75e8238500617d0617f232d743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
