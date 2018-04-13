@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59059390_be6f733a",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T22:33:04Z",
+      "side": 1,
+      "message": "optional: write a subquery for flaky_steps above at #166 with this filtering. But I\u0027m not sure whether \"CROSS JOIN UNNEST(fs.step_map) step\" will do the filtering for us.",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 182,
+        "endChar": 34
+      },
+      "revId": "a36ee92f1b2416a3d52abd2df20762c8b7384f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a139b4d9_2b3d0199",
+        "filename": "appengine/findit/services/flake_detection/detect_flakes.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T22:33:04Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 46
+      },
+      "revId": "a36ee92f1b2416a3d52abd2df20762c8b7384f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
