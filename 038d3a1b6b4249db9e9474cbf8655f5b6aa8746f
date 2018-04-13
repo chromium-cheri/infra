@@ -34,6 +34,24 @@
       "revId": "038d3a1b6b4249db9e9474cbf8655f5b6aa8746f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a679dba_3c682f67",
+        "filename": "go/src/infra/tricium/functions/copyright/test/src/bad.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-13T21:13:02Z",
+      "side": 0,
+      "message": "Ah I see - SGTM.",
+      "parentUuid": "4fad4fb2_a65f3138",
+      "revId": "038d3a1b6b4249db9e9474cbf8655f5b6aa8746f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
