@@ -74,28 +74,32 @@ go_build_environ:
   # using a dictionary as a value, e.g. {'darwin': 1, 'windows': 0, 'linux': 0}.
   CGO_ENABLED: 0
 
+# Custom build script to execute after building all the code, but before
+# composing the package.
+custom_build:
+  # Working directory for the script, relative to the path of the *.yaml file.
+  cwd: ../..
+  # The body of the build script.
+  #
+  # It is executed under active Go environment used to compile the code. Also
+  # the following environment variables are always set:
+  #   GOOS - the target OS the package is being built for
+  #   BUILD_OUTPUT_DIR - set to an empty directory that
+  #     can be used to transfer files to the package: BUILD_OUTPUT_DIR becomes
+  #     available as a substitution var in the later section of the YAML file.
+  #
+  # Recognizes 'python' and 'vpython' inside the shebang line and invokes the
+  # script with current python interpreter or global vpython (respectively).
+  script: |
+    #!/bin/bash
+    echo 'Can go crazy here' > ${BUILD_OUTPUT_DIR}/crazy.txt
+
 # Path to the root of the package source files on the system we're building
 # the package from. Can be absolute or relative to the path of the *.yaml
 # file itself.
 root: ../..
 
-# Copies apply after the build, but before creating the package. `dst` files
-# will automatically be added as data 'file' entries.
-#
-# generate_bat_shim works as it does for data 'file' entries below, and is
-# optional.
-copies:
-  - src: some_built_file
-    dst: some_other_file
-    generate_bat_shim: true
-
-# Symlinks apply after the build, but before creating the package. `dst` links
-# are automatically be added as data 'file' entries. These will only run when
-# targetting posix platforms (mac, linux), and are otherwise ignored.
-posix_symlinks:
-  - src: some_file
-    dst: some_link_name
-
+# Defines what goes into the package (after all build steps are done).
 data:
   # 'dir' section adds a subdirectory of 'root' to the package. In this case
   # it will scan directory <yaml_path>/../../a/b/c and put files into a/b/c
@@ -113,6 +117,9 @@ data:
   # 'file' section adds a single file to the package.
   - file: run.py
 
+  # Can use variables here, in particular ${BUILD_OUTPUT_DIR} from above.
+  - file: ${BUILD_OUTPUT_DIR}/crazy.txt
+
   # Exe files can also be augmented with *.bat shims, residing in same dir.
   # Kicks in only when the package is targeting Windows.
   - file: cipd.exe
@@ -124,17 +131,18 @@ Following features of the package definition are implemented by `build.py`
 all necessary files for packaging):
 
 * `builders`
-* `platforms`
+* `custom_build`
+* `generate_bat_shim`
 * `go_build_environ`
 * `go_packages`
-* `generate_bat_shim`
+* `platforms`
 
 
 Strings interpolation
 ---------------------
 
-Any string in package definition can reference a variable via ${var_name}, for
-example:
+Any path-like string in the package definition can reference variables via
+${var_name}, for example:
 
 ```yaml
 package: infra/tools/cipd/${platform}

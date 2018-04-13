@@ -5,6 +5,7 @@ description: >
   This version includes vpython named as 'python' to allow for transparent
   replacement of the system python. This makes an especially good pairing
   with the chromium hermetic python bundle.
+
 platforms:
   - linux-386
   - linux-amd64
@@ -17,6 +18,7 @@ platforms:
   - mac-amd64
   - windows-386
   - windows-amd64
+
 go_build_environ:
   CGO_ENABLED:
     darwin:  1  # native Go DNS resolved is buggy on OSX (crbug.com/803673)
@@ -24,17 +26,30 @@ go_build_environ:
     windows: 0  # we have no cgo toolchain on Windows
 go_packages:
   - infra/tools/vpython
-root: ../../go/bin
-copies:
-  - src: vpython${exe_suffix}
-    dst: python${exe_suffix}
-    generate_bat_shim: true
-posix_symlinks:
-  - src: python
-    dst: python2
-  - src: python
-    dst: python2.7
-    # TODO(iannucci): maybe add python3 aliases once vpython respects argv[0]
-    # to select real interpreter.
+
+
+custom_build:
+  cwd: ../../go/bin
+  script: |
+    #!/usr/bin/env python
+    import os
+    import shutil
+
+    out = os.environ['BUILD_OUTPUT_DIR']
+    win = os.environ['GOOS'] == 'windows'  # targeting Windows
+    sfx = '.exe' if win else ''
+
+    shutil.copy2('vpython' + sfx, os.path.join(out, 'python' + sfx))
+    if not win:
+      os.symlink('python', os.path.join(out, 'python2'))
+      os.symlink('python', os.path.join(out, 'python2.7'))
+      # TODO(iannucci): maybe add python3 aliases once vpython respects argv[0]
+      # to select real interpreter.
+
+root: ${BUILD_OUTPUT_DIR}
+
 data:
+  - dir: .
+  - file: python${exe_suffix}
+    generate_bat_shim: true
   - version_file: .versions/python${exe_suffix}.cipd_version

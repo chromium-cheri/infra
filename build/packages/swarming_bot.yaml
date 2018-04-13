@@ -1,0 +1,19 @@
+# TODO(crbug.com/781065): Remove this file after migrating to luci-lite.
+package: infra/luci/swarming_bot
+description: contains swarming_bot.zip inside with some default config
+
+# Platform agnostic really, but need to pick one platform to build on.
+platforms:
+  - mac-amd64
+
+custom_build:
+  cwd: ../../luci/appengine/swarming
+  script: |
+    #!/bin/bash
+    echo 'Building swarming_bot.zip...'
+    ./tools/bot_archive.py --output ${BUILD_OUTPUT_DIR}/swarming_bot.zip
+
+root: ${BUILD_OUTPUT_DIR}
+data:
+  - file: swarming_bot.zip
+  - version_file: CIPD_VERSION.json

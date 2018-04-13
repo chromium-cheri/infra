@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+# coding: utf-8
 # Copyright 2015 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
@@ -15,6 +16,7 @@ import argparse
 import collections
 import contextlib
 import copy
+import functools
 import glob
 import hashlib
 import json
@@ -83,13 +85,27 @@ class PackageDef(collections.namedtuple(
       val = val.get(target_goos)
     return None if val is None else bool(val)
 
+  def get_pkg_root(self, package_vars):
+    """Absolute path to a package root directory (expanding ${vars})."""
+    return self.abs_path_from_yaml_relative(
+        render_path(self.pkg_def['root'], package_vars))
+
   @property
-  def pkg_root(self):
-    """Absolute path to a package root directory."""
-    root = self.pkg_def['root'].replace('/', os.sep)
-    if os.path.isabs(root):
-      return root
-    return os.path.abspath(os.path.join(os.path.dirname(self.path), root))
+  def custom_build_step(self):
+    """Returns CustomBuildStep if the package has 'custom_build' definition."""
+    b = self.pkg_def.get('custom_build')
+    if not b:
+      return None
+    return CustomBuildStep(
+        cwd=b.get('cwd') or '',
+        script=b['script'])
+
+  def abs_path_from_yaml_relative(self, rel):
+    """Applies a relative path to YAML location to get absolute path."""
+    rel = rel.replace('/', os.sep)
+    if os.path.isabs(rel):
+      return rel
+    return os.path.abspath(os.path.join(os.path.dirname(self.path), rel))
 
   def validate(self):
     """Raises PackageDefException if the package definition looks invalid."""
@@ -98,6 +114,13 @@ class PackageDef(collections.namedtuple(
         raise PackageDefException(
             self.path,
             'Only "CGO_ENABLED" is supported in "go_build_environ" currently')
+
+    b = self.pkg_def.get('custom_build')
+    if b and not b.get('script', '').startswith('#!/'):
+      raise PackageDefException(
+          self.path,
+          '"custom_build" section should have "script" declaration that starts '
+          'with a shebang line')
 
   def should_build(self, builder):
     """Returns True if package should be built in the current environment.
@@ -123,6 +146,14 @@ class PackageDef(collections.namedtuple(
       return not is_cross_compiling()
     return get_package_vars()['platform'] in platforms
 
+  def get_go_environ(self):
+    """Returns GoEnviron to use for building this package."""
+    env = GoEnviron.from_environ()
+    cgo_enabled = self.cgo_enabled(env.GOOS)
+    if cgo_enabled is not None:
+      return env._replace(CGO_ENABLED=cgo_enabled)
+    return env
+
   def preprocess(self, pkg_vars):
     """Parses the definition and filters/extends it before passing to CIPD.
 
@@ -134,43 +165,22 @@ class PackageDef(collections.namedtuple(
     Returns:
       (Path to filtered package definition YAML, list of generated files).
     """
+    pkg_root = self.get_pkg_root(pkg_vars)
     pkg_def = copy.deepcopy(self.pkg_def)
+
     gen_files = []
-
-    bat_files = [
-      d['file'] for d in pkg_def['data'] if d.get('generate_bat_shim')
-    ]
-
-    for cp in pkg_def.get('copies', ()):
-      dst = os.path.join(self.pkg_root, render_path(cp['dst'], pkg_vars))
-      shutil.copy(os.path.join(self.pkg_root, render_path(cp['src'], pkg_vars)),
-                  dst)
-      pkg_def['data'].append({
-        'file': os.path.relpath(dst, self.pkg_root).replace(os.sep, '/')
-      })
-      if cp.get('generate_bat_shim'):
-        bat_files.append(cp['dst'])
-      gen_files.append(dst)
-
-    if not is_targeting_windows(pkg_vars):
-      for sym in pkg_def.get('posix_symlinks', ()):
-        dst = os.path.join(self.pkg_root, render_path(sym['dst'], pkg_vars))
-        os.symlink(
-            os.path.join(self.pkg_root, render_path(sym['src'], pkg_vars)),
-            dst)
-        pkg_def['data'].append({
-          'file': os.path.relpath(dst, self.pkg_root).replace(os.sep, '/')
-        })
-        gen_files.append(dst)
 
     # Generate *.bat shims when targeting Windows.
     if is_targeting_windows(pkg_vars):
+      bat_files = [
+        d['file'] for d in pkg_def['data'] if d.get('generate_bat_shim')
+      ]
       for f in bat_files:
         # Generate actual *.bat.
-        bat_abs = generate_bat_shim(self.pkg_root, render_path(f, pkg_vars))
+        bat_abs = generate_bat_shim(pkg_root, render_path(f, pkg_vars))
         # Make it part of the package definition (use slash paths there).
         pkg_def['data'].append({
-          'file': os.path.relpath(bat_abs, self.pkg_root).replace(os.sep, '/')
+          'file': os.path.relpath(bat_abs, pkg_root).replace(os.sep, '/')
         })
         # Stage it for cleanup.
         gen_files.append(bat_abs)
@@ -183,6 +193,13 @@ class PackageDef(collections.namedtuple(
     return out_path, gen_files
 
 
+# CustomBuildStep is structured representation of 'custom_build' in the YAML.
+CustomBuildStep = collections.namedtuple('CustomBuildStep', [
+  'cwd',    # the directory relative to YAML path to set as cwd
+  'script', # the script source code, including shebang line
+])
+
+
 # Carries modifications for go-related env vars.
 #
 # If a field has value None, it will be popped from the environment in
@@ -193,22 +210,26 @@ class GoEnviron(collections.namedtuple(
   @staticmethod
   def host_native():
     """Returns GoEnviron that instructs Go to not cross-compile."""
-    return GoEnviron(GOOS=None, GOARCH=None, CGO_ENABLED=None)
+    return GoEnviron(GOOS=get_host_goos(), GOARCH=None, CGO_ENABLED=None)
 
   @staticmethod
   def from_environ():
     """Reads GoEnviron from the current os.environ.
 
+    The return values always has GOOS populated, defaulting to the host OS if
+    GOOS is not set in the environment.
+
     If CGO_ENABLED is not given, picks the default based on whether we are
     cross-compiling or not. cgo is disabled by default when cross-compiling.
     """
+    goos = os.environ.get('GOOS') or get_host_goos()
     cgo = os.environ.get('CGO_ENABLED')
     if cgo is None:
-      cgo = not os.environ.get('GOOS')
+      cgo = goos == get_host_goos()
     else:
       cgo = cgo == '1'
     return GoEnviron(
-        GOOS=os.environ.get('GOOS'),
+        GOOS=goos,
         GOARCH=os.environ.get('GOARCH'),
         CGO_ENABLED=cgo)
 
@@ -226,6 +247,12 @@ class GoEnviron(collections.namedtuple(
       os.environ['CGO_ENABLED'] = '1' if self.CGO_ENABLED else '0'
     else:
       os.environ.pop('CGO_ENABLED', None)
+
+
+def remove_file(p):
+  """Removes file if it is present."""
+  if os.path.exists(p):
+    os.remove(p)
 
 
 def render_path(p, pkg_vars):
@@ -307,11 +334,7 @@ def run_cipd(cipd_exe, cmd, args):
 
     return exit_code, json_output
   finally:
-    try:
-      if temp_file:
-        os.remove(temp_file)
-    except OSError:
-      pass
+    remove_file(temp_file)
 
 
 def print_title(title):
@@ -422,8 +445,6 @@ def bootstrap_go_toolset(go_workspace):
           'go', 'env',
         ],
         executable=sys.executable)
-    # See https://github.com/golang/go/blob/master/src/cmd/go/env.go for format
-    # of the output.
     print 'Go environ:'
     print output.strip()
     env = {}
@@ -525,21 +546,11 @@ def build_go_code(go_workspace, pkg_defs):
   # environment. Until then, group 'go build' calls by the environment, to
   # avoid rebuilding common packages all the time.
 
-  # Whatever GOOS, GOARCH, etc were passed from outside. They are set when
-  # cross-compiling.
-  default_environ = GoEnviron.from_environ()
-
-  # The OS we compiling for (defaulting to the host OS).
-  target_goos = default_environ.GOOS or get_host_goos()
-
   # Grab a set of all go packages we need to build and install into GOBIN,
   # figuring out a go environment they want.
   go_packages = {}  # go package name => GoEnviron
   for pkg_def in pkg_defs:
-    pkg_env = default_environ
-    cgo_enabled = pkg_def.cgo_enabled(target_goos)
-    if cgo_enabled is not None:
-      pkg_env = default_environ._replace(CGO_ENABLED=cgo_enabled)
+    pkg_env = pkg_def.get_go_environ()
     for name in pkg_def.go_packages:
       if name in go_packages and go_packages[name] != pkg_env:
         raise BuildException(
@@ -789,10 +800,11 @@ def is_targeting_windows(pkg_vars):
   return pkg_vars['platform'].startswith('windows-')
 
 
-def build_pkg(cipd_exe, pkg_def, out_file, package_vars):
+def build_pkg(go_workspace, cipd_exe, pkg_def, out_file, package_vars):
   """Invokes CIPD client to build a package.
 
   Args:
+    go_workspace: path to 'infra/go' or 'infra_internal/go'.
     cipd_exe: path to cipd client binary to use.
     pkg_def: instance of PackageDef representing this package.
     out_file: where to store the built package.
@@ -806,16 +818,36 @@ def build_pkg(cipd_exe, pkg_def, out_file, package_vars):
   """
   print_title('Building: %s' % os.path.basename(out_file))
 
-  # Make sure not stale output remains.
-  if os.path.isfile(out_file):
-    os.remove(out_file)
+  # Make sure no stale output remains.
+  remove_file(out_file)
 
-  # Parse the definition and filter/extend it before passing to CIPD. This
-  # process may generate additional files that are put into the package. We
-  # delete them afterwards to avoid polluting GOBIN.
-  processed_yaml, tmp_files = pkg_def.preprocess(package_vars)
+  # List of parameterless functions to call in 'finally' section.
+  cleanups = []
 
   try:
+    # Do the custom build step, if specified in the YAML. Its output goes in
+    # a temporary directory that gets removed after the package is built. The
+    # name of this directory becomes known to CIPD, so it can grab files from
+    # it.
+    if pkg_def.custom_build_step:
+      build_tmp = tempfile.mkdtemp(prefix='build_%s' % pkg_def.name)
+      cleanups.append(functools.partial(shutil.rmtree, build_tmp))
+      try:
+        out_dir = perform_custom_build_step(go_workspace, pkg_def, build_tmp)
+      except subprocess.CalledProcessError as exc:
+        raise BuildException(
+            'Custom build step failed with exit code %d, see logs' %
+            exc.returncode)
+      package_vars = package_vars.copy()
+      package_vars['BUILD_OUTPUT_DIR'] = out_dir
+
+    # Parse the definition and filter/extend it before passing to CIPD. This
+    # process may generate additional files that are put into the package. We
+    # delete them afterwards to avoid polluting GOBIN.
+    processed_yaml, tmp_files = pkg_def.preprocess(package_vars)
+    for f in [processed_yaml] + tmp_files:
+      cleanups.append(functools.partial(remove_file, f))
+
     # Build the package.
     args = ['-pkg-def', processed_yaml]
     for k, v in sorted(package_vars.items()):
@@ -823,17 +855,73 @@ def build_pkg(cipd_exe, pkg_def, out_file, package_vars):
     args.extend(['-out', out_file])
     exit_code, json_output = run_cipd(cipd_exe, 'pkg-build', args)
     if exit_code:
-      print
-      print >> sys.stderr, 'FAILED! ' * 10
       raise BuildException('Failed to build the CIPD package, see logs')
 
     # Expected result is {'package': 'name', 'instance_id': 'sha1'}
     info = json_output['result']
     print '%s %s' % (info['package'], info['instance_id'])
     return info
+
   finally:
-    for f in [processed_yaml] + tmp_files:
-      os.remove(f)
+    for f in cleanups:
+      f()
+
+
+def perform_custom_build_step(go_workspace, pkg_def, tmp_dir):
+  """Executes the build script specified in 'custom_build' section of the YAML.
+
+  Runs it under the Go environment.
+
+  Args:
+    pkg_def: instance of PackageDef being built.
+    tmp_dir: path to use as a root temp directory.
+
+  Returns:
+    Path to the directory with outputs to use as ${BUILD_OUTPUT_DIR}.
+  """
+  build_def = pkg_def.custom_build_step
+
+  # Drop the script to the disk to be executed from there.
+  script_path = os.path.join(tmp_dir, 'build_script')
+  with open(script_path, 'w') as f:
+    f.write(build_def.script)
+  if not IS_WINDOWS:
+    os.chmod(script_path, 0755)
+
+  # Prepare the directory for outputs and pass it as env var to the script.
+  out_dir = os.path.join(tmp_dir, 'out')
+  os.mkdir(out_dir)
+
+  # This hack allows to use python scripts on Windows and our own good python
+  # on Linux/OSX.
+  shebang = build_def.script.split('\n', 1)[0]
+  assert shebang.startswith('#!/')  # see PackageDef.validate
+  if 'vpython' in shebang:
+    args = ['vpython' + ('.bat' if IS_WINDOWS else ''), script_path]
+  elif 'python' in shebang:
+    args = [sys.executable, script_path]
+  else:
+    args = [script_path]
+
+  cwd = pkg_def.abs_path_from_yaml_relative(build_def.cwd)
+
+  print 'Running the custom build script:'
+  print '  cwd: %s' % cwd
+  print '  out: %s' % out_dir
+  sys.stdout.flush()
+  with hacked_workspace(go_workspace, pkg_def.get_go_environ()) as workspace:
+    env = os.environ.copy()
+    env['BUILD_OUTPUT_DIR'] = out_dir
+    subprocess.check_call(
+        args=['python', '-u', os.path.join(workspace, get_env_dot_py())] + args,
+        executable=sys.executable,
+        cwd=cwd,
+        env=env,
+        stderr=subprocess.STDOUT)
+  print 'Finished running the custom build script'
+  sys.stdout.flush()
+
+  return out_dir
 
 
 def upload_pkg(cipd_exe, pkg_file, service_url, tags, service_account):
@@ -863,8 +951,6 @@ def upload_pkg(cipd_exe, pkg_file, service_url, tags, service_account):
   args.append(pkg_file)
   exit_code, json_output = run_cipd(cipd_exe, 'pkg-register', args)
   if exit_code:
-    print
-    print >> sys.stderr, 'FAILED! ' * 10
     raise UploadException('Failed to upload the CIPD package, see logs')
   info = json_output['result']
   print '%s %s' % (info['package'], info['instance_id'])
@@ -1074,11 +1160,11 @@ def run(
   failed = []
   succeeded = []
   for pkg_def in packages_to_build:
-    out_file = get_build_out_file(package_out_dir, pkg_def)
+    out = get_build_out_file(package_out_dir, pkg_def)
     try:
       info = None
       if build:
-        info = build_pkg(cipd_exe, pkg_def, out_file, package_vars)
+        info = build_pkg(go_workspace, cipd_exe, pkg_def, out, package_vars)
       if upload:
         if pkg_def.uses_python_env and not builder:
           print ('Not uploading %s, since it uses a system Python enviornment '
@@ -1088,13 +1174,17 @@ def run(
 
         info = upload_pkg(
             cipd_exe,
-            out_file,
+            out,
             service_url,
             tags,
             service_account_json)
       assert info is not None
       succeeded.append({'pkg_def_name': pkg_def.name, 'info': info})
     except (BuildException, UploadException) as e:
+      print >> sys.stderr
+      print >> sys.stderr, '════════' + ' FAILED!' * 6 + ' ═══════'
+      print >> sys.stderr, ' %s' % e
+      print >> sys.stderr, '═' * 64
       failed.append({'pkg_def_name': pkg_def.name, 'error': str(e)})
 
   print_title('Summary')
