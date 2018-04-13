@@ -245,6 +245,30 @@
     },
     {
       "key": {
+        "uuid": "e17b55df_296d5b18",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-13T00:23:33Z",
+      "side": 1,
+      "message": "Added.",
+      "parentUuid": "e620f7ac_411676a3",
+      "range": {
+        "startLine": 40,
+        "startChar": 21,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28acf3dc_5a0ae0c1",
         "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
         "patchSetId": 3
@@ -387,6 +411,24 @@
     },
     {
       "key": {
+        "uuid": "6581413b_18995bc9",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-13T00:23:33Z",
+      "side": 1,
+      "message": "I added a TODO to add more detail when we come back to that at some point in the future.  I don\u0027t think anything is forcing us to support dangling references right now, I just want to make sure that they are not confused with non-dangling.",
+      "parentUuid": "534bd07d_56f3a995",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a101256_08084ff1",
         "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
         "patchSetId": 3
@@ -446,6 +488,30 @@
       "side": 1,
       "message": "That feels like an arbitrary distinction for is_spam. From an API user\u0027s perspective, there\u0027s no difference between \"adding a manual verdict record\" and \"setting issue.is_spam to True\". The underlying storage in the database doesn\u0027t matter to the API user.\n\nObviously, it doesn\u0027t matter a whole lot here, since this is just talking about field order and commenting. But at the end of the day, two different requests for the same comment can have different is_spam value, but can\u0027t have different commenters, timestamps, attachments, etc.",
       "parentUuid": "a53e9136_9a41aa85",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 24
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9211e1d7_41f1a31f",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-13T00:23:33Z",
+      "side": 1,
+      "message": "I just wanted to separate out the mutable from computed/immutable so that someone who reads this part of the API would know what to expect when looking at the methods that do updates.  is_spam is should not be considered a mutable field because it cannot be set directly like the other mutable fields.",
+      "parentUuid": "2f8ad39b_0c0ac6e9",
       "range": {
         "startLine": 75,
         "startChar": 0,
@@ -541,6 +607,24 @@
       "side": 1,
       "message": "I found a client: the new polymer UI built on top of APIv2. I am saying that I think we should proactively change this\na) to provide a cleaner interface for any future API clients\nb) to provide a cleaner interface for ourselves while building the new UI\nc) when we have the chance, i.e. now\nYou want to use APIv2 as an opportunity to restructure some of the application layers of code to make the app more maintainable. I similarly want to use APIv2 as an opportunity to restructure the logical objects (not necessarily the relational db layer) that the app and its clients handle. I think that the current representation of Amendments is capital-B Bad, and even without changing any underlying storage, could easily be made more general and more sane. As soon as this old structure gets enshrined in APIv2, it will be that much harder to change and truly take advantage of snapshots.",
       "parentUuid": "fca424a9_f477cca8",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f4ce226_ea5ced9c",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-13T00:23:33Z",
+      "side": 1,
+      "message": "I don\u0027t think that we can support structured deltas any time soon and we are not locking ourselves or anyone into anything.  This is the minimum amount of info that we would need for the polymer UI.  We can always evolve it later.",
+      "parentUuid": "0e805e9d_d2e40518",
       "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -725,6 +809,24 @@
       "side": 1,
       "message": "To be clear: I\u0027m not saying that we should remove the flipper and this API right now. I didn\u0027t realize that was the purpose for this API at first.\n\nCan you explain to me what is so vital about the flipper that it isn\u0027t subject to normal metrics collection and would never be removed from the product even if its usage were zero or near zero?",
       "parentUuid": "69f395ed_f2ee54ee",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2f2a237_7ced421a",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-13T00:23:33Z",
+      "side": 1,
+      "message": "Usage is not near zero, it\u0027s just that we don\u0027t measure.   Removing the flipper from monorail would be analogous to removing keyboard navigation support from polygerrit or gmail.  To be more precise: the flipper is how the current issue fits into a set of search results as the user works through that set.  Working through a set of search results is a key usage pattern that comes up in triage, \"stand up\" status meeting, reviewing release readiness, etc.",
+      "parentUuid": "87fc183c_b3e1a50a",
       "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1010,6 +1112,30 @@
       "side": 1,
       "message": "I\u0027m not proposing putting the fields directly into UpdateIssueRequest. I\u0027m proposing a message something like this:\n\n  message UpdateIssueRequest {\n    int32 request_id \u003d 1;\n    bool send_email \u003d 2;\n    Issue update \u003d 3;\n    string comment \u003d 4;\n    repeated bytes attachments \u003d 5;\n    FieldMask mask \u003d 6;\n  }\n\nIf the user only wants to post a text comment, they post\n\n  { \n    request_id: \u0027deadbeef\u0027\n    send_email: true\n    comment: \u0027my two cents\u0027\n    mask: [\u0027send_email\u0027, \u0027comment\u0027]\n  }\n\nIf the user only wants to add the \"Milestone-Foo\" label alongside the existing \"Priority-High\" label, they post\n\n  { \n    request_id: \u0027deadbeef\u0027\n    send_email: true\n    update: {\n      labels: {label: \u0027Priority-High\u0027}\n      labels: {label: \u0027Milestone-Foo\u0027}\n    }\n    mask: [\u0027send_email\u0027, \u0027issue.labels\u0027]\n  }\n\nThe BulkUpdateIssueRequest could be the same, except with a \u0027repeated Issue issue \u003d 3\u0027 field instead. Or if you don\u0027t like the possibility of an API client constructing a different update for each issue in the bulk request, it could have a single \u0027Issue update \u003d 3\u0027 field to contain the update, and a \u0027repeated IssueRef issues \u003d 4\u0027 to identify which issues to update.\n\nBottom line, sticking with the same IssueDelta structure that the current UI and APIv1 use is what leads to all of the rejected edits due to conflicts. I\u0027d like to design APIv2 such that we don\u0027t repeat that unfriendly experience.",
       "parentUuid": "92fe0063_b03b9046",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 23
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "421571d7_7559b4c7",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-13T00:23:33Z",
+      "side": 1,
+      "message": "The IssueDelta structure is new: it is not like the current issue update UI that overwrites the whole issue.  It is basically the field-by-field update that you are asking for, but it also handles removing items from a multi-valued field and adding values to a multi-value field without stating the kept values.  I don\u0027t think that a regular PUT approach can work.  Also, do me at least, an explicit IssueDelta object to fill in is much more understandable than a heavily masked full object.",
+      "parentUuid": "87efaec3_4ca569d8",
       "range": {
         "startLine": 234,
         "startChar": 0,
