@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "1a12d2cf_4043b228",
+        "filename": "build/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-04-13T18:19:53Z",
+      "side": 1,
+      "message": "I got rid of this by moving them into custom build script.",
+      "parentUuid": "d7d841a8_48ec8726",
+      "range": {
+        "startLine": 78,
+        "startChar": 25,
+        "endLine": 78,
+        "endChar": 75
+      },
+      "revId": "938b75ea548370bd426119463a4453489d80b7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be784e6e_57dea3e0",
         "filename": "build/build.py",
         "patchSetId": 4
@@ -68,6 +92,30 @@
       "revId": "938b75ea548370bd426119463a4453489d80b7db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1de93a99_a592841e",
+        "filename": "build/build.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-04-13T18:19:53Z",
+      "side": 1,
+      "message": "Renamed to \u0027custom_build\u0027.",
+      "parentUuid": "be784e6e_57dea3e0",
+      "range": {
+        "startLine": 96,
+        "startChar": 26,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "938b75ea548370bd426119463a4453489d80b7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "9fc7ed1a_19d2f228",
+        "filename": "build/build.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-04-13T18:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89d47891_ef71c3ae",
+      "range": {
+        "startLine": 918,
+        "startChar": 12,
+        "endLine": 918,
+        "endChar": 26
+      },
+      "revId": "938b75ea548370bd426119463a4453489d80b7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea195c78_f41ddafc",
         "filename": "build/build.py",
         "patchSetId": 4
@@ -114,6 +186,30 @@
       "revId": "938b75ea548370bd426119463a4453489d80b7db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25f446c6_af009694",
+        "filename": "build/build.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-04-13T18:19:53Z",
+      "side": 1,
+      "message": "they are useless, basically \"\u003ctmp\u003e/build_script\"",
+      "parentUuid": "ea195c78_f41ddafc",
+      "range": {
+        "startLine": 924,
+        "startChar": 41,
+        "endLine": 924,
+        "endChar": 42
+      },
+      "revId": "938b75ea548370bd426119463a4453489d80b7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
