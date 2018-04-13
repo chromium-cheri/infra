@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4129db58_bd181aa8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T03:42:55Z",
+      "side": 1,
+      "message": "to list flake occurrences",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "2e95157d82ddad26f0275a96dae3f30d586605a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "264752f0_b1695be9",
+        "filename": "appengine/findit/gae_libs/handlers/base_handler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T03:42:55Z",
+      "side": 1,
+      "message": "this seems like a hack. If it doesn\u0027t convert all values to str, it might be fine.\n\nAlternatives are:\n1. write a customized JSONEncoder for datetime\n2. for consistency, use https://cs.chromium.org/chromium/infra/appengine/findit/libs/time_util.py?q\u003dFormatDatetime",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 49
+      },
+      "revId": "2e95157d82ddad26f0275a96dae3f30d586605a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac52c095_5183cbc3",
+        "filename": "appengine/findit/handlers/flake/detection/test_flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T03:42:55Z",
+      "side": 1,
+      "message": "This seems hacky. See comment below.",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "2e95157d82ddad26f0275a96dae3f30d586605a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f6c163e_d27a5aba",
+        "filename": "appengine/findit/handlers/flake/detection/test_flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T03:42:55Z",
+      "side": 1,
+      "message": "Mind adding some tests?",
+      "range": {
+        "startLine": 23,
+        "startChar": 24,
+        "endLine": 23,
+        "endChar": 42
+      },
+      "revId": "2e95157d82ddad26f0275a96dae3f30d586605a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6b687db_e389d689",
+        "filename": "appengine/findit/handlers/flake/detection/test_flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T03:42:55Z",
+      "side": 1,
+      "message": "as they are indexed by time_reported already, how about showing the most recent 50 ones? Optionally we could make this number an input parameter and with a max of like 100.",
+      "range": {
+        "startLine": 33,
+        "startChar": 35,
+        "endLine": 33,
+        "endChar": 59
+      },
+      "revId": "2e95157d82ddad26f0275a96dae3f30d586605a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0bf465d_f71217c0",
+        "filename": "appengine/findit/handlers/flake/detection/test_flake.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T03:42:55Z",
+      "side": 1,
+      "message": "As flake_dict is already a json, why not return as is?",
+      "range": {
+        "startLine": 40,
+        "startChar": 26,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "2e95157d82ddad26f0275a96dae3f30d586605a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17f2f12d_37ca565a",
+        "filename": "appengine/findit/main.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-13T03:42:55Z",
+      "side": 1,
+      "message": "I guess cron.yaml needs updating too.",
+      "range": {
+        "startLine": 143,
+        "startChar": 6,
+        "endLine": 143,
+        "endChar": 44
+      },
+      "revId": "2e95157d82ddad26f0275a96dae3f30d586605a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
