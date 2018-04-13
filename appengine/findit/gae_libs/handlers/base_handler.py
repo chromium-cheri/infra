@@ -21,7 +21,9 @@ JINJA_ENVIRONMENT = jinja2.Environment(
 
 
 def ToJson(data):
-  return json.dumps(data, sort_keys=True)  # Sort by key to keep order on UI.
+  # Sort by key to keep order on UI.
+  # Use default str so it can serialize datetimes.
+  return json.dumps(data, sort_keys=True, default=str)
 
 
 JINJA_ENVIRONMENT.filters['tojson'] = ToJson
@@ -133,7 +135,7 @@ class BaseHandler(webapp2.RequestHandler):
 
     def _DumpJson(data):
       if not pretty_format:
-        return json.dumps(data)
+        return json.dumps(data, default=str)
 
       def _Compare(key, value):
         length_value = 1
