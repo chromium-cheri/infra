@@ -11,6 +11,7 @@ import re
 import time
 
 import settings
+from businesslogic import work_env
 from framework import exceptions
 from framework import framework_helpers
 from framework import monorailrequest
@@ -2145,3 +2146,14 @@ class FakeFile:
 
 def gcs_open(filename, mode):
   return FakeFile(filename)
+
+
+class MockWorkEnv(work_env.WorkEnv):
+
+  def GetAdjacentIssue(self, current_issue, hotlist=None, next_issue=False):
+    if hotlist:
+      return MakeTestIssue(987, 789, 'summary2', 'Fixed', 222L,
+          project_name='potato')
+    else:
+      return MakeTestIssue(987, 456, 'summary1', 'New', 111L,
+          project_name='rutabaga')
