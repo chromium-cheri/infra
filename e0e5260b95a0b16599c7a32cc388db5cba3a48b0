@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2907273_890ee862",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-14T00:08:05Z",
+      "side": 0,
+      "message": "Should the change be in https://chromium-review.googlesource.com/c/infra/infra/+/1011123 ?\nHow to be backward compatible?",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 62
+      },
+      "revId": "e0e5260b95a0b16599c7a32cc388db5cba3a48b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
