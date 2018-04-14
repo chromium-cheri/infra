@@ -201,7 +201,7 @@
       <thead>
         <tr>
           <th>Request Time</th>
-          <th>Build</th>
+          <th>Occurrence</th>
           <th>Step</th>
           <th>Test</th>
           <th>
@@ -231,7 +231,7 @@
             <div class="timestamp">{{ analysis.request_utc_timestamp or '' }}</div>
           </td>
           <td>
-            {{ analysis.master_name }}, {{ analysis.builder_name }}, {{ analysis.build_number }}
+            <a href="https://ci.chromium.org/buildbot/{{analysis.master_name}}/{{analysis.builder_name}}/{{analysis.build_number}}">{{ analysis.master_name }}, {{ analysis.builder_name }}, {{ analysis.build_number }}</a>
           </td>
           <td class="truncated" title="{{ analysis.step_name }}">
             {{ analysis.step_name }}
