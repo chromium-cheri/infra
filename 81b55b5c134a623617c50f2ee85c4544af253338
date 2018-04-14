@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "bc11f986_5f110eda",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-14T00:08:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1070a1d3_53422173",
+      "range": {
+        "startLine": 39,
+        "startChar": 44,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "81b55b5c134a623617c50f2ee85c4544af253338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ac6f7ee_13643719",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 2
@@ -191,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "2c22d4c3_3a1fa8b0",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-14T00:08:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5cfb12cc_000313c8",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "81b55b5c134a623617c50f2ee85c4544af253338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fea05ac_3032fa0c",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 2
@@ -250,6 +298,30 @@
       "side": 1,
       "message": "This usually happens in CQ when someone creates a test but forgets to add the baselines. It\u0027s very rare to see MISSING on waterfall. Maybe we should leave the case alone for now and see how often it happens.",
       "parentUuid": "0fea05ac_3032fa0c",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 14
+      },
+      "revId": "81b55b5c134a623617c50f2ee85c4544af253338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3dfa13e_534e3726",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-14T00:08:33Z",
+      "side": 1,
+      "message": "I\u0027ll keep the status here, but we may need to classify the statuses further in terms of auto-actions.",
+      "parentUuid": "f1b3fbba_fb470b4c",
       "range": {
         "startLine": 60,
         "startChar": 4,
