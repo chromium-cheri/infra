@@ -18,10 +18,6 @@ from services import constants
 
 _PRE_TEST_PREFIX = 'PRE_'
 
-# Invalid gtest result error codes.
-# TODO(crbug.com/785463): Use enum for error codes.
-RESULTS_INVALID = 10
-
 _NON_FAILURE_STATUSES = ['SUCCESS', 'SKIPPED', 'UNKNOWN']
 
 
