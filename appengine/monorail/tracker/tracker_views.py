@@ -618,6 +618,13 @@ class FieldValueView(object):
         self.values or self.derived_values or
         (self.applicable and not fd.is_niche))
 
+    self.parent_approval_name = ''
+    if fd.approval_id:
+      approval_fd = tracker_bizobj.FindFieldDefByID(
+          fd.approval_id, config)
+      if approval_fd:
+        self.parent_approval_name = approval_fd.field_name
+
 
 def MakeFieldValueView(
     fd, config, labels, derived_labels, field_values, users_by_id):
