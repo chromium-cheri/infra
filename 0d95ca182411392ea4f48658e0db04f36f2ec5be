@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cda2a44_5e95ba96",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-16T16:46:12Z",
+      "side": 1,
+      "message": "I\u0027d suggest we use a slash instead of a comma to separate these for 2 reasons:\n - Consitency (below we use a slash)\n - Single datum: These are 3 parts of the same identifier, not three identifiers.\n - Readability: The commas make this long link appear like three separate links, leading to a confusing user experience.\n\nIf we need to keep the comma, then I\u0027d suggest making only the last part a link (i.e. the build number)",
+      "range": {
+        "startLine": 234,
+        "startChar": 158,
+        "endLine": 234,
+        "endChar": 160
+      },
+      "revId": "0d95ca182411392ea4f48658e0db04f36f2ec5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
