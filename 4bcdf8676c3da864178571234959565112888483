@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aff8970e_89daac41",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-16T17:12:20Z",
+      "side": 1,
+      "message": "This shall be read as \"McNamespace\"",
+      "range": {
+        "startLine": 1110,
+        "startChar": 4,
+        "endLine": 1110,
+        "endChar": 16
+      },
+      "revId": "4bcdf8676c3da864178571234959565112888483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4170c015_10251c06",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-16T17:12:20Z",
+      "side": 1,
+      "message": "I assume it\u0027s guaranteed to have this value? I ask because at line 1106 you do a (self.request.json or {}), so you should not do this there, or do a .get(\u0027messageId\u0027) here.",
+      "revId": "4bcdf8676c3da864178571234959565112888483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
