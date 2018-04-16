@@ -22,6 +22,30 @@
       "revId": "e0e5260b95a0b16599c7a32cc388db5cba3a48b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "209456d5_34602cc4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-16T18:19:55Z",
+      "side": 0,
+      "message": "Good catch. This is an error in the CL splitting.\nBackward compatibility should not be a problem as we are still using repourl as a key for repostate.",
+      "parentUuid": "e2907273_890ee862",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 62
+      },
+      "revId": "e0e5260b95a0b16599c7a32cc388db5cba3a48b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
