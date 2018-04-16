@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe751b6a_9875c1e1",
+        "filename": "go/src/infra/appengine/chopsui-gallery/components/cg-app/cg-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-16T21:15:17Z",
+      "side": 1,
+      "message": "This can be const since it doesn\u0027t change",
+      "revId": "2d9e9989364d872ce6d9aed4468b9876f41fb698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
