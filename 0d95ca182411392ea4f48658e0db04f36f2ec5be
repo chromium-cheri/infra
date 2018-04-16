@@ -114,6 +114,29 @@
       "revId": "0d95ca182411392ea4f48658e0db04f36f2ec5be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce2f79ae_80f67a8e",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-16T16:55:28Z",
+      "side": 1,
+      "message": "This is just one possible url format, Should we support other formats like:\n\nhttps://ci.chromium.org/p/chromium/builders/{{analysis.master_name}}/{{analysis.builder_name}}/{{analysis.build_number}}?",
+      "range": {
+        "startLine": 234,
+        "startChar": 45,
+        "endLine": 234,
+        "endChar": 53
+      },
+      "revId": "0d95ca182411392ea4f48658e0db04f36f2ec5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
