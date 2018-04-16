@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "82ae77b9_6c06fc12",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-16T17:27:52Z",
+      "side": 1,
+      "message": "i\u0027ve renamed it to nc. this variable has a short life span",
+      "parentUuid": "aff8970e_89daac41",
+      "range": {
+        "startLine": 1110,
+        "startChar": 4,
+        "endLine": 1110,
+        "endChar": 16
+      },
+      "revId": "4bcdf8676c3da864178571234959565112888483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4170c015_10251c06",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "4bcdf8676c3da864178571234959565112888483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7beb976_49f269de",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-16T17:27:52Z",
+      "side": 1,
+      "message": "thanks. This code was written in a rush. Messages always have something. Query\nhttps://bigquery.cloud.google.com/results/cr-buildbucket:US.bquijob_385f0f53_162cf7d9ed7?pli\u003d1\nreturns nothing. Done.",
+      "parentUuid": "4170c015_10251c06",
+      "revId": "4bcdf8676c3da864178571234959565112888483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
