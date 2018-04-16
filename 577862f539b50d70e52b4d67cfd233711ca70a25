@@ -16,6 +16,24 @@
       "revId": "577862f539b50d70e52b4d67cfd233711ca70a25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bac2dee_5b68cb20",
+        "filename": "appengine/monorail/elements/mr-flipper/mr-flipper.html",
+        "patchSetId": 23
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-16T19:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01db2521_3de51006",
+      "revId": "577862f539b50d70e52b4d67cfd233711ca70a25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
