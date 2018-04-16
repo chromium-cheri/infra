@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f638f4d6_9ee538b7",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-16T17:30:09Z",
+      "side": 1,
+      "message": "# Try to not process the same message more than once.\n\nwould be a strictly more correct message. :)",
+      "revId": "732747860191e39e0b5b8b9e2a3bae19db4a635f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05b84d06_e80b3d50",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-16T17:30:09Z",
+      "side": 1,
+      "message": "Also what about if process_msg throws and the message is not processed, then pubsub retries but then the second handler ignores the message? This will result in silent data drop that will be hard to debug. wdyt?",
+      "revId": "732747860191e39e0b5b8b9e2a3bae19db4a635f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
