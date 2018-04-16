@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c9b7c902_f8b9f00a",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-16T19:19:27Z",
+      "side": 1,
+      "message": "true, done",
+      "parentUuid": "f638f4d6_9ee538b7",
+      "revId": "732747860191e39e0b5b8b9e2a3bae19db4a635f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05b84d06_e80b3d50",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "732747860191e39e0b5b8b9e2a3bae19db4a635f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97a5608e_16684c0d",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-16T19:19:27Z",
+      "side": 1,
+      "message": "if it raises an exception, memcache.set won\u0027t be called",
+      "parentUuid": "05b84d06_e80b3d50",
+      "revId": "732747860191e39e0b5b8b9e2a3bae19db4a635f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
