@@ -106,7 +106,8 @@ func (rs RuleStatus) ColorCode() string {
 	}
 }
 
-// RepoState contains the state for each repository we audit.
+// RepoState contains the state for each repository we audit. Including
+// parameters applicable to dynamically configured refs.
 type RepoState struct {
 	// RepoURL is expected to point to a branch e.g.
 	// https://chromium.googlesource.com/chromium/src.git/+/master
@@ -117,6 +118,8 @@ type RepoState struct {
 	LastRelevantCommit     string
 	LastRelevantCommitTime time.Time
 	ConfigName             string
+	Metadata               string
+	BranchName             string
 }
 
 // RelevantCommit points to a node in a linked list of commits that have

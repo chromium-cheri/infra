@@ -10,6 +10,10 @@ import (
 	"go.chromium.org/luci/common/proto/git"
 )
 
+// DynamicRefFunc is a functype for functions that match a RepoConfig with a
+// dynamically determined ref.
+type DynamicRefFunc func(context.Context, RepoConfig) ([]*RepoConfig, error)
+
 // RepoConfig represents the hard-coded config for a monitored repo and a
 // pointer to the entity representing its datastore-persisted state.
 type RepoConfig struct { // These are expected to be hard-coded.
@@ -22,8 +26,9 @@ type RepoConfig struct { // These are expected to be hard-coded.
 	MonorailProject string
 	// Do not use "AuditFailure" as a key in this map, it may cause a clash
 	// with the notification state for failed audits.
-	Rules         map[string]RuleSet
-	NotifierEmail string
+	Rules              map[string]RuleSet
+	NotifierEmail      string
+	DynamicRefFunction DynamicRefFunc
 }
 
 // RepoURL composes the url of the repository by appending the branch.
@@ -34,6 +39,19 @@ func (rc *RepoConfig) RepoURL() string {
 // LinkToCommit composes a url to a specific commit
 func (rc *RepoConfig) LinkToCommit(commit string) string {
 	return rc.BaseRepoURL + "/+/" + commit
+}
+
+// SetConcreteRef returns a copy of the repoconfig modified to account for
+// dynamic refs.
+func (rc *RepoConfig) SetConcreteRef(ctx context.Context, rs *RepoState) *RepoConfig {
+	result := *rc
+	if rs.BranchName != "" {
+		result.BranchName = rs.BranchName
+	}
+	if rs.Metadata != "" {
+		result.Metadata = rs.Metadata
+	}
+	return &result
 }
 
 // RuleMap maps each monitored repository to a list of account/rules structs.
@@ -77,12 +95,9 @@ var RuleMap = map[string]*RepoConfig{
 			},
 		},
 	},
-	"chromium-src-3325": {
+	"chromium-src-release-branches": {
 		BaseRepoURL:     "https://chromium.googlesource.com/chromium/src.git",
 		GerritURL:       "https://chromium-review.googlesource.com",
-		BranchName:      "refs/branch-heads/3325",
-		Metadata:        "MilestoneNumber:65",
-		StartingCommit:  "1593920eed56dee727e7f78ae5d206052e4ad7e0",
 		MonorailAPIURL:  "https://monorail-prod.appspot.com/_ah/api/monorail/v1",
 		MonorailProject: "chromium",
 		NotifierEmail:   "notifier@cr-audit-commits.appspotmail.com",
@@ -95,6 +110,7 @@ var RuleMap = map[string]*RepoConfig{
 				notificationFunction: fileBugForMergeApprovalViolation,
 			},
 		},
+		DynamicRefFunction: ReleaseConfig,
 	},
 }
 

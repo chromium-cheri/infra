@@ -61,3 +61,20 @@ func onlyModifies(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *
 	td := resp.Log[0].TreeDiff
 	return len(td) == 1 && td[0].Type == git.Commit_TreeDiff_MODIFY && td[0].OldPath == fn && td[0].NewPath == fn, nil
 }
+
+// ReleaseConfig is the skeleton of a function to get the ref and milestone
+// dynamically.
+func ReleaseConfig(ctx context.Context, cfg RepoConfig) ([]*RepoConfig, error) {
+	var err error
+	concreteConfigs := []*RepoConfig{&cfg}
+	// Here you would call chromiumdash and populate these with values parsed from
+	// its response.
+	//
+	// ------------------
+	// OMAHAPROXY||CHROMIUMDASH MAGIC
+	// ------------------
+	concreteConfigs[0].BranchName = "refs/branch-heads/3325"
+	concreteConfigs[0].StartingCommit = "1593920eed56dee727e7f78ae5d206052e4ad7e0"
+	concreteConfigs[0].Metadata, err = SetToken(ctx, "MilestoneNumber", "65", concreteConfigs[0].Metadata)
+	return concreteConfigs, err
+}
