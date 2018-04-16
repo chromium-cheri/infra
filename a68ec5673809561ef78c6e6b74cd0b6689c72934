@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc2b22cc_98f32512",
+        "filename": "appengine/monorail/elements/mr-approval-page/mr-approval-page-test.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-16T23:06:20Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t think there should be a space after flush(",
+      "revId": "a68ec5673809561ef78c6e6b74cd0b6689c72934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0499e489_70f00a29",
+        "filename": "appengine/monorail/elements/test/index.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-16T23:06:20Z",
+      "side": 1,
+      "message": "This could be\nif (window.location.search.includes(\"wct\u003dgo\")) {",
+      "revId": "a68ec5673809561ef78c6e6b74cd0b6689c72934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
