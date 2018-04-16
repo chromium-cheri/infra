@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5d0ff991_7a17d9c1",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-16T21:49:48Z",
+      "side": 1,
+      "message": "This is being replaced for a single function that returns multiple configs. Please take a look at the latest patch.",
+      "parentUuid": "c52f4108_e44d8fb4",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "956fbfd0ba3b67db9877771435efa294d50ab942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "702a3f79_05771291",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "I think it must return multiple ref functions for StableConfig and BetaConfig, etc ...",
       "parentUuid": "080dfce5_070ad4d5",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 74
+      },
+      "revId": "956fbfd0ba3b67db9877771435efa294d50ab942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ba19cf4_de0f32ed",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-16T21:49:48Z",
+      "side": 1,
+      "message": "I changed the return type to return an array of RepoConfigs (pointers) so that this single function can return multiple configs (beta/stable/post-stable) PTAL at the latest patch.",
+      "parentUuid": "390d91c0_810b5bac",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -167,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "31342996_2bdf6863",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-16T21:49:48Z",
+      "side": 1,
+      "message": "The final design is that the DynamicRefFunction will set the starting commit for each of the configs it returns.",
+      "parentUuid": "73beffb8_fc3e12ee",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "956fbfd0ba3b67db9877771435efa294d50ab942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "daf61617_56ce75d8",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 1
@@ -178,6 +250,30 @@
       "writtenOn": "2018-04-13T17:50:02Z",
       "side": 1,
       "message": "So we can have as multiple functions here as possible huh?",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 20
+      },
+      "revId": "956fbfd0ba3b67db9877771435efa294d50ab942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaa118c5_0ebb4bb2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-16T21:49:48Z",
+      "side": 1,
+      "message": "Single function, returns multiple configs.",
+      "parentUuid": "daf61617_56ce75d8",
       "range": {
         "startLine": 123,
         "startChar": 2,
