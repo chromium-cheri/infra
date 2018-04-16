@@ -22,6 +22,30 @@
       "revId": "12b43e65d05fa530d1e81c9fc6d2ad61c4b66db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56df35cb_3f29b880",
+        "filename": "appengine/predator/analysis/suspect_filters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1136109
+      },
+      "writtenOn": "2018-04-16T20:20:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f66af6f5_95118620",
+      "range": {
+        "startLine": 20,
+        "startChar": 24,
+        "endLine": 20,
+        "endChar": 69
+      },
+      "revId": "12b43e65d05fa530d1e81c9fc6d2ad61c4b66db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
