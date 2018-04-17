@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "2613cf8c_a9c115b7",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-17T00:46:15Z",
+      "side": 1,
+      "message": "That\u0027s a good idea. I tried to merge columns.",
+      "parentUuid": "f1c3b806_2ce526ed",
+      "range": {
+        "startLine": 200,
+        "startChar": 5,
+        "endLine": 200,
+        "endChar": 10
+      },
+      "revId": "0d95ca182411392ea4f48658e0db04f36f2ec5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85a88b93_4ff7778c",
         "filename": "appengine/findit/templates/flake/dashboard.html",
         "patchSetId": 1
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "37037a69_ea6f194d",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-17T00:46:15Z",
+      "side": 1,
+      "message": "Occurrence -\u003e Build of Flake Occurrence\n\nStep + Test -\u003e Flaky Test",
+      "parentUuid": "85a88b93_4ff7778c",
+      "range": {
+        "startLine": 204,
+        "startChar": 11,
+        "endLine": 205,
+        "endChar": 0
+      },
+      "revId": "0d95ca182411392ea4f48658e0db04f36f2ec5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eed10d6d_e6e40c3f",
         "filename": "appengine/findit/templates/flake/dashboard.html",
         "patchSetId": 1
@@ -82,6 +130,30 @@
       "writtenOn": "2018-04-16T16:53:58Z",
       "side": 1,
       "message": "Add a TODO to factor this block into a polymer element for greater readability.",
+      "range": {
+        "startLine": 228,
+        "startChar": 8,
+        "endLine": 228,
+        "endChar": 51
+      },
+      "revId": "0d95ca182411392ea4f48658e0db04f36f2ec5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "213a17e1_1b8f81fa",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-17T00:46:15Z",
+      "side": 1,
+      "message": "Good idea! Done.",
+      "parentUuid": "eed10d6d_e6e40c3f",
       "range": {
         "startLine": 228,
         "startChar": 8,
@@ -133,6 +205,54 @@
         "startChar": 45,
         "endLine": 234,
         "endChar": 53
+      },
+      "revId": "0d95ca182411392ea4f48658e0db04f36f2ec5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "161fd359_d68898d1",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-17T00:46:15Z",
+      "side": 1,
+      "message": "I checked both formats: buildbot-based builds and luci-based builds.\nFor luci-based builds, the URL format in this CL will get automatically redirected to the Luci build page. Thus it works for both.",
+      "parentUuid": "ce2f79ae_80f67a8e",
+      "range": {
+        "startLine": 234,
+        "startChar": 45,
+        "endLine": 234,
+        "endChar": 53
+      },
+      "revId": "0d95ca182411392ea4f48658e0db04f36f2ec5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be03c832_9a73f4eb",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-17T00:46:15Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "1cda2a44_5e95ba96",
+      "range": {
+        "startLine": 234,
+        "startChar": 158,
+        "endLine": 234,
+        "endChar": 160
       },
       "revId": "0d95ca182411392ea4f48658e0db04f36f2ec5be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
