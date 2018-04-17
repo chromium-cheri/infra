@@ -12,10 +12,10 @@
   <input type="hidden" name="token" value="[form_token]">
   <input type="hidden" name="template_name" value="[template_name]">
   <input type="hidden" name="star" id="star_input" value="1">
-  <table cellpadding="0" cellspacing="0" border="0">
+  <table cellpadding="0" cellspacing="0" border="0" role="presentation">
    <tr><td>
 
-    <table cellspacing="0" cellpadding="3" border="0" class="rowmajor vt">
+    <table cellspacing="0" cellpadding="3" border="0" class="rowmajor vt" role="presentation">
      [if-any offer_templates]
       <tr><th><label for="template_name">Template:</label></th>
        <td><select name="template_name" id="template_name" data-project-name="[projectname]" ignore-dirty>

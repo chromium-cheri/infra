@@ -337,7 +337,6 @@ function _ac_real_onblur(event) {
  *  when the user clicks away from a text field (or in many other
  *  situations where the user clicks, but that is OK). */
 function _ac_fake_onblur(e) {
-  var targ;
   if (!e) var e = window.event;
   if (e.target) targ = e.target;
   else if (e.srcElement) targ = e.srcElement;
