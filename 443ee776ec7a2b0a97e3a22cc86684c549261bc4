@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9aebb3ab_26c5f948",
+        "filename": "appengine/monorail/static/js/framework/ga.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-17T23:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c37a5e5_35b8e81c",
+      "revId": "443ee776ec7a2b0a97e3a22cc86684c549261bc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c45a3ef4_0606097a",
         "filename": "appengine/monorail/templates/tracker/issue-list-js.ezt",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-04-17T22:49:42Z",
       "side": 1,
       "message": "`links[[]i]` looks misplaced",
+      "revId": "443ee776ec7a2b0a97e3a22cc86684c549261bc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b937c01d_b96fbacb",
+        "filename": "appengine/monorail/templates/tracker/issue-list-js.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-17T23:59:11Z",
+      "side": 1,
+      "message": "yeah it does, unfortunately that\u0027s how EZT does escaping for \"[\" /shrug",
+      "parentUuid": "c45a3ef4_0606097a",
       "revId": "443ee776ec7a2b0a97e3a22cc86684c549261bc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
