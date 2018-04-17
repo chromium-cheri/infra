@@ -148,8 +148,8 @@ def _build_to_v2(bid, build, build_ann):
   Logs reasons for returning v2_build=None or retry=True.
   """
   if not build:
-    logging.error('skipping build %d: not found', bid)
-    return None, False
+    logging.error('skipping build\nBuild %d not found', bid)
+    return None, True
 
   if build.status != model.BuildStatus.COMPLETED:
     logging.error('skipping build %d: not complete', bid)
