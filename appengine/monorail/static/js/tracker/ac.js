@@ -808,7 +808,7 @@ function ac_updateCompletionList(show) {
   var clist = document.getElementById('ac-list');
   let input = ac_focusedInput;
   if (input) {
-   input.setAttribute('aria-activedescendant', 'ac-status-row-none');
+   input.setAttribute('aria-activedescendant', '');
   }
   let tableEl;
   let tableBody;
@@ -842,9 +842,9 @@ function ac_updateCompletionList(show) {
     }
 
     // If no choice is selected, then select the first item, if desired.
-    if (ac_selected < 0 && ac_store && ac_store.autoselectFirstRow()) {
-      ac_selected = 0;
-    }
+    //if (ac_selected < 0 && ac_store && ac_store.autoselectFirstRow()) {
+    //  ac_selected = 0;
+    //}
 
     var headerCount= 0;
     for (var i = 0; i < Math.min(ac_max_options, ac_completions.length); ++i) {
