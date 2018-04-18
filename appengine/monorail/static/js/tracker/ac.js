@@ -337,7 +337,6 @@ function _ac_real_onblur(event) {
  *  when the user clicks away from a text field (or in many other
  *  situations where the user clicks, but that is OK). */
 function _ac_fake_onblur(e) {
-  var targ;
   if (!e) var e = window.event;
   if (e.target) targ = e.target;
   else if (e.srcElement) targ = e.srcElement;
@@ -385,7 +384,7 @@ _AC_Store.prototype.commaCompletes = true;
  * the process.
  */
 _AC_Store.prototype.isCompletionKey = function (code, isDown, isShiftKey) {
-  if (!isDown && (ENTER_KEYCODE === code
+  if (!isDown && (ENTER_KEYCODE === code || ESC_KEYCODE === code
                   || (AC_COMMA_KEYCODE == code && this.commaCompletes))) {
     return true;
   }
