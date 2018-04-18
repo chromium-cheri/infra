@@ -1,0 +1,422 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "205f3b79_7ddd4a66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "this is kinda-sorta 818798; really we should file another bug to track this work and have everything point at that.",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4b2b6ca_14dfb236",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "I think you can alphabetize and make this one line:\n\n  from infra.libs.deps2submodules.deps_utils import EvalDepsContent, ExtractUrl",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 65
+      },
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a115484_35fa6ff7",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "nit: I think this TODO is related to the class as a whole, not just to the refs_resolver parameter, so either outdent it or move it to the class docstring.",
+      "range": {
+        "startLine": 48,
+        "startChar": 26,
+        "endLine": 48,
+        "endChar": 70
+      },
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "712962eb_902e05ae",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "nit: missing space after comma",
+      "range": {
+        "startLine": 65,
+        "startChar": 56,
+        "endLine": 65,
+        "endChar": 57
+      },
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e78249c_814619b8",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "I think you want this to be 1; the argument is the max number of times it is willing to split, i.e. one less than the max number of output elements it is willing to produce.",
+      "range": {
+        "startLine": 154,
+        "startChar": 33,
+        "endLine": 154,
+        "endChar": 34
+      },
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8773db89_1c8eb102",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "Could explicitly set _known_refs[key] \u003d None, if that seems worthwhile?",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 74
+      },
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af48b307_4b1c2e9e",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "nit: we generally don\u0027t put an empty line between our docstring and the start of the code; here and below in Evaluate.",
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b810ca3_7286c3aa",
+        "filename": "infra/libs/deps2submodules/deps2submodules.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "I\u0027d probably do this now, just save the ._RenderConfig() call until .UpdateSubmodules() is called. Oh, but then I guess that duplicates effort if UpdateSubmodules() is called multiple times. Hmm, do what you will.",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 29
+      },
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02eb605f_8c011c2c",
+        "filename": "infra/libs/deps2submodules/test/.coveragerc",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "woo!",
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09eb0774_ccb7e062",
+        "filename": "infra/libs/deps2submodules/test/deps_utils_test.expected/DepsUtilsTest.testSimple.json",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "expectation testing is magical",
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b7d73b7_7b23ceca",
+        "filename": "infra/libs/deps2submodules/test/deps_utils_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "nit: this method and testMissingVar below don\u0027t say what function (EvalDepsContent) they\u0027re testing, while the rest of the test methods (e.g. testExtractUrlSimple) do.\n\nI\u0027d either split DepsUtilsTest into three classes, one for each function, or just include \u0027Eval\u0027 in these two test method names.",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c98c5e4e_177d5145",
+        "filename": "infra/libs/git2/test/testing_support_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "nit: include a trailing comma on this line as well, so the next person who adds a line to this dict doesn\u0027t have to modify the line above like you had to.",
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1df14dc9_e15e48da",
+        "filename": "infra/services/gsubmodd/__main__.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "nit: two empty lines between top-level groups (imports and globals, globals and functions, each function).",
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eeb80f3_afd64e83",
+        "filename": "infra/services/gsubmodd/__main__.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "nit (here and elsewhere above): style guide says always precisely two spaces between end of line and start of inline comment. Only exception is if you\u0027re aligning trailing comments on a contiguous block of different-length lines.",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "300e0877_fe67f3c0",
+        "filename": "infra/services/gsubmodd/__main__.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "super duper nit: I always put the help\u003d kwarg last, so it always starts on the second line of the function call.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 37
+      },
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4796c039_80d6e204",
+        "filename": "infra/services/gsubmodd/__main__.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "super duper nit: official style guide is _everything_ aligned after the opening paren, or _everything_ aligned at indent+4; technically having some arguments start immediately after the opening paren but then linebreaking to indent+4 is a mixed indent style.\n\nWe violate this rule *all the time*, but figured it was worth pointing out once.",
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e43b767a_0a09be84",
+        "filename": "infra/services/gsubmodd/gsubmodd.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "Since this is specific to chromium, I\u0027d consider indicating that in the name of the variable.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a955b07e_895a38f1",
+        "filename": "infra/services/gsubmodd/gsubmodd.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "I would structure this as\n\n  if deps_hash !\u003d known_hash:\n    # Some comment to the effect of \"we only do processing if the DEPS file changed\"\n    \u003ccurrent content of else block\u003e\n\nThat way there\u0027s not a `pass` floating around, which is kinda unusual (and specifically, raises questions in the reader\u0027s mind if it should have been a `continue` and is bugged). If you\u0027re explicitly leaving this for the sake of changing it with recurse-deps, then that also seems fine.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 12
+      },
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad112a54_2a2bd31c",
+        "filename": "infra/services/gsubmodd/test/gsubmodd_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "any particular reason for this, instead of just doing `def test_name(f)` in the first place?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e868ff1_572c21a0",
+        "filename": "recipes/recipe_modules/sync_submodules/resources/deps2submodules.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-18T01:08:29Z",
+      "side": 1,
+      "message": "Add a TODO and a bug number here.",
+      "revId": "66e7cd7ac8af9c18f405b346556f82a7df7442aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
