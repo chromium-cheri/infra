@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "9218d0c8_ef9af35a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-18T22:15:48Z",
+      "side": 1,
+      "message": "This is more of how to handle the alert: what info we should provide?\n\nAdding URL sgtm, but will we have too many values to feed one field? Do we have a limitation here? If yes and we can\u0027t add URL, how should we figure out what to fix if the alert is alarmed?",
+      "parentUuid": "4d8be6b6_5cefdc59",
+      "range": {
+        "startLine": 85,
+        "startChar": 63,
+        "endLine": 85,
+        "endChar": 73
+      },
+      "revId": "0d87ac2e917681a91fce9146799d4638c7a4c817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7d504d5_fdd79d8f",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/queue.yaml",
         "patchSetId": 3

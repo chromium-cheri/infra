@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e61d2ec_0e8ca12d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-18T22:15:48Z",
+      "side": 1,
+      "message": "RepoRefState? maybe make it more explicit.\n\nThere are two phases here as below. Mind be more specific for both?\n1. Scanning refs and create RepoState.\n2. Scanning and auditing commits within a given ref.",
+      "range": {
+        "startLine": 15,
+        "startChar": 48,
+        "endLine": 15,
+        "endChar": 69
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a58a462_4c7e6769",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/app.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-18T22:15:48Z",
+      "side": 1,
+      "message": "what does this mean? the default queue?",
+      "range": {
+        "startLine": 31,
+        "startChar": 70,
+        "endLine": 31,
+        "endChar": 72
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65b1b8cf_1cc46d20",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-18T22:15:48Z",
+      "side": 1,
+      "message": "Document this case (especially how to handle those already-audited commits) and the error case above.",
+      "range": {
+        "startLine": 112,
+        "startChar": 9,
+        "endLine": 112,
+        "endChar": 49
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb71ea3d_8c9826a5",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-18T22:15:48Z",
+      "side": 1,
+      "message": "Auditor?",
+      "range": {
+        "startLine": 27,
+        "startChar": 9,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d03e1ce_6657c6c7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-18T22:15:48Z",
+      "side": 1,
+      "message": "Do we have alerts for refs that are falling behind?",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 39
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a890f07b_f3058d75",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-18T22:15:48Z",
+      "side": 1,
+      "message": "double check: do we have alerts for commit audits that are falling behind?",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccba3221_312526c4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-18T22:15:48Z",
+      "side": 1,
+      "message": "Do we have alerts that a violation is never got alerted due to the timeout of scan/aduit?",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 28
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58c68bb1_31228ffb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-18T22:15:48Z",
+      "side": 1,
+      "message": "add a comment to explain who persist it.",
+      "range": {
+        "startLine": 138,
+        "startChar": 58,
+        "endLine": 138,
+        "endChar": 77
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5133c2c_31e6053a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-18T22:15:48Z",
+      "side": 1,
+      "message": "Make it clear about the assumption: one ref matches only one config.",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 30
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1e4fd6a_0f85962e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-18T22:15:48Z",
+      "side": 1,
+      "message": "simplify with just:\nreturn ds.put(ctx, rc)",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 12
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
