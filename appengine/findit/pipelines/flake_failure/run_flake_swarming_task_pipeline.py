@@ -39,7 +39,7 @@ class RunFlakeSwarmingTaskPipeline(AsynchronousPipeline):
     return 24 * 60 * 60  # 24 hours. This will enable a timeout callback.
 
   def OnTimeout(self, _, callback_parameters):
-    task_id = callback_parameters['task_id']
+    task_id = callback_parameters.get('task_id')
     return flake_swarming.OnSwarmingTaskTimeout(task_id)
 
   def RunImpl(self, pipeline_parameters):
