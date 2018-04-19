@@ -1,0 +1,63 @@
+<link rel="import" href="../../bower_components/polymer-redux/polymer-redux.html">
+<script src="../../node_modules/redux/dist/redux.js"></script>
+<script>
+  // Setup a Redux store
+  const initial = {
+    message: 'Hello, World!',
+    suggestedUsers: [
+      {userId: 'user1'},
+      {userId: 'user2'},
+      {userId: 'user3'},
+    ],
+    selectedUsers: [
+      {userId: 'user4'},
+      {userId: 'user5'},
+    ]
+  };
+
+  const reducer = (state, action) => {
+    switch (action.type) {
+      case 'UPDATE_MESSAGE':
+        // ALWAYS return new state
+        return Object.assign({}, state, {
+          message: action.message // New message
+        });
+      case 'UPDATE_SELECTED_USERS':
+        // DEBUG: state.selectedUsers contains the newly selected users
+        // before even getting this far. Something has a refernce to it
+        // and is setting it explicily.
+        // Any users in state.selectedUsers but not in action.users should
+        // be returned to state.suggestedUsers.
+        let returnToSuggested = state.selectedUsers.filter((su) => {
+          return !action.users.some((au) => {
+            return su.userId == au.userId;
+          });
+        });
+
+        // Users in action.users should be filtered from state.suggestedUsers.
+        let newSuggestedUsers = state.suggestedUsers.filter((su) => {
+          return !action.users.some((au) => {
+            return su.userId == au.userId;
+          });
+        });
+
+        newSuggestedUsers = newSuggestedUsers.concat(returnToSuggested);
+        newSuggestedUsers.sort((a, b) => {
+          return a.userId - b.userId;
+        });
+
+        return Object.assign({}, state, {
+          selectedUsers: [...action.users],
+          suggestedUsers: newSuggestedUsers
+        });
+      default:
+        console.error('unrecognized action: ', action);
+        return state;
+    }
+  };
+
+  const store = Redux.createStore(reducer, initial,
+      window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__());
+
+  ReduxMixin = PolymerRedux(store);
+</script>
