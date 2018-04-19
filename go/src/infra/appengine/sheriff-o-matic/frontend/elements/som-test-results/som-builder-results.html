@@ -80,6 +80,7 @@
       }
 
       _getRenderedObjects(results) {
+        if (!results) return [];
         let renderedObjects = [];
         results.forEach(result => {
           let results = new Set();
