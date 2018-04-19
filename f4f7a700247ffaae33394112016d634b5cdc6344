@@ -22,6 +22,30 @@
       "revId": "f4f7a700247ffaae33394112016d634b5cdc6344",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "488c8f46_0b5f0bd7",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-19T23:45:12Z",
+      "side": 1,
+      "message": "+1\n\nAnd could you add a debug log here about timeout for this pipeline id?\nWe might want to collect this ts_mon metric as well. Mind a bug to add that separately?",
+      "parentUuid": "67c1748e_68531fae",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "f4f7a700247ffaae33394112016d634b5cdc6344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
