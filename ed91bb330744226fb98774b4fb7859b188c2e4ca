@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8270d877_c2d7fd54",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-19T23:25:54Z",
+      "side": 1,
+      "message": "Moved it to rules_config.go does that make more sense?",
+      "parentUuid": "28639596_c5b5b4c8",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 18
+      },
+      "revId": "ed91bb330744226fb98774b4fb7859b188c2e4ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a16946d_ce15d0e0",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "ed91bb330744226fb98774b4fb7859b188c2e4ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47814507_b55043c1",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-19T23:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a16946d_ce15d0e0",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "ed91bb330744226fb98774b4fb7859b188c2e4ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1d3d4a49_a3817bbb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-19T23:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99341e14_afef2264",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 14
+      },
+      "revId": "ed91bb330744226fb98774b4fb7859b188c2e4ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b63a8c99_e8630772",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/scheduler.go",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "ed91bb330744226fb98774b4fb7859b188c2e4ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b98c87f_4f1a6e0c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-19T23:25:54Z",
+      "side": 1,
+      "message": "https://bugs.chromium.org/p/chromium/issues/detail?id\u003d835032",
+      "parentUuid": "b63a8c99_e8630772",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "ed91bb330744226fb98774b4fb7859b188c2e4ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
