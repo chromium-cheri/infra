@@ -46,6 +46,30 @@
       "revId": "33668be6fb0865dbc7e2dd7d94d947a550278017",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c6603fa_b9f247b3",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-19T19:31:31Z",
+      "side": 1,
+      "message": "It is already defined as a global bar (see BUCKETER_24_H and BUCKETER_48_H). But it seems here we create a new Distribution object so that we can use metric_sec.set() below instead of metric_set.add() as this is a non-cumulative metric. This new distribution object should use the same bucketer as the one we will copy its values into.",
+      "parentUuid": "c8462703_01ad2239",
+      "range": {
+        "startLine": 295,
+        "startChar": 33,
+        "endLine": 295,
+        "endChar": 52
+      },
+      "revId": "33668be6fb0865dbc7e2dd7d94d947a550278017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
