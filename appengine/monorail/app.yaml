@@ -3,8 +3,8 @@
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
 
-application: monorail-staging
-version: 2015-05-26
+#application: monorail-staging
+#version: 2015-05-26
 runtime: python27
 api_version: 1
 threadsafe: no
