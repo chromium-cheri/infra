@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6eed790_c75424db",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-19T19:40:40Z",
+      "side": 1,
+      "message": "will this work if len(names) is large?",
+      "range": {
+        "startLine": 212,
+        "startChar": 24,
+        "endLine": 212,
+        "endChar": 39
+      },
+      "revId": "cc8653a66178733a0e88b7067de5f93f5cf201e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "295d08c6_8a8dce65",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-19T19:40:40Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 108,
+        "startChar": 30,
+        "endLine": 108,
+        "endChar": 31
+      },
+      "revId": "cc8653a66178733a0e88b7067de5f93f5cf201e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1abd8cb3_aacfea10",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-19T19:40:40Z",
+      "side": 1,
+      "message": "doc of this one doesn\u0027t say what available really means. Is this the same as \"any grant of either READER|SCHEDULER|WRITER\"?\n\ngiven acl.can_access_bucket, i expected this to be acl.get_accessible_buckets(), wdyt?",
+      "revId": "cc8653a66178733a0e88b7067de5f93f5cf201e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
