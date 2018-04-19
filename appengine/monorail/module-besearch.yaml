@@ -3,9 +3,9 @@
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
 
-application: monorail-staging
+#application: monorail-staging
 module: besearch
-version: 2013-03-18
+#version: 2013-03-18
 runtime: python27
 api_version: 1
 threadsafe: no
