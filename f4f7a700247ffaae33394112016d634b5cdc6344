@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "76bf852b_10ef2398",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-19T23:46:58Z",
+      "side": 1,
+      "message": "This puzzled me a lot. When triggering, we should have save the task_id. Timeout would happen in ~24 hours, and that ndb data write should have been saved already.\n\nThere might be a different bug hiding somewhere.\n\nLet\u0027s add more debugging info first.",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "f4f7a700247ffaae33394112016d634b5cdc6344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67c1748e_68531fae",
         "filename": "appengine/findit/pipelines/flake_failure/run_flake_swarming_task_pipeline.py",
         "patchSetId": 2
