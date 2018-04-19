@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a303ce13_8392e352",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-19T22:59:48Z",
+      "side": 1,
+      "message": "Not updated yet.",
+      "parentUuid": "8e61d2ec_0e8ca12d",
+      "range": {
+        "startLine": 15,
+        "startChar": 48,
+        "endLine": 15,
+        "endChar": 69
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a58a462_4c7e6769",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/app.go",
         "patchSetId": 4
@@ -213,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "b36039b4_a81d23d0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-19T22:59:48Z",
+      "side": 1,
+      "message": "If it is a weekend or a holiday, we might want to handle it differently or have other way of alert.",
+      "parentUuid": "d82ae7c3_c85d60b2",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 39
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a890f07b_f3058d75",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
         "patchSetId": 4
@@ -260,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "d8a7ba63_0570404c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-19T22:59:48Z",
+      "side": 1,
+      "message": "Can you file bugs to set up these alerts? I think it is very important.",
+      "parentUuid": "fc258816_6083fd37",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccba3221_312526c4",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
         "patchSetId": 4
@@ -295,6 +367,30 @@
       "side": 1,
       "message": "The timeout of scans/audits themselves may get alerts as described in my previous comments.\nWe could simplify this by alerting on consistent 500s from this handler.\n\ne.g. We could alert on elevated 500 rate, and then look at the graphs to see if the timeout is due to scan, audit, or notification.\n\nWDYT?",
       "parentUuid": "ccba3221_312526c4",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 28
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "754e233c_c1e6cf86",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-19T22:59:48Z",
+      "side": 1,
+      "message": "5xx for this specific handler sgtm if we could have playbook with well-documented steps to figure out the root cause.",
+      "parentUuid": "d88e2ea2_4d4141ed",
       "range": {
         "startLine": 92,
         "startChar": 7,
