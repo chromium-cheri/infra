@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "587ac2bb_518b4ebc",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/app.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-19T21:26:26Z",
+      "side": 1,
+      "message": "It actually means \u0027any\u0027 task queue, but I have changed it to the \u0027default\u0027 task queue to be explicit.",
+      "parentUuid": "0a58a462_4c7e6769",
+      "range": {
+        "startLine": 31,
+        "startChar": 70,
+        "endLine": 31,
+        "endChar": 72
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65b1b8cf_1cc46d20",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
         "patchSetId": 4
@@ -59,6 +83,30 @@
       "writtenOn": "2018-04-18T22:15:48Z",
       "side": 1,
       "message": "Document this case (especially how to handle those already-audited commits) and the error case above.",
+      "range": {
+        "startLine": 112,
+        "startChar": 9,
+        "endLine": 112,
+        "endChar": 49
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a58ea748_84e9bbaa",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-19T21:26:26Z",
+      "side": 1,
+      "message": "I have added extended comments to the relevant blocks, please lmk if it makes sense now.",
+      "parentUuid": "65b1b8cf_1cc46d20",
       "range": {
         "startLine": 112,
         "startChar": 9,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "a9bfc4ec_bbeebe05",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_auditor_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-19T21:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb71ea3d_8c9826a5",
+      "range": {
+        "startLine": 27,
+        "startChar": 9,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d03e1ce_6657c6c7",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
         "patchSetId": 4
@@ -105,6 +177,30 @@
       "writtenOn": "2018-04-18T22:15:48Z",
       "side": 1,
       "message": "Do we have alerts for refs that are falling behind?",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 39
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d82ae7c3_c85d60b2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-19T21:26:26Z",
+      "side": 1,
+      "message": "In https://viceroy.corp.google.com/chrome_infra/Appengine/cr-audit-commits-prod we have an \u0027Hourly Commits scanned\u0027 metric. If this goes to 0 for 3 hours, and the app is raising 500s consistently, then we are in trouble. It shouldn\u0027t be hard to make an alert to use those metrics.",
+      "parentUuid": "4d03e1ce_6657c6c7",
       "range": {
         "startLine": 70,
         "startChar": 2,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "fc258816_6083fd37",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-19T21:26:26Z",
+      "side": 1,
+      "message": "No, but in we have the right metrics. In the https://viceroy.corp.google.com/chrome_infra/Appengine/cr-audit-commits-prod if the metric \"Commits scanned minus commits audited\" stays over 0 for longer than 3 hours and we have 500s being returned by the app, then we know the audits are falling behind. This should be very simple to add alerts for.",
+      "parentUuid": "a890f07b_f3058d75",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccba3221_312526c4",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
         "patchSetId": 4
@@ -151,6 +271,30 @@
       "writtenOn": "2018-04-18T22:15:48Z",
       "side": 1,
       "message": "Do we have alerts that a violation is never got alerted due to the timeout of scan/aduit?",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 28
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d88e2ea2_4d4141ed",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-19T21:26:26Z",
+      "side": 1,
+      "message": "The timeout of scans/audits themselves may get alerts as described in my previous comments.\nWe could simplify this by alerting on consistent 500s from this handler.\n\ne.g. We could alert on elevated 500 rate, and then look at the graphs to see if the timeout is due to scan, audit, or notification.\n\nWDYT?",
+      "parentUuid": "ccba3221_312526c4",
       "range": {
         "startLine": 92,
         "startChar": 7,
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "7847c99d_7b06518a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-19T21:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58c68bb1_31228ffb",
+      "range": {
+        "startLine": 138,
+        "startChar": 58,
+        "endLine": 138,
+        "endChar": 77
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5133c2c_31e6053a",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
         "patchSetId": 4
@@ -209,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "b153c8b0_25456a7d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-19T21:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5133c2c_31e6053a",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 30
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1e4fd6a_0f85962e",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
         "patchSetId": 4
@@ -229,6 +421,30 @@
       "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff553f41_e53f61d4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/notifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-19T21:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1e4fd6a_0f85962e",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 12
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
