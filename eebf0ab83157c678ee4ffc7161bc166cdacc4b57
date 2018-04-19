@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2eeee52a_d98ca449",
+        "filename": "appengine/cr-buildbucket/test/metrics_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-19T16:19:03Z",
+      "side": 1,
+      "message": "This added build allows to test differences in computing lease and start latencies.",
+      "revId": "eebf0ab83157c678ee4ffc7161bc166cdacc4b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

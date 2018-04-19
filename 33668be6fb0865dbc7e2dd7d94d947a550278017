@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cec4b987_5d961182",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-19T16:19:03Z",
+      "side": 1,
+      "message": "Not sure why default bucketer was used before, but my understanding is that without re-using the same bucketer we loose precision of the data here.",
+      "range": {
+        "startLine": 295,
+        "startChar": 33,
+        "endLine": 295,
+        "endChar": 52
+      },
+      "revId": "33668be6fb0865dbc7e2dd7d94d947a550278017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
