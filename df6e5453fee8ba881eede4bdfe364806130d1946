@@ -39,6 +39,24 @@
       "revId": "df6e5453fee8ba881eede4bdfe364806130d1946",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5442a3b9_e68fbcb9",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-20T16:56:14Z",
+      "side": 1,
+      "message": "you are right that the existing index would actually work. So all we need to do here is a projection query that retrieves only create_time",
+      "parentUuid": "130190e8_37b153a7",
+      "revId": "df6e5453fee8ba881eede4bdfe364806130d1946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
