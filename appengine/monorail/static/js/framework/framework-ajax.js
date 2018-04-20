@@ -124,6 +124,19 @@ function CS_parseJSON(xhr) {
 }
 
 
+/** TODO(CL): Document...
+ *
+ */
+function CS_fetch(url) {
+  const options = {
+    credentials: 'include'
+  };
+  return fetch(url, options)
+    .then((res) => res.text())
+    .then((raw_response) => JSON.parse(raw_response.substr(5)));
+}
+
+
 function isTokenExpired(opt_tokenExpiresSec) {
   var expiresSec = opt_tokenExpiresSec || CS_env.tokenExpiresSec;
   var tokenExpiresDate = new Date(expiresSec * 1000);

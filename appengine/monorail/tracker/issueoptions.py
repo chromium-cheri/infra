@@ -3,7 +3,11 @@
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
 
-"""JSON feed for issue autocomplete options."""
+"""JSON feeds for issue autocomplete options.
+
+These are split into distinct endpoints to reduce the payload size
+for large projects.
+"""
 
 import logging
 from third_party import ezt
@@ -36,8 +40,8 @@ _EXAMPLE_ISSUE_RESTRICTIONS = [
     ]
 
 
-class IssueOptionsJSON(jsonfeed.JsonFeed):
-  """JSON data describing all issue statuses, labels, and members."""
+class IssueStatusLabelOptionsJSON(jsonfeed.JsonFeed):
+  """JSON data describing all issue statuses and labels."""
 
   def HandleRequest(self, mr):
     """Provide the UI with info used in auto-completion.
@@ -52,12 +56,6 @@ class IssueOptionsJSON(jsonfeed.JsonFeed):
     # the project changes, a new cached_content_timestamp is set and it will
     # cause new requests to use a new URL.
     self.SetCacheHeaders(self.response)
-
-    member_data = project_helpers.BuildProjectMembers(
-        mr.cnxn, mr.project, self.services.user)
-    owner_views = member_data['owners']
-    committer_views = member_data['committers']
-    contributor_views = member_data['contributors']
 
     config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
 
@@ -108,6 +106,91 @@ class IssueOptionsJSON(jsonfeed.JsonFeed):
         mr.project, frequent_restrictions,
         permissions.STANDARD_ISSUE_PERMISSIONS))
 
+    acexclusion_ids = self.services.project.GetProjectAutocompleteExclusion(
+        mr.cnxn, mr.project_id)
+
+    excl_prefixes = [prefix.lower() for prefix in
+                     config.exclusive_label_prefixes]
+
+    hotlist_pbs = self.services.features.GetHotlistsByUserID(
+        mr.cnxn, mr.auth.user_id)
+    seen = set()
+    ambiguous_names = set()
+    for hpb in hotlist_pbs:
+      if hpb.name in seen:
+        ambiguous_names.add(hpb.name)
+      seen.add(hpb.name)
+    hotlists = list()
+    ambiguous_owners_ids = {hpb.owner_ids[0] for hpb in hotlist_pbs
+        if hpb.name in ambiguous_names}
+    ambiguous_owners_ids_to_emails = self.services.user.LookupUserEmails(
+        mr.cnxn, ambiguous_owners_ids)
+    for hpb in hotlist_pbs:
+      if hpb.name in ambiguous_names:
+        ref_str = ':'.join([ambiguous_owners_ids_to_emails[hpb.owner_ids[0]],
+                           hpb.name])
+      else:
+        ref_str = hpb.name
+      hotlists.append({'ref_str': ref_str, 'summary': hpb.summary})
+
+    return {
+        'open': open_statuses,
+        'closed': closed_statuses,
+        'statuses_offer_merge': config.statuses_offer_merge,
+        'components': components,
+        'labels': labels,
+        'fields': fields,
+        'excl_prefixes': excl_prefixes,
+        'strict': ezt.boolean(config.restrict_to_known),
+        'custom_permissions': custom_permissions,
+        'hotlists': hotlists,
+        }
+
+
+class IssueMembersOptionsJSON(jsonfeed.JsonFeed):
+  """JSON data describing all issue member options."""
+
+  def HandleRequest(self, mr):
+    """Provide the UI with info used in auto-completion.
+
+    Args:
+      mr: common information parsed from the HTTP request.
+
+    Returns:
+      Results dictionary in JSON format
+    """
+    # Issue options data can be cached separately in each user's browser.  When
+    # the project changes, a new cached_content_timestamp is set and it will
+    # cause new requests to use a new URL.
+    self.SetCacheHeaders(self.response)
+
+    member_data = project_helpers.BuildProjectMembers(
+        mr.cnxn, mr.project, self.services.user)
+    owner_views = member_data['owners']
+    committer_views = member_data['committers']
+    contributor_views = member_data['contributors']
+
+    config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
+
+    # TODO(jrobbins): omit fields that they don't have permission to view.
+    field_def_views = [
+        tracker_views.FieldDefView(fd, config)
+        for fd in config.field_defs
+        if not fd.is_deleted]
+    fields = [
+        dict(field_name=fdv.field_name, field_type=fdv.field_type,
+             field_id=fdv.field_id, needs_perm=fdv.needs_perm,
+             is_required=fdv.is_required, is_multivalued=fdv.is_multivalued,
+             choices=[dict(name=c.name, doc=c.docstring) for c in fdv.choices],
+             docstring=fdv.docstring)
+        for fdv in field_def_views]
+
+    frequent_restrictions = _FREQUENT_ISSUE_RESTRICTIONS[:]
+    custom_permissions = permissions.GetCustomPermissions(mr.project)
+    if not custom_permissions:
+      frequent_restrictions.extend(
+          _EXAMPLE_ISSUE_RESTRICTIONS)
+
     group_ids = self.services.usergroup.DetermineWhichUserIDsAreGroups(
         mr.cnxn, [mem.user_id for mem in member_data['all_members']])
     logging.info('group_ids is %r', group_ids)
@@ -132,7 +215,7 @@ class IssueOptionsJSON(jsonfeed.JsonFeed):
     visible_member_views = _FilterMemberData(
         mr, owner_views, committer_views, contributor_views,
         indirect_member_views)
-    # Filter out servbice accounts
+    # Filter out service accounts
     visible_member_views = [m for m in visible_member_views
                             if not framework_helpers.IsServiceAccount(m.email)
                             and not m.user_id in acexclusion_ids]
@@ -175,39 +258,8 @@ class IssueOptionsJSON(jsonfeed.JsonFeed):
       if md_id in group_ids:
         md['is_group'] = True
 
-    hotlist_pbs = self.services.features.GetHotlistsByUserID(
-        mr.cnxn, mr.auth.user_id)
-    seen = set()
-    ambiguous_names = set()
-    for hpb in hotlist_pbs:
-      if hpb.name in seen:
-        ambiguous_names.add(hpb.name)
-      seen.add(hpb.name)
-    hotlists = list()
-    ambiguous_owners_ids = {hpb.owner_ids[0] for hpb in hotlist_pbs
-        if hpb.name in ambiguous_names}
-    ambiguous_owners_ids_to_emails = self.services.user.LookupUserEmails(
-        mr.cnxn, ambiguous_owners_ids)
-    for hpb in hotlist_pbs:
-      if hpb.name in ambiguous_names:
-        ref_str = ':'.join([ambiguous_owners_ids_to_emails[hpb.owner_ids[0]],
-                           hpb.name])
-      else:
-        ref_str = hpb.name
-      hotlists.append({'ref_str': ref_str, 'summary': hpb.summary})
-
     return {
-        'open': open_statuses,
-        'closed': closed_statuses,
-        'statuses_offer_merge': config.statuses_offer_merge,
-        'components': components,
-        'labels': labels,
-        'fields': fields,
-        'excl_prefixes': excl_prefixes,
-        'strict': ezt.boolean(config.restrict_to_known),
         'members': members_def_list,
-        'custom_permissions': custom_permissions,
-        'hotlists': hotlists,
         }
 
 
