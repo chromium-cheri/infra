@@ -99,10 +99,8 @@ from google.appengine.api import taskqueue
 from google.appengine.ext import ndb
 
 import pipeline as pipeline
-from pipeline import handlers as pipeline_handlers
 from pipeline import status_ui as pipeline_status_ui
 
-from gae_libs import token
 from libs.structured_object import StructuredObject
 
 _UNDEFINED_TYPE = object()
@@ -375,7 +373,9 @@ class AsynchronousPipeline(BasePipeline):
       parameters (dict): A mapping from names to string values of the saved
           parameters.
     """
-    pass
+    logging.error(
+        '{}.OnTimeout called with {} after {} seconds'.format(
+            type(self).__name__, parameters, self.TimeoutSeconds()))
 
   def ScheduleCallbackTask(self, name=None, countdown=None, parameters=None):
     """Schedules a task to run the callback in the same target and queue.
