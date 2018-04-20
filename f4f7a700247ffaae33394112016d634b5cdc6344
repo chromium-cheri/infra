@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a2d6595c_3071da7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-20T01:03:28Z",
+      "side": 1,
+      "message": "In the case of task_id being not available, I believe that case should be much more uncommon since 24 hours is very long. I observed this case when hacking the timeout to be 1 second with 0 grace period, so I don\u0027t expect this particular case to happen very often or even at all in production since swarming should return a task id fairly quickly, even if it is stuck in pending for a long time.\n\nFor tasks that are successfully triggered but with a long pending time such that by the time the pipeline times out the task hasn\u0027t completed yet, the other information such as completed_ts may not be available yet but the pipeline gave up on waiting for it. This is also uncommon but much less so (and has been observed in production), as it\u0027s possible for some tasks to be pending for a very long time if swarming is under high load and the task is given a low priority.\n\nAdding logging regardless in the OnTimeout methods to be safe.",
+      "parentUuid": "76bf852b_10ef2398",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "f4f7a700247ffaae33394112016d634b5cdc6344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67c1748e_68531fae",
         "filename": "appengine/findit/pipelines/flake_failure/run_flake_swarming_task_pipeline.py",
         "patchSetId": 2
@@ -69,6 +93,30 @@
       "revId": "f4f7a700247ffaae33394112016d634b5cdc6344",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f978383_f0bc2a42",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_swarming_task_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-20T01:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "488c8f46_0b5f0bd7",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "f4f7a700247ffaae33394112016d634b5cdc6344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
