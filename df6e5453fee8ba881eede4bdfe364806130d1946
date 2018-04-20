@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "130190e8_37b153a7",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-20T16:29:23Z",
+      "side": 1,
+      "message": "this requires a new index in index.yaml, but I don\u0027t see any.\nalso this CL removes the need for the \n\n# Build lease/start latency monitoring.\n- kind: Build\n  properties:\n  - name: bucket\n  - name: experimental\n  - name: status\n  - name: never_leased\n  - name: create_time\n\nindex.\n\nthe order of creation_time is the exact opposite of key order. An index of __key__ property\nsounds more generic that on creation_time, so let\u0027s create an index on __key__ and order\nby key DESC here.\n\n# Build lease/start latency monitoring.\n- kind: Build\n  properties:\n  - name: bucket\n  - name: experimental\n  - name: status\n  - name: never_leased\n  - name: __key__\n    directin: desc\n\nplease your CL to cr-buildbucket-dev to test it\n\n-\n\nstepping back, really, all we need is create_time. Currently this query loads an entire build (with parameters_json, result_details_json) and then parses that JSON. Creation time can be computed from the build id \u003d\u003e we can get away with a much cheaper key_only query. Please do the key only query and transform the build id back to the creation time. This will require adding a function to model.py, see its _id_time_segment and below.",
+      "revId": "df6e5453fee8ba881eede4bdfe364806130d1946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bb3a42a_41bbc71e",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-20T16:29:23Z",
+      "side": 1,
+      "message": "I\u0027ve just discovered a bug in the previous implementation. This function is a tasklet so it must NOT use sync functions. Please do\n\n  oldest_build \u003d yield ....fetch_async(1)",
+      "range": {
+        "startLine": 280,
+        "startChar": 49,
+        "endLine": 280,
+        "endChar": 58
+      },
+      "revId": "df6e5453fee8ba881eede4bdfe364806130d1946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
