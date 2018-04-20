@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f10cc7d_ac3ffb3f",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-20T19:56:09Z",
+      "side": 0,
+      "message": "I\u0027ve just discovered that this is used here: http://shortn/_tM5kllKpam. Should we perhaps revert this CL then? Or should I delete that alert?",
+      "range": {
+        "startLine": 212,
+        "startChar": 24,
+        "endLine": 212,
+        "endChar": 45
+      },
+      "revId": "6269083b0d856515e6f3d90f69b7debac58cf20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
