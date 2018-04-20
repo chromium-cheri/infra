@@ -269,6 +269,30 @@
     },
     {
       "key": {
+        "uuid": "38362164_e73e457e",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-20T21:38:16Z",
+      "side": 1,
+      "message": "[resolving]",
+      "parentUuid": "e17b55df_296d5b18",
+      "range": {
+        "startLine": 40,
+        "startChar": 21,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28acf3dc_5a0ae0c1",
         "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
         "patchSetId": 3
@@ -429,6 +453,24 @@
     },
     {
       "key": {
+        "uuid": "975a8ce0_ee0ff366",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-20T21:38:16Z",
+      "side": 1,
+      "message": "I don\u0027t want to *plan* to remove fields. Can we go straight to the enum with this first version, rather than knowingly setting ourselves up to go through the deprecation process to remove is_dangling in the future?",
+      "parentUuid": "6581413b_18995bc9",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a101256_08084ff1",
         "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
         "patchSetId": 3
@@ -521,6 +563,30 @@
       "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "277f4f63_56ddb8c9",
+        "filename": "appengine/monorail/api/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-20T21:38:16Z",
+      "side": 1,
+      "message": "Except it can be set directly -- if the person calling FlagSpam is an administrator, that directly sets the is_spam bit, as far as the end-user is concerned.\n\nBut it\u0027s not an important point, so I\u0027ll close this thread.",
+      "parentUuid": "9211e1d7_41f1a31f",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 24
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1172,6 +1238,30 @@
     },
     {
       "key": {
+        "uuid": "6266e76c_aeebc270",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-20T21:38:16Z",
+      "side": 1,
+      "message": "Ok, I get that, and it makes sense, especially in the context of bulk edit.\n\nSo what does it mean for the rest of the API design? Do you plan to use the FooDelta paradigm everywhere? Will there be a ComponentDelta for when someone is updating the list of auto-CCs on a component? Or will there be different update paradigms for different API objects? Will the underlying framework expose methods which bias itself towards such delta-style updates? Will we have mechanisms in place to ensure that every time a field is added to the Foo message, two corresponding fields are added to FooDelta, or will we let the API get into a state where it can\u0027t edit certain aspects of Foos?\n\nThis is why I\u0027m trying to get the whole thing designed up-front; we should be thinking about these questions instead of just quickly landing some sort of local maxima. That\u0027s why I asked you to comment on https://docs.google.com/document/d/1PtufHn6dHIw_VdBTGtenD1YGk1fTLbvGmGAhqXKapTM/edit, and why Julie asked for the OKR to explicitly include designing the refactor (for which you linked https://docs.google.com/document/d/1rdlHU6Ju90C0YO_Aeb-d58zTihcryMLwfElnSRWg8mM/edit#, but that doc hasn\u0027t had any meaningful updates since last year). The biggest issue with not having a recent, up-to-date, detailed design doc is that, without one, I feel like I can\u0027t contribute to code -- everything is in your head, and we have no common ground to both work outward from.\n\nSomehow we\u0027re still talking past each other about the order of operations in which things should be done. You think we\u0027re really close to landing this CL, but I\u0027m still waiting for design work to happen. How can we arrive at a common understanding?",
+      "parentUuid": "20e37f5d_17ea4777",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 23
+      },
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e588dc4_e99842f7",
         "filename": "appengine/monorail/api/api_proto/user_objects.proto",
         "patchSetId": 3
@@ -1257,6 +1347,24 @@
       "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c616f69_b2b85e84",
+        "filename": "appengine/monorail/api/api_proto/users.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2018-04-20T21:38:16Z",
+      "side": 1,
+      "message": "Roger, that\u0027s a reasonable solution. I realized (from reading another doc) that as it stands today, we can\u0027t restrict GetUser to be email-only: going to the profile page for a user whose email is obscured will still show their starred projects and starred hotlists, so those at least need to be gettable by user-id, not just email.\n\nUnless we wanted to overhaul the whole privacy model (I do!) so that \"obscuring email\" is more like \"mark profile private\"; but that\u0027s a larger project for another time.",
+      "parentUuid": "fc3ded3b_b78745fb",
+      "revId": "a5427f62e188a7426044ea2c39bef8a6be4b5ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
