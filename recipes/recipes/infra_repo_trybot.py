@@ -6,6 +6,7 @@ DEPS = [
   'depot_tools/bot_update',
   'depot_tools/gclient',
   'depot_tools/git',
+  'infra_checkout',
   'infra_system',
   'recipe_engine/context',
   'recipe_engine/path',
@@ -18,26 +19,18 @@ DEPS = [
 
 
 def RunSteps(api):
-  project = api.properties['patch_project'] or api.properties['project']
-  # In case of Gerrit tryjob, project is infra/infra or infra/infra_internal.
-  if project in ('infra/infra', 'infra/infra_internal'):
-    project = project.split('/')[-1]
-  assert project in ('infra', 'infra_internal'), (
+  project = api.properties['patch_project']
+  assert project in ('infra/infra', 'infra/infra_internal'), (
       'unknown project: "%s"' % project)
+  project = project.split('/')[-1]
   internal = (project == 'infra_internal')
-  api.gclient.set_config(project)
-  api.bot_update.ensure_checkout(patch_root=project)
-
-  with api.context(cwd=api.path['checkout']):
-    api.git('-c', 'user.email=commit-bot@chromium.org',
-            '-c', 'user.name=The Commit Bot',
-            'commit', '-a', '-m', 'Committed patch',
-            name='commit git patch')
-
-  api.gclient.runhooks()
+  co = api.infra_checkout.checkout(
+      gclient_config_name=project, patch_root=project, internal=internal)
+  co.commit_change()
+  co.gclient_runhooks()
 
   # Grab a list of changed files.
-  with api.context(cwd=api.path['checkout']):
+  with api.context(cwd=co.path.join(project)):
     result = api.git(
         'diff', '--name-only', 'HEAD', 'HEAD~',
         name='get change list',
@@ -48,7 +41,7 @@ def RunSteps(api):
   is_deps_roll = 'DEPS' in files
 
   with api.step.defer_results():
-    with api.context(cwd=api.path['checkout']):
+    with api.context(cwd=co.path.join(project)):
       api.python('python tests', 'test.py', ['test'])
       if internal and any(f.startswith('infra_internal/services/cq')
                           for f in files):
@@ -71,12 +64,11 @@ def RunSteps(api):
       api.step('skipping Go tests', cmd=None)
     else:
       # Ensure go is bootstrapped as a separate step.
-      api.python('go bootstrap', api.path['checkout'].join('go', 'env.py'))
-
-      # Note: env.py knows how to expand 'python' into sys.executable.
-      api.python(
-          'go tests', api.path['checkout'].join('go', 'env.py'),
-          ['python', api.path['checkout'].join('go', 'test.py')])
+      co.ensure_go_env()
+      # Note: go/env.py knows how to expand 'python' into sys.executable.
+      co.go_env_step(
+          'python', str(co.path.join(project, 'go', 'test.py')),
+          name='go tests')
 
     # Do slow *.cipd packaging tests only when touching build/* or DEPS. This
     # will build all registered packages (without uploading them), and run
@@ -88,18 +80,18 @@ def RunSteps(api):
     # will run on,
     if any(f.startswith('build/') for f in files) or is_deps_roll:
       with api.infra_system.system_env():
-        api.python(
-            'cipd - build packages',
-            api.path['checkout'].join('build', 'build.py'))
-        api.python(
-            'cipd - test packages integrity',
-            api.path['checkout'].join('build', 'test_packages.py'))
+          api.python(
+              'cipd - build packages',
+              co.path.join(project, 'build', 'build.py'))
+          api.python(
+              'cipd - test packages integrity',
+              co.path.join(project, 'build', 'test_packages.py'))
     else:
       api.step('skipping slow cipd packaging tests', cmd=None)
 
     if api.platform.is_linux and (is_deps_roll or
         any(f.startswith('appengine/chromium_rietveld') for f in files)):
-      with api.context(cwd=api.path['checkout']):
+      with api.context(cwd=co.path.join('infra')):
         api.step('rietveld tests',
                  ['make', '-C', 'appengine/chromium_rietveld', 'test'])
 
@@ -114,16 +106,16 @@ def GenTests(api):
     api.properties.tryserver(
         mastername='tryserver.chromium.linux',
         buildername='infra_tester',
-        patch_project='infra') +
+        gerrit_project='infra/infra') +
     diff('infra/stuff.py', 'go/src/infra/stuff.go')
   )
 
   yield (
     api.test('basic_gerrit') +
     api.properties.tryserver(
-        gerrit_project='infra/infra',
         mastername='tryserver.infra',
-        buildername='infra_tester') +
+        buildername='infra_tester',
+        gerrit_project='infra/infra') +
     diff('infra/stuff.py', 'go/src/infra/stuff.go')
   )
 
@@ -132,7 +124,7 @@ def GenTests(api):
     api.properties.tryserver(
         mastername='tryserver.chromium.linux',
         buildername='infra_tester',
-        patch_project='infra') +
+        gerrit_project='infra/infra') +
     diff('go/src/infra/stuff.go')
   )
 
@@ -141,7 +133,7 @@ def GenTests(api):
     api.properties.tryserver(
         mastername='tryserver.chromium.linux',
         buildername='infra_tester',
-        patch_project='infra') +
+        gerrit_project='infra/infra') +
     diff('appengine/foo/static/stuff.js')
   )
 
@@ -150,7 +142,7 @@ def GenTests(api):
     api.properties.tryserver(
         mastername='tryserver.chromium.linux',
         buildername='infra_tester',
-        patch_project='infra') +
+        gerrit_project='infra/infra') +
     diff('infra/stuff.py')
   )
 
@@ -159,7 +151,7 @@ def GenTests(api):
     api.properties.tryserver(
         buildername='infra-internal-tester',
         mastername='internal.infra.try',
-        patch_project='infra_internal') +
+        gerrit_project='infra/infra') +
     diff('infra/stuff.py', 'go/src/infra/stuff.go')
   )
 
@@ -198,7 +190,7 @@ def GenTests(api):
     api.properties.tryserver(
         mastername='tryserver.chromium.linux',
         buildername='infra_tester',
-        patch_project='infra') +
+        gerrit_project='infra/infra') +
     diff('appengine/chromium_rietveld/codereview/views.py')
   )
 
@@ -207,7 +199,7 @@ def GenTests(api):
     api.properties.tryserver(
         mastername='tryserver.chromium.linux',
         buildername='infra_tester',
-        patch_project='infra') +
+        gerrit_project='infra/infra') +
     diff('appengine/chromium_rietveld/codereview/views.py') +
     api.platform.name('win')
   )
@@ -217,7 +209,7 @@ def GenTests(api):
     api.properties.tryserver(
         mastername='tryserver.chromium.linux',
         buildername='infra_tester',
-        patch_project='infra') +
+        gerrit_project='infra/infra') +
     diff('DEPS')
   )
 
@@ -226,6 +218,6 @@ def GenTests(api):
     api.properties.tryserver(
         mastername='tryserver.chromium.linux',
         buildername='infra_tester',
-        patch_project='infra') +
+        gerrit_project='infra/infra') +
     diff('build/build.py')
   )
