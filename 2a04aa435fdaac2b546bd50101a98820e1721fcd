@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "971c0da6_b71e7851",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-20T20:43:35Z",
+      "side": 1,
+      "message": "Is this necessary? Ref: https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/findit/gae_libs/pipelines.py#409. So there is already a cleanup task.",
+      "range": {
+        "startLine": 108,
+        "startChar": 9,
+        "endLine": 108,
+        "endChar": 22
+      },
+      "revId": "2a04aa435fdaac2b546bd50101a98820e1721fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "411b7180_68725227",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-20T20:43:35Z",
+      "side": 1,
+      "message": "This will be unnecessary if you refactor this pipeline, since callback should be triggered by PubSub.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 51
+      },
+      "revId": "2a04aa435fdaac2b546bd50101a98820e1721fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20263082_fff229fa",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-20T20:43:35Z",
+      "side": 1,
+      "message": "Is it guaranteed that try_job exists? is assert needed?",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 9
+      },
+      "revId": "2a04aa435fdaac2b546bd50101a98820e1721fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
