@@ -89,6 +89,12 @@ class MetricsTest(testing.AppengineTestCase):
       model.Build(
           bucket='chromium',
           status=model.BuildStatus.SCHEDULED,
+          never_leased=False,
+          create_time=datetime.datetime(2014, 12, 31),
+      ),
+      model.Build(
+          bucket='chromium',
+          status=model.BuildStatus.SCHEDULED,
           never_leased=True,
           create_time=datetime.datetime(2015, 1, 3),
       ),
@@ -115,17 +121,17 @@ class MetricsTest(testing.AppengineTestCase):
       ),
     ])
     metrics.set_build_latency(
-        metrics.LEASE_LATENCY_SEC, 'chromium', True).get_result()
+        metrics.MAX_LEASE_LATENCY_SEC, 'chromium', True).get_result()
     metrics.set_build_latency(
-        metrics.START_LATENCY_SEC, 'chromium', False).get_result()
-    dist = metrics.LEASE_LATENCY_SEC.get(
+        metrics.MAX_START_LATENCY_SEC, 'chromium', False).get_result()
+    max_lease = metrics.MAX_LEASE_LATENCY_SEC.get(
         {'bucket': 'chromium'},
         target_fields=metrics.GLOBAL_TARGET_FIELDS)
-    self.assertEquals(dist.sum, 4.0 * 24 * 3600)  # 4 days
-    dist = metrics.START_LATENCY_SEC.get(
+    self.assertEqual(max_lease, 3 * 24 * 3600)
+    max_start = metrics.MAX_START_LATENCY_SEC.get(
         {'bucket': 'chromium'},
         target_fields=metrics.GLOBAL_TARGET_FIELDS)
-    self.assertEquals(dist.sum, 4.0 * 24 * 3600)  # 4 days
+    self.assertEqual(max_start, 4 * 24 * 3600)
 
   @mock.patch('config.get_buckets_async', autospec=True)
   @mock.patch('metrics.set_build_latency', autospec=True)
@@ -143,10 +149,8 @@ class MetricsTest(testing.AppengineTestCase):
 
     metrics.update_global_metrics()
 
-    set_build_latency.assert_any_call(
-        metrics.LEASE_LATENCY_SEC, 'x', True)
-    set_build_latency.assert_any_call(
-        metrics.START_LATENCY_SEC, 'x', False)
+    set_build_latency.assert_any_call(metrics.MAX_LEASE_LATENCY_SEC, 'x', True)
+    set_build_latency.assert_any_call(metrics.MAX_START_LATENCY_SEC, 'x', False)
 
     set_build_count_metric_async.assert_any_call(
         'luci.chromium.try', 'release', model.BuildStatus.SCHEDULED, False)
