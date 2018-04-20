@@ -76,47 +76,42 @@ class RunFlakeTryJobPipeline(AsynchronousPipeline):
     analysis = ndb.Key(urlsafe=run_try_job_params.analysis_urlsafe_key).get()
     assert analysis
 
-    try:
-      try_job_id = flake_try_job.ScheduleFlakeTryJob(run_try_job_params,
-                                                     self.pipeline_id)
-      if not try_job_id:
-        analysis.LogError('Failed to schedule a flake try job for %s' %
-                          run_try_job_params.revision)
-        self.complete({})  # TODO(lijeffrey): remove this temporary hack.
-        return
+    try_job_id = flake_try_job.ScheduleFlakeTryJob(run_try_job_params,
+                                                   self.pipeline_id)
+    if not try_job_id:
+      analysis.LogError('Failed to schedule a flake try job for %s' %
+                        run_try_job_params.revision)
+      self.complete({})  # TODO(lijeffrey): remove this temporary hack.
+      return
 
-      try_job_type = failure_type.FLAKY_TEST
-      urlsafe_try_job_key = run_try_job_params.urlsafe_try_job_key
-      try_job_data = try_job_service.GetOrCreateTryJobData(
-          try_job_type, try_job_id, urlsafe_try_job_key)
+    try_job_type = failure_type.FLAKY_TEST
+    urlsafe_try_job_key = run_try_job_params.urlsafe_try_job_key
+    try_job_data = try_job_service.GetOrCreateTryJobData(
+        try_job_type, try_job_id, urlsafe_try_job_key)
 
-      self.last_params = try_job_service.InitializeParams(
-          try_job_id, try_job_type, urlsafe_try_job_key)
+    self.last_params = try_job_service.InitializeParams(
+        try_job_id, try_job_type, urlsafe_try_job_key)
 
-      # TODO(crbug.com/789218): Add callback_url and callback_target to request
-      # of scheduling try job.
-      callback_url = self.get_callback_url(
-          callback_params=json.dumps(self.last_params))
+    # TODO(crbug.com/789218): Add callback_url and callback_target to request
+    # of scheduling try job.
+    callback_url = self.get_callback_url(
+        callback_params=json.dumps(self.last_params))
 
-      try_job_service.UpdateTryJobMetadata(
-          try_job_data,
-          callback_url=callback_url,
-          callback_target=appengine_util.GetTargetNameForModule(
-              constants.WATERFALL_BACKEND))
+    try_job_service.UpdateTryJobMetadata(
+        try_job_data,
+        callback_url=callback_url,
+        callback_target=appengine_util.GetTargetNameForModule(
+            constants.WATERFALL_BACKEND))
 
-      # Guarantee one callback 10 minutes after the deadline to clean up even if
-      # buildbucket fails to call us back.
-      self.DelayCallback(
-          (self.last_params['timeout_hours'] * 60 + 10) * 60,
-          self.last_params,
-          name=try_job_id + '_cleanup_task')
+    # Guarantee one callback 10 minutes after the deadline to clean up even if
+    # buildbucket fails to call us back.
+    self.DelayCallback(
+        (self.last_params['timeout_hours'] * 60 + 10) * 60,
+        self.last_params,
+        name=try_job_id + '_cleanup_task')
 
-      # Run immediately in case the job already went from scheduled to started.
-      self.callback(callback_params=self.last_params)
-
-    except exceptions.RetryException as e:
-      raise pipeline.Retry('Error "%s" occurred: "%s"' % (e.error_reason,
-                                                          e.error_message))
+    # Run immediately in case the job already went from scheduled to started.
+    self.callback(callback_params=self.last_params)
 
   def DelayCallback(self, countdown, callback_params, name=None):
     target = appengine_util.GetTargetNameForModule(constants.WATERFALL_BACKEND)
