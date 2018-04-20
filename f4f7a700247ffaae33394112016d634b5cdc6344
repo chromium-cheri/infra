@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "af698381_cb293e4e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-20T16:01:40Z",
+      "side": 1,
+      "message": "I understand the long pending time for a Swarming task. But how it could cause task_id not set?\n\nFor the 1 second timeout case, it is possible that task_id is not set yet. Thus, IMHO it seems not a good simulation of the problem.",
+      "parentUuid": "a2d6595c_3071da7d",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "f4f7a700247ffaae33394112016d634b5cdc6344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67c1748e_68531fae",
         "filename": "appengine/findit/pipelines/flake_failure/run_flake_swarming_task_pipeline.py",
         "patchSetId": 2
