@@ -5,7 +5,6 @@
 import json
 import logging
 import mock
-import time
 
 from google.appengine.api import taskqueue
 
@@ -346,37 +345,6 @@ class RunFlakeTryJobPipelineTest(wf_testcase.WaterfallTestCase):
 
     try_job_pipeline = RunFlakeTryJobPipeline(pipeline_input)
     try_job_pipeline.start_test()
-    with self.assertRaises(pipeline.Retry):
-      try_job_pipeline.run(pipeline_input)
-
-  @mock.patch.object(
-      flake_try_job,
-      'ScheduleFlakeTryJob',
-      side_effect=exceptions.RetryException('error_reason', 'error_message'))
-  def testScheduleNewTryJobForFlake(self, _):
-    master_name = 'm'
-    builder_name = 'b'
-    build_number = 223
-    step_name = 's'
-    test_name = 't'
-    revision = 'r1000'
-
-    analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
-                                          build_number, step_name, test_name)
-    analysis.Save()
-
-    try_job = FlakeTryJob.Create(master_name, builder_name, step_name,
-                                 test_name, revision)
-    try_job.put()
-
-    pipeline_input = RunFlakeTryJobParameters(
-        analysis_urlsafe_key=analysis.key.urlsafe(),
-        flake_cache_name=None,
-        dimensions=ListOfBasestring(),
-        revision=revision,
-        urlsafe_try_job_key=try_job.key.urlsafe())
-
-    try_job_pipeline = RunFlakeTryJobPipeline(pipeline_input)
     with self.assertRaises(pipeline.Retry):
       try_job_pipeline.run(pipeline_input)
 
