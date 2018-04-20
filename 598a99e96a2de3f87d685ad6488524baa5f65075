@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4520d1d_04de868f",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-20T15:12:06Z",
+      "side": 1,
+      "message": "nit: MAX_AGE_NEVER_LEASED",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 21
+      },
+      "revId": "598a99e96a2de3f87d685ad6488524baa5f65075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a3b2b9e_58fac5d2",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-20T15:12:06Z",
+      "side": 1,
+      "message": "nit: max_age_never_leased",
+      "range": {
+        "startLine": 212,
+        "startChar": 24,
+        "endLine": 212,
+        "endChar": 49
+      },
+      "revId": "598a99e96a2de3f87d685ad6488524baa5f65075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb60c45b_79154d83",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-20T15:12:06Z",
+      "side": 1,
+      "message": "Age of the oldest build that was never leased",
+      "range": {
+        "startLine": 213,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 15
+      },
+      "revId": "598a99e96a2de3f87d685ad6488524baa5f65075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5d02a3d_0dcf3767",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-20T15:12:06Z",
+      "side": 1,
+      "message": "nit: MAX_AGE_SCHEDULED",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 21
+      },
+      "revId": "598a99e96a2de3f87d685ad6488524baa5f65075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbb63aba_53cb2289",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-20T15:12:06Z",
+      "side": 1,
+      "message": "max_age_scheduled",
+      "range": {
+        "startLine": 218,
+        "startChar": 24,
+        "endLine": 218,
+        "endChar": 41
+      },
+      "revId": "598a99e96a2de3f87d685ad6488524baa5f65075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "168d8df0_141a268a",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-20T15:12:06Z",
+      "side": 1,
+      "message": "Age of the oldest SCHEDULED build",
+      "revId": "598a99e96a2de3f87d685ad6488524baa5f65075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2872dbe0_376b0db7",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-20T15:12:06Z",
+      "side": 1,
+      "message": "see my high level comment. This is an inefficient way of computing this. All builds in the datastore are ordered newest-to-oldest. We need a new index and then fetch the oldest build",
+      "revId": "598a99e96a2de3f87d685ad6488524baa5f65075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
