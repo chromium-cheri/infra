@@ -57,6 +57,48 @@
       "revId": "df6e5453fee8ba881eede4bdfe364806130d1946",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9546b7e5_0421432e",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-20T17:35:21Z",
+      "side": 1,
+      "message": "Good point, I\u0027ve lost the projection when rewriting this logic. Done",
+      "parentUuid": "5442a3b9_e68fbcb9",
+      "revId": "df6e5453fee8ba881eede4bdfe364806130d1946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aad48a58_9ac6bfbd",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-20T17:35:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bb3a42a_41bbc71e",
+      "range": {
+        "startLine": 280,
+        "startChar": 49,
+        "endLine": 280,
+        "endChar": 58
+      },
+      "revId": "df6e5453fee8ba881eede4bdfe364806130d1946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
