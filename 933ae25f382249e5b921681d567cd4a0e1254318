@@ -22,6 +22,30 @@
       "revId": "933ae25f382249e5b921681d567cd4a0e1254318",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fd6dacc_ec29de8e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-20T22:20:29Z",
+      "side": 0,
+      "message": "Manually set Metadata and ConfigName like in http://shortn/_c30q9F9xTG\nafter that, there should be no problem deploying this new version.\n\nAlso for the trunk config, only need to set ConfigName.",
+      "parentUuid": "82e49841_4295dc37",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 62
+      },
+      "revId": "933ae25f382249e5b921681d567cd4a0e1254318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
