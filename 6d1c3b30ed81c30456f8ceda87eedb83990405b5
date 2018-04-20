@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0d4e7bce_61058957",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-20T22:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a303ce13_8392e352",
+      "range": {
+        "startLine": 15,
+        "startChar": 48,
+        "endLine": 15,
+        "endChar": 69
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a58a462_4c7e6769",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/app.go",
         "patchSetId": 4
@@ -261,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "0df1a5bc_c17f7016",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-20T22:20:03Z",
+      "side": 1,
+      "message": "I think the current approach is reasonable. The alert will be raised and although no one will be paged, the oncall should see the alert on Monday morning. I\u0027ll make a note on the alert bug to verify that this is handled appropriately.",
+      "parentUuid": "b36039b4_a81d23d0",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 39
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a890f07b_f3058d75",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
         "patchSetId": 4
@@ -332,6 +380,30 @@
     },
     {
       "key": {
+        "uuid": "e7265393_086fb35e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-20T22:20:03Z",
+      "side": 1,
+      "message": "https://bugs.chromium.org/p/chromium/issues/detail?id\u003d835032",
+      "parentUuid": "d8a7ba63_0570404c",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccba3221_312526c4",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
         "patchSetId": 4
@@ -400,6 +472,30 @@
       "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5574e49_e49aa36e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/commit_scanner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-20T22:20:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "754e233c_c1e6cf86",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 28
+      },
+      "revId": "6d1c3b30ed81c30456f8ceda87eedb83990405b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
