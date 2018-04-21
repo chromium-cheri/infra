@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1e27e88_2e44cf21",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-04-21T00:00:09Z",
+      "side": 1,
+      "message": "why are we naming them differently? We shouldn\u0027t be sharing bots between internal and non-internal builds, so it should be fine to use a single name.",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 45
+      },
+      "revId": "e0f166131e5d7ab9121f041604ef33b5ad794974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4cf3896_f113a97f",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-04-21T00:00:09Z",
+      "side": 1,
+      "message": "can this be somehow derived from \u0027patch_root\u0027 instead? Is it related to patch_root at all? I don\u0027t understand why we use \u0027project\u0027 here.",
+      "range": {
+        "startLine": 33,
+        "startChar": 23,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "e0f166131e5d7ab9121f041604ef33b5ad794974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2435b3f2_14e28f96",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-04-21T00:00:09Z",
+      "side": 1,
+      "message": "does this work at all?..",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 21
+      },
+      "revId": "e0f166131e5d7ab9121f041604ef33b5ad794974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "456bb0f8_49981435",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-04-21T00:00:09Z",
+      "side": 1,
+      "message": "is this check still valid? I suspect \u0027f\u0027 may be relative to a different directory now.\n\nAlso this check looks odd regardless. Why only infra_internal? What\u0027s so special about infra_internal?...",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 58
+      },
+      "revId": "e0f166131e5d7ab9121f041604ef33b5ad794974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
