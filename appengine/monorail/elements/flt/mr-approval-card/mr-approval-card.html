@@ -1,0 +1,147 @@
+<link rel="import" href="../../../bower_components/polymer/polymer.html">
+
+<link rel="import" href="../../../bower_components/paper-dialog/paper-dialog.html">
+<link rel="import" href="../../../bower_components/iron-collapse/iron-collapse.html">
+<link rel="import" href="../../../bower_components/iron-icons/iron-icons.html">
+
+<dom-module id="mr-approval-card">
+  <template>
+    <style>
+      :host {
+        width: 100%;
+        background-color: white;
+        font-size: 85%;
+        border-bottom: 1px solid hsl(0, 0%, 85%);
+        box-sizing: border-box;
+        display: block;
+        border-left: 4px solid var(--approval-bg-color);
+
+        --approved-bg-color: hsl(78, 55%, 90%);
+        --approved-accent-color: hsl(78, 100%, 33%);
+
+        --pending-bg-color: hsl(40, 75%, 90%);
+        --pending-accent-color: hsl(36, 100%, 45%);
+
+        --rejected-bg-color: hsl(5, 60%, 92%);
+        --rejected-accent-color: hsl(357, 100%, 40%);
+
+        --notset-bg-color: hsl(227, 20%, 92%);
+        --notset-accent-color: hsl(227, 80%, 40%);
+
+        --approval-bg-color: var(--notset-bg-color);
+        --approval-accent-color: var(--notset-accent-color);
+      }
+      :host(.status-approved) {
+        --approval-bg-color: var(--approved-bg-color);
+        --approval-accent-color: var(--approved-accent-color);
+      }
+      :host(.status-pending) {
+        --approval-bg-color: var(--pending-bg-color);
+        --approval-accent-color: var(--pending-accent-color);
+      }
+      :host(.status-rejected) {
+        --approval-bg-color: var(--rejected-bg-color);
+        --approval-accent-color: var(--rejected-accent-color);
+      }
+      h2 {
+        margin: 0;
+        font-size: 120%;
+        font-weight: normal;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        padding: 0.5em 16px;
+        background-color: var(--approval-bg-color);
+        cursor: pointer;
+      }
+      h2 chops-button {
+        box-sizing: border-box;
+        border: 1px solid hsl(0, 0%, 85%);
+        font-size: 70%;
+        color: hsl(227, 50%, 41%);
+        background: white;
+        border-radius: 8px;
+        padding: 0.25em 8px;
+        margin: 0;
+        margin-left: auto;
+      }
+      h2 chops-button iron-icon {
+        margin-right: 4px;
+      }
+      h3 {
+        font-weight: normal;
+        color: var(--paper-indigo-500);
+        font-size: 130%;
+        margin: 0;
+      }
+      iron-icon.status-icon {
+        margin-right: 16px;
+        --iron-icon-fill-color: var(--approval-accent-color);
+      }
+      .card-section {
+        box-sizing: border-box;
+        padding: 0.5em 16px;
+      }
+      .status {
+        font-size: 80%;
+        color: var(--approval-accent-color);
+        margin-left: 32px;
+      }
+    </style>
+      <h2 on-click="toggleCard">
+        <iron-icon class="status-icon" icon=[[_statusIcon]]></iron-icon>
+        [[title]]
+        <span class="status">
+          [[_status]]
+        </span>
+        <chops-button on-click="editData" class="no-toggle">
+          <iron-icon icon="create"></iron-icon>
+          Edit
+        </chops-button>
+      </h2>
+      <iron-collapse id="cardCollapse" opened="[[opened]]">
+        <div class="card-section">
+          <template is="dom-repeat" items="[[users]]" as="user">
+            <p>
+              <b>[[user.name]]:</b>
+              <template is="dom-repeat" items="[[user.values]]">
+                <a href="[[item]]">[[item]]</a>
+              </template>
+            </p>
+          </template>
+          <template is="dom-repeat" items="[[urls]]" as="link">
+            <p>
+              <b>[[link.name]]:</b>
+              <template is="dom-repeat" items="[[link.values]]">
+                <a href="[[item]]">[[item]]</a>
+              </template>
+            </p>
+          </template>
+        </div>
+        <div class="card-section survey">
+          <template is="dom-repeat" items="[[_surveyLines]]" as="line">
+            <template is="dom-if" if="[[line.bold]]">
+              <strong>[[line.text]]</strong>
+            </template>
+            <template is="dom-if" if="[[!line.bold]]">
+             [[line.text]]
+            </template>
+            <br />
+          </template>
+        </div>
+        <div class="card-section">
+          <h3>Approval Comments</h3>
+          <mr-compact-comments comments="[[approvalComments]]"></mr-compact-comments>
+        </div>
+      </iron-collapse>
+      <paper-dialog id="editDialog">
+        <h3>Edit [[teamTitle]] approval information here</h3>
+        <p>Edits to this specific approval's survey responses and custom fields
+          can be made here</p>
+        <p>Only the listed approvers will be able to change the Status between 'Approved'
+          and 'NotApproved'.</p>
+      </paper-dialog>
+  </template>
+  <script src="./mr-approval-card.js"></script>
+<dom-module>
