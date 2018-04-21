@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c843b737_0b0ec6bf",
+        "filename": "recipes/recipes/infra_repo_trybot.expected/only_DEPS.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-21T00:24:52Z",
+      "side": 1,
+      "message": "turns out that api.path[\u0027checkout\u0027] is actually this, ie correctly set by bot_update",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 42
+      },
+      "revId": "8963c68f7ad0da5515114acc00a1f22034d0f480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
