@@ -22,6 +22,7 @@ from third_party.cloudstorage import errors
 
 from framework import filecontent
 from framework import framework_constants
+from framework import framework_helpers
 
 
 ATTACHMENT_TTL = timedelta(seconds=30)
@@ -105,7 +106,24 @@ def StoreLogoInGCS(file_name, content, project_id):
       thumb_height=LOGO_THUMB_HEIGHT)
 
 
+@framework_helpers.retry(3, delay=0.25, backoff=1.25)
+def _FetchSignedURL(url):
+  """Request that devstorage API signs a GCS content URL."""
+  resp = urlfetch.fetch(url, follow_redirects=False)
+  redir = resp.headers["Location"]
+  return redir
+
+
 def SignUrl(bucket, object_id):
+  """Get a signed URL to download a GCS object.
+
+  Args:
+    bucket: string name of the GCS bucket.
+    object_id: string object ID of the file within that bucket.
+
+  Returns:
+    A signed URL, or '/mising-gcs-url' if signing failed.
+  """
   try:
     result = ('https://www.googleapis.com/storage/v1/b/'
         '{bucket}/o/{object_id}?access_token={token}&alt=media')
@@ -123,10 +141,7 @@ def SignUrl(bucket, object_id):
           object_id=urllib.quote_plus(object_id),
           token=app_identity.get_access_token(scopes)[0])
 
-    resp = urlfetch.fetch(url, follow_redirects=False)
-
-    redir = resp.headers["Location"]
-    return redir
+    return _FetchSignedURL(url)
 
   except Exception as e:
     logging.exception(e)
