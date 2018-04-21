@@ -1,0 +1,79 @@
+<link rel="import" href="../../../bower_components/polymer/polymer.html">
+
+<link rel="import" href="../../../bower_components/chopsui/chops-button.html">
+<link rel="import" href="../../../bower_components/paper-dialog/paper-dialog.html">
+<link rel="import" href="../../../bower_components/iron-icons/iron-icons.html">
+<link rel="import" href="../../../bower_components/iron-icon/iron-icon.html">
+
+<link rel="import" href="../mr-compact-comments/mr-compact-comments.html">
+<link rel="import" href="../mr-issue-details/mr-metadata.html">
+
+<dom-module id="mr-issue-details">
+  <template>
+    <style>
+      :host {
+        width: 650px;
+        font-size: 85%;
+        background-color: white;
+        padding: 0;
+        padding-bottom: 1em;
+      }
+      button.toggle {
+        background: none;
+        color: grey;
+        border: 0;
+        border-bottom: thin dotted hsl(0, 0%, 83%);
+        width: 100%;
+        padding: 0.5em 0;
+        text-align: left;
+      }
+      button.toggle:hover {
+        cursor: pointer;
+        text-decoration: underline;
+      }
+      h3 {
+        font-weight: normal;
+        color: var(--paper-indigo-500);
+        font-size: 130%;
+      }
+      mr-metadata {
+        background: hsl(120, 42%, 95%);
+        border: 1px solid hsl(120, 15%, 90%);
+        min-width: 30%;
+        flex-shrink: 0;
+        margin-right: 8px;
+        box-sizing: border-box;
+      }
+      .comments-section{
+        padding: 0.25em 8px;
+      }
+      .feature-details {
+        width: 100%;
+        display: flex;
+        align-items: stretch;
+        justify-content: flex-start;
+        flex-direction: row;
+      }
+      @media (max-width: 840px) {
+        .feature-details {
+          flex-direction: column;
+        }
+        mr-metadata, .description {
+          margin: 0.25em 0;
+          width: 100%;
+        }
+      }
+    </style>
+    <div class="feature-details">
+      <mr-metadata></mr-metadata>
+      <div class="description">
+        [[description]]
+      </div>
+    </div>
+    <div class="comments-section">
+      <h3>Feature Discussion</h3>
+      <mr-compact-comments comments="[[comments]]"></mr-compact-comments>
+    </div>
+  </template>
+  <script src="./mr-issue-details.js"></script>
+<dom-module>

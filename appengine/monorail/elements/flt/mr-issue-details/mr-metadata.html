@@ -1,0 +1,75 @@
+<link rel="import" href="../../../bower_components/polymer/polymer.html">
+
+<link rel="import" href="../../../bower_components/iron-icon/iron-icon.html">
+
+<dom-module id="mr-metadata">
+  <template>
+    <style>
+      :host {
+        display: table;
+        padding: 0.5em 8px;
+      }
+      td, th {
+        padding: 0.5em 4px;
+        vertical-align: top;
+      }
+      th {
+        float: left;
+      }
+    </style>
+    <template is="dom-repeat" items="[[users]]" as="user">
+      <tr>
+        <th>[[user.name]]:</th>
+        <td>
+          <template is="dom-repeat" items="[[user.values]]">
+            <a href="[[item]]">[[item]]</a><br />
+          </template>
+        </td>
+      </tr>
+    </template>
+    <template is="dom-repeat" items="[[labels]]" as="label">
+      <tr>
+        <th>[[label.name]]:</th>
+        <td>
+          <template is="dom-repeat" items="[[label.values]]">
+            [[item]],
+          </template>
+        </td>
+      </tr>
+    </template>
+
+    <template is="dom-repeat" items="[[links]]" as="link">
+      <tr>
+        <th>[[link.name]]:</th>
+        <td>
+          <template is="dom-repeat" items="[[link.values]]">
+            <a href="[[item]]">[[item]]</a>
+          </template>
+        </td>
+      </tr>
+    </template>
+
+    <template is="dom-repeat" items="[[strings]]" as="string">
+      <tr>
+        <th>[[string.name]]:</th>
+        <td>
+          <template is="dom-repeat" items="[[string.values]]">
+            [[item]]
+          </template>
+        </td>
+      </tr>
+    </template>
+
+    <template is="dom-repeat" items="[[ints]]" as="int">
+      <tr>
+        <th>[[int.name]]:</th>
+        <td>
+          <template is="dom-repeat" items="[[int.values]]">
+            [[item]]
+          </template>
+        </td>
+      </tr>
+    </template>
+  </template>
+  <script src="./mr-metadata.js"></script>
+<dom-module>

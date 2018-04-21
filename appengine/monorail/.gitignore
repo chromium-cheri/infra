@@ -14,3 +14,5 @@ workspace.xml
 elements/**/*\.vulcanized.*
 bower_components
 node_modules
+elements/data/**
+!elements/data/gates-mock.json
