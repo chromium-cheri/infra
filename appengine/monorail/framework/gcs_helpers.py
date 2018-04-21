@@ -22,6 +22,7 @@ from third_party.cloudstorage import errors
 
 from framework import filecontent
 from framework import framework_constants
+from framework import framework_helpers
 
 
 ATTACHMENT_TTL = timedelta(seconds=30)
@@ -105,6 +106,11 @@ def StoreLogoInGCS(file_name, content, project_id):
       thumb_height=LOGO_THUMB_HEIGHT)
 
 
+@framework_helpers.retry(3, delay=0.25, backoff=1.25)
+def _FetchSignedURL(url):
+  return urlfetch.fetch(url, follow_redirects=False)
+
+
 def SignUrl(bucket, object_id):
   try:
     result = ('https://www.googleapis.com/storage/v1/b/'
@@ -123,7 +129,7 @@ def SignUrl(bucket, object_id):
           object_id=urllib.quote_plus(object_id),
           token=app_identity.get_access_token(scopes)[0])
 
-    resp = urlfetch.fetch(url, follow_redirects=False)
+    resp = _FetchSignedURL(url)
 
     redir = resp.headers["Location"]
     return redir
