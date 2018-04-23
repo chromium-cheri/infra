@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "426295cb_deee2602",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-23T15:20:18Z",
+      "side": 1,
+      "message": "It is remarkable that the api_proxy_stub behaves this way (given its name, one could reasonable expect that it behaves instead like rea_wait_any). Is wait_any intended for some other use case than the one we have here?\n\nIf not, it might be worth the benefit to other users to upstream this change.",
+      "revId": "04a7bb39b5e461aa6f19081bc2075c1651fc33ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53df5e3b_f96c49f3",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-23T15:20:18Z",
+      "side": 1,
+      "message": "Quick search turned up https://gist.github.com/mikelambert/6615b37fa326c1008a4b which looks like an alternative approach that checks the oldest RPC instead of a random one.  I don\u0027t know if that\u0027s any better in practice though. Assuming the delays are randomly distributed, the order shouldn\u0027t matter.",
+      "revId": "04a7bb39b5e461aa6f19081bc2075c1651fc33ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
