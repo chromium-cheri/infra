@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e79d4465_da84ce86",
+        "filename": "go/src/infra/appengine/luci-migration/app/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-04-23T19:38:06Z",
+      "side": 1,
+      "message": "That code does apply additional restrictions by checking whether the provided origin has access to the resources (https://chromium.googlesource.com/infra/luci/luci-go/+blame/f160ecfad9831737c3c270a0c44f7be68f6611c1/grpc/prpc/server.go#247).\n\nIt\u0027s probably fine to have read access here; it just wasn\u0027t /expected/ and I wanted to confirm. Thanks!",
+      "parentUuid": "55aa5035_d045e7f2",
+      "range": {
+        "startLine": 291,
+        "startChar": 38,
+        "endLine": 291,
+        "endChar": 44
+      },
+      "revId": "b6a85fc1aaa57d05ead31fcf77730def292451bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a297cc06_f9ce130d",
         "filename": "go/src/infra/appengine/luci-migration/app/handlers.go",
         "patchSetId": 2
@@ -69,6 +93,30 @@
       "revId": "b6a85fc1aaa57d05ead31fcf77730def292451bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e443ae7d_626ac744",
+        "filename": "go/src/infra/appengine/luci-migration/app/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-04-23T19:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a297cc06_f9ce130d",
+      "range": {
+        "startLine": 292,
+        "startChar": 8,
+        "endLine": 292,
+        "endChar": 12
+      },
+      "revId": "b6a85fc1aaa57d05ead31fcf77730def292451bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
