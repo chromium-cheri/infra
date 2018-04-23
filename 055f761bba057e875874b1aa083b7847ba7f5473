@@ -173,6 +173,24 @@
     },
     {
       "key": {
+        "uuid": "2f3e99e3_7d240605",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-23T21:20:59Z",
+      "side": 1,
+      "message": "Oh, the purpose is to have a side-effect on the fields variable.  This loop should be part of IssueStatusLabelOptionsJSON rather than here.",
+      "parentUuid": "43f04755_7d7653e9",
+      "revId": "055f761bba057e875874b1aa083b7847ba7f5473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5c39584_aec3fa8a",
         "filename": "appengine/monorail/tracker/issueoptions.py",
         "patchSetId": 3
