@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e8c4c1c_adff2ed5",
+        "filename": "go/src/infra/appengine/luci-migration/app/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-04-23T19:22:49Z",
+      "side": 1,
+      "message": "Doesn\u0027t this mean any origin could be allowed (in particular, any origin provided in a request\u0027s header)? Is that what we want, rather than e.g. restricting to codereview or whatever is the origin for Buildbucket plugin\u0027s requests?",
+      "range": {
+        "startLine": 291,
+        "startChar": 38,
+        "endLine": 291,
+        "endChar": 44
+      },
+      "revId": "b6a85fc1aaa57d05ead31fcf77730def292451bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a297cc06_f9ce130d",
+        "filename": "go/src/infra/appengine/luci-migration/app/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2018-04-23T19:22:49Z",
+      "side": 1,
+      "message": "Relatedly, what are the different origins we would want to support a priori?",
+      "range": {
+        "startLine": 292,
+        "startChar": 8,
+        "endLine": 292,
+        "endChar": 12
+      },
+      "revId": "b6a85fc1aaa57d05ead31fcf77730def292451bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
