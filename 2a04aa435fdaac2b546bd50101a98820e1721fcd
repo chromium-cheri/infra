@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d78c267e_670887e4",
+        "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-23T16:03:50Z",
+      "side": 1,
+      "message": "You may want to check this CL, especially this file: https://chromium-review.googlesource.com/c/infra/infra/+/933293/3/appengine/findit/pipelines/compile_failure/run_compile_try_job_pipeline.py\n\nWith the new callback, this pipeline should not have too much code, especially most callback parameters should be gone.",
+      "range": {
+        "startLine": 45,
+        "startChar": 29,
+        "endLine": 45,
+        "endChar": 49
+      },
+      "revId": "2a04aa435fdaac2b546bd50101a98820e1721fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "971c0da6_b71e7851",
         "filename": "appengine/findit/pipelines/flake_failure/run_flake_try_job_pipeline.py",
         "patchSetId": 2
