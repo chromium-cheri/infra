@@ -324,6 +324,7 @@ SPECS = {s.spec.tag: s for s in (
   Universal('cachetools', '2.0.1'),
   Universal('Django', '1.9'),
   Universal('enum34', '1.1.6', pyversions=['py2', 'py3']),
+  Universal('fabric', '1.14.0'),
   Universal('funcsigs', '1.0.2'),
   UniversalSource('future', '0.15.2'),
   Universal('futures', '3.1.1'),
