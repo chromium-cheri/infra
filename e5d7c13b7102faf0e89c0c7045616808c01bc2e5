@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "9da6533f_75effd62",
+        "filename": "appengine/findit/libs/test_results/test_results_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-04-23T18:46:55Z",
+      "side": 1,
+      "message": "Hmm, what is changed this line? EOL?",
+      "revId": "e5d7c13b7102faf0e89c0c7045616808c01bc2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d141648_c7586414",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-04-23T18:46:55Z",
+      "side": 1,
+      "message": "Nit: the separator slash doesn\u0027t need to be escaped. Besides, you could also use capture groups\n\n  r\u0027^virtual/[^/]+/(.*)$\u0027\n\nwhich would simplify the usage of this regex to something like this:\n\n  match \u003d _VIRTUAL_TEST_NAME_PATTERN.match(test_name)\n  if match:\n    test_name \u003d match.group(1)",
+      "revId": "e5d7c13b7102faf0e89c0c7045616808c01bc2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f10a845_1748aab2",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-04-23T18:46:55Z",
+      "side": 1,
+      "message": "If you want to check expected results, you also need to consider WONTFIX.\n\nTo further clarify in case there was misunderstanding:\nA test can be skipped by setting the expected result to SKIP or WONTFIX. (There\u0027s no difference between the two for the runner; they are only informative for engineers: SKIP is supposed to be temporary while WONTFIX is permanent.) WONTFIX won\u0027t appear in **actual** results. The actual result is always SKIP regardless of whether the expected result is SKIP or WONTFIX.\n\nHence, you can either add WONTFIX to SKIPPING_STATUSES, or check test_result[\u0027actual\u0027] instead.",
+      "revId": "e5d7c13b7102faf0e89c0c7045616808c01bc2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7adb3cb0_75e42112",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-04-23T18:46:55Z",
+      "side": 1,
+      "message": "Nit: wrong indentation?",
+      "revId": "e5d7c13b7102faf0e89c0c7045616808c01bc2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f219e957_d443ccd2",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 7
