@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "ff1f8f8b_3aa74da3",
+        "filename": "go/src/infra/appengine/luci-migration/app/handlers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-23T19:49:35Z",
+      "side": 1,
+      "message": "you are right. I\u0027ve restricted this to gerrit and localhost. PTAL",
+      "parentUuid": "e79d4465_da84ce86",
+      "range": {
+        "startLine": 291,
+        "startChar": 38,
+        "endLine": 291,
+        "endChar": 44
+      },
+      "revId": "b6a85fc1aaa57d05ead31fcf77730def292451bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a297cc06_f9ce130d",
         "filename": "go/src/infra/appengine/luci-migration/app/handlers.go",
         "patchSetId": 2
