@@ -2,6 +2,109 @@
   "comments": [
     {
       "key": {
+        "uuid": "8cec3808_e1cf62cf",
+        "filename": "appengine/monorail/static/js/framework/framework-ajax.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-23T19:34:53Z",
+      "side": 1,
+      "message": "would \u0027same-origin\u0027 suffice, instead of \u0027include\u0027?",
+      "range": {
+        "startLine": 131,
+        "startChar": 35,
+        "endLine": 131,
+        "endChar": 42
+      },
+      "revId": "055f761bba057e875874b1aa083b7847ba7f5473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9fcc872_0e036cde",
+        "filename": "appengine/monorail/static/js/framework/framework-ajax.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-23T19:34:53Z",
+      "side": 1,
+      "message": "rawResponse is more compliant with google JS style",
+      "range": {
+        "startLine": 133,
+        "startChar": 11,
+        "endLine": 133,
+        "endChar": 23
+      },
+      "revId": "055f761bba057e875874b1aa083b7847ba7f5473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "796ccccd_55b0e338",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-23T19:34:53Z",
+      "side": 1,
+      "message": "You should be able to prevent this just by using same-origin policy (might have to tweak some things on the server to enforce this, but I\u0027m not sure). If there\u0027s no other origin host who should be able request options or members, cross site requests *should* just fail in every case.",
+      "revId": "055f761bba057e875874b1aa083b7847ba7f5473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "881e6c30_f41ac6a8",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-23T19:34:53Z",
+      "side": 1,
+      "message": "jsonData, here and elsewhere.",
+      "range": {
+        "startLine": 1080,
+        "startChar": 30,
+        "endLine": 1080,
+        "endChar": 39
+      },
+      "revId": "055f761bba057e875874b1aa083b7847ba7f5473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "647f0f22_4cf38300",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-23T19:34:53Z",
+      "side": 1,
+      "message": "Can\u0027t you split/move this logic into the above then() calls, and avoid doing the .all?",
+      "revId": "055f761bba057e875874b1aa083b7847ba7f5473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d089cc70_51c4a54e",
         "filename": "appengine/monorail/tracker/issueoptions.py",
         "patchSetId": 3
