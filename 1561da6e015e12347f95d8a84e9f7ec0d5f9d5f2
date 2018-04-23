@@ -22,6 +22,30 @@
       "revId": "1561da6e015e12347f95d8a84e9f7ec0d5f9d5f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2791627e_368b126b",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-23T18:45:21Z",
+      "side": 1,
+      "message": "This is PDT to UTC conversion (+7) considering daylight savings time.\notherwise it would be PST to UTC (+8)",
+      "parentUuid": "1abf2bb6_8f56ba6b",
+      "range": {
+        "startLine": 28,
+        "startChar": 36,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "1561da6e015e12347f95d8a84e9f7ec0d5f9d5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
