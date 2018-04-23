@@ -22,6 +22,75 @@
       "revId": "8963c68f7ad0da5515114acc00a1f22034d0f480",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed477a18_d2b1db34",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-04-23T19:26:23Z",
+      "side": 1,
+      "message": "typo typo",
+      "range": {
+        "startLine": 47,
+        "startChar": 48,
+        "endLine": 47,
+        "endChar": 71
+      },
+      "revId": "8963c68f7ad0da5515114acc00a1f22034d0f480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56bfab68_16c54bca",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-04-23T19:26:23Z",
+      "side": 1,
+      "message": "I think we can remove this. This check was broken for a long time and no one complained.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 9
+      },
+      "revId": "8963c68f7ad0da5515114acc00a1f22034d0f480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4baa8741_b47b7bb8",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-04-23T19:26:23Z",
+      "side": 1,
+      "message": "I think we can remove this as well, since rietveld is dead?",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 71
+      },
+      "revId": "8963c68f7ad0da5515114acc00a1f22034d0f480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
