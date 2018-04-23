@@ -88,6 +88,23 @@
     },
     {
       "key": {
+        "uuid": "45b89c62_578a6e24",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-23T20:52:00Z",
+      "side": 1,
+      "message": "Typo: indMemerDefs -\u003e inMemberDefs.",
+      "revId": "055f761bba057e875874b1aa083b7847ba7f5473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "647f0f22_4cf38300",
         "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
         "patchSetId": 3
@@ -105,6 +122,23 @@
     },
     {
       "key": {
+        "uuid": "d8ec0b75_3530a432",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-23T20:52:00Z",
+      "side": 1,
+      "message": "We can comment out anything for QuickEdit.  That feature was part of code.google.com, but it is not in monorail yet.",
+      "revId": "055f761bba057e875874b1aa083b7847ba7f5473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d089cc70_51c4a54e",
         "filename": "appengine/monorail/tracker/issueoptions.py",
         "patchSetId": 3
@@ -116,6 +150,40 @@
       "writtenOn": "2018-04-23T19:19:56Z",
       "side": 1,
       "message": "TODO(jeffcarp): fix tests breaking because of this rename",
+      "revId": "055f761bba057e875874b1aa083b7847ba7f5473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43f04755_7d7653e9",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-23T20:52:00Z",
+      "side": 1,
+      "message": "I\u0027m not seeing where the variables computed in this loop are actually used.  I don\u0027t recall what the purpose of this loop was.",
+      "revId": "055f761bba057e875874b1aa083b7847ba7f5473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5c39584_aec3fa8a",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-23T20:52:00Z",
+      "side": 1,
+      "message": "ISTR the original decision to make this part of the JSON a dict for each user was to allow for showing real names.  E.g., {name\u003d\"jrobbins@chromium.org\", doc\u003d\"Jason Robbins\"}.  However, we decided to never use real names for anything.  So, maybe this could be simplified down to just a string.  The is_group field could be avoided by simply filtering those addresses out on the server-side.  \n\nIn fact, after this CL to split the feeds is done, you might want to go through exactly how we determine which addresses are user groups and how that could be sped up.  Right now, I believe that info is not cached and some of the SQL queries look very fishy.",
       "revId": "055f761bba057e875874b1aa083b7847ba7f5473",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
