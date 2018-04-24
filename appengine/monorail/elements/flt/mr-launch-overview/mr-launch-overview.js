@@ -19,11 +19,5 @@ class MrLaunchOverview extends Polymer.Element {
       },
     };
   }
-
-  _handleGateFocus(e) {
-    let idx = e.target.getAttribute('value') * 1;
-    this.dispatchEvent(
-      new CustomEvent('gate-selected', {detail: {gateIndex: idx}}));
-  }
 }
 customElements.define(MrLaunchOverview.is, MrLaunchOverview);
