@@ -34,6 +34,24 @@
       "revId": "3133d356153ece69a96f69f5049a35d2d8474f2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa7df0ca_09607d82",
+        "filename": "appengine/monorail/static/js/framework/framework-ajax.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-24T18:48:18Z",
+      "side": 1,
+      "message": "SG. Explicitly state this assumption in the function comment though!",
+      "parentUuid": "7a44d013_675bdfa5",
+      "revId": "3133d356153ece69a96f69f5049a35d2d8474f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
