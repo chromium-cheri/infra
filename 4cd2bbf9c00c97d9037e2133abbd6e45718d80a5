@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "d845643c_0a445a10",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-04-24T19:04:46Z",
+      "side": 1,
+      "message": "Although we claim to deprecate them, they are still present in the results and I\u0027m not aware of any effort to remove them.\n\nI think they will go away naturally when dpranke@ unifies all sorts of tests to use a new expectation and JSON result format. Not sure about when that\u0027d happen.",
+      "parentUuid": "2486c745_16216000",
+      "range": {
+        "startLine": 38,
+        "startChar": 61,
+        "endLine": 38,
+        "endChar": 71
+      },
+      "revId": "4cd2bbf9c00c97d9037e2133abbd6e45718d80a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4eabeb65_5d28cf10",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 8
@@ -105,6 +129,30 @@
       "writtenOn": "2018-04-24T18:47:45Z",
       "side": 1,
       "message": "Should it be expected instead of actual? Especially we run with the flag --*also_run_disabled_tests",
+      "range": {
+        "startLine": 92,
+        "startChar": 34,
+        "endLine": 92,
+        "endChar": 40
+      },
+      "revId": "4cd2bbf9c00c97d9037e2133abbd6e45718d80a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93f69784_3b8a724e",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-04-24T19:04:46Z",
+      "side": 1,
+      "message": "See my earlier comment: https://chromium-review.googlesource.com/c/infra/infra/+/1000717/7/appengine/findit/libs/test_results/webkit_layout_test_results.py#92\n\nLooks like we need some comments here.",
+      "parentUuid": "675d4b25_025c3749",
       "range": {
         "startLine": 92,
         "startChar": 34,
@@ -243,6 +291,30 @@
       "writtenOn": "2018-04-24T18:47:45Z",
       "side": 1,
       "message": "Is this boolean flag for statuses of all the runs or for only one run status?\n\nFor example, if we run the tests 100 times, and all types of results shown up in the `actuals`, does this handle it properly?",
+      "range": {
+        "startLine": 153,
+        "startChar": 59,
+        "endLine": 153,
+        "endChar": 72
+      },
+      "revId": "4cd2bbf9c00c97d9037e2133abbd6e45718d80a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0197c35_874c229a",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-04-24T19:04:46Z",
+      "side": 1,
+      "message": "I\u0027m working out this out in blinkpy (webkitpy). There is only one \u0027is_unexpected\u0027 for each test, so I\u0027ll set it to true when any of the repeated runs is unexpected, which is consistent with the current behaviour in automatic retry. For example: a test is expected to pass, but it only passes after two failed retries (i.e. FAIL FAIL PASS); \u0027is_unexpected\u0027 is true in this case (and we call this \"unexpected flake\"; the step shows a warning but doesn\u0027t fail).",
+      "parentUuid": "6fcec4d6_2576c831",
       "range": {
         "startLine": 153,
         "startChar": 59,
