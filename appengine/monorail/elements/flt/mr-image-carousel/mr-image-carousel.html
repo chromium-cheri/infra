@@ -1,0 +1,119 @@
+<link rel="import" href="../../../bower_components/polymer/polymer.html">
+
+<link rel="import" href="../../../bower_components/paper-dialog/paper-dialog.html">
+
+<dom-module id="mr-image-carousel">
+  <template>
+    <style>
+      :host {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      img {
+        max-width: 100%;
+      }
+      .carousel-content {
+        width: 100%;
+        max-width: 100%;
+        padding: 0.5em 32px;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+      }
+      .carousel-nav {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        width: 100%;
+        padding: 0.5em 16px;
+        box-sizing: border-box;
+      }
+      .carousel-nav-item {
+        border: 0;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        margin: 0 8px;
+        background: hsl(227, 5%, 80%);
+        transition: box-shadow 0.5s ease-in-out, background 0.5s ease-in-out;
+        cursor: pointer;
+      }
+      .carousel-nav-item:hover,
+      .carousel-nav-item.focused {
+        background: hsl(227, 20%, 60%);
+      }
+      .carousel-nav-item.focused {
+        box-shadow: 0px 2px 8px -1px hsla(0, 0%, 0%, 0.3);
+      }
+      .img-wrapper {
+        width: 55%;
+        height: 256px;
+        overflow-y: hidden;
+        box-sizing: border-box;
+        transition: opacity 0.5s ease-in-out, box-shadow 0.5s linear;
+        opacity: 0.7;
+        cursor: pointer;
+        transform: scale(0.9, 0.9);
+        border: 1px solid hsl(0, 0%, 83%);
+        padding: 0.5em 8px;
+        margin: 0 8px;
+        background: hsl(0, 0%, 95%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .img-wrapper.focused {
+        border: 1px solid hsl(227, 20%, 75%);
+        opacity: 1;
+        transform: scale(1, 1);
+        flex-grow: 1;
+      }
+      .img-wrapper:hover {
+        box-shadow: 0px 2px 8px -1px hsla(0, 0%, 0%, 0.5);
+        opacity: 1;
+      }
+    </style>
+    <div id="carouselRoot" class="carousel-content">
+      <template is="dom-if" if="[[_showNav]]">
+        <button
+            class="img-wrapper prev-image"
+            on-click="_focusPrevImage">
+          <img src$="[[_prevImage]]" />
+        </button>
+      </template>
+      <button
+          class="img-wrapper focused"
+          on-click="_showImage">
+        <img src$="[[_focusedImage]]" />
+      </button>
+      <template is="dom-if" if="[[_showNav]]">
+        <button
+            class="img-wrapper next-image"
+            on-click="_focusNextImage">
+          <img src$="[[_nextImage]]" />
+        </button>
+      </template>
+    </div>
+    <template is="dom-if" if="[[_showNav]]">
+      <div class="carousel-nav">
+        <template is="dom-repeat" items="[[images]]">
+          <button
+            class$="carousel-nav-item [[_computeFocusedClass(focusedIndex, index)]]"
+            data-index$="[[index]]"
+            on-click="_handleNavClick"></button>
+        </template>
+      </div>
+    </template>
+
+    <paper-dialog id="showImage">
+      <h3>View image here</h3>
+      <img src$="[[_focusedImage]]" />
+    </paper-dialog>
+  </template>
+  <script src="./mr-image-carousel.js"></script>
+<dom-module>

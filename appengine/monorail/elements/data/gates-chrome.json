@@ -1,0 +1,301 @@
+[
+  {
+    "gateName": "Beta",
+    "milestone": "Approved 66",
+    "approvals": [
+      {
+        "title": "Privacy",
+        "surveyTemplate": "Describe how this feature changes how any data is handled.\n\nAre there any changes to how PII gets handled?\n",
+        "survey": "Describe how this feature changes how any data is handled.\nEverything changes\n\nAre there any changes to how PII gets handled?\nYes",
+        "comments": [
+          {
+            "user": "tpm@sample.com",
+            "content": "We should schedule a meeting with the privacy team ASAP."
+          },
+          {
+            "user": "developer@sample.com",
+            "content": "We met offline, they've approved this."
+          }
+        ],
+        "labels": [
+          {
+            "name": "Status",
+            "values": [
+              "Approved"
+            ]
+          }
+        ],
+        "users": [
+          {
+            "name": "Approver(s)",
+            "values": [
+              "approver@chromium.org",
+              "privacy@chromium.org"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Security",
+        "surveyTemplate": "What are the possible risks?\n\n                  How are you preventing the risks",
+        "survey": "What are the possible risks?\nBad people could break stuff.\n\nHow are you preventing the risks\nWe are assuming all people are nice.",
+        "comments": [
+          {
+            "user": "tpm@sample.com",
+            "content": "Please don't make such dangerous assumptions."
+          },
+          {
+            "user": "developer@sample.com",
+            "content": "Please have more faith in humanity."
+          }
+        ],
+        "labels": [
+          {
+            "name": "Status",
+            "values": [
+              "Approved"
+            ]
+          }
+        ],
+        "users": [
+          {
+            "name": "Approver(s)",
+            "values": [
+              "approver@chromium.org",
+              "approver-group@chromium.org"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Legal",
+        "surveyTemplate": "Please answer the questions listed in the LegalQuestions link above",
+        "survey": "Please answer the questions listed in the LegalQuestions link above",
+        "comments": [
+          {
+            "user": "legal@sample.com",
+            "content": "Thanks for answering the questions. We have started the Legal review process."
+          }
+        ],
+        "urls": [
+          {
+            "name": "LegalQuestions",
+            "values": [
+              "go/legalquestionnaire"
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "name": "Status",
+            "values": [
+              "Approved"
+            ]
+          }
+        ],
+        "users": [
+          {
+            "name": "Approver(s)",
+            "values": [
+              "chrome-lawyers@chromium.org"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "gateName": "Stable Exp",
+    "milestone": "Target 66",
+    "approvals": [
+      {
+        "title": "Test",
+        "surveyTemplate": "Tell us how to test this\n\nSome question about Finch",
+        "survey": "Tell us how to test this\nExecute the tests\n\nSome question about Finch\nNo\n",
+        "comments": [
+          {
+            "user": "tpm@sample.com",
+            "content": "These answers are unacceptable."
+          },
+          {
+            "user": "developer@sample.com",
+            "content": "My bad"
+          }
+        ],
+        "labels": [
+          {
+            "name": "Status",
+            "values": [
+              "NotApproved"
+            ]
+          }
+        ],
+        "users": [
+          {
+            "name": "Approver(s)",
+            "values": [
+              "approver@chromium.org",
+              "approver-group@chromium.org"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "UX",
+        "surveyTemplate": "What are you building?\n\nAre we putting users first?",
+        "survey": "What are you building?\nSomething amazing\n\nAre we putting users first?\nYes, everything else is following",
+        "comments": [
+          {
+            "user": "daisy@sample.com",
+            "content": "This is amazing! Wonderful idea."
+          },
+          {
+            "user": "oldsport@sample.com",
+            "content": "Your teams are doing incredible things!"
+          }
+        ],
+        "urls": [
+          {
+            "name": "UI-FAQ",
+            "values": [
+              "go/ui-review-faq"
+            ]
+          },
+          {
+            "name": "Mocks",
+            "values": [
+              "go/auto-fill-mocks"
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "name": "Status",
+            "values": [
+              "ReviewStarted"
+            ]
+          }
+        ],
+        "users": [
+          {
+            "name": "Approver(s)",
+            "values": [
+              "approver@chromium.org",
+              "approver-group@chromium.org"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "surveyTemplate": "List what the primary and secondary use cases are for this launch. For reference, a primary use case is the core functionality of the feature (e.g. in gmail, a primary use case would be writing and sending an email). A secondary use case is still important, but something not done every day (e.g. in gmail, setting up email forwarding). You might not have any secondary use cases, but please make sure to write out any core functions as primary use cases. Visit go/gar for any further details.\nPrimary:\nSecondary:\n**For features launching on Android, also add them to this spreadsheet in the relevant milestone sheet for the test engineering team: https://docs.google.com/spreadsheets/d/1El8W_XjqUn2akeGXihO2UJfflXo4kL7uSHsPekayMl4/edit#gid=0\n\nOn desktop, can you completely interact with your UI and use your feature using only the keyboard? Is it always visually clear which item has focus?\n\nOn desktop, please list any nonstandard keys a user would have to press to interact with your UI using the keyboard, i.e. any keys other than Tab, Space, Enter, and arrow keys.\n\nOn mobile, please list any custom/non-standard gestures a user would need to use to interact with your feature (e.g. any specific swipes, drags, etc.- a regular tap, long-press, or scrolling a standard Android view is standard and doesn't need to be listed)\n\nIf your feature has any web component to it, does it pass an Accessibility Developer Tools Audit? Install the extension (available at https://chrome.google.com/webstore/detail/accessibility-developer-t/fpkknkljclfencbdbgkenhalefipecmb?hl=en, then open Dev Tools, click on the Audits tab, then run an Accessibility audit. Please list any warnings and errors here and an explanation of why they don't apply. (That link works on the open web. Try the internal beta version to run the audit on webui or on apps: https://chrome.google.com/webstore/a/google.com/detail/accessibility-developer-t/lfcjaoacndhilkpdhgnfjnienfoibnaa.)\n\nAre you using color, sound, or an image/graphic as the primary way to communicate any information? If so, what alternative have you provided for users who have trouble seeing or hearing?\n\nDoes all text in the UI exceed a minimum of 4.5:1 contrast ratio? Please work with your UX designer to ensure sufficient contrast.\n\nDo buttons and images have proper labels (so screen readers can access them?) Have you tested navigation with a screen reader?\n\n",
+        "survey": "List what the primary and secondary use cases are for this launch. For reference, a primary use case is the core functionality of the feature (e.g. in gmail, a primary use case would be writing and sending an email). A secondary use case is still important, but something not done every day (e.g. in gmail, setting up email forwarding). You might not have any secondary use cases, but please make sure to write out any core functions as primary use cases. Visit go/gar for any further details.\nPrimary: Hello \nSecondary: Test \n**For features launching on Android, also add them to this spreadsheet in the relevant milestone sheet for the test engineering team: https://docs.google.com/spreadsheets/d/1El8W_XjqUn2akeGXihO2UJfflXo4kL7uSHsPekayMl4/edit#gid=0\n\nOn desktop, can you completely interact with your UI and use your feature using only the keyboard? Is it always visually clear which item has focus?\n\nYes\n\nOn desktop, please list any nonstandard keys a user would have to press to interact with your UI using the keyboard, i.e. any keys other than Tab, Space, Enter, and arrow keys.\n\nW, A, S, D\n\nOn mobile, please list any custom/non-standard gestures a user would need to use to interact with your feature (e.g. any specific swipes, drags, etc.- a regular tap, long-press, or scrolling a standard Android view is standard and doesn't need to be listed)\n\nNo extra mobile interactions\n\nIf your feature has any web component to it, does it pass an Accessibility Developer Tools Audit? Install the extension (available at https://chrome.google.com/webstore/detail/accessibility-developer-t/fpkknkljclfencbdbgkenhalefipecmb?hl=en, then open Dev Tools, click on the Audits tab, then run an Accessibility audit. Please list any warnings and errors here and an explanation of why they don't apply. (That link works on the open web. Try the internal beta version to run the audit on webui or on apps: https://chrome.google.com/webstore/a/google.com/detail/accessibility-developer-t/lfcjaoacndhilkpdhgnfjnienfoibnaa.)\n\nThis passes\n\nAre you using color, sound, or an image/graphic as the primary way to communicate any information? If so, what alternative have you provided for users who have trouble seeing or hearing?\n\nYes, but we also have text to show the info as well\n\nDoes all text in the UI exceed a minimum of 4.5:1 contrast ratio? Please work with your UX designer to ensure sufficient contrast.\n\nYes, the contrast is high\n\nDo buttons and images have proper labels (so screen readers can access them?) Have you tested navigation with a screen reader?\n\nYes, we have tested with a screenreader.",
+        "comments": [
+          {
+            "user": "daisy@sample.com",
+            "content": "This is amazing! Wonderful idea."
+          },
+          {
+            "user": "oldsport@sample.com",
+            "content": "Your teams are doing incredible things!"
+          }
+        ],
+        "urls": [
+          {
+            "name": "Accessibility-screenreaders-faq",
+            "values": [
+              "http://go/screenreaders-faq"
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "name": "Status",
+            "values": [
+              "ReviewRequested"
+            ]
+          }
+        ],
+        "users": [
+          {
+            "name": "Approver(s)",
+            "values": [
+              "approver@chromium.org",
+              "approver-group@chromium.org"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Leadership",
+        "surveyTemplate": "Summarize this feature and how it impacts our users",
+        "survey": "Summarize this feature and how it impacts our users\nTLDR: ....",
+        "comments": [
+          {
+            "user": "tpm@sample.com",
+            "content": "Please take this seriously"
+          },
+          {
+            "user": "developer@sample.com",
+            "content": "Absolutely not."
+          }
+        ],
+        "urls": [],
+        "labels": [
+          {
+            "name": "Status",
+            "values": [
+              "NeedInfo"
+            ]
+          }
+        ],
+        "users": [
+          {
+            "name": "Approver(s)",
+            "values": [
+              "leadership@chromium.org"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "gateName": "Stable",
+    "milestone": "Target 66",
+    "approvals": [
+      {
+        "title": "Leadership",
+        "surveyTemplate": "Are there any significant changes since Stable(1%)?",
+        "survey": "Are there any significant changes since Stable(1%)?\nWho's to say",
+        "comments": [
+          {
+            "user": "tpm@sample.com",
+            "content": "Please take this seriously"
+          },
+          {
+            "user": "developer@sample.com",
+            "content": "Absolutely not."
+          }
+        ],
+        "urls": [],
+        "labels": [
+          {
+            "name": "Status",
+            "values": [
+              "NeedsReview"
+            ]
+          }
+        ],
+        "users": [
+          {
+            "name": "Approver(s)",
+            "values": [
+              "leadesrship@chromium.org"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
