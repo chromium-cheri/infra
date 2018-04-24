@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f91dc3d2_a432c072",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2018-04-24T19:55:06Z",
+      "side": 1,
+      "message": "This might be the first wheel with a period in its name. Let\u0027s keep an eye out for misbehaving generation.",
+      "revId": "4552758517c8a329babbfae369569343b437ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8c8ef8f_a181de0c",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1109829
+      },
+      "writtenOn": "2018-04-24T19:55:06Z",
+      "side": 1,
+      "message": "nit: this should be alphabetic. However, note that \"smmap2\" isn\u0027t. That\u0027s someone else\u0027s mistake - would you mind making \"smmap2\" and the to si* entries alphabetic? :)",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 0
+      },
+      "revId": "4552758517c8a329babbfae369569343b437ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
