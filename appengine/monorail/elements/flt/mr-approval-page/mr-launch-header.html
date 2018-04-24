@@ -1,0 +1,55 @@
+<link rel="import" href="../../../bower_components/polymer/polymer.html">
+
+<link rel="import" href="../../../bower_components/paper-dialog/paper-dialog.html">
+<link rel="import" href="../../../bower_components/iron-icons/iron-icons.html">
+<link rel="import" href="../../../bower_components/iron-icon/iron-icon.html">
+
+<dom-module id="mr-launch-header">
+  <template>
+    <style>
+      :host {
+        width: 100%;
+        margin-top: 0;
+        font-size: 110%;
+        background-color: hsl(227, 100%, 95%);
+        border-bottom: 1px solid hsl(227, 10%, 87%);
+        font-weight: normal;
+        padding: 0.25em 16px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      chops-button {
+        border: 1px solid hsl(227, 10%, 80%);
+        font-size: 85%;
+        color: hsl(227, 50%, 41%);
+        background: white;
+        border-radius: 8px;
+        box-sizing: border-box;
+        padding: 0.25em 16px;
+        margin: 0.25em 0;
+      }
+      chops-button iron-icon {
+        margin-right: 4px;
+      }
+      [icon="star"] {
+        --iron-icon-fill-color: hsl(227, 15%, 66%);
+      }
+    </style>
+    <div>
+      <iron-icon icon="star"></iron-icon> Issue [[id]]: [[summary]]
+    </div>
+    <chops-button on-click="editData">
+      <iron-icon icon="create"></iron-icon>
+      Edit
+    </chops-button>
+
+    <paper-dialog id="editDialog">
+      <h3>Edit general information here</h3>
+      <p>When the viewer has permission to edit information, the edit button will be shown</p>
+      <p>Without editing permission, users will only see the data w/out the edit button</p>
+    </paper-dialog>
+  </template>
+  <script src="./mr-launch-header.js"></script>
+</dom-module>

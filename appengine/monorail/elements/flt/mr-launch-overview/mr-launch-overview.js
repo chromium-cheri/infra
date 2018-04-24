@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * `<mr-launch-overview>` ....
+ * `<mr-launch-overview>`
  *
  * This is a shorthand view of the gates for a user to see a quick overview.
  *
@@ -18,12 +18,6 @@ class MrLaunchOverview extends Polymer.Element {
         value: [],
       },
     };
-  }
-
-  _handleGateFocus(e) {
-    let idx = e.target.getAttribute('value') * 1;
-    this.dispatchEvent(
-      new CustomEvent('gate-selected', {detail: {gateIndex: idx}}));
   }
 }
 customElements.define(MrLaunchOverview.is, MrLaunchOverview);
