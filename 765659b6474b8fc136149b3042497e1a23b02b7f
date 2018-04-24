@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e33c8d05_d4f89daa",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-24T23:09:39Z",
+      "side": 1,
+      "message": "This should be removed.  You won\u0027t see a speedup yet, because the config is always loaded in MonorailRequest.  I\u0027ll send you a separate CL to eliminate that.",
+      "revId": "765659b6474b8fc136149b3042497e1a23b02b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fb58f44_1870cf2c",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-24T23:09:39Z",
+      "side": 1,
+      "message": "Unused variable.  This should be removed.",
+      "revId": "765659b6474b8fc136149b3042497e1a23b02b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fe8966e_59bc17c7",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-24T23:09:39Z",
+      "side": 1,
+      "message": "DetermineWhichUserIDsAreGroups() returns a list, but then we keep checking for element membership.  So, we should make a set.",
+      "revId": "765659b6474b8fc136149b3042497e1a23b02b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8230b7c_3905d773",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-24T23:09:39Z",
+      "side": 1,
+      "message": "Another unused variable.  This should be removed.",
+      "revId": "765659b6474b8fc136149b3042497e1a23b02b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "360fc4de_d5c923c0",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-24T23:09:39Z",
+      "side": 1,
+      "message": "It would probably be faster to sort visible_member_email_list when that variable is created.  I believe that python sorting with no key\u003d specified is faster than sorting with a key\u003d function specified.",
+      "revId": "765659b6474b8fc136149b3042497e1a23b02b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
