@@ -16,6 +16,24 @@
       "revId": "3133d356153ece69a96f69f5049a35d2d8474f2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a44d013_675bdfa5",
+        "filename": "appengine/monorail/static/js/framework/framework-ajax.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-24T18:38:38Z",
+      "side": 1,
+      "message": "I didn\u0027t include a catch() here because I wanted to let the caller handle errors. Does that sound reasonable? \n\nThe call site of this function in this CL doesn\u0027t do error handling currently because I wanted any errors to be propagated up to the top level and alert us. Does that also sound reasonable?",
+      "parentUuid": "d4395809_c4b4c8c1",
+      "revId": "3133d356153ece69a96f69f5049a35d2d8474f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
