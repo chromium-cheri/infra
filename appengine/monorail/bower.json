@@ -1,6 +1,6 @@
 {
   "name": "monorail",
-   "version": "1.0.0",
+  "version": "1.0.0",
   "moduleType": [
     "es6"
   ],
@@ -24,12 +24,15 @@
     "iron-collapse": "PolymerElements/iron-collapse#^2.0.0",
     "iron-icons": "PolymerElements/iron-icons#^2.0.0",
     "webcomponentsjs": "webcomponents/webcomponentsjs#^1.0.1",
-    "web-animations-js": "web-animations/web-animations-js"
+    "web-animations-js": "web-animations/web-animations-js",
+    "moment": "^2.22.1",
+    "moment-timezone": "^0.5.16",
+    "iron-ajax": "^2.1.3"
   },
   "devDependencies": {
     "web-component-tester": "Polymer/web-component-tester#6.0.0"
   },
-   "resolutions": {
+  "resolutions": {
     "webcomponentsjs": "^v1.0.0"
   }
 }
