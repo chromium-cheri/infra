@@ -39,6 +39,48 @@
       "revId": "ac069deb69448086b77c9d7f92e6d8be7c67fbc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c07dc9d_fd84b30a",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-04-24T00:01:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5345ec0e_37b30058",
+      "revId": "ac069deb69448086b77c9d7f92e6d8be7c67fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77116cd8_32cc9265",
+        "filename": "appengine/cr-buildbucket/access/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002080
+      },
+      "writtenOn": "2018-04-24T00:01:05Z",
+      "side": 1,
+      "message": "I stared at that documentation for a long while before I came to the conclusion that this was allowed.  Then I looked at the code and realized you\u0027re right, this is not allowed.\n\nI\u0027m not a huge fan of python documentation :(",
+      "parentUuid": "62ecaa71_422a1e13",
+      "range": {
+        "startLine": 40,
+        "startChar": 55,
+        "endLine": 40,
+        "endChar": 70
+      },
+      "revId": "ac069deb69448086b77c9d7f92e6d8be7c67fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
