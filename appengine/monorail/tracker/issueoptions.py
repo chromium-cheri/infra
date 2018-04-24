@@ -3,7 +3,11 @@
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
 
-"""JSON feed for issue autocomplete options."""
+"""JSON feeds for issue autocomplete options.
+
+These are split into distinct endpoints to reduce the payload size
+for large projects.
+"""
 
 import logging
 from third_party import ezt
@@ -36,8 +40,8 @@ _EXAMPLE_ISSUE_RESTRICTIONS = [
     ]
 
 
-class IssueOptionsJSON(jsonfeed.JsonFeed):
-  """JSON data describing all issue statuses, labels, and members."""
+class IssueStatusLabelOptionsJSON(jsonfeed.JsonFeed):
+  """JSON data describing all issue statuses and labels."""
 
   def HandleRequest(self, mr):
     """Provide the UI with info used in auto-completion.
@@ -52,12 +56,6 @@ class IssueOptionsJSON(jsonfeed.JsonFeed):
     # the project changes, a new cached_content_timestamp is set and it will
     # cause new requests to use a new URL.
     self.SetCacheHeaders(self.response)
-
-    member_data = project_helpers.BuildProjectMembers(
-        mr.cnxn, mr.project, self.services.user)
-    owner_views = member_data['owners']
-    committer_views = member_data['committers']
-    contributor_views = member_data['contributors']
 
     config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
 
@@ -98,54 +96,6 @@ class IssueOptionsJSON(jsonfeed.JsonFeed):
              docstring=fdv.docstring)
         for fdv in field_def_views]
 
-    frequent_restrictions = _FREQUENT_ISSUE_RESTRICTIONS[:]
-    custom_permissions = permissions.GetCustomPermissions(mr.project)
-    if not custom_permissions:
-      frequent_restrictions.extend(
-          _EXAMPLE_ISSUE_RESTRICTIONS)
-
-    labels.extend(_BuildRestrictionChoices(
-        mr.project, frequent_restrictions,
-        permissions.STANDARD_ISSUE_PERMISSIONS))
-
-    group_ids = self.services.usergroup.DetermineWhichUserIDsAreGroups(
-        mr.cnxn, [mem.user_id for mem in member_data['all_members']])
-    logging.info('group_ids is %r', group_ids)
-
-    acexclusion_ids = self.services.project.GetProjectAutocompleteExclusion(
-        mr.cnxn, mr.project_id)
-
-    # TODO(jrobbins): Normally, users will be allowed view the members
-    # of any user group if the project From: email address is listed
-    # as a group member, as well as any group that they are personally
-    # members of.
-    member_ids, owner_ids = self.services.usergroup.LookupVisibleMembers(
-        mr.cnxn, group_ids, mr.perms, mr.auth.effective_ids, self.services)
-    indirect_ids = set()
-    for gid in group_ids:
-      indirect_ids.update(member_ids.get(gid, []))
-      indirect_ids.update(owner_ids.get(gid, []))
-    indirect_user_ids = list(indirect_ids)
-    indirect_member_views = framework_views.MakeAllUserViews(
-        mr.cnxn, self.services.user, indirect_user_ids).values()
-
-    visible_member_views = _FilterMemberData(
-        mr, owner_views, committer_views, contributor_views,
-        indirect_member_views)
-    # Filter out servbice accounts
-    visible_member_views = [m for m in visible_member_views
-                            if not framework_helpers.IsServiceAccount(m.email)
-                            and not m.user_id in acexclusion_ids]
-    visible_member_email_list = list({
-        uv.email for uv in visible_member_views})
-    user_indexes = {email: idx
-                    for idx, email in enumerate(visible_member_email_list)}
-    visible_members_dict = {}
-    for uv in visible_member_views:
-      visible_members_dict[uv.email] = uv.user_id
-    group_ids = self.services.usergroup.DetermineWhichUserIDsAreGroups(
-        mr.cnxn, visible_members_dict.values())
-
     for field_dict in fields:
       needed_perm = field_dict['needs_perm']
       if needed_perm:
@@ -164,16 +114,29 @@ class IssueOptionsJSON(jsonfeed.JsonFeed):
 
         field_dict['user_indexes'] = sorted(set(qualified_user_indexes))
 
+
+    frequent_restrictions = _FREQUENT_ISSUE_RESTRICTIONS[:]
+    custom_permissions = permissions.GetCustomPermissions(mr.project)
+    if not custom_permissions:
+      frequent_restrictions.extend(
+          _EXAMPLE_ISSUE_RESTRICTIONS)
+
+
+    frequent_restrictions = _FREQUENT_ISSUE_RESTRICTIONS[:]
+    custom_permissions = permissions.GetCustomPermissions(mr.project)
+    if not custom_permissions:
+      frequent_restrictions.extend(
+          _EXAMPLE_ISSUE_RESTRICTIONS)
+
+    labels.extend(_BuildRestrictionChoices(
+        mr.project, frequent_restrictions,
+        permissions.STANDARD_ISSUE_PERMISSIONS))
+
+    acexclusion_ids = self.services.project.GetProjectAutocompleteExclusion(
+        mr.cnxn, mr.project_id)
+
     excl_prefixes = [prefix.lower() for prefix in
                      config.exclusive_label_prefixes]
-    members_def_list = [dict(name=email, doc='')
-                        for email in visible_member_email_list]
-    members_def_list = sorted(
-        members_def_list, key=lambda md: md['name'])
-    for md in members_def_list:
-      md_id = visible_members_dict[md['name']]
-      if md_id in group_ids:
-        md['is_group'] = True
 
     hotlist_pbs = self.services.features.GetHotlistsByUserID(
         mr.cnxn, mr.auth.user_id)
@@ -205,9 +168,87 @@ class IssueOptionsJSON(jsonfeed.JsonFeed):
         'fields': fields,
         'excl_prefixes': excl_prefixes,
         'strict': ezt.boolean(config.restrict_to_known),
-        'members': members_def_list,
         'custom_permissions': custom_permissions,
         'hotlists': hotlists,
+        }
+
+
+class IssueMembersOptionsJSON(jsonfeed.JsonFeed):
+  """JSON data describing all issue member options."""
+
+  def HandleRequest(self, mr):
+    """Provide the UI with info used in auto-completion.
+
+    Args:
+      mr: common information parsed from the HTTP request.
+
+    Returns:
+      Results dictionary in JSON format
+    """
+    # Issue options data can be cached separately in each user's browser.  When
+    # the project changes, a new cached_content_timestamp is set and it will
+    # cause new requests to use a new URL.
+    self.SetCacheHeaders(self.response)
+
+    member_data = project_helpers.BuildProjectMembers(
+        mr.cnxn, mr.project, self.services.user)
+    owner_views = member_data['owners']
+    committer_views = member_data['committers']
+    contributor_views = member_data['contributors']
+
+    config = self.services.config.GetProjectConfig(mr.cnxn, mr.project_id)
+
+    group_ids = self.services.usergroup.DetermineWhichUserIDsAreGroups(
+        mr.cnxn, [mem.user_id for mem in member_data['all_members']])
+    logging.info('group_ids is %r', group_ids)
+
+    acexclusion_ids = self.services.project.GetProjectAutocompleteExclusion(
+        mr.cnxn, mr.project_id)
+
+    # TODO(jrobbins): Normally, users will be allowed view the members
+    # of any user group if the project From: email address is listed
+    # as a group member, as well as any group that they are personally
+    # members of.
+    member_ids, owner_ids = self.services.usergroup.LookupVisibleMembers(
+        mr.cnxn, group_ids, mr.perms, mr.auth.effective_ids, self.services)
+    indirect_ids = set()
+    for gid in group_ids:
+      indirect_ids.update(member_ids.get(gid, []))
+      indirect_ids.update(owner_ids.get(gid, []))
+    indirect_user_ids = list(indirect_ids)
+    indirect_member_views = framework_views.MakeAllUserViews(
+        mr.cnxn, self.services.user, indirect_user_ids).values()
+
+    visible_member_views = _FilterMemberData(
+        mr, owner_views, committer_views, contributor_views,
+        indirect_member_views)
+    # Filter out service accounts
+    visible_member_views = [m for m in visible_member_views
+                            if not framework_helpers.IsServiceAccount(m.email)
+                            and not m.user_id in acexclusion_ids]
+    visible_member_email_list = list({
+        uv.email for uv in visible_member_views})
+    user_indexes = {email: idx
+                    for idx, email in enumerate(visible_member_email_list)}
+    visible_members_dict = {}
+    for uv in visible_member_views:
+      visible_members_dict[uv.email] = uv.user_id
+    group_ids = self.services.usergroup.DetermineWhichUserIDsAreGroups(
+        mr.cnxn, visible_members_dict.values())
+
+    excl_prefixes = [prefix.lower() for prefix in
+                     config.exclusive_label_prefixes]
+    members_def_list = [dict(name=email, doc='')
+                        for email in visible_member_email_list]
+    members_def_list = sorted(
+        members_def_list, key=lambda md: md['name'])
+    for md in members_def_list:
+      md_id = visible_members_dict[md['name']]
+      if md_id in group_ids:
+        md['is_group'] = True
+
+    return {
+        'members': members_def_list,
         }
 
 
