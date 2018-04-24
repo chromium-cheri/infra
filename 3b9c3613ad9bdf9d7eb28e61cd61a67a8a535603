@@ -22,6 +22,30 @@
       "revId": "3b9c3613ad9bdf9d7eb28e61cd61a67a8a535603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f51ce1d9_9316f0e9",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-04-24T22:05:47Z",
+      "side": 1,
+      "message": "Fixed, I only care about manylinux.",
+      "parentUuid": "ca91d53e_40068201",
+      "range": {
+        "startLine": 339,
+        "startChar": 39,
+        "endLine": 339,
+        "endChar": 50
+      },
+      "revId": "3b9c3613ad9bdf9d7eb28e61cd61a67a8a535603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
