@@ -371,6 +371,24 @@
     },
     {
       "key": {
+        "uuid": "a9c79f03_f49ac7b6",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-24T00:21:54Z",
+      "side": 1,
+      "message": "I\u0027m not seeing the code change for this code review comment.",
+      "parentUuid": "cc31bf46_79a5161b",
+      "revId": "055f761bba057e875874b1aa083b7847ba7f5473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5c39584_aec3fa8a",
         "filename": "appengine/monorail/tracker/issueoptions.py",
         "patchSetId": 3
@@ -400,6 +418,24 @@
       "side": 1,
       "message": "It looks like both the list of members with groups and without groups are used on the front-end (tracker-ac.js:385-388). Can the CC or reporter of an issue be a group? If not, I can filter groups out on the back-end.\n\n\nMade a bug to audit how we do group membership: crbug.com/monorail/3732",
       "parentUuid": "b5c39584_aec3fa8a",
+      "revId": "055f761bba057e875874b1aa083b7847ba7f5473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c01bd51c_d25e21b0",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-24T00:21:54Z",
+      "side": 1,
+      "message": "You\u0027re right, groups can be CC\u0027d so we do need to include them and have the is_group field.",
+      "parentUuid": "ba061ad8_d912e293",
       "revId": "055f761bba057e875874b1aa083b7847ba7f5473",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
