@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5afe5cd4_19d137a1",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-24T21:39:48Z",
+      "side": 1,
+      "message": "are any of these project-specific, or do they apply to any users of FLT?",
+      "revId": "e674bc8cf301d3ce829d55556bcfcc06e591319e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "083dabd5_f2f36bd5",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-24T21:39:48Z",
+      "side": 1,
+      "message": "Is this comment complete?",
+      "revId": "e674bc8cf301d3ce829d55556bcfcc06e591319e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc277317_f6089b8d",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-launch-header.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-24T21:39:48Z",
+      "side": 1,
+      "message": "I doubt we accept credit card input for anything in monorail (yet ;).",
+      "revId": "e674bc8cf301d3ce829d55556bcfcc06e591319e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1202784e_76f1cb1a",
+        "filename": "appengine/monorail/elements/flt/mr-compact-comments/mr-compact-comments.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-24T21:39:48Z",
+      "side": 1,
+      "message": "C",
+      "revId": "e674bc8cf301d3ce829d55556bcfcc06e591319e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7854769_b5e2be15",
+        "filename": "appengine/monorail/elements/flt/mr-compact-comments/mr-compact-comments.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-24T21:39:48Z",
+      "side": 1,
+      "message": "does the :focus selector not work for this?",
+      "revId": "e674bc8cf301d3ce829d55556bcfcc06e591319e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cacf226a_54213bb4",
+        "filename": "appengine/monorail/elements/flt/mr-image-carousel/mr-image-carousel.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-24T21:39:48Z",
+      "side": 1,
+      "message": "Does the Carousel stuff need to be in this CL, or can it be reviewed separately?",
+      "revId": "e674bc8cf301d3ce829d55556bcfcc06e591319e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d58504a_b3c24d26",
+        "filename": "appengine/monorail/elements/flt/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-24T21:39:48Z",
+      "side": 1,
+      "message": "Same with \u003cmr-issue-details\u003e, can this go in a follow-up CL?",
+      "revId": "e674bc8cf301d3ce829d55556bcfcc06e591319e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
