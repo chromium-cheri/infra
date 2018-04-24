@@ -124,6 +124,16 @@ function CS_parseJSON(xhr) {
 }
 
 
+/**
+ * Promise-based version of CS_parseJSON using the fetch API.
+ */
+function CS_fetch(url) {
+  return fetch(url, {credentials: 'same-origin'})
+    .then((res) => res.text())
+    .then((rawResponse) => JSON.parse(rawResponse.substr(5)));
+}
+
+
 function isTokenExpired(opt_tokenExpiresSec) {
   var expiresSec = opt_tokenExpiresSec || CS_env.tokenExpiresSec;
   var tokenExpiresDate = new Date(expiresSec * 1000);
