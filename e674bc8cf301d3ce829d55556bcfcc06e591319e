@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bad65981_381757d7",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-24T22:31:41Z",
+      "side": 1,
+      "message": "FLT itself I believe is project specific, but it is true that these might change. These are taken from this design doc https://docs.google.com/document/d/1dAljGAViVYBnkaiqf2HoJ_aUbdqboGLX9wHMYwHn5RY/edit#heading\u003dh.wajnadj8x7x1 and I -believe- it\u0027s not in scope for this quarter to allow creating custom approval states, but when we do we\u0027d have to consider how custom states tie into these views. \n\n+ jojwang: Let me know if this sounds correct.",
+      "parentUuid": "5afe5cd4_19d137a1",
+      "revId": "e674bc8cf301d3ce829d55556bcfcc06e591319e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "083dabd5_f2f36bd5",
         "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "e674bc8cf301d3ce829d55556bcfcc06e591319e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28ee0303_675d0853",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-24T22:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "083dabd5_f2f36bd5",
+      "revId": "e674bc8cf301d3ce829d55556bcfcc06e591319e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e0712645_5bbf5f67",
+        "filename": "appengine/monorail/elements/flt/mr-approval-page/mr-launch-header.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-24T22:31:41Z",
+      "side": 1,
+      "message": "Haha, to be fair this would be the name of an issue related to Chromium, which does have credit card input related features.",
+      "parentUuid": "dc277317_f6089b8d",
+      "revId": "e674bc8cf301d3ce829d55556bcfcc06e591319e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1202784e_76f1cb1a",
         "filename": "appengine/monorail/elements/flt/mr-compact-comments/mr-compact-comments.js",
         "patchSetId": 7
@@ -67,6 +121,24 @@
       "revId": "e674bc8cf301d3ce829d55556bcfcc06e591319e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f2171d8_01c69e58",
+        "filename": "appengine/monorail/elements/flt/mr-compact-comments/mr-compact-comments.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-24T22:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1202784e_76f1cb1a",
+      "revId": "e674bc8cf301d3ce829d55556bcfcc06e591319e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "967b6f90_dda5bf76",
+        "filename": "appengine/monorail/elements/flt/mr-compact-comments/mr-compact-comments.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-24T22:31:41Z",
+      "side": 1,
+      "message": "Thanks! Yeah, I just literally forgot the :focus selector existed when I wrote this hahaha.",
+      "parentUuid": "b7854769_b5e2be15",
+      "revId": "e674bc8cf301d3ce829d55556bcfcc06e591319e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cacf226a_54213bb4",
         "filename": "appengine/monorail/elements/flt/mr-image-carousel/mr-image-carousel.js",
         "patchSetId": 7
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "92837a11_d853a8f8",
+        "filename": "appengine/monorail/elements/flt/mr-image-carousel/mr-image-carousel.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-24T22:31:41Z",
+      "side": 1,
+      "message": "Removed from this CL.",
+      "parentUuid": "cacf226a_54213bb4",
+      "revId": "e674bc8cf301d3ce829d55556bcfcc06e591319e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d58504a_b3c24d26",
         "filename": "appengine/monorail/elements/flt/mr-issue-details/mr-issue-details.js",
         "patchSetId": 7
@@ -118,6 +226,24 @@
       "revId": "e674bc8cf301d3ce829d55556bcfcc06e591319e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "391641ee_93e63529",
+        "filename": "appengine/monorail/elements/flt/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2018-04-24T22:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d58504a_b3c24d26",
+      "revId": "e674bc8cf301d3ce829d55556bcfcc06e591319e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
