@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b13ecf9_8d19f18e",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-24T19:33:02Z",
+      "side": 1,
+      "message": "If dimensions is unknown, we should never trigger the tryjob, because we don\u0027t know whether it is a Linux/Mac/Windows bot, etc.\n\nHowever, we need to figure out why it could be None, and fix that instead.",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 78
+      },
+      "revId": "b47fdd153152b148d6ffbd961c97c3ada7129b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
