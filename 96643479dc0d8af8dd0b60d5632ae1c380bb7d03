@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e59d3736_b12988ab",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-04-25T21:40:32Z",
+      "side": 1,
+      "message": "This is wrong. It is \u0027name\u0027 captured from the outter scope. So all pollProject() operations will end up using the name of the last project. \n\nYou need something like:\n\nfor name, pc :\u003d range projects {\n  name :\u003d name\n  ...\n}\n\nSee https://github.com/golang/go/wiki/CommonMistakes#using-goroutines-on-loop-iterator-variables or http://oyvindsk.com/writing/common-golang-mistakes-1\n\nDo you have a test for poll() that polls multiple projects?",
+      "range": {
+        "startLine": 96,
+        "startChar": 27,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "96643479dc0d8af8dd0b60d5632ae1c380bb7d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
