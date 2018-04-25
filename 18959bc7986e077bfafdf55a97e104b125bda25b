@@ -22,6 +22,30 @@
       "revId": "18959bc7986e077bfafdf55a97e104b125bda25b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4ad14cd_72e34605",
+        "filename": "recipes/recipes/recipe_roll_tryjob.expected/basic.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-25T00:54:46Z",
+      "side": 1,
+      "message": "apparently taht\u0027s behavior of json recipe module: https://cs.chromium.org/chromium/infra/recipes-py/recipe_modules/url/api.py?dr\u003dC\u0026l\u003d248",
+      "parentUuid": "35a0a05e_ff50eb6f",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 79
+      },
+      "revId": "18959bc7986e077bfafdf55a97e104b125bda25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
