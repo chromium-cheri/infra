@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5d87cbb4_b02ef9cc",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-25T00:05:28Z",
+      "side": 1,
+      "message": "This should still be removed here because it is not needed.  But, I\u0027m not going to send a CL to stop loading the config in MonorailRequest.  I tried that out just now and it got messy.  I think the problem is not that we load the config, but rather that the config is slow to load. Your other work on splitting the config will help with that.",
+      "parentUuid": "e33c8d05_d4f89daa",
+      "revId": "765659b6474b8fc136149b3042497e1a23b02b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1fb58f44_1870cf2c",
         "filename": "appengine/monorail/tracker/issueoptions.py",
         "patchSetId": 5
