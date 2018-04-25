@@ -34,6 +34,24 @@
       "revId": "dddc0b126e8f7178de2e5a6a1af48ab8cbee3d08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e39bc6dd_3a0d983b",
+        "filename": "go/src/infra/tricium/functions/copyright/copyright.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-25T23:51:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ca5567b0_ac6f9aa6",
+      "revId": "dddc0b126e8f7178de2e5a6a1af48ab8cbee3d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
