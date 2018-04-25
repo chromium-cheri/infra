@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2f97a61e_3156dd09",
+        "filename": "go/src/infra/tricium/appengine/common/config/provider.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-25T18:19:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37e2269c_e6668026",
+      "revId": "6873c45d4c531f8e9f38ec66c24aa39b39eed141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56627edf_08f2e0ec",
         "filename": "go/src/infra/tricium/appengine/common/config/provider.go",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "6873c45d4c531f8e9f38ec66c24aa39b39eed141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74cf7e7d_5b5d05c1",
+        "filename": "go/src/infra/tricium/appengine/common/config/provider.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-25T18:19:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56627edf_08f2e0ec",
+      "revId": "6873c45d4c531f8e9f38ec66c24aa39b39eed141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "35849da5_5e429673",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-25T18:19:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff0dbf7d_0c3ea539",
+      "revId": "6873c45d4c531f8e9f38ec66c24aa39b39eed141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2c48162_2c8c467a",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "6873c45d4c531f8e9f38ec66c24aa39b39eed141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9218858f_15d2f608",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-25T18:19:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2c48162_2c8c467a",
+      "revId": "6873c45d4c531f8e9f38ec66c24aa39b39eed141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
