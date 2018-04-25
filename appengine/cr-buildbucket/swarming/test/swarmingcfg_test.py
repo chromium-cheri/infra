@@ -786,6 +786,58 @@ class ProjectCfgTest(testing.AppengineTestCase):
           dimensions: "pool:mixed"
           auto_builder_dimension: YES
       ''')
+    # Clear default dimension in a single mixin.
+    test('''
+          builder_mixins {
+            name: "coreless"
+            dimensions: "cores:"
+          }
+          buckets {
+            name: "bucket"
+            swarming {
+              builder_defaults {
+                auto_builder_dimension: YES
+                dimensions: "cores:8"
+              }
+              builders {
+                name: "no-cores"
+                mixins: "coreless"
+              }
+            }
+          }
+      ''',
+      '''
+          name: "no-cores"
+          auto_builder_dimension: YES
+      ''')
+    # Clear default dimension in a nested mixin.
+    test('''
+          builder_mixins {
+            name: "mixme"
+          }
+          builder_mixins {
+            name: "coreless"
+            mixins: "mixme"
+            dimensions: "cores:"
+          }
+          buckets {
+            name: "bucket"
+            swarming {
+              builder_defaults {
+                auto_builder_dimension: YES
+                dimensions: "cores:8"
+              }
+              builders {
+                name: "no-cores"
+                mixins: "coreless"
+              }
+            }
+          }
+      ''',
+      '''
+          name: "no-cores"
+          auto_builder_dimension: YES
+      ''')
 
   def test_merge_toggle(self):
     unset = project_config_pb2.Builder()
