@@ -22,6 +22,30 @@
       "revId": "b47fdd153152b148d6ffbd961c97c3ada7129b27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a20952d5_2e5dfd3f",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-25T18:53:52Z",
+      "side": 1,
+      "message": "It makes sense that dimensions is None when the bot is not swarmbucket enabled.",
+      "parentUuid": "2b13ecf9_8d19f18e",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 78
+      },
+      "revId": "b47fdd153152b148d6ffbd961c97c3ada7129b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
