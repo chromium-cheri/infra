@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35a0a05e_ff50eb6f",
+        "filename": "recipes/recipes/recipe_roll_tryjob.expected/basic.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-25T00:52:29Z",
+      "side": 1,
+      "message": "it\u0027s actually not logged, see http://shortn/_Es3OsOq66N but for some reason url recipe module spits these into expectations.",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 79
+      },
+      "revId": "18959bc7986e077bfafdf55a97e104b125bda25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
