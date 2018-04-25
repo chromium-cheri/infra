@@ -22,6 +22,30 @@
       "revId": "af1d8e81f330f8122aa7b1e4f36fbbe03c8ea766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb2b95bd_67055819",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-25T01:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c72b4a4d_5af2b63c",
+      "range": {
+        "startLine": 82,
+        "startChar": 10,
+        "endLine": 82,
+        "endChar": 19
+      },
+      "revId": "af1d8e81f330f8122aa7b1e4f36fbbe03c8ea766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
