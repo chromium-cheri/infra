@@ -22,6 +22,30 @@
       "revId": "96643479dc0d8af8dd0b60d5632ae1c380bb7d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d66f5d73_3e35407c",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-25T21:41:44Z",
+      "side": 1,
+      "message": "Oh dang, you\u0027re right since it\u0027s a closure.\n\nReason #542 why I\u0027m not fan of closures.",
+      "parentUuid": "e59d3736_b12988ab",
+      "range": {
+        "startLine": 96,
+        "startChar": 27,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "96643479dc0d8af8dd0b60d5632ae1c380bb7d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
