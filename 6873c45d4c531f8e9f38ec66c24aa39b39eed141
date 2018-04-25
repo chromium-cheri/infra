@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37e2269c_e6668026",
+        "filename": "go/src/infra/tricium/appengine/common/config/provider.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-25T00:06:36Z",
+      "side": 1,
+      "message": "Can\u0027t you use `var meta []*config.Meta` and pass the pointer at line 75 instead? That would make the code more readable",
+      "revId": "6873c45d4c531f8e9f38ec66c24aa39b39eed141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56627edf_08f2e0ec",
+        "filename": "go/src/infra/tricium/appengine/common/config/provider.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-25T00:06:36Z",
+      "side": 1,
+      "message": "ret :\u003d make(map[string]*tricium.ProjectConfig, len(*configs))",
+      "revId": "6873c45d4c531f8e9f38ec66c24aa39b39eed141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff0dbf7d_0c3ea539",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-25T00:06:36Z",
+      "side": 1,
+      "message": "if gd :\u003d repo.GetGerritDetails(); gd !\u003d nil {",
+      "revId": "6873c45d4c531f8e9f38ec66c24aa39b39eed141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2c48162_2c8c467a",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-25T00:06:36Z",
+      "side": 1,
+      "message": "same",
+      "revId": "6873c45d4c531f8e9f38ec66c24aa39b39eed141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
