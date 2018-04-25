@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53065f5e_f03f6a26",
+        "filename": "go/src/infra/tricium/appengine/common/config/provider.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-25T21:15:58Z",
+      "side": 1,
+      "message": "I\u0027d prefer:\n\n  cs :\u003d config.Set(\"services/\" + serviceName(c))\n\nI feel it\u0027s an abuse of Sprintf.",
+      "revId": "2dfed89362153104e4c29bea183a3ab44731949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d862910e_86999092",
+        "filename": "go/src/infra/tricium/appengine/common/config/provider.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-25T21:15:58Z",
+      "side": 1,
+      "message": "I\u0027d maybe de-wrap a bit?",
+      "revId": "2dfed89362153104e4c29bea183a3ab44731949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd6c1be4_f45f539c",
+        "filename": "go/src/infra/tricium/appengine/common/config/provider.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-25T21:15:58Z",
+      "side": 1,
+      "message": "same",
+      "revId": "2dfed89362153104e4c29bea183a3ab44731949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b03f009_fbd455eb",
+        "filename": "go/src/infra/tricium/appengine/common/config/provider.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-04-25T21:15:58Z",
+      "side": 1,
+      "message": "same",
+      "revId": "2dfed89362153104e4c29bea183a3ab44731949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
