@@ -84,6 +84,24 @@ def CalculateDelaySecondsBetweenRetries(retries, manually_triggered):
     return delay_seconds
 
 
+def NormalizeTestName(test_name):
+  """Normalizes a test name.
+
+    Test names may come in with prefixes such as 'PRE_' which should be removed
+    before analysis.
+
+  Args:
+    test_name (str): The name of the test to normalize.
+
+  Returns:
+   (str): The normalized test name with prefixes removed.
+  """
+  if not test_name:
+    return test_name
+
+  return test_name.replace('PRE_', '')
+
+
 @ndb.transactional
 def ReportError(analysis_urlsafe_key):
   """Gets and sets an error for a MasterFlakeAnalysis."""

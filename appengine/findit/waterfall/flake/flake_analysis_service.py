@@ -12,6 +12,7 @@ from model.flake.flake_analysis_request import FlakeAnalysisRequest
 from waterfall.flake import initialize_flake_pipeline
 from waterfall.flake import step_mapper
 from waterfall.test_info import TestInfo
+from services.flake_failure import flake_analysis_util
 
 
 def _CheckFlakeSwarmedAndSupported(request):
@@ -96,8 +97,8 @@ def _MergeNewRequestIntoExistingOne(new_request, existing_request, rerun=False):
   supported_build_step = None
   if candidate_supported_steps:
     supported_build_step = candidate_supported_steps[0]
-    existing_request.swarmed = (existing_request.swarmed or
-                                supported_build_step.swarmed)
+    existing_request.swarmed = (
+        existing_request.swarmed or supported_build_step.swarmed)
     existing_request.supported = True
     need_updating = True
 
@@ -249,9 +250,11 @@ def ScheduleAnalysisForFlake(request,
   if version_number and build_step:
     # A new analysis is needed.
     logging.info('A new analysis is needed for: %s', build_step)
-    normalized_test = TestInfo(
-        build_step.wf_master_name, build_step.wf_builder_name,
-        build_step.wf_build_number, build_step.wf_step_name, request.name)
+    normalized_test_name = flake_analysis_util.NormalizeTestName(request.name)
+    normalized_test = TestInfo(build_step.wf_master_name,
+                               build_step.wf_builder_name,
+                               build_step.wf_build_number,
+                               build_step.wf_step_name, normalized_test_name)
     original_test = TestInfo(build_step.master_name, build_step.builder_name,
                              build_step.build_number, build_step.step_name,
                              request.name)
