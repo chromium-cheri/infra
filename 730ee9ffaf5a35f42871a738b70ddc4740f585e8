@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2ac9cb61_0dc09ceb",
+        "filename": "appengine/monorail/templates/tracker/template-detail-page.ezt",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-04-25T17:10:13Z",
+      "side": 1,
+      "message": "I\u0027m not sure how to do this w/out having some \u0027has_subfields\u0027 boolean passed from the servlet. Would that be a better way to do this?",
+      "parentUuid": "c706e05b_841048e8",
+      "revId": "730ee9ffaf5a35f42871a738b70ddc4740f585e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b04cfb08_5dd53426",
         "filename": "appengine/monorail/templates/tracker/template-detail-page.ezt",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "730ee9ffaf5a35f42871a738b70ddc4740f585e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84841acc_cd46bdd9",
+        "filename": "appengine/monorail/templates/tracker/template-detail-page.ezt",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-04-25T17:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b04cfb08_5dd53426",
+      "revId": "730ee9ffaf5a35f42871a738b70ddc4740f585e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
