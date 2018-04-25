@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "538c86e7_8afd1ce1",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-25T22:51:52Z",
+      "side": 1,
+      "message": "Hm, since GetFieldOptions needs a list of all members, would it be reasonable to move the field options into the IssueMembersOptionsJSON handler?",
+      "parentUuid": "a32d9ccd_a94915e6",
+      "revId": "0d6f30127ca0374a80f78b5e030acab0ce7cda05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d76e1618_441007e3",
         "filename": "appengine/monorail/tracker/issueoptions.py",
         "patchSetId": 8
