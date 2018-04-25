@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c706e05b_841048e8",
+        "filename": "appengine/monorail/templates/tracker/template-detail-page.ezt",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-25T16:26:13Z",
+      "side": 1,
+      "message": "Why generate this #subfield-row div at all if there are no subfields?",
+      "revId": "730ee9ffaf5a35f42871a738b70ddc4740f585e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b04cfb08_5dd53426",
+        "filename": "appengine/monorail/templates/tracker/template-detail-page.ezt",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-25T16:26:13Z",
+      "side": 1,
+      "message": "rm",
+      "revId": "730ee9ffaf5a35f42871a738b70ddc4740f585e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
