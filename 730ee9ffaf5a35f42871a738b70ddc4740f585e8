@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "2e831e0f_6cf59e43",
+        "filename": "appengine/monorail/templates/tracker/template-detail-page.ezt",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2018-04-25T17:15:08Z",
+      "side": 1,
+      "message": "Would that be such a terrible solution? ezt isn\u0027t the easiest language to work with, so I try to do as much work as I can outside of it.\n\nThis is fine in that it works, but it would make the page noisier than it needs to be if there aren\u0027t any approval subfields. Your call.",
+      "parentUuid": "2ac9cb61_0dc09ceb",
+      "revId": "730ee9ffaf5a35f42871a738b70ddc4740f585e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b04cfb08_5dd53426",
         "filename": "appengine/monorail/templates/tracker/template-detail-page.ezt",
         "patchSetId": 7
