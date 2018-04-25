@@ -46,6 +46,30 @@
       "revId": "b47fdd153152b148d6ffbd961c97c3ada7129b27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40b8308b_4bb0abff",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-25T19:54:11Z",
+      "side": 1,
+      "message": "Could we add comments to explain here?\n\nOnce all remaining builders are migrated over to Luci, we should have an assertion here to prevent None or empty dimensions.",
+      "parentUuid": "a20952d5_2e5dfd3f",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 78
+      },
+      "revId": "b47fdd153152b148d6ffbd961c97c3ada7129b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
