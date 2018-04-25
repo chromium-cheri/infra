@@ -42,7 +42,7 @@ LOGO_THUMB_HEIGHT = 30
 MAX_ATTACH_SIZE_TO_COPY = 10 * 1024 * 1024  # 10 MB
 # GCS signatures are valid for one hour by default, but cache them for
 # 50 minutes just to be on the safe side.
-GCS_SIG_TTL = 60 * 50
+GCS_SIG_TTL = 60 * 5
 
 
 def _Now():
