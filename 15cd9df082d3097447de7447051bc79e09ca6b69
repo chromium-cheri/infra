@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4e44cef_eea7d431",
+        "filename": "appengine/cr-buildbucket/swarming/test/swarmingcfg_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1116444
+      },
+      "writtenOn": "2018-04-25T01:21:59Z",
+      "side": 1,
+      "message": "Adding dimensions: \"cores:\" directly in the builder correctly clears the dimension though. So it\u0027s something to do with the order of nested mixins.",
+      "revId": "15cd9df082d3097447de7447051bc79e09ca6b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
