@@ -94,6 +94,30 @@
       "revId": "b47fdd153152b148d6ffbd961c97c3ada7129b27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ce201d7_17d1a434",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-25T20:34:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bef309d0_ca93725b",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 78
+      },
+      "revId": "b47fdd153152b148d6ffbd961c97c3ada7129b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
