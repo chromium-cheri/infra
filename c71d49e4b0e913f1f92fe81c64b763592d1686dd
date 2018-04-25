@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6107936f_704fcc9d",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-25T00:26:57Z",
+      "side": 1,
+      "message": "i believe i\u0027ve added it on Sunday/Monday. But you target more platforms, so remove my entry.",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "c71d49e4b0e913f1f92fe81c64b763592d1686dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a58cb6_9d60a0c2",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-04-25T00:26:57Z",
+      "side": 1,
+      "message": "please remove this one.",
+      "revId": "c71d49e4b0e913f1f92fe81c64b763592d1686dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
