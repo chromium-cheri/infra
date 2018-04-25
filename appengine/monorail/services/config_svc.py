@@ -546,6 +546,237 @@ class ConfigTwoLevelCache(caches.AbstractTwoLevelCache):
     return retrieved_dict
 
 
+class TemplateTwoLevelCache(caches.AbstractTwoLevelCache):
+  """Class to manage RAM and memcache for ProjectTemplateSet PBs."""
+
+  def __init__(self, cache_manager):
+    super(TemplateTwoLevelCache, self).__init__(
+        cache_manager, 'project', 'templates:', tracker_pb2.ProjectTemplateSet)
+
+  def _UnpackTemplate(self, template_row):
+    """Partially construct a template object using info from a DB row."""
+    (template_id, project_id, name, content, summary,
+     summary_must_be_edited, owner_id, status,
+     members_only, owner_defaults_to_member, component_required) = template_row
+    template = tracker_pb2.TemplateDef()
+    template.template_id = template_id
+    template.name = name
+    template.content = content
+    template.summary = summary
+    template.summary_must_be_edited = bool(
+        summary_must_be_edited)
+    template.owner_id = owner_id or 0
+    template.status = status
+    template.members_only = bool(members_only)
+    template.owner_defaults_to_member = bool(owner_defaults_to_member)
+    template.component_required = bool(component_required)
+
+    return template, project_id
+
+  def _DeserializeIssueConfigs(
+      self, config_rows, template_rows, template2label_rows,
+      template2component_rows, template2admin_rows, template2fieldvalue_rows,
+      template2phase_rows, template2approvalvalue_rows,
+      statusdef_rows, labeldef_rows, fielddef_rows, fielddef2admin_rows,
+      componentdef_rows, component2admin_rows, component2cc_rows,
+      component2label_rows, approvaldef2approver_rows, approvaldef2survey_rows):
+    """Convert the given row tuples into a dict of ProjectIssueConfig PBs."""
+    result_dict = {}
+    template_dict = {}
+    fielddef_dict = {}
+    approvaldef_dict = {}
+
+    for config_row in config_rows:
+      config = self._UnpackProjectIssueConfig(config_row)
+      result_dict[config.project_id] = config
+
+    for template_row in template_rows:
+      template, project_id = self._UnpackTemplate(template_row)
+      if project_id in result_dict:
+        result_dict[project_id].templates.append(template)
+        template_dict[template.template_id] = template
+
+    for template2label_row in template2label_rows:
+      template_id, label = template2label_row
+      template = template_dict.get(template_id)
+      if template:
+        template.labels.append(label)
+
+    for template2component_row in template2component_rows:
+      template_id, component_id = template2component_row
+      template = template_dict.get(template_id)
+      if template:
+        template.component_ids.append(component_id)
+
+    for template2admin_row in template2admin_rows:
+      template_id, admin_id = template2admin_row
+      template = template_dict.get(template_id)
+      if template:
+        template.admin_ids.append(admin_id)
+
+    for fv_row in template2fieldvalue_rows:
+      (template_id, field_id, int_value, str_value, user_id,
+       date_value, url_value) = fv_row
+      fv = tracker_bizobj.MakeFieldValue(
+          field_id, int_value, str_value, user_id, date_value, url_value, False)
+      template = template_dict.get(template_id)
+      if template:
+        template.field_values.append(fv)
+
+    # TODO(jojwang): monorail:3241, deserialize approvals w/out phases
+    phase_to_av_dict = collections.defaultdict(list)
+    for av_row in template2approvalvalue_rows:
+      (approval_id, _template_id, phase_id, status) = av_row
+      approval_value = tracker_pb2.ApprovalValue(
+          approval_id=approval_id,
+          status=tracker_pb2.ApprovalStatus(status.upper()))
+      phase_to_av_dict[phase_id].append(approval_value)
+
+    for phase_row in template2phase_rows:
+      (phase_id, template_id, name, rank) = phase_row
+      phase = tracker_pb2.Phase(
+          phase_id=phase_id, name=name, rank=rank)
+      phase.approval_values = phase_to_av_dict[phase_id]
+      template = template_dict.get(template_id)
+      if template:
+        template.phases.append(phase)
+
+    for statusdef_row in statusdef_rows:
+      (_, project_id, _rank, status,
+       means_open, docstring, deprecated) = statusdef_row
+      if project_id in result_dict:
+        wks = tracker_pb2.StatusDef(
+            status=status, means_open=bool(means_open),
+            status_docstring=docstring or '', deprecated=bool(deprecated))
+        result_dict[project_id].well_known_statuses.append(wks)
+
+    for labeldef_row in labeldef_rows:
+      _, project_id, _rank, label, docstring, deprecated = labeldef_row
+      if project_id in result_dict:
+        wkl = tracker_pb2.LabelDef(
+            label=label, label_docstring=docstring or '',
+            deprecated=bool(deprecated))
+        result_dict[project_id].well_known_labels.append(wkl)
+
+    for approver_row in approvaldef2approver_rows:
+      approval_id, approver_id, project_id = approver_row
+      if project_id in result_dict:
+        approval_def = approvaldef_dict.get(approval_id)
+        if approval_def is None:
+          approval_def = tracker_pb2.ApprovalDef(
+              approval_id=approval_id)
+          result_dict[project_id].approval_defs.append(approval_def)
+          approvaldef_dict[approval_id] = approval_def
+        approval_def.approver_ids.append(approver_id)
+
+    for survey_row in approvaldef2survey_rows:
+      approval_id, survey, project_id = survey_row
+      if project_id in result_dict:
+        approval_def = approvaldef_dict.get(approval_id)
+        if approval_def is None:
+          approval_def = tracker_pb2.ApprovalDef(
+              approval_id=approval_id)
+          result_dict[project_id].approval_defs.append(approval_def)
+          approvaldef_dict[approval_id] = approval_def
+        approval_def.survey = survey
+
+    for fd_row in fielddef_rows:
+      fd = self._UnpackFieldDef(fd_row)
+      result_dict[fd.project_id].field_defs.append(fd)
+      fielddef_dict[fd.field_id] = fd
+
+    for fd2admin_row in fielddef2admin_rows:
+      field_id, admin_id = fd2admin_row
+      fd = fielddef_dict.get(field_id)
+      if fd:
+        fd.admin_ids.append(admin_id)
+
+    for cd_row in componentdef_rows:
+      cd = self._UnpackComponentDef(
+          cd_row, component2admin_rows, component2cc_rows, component2label_rows)
+      result_dict[cd.project_id].component_defs.append(cd)
+
+    return result_dict
+
+  def _FetchConfigs(self, cnxn, project_ids):
+    """On RAM and memcache miss, hit the database."""
+    config_rows = self.config_service.projectissueconfig_tbl.Select(
+        cnxn, cols=PROJECTISSUECONFIG_COLS, project_id=project_ids)
+
+    template_rows = self.config_service.template_tbl.Select(
+        cnxn, cols=TEMPLATE_COLS, project_id=project_ids,
+        order_by=[('name', [])])
+    template_ids = [row[0] for row in template_rows]
+    template2label_rows = self.config_service.template2label_tbl.Select(
+        cnxn, cols=TEMPLATE2LABEL_COLS, template_id=template_ids)
+    template2component_rows = self.config_service.template2component_tbl.Select(
+        cnxn, cols=TEMPLATE2COMPONENT_COLS, template_id=template_ids)
+    template2admin_rows = self.config_service.template2admin_tbl.Select(
+        cnxn, cols=TEMPLATE2ADMIN_COLS, template_id=template_ids)
+    template2fv_rows = self.config_service.template2fieldvalue_tbl.Select(
+        cnxn, cols=TEMPLATE2FIELDVALUE_COLS, template_id=template_ids)
+    logging.info('t2fv is %r', template2fv_rows)
+    template2phase_rows = self.config_service.template2phase_tbl.Select(
+        cnxn, cols=TEMPLATE2PHASE_COLS, template_id=template_ids)
+    template2av_rows = self.config_service.template2approvalvalue_tbl.Select(
+        cnxn, cols=TEMPLATE2APPROVALVALUE_COLS, template_id=template_ids)
+
+    statusdef_rows = self.config_service.statusdef_tbl.Select(
+        cnxn, cols=STATUSDEF_COLS, project_id=project_ids,
+        where=[('rank IS NOT NULL', [])], order_by=[('rank', [])])
+
+    labeldef_rows = self.config_service.labeldef_tbl.Select(
+        cnxn, cols=LABELDEF_COLS, project_id=project_ids,
+        where=[('rank IS NOT NULL', [])], order_by=[('rank', [])])
+
+    approver_rows = self.config_service.approvaldef2approver_tbl.Select(
+        cnxn, cols=APPROVALDEF2APPROVER_COLS, project_id=project_ids)
+    survey_rows = self.config_service.approvaldef2survey_tbl.Select(
+        cnxn, cols=APPROVALDEF2SURVEY_COLS, project_id=project_ids)
+
+    # TODO(jrobbins): For now, sort by field name, but someday allow admins
+    # to adjust the rank to group and order field definitions logically.
+    fielddef_rows = self.config_service.fielddef_tbl.Select(
+        cnxn, cols=FIELDDEF_COLS, project_id=project_ids,
+        order_by=[('field_name', [])])
+    field_ids = [row[0] for row in fielddef_rows]
+    fielddef2admin_rows = self.config_service.fielddef2admin_tbl.Select(
+        cnxn, cols=FIELDDEF2ADMIN_COLS, field_id=field_ids)
+
+    componentdef_rows = self.config_service.componentdef_tbl.Select(
+        cnxn, cols=COMPONENTDEF_COLS, project_id=project_ids,
+        is_deleted=False, order_by=[('LOWER(path)', [])])
+    component_ids = [cd_row[0] for cd_row in componentdef_rows]
+    component2admin_rows = self.config_service.component2admin_tbl.Select(
+        cnxn, cols=COMPONENT2ADMIN_COLS, component_id=component_ids)
+    component2cc_rows = self.config_service.component2cc_tbl.Select(
+        cnxn, cols=COMPONENT2CC_COLS, component_id=component_ids)
+    component2label_rows = self.config_service.component2label_tbl.Select(
+        cnxn, cols=COMPONENT2LABEL_COLS, component_id=component_ids)
+
+    retrieved_dict = self._DeserializeIssueConfigs(
+        config_rows, template_rows, template2label_rows,
+        template2component_rows, template2admin_rows,
+        template2fv_rows, template2phase_rows, template2av_rows,
+        statusdef_rows, labeldef_rows, fielddef_rows, fielddef2admin_rows,
+        componentdef_rows, component2admin_rows, component2cc_rows,
+        component2label_rows, approver_rows, survey_rows)
+    return retrieved_dict
+
+  def FetchItems(self, cnxn, keys):
+    """On RAM and memcache miss, hit the database."""
+    retrieved_dict = self._FetchConfigs(cnxn, keys)
+
+    # Any projects which don't have stored configs should use a default
+    # config instead.
+    for project_id in keys:
+      if project_id not in retrieved_dict:
+        config = tracker_bizobj.MakeDefaultProjectIssueConfig(project_id)
+        retrieved_dict[project_id] = config
+
+    return retrieved_dict
+
+
 class ConfigService(object):
   """The persistence layer for Monorail's issue tracker configuration data."""
 
@@ -582,6 +813,7 @@ class ConfigService(object):
         APPROVALDEF2SURVEY_TABLE_NAME)
 
     self.config_2lc = ConfigTwoLevelCache(cache_manager, self)
+    self.template_2lc = TemplateTwoLevelCache(cache_manager, self)
     self.label_row_2lc = LabelRowTwoLevelCache(cache_manager, self)
     self.label_cache = caches.RamCache(cache_manager, 'project')
     self.status_row_2lc = StatusRowTwoLevelCache(cache_manager, self)
@@ -1627,6 +1859,7 @@ class ConfigService(object):
             commit=False)
 
     cnxn.Commit()
+    # TODO(CL): Remove this
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
     self.InvalidateMemcacheForEntireProject(project_id)
     return template_id
@@ -1726,6 +1959,7 @@ class ConfigService(object):
              for av in phase.approval_values], commit=False)
 
     cnxn.Commit()
+    # TODO(CL): Remove this
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
     self.InvalidateMemcacheForEntireProject(project_id)
 
@@ -1746,6 +1980,7 @@ class ConfigService(object):
     self.template_tbl.Delete(cnxn, id=template_id, commit=False)
 
     cnxn.Commit()
+    # TODO(CL): Remove this
     self.config_2lc.InvalidateKeys(cnxn, [project_id])
     self.InvalidateMemcacheForEntireProject(project_id)
 
