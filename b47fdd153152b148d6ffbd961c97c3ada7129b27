@@ -70,6 +70,30 @@
       "revId": "b47fdd153152b148d6ffbd961c97c3ada7129b27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bef309d0_ca93725b",
+        "filename": "appengine/findit/services/flake_failure/flake_try_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-25T20:08:11Z",
+      "side": 1,
+      "message": "I have updated crbug.com/787096 to track changes to be done after luci migration is complete.",
+      "parentUuid": "40b8308b_4bb0abff",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 78
+      },
+      "revId": "b47fdd153152b148d6ffbd961c97c3ada7129b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
