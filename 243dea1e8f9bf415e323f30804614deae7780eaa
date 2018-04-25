@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa27dc4a_024d5c89",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-25T01:51:31Z",
+      "side": 1,
+      "message": "These three statements occur twice in a row.  Also, unless there is a reason to move them down, it would be better to keep them above the field_dict code to keep this diff simpler for this code review and in case we need to understand this CL again in the future.\n\nStyle: don\u0027t use more than one blank line inside the body of a function.",
+      "revId": "243dea1e8f9bf415e323f30804614deae7780eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9bd4cd7_38784a8d",
+        "filename": "appengine/monorail/tracker/issueoptions.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-25T01:51:31Z",
+      "side": 1,
+      "message": "It would be more efficient to use sorted() with a set rather than constructing an unsorted list first.",
+      "revId": "243dea1e8f9bf415e323f30804614deae7780eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
