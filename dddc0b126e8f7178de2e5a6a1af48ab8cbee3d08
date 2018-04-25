@@ -16,6 +16,24 @@
       "revId": "dddc0b126e8f7178de2e5a6a1af48ab8cbee3d08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca5567b0_ac6f9aa6",
+        "filename": "go/src/infra/tricium/functions/copyright/copyright.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2018-04-25T23:40:48Z",
+      "side": 1,
+      "message": "What do you mean? It will be on the shebang -- my thought was that it should be on the first char in the file, so that it can be filtered out if the patch doesn\u0027t change the top, but also so that it\u0027s almost file-level.",
+      "parentUuid": "389d0442_36c26868",
+      "revId": "dddc0b126e8f7178de2e5a6a1af48ab8cbee3d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
