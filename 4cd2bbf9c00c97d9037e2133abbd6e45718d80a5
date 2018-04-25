@@ -497,6 +497,30 @@
     },
     {
       "key": {
+        "uuid": "574214ad_93b260d9",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-25T23:02:35Z",
+      "side": 1,
+      "message": "But why we put the test location file into the log here? Since this is not really the stdout/stderr of the test, should it be empty or None instead?",
+      "parentUuid": "db3dff19_45ede909",
+      "range": {
+        "startLine": 121,
+        "startChar": 10,
+        "endLine": 123,
+        "endChar": 69
+      },
+      "revId": "4cd2bbf9c00c97d9037e2133abbd6e45718d80a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f129ecca_35d96112",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 8
@@ -579,6 +603,30 @@
       "side": 1,
       "message": "I\u0027m working out this out in blinkpy (webkitpy). There is only one \u0027is_unexpected\u0027 for each test, so I\u0027ll set it to true when any of the repeated runs is unexpected, which is consistent with the current behaviour in automatic retry. For example: a test is expected to pass, but it only passes after two failed retries (i.e. FAIL FAIL PASS); \u0027is_unexpected\u0027 is true in this case (and we call this \"unexpected flake\"; the step shows a warning but doesn\u0027t fail).",
       "parentUuid": "6fcec4d6_2576c831",
+      "range": {
+        "startLine": 153,
+        "startChar": 59,
+        "endLine": 153,
+        "endChar": 72
+      },
+      "revId": "4cd2bbf9c00c97d9037e2133abbd6e45718d80a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a50cd40b_cd46d274",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-25T23:02:35Z",
+      "side": 1,
+      "message": "This comment is not addressed yet. If the code works as intended, please add comment to the code to explain it.",
+      "parentUuid": "a0197c35_874c229a",
       "range": {
         "startLine": 153,
         "startChar": 59,
@@ -1011,6 +1059,30 @@
       "revId": "4cd2bbf9c00c97d9037e2133abbd6e45718d80a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae35c78d_349a3a63",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-25T23:02:35Z",
+      "side": 1,
+      "message": "if that is the case, why not use an `or` to make it more clear?",
+      "parentUuid": "ea84840b_c360e37e",
+      "range": {
+        "startLine": 365,
+        "startChar": 37,
+        "endLine": 365,
+        "endChar": 75
+      },
+      "revId": "4cd2bbf9c00c97d9037e2133abbd6e45718d80a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
