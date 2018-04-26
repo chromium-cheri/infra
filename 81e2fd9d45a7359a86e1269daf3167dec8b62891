@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecaf2dad_cf601dde",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-26T22:47:24Z",
+      "side": 1,
+      "message": "return",
+      "range": {
+        "startLine": 175,
+        "startChar": 6,
+        "endLine": 175,
+        "endChar": 20
+      },
+      "revId": "81e2fd9d45a7359a86e1269daf3167dec8b62891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7596f62_40ef9811",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-26T22:47:24Z",
+      "side": 1,
+      "message": "return",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 18
+      },
+      "revId": "81e2fd9d45a7359a86e1269daf3167dec8b62891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48383ca8_176c80c9",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-26T22:47:24Z",
+      "side": 1,
+      "message": "return",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 20
+      },
+      "revId": "81e2fd9d45a7359a86e1269daf3167dec8b62891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bba2fd61_3d5d30c1",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-26T22:47:24Z",
+      "side": 1,
+      "message": "this doesn\u0027t look right. We are stopping the loop even thought there may be log_location later in the loop.\n\ni think we need to split the loop into two",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "81e2fd9d45a7359a86e1269daf3167dec8b62891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97c7c492_6dd0d3ce",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-26T22:47:24Z",
+      "side": 1,
+      "message": "unnecessary",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "81e2fd9d45a7359a86e1269daf3167dec8b62891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
