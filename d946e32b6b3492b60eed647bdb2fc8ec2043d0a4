@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f6d2516_988e1082",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-26T23:18:46Z",
+      "side": 1,
+      "message": "unused",
+      "revId": "d946e32b6b3492b60eed647bdb2fc8ec2043d0a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6b0e6e3_82575e2c",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-04-26T23:18:46Z",
+      "side": 1,
+      "message": "i don\u0027t have enough context for this, but is that OK that we silently ignore the returned error?",
+      "revId": "d946e32b6b3492b60eed647bdb2fc8ec2043d0a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
