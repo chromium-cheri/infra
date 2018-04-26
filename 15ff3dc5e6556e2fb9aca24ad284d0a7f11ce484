@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e9da10f6_85eea5cb",
+        "filename": "appengine/findit/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-26T20:59:12Z",
+      "side": 1,
+      "message": "Mind updating the comment here? And should it be third_party/node_modules instead?",
+      "parentUuid": "db9cedc7_fb78a245",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 12
+      },
+      "revId": "15ff3dc5e6556e2fb9aca24ad284d0a7f11ce484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e2eee63_604e54b2",
         "filename": "appengine/findit/third_party/bower_components",
         "patchSetId": 3
@@ -92,6 +116,30 @@
       "revId": "15ff3dc5e6556e2fb9aca24ad284d0a7f11ce484",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "655f5ed6_26d0a396",
+        "filename": "appengine/findit/third_party/bower_components",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-26T20:59:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e2eee63_604e54b2",
+      "range": {
+        "startLine": 1,
+        "startChar": 30,
+        "endLine": 1,
+        "endChar": 43
+      },
+      "revId": "15ff3dc5e6556e2fb9aca24ad284d0a7f11ce484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -130,6 +178,30 @@
       "side": 1,
       "message": "\"email\u0027 property is declared as undefined by default, and !email fails since undefined is not same as null. In this element property observers are getting called before the element is ready,",
       "parentUuid": "aa8fb98f_15012c34",
+      "range": {
+        "startLine": 68,
+        "startChar": 10,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "15ff3dc5e6556e2fb9aca24ad284d0a7f11ce484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d9b31b2_21c3a074",
+        "filename": "appengine/findit/ui/elements/auth-login.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-26T20:59:12Z",
+      "side": 1,
+      "message": "Mind adding a comment to explain this one?",
+      "parentUuid": "8cf33619_11b84923",
       "range": {
         "startLine": 68,
         "startChar": 10,
