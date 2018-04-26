@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d1ee3b1_e112cf65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2018-04-26T21:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae21cfd3_5cba5afb",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "15ff3dc5e6556e2fb9aca24ad284d0a7f11ce484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d68582e5_e0241de2",
         "filename": "appengine/findit/.gitignore",
         "patchSetId": 3
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Mind updating the comment here? And should it be third_party/node_modules instead?",
       "parentUuid": "db9cedc7_fb78a245",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 12
+      },
+      "revId": "15ff3dc5e6556e2fb9aca24ad284d0a7f11ce484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1226c26a_0963110e",
+        "filename": "appengine/findit/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2018-04-26T21:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9da10f6_85eea5cb",
       "range": {
         "startLine": 8,
         "startChar": 0,
@@ -211,6 +259,30 @@
       "revId": "15ff3dc5e6556e2fb9aca24ad284d0a7f11ce484",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3809033e_9ad8b5b2",
+        "filename": "appengine/findit/ui/elements/auth-login.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2018-04-26T21:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d9b31b2_21c3a074",
+      "range": {
+        "startLine": 68,
+        "startChar": 10,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "15ff3dc5e6556e2fb9aca24ad284d0a7f11ce484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
