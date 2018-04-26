@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "db9cedc7_fb78a245",
+        "filename": "appengine/findit/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2018-04-26T20:41:54Z",
+      "side": 1,
+      "message": "Changes to node_modules, in third_party.",
+      "parentUuid": "d68582e5_e0241de2",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 12
+      },
+      "revId": "15ff3dc5e6556e2fb9aca24ad284d0a7f11ce484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e2eee63_604e54b2",
         "filename": "appengine/findit/third_party/bower_components",
         "patchSetId": 3
@@ -82,6 +106,30 @@
       "writtenOn": "2018-04-26T19:06:23Z",
       "side": 1,
       "message": "What scenario it could be? If no email is available, it means the user doesn\u0027t log in yet. In such case, should we remind the user to login first before trying to type in info to trigger an analysis?",
+      "range": {
+        "startLine": 68,
+        "startChar": 10,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "15ff3dc5e6556e2fb9aca24ad284d0a7f11ce484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cf33619_11b84923",
+        "filename": "appengine/findit/ui/elements/auth-login.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2018-04-26T20:41:54Z",
+      "side": 1,
+      "message": "\"email\u0027 property is declared as undefined by default, and !email fails since undefined is not same as null. In this element property observers are getting called before the element is ready,",
+      "parentUuid": "aa8fb98f_15012c34",
       "range": {
         "startLine": 68,
         "startChar": 10,
