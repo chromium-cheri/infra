@@ -1,0 +1,29 @@
+<link rel="import" href="../../bower_components/polymer/polymer.html">
+<link rel="import" href="../../bower_components/chopsui/chops-header.html">
+<link rel="import" href="../../bower_components/chopsui/chops-button.html">
+<link rel="import" href="../../bower_components/chopsui/chops-user-input.html">
+<link rel="import" href="redux-mixin.html">
+
+<dom-module id="redux-example-app">
+  <template>
+    <chops-header></chops-header>
+    <h1>[[title]]</h1>
+    Message: [[message.message]]
+    <div hidden$="[[!message.isRequestingMessage]]">Requesting message...</div>
+    <div hidden$="[[!message.errorMessage]]">[[message.errorMessage]]</div>
+    <div>
+      <chops-button on-click="_buttonClicked">Click me</chops-button>
+    </div>
+    <div>
+      <chops-button on-click="_asyncButtonClicked">Click me for an async dispatch</chops-button>
+    </div>
+     <div>
+      <chops-button on-click="_asyncWithErrorButtonClicked">Click me for an async dispatch with error</chops-button>
+    </div>
+    <div>
+      <chops-user-input suggestions="[[userSelection.suggestedUsers]]" selected-users="[[userSelection.selectedUsers]]" 
+          on-selected-users-changed="_selectUsers" multiple></chops-user-input>
+    </div>
+  </template>
+  <script src="./redux-example-app.js"></script>
+ </dom-module>
