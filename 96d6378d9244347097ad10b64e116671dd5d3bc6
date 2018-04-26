@@ -22,6 +22,30 @@
       "revId": "96d6378d9244347097ad10b64e116671dd5d3bc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7615b630_93a25160",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-26T23:53:15Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d3b5fc49_1f64b58a",
+      "range": {
+        "startLine": 214,
+        "startChar": 9,
+        "endLine": 214,
+        "endChar": 38
+      },
+      "revId": "96d6378d9244347097ad10b64e116671dd5d3bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
