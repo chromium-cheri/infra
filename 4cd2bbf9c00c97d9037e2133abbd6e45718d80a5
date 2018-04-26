@@ -639,6 +639,30 @@
     },
     {
       "key": {
+        "uuid": "48f8e903_1552886c",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-04-26T01:03:15Z",
+      "side": 1,
+      "message": "Sorry I just realized I was wrong when refactoring the related code in blinkpy. That piece of legacy code is a bit hard to understand...\n\nSo currently, is_unexpected is set to true when *none* of the results is expected. The example I gave above won\u0027t have is_unexpected set. I think this is a bug. util.py understands \"unexpected flakes\" (https://cs.chromium.org/chromium/build/scripts/slave/recipe_modules/test_utils/util.py?rcl\u003d546a13ec5959964fda7750bac483bc5efd891f85\u0026l\u003d118), and this edge case is exactly an example of unexpected flakes. We should set is_unexpected to true when *any* result is unexpected, so that util.py can correctly identify the test as an unexpected flake and the implementation in this CL will work without needing to be modified.\n\n(I want to file a bug but Monorail is currently 500 on me... Will file one tomorrow.)",
+      "parentUuid": "a50cd40b_cd46d274",
+      "range": {
+        "startLine": 153,
+        "startChar": 59,
+        "endLine": 153,
+        "endChar": 72
+      },
+      "revId": "4cd2bbf9c00c97d9037e2133abbd6e45718d80a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78c2d42e_01355673",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 8
