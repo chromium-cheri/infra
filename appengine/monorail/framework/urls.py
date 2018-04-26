@@ -65,6 +65,7 @@ SPAM_DATA_EXPORT_TASK = '/_task/spamDataExport'
 BAN_SPAMMER_TASK = '/_task/banSpammer'
 ISSUE_DATE_ACTION_TASK = '/_task/issueDateAction'
 COMPONENT_DATA_EXPORT_TASK = '/_task/componentDataExportTask'
+REINDEX_ISSUE_TASK = '/_task/reindexIssueTask'
 
 # URLs of cron job request handlers.  Called from GAE via cron.yaml.
 REINDEX_QUEUE_CRON = '/_cron/reindexQueue'

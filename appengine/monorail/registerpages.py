@@ -212,6 +212,7 @@ class ServletRegistry(object):
         urls.RECOMPUTE_DERIVED_FIELDS_TASK:
             filterrules.RecomputeDerivedFieldsTask,
         urls.REINDEX_QUEUE_CRON: filterrules.ReindexQueueCron,
+        urls.REINDEX_ISSUE_TASK: issuereindex.IssueReindexInternal,
         urls.NOTIFY_ISSUE_CHANGE_TASK: notify.NotifyIssueChangeTask,
         urls.NOTIFY_BLOCKING_CHANGE_TASK: notify.NotifyBlockingChangeTask,
         urls.NOTIFY_BULK_CHANGE_TASK: notify.NotifyBulkChangeTask,

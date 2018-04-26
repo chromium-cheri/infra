@@ -82,3 +82,41 @@ class IssueReindex(servlet.Servlet):
     }
     return '/p/%s%s?%s' % (mr.project_name, urls.ISSUE_REINDEX,
                            urllib.urlencode(query_map))
+
+
+class IssueReindexInternal(servlet.Servlet):
+  """IssueReindexInternal is an internal task queue worker that
+  updates fulltext indexes for issues."""
+
+  def AssertBasePermission(self, mr):
+    """Check whether the user has any permission to visit this page.
+
+    Args:
+      mr: commonly used info parsed from the request.
+    """
+    pass
+
+  def ProcessFormData(self, mr, post_data):
+    """Process a posted issue reindex form.
+
+    Args:
+      mr: commonly used info parsed from the request.
+      post_data: HTML form data from the request.
+
+    Returns:
+      String URL to redirect the user to after processing. The URL will contain
+      a new start that is auto-incremented using the specified num value.
+    """
+    start = max(0, int(post_data['start']))
+    num = max(0, min(settings.max_artifact_search_results_per_page,
+                     int(post_data['num'])))
+    project_id = post_data['project_id']
+
+    issues = self.services.issue.GetIssuesByLocalIDs(
+        mr.cnxn, project_id, range(start, start + num))
+    logging.info('got %d issues to reindex', len(issues))
+    if issues:
+      tracker_fulltext.IndexIssues(
+          mr.cnxn, issues, self.services.user, self.services.issue,
+          self.services.config)
+
