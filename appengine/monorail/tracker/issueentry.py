@@ -77,7 +77,10 @@ class IssueEntry(servlet.Servlet):
         permissions.EDIT_ISSUE_OWNER,
         permissions.EDIT_ISSUE_CC)
 
-    wkp = _SelectTemplate(mr.template_name, config, is_member)
+    project_templates = self.services.config.TemplatesInProject(mr.cnxn, config)
+    wkp = project_templates[0]
+    # DEBUGGING
+    # wkp = _SelectTemplate(mr.template_name, config, is_member)
 
     if wkp.summary:
       initial_summary = wkp.summary
