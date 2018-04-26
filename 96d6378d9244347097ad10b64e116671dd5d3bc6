@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3b5fc49_1f64b58a",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-26T23:41:52Z",
+      "side": 0,
+      "message": "If not used, please remove.",
+      "range": {
+        "startLine": 214,
+        "startChar": 9,
+        "endLine": 214,
+        "endChar": 38
+      },
+      "revId": "96d6378d9244347097ad10b64e116671dd5d3bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

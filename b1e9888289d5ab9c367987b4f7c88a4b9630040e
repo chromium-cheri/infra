@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70690bf2_9408e691",
+        "filename": "appengine/findit/infra_api_clients/test/logdog_util_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-26T23:41:52Z",
+      "side": 1,
+      "message": "use something like:\n\nline \u003d (\u0027this is too long\u0027\n        \u0027overflow to next line\u0027)",
+      "range": {
+        "startLine": 188,
+        "startChar": 77,
+        "endLine": 188,
+        "endChar": 78
+      },
+      "revId": "b1e9888289d5ab9c367987b4f7c88a4b9630040e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6237eb9d_0e1f974f",
+        "filename": "appengine/findit/infra_api_clients/test/logdog_util_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-26T23:41:52Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 197,
+        "startChar": 76,
+        "endLine": 197,
+        "endChar": 1
+      },
+      "revId": "b1e9888289d5ab9c367987b4f7c88a4b9630040e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97e52de5_01dd921d",
+        "filename": "appengine/findit/waterfall/test/build_util_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-26T23:41:52Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 413,
+        "startChar": 73,
+        "endLine": 413,
+        "endChar": 74
+      },
+      "revId": "b1e9888289d5ab9c367987b4f7c88a4b9630040e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
