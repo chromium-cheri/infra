@@ -12,6 +12,7 @@ from model.flake.flake_analysis_request import FlakeAnalysisRequest
 from waterfall.flake import initialize_flake_pipeline
 from waterfall.flake import step_mapper
 from waterfall.test_info import TestInfo
+from services.flake_failure import flake_analysis_util
 
 
 def _CheckFlakeSwarmedAndSupported(request):
@@ -96,8 +97,8 @@ def _MergeNewRequestIntoExistingOne(new_request, existing_request, rerun=False):
   supported_build_step = None
   if candidate_supported_steps:
     supported_build_step = candidate_supported_steps[0]
-    existing_request.swarmed = (existing_request.swarmed or
-                                supported_build_step.swarmed)
+    existing_request.swarmed = (
+        existing_request.swarmed or supported_build_step.swarmed)
     existing_request.supported = True
     need_updating = True
 
@@ -231,27 +232,31 @@ def ScheduleAnalysisForFlake(request,
 
   # crbug.com/804912: temporarily bail out for android and fuchsia.
   build_steps = []
+  normalized_test_name = flake_analysis_util.NormalizeTestName(request.name)
   for build_step in request.build_steps:
-    step_mapper.FindMatchingWaterfallStep(build_step, request.name)
+    step_mapper.FindMatchingWaterfallStep(build_step, normalized_test_name)
     if build_step.has_matching_waterfall_step and (
         'android' in build_step.wf_master_name.lower() or
         'android' in build_step.wf_builder_name.lower() or
         'fuchsia' in build_step.wf_builder_name.lower()):
       continue
     build_steps.append(build_step)
+
   request.build_steps = build_steps
+
   if not request.build_steps:
     logging.info('Flake %s on android/fuchsia temporarily unsupported.',
-                 request.name)
+                 normalized_test_name)
     return None
 
   version_number, build_step = _CheckForNewAnalysis(request, rerun)
   if version_number and build_step:
     # A new analysis is needed.
     logging.info('A new analysis is needed for: %s', build_step)
-    normalized_test = TestInfo(
-        build_step.wf_master_name, build_step.wf_builder_name,
-        build_step.wf_build_number, build_step.wf_step_name, request.name)
+    normalized_test = TestInfo(build_step.wf_master_name,
+                               build_step.wf_builder_name,
+                               build_step.wf_build_number,
+                               build_step.wf_step_name, normalized_test_name)
     original_test = TestInfo(build_step.master_name, build_step.builder_name,
                              build_step.build_number, build_step.step_name,
                              request.name)

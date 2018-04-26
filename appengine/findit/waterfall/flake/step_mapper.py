@@ -97,7 +97,7 @@ def FindMatchingWaterfallStep(build_step, test_name):
     build_step (BuildStep): A build step on Waterfall or Commit Queue. It
         will be updated with the matching Waterfall step and whether it is
         Swarmed and supported.
-    test_name (str): The name of the test.
+    test_name (str): The normalized name of the test with prefixes removed.
   """
 
   build_step.swarmed = False

@@ -8,8 +8,8 @@ import mock
 
 from google.appengine.ext import ndb
 
-from dto.flake_swarming_task_output import FlakeSwarmingTaskOutput
 from dto import swarming_task_error
+from dto.flake_swarming_task_output import FlakeSwarmingTaskOutput
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from libs import analysis_status
 from libs import time_util
@@ -82,6 +82,14 @@ class FlakeAnalysisUtilTest(WaterfallTestCase):
     self.assertEqual(0,
                      flake_analysis_util.CalculateDelaySecondsBetweenRetries(
                          flake_constants.MAX_RETRY_TIMES + 1, False))
+
+  def testNormalizeTestName(self):
+    self.assertIsNone(flake_analysis_util.NormalizeTestName(None))
+    self.assertEqual('', flake_analysis_util.NormalizeTestName(''))
+    self.assertEqual('test', flake_analysis_util.NormalizeTestName('PRE_test'))
+    self.assertEqual(
+        'some.test',
+        flake_analysis_util.NormalizeTestName('some.PRE_PRE_PRE_test'))
 
   def testReportError(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
