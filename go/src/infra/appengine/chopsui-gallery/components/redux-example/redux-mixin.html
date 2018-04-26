@@ -1,0 +1,89 @@
+<link rel="import" href="../../bower_components/polymer-redux/polymer-redux.html">
+<script src="../../node_modules/redux/dist/redux.js"></script>
+<script>
+  // Setup a Redux store
+  const initial = {
+    message: {
+      message: 'Hello, World!',
+      isRequestingMessage: false,
+      errorMessage: ''
+    },
+    userSelection: {
+      suggestedUsers: [
+        {userId: 'user1'},
+        {userId: 'user2'},
+        {userId: 'user3'},
+      ],
+      selectedUsers: [
+        {userId: 'user4'},
+        {userId: 'user5'},
+      ],
+    }
+  };
+
+  const userSelection = (state, action) => {
+    switch (action.type) {
+      case 'UPDATE_SELECTED_USERS':
+        // Add any users removed from the selected list to the suggested list.
+        const removed = action.splice.removed;
+        let newSuggestedUsers = state.suggestedUsers.concat(removed);
+
+        // Remove all users in the selected list from the suggested list.
+        let newSelectedUsers = action.splice.object;
+        newSuggestedUsers = newSuggestedUsers.filter((user) => {
+          return !newSelectedUsers.some((selectedUser) => {
+            return selectedUser.userId == user.userId;
+          });
+        });
+
+        return Object.assign({}, state, {
+          selectedUsers: [...newSelectedUsers],
+          suggestedUsers: [...newSuggestedUsers]
+        });
+      default:
+       return state;
+    }
+  };
+
+  const message = (state, action) => {
+    switch (action.type) {
+      case 'UPDATE_MESSAGE': // Synchronous.
+        // ALWAYS return new state
+        return Object.assign({}, state, {
+          message: action.message // New message
+        });
+      case 'UPDATE_MESSAGE_STARTED':
+        return Object.assign({}, state, {
+          isRequestingMessage: true,
+          errorMessage: ''
+        });
+      case 'UPDATE_MESSAGE_SUCCESS':
+        return Object.assign({}, state, {
+          isRequestingMessage: false,
+          message: action.message,
+        });
+      case 'UPDATE_MESSAGE_FAILURE':
+        return Object.assign({}, state, {
+          isRequestingMessage: false,
+          errorMessage: 'Failed to fetch message: ' + action.errorMessage,
+          message: ''
+        });
+      default:
+        return state;
+     }
+   };
+
+  // This works, but Redux.combineReducers(message, userSelection) doesn't.
+  // Weird.
+  const reducer = (state, action) => {
+    return {
+      message: message(state.message, action),
+      userSelection: userSelection(state.userSelection, action)
+    };
+  };
+
+  const store = Redux.createStore(reducer, initial,
+      window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__());
+
+  ReduxMixin = PolymerRedux(store);
+</script>

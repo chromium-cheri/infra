@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<title>ReduxExampleApp Test</title>
+<meta charset="utf-8">
+<link rel="import" href="../components/redux-example/redux-example-app.html">
+<script src="../bower_components/webcomponentsjs/webcomponents-lite.js"></script>
+<script src="../bower_components/web-component-tester/browser.js"></script>
+
+<test-fixture id="redux-example-app-test">
+  <template>
+    <redux-example-app></redux-example-app>
+  </template>
+</test-fixture>
+
+<script>
+(function() {
+  'use strict';
+
+  suite('redux-example-app', function() {
+    var element;
+    setup(function() {
+      element = fixture('redux-example-app-test');
+    });
+
+    test('render basic', () => {
+      console.log('el', element);
+      assert.isDefined(element);
+    });
+
+    test('reducer', () => {
+        let state;
+        // This was mostly copied and pasted out of the "Test" panel from
+        // the Redux DevTools extension.
+        state = reducer(
+          { // State going in:
+            message:{message:'Hello, World!',isRequestingMessage:false,errorMessage:''},
+            userSelection:{suggestedUsers:[{userId:'user3'}],selectedUsers:[{userId:'user4'},{userId:'user2'},{userId:'user5'},{userId:'user1'}]}
+          },
+          // Action to dispatch:
+          {type:'UPDATE_SELECTED_USERS',splice:{index:0,addedCount:0,removed:[{userId:'user4'}],object:[{userId:'user2'},{userId:'user5'},{userId:'user1'}],type:'splice'}});
+
+        assert.deepEqual(state, 
+          {
+            message:{message:'Hello, World!',isRequestingMessage:false,errorMessage:''},
+            userSelection:{suggestedUsers:[{userId:'user3'},{userId:'user4'}],selectedUsers:[{userId:'user2'},{userId:'user5'},{userId:'user1'}]}
+          });
+    });
+  });
+})();
+</script>
