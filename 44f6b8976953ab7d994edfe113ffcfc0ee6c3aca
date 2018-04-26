@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a71692df_e98254cb",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-26T18:54:50Z",
+      "side": 1,
+      "message": "What if the test name is PRE_suite.PRE_test_something_PRE_something_else?",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "44f6b8976953ab7d994edfe113ffcfc0ee6c3aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d1fe61_9108379b",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-26T18:54:50Z",
+      "side": 1,
+      "message": "What if it is a step instead of a test?",
+      "range": {
+        "startLine": 237,
+        "startChar": 54,
+        "endLine": 237,
+        "endChar": 74
+      },
+      "revId": "44f6b8976953ab7d994edfe113ffcfc0ee6c3aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "759e9461_e246dbd0",
+        "filename": "appengine/findit/waterfall/flake/flake_analysis_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-26T18:54:50Z",
+      "side": 1,
+      "message": "This one needs to use the normalized test name when checking whether there are existing analyses for the same test.",
+      "range": {
+        "startLine": 252,
+        "startChar": 31,
+        "endLine": 252,
+        "endChar": 51
+      },
+      "revId": "44f6b8976953ab7d994edfe113ffcfc0ee6c3aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
