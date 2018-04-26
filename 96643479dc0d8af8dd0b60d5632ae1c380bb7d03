@@ -46,6 +46,30 @@
       "revId": "96643479dc0d8af8dd0b60d5632ae1c380bb7d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ead7b8c4_21c0bfda",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-04-26T22:17:52Z",
+      "side": 1,
+      "message": "Great catch, very tricky.\n\nI had tests for poll that poll multiple projects, but none of them actually verified project names. Now expanded a test so that it covers this, and verified that adding a `name :\u003d name` here does make it behave as intended.",
+      "parentUuid": "d66f5d73_3e35407c",
+      "range": {
+        "startLine": 96,
+        "startChar": 27,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "96643479dc0d8af8dd0b60d5632ae1c380bb7d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
