@@ -759,6 +759,30 @@
     },
     {
       "key": {
+        "uuid": "ea362dcc_d729654c",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-27T23:49:15Z",
+      "side": 1,
+      "message": "Assuming the expected result is [Timeout, FAIL, PASS].\nThe rerun is 4 iteration, and the actual is [PASS, FAIL, Timeout, LEAK].\nWhat\u0027s the expected behavior of this function?\n\nMaybe we could make it more clear about the functionality of this function. ie what does \"accumulated test run statuses\" mean?",
+      "parentUuid": "d79cc364_ab04d52a",
+      "range": {
+        "startLine": 153,
+        "startChar": 59,
+        "endLine": 153,
+        "endChar": 72
+      },
+      "revId": "4cd2bbf9c00c97d9037e2133abbd6e45718d80a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78c2d42e_01355673",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 8
