@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7076eb17_5af9b70d",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-27T01:39:44Z",
+      "side": 1,
+      "message": "If this is correct, let\u0027s make the filtering below simpler.",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 75
+      },
+      "revId": "82fc55f1d38a2006a7985f2f87207f202fd9ed97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e3b0da_53fdd2c4",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-27T01:39:44Z",
+      "side": 1,
+      "message": "Need an expert on webkit layout tests to look at this.",
+      "range": {
+        "startLine": 221,
+        "startChar": 6,
+        "endLine": 245,
+        "endChar": 33
+      },
+      "revId": "82fc55f1d38a2006a7985f2f87207f202fd9ed97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
