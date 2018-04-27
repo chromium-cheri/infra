@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "022cd984_27f0719b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-27T16:41:36Z",
+      "side": 1,
+      "message": "It would be nice to see a breakdown of how many bytes of the serialized /p/chromium config object are due to labels/statuses vs. templates vs. filter rules vs. field defs.  Then, I\u0027m assuming that the time to load and decode a config will decrease in proportion to the decreased size.  But, it would be good to verify that assumption.\n\nI expect that reducing the config object loading time will reduce latency on every page (except issueentry and the template admin pages) in the case of a RAM cache miss.  Those misses might happen only 1% of the time, so you might only see the improvement in the 99th %ile line.  To speed up issuentry, we\u0027ll need to make a second pass at this where we load individual templates.",
+      "revId": "7fe965f4d1157a1ca8305d4a8f9be47c0b212fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d907c7b7_0429ad95",
+        "filename": "appengine/monorail/proto/tracker_pb2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-27T16:41:36Z",
+      "side": 1,
+      "message": "I think it\u0027s better for these fields to stay here.  The logical organization of fields is a little complicated by keeping them here.  But, I think it will help with performance because we will eventually want to be able to load just one template at a time, and the default template ID should be part of the config so that we know which one template to load if a name is not specified.\n\nYou should deploy this change in two steps: First, keep config.templates and keep filling it in, but don\u0027t use it; Second, actually remove it.  The reason is so that we do not get errors during deployment when both the prior version and a new version are serving requests and reading and writing config objects to memcache.  Also, we may need to roll back to the version from the prior week, so we need objects with all the needed fields in memcache.  You will not get the performance gain until the second deployment.  Alternatively, change the memcache key prefix that we use for configs (config_svc.py line 258) and do it in one deployment.",
+      "revId": "7fe965f4d1157a1ca8305d4a8f9be47c0b212fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce28c456_e0e02c76",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-27T16:41:36Z",
+      "side": 1,
+      "message": "Let\u0027s use the prefix \"templateset:\".   After this change is done, we might take it to the next level by caching individual templates with a \"template:\" key prefix.  I don\u0027t like IDs to differ by only one character.",
+      "revId": "7fe965f4d1157a1ca8305d4a8f9be47c0b212fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abe9fc6e_b3280d54",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-27T16:41:36Z",
+      "side": 1,
+      "message": "This will version of _UpdateTemplates() will never actually change the contents of the DB because it is just loading whatever is in the DB and immediately writing that back out again.  Instead, remove the call to _UpdateTemplates() from StoreConfig().  Look for callers of StoreConfig() that are calling it to save the templates.  I have a feeling that there are no such callers now because Joanna added new methods to create and update individual templates.  So, you might be able to delete _UpdateTemplates().",
+      "revId": "7fe965f4d1157a1ca8305d4a8f9be47c0b212fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
