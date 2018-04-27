@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac849df3_25632317",
+        "filename": "appengine/findit/infra_api_clients/logdog_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-27T22:02:07Z",
+      "side": 1,
+      "message": "logdog stream?",
+      "range": {
+        "startLine": 222,
+        "startChar": 33,
+        "endLine": 222,
+        "endChar": 36
+      },
+      "revId": "ee7e63e466046ef32aa0b8e053f0ac84d7687b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a630c8ae_eb5e383d",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-27T22:02:07Z",
+      "side": 1,
+      "message": "make sure build.data is available too",
+      "range": {
+        "startLine": 81,
+        "startChar": 9,
+        "endLine": 81,
+        "endChar": 27
+      },
+      "revId": "ee7e63e466046ef32aa0b8e053f0ac84d7687b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
