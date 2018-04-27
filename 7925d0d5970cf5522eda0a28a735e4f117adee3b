@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3424fda_35eeb6cc",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-27T17:41:30Z",
+      "side": 1,
+      "message": "rm.",
+      "revId": "7925d0d5970cf5522eda0a28a735e4f117adee3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92ce8bde_79db87be",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-27T17:41:30Z",
+      "side": 1,
+      "message": "It would be better to just put this line inside work_env.CreateIssue().  That means that all request handlers will get this behavior. And, you don\u0027t need to pass through index_now, instead just set index_now\u003dFalse in work_env.CreateIssue()\u0027s call to issue_svc.CreateIssue().",
+      "revId": "7925d0d5970cf5522eda0a28a735e4f117adee3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
