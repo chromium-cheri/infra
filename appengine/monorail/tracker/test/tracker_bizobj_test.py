@@ -75,6 +75,7 @@ class BizobjTest(unittest.TestCase):
     self.assertEquals(tracker_bizobj.GetLabels(issue),
                       ['d', 'e', 'f', 'a', 'b', 'c'])
 
+  # TODO(CL): Move this over to config service (method was moved)
   def testUsersInvolvedInConfig_Empty(self):
     config = tracker_pb2.ProjectIssueConfig()
     self.assertEqual(set(), tracker_bizobj.UsersInvolvedInConfig(config))

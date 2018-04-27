@@ -76,19 +76,6 @@ def MakeProjectIssueConfig(
   return project_config
 
 
-def UsersInvolvedInConfig(config):
-  """Return a set of all user IDs referenced in the ProjectIssueConfig."""
-  result = set()
-  for template in config.templates:
-    if template.owner_id:
-      result.add(template.owner_id)
-    result.update(template.admin_ids)
-  for field in config.field_defs:
-    result.update(field.admin_ids)
-  # TODO(jrobbins): add component owners, auto-cc, and admins.
-  return result
-
-
 def FindFieldDef(field_name, config):
   """Find the specified field, or return None."""
   if not field_name:

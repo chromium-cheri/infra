@@ -49,7 +49,8 @@ def convert_project_config(config):
       defaultSorting=config.default_sort_spec.split(),
       statuses=[convert_status(s) for s in config.well_known_statuses],
       labels=[convert_label(l) for l in config.well_known_labels],
-      prompts=[convert_template(t) for t in config.templates],
+      # TODO(CL): Convert this
+      # prompts=[convert_template(t) for t in config.templates],
       defaultPromptForMembers=config.default_template_for_developers,
       defaultPromptForNonMembers=config.default_template_for_users)
 
@@ -71,6 +72,7 @@ def convert_label(label):
       description=label.label_docstring)
 
 
+'''
 def convert_template(template):
   """Convert Monorail TemplateDef PB to API Prompt PB."""
 
@@ -84,6 +86,7 @@ def convert_template(template):
       membersOnly=template.members_only,
       defaultToMember=template.owner_defaults_to_member,
       componentRequired=template.component_required)
+'''
 
 
 def convert_person(user_id, cnxn, services, trap_exception=False):
