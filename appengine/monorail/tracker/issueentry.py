@@ -29,6 +29,7 @@ from tracker import tracker_constants
 from tracker import tracker_helpers
 from tracker import tracker_views
 
+from google.appengine.api import taskqueue
 
 PLACEHOLDER_SUMMARY = 'Enter one-line summary'
 
@@ -293,7 +294,11 @@ class IssueEntry(servlet.Servlet):
               mr.project_id, parsed.summary, parsed.status,
               parsed.users.owner_id, parsed.users.cc_ids, labels, field_values,
               component_ids, marked_comment, blocked_on=parsed.blocked_on.iids,
-              blocking=parsed.blocking.iids, attachments=parsed.attachments)
+              blocking=parsed.blocking.iids, attachments=parsed.attachments,
+              index_now=False)
+
+          self.services.issue.EnqueueIssuesForIndexing(mr.cnxn,
+            [issue.issue_id])
 
           if has_star:
             we.StarIssue(issue, True)
