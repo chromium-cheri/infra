@@ -280,26 +280,6 @@ class ConfigTwoLevelCache(caches.AbstractTwoLevelCache):
 
     return config
 
-  def _UnpackTemplate(self, template_row):
-    """Partially construct a template object using info from a DB row."""
-    (template_id, project_id, name, content, summary,
-     summary_must_be_edited, owner_id, status,
-     members_only, owner_defaults_to_member, component_required) = template_row
-    template = tracker_pb2.TemplateDef()
-    template.template_id = template_id
-    template.name = name
-    template.content = content
-    template.summary = summary
-    template.summary_must_be_edited = bool(
-        summary_must_be_edited)
-    template.owner_id = owner_id or 0
-    template.status = status
-    template.members_only = bool(members_only)
-    template.owner_defaults_to_member = bool(owner_defaults_to_member)
-    template.component_required = bool(component_required)
-
-    return template, project_id
-
   def _UnpackFieldDef(self, fielddef_row):
     """Partially construct a FieldDef object using info from a DB row."""
     (field_id, project_id, _rank, field_name, field_type,
@@ -359,11 +339,13 @@ class ConfigTwoLevelCache(caches.AbstractTwoLevelCache):
       config = self._UnpackProjectIssueConfig(config_row)
       result_dict[config.project_id] = config
 
+    '''
     for template_row in template_rows:
       template, project_id = self._UnpackTemplate(template_row)
       if project_id in result_dict:
         result_dict[project_id].templates.append(template)
         template_dict[template.template_id] = template
+    '''
 
     for template2label_row in template2label_rows:
       template_id, label = template2label_row
@@ -545,6 +527,28 @@ class ConfigTwoLevelCache(caches.AbstractTwoLevelCache):
 
     return retrieved_dict
 
+'''
+class TemplateTwoLevelCache(caches.AbstractTwoLevelCache):
+  """Class to manage RAM and memcache for ProjectTemplateSet PBs."""
+
+  def __init__(self, cache_manager):
+    super(TemplateTwoLevelCache, self).__init__(
+        cache_manager, 'project', 'templates:', tracker_pb2.ProjectTemplateSet)
+
+  def FetchItems(self, cnxn, keys):
+    """On RAM and memcache miss, hit the database."""
+    retrieved_dict = self._FetchConfigs(cnxn, keys)
+
+    # Any projects which don't have stored configs should use a default
+    # config instead.
+    for project_id in keys:
+      if project_id not in retrieved_dict:
+        config = tracker_bizobj.MakeDefaultProjectIssueConfig(project_id)
+        retrieved_dict[project_id] = config
+
+    return retrieved_dict
+'''
+
 
 class ConfigService(object):
   """The persistence layer for Monorail's issue tracker configuration data."""
@@ -582,6 +586,7 @@ class ConfigService(object):
         APPROVALDEF2SURVEY_TABLE_NAME)
 
     self.config_2lc = ConfigTwoLevelCache(cache_manager, self)
+    # self.template_2lc = TemplateTwoLevelCache(cache_manager, self)
     self.label_row_2lc = LabelRowTwoLevelCache(cache_manager, self)
     self.label_cache = caches.RamCache(cache_manager, 'project')
     self.status_row_2lc = StatusRowTwoLevelCache(cache_manager, self)
@@ -921,6 +926,20 @@ class ConfigService(object):
         cnxn, [project_id], use_cache=use_cache)
     return config_dict[project_id]
 
+
+  def TemplatesInProject(self, cnxn, config):
+    """Gets all templates in a given project.
+
+    Args:
+      cnxn: A MonorailConnection instance.
+      config: A ProjectIssueConfig instance.
+    """
+    # TODO(CL): Reimplement caching for templates
+    template_rows = self.template_tbl.Select(
+        cnxn, cols=TEMPLATE_COLS, project_id=config.project_id,
+        order_by=[('name', [])])
+    return [_UnpackTemplate(row) for row in template_rows]
+
   def TemplatesWithComponent(self, cnxn, component_id, config):
     """Returns all templates with the specified component.
 
@@ -932,7 +951,10 @@ class ConfigService(object):
     template2component_rows = self.template2component_tbl.Select(
         cnxn, cols=['template_id'], component_id=component_id)
     template_ids = [r[0] for r in template2component_rows]
-    return [t for t in config.templates if t.template_id in template_ids]
+
+    # TODO(CL): Rewrite this method to join on project_id
+    project_templates = self.TemplatesInProject(cnxn, config)
+    return [t for t in project_templates if t.template_id in template_ids]
 
   def StoreConfig(self, cnxn, config):
     """Update an issue config in the database.
@@ -995,7 +1017,8 @@ class ConfigService(object):
 
     # Now, update existing ones and add new ones.
     template_rows = []
-    for template in config.templates:
+    project_templates = self.TemplatesInProject(cnxn, config)
+    for template in project_templates:
       row = (template.template_id,
              config.project_id,
              template.name,
@@ -1015,7 +1038,7 @@ class ConfigService(object):
         cnxn, TEMPLATE_COLS, template_rows, replace=True, commit=False,
         return_generated_ids=True)
     logging.info('generated_ids is %r', generated_ids)
-    for template in config.templates:
+    for template in project_templates:
       if not template.template_id:
         # Get IDs from the back of the list because the original template IDs
         # have already been added to template_rows.
@@ -1027,7 +1050,7 @@ class ConfigService(object):
     template2fieldvalue_rows = []
     template2phase_rows = []
     template2approvalvalue_rows = []
-    for template in config.templates:
+    for template in project_templates:
       for label in template.labels:
         if label:
           template2label_rows.append((template.template_id, label))
@@ -1200,9 +1223,6 @@ class ConfigService(object):
 
     if approval_defs is not None:
       tracker_bizobj.SetConfigApprovals(project_config, approval_defs)
-
-    if templates is not None:
-      project_config.templates = templates
 
     if default_template_for_developers is not None:
       project_config.default_template_for_developers = (
@@ -1627,7 +1647,6 @@ class ConfigService(object):
             commit=False)
 
     cnxn.Commit()
-    self.config_2lc.InvalidateKeys(cnxn, [project_id])
     self.InvalidateMemcacheForEntireProject(project_id)
     return template_id
 
@@ -1726,7 +1745,6 @@ class ConfigService(object):
              for av in phase.approval_values], commit=False)
 
     cnxn.Commit()
-    self.config_2lc.InvalidateKeys(cnxn, [project_id])
     self.InvalidateMemcacheForEntireProject(project_id)
 
   def DeleteIssueTemplateDef(self, cnxn, project_id, template_id):
@@ -1746,7 +1764,6 @@ class ConfigService(object):
     self.template_tbl.Delete(cnxn, id=template_id, commit=False)
 
     cnxn.Commit()
-    self.config_2lc.InvalidateKeys(cnxn, [project_id])
     self.InvalidateMemcacheForEntireProject(project_id)
 
   ### Memcache management
@@ -1798,3 +1815,39 @@ class ConfigService(object):
     memcache.delete_multi(
         [str(project_id)], key_prefix='field_rows:',
         namespace=settings.memcache_namespace)
+
+  def UsersInvolvedInConfig(self, cnxn, config):
+    """Return a set of all user IDs referenced in the ProjectIssueConfig."""
+    project_templates = self.TemplatesInProject(cnxn, config)
+    result = set()
+    for template in project_templates:
+      if template.owner_id:
+        result.add(template.owner_id)
+      result.update(template.admin_ids)
+    for field in config.field_defs:
+      result.update(field.admin_ids)
+    # TODO(jrobbins): add component owners, auto-cc, and admins.
+    return result
+
+
+# TODO(CL): Move this
+def _UnpackTemplate(template_row):
+  """Partially construct a template object using info from a DB row."""
+  (template_id, project_id, name, content, summary,
+   summary_must_be_edited, owner_id, status,
+   members_only, owner_defaults_to_member, component_required) = template_row
+  template = tracker_pb2.TemplateDef()
+  template.template_id = template_id
+  template.name = name
+  template.content = content
+  template.summary = summary
+  template.summary_must_be_edited = bool(
+      summary_must_be_edited)
+  template.owner_id = owner_id or 0
+  template.status = status
+  template.members_only = bool(members_only)
+  template.owner_defaults_to_member = bool(owner_defaults_to_member)
+  template.component_required = bool(component_required)
+
+  return template
+
