@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f32a1a4_667d5d41",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-27T22:57:35Z",
+      "side": 1,
+      "message": "My next CL is to remove the seq_num argument from PrepareAndSendIssueChangeNotification(). You\u0027ll see that it\u0027s actually a pretty big change.",
+      "parentUuid": "a6f9caef_9a49367c",
+      "range": {
+        "startLine": 494,
+        "startChar": 36,
+        "endLine": 494,
+        "endChar": 44
+      },
+      "revId": "045e54a583b6e547d5cb097b9c52adfa874dc71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b195855_664f3f6e",
         "filename": "appengine/monorail/services/test/api_svc_v1_test.py",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2018-04-27T22:37:03Z",
       "side": 1,
       "message": "delete?",
+      "revId": "045e54a583b6e547d5cb097b9c52adfa874dc71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cafda605_070ba696",
+        "filename": "appengine/monorail/services/test/api_svc_v1_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-27T22:57:35Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "9b195855_664f3f6e",
       "revId": "045e54a583b6e547d5cb097b9c52adfa874dc71a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
