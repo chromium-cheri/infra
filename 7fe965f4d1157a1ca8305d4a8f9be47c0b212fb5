@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7add3366_d67c064e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-04-27T18:46:41Z",
+      "side": 1,
+      "message": "I just found a simpler way to estimate it.  I looked at the current cached value in memcache and just scrolled through the text.  Based on scrollbar position, it looks like:\ncomponent_defs is 50%\ntemplates is 30%\nlabels \u003d 10%\nstatus, fields, filterrules, etc. 10%  \napprovals 0%, but it will grow a lot when we start using them\n\nSo, we should estimating a ~30% reduction in the time to load a config from memcache.  You can verify that in the logs by comparing timestamps on the logged line \"decoded %d values from memcache %s, missing %d\" and the preceding logged line.  I\u0027ve seen 300ms to 800ms.  And, after this CL, we should split out component_defs.  Those two might splits have about equal latency reduction because templates are more complex whereas components just have more instances.",
+      "parentUuid": "8b0ab961_d4089fbb",
+      "revId": "7fe965f4d1157a1ca8305d4a8f9be47c0b212fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d907c7b7_0429ad95",
         "filename": "appengine/monorail/proto/tracker_pb2.py",
         "patchSetId": 5
