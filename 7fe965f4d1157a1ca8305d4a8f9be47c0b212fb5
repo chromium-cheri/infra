@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8b0ab961_d4089fbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-27T18:01:07Z",
+      "side": 1,
+      "message": "\u003e It would be nice to see a breakdown of how many bytes of the serialized /p/chromium config object are due to labels/statuses vs. templates vs. filter rules vs. field defs.  Then, I\u0027m assuming that the time to load and decode a config will decrease in proportion to the decreased size.  But, it would be good to verify that assumption.\n\nWhat\u0027s the best way to do that? Add some logging statements?",
+      "parentUuid": "022cd984_27f0719b",
+      "revId": "7fe965f4d1157a1ca8305d4a8f9be47c0b212fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d907c7b7_0429ad95",
         "filename": "appengine/monorail/proto/tracker_pb2.py",
         "patchSetId": 5
