@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b212d141_1aa267cd",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-27T17:22:55Z",
+      "side": 1,
+      "message": "This is great. Can we rename this to only_modifies_rules.go ?",
+      "revId": "19364d4172b8c56b4e28227edcf7a29a2706949f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b136bdf4_7a995ab1",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/releasebot_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-27T17:22:55Z",
+      "side": 1,
+      "message": "I like this idea, I just wonder if rather than having 2 functions that do such similar things, we\u0027d better have one function (onlyModifiesPathsRule) that takes a slice of pairs (path, type) where type is one of FILE, DIR (possibly others later)",
+      "revId": "19364d4172b8c56b4e28227edcf7a29a2706949f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c8fa139_99aabed5",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-27T17:22:55Z",
+      "side": 1,
+      "message": "What do you think about having a function that creates one of these taking only the account email? s.t. we can have one-liners for all of these that are nearly identical.",
+      "range": {
+        "startLine": 152,
+        "startChar": 34,
+        "endLine": 158,
+        "endChar": 4
+      },
+      "revId": "19364d4172b8c56b4e28227edcf7a29a2706949f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcaaf637_009a4294",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-27T17:22:55Z",
+      "side": 1,
+      "message": "Should we leave this out for now?",
+      "range": {
+        "startLine": 222,
+        "startChar": 1,
+        "endLine": 228,
+        "endChar": 5
+      },
+      "revId": "19364d4172b8c56b4e28227edcf7a29a2706949f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
