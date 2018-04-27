@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8c6d8ec8_303380cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-04-27T14:08:22Z",
+      "side": 1,
+      "message": "This is an internal link and it references an internal doc, yet I don\u0027t think there is anything confidential there (please correct me if I am wrong). Can you please make the doc public, i.e. move it to chromium.org domain and replace this with publicly-accessible link?",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a150d1e1_905685ec",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 7
