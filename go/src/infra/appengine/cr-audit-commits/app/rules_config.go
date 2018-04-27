@@ -79,8 +79,85 @@ var RuleMap = map[string]*RepoConfig{
 		MonorailProject: "chromium",
 		NotifierEmail:   "notifier@cr-audit-commits.appspotmail.com",
 		Rules: map[string]RuleSet{
+			"autoroll-rules-afdo": AccountRules{
+				Account: "afdo-chromium-autoroll@skia-buildbots.google.com.iam.gserviceaccount.com",
+				Funcs: []RuleFunc{
+					OnlyModifiesAFDOVersion,
+				},
+				notificationFunction: fileBugForAutoRollViolation,
+			},
+			"autoroll-rules-angle": AccountRules{
+				Account: "angle-chromium-autoroll@skia-buildbots.google.com.iam.gserviceaccount.com",
+				Funcs: []RuleFunc{
+					OnlyModifiesDEPSFile,
+				},
+				notificationFunction: fileBugForAutoRollViolation,
+			},
+			"autoroll-rules-catapult": AccountRules{
+				Account: "catapult-chromium-autoroll@skia-buildbots.google.com.iam.gserviceaccount.com",
+				Funcs: []RuleFunc{
+					OnlyModifiesDEPSFile,
+				},
+				notificationFunction: fileBugForAutoRollViolation,
+			},
+			"autoroll-rules-chromite": AccountRules{
+				Account: "chromite-chromium-autoroll@skia-buildbots.google.com.iam.gserviceaccount.com",
+				Funcs: []RuleFunc{
+					OnlyModifiesDEPSFile,
+				},
+				notificationFunction: fileBugForAutoRollViolation,
+			},
+			"autoroll-rules-depot-tools": AccountRules{
+				Account: "depot-tools-chromium-autoroll@skia-buildbots.google.com.iam.gserviceaccount.com",
+				Funcs: []RuleFunc{
+					OnlyModifiesDEPSFile,
+				},
+				notificationFunction: fileBugForAutoRollViolation,
+			},
+			"autoroll-rules-fuchsia-sdk": AccountRules{
+				Account: "fuchsia-sdk-chromium-autoroll@skia-buildbots.google.com.iam.gserviceaccount.com",
+				Funcs: []RuleFunc{
+					OnlyModifiesFuchsiaSDKVersion,
+				},
+				notificationFunction: fileBugForAutoRollViolation,
+			},
+			"autoroll-rules-ios-internal": AccountRules{
+				Account: "ios-internal-chromium-autoroll@skia-buildbots.google.com.iam.gserviceaccount.com",
+				Funcs: []RuleFunc{
+					OnlyModifiesDEPSFile,
+				},
+				notificationFunction: fileBugForAutoRollViolation,
+			},
+			"autoroll-rules-nacl": AccountRules{
+				Account: "nacl-chromium-autoroll@skia-buildbots.google.com.iam.gserviceaccount.com",
+				Funcs: []RuleFunc{
+					OnlyModifiesDEPSFile,
+				},
+				notificationFunction: fileBugForAutoRollViolation,
+			},
+			"autoroll-rules-pdfium": AccountRules{
+				Account: "pdfium-chromium-autoroll@skia-buildbots.google.com.iam.gserviceaccount.com",
+				Funcs: []RuleFunc{
+					OnlyModifiesDEPSFile,
+				},
+				notificationFunction: fileBugForAutoRollViolation,
+			},
 			"autoroll-rules-skia": AccountRules{
 				Account: "skia-chromium-autoroll@skia-buildbots.google.com.iam.gserviceaccount.com",
+				Funcs: []RuleFunc{
+					OnlyModifiesDEPSFile,
+				},
+				notificationFunction: fileBugForAutoRollViolation,
+			},
+			"autoroll-rules-src-internal": AccountRules{
+				Account: "src-internal-chromium-autoroll@skia-buildbots.google.com.iam.gserviceaccount.com",
+				Funcs: []RuleFunc{
+					OnlyModifiesDEPSFile,
+				},
+				notificationFunction: fileBugForAutoRollViolation,
+			},
+			"autoroll-rules-webrtc": AccountRules{
+				Account: "webrtc-chromium-autoroll@skia-buildbots.google.com.iam.gserviceaccount.com",
 				Funcs: []RuleFunc{
 					OnlyModifiesDEPSFile,
 				},
@@ -124,6 +201,39 @@ var RuleMap = map[string]*RepoConfig{
 			},
 		},
 		DynamicRefFunction: ReleaseConfig,
+	},
+	"skia-master": {
+		BaseRepoURL: "https://skia.googlesource.com/skia.git",
+		GerritURL:   "https://skia-review.googlesource.com",
+		BranchName:  "master",
+		// No special meaning, ToT as of the time this line was added.
+		StartingCommit:  "82a33425166aacd0726bdd283c6de749420819a8",
+		MonorailAPIURL:  "https://monorail-prod.appspot.com/_ah/api/monorail/v1",
+		MonorailProject: "chromium",
+		NotifierEmail:   "notifier@cr-audit-commits.appspotmail.com",
+		Rules: map[string]RuleSet{
+			"autoroll-rules-angle": AccountRules{
+				Account: "angle-skia-autoroll@skia-buildbots.google.com.iam.gserviceaccount.com",
+				Funcs: []RuleFunc{
+					OnlyModifiesDEPSFile,
+				},
+				notificationFunction: fileBugForAutoRollViolation,
+			},
+			"autoroll-rules-skcms": AccountRules{
+				Account: "skcms-skia-autoroll@skia-buildbots.google.com.iam.gserviceaccount.com",
+				Funcs:   []RuleFunc{
+				// ???
+				},
+				notificationFunction: fileBugForAutoRollViolation,
+			},
+			"autoroll-rules-swiftshader": AccountRules{
+				Account: "swiftshader-skia-autoroll@skia-buildbots.google.com.iam.gserviceaccount.com",
+				Funcs: []RuleFunc{
+					OnlyModifiesDEPSFile,
+				},
+				notificationFunction: fileBugForAutoRollViolation,
+			},
+		},
 	},
 }
 
