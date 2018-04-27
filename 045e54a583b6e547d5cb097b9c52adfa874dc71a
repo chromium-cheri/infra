@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6f9caef_9a49367c",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-04-27T22:37:03Z",
+      "side": 1,
+      "message": "Does this mean pass the 0 directly into \u0027PrepareAndSendIssueChangeNotification\u0027?\nI think it\u0027s more clear the way it is; we could just add a note eg. \"Unused\"\n\nBut if we still want to delete this, can it be done now?",
+      "range": {
+        "startLine": 494,
+        "startChar": 36,
+        "endLine": 494,
+        "endChar": 44
+      },
+      "revId": "045e54a583b6e547d5cb097b9c52adfa874dc71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b195855_664f3f6e",
+        "filename": "appengine/monorail/services/test/api_svc_v1_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-04-27T22:37:03Z",
+      "side": 1,
+      "message": "delete?",
+      "revId": "045e54a583b6e547d5cb097b9c52adfa874dc71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
