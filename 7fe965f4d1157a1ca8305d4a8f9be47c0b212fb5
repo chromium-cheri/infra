@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "b94e270a_3ea23f8d",
+        "filename": "appengine/monorail/proto/tracker_pb2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2018-04-28T00:02:24Z",
+      "side": 1,
+      "message": "Got it, will keep them there.\n\nThe second option (changing the config cache key) sounds cleaner to me (with the exception of changing the key to something else).",
+      "parentUuid": "d907c7b7_0429ad95",
+      "revId": "7fe965f4d1157a1ca8305d4a8f9be47c0b212fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce28c456_e0e02c76",
         "filename": "appengine/monorail/services/config_svc.py",
         "patchSetId": 5
