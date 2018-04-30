@@ -807,6 +807,30 @@
     },
     {
       "key": {
+        "uuid": "b7faecb3_07000f72",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-04-30T23:14:45Z",
+      "side": 1,
+      "message": "Alright, dpranke@ suggests not to change is_unexpected, as its intended use case is just retry. Therefore, here we need to compare actual against expected results and not rely on is_unexpected at all. I\u0027d suggest:\n  \u0027FAILURE\u0027 +\u003d 1 if result_type(actual) not in expected_results\n  \u0027SUCCESS\u0027 +\u003d 1 if result_type(actual) in expected_results\ni.e. define FAILURE/SUCCESS as unexpected/expected for each run. However, there\u0027s one more twist: the result_type() function (which is partly why I didn\u0027t propose this approach at first). It\u0027s needed because multiple actual results can map to one expected result (e.g. both TEXT and IMAGE are FAILURE). You\u0027ll need to replicate the mapping defined here: https://cs.chromium.org/chromium/src/third_party/blink/tools/blinkpy/web_tests/models/test_failures.py?sq\u003dpackage:chromium\u0026dr\u0026ssfr\u003d1\u0026l\u003d54\n\nSorry for the confusion.",
+      "parentUuid": "6a2ca569_f3eb04be",
+      "range": {
+        "startLine": 153,
+        "startChar": 59,
+        "endLine": 153,
+        "endChar": 72
+      },
+      "revId": "4cd2bbf9c00c97d9037e2133abbd6e45718d80a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78c2d42e_01355673",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 8

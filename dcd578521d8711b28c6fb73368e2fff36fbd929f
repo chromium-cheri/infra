@@ -328,6 +328,30 @@
       "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34ba06f6_056292f5",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-04-30T23:14:45Z",
+      "side": 1,
+      "message": "I think Shuotao is asking a more fundamental question: for the flake detection, should we really use expected/unexpected as success/failure? (Should we count \"fail as expected\" as success?) I don\u0027t know much about FindIt, but I imagine you could count actual pass/failure instead of expected/unexpected and then apply some post-processing to the aggregated numbers to get something useful. I\u0027ll leave this discussion to you :)",
+      "parentUuid": "60797927_171e9631",
+      "range": {
+        "startLine": 164,
+        "startChar": 37,
+        "endLine": 164,
+        "endChar": 63
+      },
+      "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
