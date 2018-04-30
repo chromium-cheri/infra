@@ -8,7 +8,8 @@ import logging
 import re
 import settings
 
-import cloudstorage
+if not settings.unit_test_mode:
+  import cloudstorage
 from googleapiclient import discovery
 from googleapiclient import errors
 from oauth2client.client import GoogleCredentials
@@ -17,6 +18,7 @@ from features import generate_dataset
 from framework import sql
 from framework import jsonfeed
 from framework import framework_helpers
+from tracker import tracker_bizobj
 from services import ml_helpers
 
 
@@ -50,12 +52,17 @@ class ComponentPredict(jsonfeed.JsonFeed):
 
 
   def Predict(self, instance, ml_engine, model_name, trainer_name):
-
+    """High-level method that takes an input and returns the model's prediction.
+    """
+    components = []
     best_score_index = self.GetPrediction(instance, ml_engine, model_name)
-
     component_id = self.GetComponentID(trainer_name, best_score_index)
+    config = self.services.config.GetProjectConfig(self.mr.cnxn, self.mr.project_id)
+    component = tracker_bizobj.FindComponentDefByID(component_id, config)
+    if component:
+      components.append(component)
 
-    return {'components': [self.GetComponent(component_id)]}
+    return {'components': components}
 
 
   @framework_helpers.retry(3)
@@ -121,20 +128,6 @@ class ComponentPredict(jsonfeed.JsonFeed):
     gcs_file.close()
 
     return component_id
-
-
-  def GetComponent(self, component_id):
-
-    con = sql.MonorailConnection()
-
-    component_table = sql.SQLTableManager('ComponentDef')
-
-    component_name = component_table.SelectValue(
-        con,
-        col='path',
-        where=[('id = %s', [str(component_id)])])
-
-    return component_name
 
 
   def HandleRequest(self, mr):
