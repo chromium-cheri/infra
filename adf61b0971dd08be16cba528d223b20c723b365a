@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b517b5d_f594d5f9",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/only_modifies_rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2018-04-30T16:55:21Z",
+      "side": 1,
+      "message": "strings.Join?",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 4
+      },
+      "revId": "adf61b0971dd08be16cba528d223b20c723b365a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
