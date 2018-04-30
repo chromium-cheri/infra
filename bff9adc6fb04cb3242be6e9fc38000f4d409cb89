@@ -16,6 +16,24 @@
       "revId": "bff9adc6fb04cb3242be6e9fc38000f4d409cb89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "971cb397_53d60af4",
+        "filename": "appengine/findit/services/flake_failure/data_point_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-30T18:18:26Z",
+      "side": 1,
+      "message": "good idea, I think this can be made 2 functions: 1 that extracts the necessary build data and passes it to this function, and this function that only unpacks the swarming task + build data and crafts a resulting data point to update the analysis with",
+      "parentUuid": "671ebc79_2878c06a",
+      "revId": "bff9adc6fb04cb3242be6e9fc38000f4d409cb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
