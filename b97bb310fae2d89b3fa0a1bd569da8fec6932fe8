@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1cb42bfa_ae6dbeab",
+        "filename": "appengine/findit/services/flake_failure/data_point_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-30T20:21:17Z",
+      "side": 1,
+      "message": "This is for display purposes in the data points so we can still provide links to the build cycles that FA ran swarming tasks against",
+      "parentUuid": "2c2193d3_d6573d98",
+      "range": {
+        "startLine": 189,
+        "startChar": 6,
+        "endLine": 189,
+        "endChar": 51
+      },
+      "revId": "b97bb310fae2d89b3fa0a1bd569da8fec6932fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30e22cac_00a07ca9",
         "filename": "appengine/findit/services/flake_failure/data_point_util.py",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-30T20:01:57Z",
       "side": 1,
       "message": "I think we don\u0027t need this in the data point.\n\nAs the data point could be ordered by commit position, we could get them at runtime.",
+      "range": {
+        "startLine": 190,
+        "startChar": 6,
+        "endLine": 191,
+        "endChar": 67
+      },
+      "revId": "b97bb310fae2d89b3fa0a1bd569da8fec6932fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288dddbd_9df2ee67",
+        "filename": "appengine/findit/services/flake_failure/data_point_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-04-30T20:21:17Z",
+      "side": 1,
+      "message": "In order to display regression range correctly, we still need this. If we were to use run-time data only, the regression range will eventually be 2 adjacent points (which is actually culprit) and we don\u0027t know what the \"original\" lower bound was (right before try jobs started).\n\nI actually prefer to eliminate showing regression range entirely and we can get rid of most of the stuff here, but in case the culprit is wrong though this can still be helpful in debugging since build info may still contain other useful stuff (e.g. blamelist for smarter heuristics, etc)",
+      "parentUuid": "30e22cac_00a07ca9",
       "range": {
         "startLine": 190,
         "startChar": 6,
