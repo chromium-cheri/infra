@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3d1e38b5_6623e899",
+        "filename": "appengine/findit/services/flake_failure/data_point_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-30T22:31:56Z",
+      "side": 1,
+      "message": "OK, then how about adding a URL to the datapoint? Either to the Waterfall build or to the Findit build.",
+      "parentUuid": "1cb42bfa_ae6dbeab",
+      "range": {
+        "startLine": 189,
+        "startChar": 6,
+        "endLine": 189,
+        "endChar": 51
+      },
+      "revId": "b97bb310fae2d89b3fa0a1bd569da8fec6932fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30e22cac_00a07ca9",
         "filename": "appengine/findit/services/flake_failure/data_point_util.py",
         "patchSetId": 5
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "In order to display regression range correctly, we still need this. If we were to use run-time data only, the regression range will eventually be 2 adjacent points (which is actually culprit) and we don\u0027t know what the \"original\" lower bound was (right before try jobs started).\n\nI actually prefer to eliminate showing regression range entirely and we can get rid of most of the stuff here, but in case the culprit is wrong though this can still be helpful in debugging since build info may still contain other useful stuff (e.g. blamelist for smarter heuristics, etc)",
       "parentUuid": "30e22cac_00a07ca9",
+      "range": {
+        "startLine": 190,
+        "startChar": 6,
+        "endLine": 191,
+        "endChar": 67
+      },
+      "revId": "b97bb310fae2d89b3fa0a1bd569da8fec6932fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43d2722_1b9b6d27",
+        "filename": "appengine/findit/services/flake_failure/data_point_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-30T22:31:56Z",
+      "side": 1,
+      "message": "First, we can\u0027t get rid of regression for the whole analysis, because we might not have the corresponding builder for a Waterfall builder, until 1) we fully migrated to Luci and 2) VMs are added to Findit pool in time before a new OS/version is added to Waterfall.\n\nSecond, we should show regression range for the whole analysis. As the analysis moves on, the regression range would become available (a stable point is hit), and be shrunk (as we narrow it down to a single Waterfall build and then to a single commit). If the analysis failed out in the middle, we still have a smaller range to human to investigate further.\n\nThird, We could get rid of the regression range for a specific point and just show the commit position instead. If we still want to keep that, the commit position and the git hash highlighted here could be computed at run time by retrieving from the immediate previous data point after ordering them by commit position.\n\nForth, for the regression range of the whole analysis, we could add two fields to the data model to track them explicitly instead of going through all the computation here and other places.\n\n\nHope the above explain it better. Please feel free to set up a quick meeting to discuss further.",
+      "parentUuid": "288dddbd_9df2ee67",
       "range": {
         "startLine": 190,
         "startChar": 6,
