@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "671ebc79_2878c06a",
+        "filename": "appengine/findit/services/flake_failure/data_point_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-30T18:15:19Z",
+      "side": 1,
+      "message": "We can land this quick fix first so that we can deploy a new version. But I strongly suggest to split this long, complicated function into 2 or even more sub-functions. Maybe one is simply update the analysis (in transaction) and another one to get information we need for updating.",
+      "revId": "bff9adc6fb04cb3242be6e9fc38000f4d409cb89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
