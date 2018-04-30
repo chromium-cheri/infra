@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ac006429_19884ea8",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-30T22:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6597f05_9598a28c",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 20
+      },
+      "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85c7afbc_aca0fa53",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "746f6468_0e67eaf2",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-30T22:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85c7afbc_aca0fa53",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 76,
+        "endChar": 56
+      },
+      "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2cfde405_6e482090",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-30T22:45:53Z",
+      "side": 1,
+      "message": "In theory this function is only used to parse test results for tasks from waterfall. But to make things consistent within Findit, I remove the check for is_unexpected.",
+      "parentUuid": "195c96c2_6c4bfdbb",
+      "range": {
+        "startLine": 119,
+        "startChar": 27,
+        "endLine": 119,
+        "endChar": 40
+      },
+      "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d29ff534_3cd36648",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 12
@@ -91,6 +163,30 @@
       "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63f90273_c9b6047e",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-30T22:45:53Z",
+      "side": 1,
+      "message": "I thought I removed this...",
+      "parentUuid": "d29ff534_3cd36648",
+      "range": {
+        "startLine": 130,
+        "startChar": 35,
+        "endLine": 130,
+        "endChar": 69
+      },
+      "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f4b00be8_3abf6835",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-30T22:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c1cd8b8_f82657c5",
+      "range": {
+        "startLine": 146,
+        "startChar": 7,
+        "endLine": 146,
+        "endChar": 66
+      },
+      "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd61f2cf_a804e862",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 12
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "fec3edff_fae305b2",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-30T22:45:53Z",
+      "side": 1,
+      "message": "There is an on-going discussion on this. I think eventually for Findit, we should not check is_unexpected at all since it\u0027s not designed for repeat case.\n\nI modified the comment here.",
+      "parentUuid": "bd61f2cf_a804e862",
+      "range": {
+        "startLine": 163,
+        "startChar": 10,
+        "endLine": 163,
+        "endChar": 39
+      },
+      "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f404ba6a_27695156",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 12
@@ -151,6 +295,30 @@
       "writtenOn": "2018-04-30T19:07:16Z",
       "side": 1,
       "message": "Do we really want to count expected FAILURE as a SUCCESS here for the usage within Findit to deal with flaky tests?",
+      "range": {
+        "startLine": 164,
+        "startChar": 37,
+        "endLine": 164,
+        "endChar": 63
+      },
+      "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60797927_171e9631",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-04-30T22:45:53Z",
+      "side": 1,
+      "message": "IIUC, you mean the case where expected is \"PASS FAIL\" which means it has been identified as flake already right?\n\nI adjust my code a little to accommodate this case, but for cases like expected is \"CRASH FAIL\", I would not count it as failure for either CRASH or FAIL in actual. What do you think?",
+      "parentUuid": "f404ba6a_27695156",
       "range": {
         "startLine": 164,
         "startChar": 37,
