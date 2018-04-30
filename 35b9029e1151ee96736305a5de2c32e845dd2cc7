@@ -182,6 +182,142 @@
       "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b119effe_6d2185bc",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2018-04-30T23:54:24Z",
+      "side": 1,
+      "message": "Should we be using partitioned tables here instead? \n\nhttps://cloud.google.com/bigquery/docs/querying-partitioned-tables",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1358edb6_06a408bc",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2018-04-30T23:54:24Z",
+      "side": 1,
+      "message": "Why is this line (38) commented out? I wouldn\u0027t expect us to be looking at other repos.",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d6acf81_be2ba060",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2018-04-30T23:54:24Z",
+      "side": 1,
+      "message": "Is this the right URL? I don\u0027t see anything on that page that would explain why you\u0027d write this query this way. (see also the partitioned table comment, above).",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef0317c9_153f9bf1",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2018-04-30T23:54:24Z",
+      "side": 1,
+      "message": "Nit: s/normlized/normalized",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b604499_118c481b",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2018-04-30T23:54:24Z",
+      "side": 1,
+      "message": "What if retries are disabled for the patch (e.g., because we modified a file in //testing/buildbot which triggered the whitelist to skip analyze and disable the retries, because we can\u0027t do them correctly)?",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48876da7_c2d7321b",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2018-04-30T23:54:24Z",
+      "side": 1,
+      "message": "Does this need to be a cross join UNNEST(fbg.builds) instead?",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3e54b76_1d8fa8c6",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2018-04-30T23:54:24Z",
+      "side": 1,
+      "message": "Does `run.actual[ORDINAL(ARRAY_LENGTH(run.actual))]` work? Hard-coding the number of retries won\u0027t work if retries are disabled.",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b85e9356_2b69536e",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2018-04-30T23:54:24Z",
+      "side": 1,
+      "message": "*BASELINE is never an actual result, only an expected result.",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
