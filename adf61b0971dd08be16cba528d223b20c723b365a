@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "ee7c7fa8_36b4729b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/only_modifies_rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-30T17:00:47Z",
+      "side": 1,
+      "message": "Uppercase to be consistent? Same for others.",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "adf61b0971dd08be16cba528d223b20c723b365a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62eb2503_052d07c1",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/only_modifies_rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-04-30T17:00:47Z",
+      "side": 1,
+      "message": "There is a pitfall here in the following case. Let\u0027s make sure it is handled properly.\n\ndir: a/b/c/something\nfile: a/b/c/something_else.txt\n\nThey have the same prefix, but different.",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 34
+      },
+      "revId": "adf61b0971dd08be16cba528d223b20c723b365a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b517b5d_f594d5f9",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/only_modifies_rules.go",
         "patchSetId": 3
