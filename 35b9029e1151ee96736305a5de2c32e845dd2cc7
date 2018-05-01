@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "769f3c09_797f0dac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "Will do after the doc is finalized.",
+      "parentUuid": "8c6d8ec8_303380cd",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "251416fe_e25c0114",
         "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a5876067_27c3e0d7",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "251416fe_e25c0114",
+      "range": {
+        "startLine": 30,
+        "startChar": 14,
+        "endLine": 30,
+        "endChar": 22
+      },
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2a41f0e_082e9c29",
         "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
         "patchSetId": 7
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "9b58c469_ffb48e3f",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "I\u0027d leave them here for debug reference in the future.",
+      "parentUuid": "c2a41f0e_082e9c29",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8d97615_d80279b5",
         "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
         "patchSetId": 7
@@ -76,6 +142,30 @@
       "writtenOn": "2018-04-27T14:23:26Z",
       "side": 1,
       "message": "Why restrict just to Chromium? Given that you group by cq_name below, it would work for any project, wouldn\u0027t it? If you just want to launch it for Chromium only at the start, I suggest filtering on the client side when querying the resulting table/view. In the meanwhile, other teams can query your existing table and use it for their purposes, e.g. build a custom V8 flakiness dashboard.",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66a1f4ba_029498ad",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "Forgot to comment it out. Done! And good idea on creating view for upper-layer to reuse data. Will do!",
+      "parentUuid": "f8d97615_d80279b5",
       "range": {
         "startLine": 39,
         "startChar": 8,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "204d80cb_a2c054b3",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58393f16_e0334d35",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2815c8f3_f8491c78",
         "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
         "patchSetId": 7
@@ -125,6 +239,24 @@
       "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3594dbe1_555bf67f",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2815c8f3_f8491c78",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "c705170d_03bec355",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58d2d7bc_9f5ebc67",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee010b8e_41bb5dc5",
         "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
         "patchSetId": 7
@@ -156,6 +306,24 @@
       "writtenOn": "2018-04-27T14:23:26Z",
       "side": 1,
       "message": "I\u0027d sort by percentage instead, otherwise you\u0027ll have bias towards CQs that are more used than others.",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61a2ad2c_ab555647",
+        "filename": "appengine/findit/services/flake_detection/flaky_attempts_by_failure_type.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "The result would be the same, since we sort by cq_name first.\nBut switched to percentage anyway.",
+      "parentUuid": "ee010b8e_41bb5dc5",
       "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -185,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "a470525d_3b736c4c",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a150d1e1_905685ec",
+      "range": {
+        "startLine": 3,
+        "startChar": 58,
+        "endLine": 3,
+        "endChar": 65
+      },
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b119effe_6d2185bc",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 7
@@ -196,6 +388,24 @@
       "writtenOn": "2018-04-30T23:54:24Z",
       "side": 1,
       "message": "Should we be using partitioned tables here instead? \n\nhttps://cloud.google.com/bigquery/docs/querying-partitioned-tables",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6dddc03_167670a1",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "No, we can\u0027t because this table is not partitioned afaict https://bigquery.cloud.google.com/table/chrome-infra-events:aggregated.cq_attempts?tab\u003ddetails\n\nBesides, partitioning cq_attempts won\u0027t make too much difference in query performance because its data volume are really very tiny compared to builds.completed_BETA (partitioned by create_time) or test-results (default partition by _PARTITIONTIME) below.",
+      "parentUuid": "b119effe_6d2185bc",
       "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -219,6 +429,24 @@
     },
     {
       "key": {
+        "uuid": "a673dd4e_2dc7254a",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "WebRTC and ANGLE also have feature requests to support flake detection. I\u0027ve listed them out here explicitly.",
+      "parentUuid": "1358edb6_06a408bc",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d6acf81_be2ba060",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 7
@@ -230,6 +458,24 @@
       "writtenOn": "2018-04-30T23:54:24Z",
       "side": 1,
       "message": "Is this the right URL? I don\u0027t see anything on that page that would explain why you\u0027d write this query this way. (see also the partitioned table comment, above).",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f98a132d_57e4b3e0",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "It was correct, but wrong/stale now as the doc was recently reorganized.\n\nThe best link I could find for now is: https://cloud.google.com/bigquery/docs/best-practices-performance-communication#reduce_data_before_using_a_join\nBut it still points to the stale link here...\n\nI added a detailed explanation here instead.",
+      "parentUuid": "3d6acf81_be2ba060",
       "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -253,6 +499,24 @@
     },
     {
       "key": {
+        "uuid": "6d7d62c7_309fc2e4",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef0317c9_153f9bf1",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b604499_118c481b",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 7
@@ -270,6 +534,24 @@
     },
     {
       "key": {
+        "uuid": "4ae05ba9_c6877987",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "This case is not supported yet.\n\nFor such cases, even with multiple builds of the same CL/patchset/builder, it is difficult to tell reliably that the failed tests are flaky ones instead of consistently failing ones.\n\nI added a note about the assumptions explicitly for the query.",
+      "parentUuid": "2b604499_118c481b",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48876da7_c2d7321b",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 7
@@ -281,6 +563,24 @@
       "writtenOn": "2018-04-30T23:54:24Z",
       "side": 1,
       "message": "Does this need to be a cross join UNNEST(fbg.builds) instead?",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c675fbc_1ec4f516",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "This is a handy implicit CROSS JOIN. But switched all to explicit CROSS JOIN for clarity.",
+      "parentUuid": "48876da7_c2d7321b",
       "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -315,6 +615,24 @@
       "writtenOn": "2018-05-01T19:05:53Z",
       "side": 1,
       "message": "This EXISTS(...) clause is probably unnecessary if the next clause is changed to my suggestion.",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "826dfe0c_52f5e01b",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "Good idea, done!",
+      "parentUuid": "ea718697_9349726f",
       "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -356,6 +674,24 @@
     },
     {
       "key": {
+        "uuid": "74a997dc_84eca601",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "Switched back to ARRAY_LENGTH(run.actual). My thought was to hardcode it for performance.\n\nGood point on the expected failures. Made the change.",
+      "parentUuid": "eff1bf61_d3c5c169",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b85e9356_2b69536e",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 7
@@ -367,6 +703,24 @@
       "writtenOn": "2018-04-30T23:54:24Z",
       "side": 1,
       "message": "*BASELINE is never an actual result, only an expected result.",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5243e9a4_0e6cc565",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T21:45:53Z",
+      "side": 1,
+      "message": "Removed.\n\nYou are correct. Didn\u0027t know about this. I also verified that in the past 120 days, for all test step \u0027%webkit_layout_test%\u0027, the distinct value in actual results are only below:\n\n1\tPASS\t \n2\tMISSING\t \n3\tLEAK\t \n4\tTEXT\t \n5\tSKIP\t \n6\tIMAGE_TEXT\t \n7\tCRASH\t \n8\tIMAGE\t \n9\tTIMEOUT",
+      "parentUuid": "b85e9356_2b69536e",
       "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
