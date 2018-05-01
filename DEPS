@@ -35,7 +35,7 @@ deps = {
 
   "infra/go/src/go.chromium.org/gae":
     ("https://chromium.googlesource.com/infra/luci/gae"
-     "@e50d44f1f524366ce9d3ebddeaa57d1262176eb0"),
+     "@8511a0dd8cd1e24b351ba3458b207d077043fa6c"),
 
   # Appengine third_party DEPS
   "infra/appengine/third_party/bootstrap":
