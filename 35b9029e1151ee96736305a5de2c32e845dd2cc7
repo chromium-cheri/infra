@@ -287,6 +287,40 @@
     },
     {
       "key": {
+        "uuid": "01404ff8_6be73817",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-05-01T19:05:53Z",
+      "side": 1,
+      "message": "Same as Dirk suggested below, it\u0027d be good to avoid hardcoding this.\n\nBesides, regarding the comment above, if a test is disabled (skip/wontfix), doesn\u0027t it have one actual \"run\" (SKIP) instead of none? Or does SKIP somehow get filtered out already?",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea718697_9349726f",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-05-01T19:05:53Z",
+      "side": 1,
+      "message": "This EXISTS(...) clause is probably unnecessary if the next clause is changed to my suggestion.",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3e54b76_1d8fa8c6",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 7
@@ -298,6 +332,24 @@
       "writtenOn": "2018-04-30T23:54:24Z",
       "side": 1,
       "message": "Does `run.actual[ORDINAL(ARRAY_LENGTH(run.actual))]` work? Hard-coding the number of retries won\u0027t work if retries are disabled.",
+      "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eff1bf61_d3c5c169",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-05-01T19:05:53Z",
+      "side": 1,
+      "message": "Besides, what if the last run is an *expected* failure? E.g. expected: \"CRASH\", actual: \"FAIL FAIL CRASH\".\n\nI think this needs to be something like `run.actual[ORDINAL(ARRAY_LENGTH(run.actual))] NOT IN ([\u0027PASS\u0027] + run.expected)` (I don\u0027t know BQ enough so the syntax is probably wrong)",
+      "parentUuid": "d3e54b76_1d8fa8c6",
       "revId": "35b9029e1151ee96736305a5de2c32e845dd2cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
