@@ -448,6 +448,30 @@
       "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba934718_c7a7d0e4",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2018-05-01T17:37:03Z",
+      "side": 1,
+      "message": "Regarding how other existing tools treat these statuses:\n\nThe code that decides the status of the webkit_layout_tests step is util.py, which you recently changed to support repeat. It differentiates the different statuses in FAILING_STATUS in terms of *expected/unexpected*. The test step only fails when the last retry is still an unexpected failure. Let\u0027s look at some examples:\nif a test has expected results \"FAIL CRASH\", then consider the following actual results (with retries):\n* \"FAIL\" or \"CRASH\": either result is expected, so the suite is still green;\n* \"PASS\": although PASS is unexpected, since we allow unexpected passes, the suite is still green;\n\" \"TIMEOUT FAIL\": the last retry is expected, so the suite is green;\n* \"TIMEOUT LEAK\": red; \n* \"TIMEOUT PASS\": tricky one; although both are unexpected, the last one is an unexpected pass so the suite is green.\n\nAnd yes, some layout tests are so weird that they can fail in different ways. The test step doesn\u0027t have special handling for different types of failures (e.g. CRASH and TIMEOUT aren\u0027t fundamentally different for all tests), but it cares whether a failure is expected (e.g. CRASH and TIMEOUT will be different for a test if one is expected and the other isn\u0027t).\n\nKeep in mind that util.py relies on the last result a lot because of how retry works (the bot only retries when a test runs unexpectedly and stops further retrying once it sees an expected result), but we can\u0027t. If we want to categorize each actual result from some repeat/iterations, then the closest thing we can do is to define:\n\n  FAILURE :\u003d actual result is an unexpected failure\n  SKIP :\u003d actual result is SKIP\n  SUCCESS :\u003d actual result is anything else\n\nFor the example you gave (expected: \u0027FAIL CRASH\u0027, actual: \u0027FAIL CRASH TEXT\u0027), \"SUCCESS\"\u003d2 and \"FAILURE\"\u003d1.\n\nIn short, I think PS12 closely follows the behaviours of the test step. However, as I mentioned, you *could* intentionally choose to count differently like in PS13 where you have a special case for \"expected flaky\" tests (\"PASS FAIL\"), but I wouldn\u0027t as the current situation is complicated enough.\n\n\n(P.S. Some other tools (e.g. results.html viewer) differentiate the statuses, but they are informative only.)",
+      "parentUuid": "0e6731e0_a1c7f68c",
+      "range": {
+        "startLine": 164,
+        "startChar": 37,
+        "endLine": 164,
+        "endChar": 63
+      },
+      "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
