@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f903e33b_f6d4c14d",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-01T17:24:26Z",
+      "side": 1,
+      "message": "(Just a few extra notes)\nI think that my desired requirements are:\n\n - Support analyze requests for git refs that aren\u0027t\n   necessarily Gerrit changes, e.g. \"master\" is also OK.\n   In practice, most requests will be for Gerrit CLs.\n - If possible, allow for the (maybe unlikely?) possibility that\n   we\u0027ll want to expand to include other repo types besides Git,\n   and other \"consumers\" besides Gerrit.\n - Avoid specifying the same information multiple times, e.g.\n   ideally we should avoid need to specifying the ref, or Gerrit\n   project name or host multiple times.\n\nOn the last point, this is kind of related to how in project details\nright now, we have RepoDetails which includes both GerritDetails\nand GitRepoDetails, but if we can assume that we\u0027re using Gerrit/Gitiles,\nthen we could potentially simplify this, and only provide the host/project\nonce.",
+      "parentUuid": "3c09ecb0_dc1c265a",
+      "revId": "7b1f45906e6e2953b01a192deca80b85af5c756d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3ab1154_83c3b876",
         "filename": "go/src/infra/tricium/api/v1/tricium.proto",
         "patchSetId": 1
