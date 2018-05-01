@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8f0238f_b0f8c977",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-01T18:50:15Z",
+      "side": 1,
+      "message": "I wouldn\u0027t expect an issue_id column in a \"Def\" table.   You have the issue_id in Issue2ApprovalValue.  So, I think you could remove this line, unless I am missing some reason why it is needed here.",
+      "revId": "0c17a69e241eddca78b71a4f4880dd1841338f24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
