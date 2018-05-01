@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "62b737ac_625bc28d",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-01T23:56:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad85e7d8_48626beb",
+      "revId": "a1175246fe669ab7b404b8e82c5835e8377524ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb72d3bc_15c16411",
         "filename": "appengine/monorail/services/issue_svc.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-05-01T22:57:39Z",
       "side": 1,
       "message": "Is it alright that issue_id is no longer wrapped in a list?",
+      "revId": "a1175246fe669ab7b404b8e82c5835e8377524ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31892578_a3aeb14b",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2124,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-01T23:56:10Z",
+      "side": 1,
+      "message": "Yeah.  The sql.py function AddWhereTerms() converts col_name\u003dint into an SQL \u003d operator, and col_name\u003dcollection into an SQL IN operator.  It will work the same on the SQL side.  It\u0027s just some simpler code on this line.",
+      "parentUuid": "eb72d3bc_15c16411",
       "revId": "a1175246fe669ab7b404b8e82c5835e8377524ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8b524b74_8fbe12c6",
+        "filename": "appengine/monorail/services/test/issue_svc_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-01T23:56:10Z",
+      "side": 1,
+      "message": "I switched to using mock.  I didn\u0027t verify that these calls get done because the key call is the comment rows themselves, which I do verify.",
+      "parentUuid": "a0780128_3f45bcc7",
+      "revId": "a1175246fe669ab7b404b8e82c5835e8377524ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3470aeb_809208a5",
         "filename": "appengine/monorail/services/test/issue_svc_test.py",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "a1175246fe669ab7b404b8e82c5835e8377524ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab134297_563c0ed3",
+        "filename": "appengine/monorail/services/test/issue_svc_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2018-05-01T23:56:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3470aeb_809208a5",
+      "revId": "a1175246fe669ab7b404b8e82c5835e8377524ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
