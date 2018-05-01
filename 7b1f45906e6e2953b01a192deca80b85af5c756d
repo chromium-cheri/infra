@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7382270d_9a18b01a",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-01T15:42:58Z",
+      "side": 1,
+      "message": "from reading this comment, I am still unclear what can be passed as a git_repo.\nIs it a gerrit project like \"chromium/src\", URL?\n\nFWIW I recommend something more structured than a URL. For instance, buildbucket v2 uses a structured message \nhttps://cs.chromium.org/chromium/infra/appengine/cr-buildbucket/proto/common.proto?q\u003dbuildbucket/proto/common.\u0026sq\u003dpackage:chromium\u0026dr\u0026l\u003d33\n\nor\n\nhttps://cs.chromium.org/chromium/infra/appengine/cr-buildbucket/proto/common.proto?q\u003dbuildbucket/proto/common.\u0026sq\u003dpackage:chromium\u0026dr\u0026l\u003d45",
+      "revId": "7b1f45906e6e2953b01a192deca80b85af5c756d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3ab1154_83c3b876",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-01T15:42:58Z",
+      "side": 1,
+      "message": "are there users that send requests in binary form?",
+      "range": {
+        "startLine": 63,
+        "startChar": 19,
+        "endLine": 63,
+        "endChar": 21
+      },
+      "revId": "7b1f45906e6e2953b01a192deca80b85af5c756d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37aa4a33_80cfecfa",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-01T15:42:58Z",
+      "side": 1,
+      "message": "unrelated to this CL. it looks like if two tricium projects independently register same gerrit project, two functions will be created and will compete with each other. Consider adding a TODO",
+      "revId": "7b1f45906e6e2953b01a192deca80b85af5c756d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21c88b9c_b66b0a7a",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-01T15:42:58Z",
+      "side": 1,
+      "message": "unrelated to this CL\n\nthis is interesting. Have you seen \nhttps://godoc.org/go.chromium.org/luci/common/sync/parallel#FanOutIn\nor\nhttps://godoc.org/go.chromium.org/luci/common/sync/parallel#WorkPool\n\nexamples: https://cs.chromium.org/search/?q\u003dparallel.FanOutIn\u0026sq\u003dpackage:chromium\u0026type\u003dcs",
+      "revId": "7b1f45906e6e2953b01a192deca80b85af5c756d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dda3fcaf_6f6730bd",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-05-01T15:42:58Z",
+      "side": 1,
+      "message": "unrelated to this CL, nit: this code already assumes that isWhitelisted will be false if ok is false, so it might be easier to get rid of ok here and do `if !isWhitelisted`\n\nor use https://godoc.org/go.chromium.org/luci/common/data/stringset#Set",
+      "range": {
+        "startLine": 328,
+        "startChar": 6,
+        "endLine": 328,
+        "endChar": 9
+      },
+      "revId": "7b1f45906e6e2953b01a192deca80b85af5c756d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
