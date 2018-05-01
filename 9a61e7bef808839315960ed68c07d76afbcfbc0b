@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "d65f107a_142a1004",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T01:38:01Z",
+      "side": 1,
+      "message": "Do we have the same assumption for other functions below like IsTestEnabled?",
+      "range": {
+        "startLine": 74,
+        "startChar": 56,
+        "endLine": 74,
+        "endChar": 74
+      },
+      "revId": "9a61e7bef808839315960ed68c07d76afbcfbc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28be1cf9_525b5eee",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T01:38:01Z",
+      "side": 1,
+      "message": "a?",
+      "range": {
+        "startLine": 171,
+        "startChar": 13,
+        "endLine": 171,
+        "endChar": 18
+      },
+      "revId": "9a61e7bef808839315960ed68c07d76afbcfbc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "477025ce_0a6824e5",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 13
@@ -18,6 +64,29 @@
         "startChar": 0,
         "endLine": 177,
         "endChar": 76
+      },
+      "revId": "9a61e7bef808839315960ed68c07d76afbcfbc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30b3fa9a_6fb66425",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T01:38:01Z",
+      "side": 1,
+      "message": "If this is needed eventually, this could be computed outside the for loop.\n\n(len(expects) \u003e 1 and\n                                            not all(status in PASSING_STATUSES\n                                                    for status in expects))",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 75
       },
       "revId": "9a61e7bef808839315960ed68c07d76afbcfbc0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

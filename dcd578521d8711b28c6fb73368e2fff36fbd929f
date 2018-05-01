@@ -376,6 +376,30 @@
       "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36343b55_aaa51fe8",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-05-01T01:38:01Z",
+      "side": 1,
+      "message": "As Roberto said above, I\u0027m asking that fundamental question.\n\nIn all the cases you described, Findit needs to answer two questions:\n1. how to calculate the pass rate of the test at a given revision?\n2. with 30 rerun of a FAILED webkit layout test on Waterfall which made the step RED on the build page, how to detect that it is a flaky test?\n\nWould you mind figuring that out and set up a quick meeting to discuss and finalize this?",
+      "parentUuid": "136245a0_ba66f6be",
+      "range": {
+        "startLine": 164,
+        "startChar": 37,
+        "endLine": 164,
+        "endChar": 63
+      },
+      "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
