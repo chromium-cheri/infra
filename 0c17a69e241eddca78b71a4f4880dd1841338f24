@@ -16,6 +16,24 @@
       "revId": "0c17a69e241eddca78b71a4f4880dd1841338f24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28b345ec_ea33bde3",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-05-01T20:46:04Z",
+      "side": 1,
+      "message": "OK yeah, issue_id is not needed.\nI updated the schema changes and modified how the phases were deserialized and fetched.",
+      "parentUuid": "e8f0238f_b0f8c977",
+      "revId": "0c17a69e241eddca78b71a4f4880dd1841338f24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
