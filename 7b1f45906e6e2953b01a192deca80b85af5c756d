@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3c09ecb0_dc1c265a",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-01T16:11:39Z",
+      "side": 1,
+      "message": "Right, this is a URL right now. (Good point, at the very least this comment should mention that.)\n\nI think that the original design of Tricium is trying to be general enough so that it\u0027s not limited to Gerrit/Gitiles. so, for example, this could be a URL of a repo on Github or somewhere else, and GitRef below doesn\u0027t have to be a ref for a CL, it could be anything.\n\nOne confusing thing about the current schema is that some redundant information is included both here and below inside of gerrit_details.\n\nWhat do you think about removing git_repo and git_ref (and maybe consumer), and getting the information from the GerritConsumerDetails? Could GerritConsumerDetails be renamed or changed?",
+      "parentUuid": "7382270d_9a18b01a",
+      "revId": "7b1f45906e6e2953b01a192deca80b85af5c756d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3ab1154_83c3b876",
         "filename": "go/src/infra/tricium/api/v1/tricium.proto",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "4d36692f_9fdac404",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-01T16:11:39Z",
+      "side": 1,
+      "message": "Currently, there are none.",
+      "parentUuid": "f3ab1154_83c3b876",
+      "range": {
+        "startLine": 63,
+        "startChar": 19,
+        "endLine": 63,
+        "endChar": 21
+      },
+      "revId": "7b1f45906e6e2953b01a192deca80b85af5c756d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37aa4a33_80cfecfa",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2018-05-01T15:42:58Z",
       "side": 1,
       "message": "unrelated to this CL. it looks like if two tricium projects independently register same gerrit project, two functions will be created and will compete with each other. Consider adding a TODO",
+      "revId": "7b1f45906e6e2953b01a192deca80b85af5c756d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d4fefff_ff3d40da",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-01T16:11:39Z",
+      "side": 1,
+      "message": "Do you think we should raise an error if we see the same gerrit project twice?",
+      "parentUuid": "37aa4a33_80cfecfa",
       "revId": "7b1f45906e6e2953b01a192deca80b85af5c756d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "748d5e1c_7a4c63f8",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-01T16:11:39Z",
+      "side": 1,
+      "message": "Haven\u0027t seen that; seems like we could potentially remove common.RunInParallel from Tricium and use FanOutIn instead :-)",
+      "parentUuid": "21c88b9c_b66b0a7a",
+      "revId": "7b1f45906e6e2953b01a192deca80b85af5c756d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dda3fcaf_6f6730bd",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
         "patchSetId": 1
@@ -87,6 +165,30 @@
       "writtenOn": "2018-05-01T15:42:58Z",
       "side": 1,
       "message": "unrelated to this CL, nit: this code already assumes that isWhitelisted will be false if ok is false, so it might be easier to get rid of ok here and do `if !isWhitelisted`\n\nor use https://godoc.org/go.chromium.org/luci/common/data/stringset#Set",
+      "range": {
+        "startLine": 328,
+        "startChar": 6,
+        "endLine": 328,
+        "endChar": 9
+      },
+      "revId": "7b1f45906e6e2953b01a192deca80b85af5c756d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d0b487c_62b38133",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2018-05-01T16:11:39Z",
+      "side": 1,
+      "message": "According to my understanding of this part, !ok means \"we haven\u0027t checked yet, so we need to check\". If we just do if !isWhitelisted ... then we might check twice for the same owner, maybe.\n\nI think we\u0027re assuming that it\u0027s expensive to call db.IsMember, so we avoid checking the same owner twice.\n\nUsing a string set of whitelisted owners sounds good, although if we did something like `!if whitelistedOwners.Has(c.Owner.Email) {...}` then we would still call db.IsMember repeatedly for the same non-whitelisted owner.\n\n\nAlthough, this might not be an issue at all. Is it expensive to call db.IsMember?",
+      "parentUuid": "dda3fcaf_6f6730bd",
       "range": {
         "startLine": 328,
         "startChar": 6,
