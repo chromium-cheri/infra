@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "477025ce_0a6824e5",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-01T00:21:15Z",
+      "side": 1,
+      "message": "This seems not right after I rethink about it. But I want to get opinions on my comment at https://chromium-review.googlesource.com/c/infra/infra/+/1000717/12/appengine/findit/libs/test_results/webkit_layout_test_results.py#164 first. So I\u0027ll fix this in my next patch.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 76
+      },
+      "revId": "9a61e7bef808839315960ed68c07d76afbcfbc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

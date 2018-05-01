@@ -831,6 +831,30 @@
     },
     {
       "key": {
+        "uuid": "46b3604c_60428069",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-01T00:21:15Z",
+      "side": 1,
+      "message": "Thank you for the update. \n\nI read the code you pointed to me, but that function is to determine result_type of a set of actual results, since we are checking the actual result one by one in Findit, it seems to be not applicable?",
+      "parentUuid": "b7faecb3_07000f72",
+      "range": {
+        "startLine": 153,
+        "startChar": 59,
+        "endLine": 153,
+        "endChar": 72
+      },
+      "revId": "4cd2bbf9c00c97d9037e2133abbd6e45718d80a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78c2d42e_01355673",
         "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
         "patchSetId": 8

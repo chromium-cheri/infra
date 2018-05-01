@@ -352,6 +352,30 @@
       "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "136245a0_ba66f6be",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-05-01T00:21:15Z",
+      "side": 1,
+      "message": "IMO, things are different for case where expected is \u0027FAIL\u0027 and \u0027PASS FAIL\u0027. \n\nThe former is the test is expected to fail all the time, so a \u0027FAIL\u0027 is that case should be \u0027SUCCESS\u0027 and a \u0027PASS\u0027 is also a \u0027SUCCESS\u0027 since we ignore unexpected passes. \n\nFor the latter, the test is a known flaky which Findit cares a lot. So a \u0027FAIL\u0027 should be a \u0027FAILURE\u0027 and a \u0027PASS\u0027 should be a \u0027SUCCESS\u0027.\n\nBut as I mentioned above, I\u0027m not sure how we should handle cases where the test is expected to fail in different ways(if that\u0027s even possible)/ for example:\nexpected: \u0027FAIL CRASH\u0027\nactual: \u0027FAIL CRASH TEXT\u0027\n\nShould I count it as 1 FAILURE 2 SUCCESS? Or 3 SUCCESS? Or 3 FAILURES?",
+      "parentUuid": "34ba06f6_056292f5",
+      "range": {
+        "startLine": 164,
+        "startChar": 37,
+        "endLine": 164,
+        "endChar": 63
+      },
+      "revId": "dcd578521d8711b28c6fb73368e2fff36fbd929f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
